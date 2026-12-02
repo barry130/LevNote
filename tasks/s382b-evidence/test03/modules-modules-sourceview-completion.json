@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-29T06:25:24.498479+00:00",
+  "exit": 0,
+  "interrupted": null,
+  "stdout": {
+    "bytes": 16360,
+    "sha256": "d19c9b994e3831b2b5901bd8bba8f03c01e165a8473de0753f959708745e32e4",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  }
+}

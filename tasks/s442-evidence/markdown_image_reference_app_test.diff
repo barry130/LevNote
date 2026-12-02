@@ -1,0 +1,20 @@
+--- native/app/markdown_image_reference_app_test.go.before
++++ native/app/markdown_image_reference_app_test.go.after
+@@ -8,8 +8,6 @@
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
+-	"image"
+-	"image/png"
+ 	"io/fs"
+ 	"os"
+ 	"path/filepath"
+@@ -1876,7 +1874,7 @@
+ 			t.Fatalf("literal percent/path suffix changed: href=%q path=%q", receipt.Href, receipt.Path)
+ 		}
+ 		wantBody := strings.Replace(a9AssetSource, "旧", "![图片]("+receipt.Href+")", 1)
+-		if tab.Doc.Buffer.String() != wantBody || *changes != 1 { t.Fatal("fixed source did not receive one exact byte preserving reference") }
++		if tab.Doc.Buffer.String() != wantBody || changes != 1 { t.Fatal("fixed source did not receive one exact byte preserving reference") }
+ 		if !a.Save(tab, false) { t.Fatalf("real App save failed: %s", a.Message) }
+ 		wantDisk := append([]byte{0xef, 0xbb, 0xbf}, []byte(wantBody)...)
+ 		if got, err := os.ReadFile(path); err != nil || !bytes.Equal(got, wantDisk) { t.Fatal("save rewrote BOM, CRLF, or unrelated bytes", err) }

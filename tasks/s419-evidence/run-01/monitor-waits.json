@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-11-29T10:58:19.863924+00:00",
+  "threads": [
+    {
+      "thread": "input-guard",
+      "joined": true
+    },
+    {
+      "thread": "proc-monitor",
+      "joined": true
+    }
+  ],
+  "complete": true,
+  "monitor_error": null
+}

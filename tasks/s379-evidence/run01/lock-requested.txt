@@ -1,0 +1,1 @@
+requested /tmp/levnote-native-go.slot.lock

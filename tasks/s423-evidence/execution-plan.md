@@ -1,0 +1,336 @@
+# S423-A15-Tab-Freeze-05 · 冻结执行计划
+
+Generation: `S423-A15-Tab-Freeze-05`。本材料仅编制，全部 715 个全深度身份 NOT_RUN；没有运行 Go、test、vet、build、gofmt 或 worker，没有打开/持有 Go 槽，也没有启动运行期监视器。冻结范围为 **1,541 文件 / 137 目录成员集合 / 119,127,260 B**。基线是 S419 Freeze-04 清单 `33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29`。全部差异见 `generation-delta.json` / `.md`：只有 `native/app/source_language_rename_tab_a15_test.go` 从 25,304 B / `7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d` 变为 25,529 B / `0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a`；其余 1,540 文件完整 hash/stat 行与 137 个目录成员集合均一致。依赖 pin 只在 caller 5 项与四停写组中更新该文件的期待值，其他 pin 一律不变。
+
+## 前置核定与唯一席位绑定
+
+当前 caller 声明 X134 已对 S422 测试后像源码复审 PASS。该 PASS 仅适用上述文件 after-image，不代表 Freeze-05 X134 前置核定、运行结果复审或 Root 片级接受；本代 X134 前置核定仍 PENDING。
+
+本代唯一执行席位编号 `S424-ONLY`；实际受派执行者由控制方指派并绑定。启动收据必须绑定控制方任命原文及 pin、执行者身份、supervisor PID/starttime/namespace、本代编号、冻结清单与计划 SHA-256、专用 run 根。未指派、未绑定、错代或第二执行者均停止。S423 不执行，旧席位不自动恢复。
+
+唯一 Go 入口 `bash .localtools/native-go.sh`；只允许下方三阶段顺序启动，从完整 22 身份重头开始。阶段对象、完整 argv、参数顺序、包、锚定选择器、根/全深度身份、父级预算与唯一允许 SKIP 均与 Freeze-04 深相等。不得宽跑再事后过滤。下面 Ordered test commands 的命令、身份及结果审查尾部沿 Freeze-04 原样保留；席位绑定只登记于本代前言及机器计划。
+
+## 持锁自证、连续守卫与辅助记录
+
+supervisor 自己打开 `/tmp/levnote-native-go.slot.lock`，确认普通文件，在自身 fd 上非阻塞 `flock(LOCK_EX|LOCK_NB)` 成功；失败立即 STOP，不等待排队。同一 fd 与锁覆盖启动、所有阶段、监视、子孙完整 wait、末次守卫与封存，不得中途释放重抢。周期核对 `fstat(fd)` / `stat(path)` 的设备/inode，缺失、替换或不一致即 STOP。
+
+启动及周期由同命名空间短命子进程独立打开同路径试抢，不继承或复用 supervisor 锁 fd；必须核对同设备/inode、返回 EAGAIN/EWOULDBLOCK、未获锁并完整 wait，保存收据。`/proc/locks` PID 匹配禁用。所有遵守同一共享 flock 的项目 Go 运行受持续独占锁约束，作为无重叠主证。
+
+全量守卫背靠背连续执行：上一轮完成并追加收据后立即启动下一轮，不设固定一秒启动周期、不为凑整秒而 sleep、不丢轮、不重叠启动多个全量轮次。OS 调度或 I/O 导致的实际延迟照录，不能把目标当作已达频率。
+
+逐轮登记 `round, started_utc, completed_utc, started_monotonic_ns, completed_monotonic_ns, duration_seconds, start_interval_seconds, gap_from_previous_completion_seconds, files_checked, directories_checked, drift, unreadable, membership_drift, zero_drift`。start_interval_seconds = current start minus preceding start; duration = completion minus own start; completion-to-next-start gap is separately logged. First interval/gap is null. Keep UTC and monotonic timestamps. 完整扫描同一 1,541 文件的大小/SHA-256/inode/mode/mtime_ns/ctime_ns 与 137 目录精确成员集合；任何漂移必须在下一轮全量守卫检出并 STOP，阶段间和末次守卫不变。这里的下一轮是下一次覆盖该条目的完整守卫，不是固定一秒的实时截止承诺。 未缩小输入、比较字段或任何边界守卫；取消不可达的固定一秒启动声明及人为等待，上一轮完成即续下一轮，因此完整守卫的漂移检出覆盖保证不弱于原顺序全量方案。不把它扩张为原子文件系统快照或对已完全恢复且不留可观测痕迹的瞬时变化的保证。
+
+独立 /proc 辅助扫描维持 250ms 启动目标。逐轮记录同样的实际启动/完成、耗时、启动间隔与完成后空档；超目标如实登记，不宣称严格 250ms。不可读字段记 not_visible。 /proc 仅记录本命名空间可见且可读身份，保留可读的 argv/comm/exe/stat/status/cwd/PID/PPID/PGID/SID/starttime；不可读项与原因记 not_visible，不据残缺扫描宣称全系统无 Go。记录实际最小/最大间隔及超目标轮数；可见外部 wrapper/Go/test/compiler 触发 STOP，不杀外部进程。历史节奏数值只在机器计划的 observed_basis 登记，不冒充本代观测。
+
+启动、每阶段前、阶段间、最终子孙 wait 后、监视器 join 后均作完整全量守卫，锁全程不放。检查 1,541 文件大小/SHA-256/inode/mode/mtime_ns/ctime_ns 及 137 精确目录成员；另核对 consumed-inputs 原件与成员集、本代封存清单/计划/全部 artifact pin。Caller 5 项中仅 `native/app/source_language_rename_tab_a15_test.go` 期待更新为 S422 后像；四停写组中同一目标期待更新。R37 28 项与 S374 八个 after-image pin 全部保持原 bytes/hash/stat；其余 caller/四停写行也保持不变。逐项变化见 `generation-delta.json`，没有刷新无关 pin。
+
+输入或目录漂移、不可读冻结项、锁自证/试抢失败、inode 替换、可见外部相关运行、wrapper/argv 不符、非零退出/包构建失败、超时、监视器异常/死亡或 wait/join 不完整均立即停止本代。保全原始 stdout/stderr/JSONL、真实退出/信号、部分收据和等待记录；后续 NOT_RUN，同代不重试、不补跑拼接、不覆盖。顺序轮询不构成原子快照，不承诺发现无痕恢复的瞬时变化。
+
+## 证据域与结果口径
+
+证据仅 `tasks/s423-evidence/`，执行输出仅 `tasks/s423-evidence/run-01/`，编制完成时为空。`consumed-inputs.json` 独立列出旧代原件及源码审查来源，不计入源冻结 1,541/137。Freeze-04 的 17 PASS、Freeze-03 的历史结果及其他所有旧代状态均不并入本代；全部 715 个阶段身份逐项 NOT_RUN、run/terminal=0、JSONL=null。唯一允许的既有 TestRenderAcceptance SKIP 是政策，不是本代结果。app 全包 DEFERRED；A15-K12-TAB-001 OPEN；S374 九项禁跑在启动选择器与原始结果 run/terminal 均须零交集。
+
+X134 核定本代实际后像与席位绑定后，由控制方绑定的 S424 从头实跑三阶段；之后 X134 独立解析原始 JSONL、双流、退出/wait、锁及独立试抢、/proc 辅助记录、全量守卫与间隔，再交 Root 片级接受。本静态编制不能替代任何运行证明。任何后续冻结变化必须换新代、新目录、重算 pin 和两次间隔回读。
+
+## Ordered test commands
+
+### 01-full-twenty-two — 22 top-level identities; 22 expected full-depth identities
+
+Allowed SKIP: none
+
+Exact argv, to execute only under the single future locked execution supervisor:
+
+    bash .localtools/native-go.sh test -json -p 1 -parallel 1 -count=1 -timeout=300s -shuffle=off -failfast ./ui/editor/ ./app/ -run '^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$'
+
+The name selector is fully anchored with ^( and )$ and is present at process start. Frozen package::test roots:
+
+- levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward
+- levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent
+- levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents
+- levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate
+- levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner
+- levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner
+- levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner
+- levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner
+- levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab
+- levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay
+- levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor
+- levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit
+- levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack
+- levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence
+- levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce
+- levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits
+- levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged
+- levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal
+- levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate
+- levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops
+- levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760
+- levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged
+
+Expected full-depth identities are enumerated in execution-plan-frozen.json.
+
+### 02-app-related-t02-color — 55 top-level identities; 168 expected full-depth identities
+
+Allowed SKIP: none
+
+Exact argv, to execute only under the single future locked execution supervisor:
+
+    bash .localtools/native-go.sh test -json -p 1 -parallel 1 -count=1 -timeout=300s -shuffle=off -failfast ./app/ -run '^(TestRenameLocalBindingPreservesShadowCommentStringAndSelector|TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit|TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes|TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget|TestRenameSameNameNoOpPreservesRedoAndNoApplyAction|TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure|TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer|TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle|TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement|TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape|TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner|TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp|TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic|TestRenameActualServiceTextBudgetRetainsNoPrefix|TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode|TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce|TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner|TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA|TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units|TestRenameName513BytePasteIsAtomicAndRetainsSamePreview|TestRenameInputErrorCannotPreserveNameTargetABA|TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA|TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix|TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal|TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess|TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame|TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher|TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch|TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape|TestRenameSavedConfirmAfterRealSaveAsNeverApplies|TestRenameHostFailuresKeepNoUsablePrefix|TestRenameTerminalOnChangeReplacementStateSurvives|TestLanguageHostSingleSlotCoalescesLatestIntent|TestLanguageHostOldPublicationCannotOverwriteLatest|TestLanguageHostUiOwnershipAndNoInlineFallback|TestLanguageHostOwnerABAMatrix|TestLanguageHostPendingChangedTargetIsExplicitStale|TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin|TestLanguageHostNativeInputAndForeignGroupsRemainOwned|TestLanguageHostRefusedCloseAndPersistenceStayRefused|TestLanguageHostCancellationAndFailureShape|TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent|TestLanguageHostAdmissionBudgetRefusalsRetainFullState|TestCommandPaletteKeyboardFilterExecuteAndEscape|TestCommandPaletteFilterSelectionAndReset|TestCommandPaletteArrowPointerAndLiveAvailability|TestCommandPaletteQueryAndSourceComposition|TestCommandPaletteStaleActionAndModalLifecycle|TestCommandPaletteWelcomeAndDocumentNavigation|TestCommandPaletteRichDraftGrowthAndReentrantOpening|TestCommandPaletteLayoutAndCapture|TestWorkbenchThemeRestoreAndPersist|TestWorkbenchThemeSelectionPersists|TestWorkbenchThemeReadableColors|TestSyntaxPalettesMeetContrastAndFollowTheme)$'
+
+The name selector is fully anchored with ^( and )$ and is present at process start. Frozen package::test roots:
+
+- levnote.local/native/app::TestRenameLocalBindingPreservesShadowCommentStringAndSelector
+- levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit
+- levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes
+- levnote.local/native/app::TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget
+- levnote.local/native/app::TestRenameSameNameNoOpPreservesRedoAndNoApplyAction
+- levnote.local/native/app::TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure
+- levnote.local/native/app::TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer
+- levnote.local/native/app::TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle
+- levnote.local/native/app::TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement
+- levnote.local/native/app::TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape
+- levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner
+- levnote.local/native/app::TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp
+- levnote.local/native/app::TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic
+- levnote.local/native/app::TestRenameActualServiceTextBudgetRetainsNoPrefix
+- levnote.local/native/app::TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode
+- levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce
+- levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner
+- levnote.local/native/app::TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA
+- levnote.local/native/app::TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units
+- levnote.local/native/app::TestRenameName513BytePasteIsAtomicAndRetainsSamePreview
+- levnote.local/native/app::TestRenameInputErrorCannotPreserveNameTargetABA
+- levnote.local/native/app::TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA
+- levnote.local/native/app::TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix
+- levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal
+- levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess
+- levnote.local/native/app::TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame
+- levnote.local/native/app::TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher
+- levnote.local/native/app::TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch
+- levnote.local/native/app::TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape
+- levnote.local/native/app::TestRenameSavedConfirmAfterRealSaveAsNeverApplies
+- levnote.local/native/app::TestRenameHostFailuresKeepNoUsablePrefix
+- levnote.local/native/app::TestRenameTerminalOnChangeReplacementStateSurvives
+- levnote.local/native/app::TestLanguageHostSingleSlotCoalescesLatestIntent
+- levnote.local/native/app::TestLanguageHostOldPublicationCannotOverwriteLatest
+- levnote.local/native/app::TestLanguageHostUiOwnershipAndNoInlineFallback
+- levnote.local/native/app::TestLanguageHostOwnerABAMatrix
+- levnote.local/native/app::TestLanguageHostPendingChangedTargetIsExplicitStale
+- levnote.local/native/app::TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin
+- levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned
+- levnote.local/native/app::TestLanguageHostRefusedCloseAndPersistenceStayRefused
+- levnote.local/native/app::TestLanguageHostCancellationAndFailureShape
+- levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent
+- levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState
+- levnote.local/native/app::TestCommandPaletteKeyboardFilterExecuteAndEscape
+- levnote.local/native/app::TestCommandPaletteFilterSelectionAndReset
+- levnote.local/native/app::TestCommandPaletteArrowPointerAndLiveAvailability
+- levnote.local/native/app::TestCommandPaletteQueryAndSourceComposition
+- levnote.local/native/app::TestCommandPaletteStaleActionAndModalLifecycle
+- levnote.local/native/app::TestCommandPaletteWelcomeAndDocumentNavigation
+- levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening
+- levnote.local/native/app::TestCommandPaletteLayoutAndCapture
+- levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist
+- levnote.local/native/app::TestWorkbenchThemeSelectionPersists
+- levnote.local/native/app::TestWorkbenchThemeReadableColors
+- levnote.local/native/app::TestSyntaxPalettesMeetContrastAndFollowTheme
+
+Expected full-depth identities are enumerated in execution-plan-frozen.json.
+
+### 03-editor-existing — 166 top-level identities; 525 expected full-depth identities
+
+Allowed SKIP: levnote.local/native/ui/editor::TestRenderAcceptance
+
+Exact argv, to execute only under the single future locked execution supervisor:
+
+    bash .localtools/native-go.sh test -json -p 1 -parallel 1 -count=1 -timeout=300s -shuffle=off -failfast ./ui/editor/ -run '^(TestCoalescingTesterUpdatesPreserveCallbacksRevisionAndUndo|TestCoalescingTesterSameTextAndNetZeroPreserveRedo|TestCoalescingEditorExplicitRangeFallbackAndFinalCommit|TestCoalescingEditorStaleTokenEscapeDoesNotCancelReplacementGroup|TestCoalescingFirstRefusalDoesNotAdoptLaterForeignGroup|TestConfirmedInputInstalledClientUnmarkAndDirectFlushImmediate|TestConfirmedInputMarklessOwnEscapeAndMultiCompatibility|TestConfirmedInputAcceptedSitesPureGettersAndB3NoOp|TestConfirmedInputCompleteCombinedPublicActions|TestConfirmedInputClipboardInlineLaterDuplicateAndObserverReplacement|TestConfirmedInputSettlementErrorAndSuccessorClipboardExit|TestConfirmedInputNestedB3AndTerminalCallbacksPreserveExit|TestConfirmedInputTerminalReentryAndBaselineInvalidation|TestConfirmedInputActualTesterSegmentsNotifyAfterWholeView|TestConfirmedInputLargeNavigationHasNoLanguageSnapshotBudget|TestConfirmedInputObserverCallbackSequenceStopsOnSuccessor|TestConfirmedInputPasteErrorOriginBeforeFirstReport|TestConfirmedInputObserverRebindKeepsPasteAndCapturedChange|TestConfirmedInputDelayedCutErrorUsesRequestAuthority|TestConfirmedInputCopyOnlyInlineDuplicateKeepsSettlement|TestConfirmedInputInlineCutErrorCompletesOnceWithSuccessor|TestConfirmedInputHighlightPublishedSuccessorStopsSettledNavigation|TestNativeInputUndoAndSurrogateBoundaries|TestCompositionAndReadOnly|TestIMEThroughNativeTransportDoesNotDoubleInsert|TestEnterUsesCRLFAndCurrentIndentation|TestSelectionUndoAndIndentCommands|TestReadOnlyClipboardAndEditing|TestClipboardFailureDoesNotCut|TestPasteFailureIsReported|TestReleaseViewRetainsUndo|TestOnChangeKeepsDirtySnapshot|TestSoftWrapRowsAndIMEGeometry|TestHighlightHookUsesSpansWithoutPluginDependency|TestLongLineWarnsOnceAndStaysEditable|TestFocusAndCaretAreIdleWithoutInput|TestSourceLongUnicodeResourceProbe|TestSmallFieldShapeLimitInvalidatesWithoutLosingFocusOrTail|TestFoldRealGutterClickProjectionHitBoundsAndTabAction|TestFoldNavigationAfterResizeAndFontChange|TestFoldPointerAndKeyboardRejectSameTextUndo|TestFoldTenThousandHiddenLinesDoNotShapeAndRowCountsAreNotCapped|TestFoldLineCommandRevealsAffectedHiddenLineBeforeMove|TestFoldCopyPreservesHiddenBytesAndDelayedCutRejectsNewProvider|TestFoldRevealBeforeReplaceAndReadonlyOrBudgetRejection|TestFoldLineCopyBudgetRefusalAndFreshCut|TestFoldStaleTargetAfterBufferReplacement|TestFoldIsViewOnlyNestedStateAndStaleTargets|TestFoldRefusesCaretSelectionMarkedAndInvalidProvider|TestFoldProviderBudgetFailureAndDefaultOff|TestFoldProviderRejectsWholeInvalidResultAndDoesNotAnalyzeInFrames|TestFoldProjectionMatchesBruteForceWithCachedWrapRows|TestFoldDiagnosticsKeepAnalysisSourceAndFullVisibility|TestCaretPointerIMEAgreeAcrossWrapLinesResizeAndFonts|TestWrapHomeEndAndVerticalPreserveVisualColumn|TestLongLineTailAndSegmentBoundaryEditDeleteUndo|TestSegmentControlsSurrogateBoundaryAndWrappedNavigation|TestRowIndexAndCaretRemainCoherentAfterPrefixEditUndo|TestIndentMappingDirectionEndpointAndGroupOwnership|TestEnterPreservesLastLineCRLFAndOnlyPrecedingIndent|TestNativeClipboardFailureAndDelayedCutNeverLoseText|TestReleaseCompositionAndStyleDoNotLoseHistoryOrStealFocus|TestLayoutIsBoundedAndIdleFramesDoNotReshape|TestRenderAcceptance|TestGrowthSourcePasteRefusalAndRetry|TestGrowthSourceCompositionRefusalOwnership|TestGrowthSourceRefusalGuardsIncidentalNavigation|TestGrowthSourceRefusalDoesNotFollowReplacedBuffer|TestGrowthIndentPreflightDirectionCRLFAndComposition|TestEditorInputAcceptanceSameLiteralTypeNotifiesWithoutMutation|TestEditorInputAcceptanceInvalidUTF8DoesNotNotify|TestEditorInputAcceptanceSizeFailureDoesNotNotify|TestEditorInputAcceptanceReadOnlyDoesNotNotify|TestEditorInputAcceptanceChangedTypeNotifiesOnce|TestEditorInputAcceptanceEmptyTypeNotifiesWithoutMutation|TestEditorInputAcceptanceForeignCompositionDoesNotNotify|TestEditorInputAcceptanceLostCompositionDoesNotNotify|TestHostFindFocusGuardDraftSentinelNeutral|TestEditorInputActionAdmissionNilIdleReadonlyAndLarge|TestEditorInputActionAdmissionAcceptedSingleAndEmptyPreedit|TestEditorInputActionAdmissionInstalledClientFirstRefusalNoFrame|TestEditorInputActionAdmissionFirstRefusedMultiNoMark|TestEditorInputActionAdmissionForeignGroupsDoNotStealFocus|TestEditorInputActionAdmissionRetainsOwnedErrorsAcrossAttachmentChanges|TestLanguageBudgetRetainedRows|TestLanguageBudgetPrefixWrapAndFolds|TestLanguageBudgetStaleRetainedBase|TestLanguageApplyEditsRevalidatesFullSelectionAndComposition|TestLanguageApplyEditsForeignGroupsAndPurePlanRefusals|TestLanguageApplyEditsMapsCompleteSelectionsOnce|TestLanguageApplyEditsNoOpPreservesCompleteStateAndFocus|TestLanguageApplyEditsOnChangeAttachmentReplacementPreservesExit|TestLanguageApplyEditsDeferredRevealOnActualTesterFrame|TestLanguageHostGuardRejectsAtEntry|TestLanguageHostGuardRejectsInvalidationDuringPreparation|TestLanguageHostGuardCurrentAndLegacy|TestLanguageHostGuardWarmCache|TestLanguageHostGuardPreservesNestedReveal|TestLanguageTargetRefusalDoesNotObserveInputOwner|TestLanguageTargetRejectsAttachmentAndVersionABA|TestLanguageTargetSelectionModes|TestLanguageRevealUsesUtf16AndFoldGeometry|TestLanguageRevealRejectsInvalidUTF16BeforeAnyNavigation|TestLanguageRevealDoesNotSettleForeignInput|TestLanguageTargetSelectionABAAndCrossBufferNeverUsesEqualText|TestLanguageReentryRejectsCallbackChangesBeforeDraw|TestLanguageReentryLongWindowAndRichMetrics|TestLanguageReentryNoOpNestedNavigationAndEmptyRich|TestLanguageReentryReadOnlyObserversSeeEntryAndCommitPreparedGeometry|TestEditorSourceShortcutKeyOnlyTesterBothRoutes|TestEditorSourceShortcutRegisteredElementBeatsWindowAndKeepsAllKeys|TestEditorSourceShortcutRoutedKeyKeepsItsRegistration|TestEditorSourceShortcutFocusNegativesAndUnboundProjectField|TestEditorSourceShortcutExactModifiersAndReservedF12|TestEditorSourceShortcutLeaseLifecyclePureAndCallbackFree|TestEditorSourceShortcutLeaseIgnoresTextSelectionTerminalAndNormalFrames|TestEditorSourceShortcutInstalledClientReadonlyAndLargeSource|TestEditorSourceShortcutRefusesRetainedInputWithoutEffects|TestEditorSourceShortcutTesterRefusalRepeatAndFutureTextIME|TestEditorSourceShortcutRawCallbackExitState|TestEditorSourceShortcutElementCallbackExitState|TestLanguageSnapshotRejectsActiveNativeComposition|TestLanguageSnapshotBoundedAndReadonly|TestLanguageSnapshotRawUTF8AndHardCap|TestLanguageSnapshotRejectsNativeAndMarklessPending|TestLanguageSnapshotRejectsSingleCompositionErrorAndCompositionABA|TestLanguageSnapshotRejectsForeignBufferGroup|TestNativeLineCommandsKeyboardSelectionUndoRedo|TestNativeLineCommandsBlockEndpointAndLogicalWrapping|TestNativeLineCommandsRepeatedCopyAndEmptyEOF|TestNativeLineCommandsReadonlyAndForeignGroup|TestNativeLineCommandsExactModifiersAndReadonlyKeyboard|TestNativeLineCommandsNoOpKeepsHistoryAndMarkedInput|TestNativeLineCommandsCompositionHasSeparateUndo|TestNativeLineCommandsCapacityAndRefusedCompositionAreAtomic|TestNativeLineCommandsCapacityPreservesRedo|TestMultiClipboardRevalidatesFullOwner|TestMultiClipboardDeferredWriteDoesNotStartWhilePending|TestNativeClipboardChecksSettledSameStateComposition|TestMultiNativeCompositionRequiresFinal|TestMultiNativeCompositionExactMarkedRange|TestMultiNativeCompositionSizeRefusalAndShortRetry|TestMultiNativeCompositionHistoryRefusalAndRetry|TestMultiNativeCompositionSameTextPreservesRedo|TestNativeSingleProgramGroupAndRefusalRetry|TestMultiAdmissionRejectsUnanchoredFinal|TestMultiAdmissionContentRefusalAllowsOriginalPrimaryFinal|TestMultiAdmissionEmptyPreeditAndUnmarkRemainPending|TestMultiAdmissionHistoryRefusalKeepsTargetAndLiveSpan|TestMultiPendingRejectsFoldOperationsAndKeepsFocus|TestMultiPendingBlocksEditorActionsAndEscRestoresSet|TestMultiNativeAttachmentEpochs|TestMultiNativeInputEventFallback|TestMultiAdmissionDrawSuppressesStaleMarkWithoutSettling|TestNativeCancelRollbackThenTextNoFrame|TestNativeCancelFirstRefusalOwnsExactTokenNoFrame|TestNativeCancelRejectsStaleReceipt|TestNativeCancelCallbackSuccessorSurvives|TestDoubleClickWordKeepsCRLFBoundaries|TestDoubleClickWordReplacementUndoRedoKeepsCRLF|TestDoubleClickWordKeepsLFBoundaries|TestDoubleClickWordKeepsSpaces|TestDoubleClickWordKeepsPunctuation|TestDoubleClickWordKeepsEmojiAndCombiningGraphemes|TestDoubleClickDelimiterAndWordEdgeRetainSelection|TestThirdClickRetainsExistingWordSelection)$'
+
+The name selector is fully anchored with ^( and )$ and is present at process start. Frozen package::test roots:
+
+- levnote.local/native/ui/editor::TestCoalescingTesterUpdatesPreserveCallbacksRevisionAndUndo
+- levnote.local/native/ui/editor::TestCoalescingTesterSameTextAndNetZeroPreserveRedo
+- levnote.local/native/ui/editor::TestCoalescingEditorExplicitRangeFallbackAndFinalCommit
+- levnote.local/native/ui/editor::TestCoalescingEditorStaleTokenEscapeDoesNotCancelReplacementGroup
+- levnote.local/native/ui/editor::TestCoalescingFirstRefusalDoesNotAdoptLaterForeignGroup
+- levnote.local/native/ui/editor::TestConfirmedInputInstalledClientUnmarkAndDirectFlushImmediate
+- levnote.local/native/ui/editor::TestConfirmedInputMarklessOwnEscapeAndMultiCompatibility
+- levnote.local/native/ui/editor::TestConfirmedInputAcceptedSitesPureGettersAndB3NoOp
+- levnote.local/native/ui/editor::TestConfirmedInputCompleteCombinedPublicActions
+- levnote.local/native/ui/editor::TestConfirmedInputClipboardInlineLaterDuplicateAndObserverReplacement
+- levnote.local/native/ui/editor::TestConfirmedInputSettlementErrorAndSuccessorClipboardExit
+- levnote.local/native/ui/editor::TestConfirmedInputNestedB3AndTerminalCallbacksPreserveExit
+- levnote.local/native/ui/editor::TestConfirmedInputTerminalReentryAndBaselineInvalidation
+- levnote.local/native/ui/editor::TestConfirmedInputActualTesterSegmentsNotifyAfterWholeView
+- levnote.local/native/ui/editor::TestConfirmedInputLargeNavigationHasNoLanguageSnapshotBudget
+- levnote.local/native/ui/editor::TestConfirmedInputObserverCallbackSequenceStopsOnSuccessor
+- levnote.local/native/ui/editor::TestConfirmedInputPasteErrorOriginBeforeFirstReport
+- levnote.local/native/ui/editor::TestConfirmedInputObserverRebindKeepsPasteAndCapturedChange
+- levnote.local/native/ui/editor::TestConfirmedInputDelayedCutErrorUsesRequestAuthority
+- levnote.local/native/ui/editor::TestConfirmedInputCopyOnlyInlineDuplicateKeepsSettlement
+- levnote.local/native/ui/editor::TestConfirmedInputInlineCutErrorCompletesOnceWithSuccessor
+- levnote.local/native/ui/editor::TestConfirmedInputHighlightPublishedSuccessorStopsSettledNavigation
+- levnote.local/native/ui/editor::TestNativeInputUndoAndSurrogateBoundaries
+- levnote.local/native/ui/editor::TestCompositionAndReadOnly
+- levnote.local/native/ui/editor::TestIMEThroughNativeTransportDoesNotDoubleInsert
+- levnote.local/native/ui/editor::TestEnterUsesCRLFAndCurrentIndentation
+- levnote.local/native/ui/editor::TestSelectionUndoAndIndentCommands
+- levnote.local/native/ui/editor::TestReadOnlyClipboardAndEditing
+- levnote.local/native/ui/editor::TestClipboardFailureDoesNotCut
+- levnote.local/native/ui/editor::TestPasteFailureIsReported
+- levnote.local/native/ui/editor::TestReleaseViewRetainsUndo
+- levnote.local/native/ui/editor::TestOnChangeKeepsDirtySnapshot
+- levnote.local/native/ui/editor::TestSoftWrapRowsAndIMEGeometry
+- levnote.local/native/ui/editor::TestHighlightHookUsesSpansWithoutPluginDependency
+- levnote.local/native/ui/editor::TestLongLineWarnsOnceAndStaysEditable
+- levnote.local/native/ui/editor::TestFocusAndCaretAreIdleWithoutInput
+- levnote.local/native/ui/editor::TestSourceLongUnicodeResourceProbe
+- levnote.local/native/ui/editor::TestSmallFieldShapeLimitInvalidatesWithoutLosingFocusOrTail
+- levnote.local/native/ui/editor::TestFoldRealGutterClickProjectionHitBoundsAndTabAction
+- levnote.local/native/ui/editor::TestFoldNavigationAfterResizeAndFontChange
+- levnote.local/native/ui/editor::TestFoldPointerAndKeyboardRejectSameTextUndo
+- levnote.local/native/ui/editor::TestFoldTenThousandHiddenLinesDoNotShapeAndRowCountsAreNotCapped
+- levnote.local/native/ui/editor::TestFoldLineCommandRevealsAffectedHiddenLineBeforeMove
+- levnote.local/native/ui/editor::TestFoldCopyPreservesHiddenBytesAndDelayedCutRejectsNewProvider
+- levnote.local/native/ui/editor::TestFoldRevealBeforeReplaceAndReadonlyOrBudgetRejection
+- levnote.local/native/ui/editor::TestFoldLineCopyBudgetRefusalAndFreshCut
+- levnote.local/native/ui/editor::TestFoldStaleTargetAfterBufferReplacement
+- levnote.local/native/ui/editor::TestFoldIsViewOnlyNestedStateAndStaleTargets
+- levnote.local/native/ui/editor::TestFoldRefusesCaretSelectionMarkedAndInvalidProvider
+- levnote.local/native/ui/editor::TestFoldProviderBudgetFailureAndDefaultOff
+- levnote.local/native/ui/editor::TestFoldProviderRejectsWholeInvalidResultAndDoesNotAnalyzeInFrames
+- levnote.local/native/ui/editor::TestFoldProjectionMatchesBruteForceWithCachedWrapRows
+- levnote.local/native/ui/editor::TestFoldDiagnosticsKeepAnalysisSourceAndFullVisibility
+- levnote.local/native/ui/editor::TestCaretPointerIMEAgreeAcrossWrapLinesResizeAndFonts
+- levnote.local/native/ui/editor::TestWrapHomeEndAndVerticalPreserveVisualColumn
+- levnote.local/native/ui/editor::TestLongLineTailAndSegmentBoundaryEditDeleteUndo
+- levnote.local/native/ui/editor::TestSegmentControlsSurrogateBoundaryAndWrappedNavigation
+- levnote.local/native/ui/editor::TestRowIndexAndCaretRemainCoherentAfterPrefixEditUndo
+- levnote.local/native/ui/editor::TestIndentMappingDirectionEndpointAndGroupOwnership
+- levnote.local/native/ui/editor::TestEnterPreservesLastLineCRLFAndOnlyPrecedingIndent
+- levnote.local/native/ui/editor::TestNativeClipboardFailureAndDelayedCutNeverLoseText
+- levnote.local/native/ui/editor::TestReleaseCompositionAndStyleDoNotLoseHistoryOrStealFocus
+- levnote.local/native/ui/editor::TestLayoutIsBoundedAndIdleFramesDoNotReshape
+- levnote.local/native/ui/editor::TestRenderAcceptance
+- levnote.local/native/ui/editor::TestGrowthSourcePasteRefusalAndRetry
+- levnote.local/native/ui/editor::TestGrowthSourceCompositionRefusalOwnership
+- levnote.local/native/ui/editor::TestGrowthSourceRefusalGuardsIncidentalNavigation
+- levnote.local/native/ui/editor::TestGrowthSourceRefusalDoesNotFollowReplacedBuffer
+- levnote.local/native/ui/editor::TestGrowthIndentPreflightDirectionCRLFAndComposition
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceSameLiteralTypeNotifiesWithoutMutation
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceInvalidUTF8DoesNotNotify
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceSizeFailureDoesNotNotify
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceReadOnlyDoesNotNotify
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceChangedTypeNotifiesOnce
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceEmptyTypeNotifiesWithoutMutation
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceForeignCompositionDoesNotNotify
+- levnote.local/native/ui/editor::TestEditorInputAcceptanceLostCompositionDoesNotNotify
+- levnote.local/native/ui/editor::TestHostFindFocusGuardDraftSentinelNeutral
+- levnote.local/native/ui/editor::TestEditorInputActionAdmissionNilIdleReadonlyAndLarge
+- levnote.local/native/ui/editor::TestEditorInputActionAdmissionAcceptedSingleAndEmptyPreedit
+- levnote.local/native/ui/editor::TestEditorInputActionAdmissionInstalledClientFirstRefusalNoFrame
+- levnote.local/native/ui/editor::TestEditorInputActionAdmissionFirstRefusedMultiNoMark
+- levnote.local/native/ui/editor::TestEditorInputActionAdmissionForeignGroupsDoNotStealFocus
+- levnote.local/native/ui/editor::TestEditorInputActionAdmissionRetainsOwnedErrorsAcrossAttachmentChanges
+- levnote.local/native/ui/editor::TestLanguageBudgetRetainedRows
+- levnote.local/native/ui/editor::TestLanguageBudgetPrefixWrapAndFolds
+- levnote.local/native/ui/editor::TestLanguageBudgetStaleRetainedBase
+- levnote.local/native/ui/editor::TestLanguageApplyEditsRevalidatesFullSelectionAndComposition
+- levnote.local/native/ui/editor::TestLanguageApplyEditsForeignGroupsAndPurePlanRefusals
+- levnote.local/native/ui/editor::TestLanguageApplyEditsMapsCompleteSelectionsOnce
+- levnote.local/native/ui/editor::TestLanguageApplyEditsNoOpPreservesCompleteStateAndFocus
+- levnote.local/native/ui/editor::TestLanguageApplyEditsOnChangeAttachmentReplacementPreservesExit
+- levnote.local/native/ui/editor::TestLanguageApplyEditsDeferredRevealOnActualTesterFrame
+- levnote.local/native/ui/editor::TestLanguageHostGuardRejectsAtEntry
+- levnote.local/native/ui/editor::TestLanguageHostGuardRejectsInvalidationDuringPreparation
+- levnote.local/native/ui/editor::TestLanguageHostGuardCurrentAndLegacy
+- levnote.local/native/ui/editor::TestLanguageHostGuardWarmCache
+- levnote.local/native/ui/editor::TestLanguageHostGuardPreservesNestedReveal
+- levnote.local/native/ui/editor::TestLanguageTargetRefusalDoesNotObserveInputOwner
+- levnote.local/native/ui/editor::TestLanguageTargetRejectsAttachmentAndVersionABA
+- levnote.local/native/ui/editor::TestLanguageTargetSelectionModes
+- levnote.local/native/ui/editor::TestLanguageRevealUsesUtf16AndFoldGeometry
+- levnote.local/native/ui/editor::TestLanguageRevealRejectsInvalidUTF16BeforeAnyNavigation
+- levnote.local/native/ui/editor::TestLanguageRevealDoesNotSettleForeignInput
+- levnote.local/native/ui/editor::TestLanguageTargetSelectionABAAndCrossBufferNeverUsesEqualText
+- levnote.local/native/ui/editor::TestLanguageReentryRejectsCallbackChangesBeforeDraw
+- levnote.local/native/ui/editor::TestLanguageReentryLongWindowAndRichMetrics
+- levnote.local/native/ui/editor::TestLanguageReentryNoOpNestedNavigationAndEmptyRich
+- levnote.local/native/ui/editor::TestLanguageReentryReadOnlyObserversSeeEntryAndCommitPreparedGeometry
+- levnote.local/native/ui/editor::TestEditorSourceShortcutKeyOnlyTesterBothRoutes
+- levnote.local/native/ui/editor::TestEditorSourceShortcutRegisteredElementBeatsWindowAndKeepsAllKeys
+- levnote.local/native/ui/editor::TestEditorSourceShortcutRoutedKeyKeepsItsRegistration
+- levnote.local/native/ui/editor::TestEditorSourceShortcutFocusNegativesAndUnboundProjectField
+- levnote.local/native/ui/editor::TestEditorSourceShortcutExactModifiersAndReservedF12
+- levnote.local/native/ui/editor::TestEditorSourceShortcutLeaseLifecyclePureAndCallbackFree
+- levnote.local/native/ui/editor::TestEditorSourceShortcutLeaseIgnoresTextSelectionTerminalAndNormalFrames
+- levnote.local/native/ui/editor::TestEditorSourceShortcutInstalledClientReadonlyAndLargeSource
+- levnote.local/native/ui/editor::TestEditorSourceShortcutRefusesRetainedInputWithoutEffects
+- levnote.local/native/ui/editor::TestEditorSourceShortcutTesterRefusalRepeatAndFutureTextIME
+- levnote.local/native/ui/editor::TestEditorSourceShortcutRawCallbackExitState
+- levnote.local/native/ui/editor::TestEditorSourceShortcutElementCallbackExitState
+- levnote.local/native/ui/editor::TestLanguageSnapshotRejectsActiveNativeComposition
+- levnote.local/native/ui/editor::TestLanguageSnapshotBoundedAndReadonly
+- levnote.local/native/ui/editor::TestLanguageSnapshotRawUTF8AndHardCap
+- levnote.local/native/ui/editor::TestLanguageSnapshotRejectsNativeAndMarklessPending
+- levnote.local/native/ui/editor::TestLanguageSnapshotRejectsSingleCompositionErrorAndCompositionABA
+- levnote.local/native/ui/editor::TestLanguageSnapshotRejectsForeignBufferGroup
+- levnote.local/native/ui/editor::TestNativeLineCommandsKeyboardSelectionUndoRedo
+- levnote.local/native/ui/editor::TestNativeLineCommandsBlockEndpointAndLogicalWrapping
+- levnote.local/native/ui/editor::TestNativeLineCommandsRepeatedCopyAndEmptyEOF
+- levnote.local/native/ui/editor::TestNativeLineCommandsReadonlyAndForeignGroup
+- levnote.local/native/ui/editor::TestNativeLineCommandsExactModifiersAndReadonlyKeyboard
+- levnote.local/native/ui/editor::TestNativeLineCommandsNoOpKeepsHistoryAndMarkedInput
+- levnote.local/native/ui/editor::TestNativeLineCommandsCompositionHasSeparateUndo
+- levnote.local/native/ui/editor::TestNativeLineCommandsCapacityAndRefusedCompositionAreAtomic
+- levnote.local/native/ui/editor::TestNativeLineCommandsCapacityPreservesRedo
+- levnote.local/native/ui/editor::TestMultiClipboardRevalidatesFullOwner
+- levnote.local/native/ui/editor::TestMultiClipboardDeferredWriteDoesNotStartWhilePending
+- levnote.local/native/ui/editor::TestNativeClipboardChecksSettledSameStateComposition
+- levnote.local/native/ui/editor::TestMultiNativeCompositionRequiresFinal
+- levnote.local/native/ui/editor::TestMultiNativeCompositionExactMarkedRange
+- levnote.local/native/ui/editor::TestMultiNativeCompositionSizeRefusalAndShortRetry
+- levnote.local/native/ui/editor::TestMultiNativeCompositionHistoryRefusalAndRetry
+- levnote.local/native/ui/editor::TestMultiNativeCompositionSameTextPreservesRedo
+- levnote.local/native/ui/editor::TestNativeSingleProgramGroupAndRefusalRetry
+- levnote.local/native/ui/editor::TestMultiAdmissionRejectsUnanchoredFinal
+- levnote.local/native/ui/editor::TestMultiAdmissionContentRefusalAllowsOriginalPrimaryFinal
+- levnote.local/native/ui/editor::TestMultiAdmissionEmptyPreeditAndUnmarkRemainPending
+- levnote.local/native/ui/editor::TestMultiAdmissionHistoryRefusalKeepsTargetAndLiveSpan
+- levnote.local/native/ui/editor::TestMultiPendingRejectsFoldOperationsAndKeepsFocus
+- levnote.local/native/ui/editor::TestMultiPendingBlocksEditorActionsAndEscRestoresSet
+- levnote.local/native/ui/editor::TestMultiNativeAttachmentEpochs
+- levnote.local/native/ui/editor::TestMultiNativeInputEventFallback
+- levnote.local/native/ui/editor::TestMultiAdmissionDrawSuppressesStaleMarkWithoutSettling
+- levnote.local/native/ui/editor::TestNativeCancelRollbackThenTextNoFrame
+- levnote.local/native/ui/editor::TestNativeCancelFirstRefusalOwnsExactTokenNoFrame
+- levnote.local/native/ui/editor::TestNativeCancelRejectsStaleReceipt
+- levnote.local/native/ui/editor::TestNativeCancelCallbackSuccessorSurvives
+- levnote.local/native/ui/editor::TestDoubleClickWordKeepsCRLFBoundaries
+- levnote.local/native/ui/editor::TestDoubleClickWordReplacementUndoRedoKeepsCRLF
+- levnote.local/native/ui/editor::TestDoubleClickWordKeepsLFBoundaries
+- levnote.local/native/ui/editor::TestDoubleClickWordKeepsSpaces
+- levnote.local/native/ui/editor::TestDoubleClickWordKeepsPunctuation
+- levnote.local/native/ui/editor::TestDoubleClickWordKeepsEmojiAndCombiningGraphemes
+- levnote.local/native/ui/editor::TestDoubleClickDelimiterAndWordEdgeRetainSelection
+- levnote.local/native/ui/editor::TestThirdClickRetainsExistingWordSelection
+
+Expected full-depth identities are enumerated in execution-plan-frozen.json.
+
+## S374 forbidden identities
+
+Before each stage and during final raw-JSONL review, require zero run and terminal intersections with this frozen set:
+
+- levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors
+- levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects
+- levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner
+- levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel
+- levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider
+- levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion
+- levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion
+- levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail
+- levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState
+
+## Review after execution
+
+X134 independently reads original per-stage JSONL, stdout/stderr, exit/wait receipts, owner-fd and independent-child lock records, visible/readable process-monitor records, and before/between/during/after input guards. Verify exact stage identity set, one run and one terminal for every expected identity, only the predeclared TestRenderAcceptance SKIP, no missing/duplicate identities, and empty S374 intersections. Partial /proc visibility is recorded honestly and is not a claim of global absence. Then submit the complete slice to Root for acceptance. No old PASS is carried forward.
+

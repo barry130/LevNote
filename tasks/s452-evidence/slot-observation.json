@@ -1,0 +1,11 @@
+{
+  "path": "/tmp/levnote-native-go.slot.lock",
+  "acquired": true,
+  "device": 88,
+  "inode": 1843,
+  "path_fd_identity_equal": true,
+  "go_process_count": 0,
+  "scan_failure_count": 0,
+  "released": true,
+  "observation_only": true
+}

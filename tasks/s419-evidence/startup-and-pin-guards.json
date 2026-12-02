@@ -1,0 +1,38 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "caller_pins_unchanged": 5,
+  "R37": {
+    "checked": 28,
+    "approved_replacement_only": "native/app/source_language_rename.go"
+  },
+  "stopped": {
+    "checked": 4,
+    "approved_replacement_only": "native/app/source_language_rename.go"
+  },
+  "S374_after_unchanged": 8,
+  "all_match": true,
+  "pin_changes": [
+    {
+      "group": "inputs-28-check.json",
+      "path": "native/app/source_language_rename.go",
+      "before_bytes": 28651,
+      "before_sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+      "after_bytes": 31463,
+      "after_sha256": "e3ad985e02ce8495f33d6ab0e4ab340d015990cc62bb42e80b1ff9dbee754323",
+      "basis": "S417b approved product fix; X134h source after-image review PASS; not execution acceptance."
+    },
+    {
+      "group": "four-stopped-check.json",
+      "path": "native/app/source_language_rename.go",
+      "before_bytes": 28651,
+      "before_sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+      "after_bytes": 31463,
+      "after_sha256": "e3ad985e02ce8495f33d6ab0e4ab340d015990cc62bb42e80b1ff9dbee754323",
+      "basis": "S417b approved product fix; X134h source after-image review PASS; not execution acceptance."
+    }
+  ],
+  "unreported_pin_updates": 0,
+  "two_static_full_readbacks_zero_drift": true,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

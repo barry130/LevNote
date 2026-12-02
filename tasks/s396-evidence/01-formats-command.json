@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-29T06:52:28.174453+00:00",
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "build",
+    "-p=1",
+    "./formats/..."
+  ],
+  "shellDisplay": "bash .localtools/native-go.sh build -p=1 ./formats/...",
+  "lockFD": 3
+}

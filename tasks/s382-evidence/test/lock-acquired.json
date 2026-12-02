@@ -1,0 +1,7 @@
+{
+  "time": "2026-11-29T06:11:37.533446+00:00",
+  "pid": 2,
+  "fd": 3,
+  "target": "/tmp/levnote-native-go.slot.lock",
+  "fdinfo": "pos:\t0\nflags:\t02102002\nmnt_id:\t4073\nino:\t705\nlock:\t1: FLOCK  ADVISORY  WRITE 41333 00:58:705 0 EOF\n"
+}

@@ -1,0 +1,358 @@
+{
+  "schema": "s446-live-pins-v1",
+  "observed_at_utc": "2026-11-30T12:21:48.420798+00:00",
+  "root": "/home/hatch/workspace/projects/LevNote",
+  "a10_s328_fb02": [
+    {
+      "path": "native/formats/mindmap/tags.go",
+      "operation": "modify",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": 3162,
+        "device": 97,
+        "inode": 537378,
+        "kind": "file",
+        "mode": "0o644",
+        "mtime_ns": 1795087333000000000,
+        "sha256": "8ed2ede7409e094fab45c70bd445dd6348eb118167689cd5a4338e6e6c554939"
+      },
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 3162,
+        "sha256": "8ed2ede7409e094fab45c70bd445dd6348eb118167689cd5a4338e6e6c554939",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "comparison_to_s328": "MATCH",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/modules/graphview/tags.go",
+      "operation": "modify",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": 14397,
+        "device": 97,
+        "inode": 537482,
+        "kind": "file",
+        "mode": "0o644",
+        "mtime_ns": 1795087334000000000,
+        "sha256": "1fa2987bd57574f3d54d4af90d7fc53f7883fdc08b94dde6384014b0f316c372"
+      },
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 14397,
+        "sha256": "1fa2987bd57574f3d54d4af90d7fc53f7883fdc08b94dde6384014b0f316c372",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "comparison_to_s328": "MATCH",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/modules/graphview/tags_ui.go",
+      "operation": "modify",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": 7728,
+        "device": 97,
+        "inode": 537484,
+        "kind": "file",
+        "mode": "0o644",
+        "mtime_ns": 1795087334000000000,
+        "sha256": "5f0737ebeb076729738dd5c24064e46fdb789b850ac1614b8830403626ead771"
+      },
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 7728,
+        "sha256": "5f0737ebeb076729738dd5c24064e46fdb789b850ac1614b8830403626ead771",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "comparison_to_s328": "MATCH",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/formats/mindmap/tags_reorder_test.go",
+      "operation": "create-only",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": null,
+        "kind": "absent",
+        "sha256": null
+      },
+      "current_live": {
+        "state": "ABSENT",
+        "bytes": null,
+        "sha256": null,
+        "mode": null,
+        "nlink": null,
+        "kind": "absent"
+      },
+      "comparison_to_s328": "MATCH_ABSENT",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/modules/graphview/tags_reorder_test.go",
+      "operation": "create-only",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": null,
+        "kind": "absent",
+        "sha256": null
+      },
+      "current_live": {
+        "state": "ABSENT",
+        "bytes": null,
+        "sha256": null,
+        "mode": null,
+        "nlink": null,
+        "kind": "absent"
+      },
+      "comparison_to_s328": "MATCH_ABSENT",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/modules/graphview/tags_reorder_ui_test.go",
+      "operation": "create-only",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": null,
+        "kind": "absent",
+        "sha256": null
+      },
+      "current_live": {
+        "state": "ABSENT",
+        "bytes": null,
+        "sha256": null,
+        "mode": null,
+        "nlink": null,
+        "kind": "absent"
+      },
+      "comparison_to_s328": "MATCH_ABSENT",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/app/mindmap_tags_reorder_test.go",
+      "operation": "create-only",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": null,
+        "kind": "absent",
+        "sha256": null
+      },
+      "current_live": {
+        "state": "ABSENT",
+        "bytes": null,
+        "sha256": null,
+        "mode": null,
+        "nlink": null,
+        "kind": "absent"
+      },
+      "comparison_to_s328": "MATCH_ABSENT",
+      "a9_same_file_overlap": false
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-preview/tags_reorder_test.go",
+      "operation": "create-only",
+      "purpose": null,
+      "s328_observed": {
+        "bytes": null,
+        "kind": "absent",
+        "sha256": null
+      },
+      "current_live": {
+        "state": "ABSENT",
+        "bytes": null,
+        "sha256": null,
+        "mode": null,
+        "nlink": null,
+        "kind": "absent"
+      },
+      "comparison_to_s328": "MATCH_ABSENT",
+      "a9_same_file_overlap": false
+    }
+  ],
+  "a9_s445_12_postimages": [
+    {
+      "path": "native/app/assets.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 56152,
+        "sha256": "dda619351ab73c832e38db978004d3e319677a7a98b89fde6a9bcfc0a8a0648c",
+        "mode": "0o660",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/app/reference.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 11656,
+        "sha256": "369c3cbf8fbeeb66b260ab07e83705908f367e853fd3310622e20662a345c519",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "read-only A9 dependency"
+    },
+    {
+      "path": "native/app/markdown_image_reference_app_test.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 108047,
+        "sha256": "b58271d46a714ecf35afdd0cb76c1bfe72267baab41787e4435af9e52b109e38",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/modules/markdownview/source_mutation_readiness.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 596,
+        "sha256": "e58126e75211e9f78dbaff14c25cd6ae26009a8641fd825125014e164d61e586",
+        "mode": "0o660",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/modules/markdownview/image_reference_controlled.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 444,
+        "sha256": "42fa855cc7a7737d38ed01d73f41aaa58c366fca16fa55065fff7ad7ff3fbaa5",
+        "mode": "0o660",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/ui/editor/contract.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 13981,
+        "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "read-only A9 dependency"
+    },
+    {
+      "path": "native/formats/markdown/image.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 31147,
+        "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/formats/markdown/image_test.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 34735,
+        "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/modules/markdownview/image_reference.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 6112,
+        "sha256": "9f44f9169865a3ee8ca949d166444d7ea27c09120ad53229407fef5b1d585a33",
+        "mode": "0o660",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/modules/markdownview/image_reference_test.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 42132,
+        "sha256": "5ff2cdcde65af95c8efdfa0da01a7846ef1f8f446bc739cae4279aff239a0f8b",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/formats/markdown/export.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 42871,
+        "sha256": "f12d02a717dbb2f83df09f6e06f7c40fc97922a7fb9c8c6d18f311423ca7baa2",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    },
+    {
+      "path": "native/formats/markdown/export_bytes_test.go",
+      "current_live": {
+        "state": "PRESENT",
+        "bytes": 46008,
+        "sha256": "479a38345ada26236f917b0c24daae48b9dd6f5899aa294ebfd1c002ea4506b5",
+        "mode": "0o644",
+        "nlink": 1,
+        "kind": "regular"
+      },
+      "matches_s445_freeze_pin": true,
+      "direct_a10_file_overlap": false,
+      "relationship": "separate A9 scope; no same-file dependency"
+    }
+  ],
+  "summary": {
+    "a10_targets": 8,
+    "a10_modify_targets": 3,
+    "a10_create_only_targets": 5,
+    "a10_matches_s328": 8,
+    "a9_postimages": 12,
+    "a9_postimages_matching_s445": 12,
+    "same_file_overlap_count": 0
+  }
+}

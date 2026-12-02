@@ -1,0 +1,15 @@
+{
+  "label": "after-final-child-wait",
+  "time": "2026-11-29T07:50:09.697219+00:00",
+  "monotonic": 4884.823934245,
+  "elapsed_seconds": 2.7495585870001378,
+  "files_checked": 1540,
+  "directories_checked": 137,
+  "drift": [],
+  "membership_drift": [],
+  "actual_files_sha256": "e0b5818368e5a870f5153efdf7d79729e46fb5d770989272eeb209c3419d997d",
+  "actual_directory_membership_sha256": "374242cf419857edddfee753a4c293c00d4266633b6154567a7539c98d8bb07b",
+  "manifest_pin_match": true,
+  "plan_pin_match": true,
+  "ok": true
+}

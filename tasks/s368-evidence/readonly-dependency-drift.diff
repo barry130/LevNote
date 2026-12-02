@@ -1,0 +1,10 @@
+--- design/candidate/workbench_chrome.go
++++ live/workbench_chrome.go
+@@ -138,7 +138,6 @@
+ 		}
+ 		if workbenchActivity(c, "activity-search", "查找", workbenchSearchIcon, a.ShowFind && !a.ShowPlugins, !a.Current().textCapable()) {
+ 			if a.ShowPlugins {
+-				a.ShowPlugins = false
+ 				a.openFind()
+ 			} else {
+ 				a.toggleFind()

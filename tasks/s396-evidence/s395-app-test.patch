@@ -1,0 +1,87 @@
+--- tasks/s395-evidence/source_language_rename_tab_a15_test.go.before
++++ native/app/source_language_rename_tab_a15_test.go
+@@ -138,8 +138,19 @@
+ 		if !ok || confirm.Disabled != (outcome != "ready") { t.Fatal("confirmation disabled policy changed", confirm) }
+ 		if outcome == "ready" { a15Tab(t, a, tab, tester, 0, "确认重命名") }
+ 		a15Tab(t, a, tab, tester, 0, "取消重命名")
++		// R39 Q2: this fixed seven-station segment has exactly six edges
++		// in each direction. Every dispatch checks its immediate successor.
++		a15Focus(t, tester, "取消重命名")
+ 		a15Tab(t, a, tab, tester, 0, "<preview-list>")
++		a15Tab(t, a, tab, tester, 0, "折叠当前块")
++		a15Tab(t, a, tab, tester, 0, "展开当前块")
++		a15Tab(t, a, tab, tester, 0, "展开全部")
++		a15Tab(t, a, tab, tester, 0, "重新分析折叠")
+ 		a15Tab(t, a, tab, tester, 0, "文档编辑区")
++		a15Tab(t, a, tab, tester, ui.Shift, "重新分析折叠")
++		a15Tab(t, a, tab, tester, ui.Shift, "展开全部")
++		a15Tab(t, a, tab, tester, ui.Shift, "展开当前块")
++		a15Tab(t, a, tab, tester, ui.Shift, "折叠当前块")
+ 		a15Tab(t, a, tab, tester, ui.Shift, "<preview-list>")
+ 		a15Tab(t, a, tab, tester, ui.Shift, "取消重命名")
+ 		if outcome == "ready" { a15Tab(t, a, tab, tester, ui.Shift, "确认重命名") }
+@@ -212,10 +223,47 @@
+ func TestA15TabfixForeignInputsBlockTraversal(t *testing.T) {
+ 	for _, kind := range []string{"source-preedit", "source-retained", "name-group", "find", "goto"} {
+ 		t.Log("scenario", kind)
+-		a, tab, _, _, tester := a15RenameFixture(t); d := a.sourceLanguage.rename
++		a, tab, q, path, tester := a15RenameFixture(t); d := a.sourceLanguage.rename
+ 		var cleanup func()
++		var retired func()
+ 		switch kind {
+-		case "source-preedit": tab.Editor.SetMarkedText(nil, "拼", ui.TextInputRange{}); cleanup = func() { tab.Editor.HandleInput(ui.InputEvent{Kind:ui.InputKeyDown, Key:ui.KeyEscape}) }
++		case "source-preedit":
++			original := languageState(tab)
++			target, field, nameBuffer := d.original.target, d.field, d.buffer
++			presentation := a.sourceLanguage.presentation
++			started, release := languageHold(t, a)
++			release() // Observe actual analyzer starts without holding a worker.
++			tab.Editor.SetMarkedText(nil, "拼", ui.TextInputRange{})
++			changes := 0
++			old := tab.Editor.OnChange
++			tab.Editor.OnChange = func() { changes++; if old != nil { old() } }
++			cleanup = func() {
++				tab.Editor.HandleInput(ui.InputEvent{Kind:ui.InputKeyDown, Key:ui.KeyEscape})
++				if tab.Editor.InputActionError() != nil || tab.Editor.CheckSourceTarget(target, true) == nil {
++					t.Fatal("source preedit cleanup did not clear input and invalidate the old target")
++				}
++			}
++			retired = func() {
++				if a.sourceLanguage.rename != nil || a.sourceLanguage.owner != nil || a.sourceLanguage.visible || a.sourceLanguagePresentationCurrent() || a.sourceLanguage.presentation != presentation+1 || d.original != nil || d.field != nil || d.buffer != nil || field.TabNavigation != nil || field.OnChange != nil || field.OnError != nil {
++					t.Fatal("old rename target, field or presentation survived source preedit cleanup")
++				}
++				if _, ok := tester.Access("本文件符号新名称"); ok { t.Fatal("retired name node remains accessible") }
++				if a.Message != "重命名原目标已变化；请重新打开重命名" { t.Fatal("missing exact reopen message", a.Message) }
++				after := languageState(tab)
++				// Escape rolls provisional text back; its monotonic revision and
++				// selection generations must not be mistaken for a rename commit.
++				if after.version == original.version || after.selectionGeneration == original.selectionGeneration || changes != 1 {
++					t.Fatal("expected exactly one source rollback notification, without target resurrection", changes)
++				}
++				after.version, after.selectionGeneration = original.version, original.selectionGeneration
++				if !reflect.DeepEqual(after, original) || string(mustReadFile(t, path)) != renameLifecycleSource {
++					t.Fatal("source preedit cleanup committed a rename or changed source state/disk")
++				}
++				if nameBuffer.String() != "next" || len(started) != 0 || q.maximum.Load() != 0 || q.outstanding.Load() != 0 || a.sourceLanguage.task != nil || a.sourceLanguage.pending != nil || a.sourceLanguage.action != nil {
++					t.Fatal("cleanup edited the old name, started analysis or replayed an old action")
++				}
++				t.Log("source-preedit retired: old target stale; panel/name absent; exact reopen message; source rollback=1, rename commits=0, analyzer starts=0, queued actions=0")
++			}
+ 		case "source-retained":
+ 			b := tab.Doc.Buffer
+ 			// Budget refusal on the original source, without replacing its owner.
+@@ -235,6 +283,14 @@
+ 			if d.buffer.String() != value || d.buffer.History() != history || d.buffer.ChangeStamp() != stamp || a.sourceRenameInputError() == nil || !strings.Contains(a.sourceLanguage.message, want.Error()) { t.Fatal("foreign input changed or original error not visible") }
+ 		}
+ 		cleanup(); tester.Frame()
++		if kind == "source-preedit" {
++			retired()
++			request, activation := a.sourceLanguage.request, a.sourceLanguage.activation
++			tester.Frame() // A settled follow-up frame must not replay either old key.
++			retired()
++			if a.sourceLanguage.request != request || a.sourceLanguage.activation != activation { t.Fatal("old action replayed after retirement") }
++			continue // Further navigation requires a separate explicit OPEN.
++		}
+ 		a15Focus(t, tester, "本文件符号新名称") // no replay after recovery
+ 	}
+ }

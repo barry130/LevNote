@@ -1,0 +1,32 @@
+[
+  {
+    "path": "tasks/s429-result.md",
+    "bytes": 64197,
+    "sha256": "07e22ac1ad93638b45f90ec15360caa428133817783afee491107d1d8637eb65"
+  },
+  {
+    "path": "tasks/s429-evidence/full.diff",
+    "bytes": 49194,
+    "sha256": "894955d5f9304e56e576283c30bab4b51171e98dedaf965860b23f39bfdda993"
+  },
+  {
+    "path": "tasks/s429-evidence/from-s421b.diff",
+    "bytes": 134756,
+    "sha256": "3e499463d971f81d581110c0d8832b9d49c96b9cecc70f322be70bcf5dcb342f"
+  },
+  {
+    "path": "tasks/s429-evidence/before-manifest.json",
+    "bytes": 832,
+    "sha256": "55dcf0b2d73a2c554bc9a88ffa75df8b0f3f6e83ae1fa9c8752cffb82e09d1a4"
+  },
+  {
+    "path": "tasks/s429-evidence/after-manifest.json",
+    "bytes": 942,
+    "sha256": "5a8503d775e81624c5a3f6ccbce6a53810da301ab30c9ddbc917bc0e8440c204"
+  },
+  {
+    "path": "tasks/s429-evidence/static-checks.json",
+    "bytes": 5577,
+    "sha256": "6916d7a038a5505f2c3b85370ef20fd0605c5f0e7446273cab6c18ff8d66ffca"
+  }
+]

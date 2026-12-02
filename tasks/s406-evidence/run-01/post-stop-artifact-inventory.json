@@ -1,0 +1,186 @@
+{
+  "time": "2026-11-29T08:19:08.487640+00:00",
+  "scope": "after lock release; includes closed launcher streams, held-lock seal, post-stop audit and report; not a held-lock seal; excludes this inventory itself",
+  "files": [
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.command.json",
+      "bytes": 2009,
+      "sha256": "faaabadf031440029eb173176f460fa794f281c81470c21a92df945c8100ad26"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.inputs-before.json",
+      "bytes": 644,
+      "sha256": "cc08d410922a4d75fae5be56350449d4ae6513e35457bffe24bc754a747fb1b9"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.jsonl",
+      "bytes": 58516,
+      "sha256": "2607d21c3697324bcfad79e640da294b9f4706f24517e160bf0a4717abb3e37d"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.launch.json",
+      "bytes": 1290,
+      "sha256": "4bd91285551f126c795e4105917b3bce90f1579d28ad78c9f450deca837393b8"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.receipt.json",
+      "bytes": 516,
+      "sha256": "b0e7afcc6097ebfe037c8ab7efd4ec2e332c537f2a3aada6eaff4a8289c75dfe"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.results.json",
+      "bytes": 10173,
+      "sha256": "0105f4fe1691b936eba95fc3d4aa4a3a5f21445ca36dd64e4808614a8adb5d84"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.selection-check.json",
+      "bytes": 5568,
+      "sha256": "1c41b7a223aa93a458d403f275633db2d24c6a8b5ab240b33286bb53a86fecad"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/01-full-twenty-two.stdout.raw",
+      "bytes": 58516,
+      "sha256": "2607d21c3697324bcfad79e640da294b9f4706f24517e160bf0a4717abb3e37d"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/02-app-related-t02-color.not-run.json",
+      "bytes": 37079,
+      "sha256": "01322b3ef708659e32cadcc73c0954f7ce9b71a0194942494923e7a8ad587bfc"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/03-editor-existing.not-run.json",
+      "bytes": 118773,
+      "sha256": "28dd4668049bde43a8e7afdbe08a1d4e410376223412a0626e1718c55afa8321"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/descendant-waits.json",
+      "bytes": 104,
+      "sha256": "d565a2b9cca2736eabc419965485869f404e9223fadac518d3f8cf385ff9ca10"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/evidence-seal.json",
+      "bytes": 5173,
+      "sha256": "049d929ea1bc71708c4343adf71ea24ce8a25d68b45fb091681677dc6adf6432"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/execution-result.json",
+      "bytes": 260193,
+      "sha256": "47cd859ec425bdcb65e104949596957508e387c63d10290f84e8324cd9f18756"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/final-full-guard.json",
+      "bytes": 530193,
+      "sha256": "3ccc6c8e6058eefac309e8908eaa236f9f77176f675d80de89f35ea9275b7bd6"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/initial-full-recheck.json",
+      "bytes": 529939,
+      "sha256": "d89cb71a78ee35cac5339296860c5192aa9ecd50a5345d9338bc1561a5970bfa"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/input-monitor.jsonl",
+      "bytes": 10658,
+      "sha256": "7bcf336bc23017a09ece81ac9a6dc2e26b5336946583326405cc9f103def6dca"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/launcher-command.json",
+      "bytes": 316,
+      "sha256": "5bddf57007276d04ad078e24db551862fcd5a38e16a4187948de4890ef949298"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/launcher-exit-wait.json",
+      "bytes": 273,
+      "sha256": "2694af69df8f510b4a5e873f7743156a0f5d1b0cf15b7b14b395e7e1f6304a24"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/lock-acquired.json",
+      "bytes": 366,
+      "sha256": "983e4399048886f442c379ca08d26faf1dc63ef37895c476d91752a4c6d6b197"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/lock-probes.jsonl",
+      "bytes": 40431,
+      "sha256": "c770b07f8b6158d29d05c85de173a6aea92e5ed80570295de36789254104fe63"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/monitor-started.json",
+      "bytes": 181,
+      "sha256": "2d8e7a277043389481de12c44b45073ce9b07196db9daef52ea9eb2d42c6f85d"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/monitor-waits.json",
+      "bytes": 131,
+      "sha256": "8247c18315736b7605e50c735f470ad5a6055229d38451df86ee7d8d9d02e8aa"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/post-monitor-final-guard.json",
+      "bytes": 643,
+      "sha256": "75276a9b2aa9e115e4c7a48d2ec5220f7dad68aaa9a99821a6276878d1183a02"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/post-monitor-final-proc.json",
+      "bytes": 364169,
+      "sha256": "c98a7fb84e90aac1a9d90787a13b5754681aa151a479411dd21be9e08e5912be"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/post-stop-evidence-audit.json",
+      "bytes": 165203,
+      "sha256": "b2c6c013bfe8a77c5f2b936d01682b784dbb0b28c33cc3faa4257647a1a0d469"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/post-stop-independent-readback.json",
+      "bytes": 312,
+      "sha256": "16fc79c90381d7a668c3e3eacd8bf3d5d531736b767c0ff90bd3290786fcb76c"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/proc-baseline.json",
+      "bytes": 364149,
+      "sha256": "bf6b69551fc24158c64a912ef6e29fa1f982754201f731e625d3f5cba1413b57"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/proc-final.json",
+      "bytes": 366721,
+      "sha256": "d4c82a6bcc257d9cee0246cc303b1e688a5623f0b9c6ea33222c53c048c885ce"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/proc-monitor.jsonl",
+      "bytes": 28637666,
+      "sha256": "798f3c58786530257d1a7521fc7f33f79223c0e693a8c1cd855d5ed2b97e86d8"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/s407-supervisor.py",
+      "bytes": 24224,
+      "sha256": "50ec4eee826420df9ab788edf24108fd0781e5a10d42589fc5c99f3e7251b2d7"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/startup-full-guard.json",
+      "bytes": 530182,
+      "sha256": "16110eebc5231eff20d1568e1b9016440a8b8778f29acb2c2af3d37f9b8df73a"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/startup-pin-and-exclusion-check.json",
+      "bytes": 10656,
+      "sha256": "d70fdf01d7c0a3478dd768d26ec77ab31d457acaa69b753625230730a9cd9e25"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/supervisor.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s406-evidence/run-01/supervisor.stdout.raw",
+      "bytes": 215,
+      "sha256": "e0e823b70151b6c51fcb852883ff61e6ba0670203dbe47d28feb5d912395ca04"
+    },
+    {
+      "path": "tasks/s407-result.md",
+      "bytes": 12058,
+      "sha256": "3be4b2f57b15264c32750ab97cbf6c0c0e51c7e4c9b88c0361f6e6d592c25c5e"
+    }
+  ]
+}

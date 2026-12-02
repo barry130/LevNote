@@ -1,0 +1,180 @@
+{
+  "time": "2026-11-29T06:05:33.025598+00:00",
+  "processes": [],
+  "scan_count": 42,
+  "seen": [
+    {
+      "pid": 37085,
+      "ppid": 37000,
+      "pgrp": 37085,
+      "local_pgrp": 73,
+      "nspgid": [
+        37085,
+        73
+      ],
+      "nspid": [
+        37085,
+        73
+      ],
+      "comm": "bash",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-timeout=300s",
+        "-shuffle=off",
+        "./ui/editor/",
+        "./app/",
+        "-run",
+        "^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+      ]
+    },
+    {
+      "pid": 37085,
+      "ppid": 37000,
+      "pgrp": 37085,
+      "local_pgrp": 73,
+      "nspgid": [
+        37085,
+        73
+      ],
+      "nspid": [
+        37085,
+        73
+      ],
+      "comm": "go",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-timeout=300s",
+        "-shuffle=off",
+        "./ui/editor/",
+        "./app/",
+        "-run",
+        "^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+      ]
+    },
+    {
+      "pid": 37126,
+      "ppid": 37085,
+      "pgrp": 37085,
+      "local_pgrp": 73,
+      "nspgid": [
+        37085,
+        73
+      ],
+      "nspid": [
+        37126,
+        114
+      ],
+      "comm": "link",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/pkg/tool/linux_amd64/link",
+        "-o",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build808379376/b192/editor.test",
+        "-importcfg",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build808379376/b192/importcfg.link",
+        "-s",
+        "-w",
+        "-buildmode=exe",
+        "-buildid=PXwkPrECIFpzjFBQNRz7/ksgL09nCPS9FXA8DfWPy/LebmxvKgZ7Ptp4cdw3NG/PXwkPrECIFpzjFBQNRz7",
+        "-X",
+        "testing.testBinary=1",
+        "-extld=gcc",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/build/3d/3d7025da2e8dc6f6421e50cacb4cc5a38d9c29bb357b31004aa68a8d5499c700-d"
+      ]
+    },
+    {
+      "pid": 37138,
+      "ppid": 37085,
+      "pgrp": 37085,
+      "local_pgrp": 73,
+      "nspgid": [
+        37085,
+        73
+      ],
+      "nspid": [
+        37138,
+        126
+      ],
+      "comm": "editor.test",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build808379376/b192/editor.test",
+        "-test.paniconexit0",
+        "-test.v=test2json",
+        "-test.parallel=1",
+        "-test.count=1",
+        "-test.timeout=5m0s",
+        "-test.shuffle=off",
+        "-test.run=^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+      ]
+    },
+    {
+      "pid": 37199,
+      "ppid": 37085,
+      "pgrp": 37085,
+      "local_pgrp": 73,
+      "nspgid": [
+        37085,
+        73
+      ],
+      "nspid": [
+        37199,
+        134
+      ],
+      "comm": "link",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/pkg/tool/linux_amd64/link",
+        "-o",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build808379376/b205/app.test",
+        "-importcfg",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build808379376/b205/importcfg.link",
+        "-s",
+        "-w",
+        "-buildmode=exe",
+        "-buildid=C_QBDarHBTSbSUn-amVh/LENyyJdM5nABHizEsWU6/c5nsR7HAuvSP2gOmkUSY/C_QBDarHBTSbSUn-amVh",
+        "-X",
+        "testing.testBinary=1",
+        "-extld=gcc",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/build/48/48843db90e287ea26597d810dc534a12ab81a09888cd9def5dc07c5538e037ad-d"
+      ]
+    },
+    {
+      "pid": 37208,
+      "ppid": 37085,
+      "pgrp": 37085,
+      "local_pgrp": 73,
+      "nspgid": [
+        37085,
+        73
+      ],
+      "nspid": [
+        37208,
+        139
+      ],
+      "comm": "app.test",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build808379376/b205/app.test",
+        "-test.paniconexit0",
+        "-test.v=test2json",
+        "-test.parallel=1",
+        "-test.count=1",
+        "-test.timeout=5m0s",
+        "-test.shuffle=off",
+        "-test.run=^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+      ]
+    }
+  ]
+}

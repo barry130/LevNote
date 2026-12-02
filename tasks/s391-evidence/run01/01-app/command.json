@@ -1,0 +1,12 @@
+{
+  "created": "2026-11-29T06:36:57.338708+00:00",
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "build",
+    "./app/"
+  ],
+  "ordinal": 1,
+  "scope": "./app/"
+}

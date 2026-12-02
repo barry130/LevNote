@@ -1,0 +1,52 @@
+{
+  "wait_events": [
+    {
+      "time": "2026-11-29T06:25:07.059076+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:09.059285+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:11.059497+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:13.059709+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:15.059917+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:17.060067+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:19.060280+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:21.060488+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    },
+    {
+      "time": "2026-11-29T06:25:23.060695+00:00",
+      "kind": "flock-busy",
+      "wait_seconds": 2
+    }
+  ],
+  "total_wait_seconds": 18,
+  "flock_busy_observations": 9,
+  "process_conflict_observations": 0
+}

@@ -1,0 +1,529 @@
+{
+  "native/modules/graphview/drawio_alignment_test.go": {
+    "current": {
+      "bytes": 14128,
+      "sha256": "8adba5072f516bb630c93fefeba47cc1544c6de1f87adfcf9316f9575f1e38d5",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 14128,
+      "sha256": "8adba5072f516bb630c93fefeba47cc1544c6de1f87adfcf9316f9575f1e38d5",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_clone_correction20261117_test.go": {
+    "current": {
+      "bytes": 8178,
+      "sha256": "9d3762d9dea070d6df1cd7618463f9e1e35491fa8ccc1fb465633f0f78f0a645",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 8178,
+      "sha256": "9d3762d9dea070d6df1cd7618463f9e1e35491fa8ccc1fb465633f0f78f0a645",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_clone_history_test.go": {
+    "current": {
+      "bytes": 9453,
+      "sha256": "6d10279a32143b822ac0465c715e01c47e7ff095d8cccf770be165670ddf6d73",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 9453,
+      "sha256": "6d10279a32143b822ac0465c715e01c47e7ff095d8cccf770be165670ddf6d73",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_delete_field_test.go": {
+    "current": {
+      "bytes": 5320,
+      "sha256": "8fd4edd407e94cf501c47f2317c02a9d7dc112e0f4b6d6673734ad08b6bc2a36",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 5320,
+      "sha256": "8fd4edd407e94cf501c47f2317c02a9d7dc112e0f4b6d6673734ad08b6bc2a36",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_delete_test.go": {
+    "current": {
+      "bytes": 15445,
+      "sha256": "57ae1fb006fc66b6ae77173ea60f74667a55f8897386524ffec239de3dc13a2f",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 15445,
+      "sha256": "57ae1fb006fc66b6ae77173ea60f74667a55f8897386524ffec239de3dc13a2f",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_gesture_test.go": {
+    "current": {
+      "bytes": 12070,
+      "sha256": "bd16fa6e28b226506984dd9de05452ccf2426d67a428d0aedca610452222a4e4",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 12070,
+      "sha256": "bd16fa6e28b226506984dd9de05452ccf2426d67a428d0aedca610452222a4e4",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_multi_clone_test.go": {
+    "current": {
+      "bytes": 11665,
+      "sha256": "7123f997f7dd2776213fde48faed9468254ccccd888ae0c50bbd468675adee10",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 11665,
+      "sha256": "7123f997f7dd2776213fde48faed9468254ccccd888ae0c50bbd468675adee10",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_multi_delete_test.go": {
+    "current": {
+      "bytes": 3446,
+      "sha256": "3c41ba29622615ed115627756cd15474812d9f26b8091fceff8808ed5dc529f2",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 3446,
+      "sha256": "3c41ba29622615ed115627756cd15474812d9f26b8091fceff8808ed5dc529f2",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/drawio_redo_release_test.go": {
+    "current": {
+      "bytes": 8151,
+      "sha256": "c4db22dec9cc7b617e769be551107350b80ca0494271aaeb0cfd84bcb8ac8f18",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 8151,
+      "sha256": "c4db22dec9cc7b617e769be551107350b80ca0494271aaeb0cfd84bcb8ac8f18",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/export_request_test.go": {
+    "current": {
+      "bytes": 11060,
+      "sha256": "3acb6e4ba117bcbfa52d579072d45940eea913849b0d1fbfde8962d409f699d7",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 11060,
+      "sha256": "3acb6e4ba117bcbfa52d579072d45940eea913849b0d1fbfde8962d409f699d7",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/export_safety_test.go": {
+    "current": {
+      "bytes": 7677,
+      "sha256": "e4521a0bf41f22f8bf86e5b7284d3e0fbbeebe5a0fe45ab210a6e4b622074ae0",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 7677,
+      "sha256": "e4521a0bf41f22f8bf86e5b7284d3e0fbbeebe5a0fe45ab210a6e4b622074ae0",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/field_search_test.go": {
+    "current": {
+      "bytes": 36624,
+      "sha256": "bc975b388058cc28cd54c5bc460916f25f11836d579b8dea862e17ba22aad41e",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 36624,
+      "sha256": "bc975b388058cc28cd54c5bc460916f25f11836d579b8dea862e17ba22aad41e",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/field_search_ui_test.go": {
+    "current": {
+      "bytes": 27590,
+      "sha256": "3fe1fc91376deeef2187fcd48fa3307d9ffe2131359bb04e1cecf1ece2cfbc17",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 27590,
+      "sha256": "3fe1fc91376deeef2187fcd48fa3307d9ffe2131359bb04e1cecf1ece2cfbc17",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/fields_test.go": {
+    "current": {
+      "bytes": 21078,
+      "sha256": "03f1f42a6ba1dab97c635e62c1c15ab4b797dbbf50ee16ce4658a209236ccc7f",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 21078,
+      "sha256": "03f1f42a6ba1dab97c635e62c1c15ab4b797dbbf50ee16ce4658a209236ccc7f",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/graphview_test.go": {
+    "current": {
+      "bytes": 9960,
+      "sha256": "040068914b122c2a0a36b56ea6c045fe1bb7006d16620fe8cc89498cde35e632",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 9960,
+      "sha256": "040068914b122c2a0a36b56ea6c045fe1bb7006d16620fe8cc89498cde35e632",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/growth_test.go": {
+    "current": {
+      "bytes": 1903,
+      "sha256": "0f14de124eb3108fc07f5913a29a9512eae892dd9ddc7bc6fbc53bd4ab594119",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 1903,
+      "sha256": "0f14de124eb3108fc07f5913a29a9512eae892dd9ddc7bc6fbc53bd4ab594119",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/markers_test.go": {
+    "current": {
+      "bytes": 27006,
+      "sha256": "558b02fb50ed6b89e41bdc9e480570a5a1d93096b4404950eaa15bd08267d5c2",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 27006,
+      "sha256": "558b02fb50ed6b89e41bdc9e480570a5a1d93096b4404950eaa15bd08267d5c2",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/mindmap_presentation_test.go": {
+    "current": {
+      "bytes": 2783,
+      "sha256": "19b06b5f7d614503a3a2252ddc0fd3c2bf3f3d0cb8a410361cdb12e555a2ee31",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 2783,
+      "sha256": "19b06b5f7d614503a3a2252ddc0fd3c2bf3f3d0cb8a410361cdb12e555a2ee31",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/outline_test.go": {
+    "current": {
+      "bytes": 12076,
+      "sha256": "3a2643e7593a958d96a9aa84ee722ac031b1063573f65ec45d6c8204044837b8",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 12076,
+      "sha256": "3a2643e7593a958d96a9aa84ee722ac031b1063573f65ec45d6c8204044837b8",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/preview_limit_test.go": {
+    "current": {
+      "bytes": 8137,
+      "sha256": "2215f00c857f3015d8ca0496772434e2931a72f9ef607276a5f1065821f9883a",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 8137,
+      "sha256": "2215f00c857f3015d8ca0496772434e2931a72f9ef607276a5f1065821f9883a",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/recovery_button_controls_test.go": {
+    "current": {
+      "bytes": 11585,
+      "sha256": "968d291ae20e9d6521416e75620632bc3a815974bb2579b0aa00d62ed16469d9",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 11585,
+      "sha256": "968d291ae20e9d6521416e75620632bc3a815974bb2579b0aa00d62ed16469d9",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/recovery_button_owner_test.go": {
+    "current": {
+      "bytes": 7033,
+      "sha256": "3d9255be70f295ae82d8a35e6e44b549473d1315038f6c4ff522eb0e47803b60",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 7033,
+      "sha256": "3d9255be70f295ae82d8a35e6e44b549473d1315038f6c4ff522eb0e47803b60",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/recovery_identity_test.go": {
+    "current": {
+      "bytes": 50482,
+      "sha256": "6273d7e4a315fd37b27758f7bec742d0a5bd9592c58faeb6eb4d4f5956e1b14d",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 50482,
+      "sha256": "6273d7e4a315fd37b27758f7bec742d0a5bd9592c58faeb6eb4d4f5956e1b14d",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/resources_test.go": {
+    "current": {
+      "bytes": 9376,
+      "sha256": "babf6b7b1e75e9519502b923bc6cb5916111fef17de2e60915d525bfcf3930e2",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 9376,
+      "sha256": "babf6b7b1e75e9519502b923bc6cb5916111fef17de2e60915d525bfcf3930e2",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/safety_test.go": {
+    "current": {
+      "bytes": 16050,
+      "sha256": "67e8d4dfe0145de1f5fce0b4845aed771561b3a0cd010cdbc25781674515f3e7",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 16050,
+      "sha256": "67e8d4dfe0145de1f5fce0b4845aed771561b3a0cd010cdbc25781674515f3e7",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/scene_colors_test.go": {
+    "current": {
+      "bytes": 4634,
+      "sha256": "2634aee81fa70f7b9ac1dcfbbd7a7092bb79eb9d67125034ec240c264a530309",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 4634,
+      "sha256": "2634aee81fa70f7b9ac1dcfbbd7a7092bb79eb9d67125034ec240c264a530309",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/scene_preview_test.go": {
+    "current": {
+      "bytes": 8963,
+      "sha256": "b0e575ba3f5bcf7132d41c4cd11f7bb55fb70956f2fe05e5182797906b123416",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 8963,
+      "sha256": "b0e575ba3f5bcf7132d41c4cd11f7bb55fb70956f2fe05e5182797906b123416",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/scene_refresh_test.go": {
+    "current": {
+      "bytes": 9504,
+      "sha256": "53e5ed54efa00dc76ab5d3e4ab6f1677370210954f36860849608f1476920c3e",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 9504,
+      "sha256": "53e5ed54efa00dc76ab5d3e4ab6f1677370210954f36860849608f1476920c3e",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/styles_test.go": {
+    "current": {
+      "bytes": 16474,
+      "sha256": "35414b2f109d1e0a35bb07cd5de7280efdf47102a8f14eb218494dd3aa27bef0",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 16474,
+      "sha256": "35414b2f109d1e0a35bb07cd5de7280efdf47102a8f14eb218494dd3aa27bef0",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/tags_test.go": {
+    "current": {
+      "bytes": 36848,
+      "sha256": "86205bd97a185b6844e9391dfbc146bf4cc6dfe20d9622b4969a18943c35d5b7",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 36848,
+      "sha256": "86205bd97a185b6844e9391dfbc146bf4cc6dfe20d9622b4969a18943c35d5b7",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  },
+  "native/modules/graphview/warning_input_20261121_test.go": {
+    "current": {
+      "bytes": 17609,
+      "sha256": "14a4a748a67dfd512a1d0f68f542b4bf8338417ab02caf2f779a32c0a1d80376",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "candidate": {
+      "bytes": 17609,
+      "sha256": "14a4a748a67dfd512a1d0f68f542b4bf8338417ab02caf2f779a32c0a1d80376",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "sameBytes": true
+  }
+}

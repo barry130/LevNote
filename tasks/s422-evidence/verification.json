@@ -1,0 +1,44 @@
+{
+  "target": "native/app/source_language_rename_tab_a15_test.go",
+  "before": {
+    "bytes": 25304,
+    "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+    "lines": 420
+  },
+  "after": {
+    "bytes": 25529,
+    "sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+    "lines": 425
+  },
+  "exact_change": {
+    "added_lines": 5,
+    "removed_lines": 0,
+    "removed_insertion_reproduces_before": true,
+    "other_tests_byte_identical": true,
+    "new_lines_trailing_whitespace": false
+  },
+  "inventory": {
+    "count_before": 10255,
+    "count_after": 10255,
+    "unchanged": 10254,
+    "changed": [
+      "native/app/source_language_rename_tab_a15_test.go"
+    ],
+    "added": [],
+    "removed": [],
+    "scope": "git tracked + untracked nonignored paths; excludes this task new evidence/report; ignored paths and .git not included"
+  },
+  "preexisting_git_status_preserved": true,
+  "diff_check": {
+    "command": "git diff --no-index --check <before> <after>",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "interpretation": "no-index reports the existing file difference with exit 1; no whitespace diagnostics; added lines separately checked for trailing whitespace"
+  },
+  "go_executed": false,
+  "gofmt_executed": false,
+  "reviewer": "X134",
+  "review_status": "PENDING_SOURCE_REVIEW",
+  "goals_report_fallback": "goals lies outside permitted writable roots; report goes to tasks/s422-result.md"
+}

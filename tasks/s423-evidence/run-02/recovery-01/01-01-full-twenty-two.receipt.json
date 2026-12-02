@@ -1,0 +1,181 @@
+{
+  "stage": "01-full-twenty-two",
+  "counts": {
+    "PASS": 22,
+    "FAIL": 0,
+    "SKIP": 0,
+    "NOT_RUN": 0
+  },
+  "identities": [
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+      "run_count": 1,
+      "terminal_count": 1,
+      "status": "PASS"
+    }
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wait_complete": true,
+  "stage_pass": true,
+  "unauthorized_skips": [],
+  "incomplete": [],
+  "unexpected": [],
+  "S374_runs": [],
+  "S374_terminals": [],
+  "invalid_jsonl": [],
+  "started_utc": "2026-11-29T12:58:41.241608+00:00",
+  "completed_utc": "2026-11-29T12:59:14.770403+00:00",
+  "duration_seconds": 33.517630017,
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-parallel",
+    "1",
+    "-count=1",
+    "-timeout=300s",
+    "-shuffle=off",
+    "-failfast",
+    "./ui/editor/",
+    "./app/",
+    "-run",
+    "^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+  ],
+  "jsonl": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.jsonl",
+  "jsonl_sha256": "8b6409bd7238ea1b11a437de046218694ceeb846d1bdedcca838d4446c8f62f1",
+  "stdout_raw": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.stdout.raw",
+  "stdout_sha256": "8b6409bd7238ea1b11a437de046218694ceeb846d1bdedcca838d4446c8f62f1",
+  "stderr_raw": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.stderr.raw",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "capture_errors": []
+}

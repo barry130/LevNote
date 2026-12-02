@@ -1,0 +1,451 @@
+{
+  "time": "2026-11-29T05:50:59.969869+00:00",
+  "targets": [
+    "native/formats/drawio/parse.go",
+    "native/formats/drawio/complex_shapes_test.go",
+    "native/modules/graphview/drawio_shapes_test.go"
+  ],
+  "protected": [
+    "native/formats/drawio/svg.go",
+    "native/modules/graphview/draw.go",
+    "native/modules/graphview/scene_preview.go",
+    "native/formats/drawio/positions.go",
+    "native/formats/drawio/positions_test.go",
+    ".localtools/native-go.sh",
+    ".localtools/env.sh",
+    ".localtools/bodhi-continuation/a7-candidate/root-ruling-r36-20261129.md",
+    ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-01/a11-policy.md",
+    ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-01/a11-oracles.json",
+    "tasks/s370-result.md",
+    "tasks/s376-result.md",
+    "tasks/s370-evidence/result-manifest.json",
+    "tasks/s370-evidence/attempt01/before.json",
+    "tasks/s370-evidence/attempt01/command.txt",
+    "tasks/s370-evidence/attempt01/stdout.jsonl",
+    "tasks/s370-evidence/attempt01/stderr.txt",
+    "tasks/s370-evidence/attempt01/exit.txt",
+    "tasks/s370-evidence/attempt01/after.json",
+    "tasks/s370-evidence/attempt02/before.json",
+    "tasks/s370-evidence/attempt02/command.txt",
+    "tasks/s370-evidence/attempt02/stdout.jsonl",
+    "tasks/s370-evidence/attempt02/stderr.txt",
+    "tasks/s370-evidence/attempt02/exit.txt",
+    "tasks/s370-evidence/attempt02/after.json",
+    "tasks/s376-evidence/complex_shapes_test.go.before",
+    "tasks/s376-evidence/pre-edit.json",
+    "tasks/s376-evidence/complex_shapes_test.go.after",
+    "tasks/s376-evidence/frozen-inputs.json",
+    "tasks/s376-evidence/evidence-manifest.json",
+    "tasks/s376-evidence/final-verification.json",
+    "tasks/s376-evidence/run01/lock-requested.txt",
+    "tasks/s376-evidence/run01/lock-mode.txt",
+    "tasks/s376-evidence/run01/lock-acquired.txt",
+    "tasks/s376-evidence/run01/proc-scans.json",
+    "tasks/s376-evidence/run01/command.txt",
+    "tasks/s376-evidence/run01/before.json",
+    "tasks/s376-evidence/run01/stdout.jsonl",
+    "tasks/s376-evidence/run01/stderr.txt",
+    "tasks/s376-evidence/run01/exit.txt",
+    "tasks/s376-evidence/run01/after.json"
+  ],
+  "files": {
+    "native/formats/drawio/parse.go": {
+      "bytes": 44156,
+      "sha256": "a4eef6933a05a0c5beaaad8375fe5205381c13068194d46d508e214db1c0d51b",
+      "mtime_ns": 1795930621186499112,
+      "inode": 37332,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    "native/formats/drawio/complex_shapes_test.go": {
+      "bytes": 22493,
+      "sha256": "408d79529072420a227ee9743c506d0d520e4622798fdeed07d07726ef00fe27",
+      "mtime_ns": 1795931155227511622,
+      "inode": 1470419,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "native/modules/graphview/drawio_shapes_test.go": {
+      "bytes": 11158,
+      "sha256": "7a3343b7fddca4ac96e3c6e6f0cd40acfdb660d89bb9a9e47b208d4d09c5d3b7",
+      "mtime_ns": 1795930505130496394,
+      "inode": 1470431,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "native/formats/drawio/svg.go": {
+      "bytes": 16106,
+      "sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c",
+      "mtime_ns": 1795930045367485624,
+      "inode": 37327,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    "native/modules/graphview/draw.go": {
+      "bytes": 12366,
+      "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f",
+      "mtime_ns": 1795930464126495433,
+      "inode": 31206,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    "native/modules/graphview/scene_preview.go": {
+      "bytes": 11844,
+      "sha256": "f8bfc10256db769fe13f7fee86f06fb416353805dbc5e4829bd925139e15f205",
+      "mtime_ns": 1795931270831514330,
+      "inode": 31150,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    "native/formats/drawio/positions.go": {
+      "bytes": 17834,
+      "sha256": "44c785df6eba7c16d1525d53c12379dead504695d7a6e66ad3830d09956ee67e",
+      "mtime_ns": 1795087333000000000,
+      "inode": 37338,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    "native/formats/drawio/positions_test.go": {
+      "bytes": 23858,
+      "sha256": "06bd37a01002a401646cbb037f0a26bc3ca96f62558bfd4e322d0583c88fac14",
+      "mtime_ns": 1795087333000000000,
+      "inode": 37319,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    ".localtools/native-go.sh": {
+      "bytes": 4723,
+      "sha256": "069c4662603cb1ae5b45a87a1bebf79c69abe98d9c89c0bde928f9e3879153b4",
+      "mtime_ns": 1795282106438753552,
+      "inode": 64589,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    ".localtools/env.sh": {
+      "bytes": 1115,
+      "sha256": "baf08a691e73a828a59ecdae6b9971f814b223ce903033307827782a9c8d09cf",
+      "mtime_ns": 1795087737000000000,
+      "inode": 82724,
+      "device": 94,
+      "mode": "0o644",
+      "nlink": 1
+    },
+    ".localtools/bodhi-continuation/a7-candidate/root-ruling-r36-20261129.md": {
+      "bytes": 2163,
+      "sha256": "6f5c95d0fb97788d3af8a7857a9e3c71b9fa014e625fb5e9234a82183df4a43b",
+      "mtime_ns": 1795930989663045704,
+      "inode": 1471041,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-01/a11-policy.md": {
+      "bytes": 8359,
+      "sha256": "a904cfc9f73d5c64c137c4238482e864ff7514de35b4f7caf3416dc30e800c1c",
+      "mtime_ns": 1795703433833468633,
+      "inode": 883150,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-01/a11-oracles.json": {
+      "bytes": 9821,
+      "sha256": "2fce1bb4e71a7f858a0e2e0599c58925895b7c9aaf59be8d31192a2611fbdf0d",
+      "mtime_ns": 1795703588875450286,
+      "inode": 885465,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-result.md": {
+      "bytes": 103160,
+      "sha256": "b1aa13b3f504a3883c898a93e080fccbdeaffee6a4f44b6767b2d3fda068981f",
+      "mtime_ns": 1795930828216503962,
+      "inode": 1464851,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-result.md": {
+      "bytes": 9463,
+      "sha256": "c3d1d789befd04779ed324eb2a608685df8dbf12fb3b658629d12bc037701a4f",
+      "mtime_ns": 1795931343374516029,
+      "inode": 1471336,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/result-manifest.json": {
+      "bytes": 8233,
+      "sha256": "d55025bd6363550686e6ffa9e6c65d8fbe5976cc4a442bc39881491c74047875",
+      "mtime_ns": 1795930828219503962,
+      "inode": 1470974,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt01/before.json": {
+      "bytes": 1306,
+      "sha256": "aeb2ec70a888e03f7dd292fde55be75ca0f22cd241804db0193226961a73bac1",
+      "mtime_ns": 1795930530355496985,
+      "inode": 1470472,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt01/command.txt": {
+      "bytes": 134,
+      "sha256": "aa2f0ec774ba4c24289eeb45d01443adb134d45d923dd3303e3a6e7d3a00f3b5",
+      "mtime_ns": 1795930530368131967,
+      "inode": 1470473,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt01/stdout.jsonl": {
+      "bytes": 23439,
+      "sha256": "02dee5d82bd46e73372468e3077846dcacae3a5744af94e53f90248f00efa795",
+      "mtime_ns": 1795930559360497664,
+      "inode": 1470474,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt01/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_ns": 1795930530368496985,
+      "inode": 1470475,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt01/exit.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mtime_ns": 1795930559404497665,
+      "inode": 1470730,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt01/after.json": {
+      "bytes": 3467,
+      "sha256": "e3a4fb31f15369da40542ec771142f48ad2c9fcdf263b0a041aa459f61762303",
+      "mtime_ns": 1795930597121498549,
+      "inode": 1470738,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt02/before.json": {
+      "bytes": 1306,
+      "sha256": "07eaafd319d27ee51d9ba592ea806f9c21dfd119e57b36d9d89ce4e7aa15b7be",
+      "mtime_ns": 1795930684350500592,
+      "inode": 1470779,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt02/command.txt": {
+      "bytes": 134,
+      "sha256": "aa2f0ec774ba4c24289eeb45d01443adb134d45d923dd3303e3a6e7d3a00f3b5",
+      "mtime_ns": 1795930684364064468,
+      "inode": 1470780,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt02/stdout.jsonl": {
+      "bytes": 25806,
+      "sha256": "1b5389e5f34d79fd72a36fa034c591c5239831690ca6c810943c4912b8a55926",
+      "mtime_ns": 1795930703276501035,
+      "inode": 1470781,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt02/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_ns": 1795930684364597417,
+      "inode": 1470782,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt02/exit.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mtime_ns": 1795930703294501036,
+      "inode": 1470927,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s370-evidence/attempt02/after.json": {
+      "bytes": 3467,
+      "sha256": "d34191b28e59f58a0d22fa0150576ca2afe35411e47da695044842858129eef8",
+      "mtime_ns": 1795930703397501038,
+      "inode": 1470928,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/complex_shapes_test.go.before": {
+      "bytes": 22540,
+      "sha256": "0f4efcc83016b80cf8a91faee2b876aa2631a0f72b35919d4b70f8f78d15e541",
+      "mtime_ns": 1795931137834511215,
+      "inode": 1471130,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/pre-edit.json": {
+      "bytes": 7835,
+      "sha256": "9c96f07d826292cb31663db84bfd3eddd77490c32d4532327deabbe8f334b246",
+      "mtime_ns": 1795931137870511216,
+      "inode": 1471131,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/complex_shapes_test.go.after": {
+      "bytes": 22493,
+      "sha256": "408d79529072420a227ee9743c506d0d520e4622798fdeed07d07726ef00fe27",
+      "mtime_ns": 1795931178905512177,
+      "inode": 1471153,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/frozen-inputs.json": {
+      "bytes": 9731,
+      "sha256": "2bbb954604068f2db25b32a74d467c5997aba43198493253f7b6d2a22f774bc6",
+      "mtime_ns": 1795931178906512177,
+      "inode": 1471154,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/evidence-manifest.json": {
+      "bytes": 2489,
+      "sha256": "9a7771c0e65f0fa65a8f71145e2089c69c77f95d3774c19838ee488bb26806a7",
+      "mtime_ns": 1795931246502513760,
+      "inode": 1471265,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/final-verification.json": {
+      "bytes": 472,
+      "sha256": "bdce9e78a675f70649ad9e894822facbb2eda2d3330c9f6fb5466b0ce4fb68de",
+      "mtime_ns": 1795931343707516037,
+      "inode": 1471337,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/lock-requested.txt": {
+      "bytes": 31,
+      "sha256": "22d3c22b820a08f35f978617e55ba9349ce7df62483cb72887624e6f30f6ace3",
+      "mtime_ns": 1795931208308512866,
+      "inode": 1471166,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/lock-mode.txt": {
+      "bytes": 10,
+      "sha256": "a42afa99bc42afcfd0fdb4c75c1de1689ae26be1dee6240c00b97a1189ddca1f",
+      "mtime_ns": 1795931208313758229,
+      "inode": 1471167,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/lock-acquired.txt": {
+      "bytes": 31,
+      "sha256": "e2c99a25dd2e483ae10decd82b88e8f881183344e0e5f162389571512d9e0e3f",
+      "mtime_ns": 1795931208316512866,
+      "inode": 1471168,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/proc-scans.json": {
+      "bytes": 90,
+      "sha256": "3f790f682158caac2f828f91211387bfc1828a5fdbd594d4d731e373e25007bd",
+      "mtime_ns": 1795931208428512868,
+      "inode": 1471169,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/command.txt": {
+      "bytes": 134,
+      "sha256": "aa2f0ec774ba4c24289eeb45d01443adb134d45d923dd3303e3a6e7d3a00f3b5",
+      "mtime_ns": 1795931208431512868,
+      "inode": 1471170,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/before.json": {
+      "bytes": 4719,
+      "sha256": "9d01a994292d746f66249a0f83efe55a167144847f512d14346278ec2d86d167",
+      "mtime_ns": 1795931208432512868,
+      "inode": 1471171,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/stdout.jsonl": {
+      "bytes": 22322,
+      "sha256": "535a252040741b9429cfffb4107d0cda1c0ea257577d5dfb9f363a42e18ceca7",
+      "mtime_ns": 1795931225136513260,
+      "inode": 1471172,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_ns": 1795931208432636910,
+      "inode": 1471173,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/exit.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mtime_ns": 1795931225160513260,
+      "inode": 1471256,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "tasks/s376-evidence/run01/after.json": {
+      "bytes": 8757,
+      "sha256": "e4a13b4de09d83a23d49495f2fd8080d39ac16eaf644399282739beb0d684085",
+      "mtime_ns": 1795931225168513261,
+      "inode": 1471257,
+      "device": 94,
+      "mode": "0o660",
+      "nlink": 1
+    }
+  },
+  "s376Stopped": true,
+  "s376TestMtimeBeforeReport": true
+}

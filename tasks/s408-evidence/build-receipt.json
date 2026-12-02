@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-11-29T08:21:48.062631+00:00",
+  "finished_utc": "2026-11-29T08:21:49.983537+00:00",
+  "elapsed_seconds": 1.9209222440003941,
+  "pid": 5,
+  "exit_code": 0,
+  "wait_completed": true,
+  "lock": {
+    "path": "/tmp/levnote-native-go.slot.lock",
+    "fd": 3,
+    "device": 88,
+    "inode": 1237
+  }
+}

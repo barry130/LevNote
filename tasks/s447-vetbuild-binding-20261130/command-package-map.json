@@ -1,0 +1,496 @@
+{
+  "schema": "s447-command-package-map-design-v1",
+  "design_only": true,
+  "executable": false,
+  "authorization": false,
+  "base_generation": "S445-A9-Base-Freeze-05",
+  "base_domain": ".localtools/bodhi-continuation/a9-smallchain-20261130-05",
+  "source_plan_sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+  "source_inventory_sha256": "5d7ec2e47872cce7ec1be8595220c388d76574631cf71b45363f8b69dbe29f17",
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "go_cwd": "/home/hatch/workspace/projects/LevNote/native",
+  "scope_basis": "Exact root patterns applied to the frozen 28-package inventory; no Go enumeration. Future preflight must validate active files, test variants, package declarations, and Go build-selection semantics.",
+  "result_semantics": "Root-command-covered is a semantic coverage inference, not observed per-package execution. This file contains no runtime result.",
+  "stages": {
+    "vet": {
+      "design_state": "DESIGN_ONLY_NOT_AUTHORIZED",
+      "base_stage_status": "NOT_RUN",
+      "exact_reserved_run_dir": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/vet-s445-01",
+      "stage_wall_seconds": 7200,
+      "commands": [
+        {
+          "command_id": "vet-01",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "vet",
+            "-p=1",
+            "./app/"
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./app/",
+          "inventory_package_count": 1,
+          "packages": [
+            {
+              "package": "levnote.local/native/app",
+              "root": "native/app",
+              "inventory_file_count": 138
+            }
+          ]
+        },
+        {
+          "command_id": "vet-02",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "vet",
+            "-p=1",
+            "./cmd/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./cmd/...",
+          "inventory_package_count": 5,
+          "packages": [
+            {
+              "package": "levnote.local/native/cmd/levnote",
+              "root": "native/cmd",
+              "inventory_file_count": 1
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-drawio-svg",
+              "root": "native/cmd",
+              "inventory_file_count": 2
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-markdown-export",
+              "root": "native/cmd",
+              "inventory_file_count": 3
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-mindmap-preview",
+              "root": "native/cmd",
+              "inventory_file_count": 5
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-mindmap-svg",
+              "root": "native/cmd",
+              "inventory_file_count": 2
+            }
+          ]
+        },
+        {
+          "command_id": "vet-03",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "vet",
+            "-p=1",
+            "./core/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./core/...",
+          "inventory_package_count": 10,
+          "packages": [
+            {
+              "package": "levnote.local/native/core/document",
+              "root": "native/core",
+              "inventory_file_count": 30
+            },
+            {
+              "package": "levnote.local/native/core/enginecatalog",
+              "root": "native/core",
+              "inventory_file_count": 2
+            },
+            {
+              "package": "levnote.local/native/core/engineipc",
+              "root": "native/core",
+              "inventory_file_count": 5
+            },
+            {
+              "package": "levnote.local/native/core/engineruntime",
+              "root": "native/core",
+              "inventory_file_count": 28
+            },
+            {
+              "package": "levnote.local/native/core/enginescene",
+              "root": "native/core",
+              "inventory_file_count": 6
+            },
+            {
+              "package": "levnote.local/native/core/i18n",
+              "root": "native/core",
+              "inventory_file_count": 7
+            },
+            {
+              "package": "levnote.local/native/core/plugins",
+              "root": "native/core",
+              "inventory_file_count": 8
+            },
+            {
+              "package": "levnote.local/native/core/search",
+              "root": "native/core",
+              "inventory_file_count": 8
+            },
+            {
+              "package": "levnote.local/native/core/session",
+              "root": "native/core",
+              "inventory_file_count": 15
+            },
+            {
+              "package": "levnote.local/native/core/text",
+              "root": "native/core",
+              "inventory_file_count": 21
+            }
+          ]
+        },
+        {
+          "command_id": "vet-04",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "vet",
+            "-p=1",
+            "./formats/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./formats/...",
+          "inventory_package_count": 6,
+          "packages": [
+            {
+              "package": "levnote.local/native/formats/code",
+              "root": "native/formats",
+              "inventory_file_count": 18
+            },
+            {
+              "package": "levnote.local/native/formats/drawio",
+              "root": "native/formats",
+              "inventory_file_count": 23
+            },
+            {
+              "package": "levnote.local/native/formats/markdown",
+              "root": "native/formats",
+              "inventory_file_count": 26
+            },
+            {
+              "package": "levnote.local/native/formats/mindmap",
+              "root": "native/formats",
+              "inventory_file_count": 18
+            },
+            {
+              "package": "levnote.local/native/formats/raster",
+              "root": "native/formats",
+              "inventory_file_count": 8
+            },
+            {
+              "package": "levnote.local/native/formats/sourceoutline",
+              "root": "native/formats",
+              "inventory_file_count": 3
+            }
+          ]
+        },
+        {
+          "command_id": "vet-05",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "vet",
+            "-p=1",
+            "./modules/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./modules/...",
+          "inventory_package_count": 5,
+          "packages": [
+            {
+              "package": "levnote.local/native/modules",
+              "root": "native/modules",
+              "inventory_file_count": 3
+            },
+            {
+              "package": "levnote.local/native/modules/graphview",
+              "root": "native/modules",
+              "inventory_file_count": 63
+            },
+            {
+              "package": "levnote.local/native/modules/imageview",
+              "root": "native/modules",
+              "inventory_file_count": 6
+            },
+            {
+              "package": "levnote.local/native/modules/markdownview",
+              "root": "native/modules",
+              "inventory_file_count": 50
+            },
+            {
+              "package": "levnote.local/native/modules/sourceview",
+              "root": "native/modules",
+              "inventory_file_count": 2
+            }
+          ]
+        },
+        {
+          "command_id": "vet-06",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "vet",
+            "-p=1",
+            "./ui/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./ui/...",
+          "inventory_package_count": 1,
+          "packages": [
+            {
+              "package": "levnote.local/native/ui/editor",
+              "root": "native/ui",
+              "inventory_file_count": 43
+            }
+          ]
+        }
+      ],
+      "target_inventory_packages": 28,
+      "per_package_runtime_event_observed": false
+    },
+    "build": {
+      "design_state": "DESIGN_ONLY_NOT_AUTHORIZED",
+      "base_stage_status": "NOT_RUN",
+      "exact_reserved_run_dir": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/build-s445-01",
+      "stage_wall_seconds": 7200,
+      "commands": [
+        {
+          "command_id": "build-01",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "build",
+            "-p=1",
+            "./app/"
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./app/",
+          "inventory_package_count": 1,
+          "packages": [
+            {
+              "package": "levnote.local/native/app",
+              "root": "native/app",
+              "inventory_file_count": 138
+            }
+          ]
+        },
+        {
+          "command_id": "build-02",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "build",
+            "-p=1",
+            "./cmd/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./cmd/...",
+          "inventory_package_count": 5,
+          "packages": [
+            {
+              "package": "levnote.local/native/cmd/levnote",
+              "root": "native/cmd",
+              "inventory_file_count": 1
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-drawio-svg",
+              "root": "native/cmd",
+              "inventory_file_count": 2
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-markdown-export",
+              "root": "native/cmd",
+              "inventory_file_count": 3
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-mindmap-preview",
+              "root": "native/cmd",
+              "inventory_file_count": 5
+            },
+            {
+              "package": "levnote.local/native/cmd/levnote-mindmap-svg",
+              "root": "native/cmd",
+              "inventory_file_count": 2
+            }
+          ]
+        },
+        {
+          "command_id": "build-03",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "build",
+            "-p=1",
+            "./core/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./core/...",
+          "inventory_package_count": 10,
+          "packages": [
+            {
+              "package": "levnote.local/native/core/document",
+              "root": "native/core",
+              "inventory_file_count": 30
+            },
+            {
+              "package": "levnote.local/native/core/enginecatalog",
+              "root": "native/core",
+              "inventory_file_count": 2
+            },
+            {
+              "package": "levnote.local/native/core/engineipc",
+              "root": "native/core",
+              "inventory_file_count": 5
+            },
+            {
+              "package": "levnote.local/native/core/engineruntime",
+              "root": "native/core",
+              "inventory_file_count": 28
+            },
+            {
+              "package": "levnote.local/native/core/enginescene",
+              "root": "native/core",
+              "inventory_file_count": 6
+            },
+            {
+              "package": "levnote.local/native/core/i18n",
+              "root": "native/core",
+              "inventory_file_count": 7
+            },
+            {
+              "package": "levnote.local/native/core/plugins",
+              "root": "native/core",
+              "inventory_file_count": 8
+            },
+            {
+              "package": "levnote.local/native/core/search",
+              "root": "native/core",
+              "inventory_file_count": 8
+            },
+            {
+              "package": "levnote.local/native/core/session",
+              "root": "native/core",
+              "inventory_file_count": 15
+            },
+            {
+              "package": "levnote.local/native/core/text",
+              "root": "native/core",
+              "inventory_file_count": 21
+            }
+          ]
+        },
+        {
+          "command_id": "build-04",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "build",
+            "-p=1",
+            "./formats/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./formats/...",
+          "inventory_package_count": 6,
+          "packages": [
+            {
+              "package": "levnote.local/native/formats/code",
+              "root": "native/formats",
+              "inventory_file_count": 18
+            },
+            {
+              "package": "levnote.local/native/formats/drawio",
+              "root": "native/formats",
+              "inventory_file_count": 23
+            },
+            {
+              "package": "levnote.local/native/formats/markdown",
+              "root": "native/formats",
+              "inventory_file_count": 26
+            },
+            {
+              "package": "levnote.local/native/formats/mindmap",
+              "root": "native/formats",
+              "inventory_file_count": 18
+            },
+            {
+              "package": "levnote.local/native/formats/raster",
+              "root": "native/formats",
+              "inventory_file_count": 8
+            },
+            {
+              "package": "levnote.local/native/formats/sourceoutline",
+              "root": "native/formats",
+              "inventory_file_count": 3
+            }
+          ]
+        },
+        {
+          "command_id": "build-05",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "build",
+            "-p=1",
+            "./modules/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./modules/...",
+          "inventory_package_count": 5,
+          "packages": [
+            {
+              "package": "levnote.local/native/modules",
+              "root": "native/modules",
+              "inventory_file_count": 3
+            },
+            {
+              "package": "levnote.local/native/modules/graphview",
+              "root": "native/modules",
+              "inventory_file_count": 63
+            },
+            {
+              "package": "levnote.local/native/modules/imageview",
+              "root": "native/modules",
+              "inventory_file_count": 6
+            },
+            {
+              "package": "levnote.local/native/modules/markdownview",
+              "root": "native/modules",
+              "inventory_file_count": 50
+            },
+            {
+              "package": "levnote.local/native/modules/sourceview",
+              "root": "native/modules",
+              "inventory_file_count": 2
+            }
+          ]
+        },
+        {
+          "command_id": "build-06",
+          "argv": [
+            "bash",
+            ".localtools/native-go.sh",
+            "build",
+            "-p=1",
+            "./ui/..."
+          ],
+          "outer_wall_seconds": 900,
+          "root_argument": "./ui/...",
+          "inventory_package_count": 1,
+          "packages": [
+            {
+              "package": "levnote.local/native/ui/editor",
+              "root": "native/ui",
+              "inventory_file_count": 43
+            }
+          ]
+        }
+      ],
+      "target_inventory_packages": 28,
+      "per_package_runtime_event_observed": false
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "generation": "S399-source-retained-freeze-01",
+  "time": "2026-11-29T07:06:13.345080+00:00",
+  "source_pin": {
+    "bytes": 25304,
+    "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d"
+  },
+  "frozen_count": 1521,
+  "directory_count": 136,
+  "composition": {
+    "rulings and sealed designs": 21,
+    "wrapper/env": 2,
+    "Go toolchain files (hashed only; never invoked)": 10,
+    "native/app": 137,
+    "native/cmd": 13,
+    "native/core": 131,
+    "native/dependency-patches": 8,
+    "native/formats": 111,
+    "native/go.mod": 1,
+    "native/go.sum": 1,
+    "native/modules": 129,
+    "native/ui": 43,
+    "native/vendor": 824,
+    "prior reports/evidence (read-only)": 75,
+    "S399 fixed preparation artifacts": 15
+  },
+  "inputs28_equal": true,
+  "four_stopped_equal": true,
+  "s374_eight_equal": true,
+  "s374_nine_excluded": true,
+  "roots": [
+    22,
+    55,
+    166
+  ],
+  "expected_all_depth": [
+    22,
+    168,
+    525
+  ],
+  "current_regression_source_files": 33,
+  "X134_actual_image_preflight": "PENDING",
+  "formal_run": "NOT_RUN",
+  "X134_result_review": "PENDING",
+  "Root_slice_acceptance": "PENDING",
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "goals_report": "NOT_WRITTEN: outside writable roots; no archival tool available; control archival required"
+}

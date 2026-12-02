@@ -1,0 +1,1575 @@
+{
+  "schema": "LEVNOTE_S377_ACCEPTANCE_DEBT_V1",
+  "created_utc": "2026-11-29T05:58:54.255488+00:00",
+  "writer": "星驰 S377",
+  "authority": "R35 Q1 seat5/Q3; user A17 cumulative-ledger-only task",
+  "scope": "9 slice master records / 66 numbered obligations; dependencies and Windows matrix do not create extra slice records",
+  "predecessor": "../debt-ledger.json; preserved unchanged",
+  "correction": "First batch missed semantic consumption of pinned X125/S374 reports. This create-only successor corrects them and consumes R37/S378. X125 F1/F2 add two obligations; no debt closed.",
+  "record_count": 9,
+  "debt_item_count": 66,
+  "closed_by_S377": 0,
+  "final_integration_freeze": false,
+  "L5_executed": false,
+  "acceptance_signed": false,
+  "record_source_ids_resolve_in": "evidence-index.json#/sources",
+  "records": [
+    {
+      "record_id": "D01",
+      "slice": "A13",
+      "writer_or_historical_executor": "星驰 S369",
+      "write_scope": [
+        "native/core/plugins/fixture_test.go",
+        "native/app/plugin_fixture_test.go"
+      ],
+      "baseline": "两目标 ABSENT；HEAD 43057c5b656b51edf882fd50694e49fdc81276e2 + S239/S313 准备草案，A13BEFORE。",
+      "postimage": "core 7854 B / 2c7ebbd7…；app 26173 B / 1b63a6cc…；完整后像/1393输入及非硬链接副本见 A13COPY/A13AFTER/S369。",
+      "consumed_dependencies": "实际仓库 diagram-notes.json 179 B / 317fb43c…；真实 View SVG + fake Host 发布；未消费并发 A11 几何，也未消费未来 A9 Host。",
+      "independent_review": "X121（星驰）PASS，限两新增测试与冻结副本的两轮结果。账本 X_REVIEW_PASS / GIT_HOLD。",
+      "actual_run": "首轮124 PASS/18 FAIL；第二轮142 PASS/0 FAIL/0 SKIP = 新17 + 旧125；S377 对原 JSONL 独立计数一致。",
+      "not_run_or_not_accepted": "当前 live 联合复验；独立 vet/build；A7；真实 Windows worker；最终 A17/L5。",
+      "failure_originals": [
+        "A13_FIRST",
+        "A13_FIRST_META_EXIT",
+        "A13_FIRST_META_STDERR",
+        "S369"
+      ],
+      "debts": [
+        {
+          "id": "D01-01",
+          "title": "当前 live 联合 oracle 与足额回归",
+          "status": "OPEN",
+          "responsible_role": "Bodhi；A13 冻结/执行者，A11/A9 实际后像提供者，具名待排",
+          "closure_condition": "消费独审及 Root 选定 A11 几何和所需 A9 Host，重钉 fixture、实际源码/工具/union/独立 want，在新证据代完成受控复验及阶段独审。",
+          "evidence": [
+            {
+              "source": "S369",
+              "pointer": "选源/仍缺"
+            },
+            {
+              "source": "X121",
+              "pointer": "结论1、6"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q1硬顺序2"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-15"
+            }
+          ]
+        },
+        {
+          "id": "D01-02",
+          "title": "片级分阶段 Go 验证",
+          "status": "OPEN",
+          "responsible_role": "Bodhi 绑定执行者及阶段独审",
+          "closure_condition": "停写/独审/实际输入冻结后，按 test→review→vet→review→build，失败即停，双流/wait/guard/包终态齐；本开发定向 PASS 不充任全链。",
+          "evidence": [
+            {
+              "source": "S369",
+              "pointer": "未执行"
+            },
+            {
+              "source": "R35",
+              "pointer": "唯一Go槽"
+            }
+          ]
+        },
+        {
+          "id": "D01-03",
+          "title": "待验源码检查点及远端确认",
+          "status": "OPEN",
+          "responsible_role": "Git 工具 owner/Bodhi；Root 准入",
+          "closure_condition": "先解除 R2-23 精确 Git 对象资格 HOLD，再仅清单路径形成片级提交，含 R35 免责声明，正常快进并回读完整 SHA；当前不得执行。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q3"
+            },
+            {
+              "source": "X123",
+              "pointer": "第5项"
+            }
+          ]
+        },
+        {
+          "id": "D01-04",
+          "title": "A7 与最终集成行为接受",
+          "status": "OPEN",
+          "responsible_role": "Bodhi 负责排程和绑定具名人员；未来实际执行者 NOT_DETERMINED；独审/Root 各自按职责判定",
+          "closure_condition": "分别依 D09 的原冻结 X61→Root A7 链；后来 A13 字节仍须最终集成 A17/L5，不能以 A7 自动接受。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q3最后补验/两次冻结"
+            },
+            {
+              "source": "R1",
+              "pointer": "section3 A17/L5"
+            }
+          ]
+        },
+        {
+          "id": "D01-05",
+          "title": "真实 Windows worker 和同包平台门",
+          "status": "OPEN",
+          "responsible_role": "Windows 协调者/真实操作者与记录人；具名 NOT_DETERMINED",
+          "closure_condition": "W1/B1 同包库存后按 B2 实际请求/取消/超时/退出/Job 清零，相关 B3/B7 等分门实测并由 Root 接受；REAL_WORKER_WINDOWS 仍 NOT_RUN。",
+          "evidence": [
+            {
+              "source": "S369",
+              "pointer": "REAL_WORKER_WINDOWS"
+            },
+            {
+              "source": "R1",
+              "pointer": "section3 Windows B1-B8"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "源码独审PASS",
+        "开发定向PASS仅冻结副本",
+        "A7独立",
+        "A17/L5独立",
+        "Windows独立"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D02",
+      "slice": "A16",
+      "writer_or_historical_executor": "星驰 S373",
+      "write_scope": [
+        "tasks/s373-result.md",
+        "tasks/s373-a16-20261129/ 的11件；原交接只读"
+      ],
+      "baseline": "12件前像ABSENT；S245 -02/S253 -03、X88、S319，逐项来源见 A16INPUT。",
+      "postimage": "报告+11件，4+5+3批；完整后像见 A16ART。1422参考成员、四版本18成员、七旧ZIP逐项核。",
+      "consumed_dependencies": "历史run7 36身份/Task130 3身份只保原范围；1422参考native和本地许可版本链；实际compile/link/未来包未选定，第三补丁消费者未闭。",
+      "independent_review": "X122（星驰）文档/来源整理PASS；X_REVIEW_PASS / GIT_HOLD；许可充分性 NOT_DETERMINED。",
+      "actual_run": "自检attempt1 exit1 25/27；修后27/27 PRESEAL；X122复现28/28 FINAL。均非Go或平台验收。",
+      "not_run_or_not_accepted": "九议程全部OPEN；原生CI实际运行、最终来源许可/新包与Windows/L5/D1接受未取得。",
+      "failure_originals": [
+        "A16VERIFY"
+      ],
+      "debts": [
+        {
+          "id": "D02-01",
+          "title": "A16-01 最终权威入口与权限",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Root chooses authoritative entry; Bodhi assigns document writer",
+          "closure_condition": "Actual selected source with dated authoritative entry, scoped links, readback and independent review",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/0"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-01"
+        },
+        {
+          "id": "D02-02",
+          "title": "A16-02 最终能力声明一致性",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Bodhi assigns document writer; Root accepts exact result",
+          "closure_condition": "Selected-source documentation delta matches accepted subcapabilities and immutable history; links and affected text read back",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/1"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-02"
+        },
+        {
+          "id": "D02-03",
+          "title": "A16-03 各片实际后像与当前能力映射",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Product slice owners supply exact accepted postimages; document writer consumes them; Root adjudicates",
+          "closure_condition": "Selected source/dependency delta and exact acceptance mapping for confirmed-cell capture, lists, folding, SelectionSet, language stages, topic/note, Tag.Text, Scene and draw.io subscopes",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/2"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-03"
+        },
+        {
+          "id": "D02-04",
+          "title": "A16-04 三补丁/双manifest及分发消费者",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Root decides local attribution and manifest distribution; Bodhi assigns packaging/provenance writer",
+          "closure_condition": "Third-patch notice/README/copy/link/required checks and worker-import consumers synchronized with selected exact asset set; independent missing/extra/bad/duplicate checks",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/3"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-04"
+        },
+        {
+          "id": "D02-05",
+          "title": "A16-05 派生数据版本/生成链/适用许可",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Bodhi appoints provenance/license reviewer; Root dispositions require source-based reasoning; assigned reviewer supplies originals and member matrix; Root-authorized document/packaging writer consumes decision; independent reviewer verifies exact results",
+          "closure_condition": "Exact selected Unicode/Bidi/CLDR/PSL and Go-derived member provenance; necessary license/notice materials and documented reviewer disposition, without inferring sufficiency from module LICENSE alone; separately close MyGo CLDR 48.2.0 M09-01 through M09-05: exact upstream release/data, pinned generation/modification chain, applicable original license/attribution texts, source versus compile/link/final-package membership, assigned reviewer and dated per-member disposition, Root decision and independent readback",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/4"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-05"
+        },
+        {
+          "id": "D02-06",
+          "title": "A16-06 逐图标/Flowix/fixture素材来源",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Bodhi appoints provenance writer; Root accepts scope and new-asset admission",
+          "closure_condition": "Per-icon author/source attestation, exact Flowix token origin and necessary attribution, fixture/example provenance; any approved font/stencil/Mermaid/backend exact members and licenses",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/5"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-06"
+        },
+        {
+          "id": "D02-07",
+          "title": "A16-07 原生CI配置/信任/激活决定",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Root decides legacy/events/runner/security policy; CI writer submits exact successor for independent review",
+          "closure_condition": "Reviewed native configuration, action/runner trust, provisioning, credentials, artifact retention and cleanup, exact scope and explicit activation decision; actual run remains separately required",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/6"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-07"
+        },
+        {
+          "id": "D02-08",
+          "title": "A16-08 唯一入口/环境/实际CI运行链",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "A14 controller/entry owners and CI writer; Root qualifies exact tools and scope",
+          "closure_condition": "Accepted coherent tool/entry/env/33-member contract, exact stable-vs-mutable inputs, clean checkout and actual same-source platform chain with early-failure receipts and full identity/capture oracles",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/7"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-08"
+        },
+        {
+          "id": "D02-09",
+          "title": "A16-09 最终源码→构建→签后包/归档与声明",
+          "status": "OPEN_NOT_CLOSED_BY_S373",
+          "responsible_role": "Root selects source/package/archive; packaging/Windows/Git owners provide actual receipts",
+          "closure_condition": "Final actual source and archive members; signed-or-explicitly-unsigned final package/version/member hashes; release manifest excluding itself; source-to-build-to-signing mapping; updated license and capability declarations; required L5/W1-W3/D1 evidence",
+          "evidence": [
+            {
+              "source": "A16OPEN",
+              "pointer": "/items/8"
+            },
+            {
+              "source": "S373",
+              "pointer": "九议程/未决"
+            },
+            {
+              "source": "X122",
+              "pointer": "结论3、6"
+            }
+          ],
+          "inherited_id": "A16-09"
+        }
+      ],
+      "gate_separation": [
+        "文档独审PASS",
+        "许可NOT_DETERMINED",
+        "A16九议程OPEN",
+        "A7/A17/Windows/CI不代签"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D03",
+      "slice": "A14",
+      "writer_or_historical_executor": "星驰 S372",
+      "write_scope": [
+        "S323 successor/s372-20261129-01 10件",
+        "S323 successor/s372-20261129-02 4件；新证据域，旧工具/INPUTS只读"
+      ],
+      "baseline": "旧INPUTS 94项、S323/S243/X84；保护基线2904项。",
+      "postimage": "完整新域见 A14M1/A14M2；旧94项93匹配1漂移；2892保护项不变/12变化只为采样事实。",
+      "consumed_dependencies": "实际/usr/bin/git为9768B hatch-git包装器symlink；两git.real为4066232B/eb54b535…与旧pin相同；未执行其中任何对象。5442身份/533前缀异常/40键151最低映射仅历史索引。",
+      "independent_review": "X123（星驰）整理/保全PASS；工具 NOT_DETERMINED / GIT_HOLD / QUALIFICATION_OPEN。",
+      "actual_run": "首批30 PASS/1 FAIL保留；02 18 PASS/0 FAIL只证材料封存；不是旧FAIL解除。",
+      "not_run_or_not_accepted": "Git许可/认证发行/执行闭包、最终身份结构/capture/Windows资格全部未定。",
+      "failure_originals": [
+        "A14M1",
+        "A14DISP",
+        "S372"
+      ],
+      "debts": [
+        {
+          "id": "D03-01",
+          "title": "精确Git来源/许可/资格",
+          "status": "OPEN",
+          "responsible_role": "Bodhi绑定工具来源写者，独审及Root",
+          "closure_condition": "补认证发行→字节绑定、包装器及底层来源许可、链接链/权限；Root对精确对象另签。相同git.real字节不自动放行/切换。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-23"
+            },
+            {
+              "source": "X123",
+              "pointer": "第1、2、5项"
+            }
+          ]
+        },
+        {
+          "id": "D03-02",
+          "title": "runtime/argv/config/消费者闭包",
+          "status": "OPEN",
+          "responsible_role": "工具owner及最终消费者owner；具名待Bodhi绑定",
+          "closure_condition": "完整loader/解释器/helper、固定argv、hooks/filters/属性EOL、include及环境覆盖、实际消费者重绑，独审离线闭包与Root范围接受。",
+          "evidence": [
+            {
+              "source": "S372",
+              "pointer": "Git与实际文件"
+            },
+            {
+              "source": "X123",
+              "pointer": "第5项"
+            }
+          ]
+        },
+        {
+          "id": "D03-03",
+          "title": "最终平台独立身份结构oracle",
+          "status": "OPEN",
+          "responsible_role": "A14冻结者/结构独审者",
+          "closure_condition": "从最终源码/tags/env及动态case双向展开真实父子、转义去重、no-test/精确SKIP，逐处置533=8反例+525待证；80 Windows测试候选与TestMain分列。",
+          "evidence": [
+            {
+              "source": "A14IDS",
+              "pointer": "/stages,/historical_prefix_triage,/windows_declarations"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-22"
+            }
+          ]
+        },
+        {
+          "id": "D03-04",
+          "title": "capture required及allowed全集/内容资格",
+          "status": "OPEN",
+          "responsible_role": "capture生产者/冻结者/独审者",
+          "closure_condition": "冻结实际阶段生产者→键→目录/文件全集，完整有界解码、预算、独立语义及文件系统缺多坏重负例；40键151只为旧最低集。",
+          "evidence": [
+            {
+              "source": "A14CAP",
+              "pointer": "whole inventory"
+            },
+            {
+              "source": "X123",
+              "pointer": "第3、5项"
+            }
+          ]
+        },
+        {
+          "id": "D03-05",
+          "title": "JSONL双流守恒/失败出口校验器资格",
+          "status": "OPEN",
+          "responsible_role": "A14校验器owner/独审及Root",
+          "closure_condition": "对最终精确输入验证漏/重/多/未终态/包终态/双流、早退与清理负例；不能用正式输出倒填oracle。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-22"
+            },
+            {
+              "source": "X123",
+              "pointer": "第5项"
+            }
+          ]
+        },
+        {
+          "id": "D03-06",
+          "title": "Windows工具/结构/跨卷资格",
+          "status": "OPEN",
+          "responsible_role": "Windows工具owner/设备操作者；具名待排",
+          "closure_condition": "AST/C#/x64 ABI/ACL/H1-H9、真实跨卷及同根Windows入口等分别取证，Root对精确平台准入；Linux静态整理不顶替。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-19～23"
+            },
+            {
+              "source": "X123",
+              "pointer": "第5项"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "材料独审PASS",
+        "工具QUALIFICATION_OPEN",
+        "Git HOLD",
+        "产品/正式轮均NOT_RUN"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D04",
+      "slice": "A11-S1",
+      "writer_or_historical_executor": "星驰 S370；校准 S376；X124-F01修复 S378",
+      "write_scope": [
+        "native/formats/drawio/parse.go",
+        "native/formats/drawio/svg.go",
+        "native/formats/drawio/complex_shapes_test.go",
+        "native/modules/graphview/draw.go",
+        "native/modules/graphview/drawio_shapes_test.go"
+      ],
+      "baseline": "S370三既有文件前像base64与HEAD一致、两新测试ABSENT；见S370。",
+      "postimage": "保留S370→S376→S378三代。S378停写后parse.go44524B/470fdb86…，complex_shapes_test.go24539B/3028b48f…，drawio_shapes_test.go12626B/4fbe2fed…；svg/draw未改。完整pin见S378/FIXFREEZE/FIXMAN，R36函数与S376基线逐字节相同。",
+      "consumed_dependencies": "S328 FB01、ready-01/02/03及X85准备静审；旧positions错误合同ErrInvalidShape；R36为后继勘误，不回写ready-01。",
+      "independent_review": "X124对旧像FAIL保留；S378修复后像及S376校准后像尚无已消费的独立结论，NOT_DETERMINED。不得自签X124关闭。",
+      "actual_run": "S370 attempt01 11P/3F；attempt02 13P/1F/0S；S376 run01同组14P/0F/0S、两目标包PASS，独立新轮，S377原流重算一致。；S378 run01为PRELAUNCH_INPUT_GUARD_FAILED（Go未启动），run02为同14身份14P/0F/0S，新增身份0。",
+      "not_run_or_not_accepted": "S378已交实现层修复和新轮，仍欠新后像独审、四全包、分阶段vet/build及A13消费/后续接受。",
+      "failure_originals": [
+        "A11_FIRST",
+        "A11_SECOND",
+        "X124",
+        "A11_CALIBRATED",
+        "FIXREJECT",
+        "S378"
+      ],
+      "debts": [
+        {
+          "id": "D04-01",
+          "title": "R36校准后像独审与新轮关联",
+          "status": "OPEN",
+          "responsible_role": "Bodhi绑定独审者；校准执行者S376已交付",
+          "closure_condition": "核408d7952…后像仅六行与三入口ErrInvalidShape/状态断言；审S376同组14项新证据及实际输入，不改签旧attempt02。",
+          "evidence": [
+            {
+              "source": "R36",
+              "pointer": "错误合同/复审与记账"
+            },
+            {
+              "source": "S376",
+              "pointer": "前后像/待交接"
+            }
+          ]
+        },
+        {
+          "id": "D04-02",
+          "title": "X124-F01修复后像的独审与验收仍开",
+          "status": "OPEN",
+          "responsible_role": "实现后继S378已交；Bodhi绑定实际后像独审者，具名结论NOT_DETERMINED",
+          "closure_condition": "S378已在实现层补Unicode准入拒绝与108格式/54 mounted普通循环负控，同组run02为14P；独审核三工程确切后像和负控、保源/定位/SVG/native/R36函数保留，给出有据结论后才可登记解除；不覆盖X124旧FAIL。",
+          "evidence": [
+            {
+              "source": "X124",
+              "pointer": "第2项/最小修复清单"
+            },
+            {
+              "source": "LEDGER",
+              "pointer": "X124行"
+            },
+            {
+              "source": "S378",
+              "pointer": "修复/停写后像/新轮"
+            },
+            {
+              "source": "A11_F01_FIXED",
+              "pointer": "raw JSONL"
+            },
+            {
+              "source": "FIXREJECT",
+              "pointer": "run01前置拒绝"
+            }
+          ]
+        },
+        {
+          "id": "D04-03",
+          "title": "四全包回归与足额union",
+          "status": "OPEN",
+          "responsible_role": "A11测试冻结/执行者；具名待排",
+          "closure_condition": "formats/drawio、modules/graphview、cmd/levnote-drawio-svg、app 的旧新身份/原SKIP/capture完整展开，不以14定向或无匹配包顶替。",
+          "evidence": [
+            {
+              "source": "S370",
+              "pointer": "仍缺第3项"
+            },
+            {
+              "source": "S376",
+              "pointer": "首段/待交接"
+            }
+          ]
+        },
+        {
+          "id": "D04-04",
+          "title": "片级分阶段Go链",
+          "status": "OPEN",
+          "responsible_role": "Bodhi唯一Go槽及阶段独审者",
+          "closure_condition": "S378新后像须先独审并冻结足额输入，再test→review→vet→review→build；S378定向绿不是源码独审或四全包，也不自动进入后续门。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "唯一Go槽"
+            },
+            {
+              "source": "R36",
+              "pointer": "当前FAIL不进入vet/build"
+            },
+            {
+              "source": "X124",
+              "pointer": "最小修复清单3"
+            }
+          ]
+        },
+        {
+          "id": "D04-05",
+          "title": "A13消费获审几何后像",
+          "status": "OPEN",
+          "responsible_role": "A11后像提供者/A13冻结者",
+          "closure_condition": "S378已提供候选修复后像，但未获新独审/Root选择；A13须消费最终获审parse/svg/draw及独立want，重钉联合oracle，不从任何14项定向绿推定获审。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-15"
+            },
+            {
+              "source": "X124",
+              "pointer": "最终登记建议"
+            }
+          ]
+        },
+        {
+          "id": "D04-06",
+          "title": "检查点/A7/最终L5及平台分门",
+          "status": "OPEN",
+          "responsible_role": "Bodhi/Git owner/Windows协调者/Root",
+          "closure_condition": "分别满足D03资格、D09 A7链、最终A17/L5及受影响B1/B2/B7等门；不以显示三形状接受创建/移动/分组/图片/stencil或历史clone-delete。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q3"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-12/27"
+            },
+            {
+              "source": "R1",
+              "pointer": "Windows/A17行"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "S376新轮14P",
+        "S378实现层修复/新轮14P",
+        "X124旧FAIL保留",
+        "新像独审未闭",
+        "A7/A17/Windows未接受"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D05",
+      "slice": "A15-Tab",
+      "writer_or_historical_executor": "星驰 S368",
+      "write_scope": [
+        "native/ui/editor/editor.go",
+        "native/app/source_language_rename.go",
+        "native/ui/editor/tab_navigation_a15_test.go",
+        "native/app/source_language_rename_tab_a15_test.go"
+      ],
+      "baseline": "S315b设计28个live pin初始匹配；两产品既有、两新测试ABSENT；TABBEFORE及S368。",
+      "postimage": "产品净增35行；rename28651B/1a33dc68…、editor41493B/10e3cf31…；四份停线副本及TABAFTER保留；最新测试helper未跑。",
+      "consumed_dependencies": "S315b/A15 -02/-03/X87仅准备层；只读workbench_chrome.go从8547B/a26dab56…→8521B/f7877e02…；本片未裁定该变更写者。 后继R37 Q2已具名确认这项漂移属于S374授权域内并发变更，并准按实际后像重新签发S368；不是由S377从mtime归因。",
+      "independent_review": "本片具名独审结论 NOT_DETERMINED；X87不是修复片独审；停线WIP，A15-K12-TAB-001 OPEN。",
+      "actual_run": "22身份：13P/1F/8NOT_RUN；RED真实行为FAIL、GREEN exit1；156对比数学非回退PASS仅保原数值；两次Go槽独占证据不完整且有重叠记录。",
+      "not_run_or_not_accepted": "R37准重新签发但非运行令；9缺口及全22同新冻结、ui/editor既有/T02/颜色待跑；app只准事前A15相关白名单，app全包延期至A8执行获准后；独审/后续链/B4/B6仍欠。",
+      "failure_originals": [
+        "TAB_RED",
+        "TAB_GREEN",
+        "TABDRIFT",
+        "S368"
+      ],
+      "debts": [
+        {
+          "id": "D05-01",
+          "title": "按R37重新签发新证据代/28输入/独占窗",
+          "status": "OPEN",
+          "responsible_role": "Bodhi重新签发；独审者/唯一Go执行者仍须具名",
+          "closure_condition": "R37已确认S374域内正当并发变更并准按f7877e02…后像接续；还须实际建立新证据代，绑定原四件停写后像含修订List helper、全部28输入、独审人/串行写窗/唯一Go槽，漂移或重叠即停。",
+          "evidence": [
+            {
+              "source": "S368",
+              "pointer": "S368-DRIFT-01"
+            },
+            {
+              "source": "TABDRIFT",
+              "pointer": "whole diff"
+            },
+            {
+              "source": "R37",
+              "pointer": "Q2及重新签发范围"
+            },
+            {
+              "source": "S374_REPORT",
+              "pointer": "八件后像/并行错窗"
+            }
+          ]
+        },
+        {
+          "id": "D05-02",
+          "title": "失败helper后像及剩余九项",
+          "status": "OPEN",
+          "responsible_role": "S368后继执行者，具名待Bodhi绑定",
+          "closure_condition": "在新输入下验证ReadyButtonsAndListSequence修订helper，另跑原8 NOT_RUN；不得据静态修正把旧FAIL改PASS。",
+          "evidence": [
+            {
+              "source": "TABRES",
+              "pointer": "/cases"
+            },
+            {
+              "source": "S368",
+              "pointer": "逐项真实终态/FAIL定位"
+            }
+          ]
+        },
+        {
+          "id": "D05-03",
+          "title": "完整22身份同轮验证",
+          "status": "OPEN",
+          "responsible_role": "输入/测试执行者及独审",
+          "closure_condition": "同冻结重跑全部22、原错误/owner/IME/普通缩进/Escape负控；不得用13旧PASS拼9新PASS。",
+          "evidence": [
+            {
+              "source": "S368",
+              "pointer": "停线/最终仍需"
+            },
+            {
+              "source": "R35",
+              "pointer": "唯一Go槽"
+            }
+          ]
+        },
+        {
+          "id": "D05-04",
+          "title": "R37当前白名单回归与app全包延期债分列",
+          "status": "OPEN",
+          "responsible_role": "测试/主题/输入owner",
+          "closure_condition": "当前app只运行事前冻结A15及相关既有身份白名单，核实际执行集合；S374三App新名及六GraphView新名都不执行，不全包后过滤。ui/editor既有回归及T02/颜色按无冲突范围另排；app全包明确延期至A8执行获准后另补。156仅数学非回退，不能替真实视觉状态。",
+          "evidence": [
+            {
+              "source": "S368",
+              "pointer": "156非回退/交接"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-16/17"
+            },
+            {
+              "source": "R37",
+              "pointer": "定向重跑/回归边界"
+            }
+          ]
+        },
+        {
+          "id": "D05-05",
+          "title": "同源独立源码复审",
+          "status": "OPEN",
+          "responsible_role": "Bodhi绑定独立X，具名NOT_DETERMINED",
+          "closure_condition": "核四件实际停写后像和导航/输入门所有权，给本修复片独立结论；X87准备PASS无效替代。",
+          "evidence": [
+            {
+              "source": "S368",
+              "pointer": "首段/仍缺"
+            },
+            {
+              "source": "R35",
+              "pointer": "槽位8"
+            }
+          ]
+        },
+        {
+          "id": "D05-06",
+          "title": "片级分阶段验证及检查点",
+          "status": "OPEN",
+          "responsible_role": "Bodhi阶段执行/独审、Git工具owner",
+          "closure_condition": "按R37实际重新签发/白名单/独审条件排受控阶段，A8注册及RED/GREEN/vet/build不得夹带；本地commit与push同HOLD，按精确Git对象资格另签，不要求整个A14先关。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q1/Q3"
+            },
+            {
+              "source": "S368",
+              "pointer": "未执行清单"
+            },
+            {
+              "source": "R37",
+              "pointer": "Q1/Q2"
+            }
+          ]
+        },
+        {
+          "id": "D05-07",
+          "title": "真实键盘/IME/UIA/读屏/DPI",
+          "status": "OPEN",
+          "responsible_role": "Windows B4/B6操作者和记录人；具名NOT_DETERMINED",
+          "closure_condition": "同包真实设备核键盘焦点正反路线、IME、UIA/读屏与最低窗DPI；Root接受前A15-K12-TAB-001继续OPEN。",
+          "evidence": [
+            {
+              "source": "S368",
+              "pointer": "末段"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-16～19"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "停线WIP",
+        "13/1/8仅历史",
+        "9项待跑不拼绿",
+        "156数学不关闭低值/HOLD",
+        "B4/B6未跑"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D06",
+      "slice": "A15-S1",
+      "writer_or_historical_executor": "星驰 S371",
+      "write_scope": [
+        "native/core/i18n/catalog.go",
+        "native/core/i18n/catalog_test.go",
+        "native/core/i18n/inventory_test.go",
+        "native/core/i18n/message.go",
+        "native/core/i18n/message_test.go",
+        "native/core/i18n/resources_en.go",
+        "native/core/i18n/resources_zh_cn.go",
+        "native/core/i18n/testdata/a15s1-strings.json"
+      ],
+      "baseline": "八目标ABSENT；R2-18/A15PRE完整§3/4，S371有原件pin。",
+      "postimage": "S371原八件后像在X125观察窗口8/8匹配；这是历史pin。X125后S379对inventory_test.go修复在账本列进行中，S378 run01/02也观察到该外围字节变化；本件不把原pin称为当前全部不变。实际live逐件观察在本后继evidence-index，非新交付接受。",
+      "consumed_dependencies": "实际三份AST读源以及13保护输入前后pin一致；rename/editor取本轮真实前像；未取得全树并发停写回执。",
+      "independent_review": "X125（星驰）源码独审FAIL：inventory_test.go的F1枚举扫描与F2非字面量按钮文案漏检；其余资源/API/边界/83未跑口径通过，仅是复审子项。",
+      "actual_run": "静态八路径/编码/JSON/83身份/保护pin检查；版本查询不是产品验证。",
+      "not_run_or_not_accepted": "Go test/vet/build/gofmt、实际AST检查器及六负控全部NOT_RUN；83无RUN/PASS终态。",
+      "failure_originals": [
+        "S371",
+        "X125"
+      ],
+      "debts": [
+        {
+          "id": "D06-01",
+          "title": "资源核心实际源码独审",
+          "status": "OPEN",
+          "responsible_role": "独审X125已给FAIL；Bodhi绑定修复后再审，修复后结论NOT_DETERMINED",
+          "closure_condition": "保留X125 FAIL及F1/F2，消费S379等后继实际停写pin/精确差异后重新独审；资源逐字/API子项通过不能代整体清单检查器合同通过。",
+          "evidence": [
+            {
+              "source": "LEDGER",
+              "pointer": "S371行"
+            },
+            {
+              "source": "S371",
+              "pointer": "section6"
+            },
+            {
+              "source": "X125",
+              "pointer": "总verdict及F1/F2"
+            }
+          ]
+        },
+        {
+          "id": "D06-02",
+          "title": "实际源/身份/工具环境冻结",
+          "status": "OPEN",
+          "responsible_role": "Bodhi冻结者与独立审阅者",
+          "closure_condition": "重钉三AST源/13保护输入、83身份和包结构、wrapper/env；取得停写及唯一Go槽，静态配对扫描不替编译/AST。",
+          "evidence": [
+            {
+              "source": "S371",
+              "pointer": "sections3/4/6"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-18"
+            }
+          ]
+        },
+        {
+          "id": "D06-03",
+          "title": "同冻结83与AST负控执行",
+          "status": "OPEN",
+          "responsible_role": "核心测试执行者，具名待排",
+          "closure_condition": "83逐项PASS、零新增SKIP、独立包终态，并真实运行读源AST/六负控；Go/gofmt/编译状态逐项如实登记。",
+          "evidence": [
+            {
+              "source": "S371",
+              "pointer": "sections4/5"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-18"
+            }
+          ]
+        },
+        {
+          "id": "D06-04",
+          "title": "分阶段vet/build与检查点",
+          "status": "OPEN",
+          "responsible_role": "Bodhi阶段独审/执行者，Gitowner",
+          "closure_condition": "遵test→review→vet→review→build及失败即停；资格前Git HOLD，不据资源静态完成关闭A7/A17。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q1/Q3"
+            },
+            {
+              "source": "S371",
+              "pointer": "sections4/6"
+            }
+          ]
+        },
+        {
+          "id": "D06-05",
+          "title": "UI消费和真实无障碍后片",
+          "status": "OPEN",
+          "responsible_role": "Bodhi另派UI消费者/Windows B6角色，具名待定",
+          "closure_condition": "接App文案及错误披露、字号名称K02、tabs/活动role、Details及opener、语言持久化等，实际UI及B6真AT/DPI另验；英文资源不等en-US UI。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-18"
+            },
+            {
+              "source": "S371",
+              "pointer": "section6"
+            }
+          ]
+        },
+        {
+          "id": "D06-06",
+          "title": "X125-F1：推断类型ServiceOperation枚举漏检",
+          "status": "OPEN",
+          "responsible_role": "账本修复者S379；完成/独审/实跑证据本截面未消费",
+          "closure_condition": "覆盖无显式Type的类型转换表达式及带类型常量引用，可靠识别或拒绝；在既有extra-enum子例普通循环补负控，保持83形态，实际运行与再独审分开。",
+          "evidence": [
+            {
+              "source": "X125",
+              "pointer": "F1/最小修复1"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-18"
+            }
+          ]
+        },
+        {
+          "id": "D06-07",
+          "title": "X125-F2：动态展示字符串入口漏检",
+          "status": "OPEN",
+          "responsible_role": "账本修复者S379；完成/独审/实跑证据本截面未消费",
+          "closure_condition": "workbenchButton等当前scope展示入口的非字面量label必须分类，既有负控内补动态按钮样本并以同检查器拒绝；停写重钉后像，独审及阶段验证另记，不预填83PASS。",
+          "evidence": [
+            {
+              "source": "X125",
+              "pointer": "F2/最小修复2、3"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-18"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "X125_REVIEW_FAIL",
+        "F1/F2分项OPEN",
+        "83NOT_RUN按当前已消费证据",
+        "planned-unwired",
+        "A7/A17/B6独立"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D07",
+      "slice": "A8-S1",
+      "writer_or_historical_executor": "星驰 S374，SOURCE_WRITTEN / STATIC_SELF_CHECKED / NOT_REGISTERED / NOT_RUN",
+      "write_scope": [
+        "native/app/search_navigation.go",
+        "native/app/search_navigation_test.go",
+        "native/app/find_keyboard_test.go",
+        "native/app/find_keyboard_lifecycle_test.go",
+        "native/app/command_palette.go",
+        "native/app/workbench_chrome.go",
+        "native/modules/graphview/scene_preview.go",
+        "native/modules/graphview/scene_find_focus_test.go"
+      ],
+      "baseline": "A8BEFORE八域：七既有匹配candidate、Scene新测试ABSENT；view.go保护段只读；S316两包2201旧+9提案。",
+      "postimage": "S374八件均已写完/回读并交审，七前像+一ABSENT及独立after副本/diff齐；after.json完整SHA256=9cb0ed2cd534685790f75cea89d03cdbed5be620e077563cd7debf186d439faa。search_navigation15187B/aafde7c2…；workbench8521B/f7877e02…；Scene11844B/f8bfc102…；完整八件见S374_REPORT/A8AFTER。这是交审快照非正式freeze。",
+      "consumed_dependencies": "R2-01～08/S316与R35 Q2；A15共享workbench等须错窗；不得借A9共享Host域。 S374源码报告声明R2-06/07八域内实现、无冲突停手/增域；仍须独审/真实执行证明。R37只接受漂移归因和接续政策，不接受A8行为。",
+      "independent_review": "S374实施报告已到，独审在账本列X127进行中；本截面未消费X127结论，NOT_DETERMINED；S316仅准备静核。",
+      "actual_run": "九声明及32旧函数体、保护段/18准备件做静态核对；旧Ctrl+F前像/复现配方已留，实际RED/编译/GREEN/vet/build均未跑。",
+      "not_run_or_not_accepted": "正式注册、RED、GREEN、vet、build全部HOLD/NOT_RUN；不得混入其他片。",
+      "failure_originals": [
+        "A8OLD"
+      ],
+      "debts": [
+        {
+          "id": "D07-01",
+          "title": "已交八域源码的独审/实际合同核验",
+          "status": "OPEN",
+          "responsible_role": "S374源码写者/Bodhi；完成情况NOT_DETERMINED",
+          "closure_condition": "源码与七前像/一缺席/后像/diff已交，独审仍须核R2-02～08的实际效果边界、延迟View/Scene身份、Issues持久去重/旧oracle；若审出八域不成立再报最小增域，不从实现者静态自检推验收。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q2"
+            },
+            {
+              "source": "R2",
+              "pointer": "R2-03/06/07"
+            },
+            {
+              "source": "A8BEFORE",
+              "pointer": "/files"
+            },
+            {
+              "source": "S374_REPORT",
+              "pointer": "全报告/R2-06/07/欠账"
+            },
+            {
+              "source": "A8AFTER",
+              "pointer": "实际后像/九声明/静态收据"
+            }
+          ]
+        },
+        {
+          "id": "D07-02",
+          "title": "源码独审与待验检查点",
+          "status": "OPEN",
+          "responsible_role": "Bodhi绑定独审，Git资格方",
+          "closure_condition": "先独审实际停写源码；Git工具资格成立后再片级提交/远端精确回读，不以源码独审代运行。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q2/Q3"
+            },
+            {
+              "source": "X123",
+              "pointer": "第5项"
+            },
+            {
+              "source": "S374_REPORT",
+              "pointer": "本次实际检查/责任分界"
+            },
+            {
+              "source": "R37",
+              "pointer": "Q1"
+            }
+          ]
+        },
+        {
+          "id": "D07-03",
+          "title": "九拟议身份正式注册HOLD",
+          "status": "OPEN",
+          "responsible_role": "Bodhi/实际身份冻结者/独审",
+          "closure_condition": "A7行为接受、检查点远端回读及片级运行条件齐后，从实选后像重新展开并新后继正式登记，保validation6不变。",
+          "evidence": [
+            {
+              "source": "S316",
+              "pointer": "注册门/身份表"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q2末段"
+            }
+          ]
+        },
+        {
+          "id": "D07-04",
+          "title": "同名真实行为RED及GREEN执行HOLD",
+          "status": "OPEN",
+          "responsible_role": "独立运行者，具名NOT_DETERMINED",
+          "closure_condition": "获得后续执行许可后，用RoutesRejectWithoutPanelOrFocusEffects证明旧实现实际打开/聚焦及新行为；保存双流/exit，不以编译失败或helper代RED。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-08"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q2"
+            }
+          ]
+        },
+        {
+          "id": "D07-05",
+          "title": "实际两全包union与分阶段链HOLD",
+          "status": "OPEN",
+          "responsible_role": "Bodhi冻结/阶段执行及独审",
+          "closure_condition": "实际后像双向展开旧新两全包、capture/预算/隔离，按test→review→vet→review→build；2210/2206+4只是旧基线提案，不照搬成绩。",
+          "evidence": [
+            {
+              "source": "A8UNION",
+              "pointer": "whole proposal"
+            },
+            {
+              "source": "A8PLAN",
+              "pointer": "whole proposal"
+            },
+            {
+              "source": "S316",
+              "pointer": "section2"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q2"
+            }
+          ]
+        },
+        {
+          "id": "D07-06",
+          "title": "完整Label/截断/失效路由及后续平台验收",
+          "status": "OPEN",
+          "responsible_role": "A8 Scene/可读性owner，Windows B6角色",
+          "closure_condition": "取实际provider/owner证据核截断与未知完整性不同提示、可读Label及失败Issues去重；范围按R2，A7不自动接受后来A8，最终L5/相关Windows另验。",
+          "evidence": [
+            {
+              "source": "R2",
+              "pointer": "R2-04～08"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q3两次冻结"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "SOURCE_WRITTEN_STATIC_SELF_CHECKED",
+        "X独审NOT_DETERMINED",
+        "REGISTRATION_HOLD",
+        "RED/GREEN/vet/build_HOLD",
+        "A7/后来A8字节分开"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D08",
+      "slice": "A12",
+      "writer_or_historical_executor": "合同历史S325；当前后继星驰S375",
+      "write_scope": [
+        "产品源码写域零",
+        "新域 a12-contract-successor-s375-20261129/ 九件+报告，10件"
+      ],
+      "baseline": "R1冻结III–V/F1–F7，A12FREEZE 26650B/e38a46e4…；不重写。",
+      "postimage": "S375新10件后像A12ART；25检查+F1–F7；100输入pin；4既有路线前像匹配/6新路径ABSENT；28身份仅提案。",
+      "consumed_dependencies": "S325、R1/R2-27、POC01/02/原7SVG/原warning字体；实际A11 parse/svg已漂移，不能继承旧producer资格；D02历史go.mod例外、D03共享树变化保留。",
+      "independent_review": "账本X126运行中，取样未见报告，结论NOT_DETERMINED；S325不是S375独审。",
+      "actual_run": "合同pin稳定；静态100输入/12保护；旧PNG28完整解码尺寸正确，不是重跑，canvas内容仍旧14/14不合格。",
+      "not_run_or_not_accepted": "真实SVG/receipt十文件实施HOLD；PNG后置ErrPNGUnsupported保留；PDF/打印各HOLD；Go/后端/worker/B7均NOT_RUN。",
+      "failure_originals": [
+        "S375",
+        "A12VERIFY",
+        "A12UND"
+      ],
+      "debts": [
+        {
+          "id": "D08-01",
+          "title": "U01 中性 artifact 与共享生命周期未实施，S1 HOLD。 尚缺具体 DTO/API/ABI、payload/warning 所有权、完整 request/page/source/font-set/policy 身份、预算 ledger、主/清理次因 Is/As、settle/释放点及 A9 生产映射。概念名字不是已落地接口。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "artifact/宿主合同写者补具体实施方案和 policy 实值，A9 唯一合同 owner 对齐；独审实际范围，Root 另签产品写域。当前无源码写权，不以合同冻结或 R35 实现排序解除 HOLD。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U01；来源pin `C` §3.1、3.4、3.5；`R1` §2；`R2` R2-27；`P02/P03/P04/P05/P11/P12/P13/P20`；`A9-ALIGN`；CT01/02/10/12–17/21。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U01"
+        },
+        {
+          "id": "D08-02",
+          "title": "U02 真实 SVG 发布/receipt 十文件路线未交付、实施 HOLD。 缺真实 published/verified/durability/temp-cleanup 回执；现有 committed 丢弃、Remove 错误未观测；发布失败仍须保留原 warning。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "document/artifact 写者交真实 IO seam、发布前/后故障、目标替换/未知归属、清理次因、同步 cutoff 与 HTML/旧 wrapper 兼容证据；App 消费真实 receipt，独审核实并由 Root 另签。假回执只证披露层，不满足真实发布路线。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U02；来源pin `C:214–216`；`PLAN` §2.4、3；`READY` §4；`P05:394–407/P06:69–70/P07:102–112/P08:17–19,57,94–98/P09/P10`；CT18–20、G01/G02。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U02"
+        },
+        {
+          "id": "D08-03",
+          "title": "U03 28 个拟议身份未正式注册/落地/执行；执行准备未齐。 无正式展开的 registry、最终 affected union、实际后像冻结、wrapper/env 配对、工具资格、独占 Go 窗及独审签发。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "S1 测试/执行准备方在**新后继**登记精确身份和独立 oracle，保留旧身份，重推新增包、足额 union 与 capture；Root 另批运行顺序，唯一 Go 槽按新冻结执行。不能将预计 28 加进 validation6、不能把本轮静态检索写为测试 PASS。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U03；来源pin `PLAN` §5–6 的 28 顶层/0嵌套；`READY` §2、5；`REGISTRY` §2.5 为早期估算；`SOURCE-OBSERVATION.json` 的逐身份提案观察及六个缺席文件；`P26` 仅既有测试。CT24。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U03"
+        },
+        {
+          "id": "D08-04",
+          "title": "U04 生产 PNG 光栅后端、路由及请求 policy 未交付，继续后置。 无 PNGArtifact/DPI 参数/ceil 分配/alpha 合成/资源及字体策略；当前 raster/png.go 是读入准入，不是导出。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "后端写者另片申请具体版本、离线封装、工具链、资源与字体许可、policy 集合及输出/像素/workspace/聚合预算。resvg 仅优先候选；Root 分签依赖和产品接入前不得解除 ErrPNGUnsupported，不默认批准新依赖、第五 worker、协议/包成员或开关。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U04；来源pin `C` §3.1–3.3、5；`R1` §2；`R35` 槽7；`P01:19,347–379/P02/P13/P14/P24/P28`；CT01–11/15/22–23。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U04"
+        },
+        {
+          "id": "D08-05",
+          "title": "U05 生产 PNG F1–F7 保真准入未取得。 固定 canvas POC 02 14/14 内容失败；已有尺寸修正和本轮解码不等于内容通过；没有获准新候选的同批重跑。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "测试及后端写者在全新输出根按**原七 SVG、原 warning、原字体/参考**重跑 14 组；完整解码、逐段/字/箭头与 alpha/几何/精确尺寸全部通过才交 Root。任一强制项失败即拒绝；不重建参考以迎合候选、不将旧 POC 的未执行/失败改为通过。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U05；来源pin `C` §4、§5.2；`R1` §2；`P02-MD/P02-JSON/DETAIL/CJK/GLYPH/ARROWS/SAMPLES/SVG-1…7/WARNING-1…3/FONT-1…3/PNG-1…28`；F1–F7。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U05"
+        },
+        {
+          "id": "D08-06",
+          "title": "U06 后端许可、真实 worker/Windows、退出释放与真实体积证据未准入。 旧 canvas 模块/字体/许可盘点是候选材料，不是产品批准；旧独立程序差值不是 LevNote 实际包增量。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "后端/来源/Windows 角色交实际依赖及字体闭包、授权资源、取消/timeout/join/poison/stale/真实发布、host/worker/字体/压缩包实测；Root 分签依赖、产品和平台。若改变协议、引擎数或包成员，A13/A16/Windows 重冻。不能据本轮静态已有 barrier 称真机接受。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U06；来源pin `C:383–398`；`P02-MD` §6–8；`DEPS/SIZE/FONT-LICENSE-1…3`；`P11/P12/P14/P24`；CT16/20/22–23。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U06"
+        },
+        {
+          "id": "D08-07",
+          "title": "U07 PDF 直出未交付，HOLD。 缺独立产品范围、源序/多页、字体嵌入、预算及完整解码 oracle。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "PDF 合同/后端角色另片交范围、页面/方向/边距/fit、缺字和失败保草稿策略及真实输出；经独审/Root 另准。系统“另存为PDF”不等于原生直出，不用 PNG 延期替 PDF 定案。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U07；来源pin `C:373–379`；`R2` R2-27 的 PDF/打印行；`P14:9–16,38–63` 无 PDF engine；CT25。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U07"
+        },
+        {
+          "id": "D08-08",
+          "title": "U08 系统打印未交付，HOLD。 缺打印输入 PDF/HTML 的批准合同、spooler/job/驱动和实物 oracle；无 B7 完成。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "系统打印/Windows 角色分别交打印页序、全件或明确拒绝、Flush失败保草稿、取消与真实 job/实际设备输出。打开对话框不是打印成功，legacy Tauri 不作原生 fallback。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U08；来源pin `C:373–379`；`R1` §2；`R2` R2-27；`P14`、`P22` 仅既有 HTML；CT25。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U08"
+        },
+        {
+          "id": "D08-09",
+          "title": "U09 多页 all-pages PNG 与生产者后像消费未交付。 当前 draw.io 仍是显式所选单页；A11 变更后新 producer 不自动继承旧 POC 同源/几何结论。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "页面/导出 owner 另定容器/序列/拼接与原子失败合同；几何/测试 owner 在独审及 Root 选定 A11 后像后重钉消费 pin，补独立 oracle 和兼容覆盖。原七 SVG 保持冻结，不用新 producer 输出替换旧保真基准。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U09；来源pin `C:68–77`、§5；`P04/P15/P16/P18`；`PARITY/OLD-SVG/OLD-PARSE/P17/OLD-MINDMAP`；CT03、D01。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U09"
+        },
+        {
+          "id": "D08-10",
+          "title": "U10 Markdown/代码全文 PNG/SVG 布局 producer 未交付。 既有 Markdown HTML 不等于整页布局/分页；legacy 清理未开展。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "文档布局角色另片交获准 producer、资源/字体与整页/分页策略；本轮不承诺、不接后端以掩盖 producer 缺失。不以旧 Tauri 导出/打印路径替代原生实现。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U10；来源pin `C:66,75,379`；`P21/P22:102–112,286起/P14`；CT25。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U10"
+        },
+        {
+          "id": "D08-11",
+          "title": "U11 历史证据沿革仍有未闭合记录。 POC 01 go.mod 摘要例外延续；旧 audit 顶层 CANVAS_NOT_EXECUTED/REVIEW_REQUIRED 与旧依赖聚合错误只能结合02及 corrected 件阅读。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "POC 证据维护角色在新后继交具名沿革及消费索引；保留旧文件，不写旧 manifest、不重跑已消费目录、不把历史例外伪装为本轮改动。02 的819/819和139/139不使01的67项变成全部相符。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U11；来源pin `S325` G1/G8；`P01-MANIFEST/POC-MOD/BASE139/P02-MD/DETAIL/DEPS`；D02。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U11"
+        },
+        {
+          "id": "D08-12",
+          "title": "U12 本后继材料独审、Root 接受和 goals 报告具名副本仍缺。 本轮为执行者自检；未形成 Git 提交/远端回读，也未获得发行接受。",
+          "status": "HOLD_OR_UNDELIVERED",
+          "responsible_role": "详见继承U项末列；职责角色尚未具名者由Bodhi绑定",
+          "closure_condition": "Bodhi 绑定独立 X 审阅者，按本件实际后像审查；有 goals 目录写权的控制方将报告 create-only 交接到 `/home/hatch/workspace/goals/levnote/hidden_files/tasks/s375-result.md` 并回读。该目录不在本轮可写根，未尝试越权；不能把仓库副本说成 goals 已落盘。Git 若另行排程，须按 R2-23 资格和实际远端回读，不在本任务暗做。",
+          "evidence": [
+            {
+              "source": "A12UND",
+              "pointer": "U12；来源pin `R35` 独审/交付规则；本目录 `FILE-SCOPE.md/VERIFICATION.json/ARTIFACTS.json`；仓库 `tasks/s375-result.md`。"
+            },
+            {
+              "source": "S375",
+              "pointer": "合同后置项"
+            }
+          ],
+          "inherited_id": "U12"
+        }
+      ],
+      "gate_separation": [
+        "合同已冻结仅此层",
+        "SVG真实回执HOLD",
+        "PNG后置未交付",
+        "PDF/打印HOLD",
+        "A17/B7/W2/W3/D1不代签"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    },
+    {
+      "record_id": "D09",
+      "slice": "X61/A7整链及A17/L5后置门",
+      "writer_or_historical_executor": "历史S364～S367；控制方Bodhi/具名Root角色；未来执行者待排",
+      "write_scope": [
+        "本轮零产品/X61控制件写域；仅引用既有原冻结、裁定和失败证据"
+      ],
+      "baseline": "X61须消费R28等已选原冻结对象；不得用未来main替代。R34与S367环境失败及0/2样本仍在。",
+      "postimage": "本轮没有新X61后像、签署或正式运行；G1–G5 MISSING/BLOCKED；BLOCKED_BEFORE_CURRENT_CONTROL_AND_CHILD。",
+      "consumed_dependencies": "R28/R30～34与S366/367只按原范围保留；SIGSTOP、ENOSPC、管道write都不等fsync样本；异机能力不代本机现场门。",
+      "independent_review": "X120独审未达到送审条件；新fsync样本后的独审/Root确认NOT_DETERMINED。",
+      "actual_run": "历史S367 NFS mount EPERM等环境探测；两个真实fsync样本NOT_RUN。",
+      "not_run_or_not_accepted": "样本2份→X120→Root确认→现场/既定签署→X61原冻正式轮→Root A7；最终集成A17/L5另冻且本任务不执行。",
+      "failure_originals": [
+        "S367",
+        "R34"
+      ],
+      "debts": [
+        {
+          "id": "D09-01",
+          "title": "R34真实fsync慢后返回样本",
+          "status": "OPEN",
+          "responsible_role": "Bodhi提供可恢复故障存储/健康持久域，执行者待具名",
+          "closure_condition": "沿冻结最终写路径关联writer/目标/fs请求进入和真实迟返回；O/outer心跳/双流/wait与九字段pin齐；不能SIGSTOP代测。",
+          "evidence": [
+            {
+              "source": "R34",
+              "pointer": "Q1/Q2.1"
+            },
+            {
+              "source": "S367",
+              "pointer": "样本(i)"
+            }
+          ]
+        },
+        {
+          "id": "D09-02",
+          "title": "R34真实fsync至原界未返回样本",
+          "status": "OPEN",
+          "responsible_role": "同D09-01，独立外层需健康持久化域",
+          "closure_condition": "关联未完成请求；B=min(D,Dclose,实际采用Dp)，无Dp不填；终点为write+file/dir fsync+稳定回读严格早于B；无终件记NO_TERMINAL_FACT，清理/迟到另账。",
+          "evidence": [
+            {
+              "source": "R34",
+              "pointer": "Q2.1/2"
+            },
+            {
+              "source": "S367",
+              "pointer": "样本(ii)"
+            }
+          ]
+        },
+        {
+          "id": "D09-03",
+          "title": "X120独立复审",
+          "status": "OPEN",
+          "responsible_role": "Bodhi送审；独立X120或新具名后继",
+          "closure_condition": "两真实样本及版本/接线/负载/异机差异完整后独审，不用本机无条件推断豁免。",
+          "evidence": [
+            {
+              "source": "R34",
+              "pointer": "Q2.3"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q3最后补验"
+            }
+          ]
+        },
+        {
+          "id": "D09-04",
+          "title": "Root能力及确切对象确认",
+          "status": "OPEN",
+          "responsible_role": "具名LevNote Root角色",
+          "closure_condition": "X120通过后先报Root确认；新源码/Runtime外层版本不擅自继承R32例外；不得以正式轮补能力测量。",
+          "evidence": [
+            {
+              "source": "R34",
+              "pointer": "Q2.3"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q3"
+            }
+          ]
+        },
+        {
+          "id": "D09-05",
+          "title": "本机现场门及既定生产签署",
+          "status": "OPEN",
+          "responsible_role": "现场控制者/Bodhi与Root各自签署",
+          "closure_condition": "落实本机权限/namespace/keeper/余量/ACK；Root签root-release，Bodhi fresh current-control及既定同调用核对，未实签不预填。",
+          "evidence": [
+            {
+              "source": "R34",
+              "pointer": "Q2.3/末段"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q3最后补验"
+            }
+          ]
+        },
+        {
+          "id": "D09-06",
+          "title": "X61原冻结正式链",
+          "status": "OPEN",
+          "responsible_role": "唯一具名执行者；当前NOT_DETERMINED",
+          "closure_condition": "现场门及签署齐后仅按X61原冻对象与单Go槽正式运行，保双流/退出/父wait/guard/产物；不可改用届时main。",
+          "evidence": [
+            {
+              "source": "R35",
+              "pointer": "Q3最后补验"
+            },
+            {
+              "source": "R1",
+              "pointer": "section1 A7正式轮"
+            }
+          ]
+        },
+        {
+          "id": "D09-07",
+          "title": "Root A7有界行为裁定",
+          "status": "OPEN",
+          "responsible_role": "具名LevNote Root角色",
+          "closure_condition": "同一原冻结完整证据交Root裁定；G1=73、G2=5369是历史期待不是本次通过；后来字节不得顺带接受。",
+          "evidence": [
+            {
+              "source": "R1",
+              "pointer": "section1末段"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q3两次冻结"
+            }
+          ]
+        },
+        {
+          "id": "D09-08",
+          "title": "最终集成A17/L5及Windows/D1后置",
+          "status": "OPEN",
+          "responsible_role": "Bodhi收齐片账/选源与资源；Root签各门",
+          "closure_condition": "先补A8等欠验，最终集成Git SHA另冻产品/工具/依赖/精确身份/SKIP/capture，L5六根同冻链；后同包W1→W2→W3及CI/D1。此任务只挂账，不冻结不运行不签。",
+          "evidence": [
+            {
+              "source": "R1",
+              "pointer": "section3 A17/L5/Windows及交付责任"
+            },
+            {
+              "source": "R35",
+              "pointer": "Q1最后一段/Q3"
+            }
+          ]
+        }
+      ],
+      "gate_separation": [
+        "R22治理RELEASE不等已运行",
+        "X61 BLOCKED",
+        "A7行为未接受",
+        "A17最终冻结禁止",
+        "L5 NOT_RUN",
+        "Windows/D1后置"
+      ],
+      "git": "GIT_HOLD / no new qualified checkpoint or remote receipt established by S377",
+      "A7": "NOT_ACCEPTED for selected current live postimage",
+      "A17_L5": "NOT_FROZEN / NOT_RUN / NOT_ACCEPTED; prohibited in this task"
+    }
+  ]
+}

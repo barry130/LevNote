@@ -1,0 +1,115 @@
+{
+  "files": [
+    {
+      "path": "tasks/s379-evidence/audit.json",
+      "bytes": 11011,
+      "sha256": "5b6084f03577611b8ef25ca11692fa4a3b92e80cb6acfced0b8b575442404432"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/command.txt",
+      "bytes": 82,
+      "sha256": "7d34117c9fd99168ab835a41a87513e783996b3907b6d8dd995b75c74588186a"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/lock-acquired.txt",
+      "bytes": 21,
+      "sha256": "bd135b6008fc8f621df798a93d317ab8272ee82bdc9ed25915a31f86ea96b2b9"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/lock-requested.txt",
+      "bytes": 43,
+      "sha256": "a406fa5d5d15103da0575197839161a64f7fa5ecf01a30ab3da606b3c64277be"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/post-run-inputs.txt",
+      "bytes": 790,
+      "sha256": "32e29f2c6d67cf91e1ac37fb7e90232ebf82c42b49da30e7fa96fe160336d71d"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/pre-run-inputs.txt",
+      "bytes": 790,
+      "sha256": "32e29f2c6d67cf91e1ac37fb7e90232ebf82c42b49da30e7fa96fe160336d71d"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/proc-scans.txt",
+      "bytes": 32,
+      "sha256": "8f5ed383671a68be5d437970aaa18d50a996eb8d0c75ab818f60c0a01024c8ba"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/stdout.txt",
+      "bytes": 10808,
+      "sha256": "94b9743164d787485117e80cd859ae6de0ebc7b10cbfbf463c35f4414fa77be1"
+    },
+    {
+      "path": "tasks/s379-evidence/run01/terminal-statuses.txt",
+      "bytes": 5574,
+      "sha256": "87b3e7632ac7e7113b1cafdbeba6b5e8e1b6a6c7feaaf87a95e4b59ce2f90c92"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/command.txt",
+      "bytes": 82,
+      "sha256": "7d34117c9fd99168ab835a41a87513e783996b3907b6d8dd995b75c74588186a"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/lock-acquired.txt",
+      "bytes": 21,
+      "sha256": "cc4a979d7d49b8a305c94e04b630a38769b68d52ba5adc5ac5e4474a0d9c640e"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/lock-requested.txt",
+      "bytes": 43,
+      "sha256": "a406fa5d5d15103da0575197839161a64f7fa5ecf01a30ab3da606b3c64277be"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/post-run-inputs.txt",
+      "bytes": 790,
+      "sha256": "dd71d37b2edd2597f0f68146bc28c4f2c387df3e63e6dcb627363a20b4252af6"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/pre-run-inputs.txt",
+      "bytes": 790,
+      "sha256": "dd71d37b2edd2597f0f68146bc28c4f2c387df3e63e6dcb627363a20b4252af6"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/proc-scans.txt",
+      "bytes": 32,
+      "sha256": "5b1a788ace33a401edf7c44f9153d1c2bd3a03272304ba2a872c192b9ead403b"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/stdout.txt",
+      "bytes": 10808,
+      "sha256": "278532cfe32b7fc31497ecdbde57130a9bd307740550b56b2260ab3b4e72dbcf"
+    },
+    {
+      "path": "tasks/s379-evidence/run02/terminal-statuses.txt",
+      "bytes": 5574,
+      "sha256": "1d6e7e5b8508ad50c5e5591aaedab50e52e9d1d617a2b3675d6382907eb2d0d0"
+    },
+    {
+      "path": "tasks/s379-result.md",
+      "bytes": 12015,
+      "sha256": "baaa9f0658943a5a16566fdcf84b8532b3149375807749411148ef70c34b5e74"
+    }
+  ],
+  "self_excluded": true
+}

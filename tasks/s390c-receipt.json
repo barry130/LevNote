@@ -1,0 +1,26 @@
+{
+  "task": "S390c",
+  "verdict": "FAILED_STOPPED / NOT_DETERMINED / GIT_HOLD",
+  "report": {
+    "path": "tasks/s390c-result.md",
+    "bytes": 20490,
+    "sha256": "41f1d72a626dd44b8806bd86971e410b02197f15e21da913cbbf790cc3c02f57"
+  },
+  "evidence_manifest": {
+    "path": ".localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-03/evidence-manifest.json",
+    "bytes": 5634,
+    "sha256": "0645cb6e03eecaf1b72b138cb60e0833ab329264c7429a703e14498960b44673"
+  },
+  "file_count": 33,
+  "matrix": {
+    "bound_before": 0,
+    "bound_after": 0,
+    "unbound_before": 41,
+    "unbound_after": 41
+  },
+  "git_real_comparison": "NOT_RUN",
+  "remote_http_comparison": "NOT_RUN",
+  "failure_stage": "full-archive-safety-audit",
+  "goals_delivery": "NOT_WRITTEN: absolute goals outside permitted writable roots; report created at requested relative project tasks path",
+  "continuation": "R40 failure-stop followed; no rerun, run04, extraction or cmp after new audit failure"
+}

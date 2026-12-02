@@ -1,0 +1,10 @@
+--- tasks/s454-evidence/before/app_test.go	2026-11-30 21:07:37.662775109 +0800
++++ tasks/s454-evidence/after/app_test.go	2026-11-30 21:14:28.085565551 +0800
+@@ -1382,6 +1382,7 @@
+ 	runner := newControlledExporter()
+ 	a.exporter = runner
+ 	tester := ui.NewTester(a.View, 760, 480)
++	tester.Frame()
+ 	call, job := awaitExportCall(t, runner), a.previewJob
+ 	call.response <- previewSuccess()
+ 	awaitPreviewDone(t, job)

@@ -1,0 +1,46 @@
+{
+  "time": "2026-11-29T06:38:37.720935+00:00",
+  "type": "EXECUTOR_MECHANICAL_CHECK_NOT_INDEPENDENT_REVIEW",
+  "verdict": "PASS",
+  "commands": [
+    {
+      "label": "01-formats",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "vet",
+        "-p=1",
+        "./formats/..."
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "started": "2026-11-29T06:37:31.399240+00:00",
+      "completed": "2026-11-29T06:37:33.970640+00:00"
+    },
+    {
+      "label": "02-modules",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "vet",
+        "-p=1",
+        "./modules/..."
+      ],
+      "exit": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "started": "2026-11-29T06:37:34.788910+00:00",
+      "completed": "2026-11-29T06:37:42.404273+00:00"
+    }
+  ],
+  "inputGuardCount": 6,
+  "inputCount": 1417,
+  "slotScans": 4,
+  "monitorRecords": 39,
+  "waitCount": 0,
+  "lockAcquired": "2026-11-29T06:37:30.934219+00:00",
+  "lockReleased": "2026-11-29T06:37:43.202721+00:00",
+  "reviewer": "X138 preappointed, pending",
+  "build": "NOT_RUN"
+}

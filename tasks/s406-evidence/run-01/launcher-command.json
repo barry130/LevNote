@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-29T08:16:43.963065+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-u",
+    "tasks/s406-evidence/run-01/s407-supervisor.py"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "single_use": true,
+  "supervisor_sha256": "50ec4eee826420df9ab788edf24108fd0781e5a10d42589fc5c99f3e7251b2d7"
+}

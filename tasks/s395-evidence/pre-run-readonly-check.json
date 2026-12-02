@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-29T06:54:04.718157+00:00",
+  "freeze_files": 1472,
+  "hash_and_stat_equal": true,
+  "Go_invoked": false,
+  "slot_held": false,
+  "processes": [],
+  "reason": "No Go launch before X134 actual-image scenario-contract gate; process snapshot does not claim a held exclusive slot"
+}

@@ -1,0 +1,43 @@
+{
+  "generation": "S401-A15-Tab-Freeze-01",
+  "frozen_files": 1540,
+  "directories_checked": 137,
+  "readbacks": [
+    {
+      "label": "freeze-readback-01",
+      "files_checked": 1540,
+      "directories_checked": 137,
+      "drift": [],
+      "membership_drift": []
+    },
+    {
+      "label": "freeze-readback-02",
+      "files_checked": 1540,
+      "directories_checked": 137,
+      "drift": [],
+      "membership_drift": []
+    }
+  ],
+  "caller_pins_match": 5,
+  "r37_inputs_match": 28,
+  "four_stopped_match": 4,
+  "s374_after_match": 8,
+  "s374_forbidden_identities": 9,
+  "planned_roots": [
+    22,
+    55,
+    166
+  ],
+  "planned_expected": [
+    22,
+    168,
+    525
+  ],
+  "a15_status": "NOT_RUN",
+  "run_directory_empty": true,
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "report_sha256": "0ee47aca28a955da5436940260f9e656ab53c23af7a8f186f5a36bb4ad2073cf",
+  "artifact_manifest_sha256": "25ce6c12fcbb191fb4b35071973b1dfe65cf1c2dd7e4ac25acd0350a7257b68b",
+  "scope": "Static preparation verification only; does not claim runtime monitoring, X134 preflight/result review, or Root acceptance."
+}

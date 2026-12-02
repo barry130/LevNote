@@ -1,0 +1,77 @@
+{
+  "material_revision": "S463g-final-01",
+  "material_manifest": {
+    "bytes": 19105,
+    "sha256": "8b00a27c7fc9dbb572510113327e43c71aeb6133b4da0c87f5d7bddedbac60a1",
+    "device": 97,
+    "inode": 1517325,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796067821129320178,
+    "ctime_ns": 1796067821129320178
+  },
+  "attestations": [
+    {
+      "path": "static-audit.json",
+      "bytes": 3302,
+      "sha256": "edda21a67e8265c565b0360c1d9cf24b042a4aee0cd00e50991db1a2a66fd7ba",
+      "device": 97,
+      "inode": 1517324,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796067820949005687,
+      "ctime_ns": 1796067820949005687
+    },
+    {
+      "path": "readback-01.json",
+      "bytes": 18904,
+      "sha256": "122a42ffeb40b22009945580dd14510dae8bc96ededc011cde3bcedb215b5803",
+      "device": 97,
+      "inode": 1517326,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796067821245599452,
+      "ctime_ns": 1796067821245599452
+    },
+    {
+      "path": "readback-02.json",
+      "bytes": 18904,
+      "sha256": "380d3a438e0fca8772617e6dc490d0dea130b1fc9071c67a9be16219d77beaac",
+      "device": 97,
+      "inode": 1517327,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796067823425717857,
+      "ctime_ns": 1796067823425717857
+    },
+    {
+      "path": "pin-self-check.json",
+      "bytes": 19077,
+      "sha256": "dec4cbb62b1836cd677a506211e594860d89b96817ffb3c30551df47415fcfae",
+      "device": 97,
+      "inode": 1517328,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796067823527436991,
+      "ctime_ns": 1796067823527436991
+    },
+    {
+      "path": "artifact-inventory.md",
+      "bytes": 6623,
+      "sha256": "23449c70a6e3f8f136a1005e055e3ce424e32642461a483cb9302c578220410f",
+      "device": 97,
+      "inode": 1517329,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796067823541866264,
+      "ctime_ns": 1796067823541866264
+    }
+  ],
+  "all_match": true,
+  "material_delivery_complete": true,
+  "provenance_disposition_approved": false,
+  "preflight_pass": false,
+  "final_runtime_freeze_complete": false,
+  "host_execution_pending": true,
+  "formal_commands_run": 0
+}

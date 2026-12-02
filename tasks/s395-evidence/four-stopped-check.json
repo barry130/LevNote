@@ -1,0 +1,50 @@
+[
+  {
+    "path": "native/ui/editor/editor.go",
+    "bytes": 41493,
+    "sha256": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb",
+    "inode": 31119,
+    "mode": 33184,
+    "mtime_ns": 1795929835474775707,
+    "ctime_ns": 1795929835474775707,
+    "expected": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb",
+    "match": true,
+    "basis": "S368 stopped read-only image"
+  },
+  {
+    "path": "native/app/source_language_rename.go",
+    "bytes": 28651,
+    "sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+    "inode": 535165,
+    "mode": 33200,
+    "mtime_ns": 1795929836474480730,
+    "ctime_ns": 1795929836474480730,
+    "expected": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+    "match": true,
+    "basis": "S368 stopped read-only image"
+  },
+  {
+    "path": "native/ui/editor/tab_navigation_a15_test.go",
+    "bytes": 11908,
+    "sha256": "18d0e607da2ac0f72e72426c3927239116c0d705efdf2dc81a2e08c1882a6c01",
+    "inode": 1462095,
+    "mode": 33200,
+    "mtime_ns": 1795929767049192232,
+    "ctime_ns": 1795929767049192232,
+    "expected": "18d0e607da2ac0f72e72426c3927239116c0d705efdf2dc81a2e08c1882a6c01",
+    "match": true,
+    "basis": "S368 stopped read-only image"
+  },
+  {
+    "path": "native/app/source_language_rename_tab_a15_test.go",
+    "bytes": 21762,
+    "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1",
+    "inode": 1457273,
+    "mode": 33200,
+    "mtime_ns": 1795934968648759920,
+    "ctime_ns": 1795934968649759920,
+    "expected": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1",
+    "match": true,
+    "basis": "S395 stopped authorized test"
+  }
+]

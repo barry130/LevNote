@@ -1,0 +1,37 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "completed_utc": "2026-11-29T11:47:25.727570+00:00",
+  "source_files_checked": 1541,
+  "source_directories_checked": 137,
+  "first_readback_zero_drift": true,
+  "second_readback_zero_drift": true,
+  "readback_gap_seconds": 5.000620066,
+  "changed_source_files": [
+    "native/app/source_language_rename_tab_a15_test.go"
+  ],
+  "added_or_removed_source_files": [],
+  "changed_directory_memberships": [],
+  "dependent_pin_changes": 2,
+  "unrelated_pin_refreshes": 0,
+  "stage_contract_roots": [
+    22,
+    55,
+    166
+  ],
+  "stage_contract_full_depth": [
+    22,
+    168,
+    525
+  ],
+  "identity_count": 715,
+  "all_NOT_RUN": true,
+  "old_passes_imported": 0,
+  "allowed_skip_only": "levnote.local/native/ui/editor::TestRenderAcceptance",
+  "S374_excluded_count": 9,
+  "S374_stage_intersections": 0,
+  "app_full_package": "DEFERRED",
+  "run_directory_entries": 0,
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "scope": "Static preparation verification only; not X134 preflight, runtime guard, or execution."
+}

@@ -1,0 +1,25 @@
+{
+  "task": "S390b",
+  "verdict": "FAILED_STOPPED / NOT_DETERMINED / GIT_HOLD",
+  "report": {
+    "path": "tasks/s390b-result.md",
+    "bytes": 17997,
+    "sha256": "1f5a915ff3d31c85dba4eb6c000bf5faf89bf8e107d2a27cf41ce245a4d00c63"
+  },
+  "evidence_manifest": {
+    "path": ".localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-02/evidence-manifest.json",
+    "bytes": 3583,
+    "sha256": "787a0c2eed505529778ce23d8ac53bf52e51f054656301b48958fa8e029dc272"
+  },
+  "file_count": 20,
+  "matrix": {
+    "bound_before": 0,
+    "bound_after": 0,
+    "unbound_before": 41,
+    "unbound_after": 41
+  },
+  "git_real_comparison": "NOT_RUN",
+  "remote_http_comparison": "NOT_RUN",
+  "goals_delivery": "NOT_WRITTEN: outside developer writable roots; approval policy never",
+  "continuation": "candidate cap0 plan prepared, not run; new run authorization required by R40 failure-stop"
+}

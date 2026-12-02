@@ -1,0 +1,63 @@
+{
+  "time": "2026-11-29T06:13:24.169246+00:00",
+  "sourceTopCount": 8,
+  "entries": [
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/image_composition_test.go",
+      "name": "TestImageBuiltinAdapterIsNeutralAndReadOnly",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/image_composition_test.go",
+      "name": "TestDecodeImageComposesPNGAndJPEGWithoutPixelCopies",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/image_composition_test.go",
+      "name": "TestDecodeImageTransfersRejectionAndCancellation",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/image_composition_test.go",
+      "name": "TestDecodeImageUsesDeclaredSizeWithoutReadingFile",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/native_route_test.go",
+      "name": "TestNativeRouteAdapterCapabilitiesTemplateAndSemanticOutline",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/native_route_test.go",
+      "name": "TestNativeDrawioRouteCapabilitiesAndTemplate",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/native_route_test.go",
+      "name": "TestNativeRouteAdaptersOwnMutableCapabilities",
+      "run": 0,
+      "result": "NOT_RUN"
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "source": "native/modules/native_route_test.go",
+      "name": "TestInstalledSourceOutlineFactoryRemainsSchema2Only",
+      "run": 0,
+      "result": "NOT_RUN"
+    }
+  ],
+  "correction": "Original static inventory walked subdirectories and omitted native/modules root itself. All execution counts remain zero."
+}

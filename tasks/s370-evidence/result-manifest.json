@@ -1,0 +1,250 @@
+{
+  "created": "2026-11-29T05:40:28.217Z",
+  "files": [
+    {
+      "path": "native/formats/drawio/parse.go",
+      "bytes": 44156,
+      "sha256": "a4eef6933a05a0c5beaaad8375fe5205381c13068194d46d508e214db1c0d51b"
+    },
+    {
+      "path": "native/formats/drawio/svg.go",
+      "bytes": 16106,
+      "sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c"
+    },
+    {
+      "path": "native/formats/drawio/complex_shapes_test.go",
+      "bytes": 22540,
+      "sha256": "0f4efcc83016b80cf8a91faee2b876aa2631a0f72b35919d4b70f8f78d15e541"
+    },
+    {
+      "path": "native/modules/graphview/draw.go",
+      "bytes": 12366,
+      "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f"
+    },
+    {
+      "path": "native/modules/graphview/drawio_shapes_test.go",
+      "bytes": 11158,
+      "sha256": "7a3343b7fddca4ac96e3c6e6f0cd40acfdb660d89bb9a9e47b208d4d09c5d3b7"
+    }
+  ],
+  "attempts": [
+    {
+      "name": "attempt01",
+      "exit": "1",
+      "inputsUnchanged": true,
+      "processes": [],
+      "tests": [
+        {
+          "name": "TestA11ComplexShapeExactTokenAdmission",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeSelectorAndTransformDisclosure",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "fail"
+        },
+        {
+          "name": "TestA11ComplexShapeSharedGeometryFixedVertices",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeUneditedExactRoundTrip",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "fail"
+        },
+        {
+          "name": "TestA11ComplexShapeTargetPatchesPreserveSource",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeParseAndEditFailuresAreAtomic",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapePositionAndCreationRemainRefused",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "fail"
+        },
+        {
+          "name": "TestA11ComplexShapeSVGStructureGeometryAndSafety",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeSVGOutputBudgetAtomicity",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeIssuePageAndCellAttribution",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeNativeFixedGeometry",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeNativeAndSVGSupportParity",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeVisibleIssueDetails",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeDrawPreservesDocumentState",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "name": "attempt02",
+      "exit": "1",
+      "inputsUnchanged": true,
+      "processes": [],
+      "tests": [
+        {
+          "name": "TestA11ComplexShapeExactTokenAdmission",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeSelectorAndTransformDisclosure",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeSharedGeometryFixedVertices",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeUneditedExactRoundTrip",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeTargetPatchesPreserveSource",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeParseAndEditFailuresAreAtomic",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapePositionAndCreationRemainRefused",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "fail"
+        },
+        {
+          "name": "TestA11ComplexShapeSVGStructureGeometryAndSafety",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeSVGOutputBudgetAtomicity",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeIssuePageAndCellAttribution",
+          "package": "levnote.local/native/formats/drawio",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeNativeFixedGeometry",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeNativeAndSVGSupportParity",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeVisibleIssueDetails",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        },
+        {
+          "name": "TestA11ComplexShapeDrawPreservesDocumentState",
+          "package": "levnote.local/native/modules/graphview",
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tasks/s370-evidence/attempt01/after.json",
+      "bytes": 3467,
+      "sha256": "e3a4fb31f15369da40542ec771142f48ad2c9fcdf263b0a041aa459f61762303"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt01/before.json",
+      "bytes": 1306,
+      "sha256": "aeb2ec70a888e03f7dd292fde55be75ca0f22cd241804db0193226961a73bac1"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt01/command.txt",
+      "bytes": 134,
+      "sha256": "aa2f0ec774ba4c24289eeb45d01443adb134d45d923dd3303e3a6e7d3a00f3b5"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt01/exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt01/stdout.jsonl",
+      "bytes": 23439,
+      "sha256": "02dee5d82bd46e73372468e3077846dcacae3a5744af94e53f90248f00efa795"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt02/after.json",
+      "bytes": 3467,
+      "sha256": "d34191b28e59f58a0d22fa0150576ca2afe35411e47da695044842858129eef8"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt02/before.json",
+      "bytes": 1306,
+      "sha256": "07eaafd319d27ee51d9ba592ea806f9c21dfd119e57b36d9d89ce4e7aa15b7be"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt02/command.txt",
+      "bytes": 134,
+      "sha256": "aa2f0ec774ba4c24289eeb45d01443adb134d45d923dd3303e3a6e7d3a00f3b5"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt02/exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s370-evidence/attempt02/stdout.jsonl",
+      "bytes": 25806,
+      "sha256": "1b5389e5f34d79fd72a36fa034c591c5239831690ca6c810943c4912b8a55926"
+    }
+  ]
+}

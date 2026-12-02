@@ -1,0 +1,15 @@
+{
+  "time": "2026-11-29T05:49:03.707Z",
+  "report": {
+    "path": "tasks/s376-result.md",
+    "bytes": 9463,
+    "sha256": "c3d1d789befd04779ed324eb2a608685df8dbf12fb3b658629d12bc037701a4f"
+  },
+  "all14ReportRowsMatchNewRun": true,
+  "frozenFilesStillMatch": true,
+  "allManifestEvidenceStillMatches": true,
+  "sourceStillAtStoppedImage": true,
+  "encoding": "UTF-8/no-BOM/LF",
+  "goalOutputWritten": false,
+  "goalOutputLimitation": "outside permitted writable roots"
+}

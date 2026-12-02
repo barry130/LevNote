@@ -1,0 +1,113 @@
+{
+  "schema": "LEVNOTE_S380_SUBMISSION_MANIFEST_V1",
+  "created_utc": "2026-11-29T06:06:11.478794+00:00",
+  "selected_chain_id": "LEVNOTE-CHECKPOINT-GIT-S380-01",
+  "package_file_count": 11,
+  "payload_count": 10,
+  "manifest_excludes_itself": true,
+  "payloads": [
+    {
+      "path": "tasks/s380-evidence/01-policy-and-history.md",
+      "bytes": 24808,
+      "sha256": "3d09bcb88378247a4efa1f0ed5a8148ae160d456105b1b858c6e12b097d329bb"
+    },
+    {
+      "path": "tasks/s380-evidence/02-chain-runtime.json",
+      "bytes": 190418,
+      "sha256": "ed1bc8a9956c3ff77d580f3f83e05dacb92af16f5a80897d2cf40a5211656958"
+    },
+    {
+      "path": "tasks/s380-evidence/03-source-license.json",
+      "bytes": 303763,
+      "sha256": "c5730bf9cb6a3149995c4b4e5f942cfb11788dfde443efb684c5d5b7d3537954"
+    },
+    {
+      "path": "tasks/s380-evidence/04-config-environment.json",
+      "bytes": 22135,
+      "sha256": "96c3b0d4f9e19c837594d7de99d64f30063d4d883834e870e69e791b55179a34"
+    },
+    {
+      "path": "tasks/s380-evidence/05-consumer-argv.md",
+      "bytes": 6109,
+      "sha256": "0453073a2badc975873c68bd389276c2fe7b275edc79504edc81369a8d964b92"
+    },
+    {
+      "path": "tasks/s380-evidence/06-collect.py",
+      "bytes": 19516,
+      "sha256": "1249dc85179cfefc6d5c75952fe63afbe73feefdecbe6576c73599253ba44d56"
+    },
+    {
+      "path": "tasks/s380-evidence/07-verification.json",
+      "bytes": 4400715,
+      "sha256": "7e2f14b26dd6eacc0c90b95724124f4e22c05b97502847055f3aa44f85f8e00c"
+    },
+    {
+      "path": "tasks/s380-evidence/08-open-items.json",
+      "bytes": 5666,
+      "sha256": "9a7af32999c9201a1dc8649d804f7f4b9cad2d1b86ea9d32492230cbc556f72d"
+    },
+    {
+      "path": "tasks/s380-evidence/09-supplement.json",
+      "bytes": 782156,
+      "sha256": "ebf2594170e9518350ef5b827e3b16f4ce1b2c327a97b638951e2618879f7d01"
+    },
+    {
+      "path": "tasks/s380-result.md",
+      "bytes": 16424,
+      "sha256": "356331114e55d3429da0c106c22126275632f528a3626cca1a8e21f612c383ce"
+    }
+  ],
+  "overall_qualification": "NOT_DETERMINED / GIT_HOLD / QUALIFICATION_OPEN",
+  "formal_git_write_actions": "NOT_RUN",
+  "package_checks": {
+    "all_payloads_read_back": true,
+    "all_outputs_created_exclusively": true,
+    "expected_evidence_files": 9,
+    "credential_contents_read_or_hashed": false,
+    "known_PAT_pattern_scan": "PASS (does not prove universal secret detection)",
+    "initial_protected_count": 4421,
+    "initial_changed_count": 0,
+    "final_protected_recheck_count": 4421,
+    "final_changed_count": 1,
+    "json_payloads_parse": "PASS"
+  },
+  "final_protected_differences": [
+    {
+      "before": {
+        "path": "/home/hatch/workspace/goals/levnote/hidden_files/session-ledger.md",
+        "type": "file",
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 85548,
+        "nlink": 1,
+        "lstat_bytes": 236092,
+        "mtime_ns": 1795931969868530705,
+        "acl_xattrs": {},
+        "bytes": 236092,
+        "sha256": "bb7a1c6c1afc14640b2cd273ab01e830b521b29873f486b9fb232c31ff495b1a"
+      },
+      "current": {
+        "path": "/home/hatch/workspace/goals/levnote/hidden_files/session-ledger.md",
+        "type": "file",
+        "mode": "0o660",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 85548,
+        "nlink": 1,
+        "lstat_bytes": 238094,
+        "mtime_ns": 1795932237870536983,
+        "acl_xattrs": {},
+        "bytes": 238094,
+        "sha256": "b7ac5a49a35fc49fb0dd415661ef821b61915ce929e8e2457f8359033d1b5df5"
+      }
+    }
+  ],
+  "correction_artifact": "09-supplement.json (diversion labels are not packages; selected network config has 13 entries, 14-entry reset variant unselected)",
+  "requested_goals_report": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s380-result.md",
+  "actual_report": "/home/hatch/workspace/projects/LevNote/tasks/s380-result.md",
+  "goals_delivery": "NOT_WRITTEN_OUTSIDE_WRITABLE_ROOTS; collector with authorized access must ingest unchanged report and evidence",
+  "review": "NOT_DETERMINED; no independent or Root signature claimed"
+}

@@ -1,0 +1,566 @@
+{
+  "templates": [
+    {
+      "oracle": "O14",
+      "oldRunLine": 886,
+      "newBlockLine": 886,
+      "newEndLine": 926,
+      "scenarioCountBefore": 3,
+      "scenarioCountAfter": 3,
+      "scenarioLabelsForEvidenceOnly": [
+        "destination-stat",
+        "remove-stage",
+        "destination-stat-and-remove-stage"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "372767c5240ec3205561cf0e90086758d9673db82765c96569bf9c4a20033572",
+      "originalDirectFatalCallSitesPerTemplate": 6,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertDisk"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O14",
+      "oldRunLine": 932,
+      "newBlockLine": 934,
+      "newEndLine": 982,
+      "scenarioCountBefore": 5,
+      "scenarioCountAfter": 5,
+      "scenarioLabelsForEvidenceOnly": [
+        "publish-unknown/clean",
+        "publish-unknown/stage-failure",
+        "publish-receipt-error/clean",
+        "publish-receipt-error/stage-failure",
+        "publish-receipt-error/final-failure"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "8c7298eb0b1899f2d0bf725e5a6477451f7e7b54fdc64db7f768453189c49dfa",
+      "originalDirectFatalCallSitesPerTemplate": 7,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertDisk"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O18",
+      "oldRunLine": 1336,
+      "newBlockLine": 1340,
+      "newEndLine": 1383,
+      "scenarioCountBefore": 1,
+      "scenarioCountAfter": 1,
+      "scenarioLabelsForEvidenceOnly": [
+        "joint-positive-original-mount"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "c3abb8765bf588e9fe58eb6703df30717954796e02ca4c525e6324036840ebfb",
+      "originalDirectFatalCallSitesPerTemplate": 7,
+      "originalAssertionHelperCallsPerTemplate": [],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O18",
+      "oldRunLine": 1379,
+      "newBlockLine": 1386,
+      "newEndLine": 1414,
+      "scenarioCountBefore": 5,
+      "scenarioCountAfter": 5,
+      "scenarioLabelsForEvidenceOnly": [
+        "joint-aba/operation",
+        "joint-aba/target",
+        "joint-aba/mount",
+        "joint-aba/input",
+        "joint-aba/policy"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "8000d420fd99a86b39c5f056fc93f38e7e6d920ad7218fba0791521d95b5f13b",
+      "originalDirectFatalCallSitesPerTemplate": 3,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertJointUnpatched"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O18",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "newEndLine": 1443,
+      "scenarioCountBefore": 11,
+      "scenarioCountAfter": 11,
+      "scenarioLabelsForEvidenceOnly": [
+        "joint-missing/coverage",
+        "joint-missing/coverage-operation",
+        "joint-missing/coverage-target",
+        "joint-missing/coverage-mount",
+        "joint-missing/coverage-input",
+        "joint-missing/coverage-policy",
+        "joint-missing/policy-lease",
+        "joint-missing/issue",
+        "joint-missing/current",
+        "joint-missing/watch",
+        "joint-missing/retire"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90",
+      "originalDirectFatalCallSitesPerTemplate": 2,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertNoAssetIO"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O18",
+      "oldRunLine": 1434,
+      "newBlockLine": 1447,
+      "newEndLine": 1474,
+      "scenarioCountBefore": 3,
+      "scenarioCountAfter": 3,
+      "scenarioLabelsForEvidenceOnly": [
+        "joint-payload-16MiB-1",
+        "joint-payload-16MiB+0",
+        "joint-payload-16MiB+1"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "5b3c542bf3024c1447645f398fa7f2b3c109187750bb61bc61b32f17a2c4300f",
+      "originalDirectFatalCallSitesPerTemplate": 3,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertNoAssetIO",
+        "a9AssertJointUnpatched"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O18",
+      "oldRunLine": 1458,
+      "newBlockLine": 1477,
+      "newEndLine": 1497,
+      "scenarioCountBefore": 1,
+      "scenarioCountAfter": 1,
+      "scenarioLabelsForEvidenceOnly": [
+        "joint-read-finished-policy-revoked-before-publication"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "f242cc0c2b1ca3ae7778d187a5649397cd9fa8aa33fe326afb9ce0813d666f5e",
+      "originalDirectFatalCallSitesPerTemplate": 2,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertJointUnpatched"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O22",
+      "oldRunLine": 1621,
+      "newBlockLine": 1643,
+      "newEndLine": 1663,
+      "scenarioCountBefore": 1,
+      "scenarioCountAfter": 1,
+      "scenarioLabelsForEvidenceOnly": [
+        "real-view-success-duplicates"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "cc197d5abd40d099ee6d75419942b16da13996a91c10f364dafcf7d8edf0d380",
+      "originalDirectFatalCallSitesPerTemplate": 1,
+      "originalAssertionHelperCallsPerTemplate": [],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O22",
+      "oldRunLine": 1640,
+      "newBlockLine": 1665,
+      "newEndLine": 1710,
+      "scenarioCountBefore": 1,
+      "scenarioCountAfter": 1,
+      "scenarioLabelsForEvidenceOnly": [
+        "real-cancel-late-duplicates-and-successor"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "a304f1dd97305e463bee0b8e827d130dbba338f79be1065e2d91a73160d1cf5a",
+      "originalDirectFatalCallSitesPerTemplate": 5,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertJointUnpatched"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O23",
+      "oldRunLine": 1686,
+      "newBlockLine": 1714,
+      "newEndLine": 1761,
+      "scenarioCountBefore": 1,
+      "scenarioCountAfter": 1,
+      "scenarioLabelsForEvidenceOnly": [
+        "cancel-worker-and-held-result-barriers"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "81f0e7353d5fe1e62a0240c2e72dfbe8acd35b13673afae111e179f5050d4fbe",
+      "originalDirectFatalCallSitesPerTemplate": 8,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertJointUnpatched",
+        "a9AssertJointUnpatched"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    },
+    {
+      "oracle": "O23",
+      "oldRunLine": 1732,
+      "newBlockLine": 1763,
+      "newEndLine": 1806,
+      "scenarioCountBefore": 1,
+      "scenarioCountAfter": 1,
+      "scenarioLabelsForEvidenceOnly": [
+        "deadline-at-boundary-late-completion-and-successor"
+      ],
+      "bodyTokensPreserved": true,
+      "normalizedBodyTokenSHA256": "eb2face4e53db67d46bee6c4ee167a3304e3fa14dbd16071b63102ee6ef5afab",
+      "originalDirectFatalCallSitesPerTemplate": 6,
+      "originalAssertionHelperCallsPerTemplate": [
+        "a9AssertJointUnpatched",
+        "a9AssertJointUnpatched"
+      ],
+      "fixtureRebuiltInsideBlock": true,
+      "explicitTeardownAfterAssertions": true
+    }
+  ],
+  "scenarios": [
+    {
+      "number": 1,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "destination-stat",
+      "oldRunLine": 886,
+      "newBlockLine": 886,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "372767c5240ec3205561cf0e90086758d9673db82765c96569bf9c4a20033572"
+    },
+    {
+      "number": 2,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "remove-stage",
+      "oldRunLine": 886,
+      "newBlockLine": 886,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "372767c5240ec3205561cf0e90086758d9673db82765c96569bf9c4a20033572"
+    },
+    {
+      "number": 3,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "destination-stat-and-remove-stage",
+      "oldRunLine": 886,
+      "newBlockLine": 886,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "372767c5240ec3205561cf0e90086758d9673db82765c96569bf9c4a20033572"
+    },
+    {
+      "number": 4,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "publish-unknown/clean",
+      "oldRunLine": 932,
+      "newBlockLine": 934,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8c7298eb0b1899f2d0bf725e5a6477451f7e7b54fdc64db7f768453189c49dfa"
+    },
+    {
+      "number": 5,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "publish-unknown/stage-failure",
+      "oldRunLine": 932,
+      "newBlockLine": 934,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8c7298eb0b1899f2d0bf725e5a6477451f7e7b54fdc64db7f768453189c49dfa"
+    },
+    {
+      "number": 6,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "publish-receipt-error/clean",
+      "oldRunLine": 932,
+      "newBlockLine": 934,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8c7298eb0b1899f2d0bf725e5a6477451f7e7b54fdc64db7f768453189c49dfa"
+    },
+    {
+      "number": 7,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "publish-receipt-error/stage-failure",
+      "oldRunLine": 932,
+      "newBlockLine": 934,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8c7298eb0b1899f2d0bf725e5a6477451f7e7b54fdc64db7f768453189c49dfa"
+    },
+    {
+      "number": 8,
+      "oracle": "O14",
+      "formerSubtestLabelEvidenceOnly": "publish-receipt-error/final-failure",
+      "oldRunLine": 932,
+      "newBlockLine": 934,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8c7298eb0b1899f2d0bf725e5a6477451f7e7b54fdc64db7f768453189c49dfa"
+    },
+    {
+      "number": 9,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-positive-original-mount",
+      "oldRunLine": 1336,
+      "newBlockLine": 1340,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "c3abb8765bf588e9fe58eb6703df30717954796e02ca4c525e6324036840ebfb"
+    },
+    {
+      "number": 10,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-aba/operation",
+      "oldRunLine": 1379,
+      "newBlockLine": 1386,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8000d420fd99a86b39c5f056fc93f38e7e6d920ad7218fba0791521d95b5f13b"
+    },
+    {
+      "number": 11,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-aba/target",
+      "oldRunLine": 1379,
+      "newBlockLine": 1386,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8000d420fd99a86b39c5f056fc93f38e7e6d920ad7218fba0791521d95b5f13b"
+    },
+    {
+      "number": 12,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-aba/mount",
+      "oldRunLine": 1379,
+      "newBlockLine": 1386,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8000d420fd99a86b39c5f056fc93f38e7e6d920ad7218fba0791521d95b5f13b"
+    },
+    {
+      "number": 13,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-aba/input",
+      "oldRunLine": 1379,
+      "newBlockLine": 1386,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8000d420fd99a86b39c5f056fc93f38e7e6d920ad7218fba0791521d95b5f13b"
+    },
+    {
+      "number": 14,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-aba/policy",
+      "oldRunLine": 1379,
+      "newBlockLine": 1386,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "8000d420fd99a86b39c5f056fc93f38e7e6d920ad7218fba0791521d95b5f13b"
+    },
+    {
+      "number": 15,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/coverage",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 16,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/coverage-operation",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 17,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/coverage-target",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 18,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/coverage-mount",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 19,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/coverage-input",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 20,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/coverage-policy",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 21,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/policy-lease",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 22,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/issue",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 23,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/current",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 24,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/watch",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 25,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-missing/retire",
+      "oldRunLine": 1408,
+      "newBlockLine": 1418,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "4ded5e60f21d53d153ae02934980c9dd38f900f0fa91e85c27c36aed3f9ece90"
+    },
+    {
+      "number": 26,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-payload-16MiB-1",
+      "oldRunLine": 1434,
+      "newBlockLine": 1447,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "5b3c542bf3024c1447645f398fa7f2b3c109187750bb61bc61b32f17a2c4300f"
+    },
+    {
+      "number": 27,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-payload-16MiB+0",
+      "oldRunLine": 1434,
+      "newBlockLine": 1447,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "5b3c542bf3024c1447645f398fa7f2b3c109187750bb61bc61b32f17a2c4300f"
+    },
+    {
+      "number": 28,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-payload-16MiB+1",
+      "oldRunLine": 1434,
+      "newBlockLine": 1447,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "5b3c542bf3024c1447645f398fa7f2b3c109187750bb61bc61b32f17a2c4300f"
+    },
+    {
+      "number": 29,
+      "oracle": "O18",
+      "formerSubtestLabelEvidenceOnly": "joint-read-finished-policy-revoked-before-publication",
+      "oldRunLine": 1458,
+      "newBlockLine": 1477,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "f242cc0c2b1ca3ae7778d187a5649397cd9fa8aa33fe326afb9ce0813d666f5e"
+    },
+    {
+      "number": 30,
+      "oracle": "O22",
+      "formerSubtestLabelEvidenceOnly": "real-view-success-duplicates",
+      "oldRunLine": 1621,
+      "newBlockLine": 1643,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "cc197d5abd40d099ee6d75419942b16da13996a91c10f364dafcf7d8edf0d380"
+    },
+    {
+      "number": 31,
+      "oracle": "O22",
+      "formerSubtestLabelEvidenceOnly": "real-cancel-late-duplicates-and-successor",
+      "oldRunLine": 1640,
+      "newBlockLine": 1665,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "a304f1dd97305e463bee0b8e827d130dbba338f79be1065e2d91a73160d1cf5a"
+    },
+    {
+      "number": 32,
+      "oracle": "O23",
+      "formerSubtestLabelEvidenceOnly": "cancel-worker-and-held-result-barriers",
+      "oldRunLine": 1686,
+      "newBlockLine": 1714,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "81f0e7353d5fe1e62a0240c2e72dfbe8acd35b13673afae111e179f5050d4fbe"
+    },
+    {
+      "number": 33,
+      "oracle": "O23",
+      "formerSubtestLabelEvidenceOnly": "deadline-at-boundary-late-completion-and-successor",
+      "oldRunLine": 1732,
+      "newBlockLine": 1763,
+      "assertionGroupPreserved": true,
+      "freshFixture": true,
+      "normalizedBodyTokenSHA256": "eb2face4e53db67d46bee6c4ee167a3304e3fa14dbd16071b63102ee6ef5afab"
+    }
+  ]
+}

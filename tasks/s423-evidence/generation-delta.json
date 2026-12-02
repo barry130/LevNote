@@ -1,0 +1,64 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "base_generation": "S419-A15-Tab-Freeze-04",
+  "base_manifest_sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29",
+  "file_path_set_added": [],
+  "file_path_set_removed": [],
+  "changed_files": [
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "kind": "MODIFIED",
+      "before": {
+        "path": "native/app/source_language_rename_tab_a15_test.go",
+        "bytes": 25304,
+        "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+        "inode": 1457273,
+        "mode": 33200,
+        "mtime_ns": 1795935819600738171,
+        "ctime_ns": 1795935819600738171
+      },
+      "after": {
+        "path": "native/app/source_language_rename_tab_a15_test.go",
+        "bytes": 25529,
+        "sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+        "inode": 1457273,
+        "mode": 33200,
+        "mtime_ns": 1795951505771798252,
+        "ctime_ns": 1795951505771798252
+      },
+      "changed_fields": [
+        "bytes",
+        "sha256",
+        "mtime_ns",
+        "ctime_ns"
+      ],
+      "provenance": "S422 changed only this test after-image; X134 source review PASS is caller-stated. Before and after byte/hash pins match the S422 report and evidence.",
+      "source_bytes_delta": 225
+    }
+  ],
+  "directory_membership_changes": [],
+  "unchanged_file_count": 1540,
+  "unchanged_directory_count": 137,
+  "dependent_pin_expectation_changes": [
+    {
+      "group": "caller-pins-check.json",
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "before_expected_bytes": 25304,
+      "before_expected_sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "after_expected_bytes": 25529,
+      "after_expected_sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+      "basis": "S422 source after-image; no other path expectation refreshed."
+    },
+    {
+      "group": "four-stopped-check.json",
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "before_expected_bytes": 25304,
+      "before_expected_sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "after_expected_bytes": 25529,
+      "after_expected_sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+      "basis": "S422 source after-image; no other path expectation refreshed."
+    }
+  ],
+  "unrelated_pin_refreshes": 0,
+  "comparison": "Exact file path, bytes, SHA-256, inode, mode, mtime_ns, ctime_ns, and full directory child sets compared to Freeze-04."
+}

@@ -1,0 +1,97 @@
+{
+  "time": "2026-11-29T06:12:32.802132+00:00",
+  "inputs": [
+    {
+      "path": "native/core/i18n/catalog.go",
+      "bytes": 8183,
+      "sha256": "588e4002c341f0e5ffbbe50e6f5888777212c38fc31c396d3ebf38561f97b568",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/catalog_test.go",
+      "bytes": 6100,
+      "sha256": "57f9292b4c2999c9861295d8676f90f8f13a26d5f463922fc013c70ceb811dee",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "bytes": 17316,
+      "sha256": "3f35ac47a65e78af6dc16b02b3fccee0559dd8f8b75b6cf916423c20c08c9062",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/message.go",
+      "bytes": 5429,
+      "sha256": "9f877f0452e7926b9e3cb4c267456f68926879a7b03a1a4e2479b31d60df8671",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/message_test.go",
+      "bytes": 12896,
+      "sha256": "5c0714a1d90a1281c3eb7a986e126bdccd07f0a937b053f5b867b0c071221dd0",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/resources_en.go",
+      "bytes": 970,
+      "sha256": "d550189d32810bd92567ab28994d2c15a9ea7def2a0684f501f1c7617f816f9f",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/resources_zh_cn.go",
+      "bytes": 1523,
+      "sha256": "134e554ee4345487813fd37dd0c729a56962a6262bfc8d6e4ea3514d38800866",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/core/i18n/testdata/a15s1-strings.json",
+      "bytes": 9125,
+      "sha256": "00adfb5fc694679a003294a1601631fce488bd23b1dff8f52644e90c7281dc6f",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/app/source_language_ui.go",
+      "bytes": 25818,
+      "sha256": "187bec60c12ca903bff5ba1f94c7d0504c21d50209ba83a0aa5c7d62e3e344a1",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/app/source_language_completion.go",
+      "bytes": 18538,
+      "sha256": "3ec2624a688e4bf2dda12961fef154f628f434fc11d59ebba5183202157dc021",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": "native/formats/code/service.go",
+      "bytes": 9931,
+      "sha256": "91074fc94049dc06658c816ea5238d1ec9ef53d16b59bff14f9798e585960054",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": ".localtools/native-go.sh",
+      "bytes": 4723,
+      "sha256": "069c4662603cb1ae5b45a87a1bebf79c69abe98d9c89c0bde928f9e3879153b4",
+      "regular": true,
+      "nlink": 1
+    },
+    {
+      "path": ".localtools/env.sh",
+      "bytes": 1115,
+      "sha256": "baf08a691e73a828a59ecdae6b9971f814b223ce903033307827782a9c8d09cf",
+      "regular": true,
+      "nlink": 1
+    }
+  ],
+  "source_writes_stopped": true
+}

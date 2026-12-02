@@ -1,0 +1,15 @@
+{
+  "created": "2026-11-29T06:25:07.058205+00:00",
+  "reviewer": "X133（星驰）",
+  "reviewer_appointed_by": "Bodhi",
+  "appointment_timing": "预先具名：在本次 vet 运行之前由控制方在任务简报中任命",
+  "sequence": "test（S379+S383）→ review（X132 PASS）→ vet（本次）→ review（X133 待执行）→ build（未运行）",
+  "stop_rule": "vet 若有任何输出问题或 exit 非零即停；vet 通过后停止，不自动运行 build",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "vet",
+    "./core/i18n/..."
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote"
+}

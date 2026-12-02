@@ -1,0 +1,137 @@
+{
+  "time": "2026-11-29T06:25:24.893363+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestBufferReaderAcrossFragmentedUnicodePiecesAndVersionChange",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineBoundedLongLineCacheAndCopiedDescriptors",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineNativeComposeFlushRevalidation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineObservationalUnicodeAndDuplicateRangeIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRangeCancelAndTerminalInsertion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/expiry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/id",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/order",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/rule",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/syntax",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/sourceview",
+      "test": "TestSourceOutlineRulesetOwnershipAndInvalidation/target",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 14
+  },
+  "top": 6,
+  "nested": 8,
+  "expectedCount": 6,
+  "expectedKind": "top",
+  "actualFull": 14,
+  "actualTop": 6,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:25:24.423394595+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/sourceview",
+      "Elapsed": 0.912
+    }
+  ]
+}

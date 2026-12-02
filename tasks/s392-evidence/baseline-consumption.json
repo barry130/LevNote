@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-29T06:37:30.289577+00:00",
+  "s378FiveMatches": {
+    "native/formats/drawio/parse.go": true,
+    "native/formats/drawio/svg.go": true,
+    "native/modules/graphview/draw.go": true,
+    "native/formats/drawio/complex_shapes_test.go": true,
+    "native/modules/graphview/drawio_shapes_test.go": true
+  },
+  "sources": {
+    "tasks/s378-evidence/frozen-inputs02.json": {
+      "bytes": 222887,
+      "sha256": "38c41e4b7b44357e7859dc7ac99a4a9a3bdc269f7a92b973fa56cff22fa482fe",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s382b-evidence/a11-x128-pin-check.json": {
+      "bytes": 2116,
+      "sha256": "80e9fa4546a063270f0ca98da45fcab8d00865559b2ea135ec9a68d16c791992",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s382b-result.md": {
+      "bytes": 4377,
+      "sha256": "4b21b8fbbcc18a18f6861bbba3a185addcdf0360040ac2003164924c4251c746",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x128-result.md": {
+      "bytes": 11454,
+      "sha256": "7fa9cab660fae97a3ffa84d1593cbf0469d6545cfba218084cba7201c3993006",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x136-result.md": {
+      "bytes": 9472,
+      "sha256": "9214b6e1f55f4e872d481c64d7c93f47731d977dc1eff98a30476f1c524939d4",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s392-brief.txt": {
+      "bytes": 1262,
+      "sha256": "e133e999af67929e48093679822b384fccf0f733972bc0363f72f5283d625acc",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    }
+  }
+}

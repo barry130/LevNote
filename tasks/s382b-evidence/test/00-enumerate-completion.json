@@ -1,0 +1,101 @@
+{
+  "time": "2026-11-29T06:20:00.129049+00:00",
+  "exit": -15,
+  "interrupted": {
+    "reason": "GO_SLOT_OVERLAP",
+    "foreign": [
+      {
+        "pid": 46099,
+        "ppid": 46093,
+        "argv": [
+          "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+          "test",
+          "-json",
+          "-list",
+          ".",
+          "-run",
+          "^$",
+          "-vet=off",
+          "-p=1",
+          "./formats/...",
+          "./modules/..."
+        ]
+      },
+      {
+        "pid": 46142,
+        "ppid": 46099,
+        "argv": [
+          "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/pkg/tool/linux_amd64/link",
+          "-o",
+          "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build1722702357/b001/code.test",
+          "-importcfg",
+          "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build1722702357/b001/importcfg.link",
+          "-s",
+          "-w",
+          "-buildmode=exe",
+          "-buildid=wVYlKBknwLzhf4kKafZd/MrkDA-0TdYznH-Gadqi0/YeJzwynMh3jnGxC6Vqmb/wVYlKBknwLzhf4kKafZd",
+          "-X",
+          "testing.testBinary=1",
+          "-extld=gcc",
+          "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/build/58/58e374a22e0508fe7939dd27a66c9806e4a78c3a3d69381bf68991a5b87fa8eb-d"
+        ]
+      }
+    ],
+    "scan": {
+      "time": "2026-11-29T06:20:00.120568+00:00",
+      "processes": [
+        {
+          "pid": 46099,
+          "ppid": 46093,
+          "argv": [
+            "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+            "test",
+            "-json",
+            "-list",
+            ".",
+            "-run",
+            "^$",
+            "-vet=off",
+            "-p=1",
+            "./formats/...",
+            "./modules/..."
+          ]
+        },
+        {
+          "pid": 46142,
+          "ppid": 46099,
+          "argv": [
+            "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/pkg/tool/linux_amd64/link",
+            "-o",
+            "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build1722702357/b001/code.test",
+            "-importcfg",
+            "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build1722702357/b001/importcfg.link",
+            "-s",
+            "-w",
+            "-buildmode=exe",
+            "-buildid=wVYlKBknwLzhf4kKafZd/MrkDA-0TdYznH-Gadqi0/YeJzwynMh3jnGxC6Vqmb/wVYlKBknwLzhf4kKafZd",
+            "-X",
+            "testing.testBinary=1",
+            "-extld=gcc",
+            "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/build/58/58e374a22e0508fe7939dd27a66c9806e4a78c3a3d69381bf68991a5b87fa8eb-d"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  }
+}

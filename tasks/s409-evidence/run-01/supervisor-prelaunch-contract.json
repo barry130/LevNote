@@ -1,0 +1,28 @@
+{
+  "generation": "S409-A15-Tab-Freeze-03",
+  "executor": "S412",
+  "identical_stage_objects_to_freeze02": true,
+  "expected_roots": [
+    22,
+    55,
+    166
+  ],
+  "expected_full_depth": [
+    22,
+    168,
+    525
+  ],
+  "supervisor_sha256": "0a463d89eb8110d60ac2de0c658dad2363b0f75ebc46493c3d461894045ccfb0",
+  "source_template": "tasks/s406-evidence/run-01/s407-supervisor.py",
+  "changes": [
+    "S409 pins and generation, S412 executor",
+    "S409 caller pins and 67 consumed-original stat/hash guards",
+    "back-to-back full guards, serialized with boundary guards; periodic lock proof included within round",
+    "actual monotonic/UTC cadence for full guard and independent proc scanner",
+    "monitor liveness gate and per-stage descendant waits; contender wait serialization"
+  ],
+  "allowed_go_commands": 3,
+  "old_passes_imported": 0,
+  "preflight": "x134e-preflight.read-only-copy.md",
+  "original_preparation_pending_fields_preserved": true
+}

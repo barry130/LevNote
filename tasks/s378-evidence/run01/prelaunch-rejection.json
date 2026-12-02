@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-29T05:53:30.441279+00:00",
+  "verdict": "PRELAUNCH_INPUT_GUARD_FAILED",
+  "goLaunched": false,
+  "changes": [
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "frozen": {
+        "bytes": 15285,
+        "sha256": "b281f34f3db9f2014a72f89af2fb17d6b4978b1f676cb34af3c40657f2aaba8a"
+      },
+      "current": {
+        "bytes": 15459,
+        "sha256": "0c15a4e497535a96ecc37d695c3a88f89dd629a7817588718db9fda494da011e"
+      }
+    }
+  ]
+}

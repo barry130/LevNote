@@ -1,0 +1,248 @@
+{
+  "source": "run-03 JSONL only; no prior generations or S368 statuses carried forward",
+  "cases": [
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 1.37,
+        "time": "2026-11-29T14:05:29.312312905+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.327420634+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.337993655+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.351755968+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.366061404+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0,
+        "time": "2026-11-29T14:05:29.369506068+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.375751892+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.05,
+        "time": "2026-11-29T14:05:29.422164233+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.428907543+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0,
+        "time": "2026-11-29T14:05:29.43177384+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0,
+        "time": "2026-11-29T14:05:29.434732565+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.01,
+        "time": "2026-11-29T14:05:29.443351076+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+      "gap_check": null,
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 1.1,
+        "time": "2026-11-29T14:05:31.59146706+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+      "gap_check": {
+        "status": "FAIL",
+        "elapsed": 1.34,
+        "time": "2026-11-29T14:05:25.050524715+08:00"
+      },
+      "full_run": {
+        "status": "FAIL",
+        "elapsed": 0.07,
+        "time": "2026-11-29T14:05:31.660562037+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.11,
+        "time": "2026-11-29T14:05:25.165984541+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.07,
+        "time": "2026-11-29T14:05:31.728909833+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.1,
+        "time": "2026-11-29T14:05:25.269494812+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.12,
+        "time": "2026-11-29T14:05:31.850818267+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.04,
+        "time": "2026-11-29T14:05:25.310314419+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.04,
+        "time": "2026-11-29T14:05:31.895403148+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+      "gap_check": {
+        "status": "FAIL",
+        "elapsed": 0.05,
+        "time": "2026-11-29T14:05:25.363492573+08:00"
+      },
+      "full_run": {
+        "status": "FAIL",
+        "elapsed": 0.06,
+        "time": "2026-11-29T14:05:31.957852331+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.2,
+        "time": "2026-11-29T14:05:25.567899648+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.21,
+        "time": "2026-11-29T14:05:32.164807917+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.04,
+        "time": "2026-11-29T14:05:25.609997471+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.04,
+        "time": "2026-11-29T14:05:32.20924019+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.36,
+        "time": "2026-11-29T14:05:25.974998797+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.33,
+        "time": "2026-11-29T14:05:32.541418438+08:00"
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+      "gap_check": {
+        "status": "PASS",
+        "elapsed": 0.12,
+        "time": "2026-11-29T14:05:26.093166252+08:00"
+      },
+      "full_run": {
+        "status": "PASS",
+        "elapsed": 0.14,
+        "time": "2026-11-29T14:05:32.686935155+08:00"
+      }
+    }
+  ],
+  "gap_counts": {
+    "PASS": 7,
+    "FAIL": 2
+  },
+  "full_counts": {
+    "PASS": 20,
+    "FAIL": 2
+  },
+  "A15_K12_TAB_001": "OPEN"
+}

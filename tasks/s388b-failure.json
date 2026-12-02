@@ -1,0 +1,8 @@
+{
+  "error": "Premature root freeze",
+  "error_type": "ValueError",
+  "generation": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129-r2",
+  "git_execution": "NOT_RUN",
+  "next": "Preserve this failed generation, stop dependents; no repair/retry/fallback.",
+  "status": "FAILED_STOPPED / GIT_HOLD"
+}

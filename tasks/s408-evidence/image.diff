@@ -1,0 +1,14 @@
+--- a/native/formats/markdown/image.go
++++ b/native/formats/markdown/image.go
+@@ -874,7 +874,10 @@
+ 	if err := ctx.Err(); err != nil {
+ 		return nil, &ImageError{Code: "canceled", Stage: "decode", Cause: err}
+ 	}
+-	extra := max(int64(0), asset.admission.DecodePayloadBytes-asset.admission.CompressedBytes)
++	extra := asset.admission.DecodePayloadBytes - asset.admission.CompressedBytes
++	if extra < 0 {
++		extra = 0
++	}
+ 	charge, err := asset.holder.Reserve(ImageCharge{Memory: extra, Decoders: 1})
+ 	if err != nil {
+ 		return nil, err

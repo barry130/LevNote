@@ -1,0 +1,11 @@
+[
+  "levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors",
+  "levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+  "levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+  "levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel",
+  "levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+  "levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+  "levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion",
+  "levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail",
+  "levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState"
+]

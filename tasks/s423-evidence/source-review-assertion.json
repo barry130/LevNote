@@ -1,0 +1,13 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "assertion_source": "Current caller task",
+  "reviewer": "X134",
+  "status": "PASS",
+  "applies_to": {
+    "path": "native/app/source_language_rename_tab_a15_test.go",
+    "bytes": 25529,
+    "sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a"
+  },
+  "scope": "Source after-image review only. Does not establish Freeze-05 preflight, test execution, test PASS, or slice acceptance.",
+  "underlying_review_artifact": "Not present in the current project workspace; this status is recorded from caller instruction."
+}

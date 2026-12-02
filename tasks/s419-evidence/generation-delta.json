@@ -1,0 +1,256 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "source_generation": "S409-A15-Tab-Freeze-03",
+  "source_manifest_pin": {
+    "path": "tasks/s409-evidence/frozen-inputs.json",
+    "bytes": 530079,
+    "sha256": "ba2df77f80822496b3e16bf7747e7b273268d772f1cd761e6c66e98c4f7ccf77",
+    "inode": 1486835,
+    "mode": 33200,
+    "mtime_ns": 1795941279976658170,
+    "ctime_ns": 1795941279976658170
+  },
+  "source_plan_pin": {
+    "path": "tasks/s409-evidence/execution-plan-frozen.json",
+    "bytes": 140196,
+    "sha256": "d6066a6105eac2f61c74482e3c8e19c4fbfceba66dd126256ec1c1fc0e21045e",
+    "inode": 1486848,
+    "mode": 33200,
+    "mtime_ns": 1795941288222658363,
+    "ctime_ns": 1795941288222658363
+  },
+  "file_changes": [
+    {
+      "path": "native/app/source_language_rename.go",
+      "kind": "MODIFIED",
+      "changed_fields": [
+        "bytes",
+        "sha256",
+        "mtime_ns",
+        "ctime_ns"
+      ],
+      "before": {
+        "path": "native/app/source_language_rename.go",
+        "bytes": 28651,
+        "sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+        "inode": 535165,
+        "mode": 33200,
+        "mtime_ns": 1795929836474480730,
+        "ctime_ns": 1795929836474480730
+      },
+      "after": {
+        "path": "native/app/source_language_rename.go",
+        "bytes": 31463,
+        "sha256": "e3ad985e02ce8495f33d6ab0e4ab340d015990cc62bb42e80b1ff9dbee754323",
+        "inode": 535165,
+        "mode": 33200,
+        "mtime_ns": 1795946619700783253,
+        "ctime_ns": 1795946619700783253
+      },
+      "provenance": "S417b approved product fix; X134h source after-image review PASS; not execution acceptance."
+    },
+    {
+      "path": "native/modules/markdownview/image_reference.go",
+      "kind": "ADDED",
+      "changed_fields": [
+        "path",
+        "bytes",
+        "sha256",
+        "inode",
+        "mode",
+        "mtime_ns",
+        "ctime_ns"
+      ],
+      "before": null,
+      "after": {
+        "path": "native/modules/markdownview/image_reference.go",
+        "bytes": 6112,
+        "sha256": "9f44f9169865a3ee8ca949d166444d7ea27c09120ad53229407fef5b1d585a33",
+        "inode": 1488220,
+        "mode": 33200,
+        "mtime_ns": 1795946588622782525,
+        "ctime_ns": 1795946588622782525
+      },
+      "provenance": "Added by S413 A9 batch 02; S418 terminal/reentry correction supplies current after-image; O05-O10 NOT_REGISTERED / NOT_RUN."
+    },
+    {
+      "path": "native/modules/markdownview/image_reference_test.go",
+      "kind": "MODIFIED",
+      "changed_fields": [
+        "bytes",
+        "sha256",
+        "mtime_ns",
+        "ctime_ns"
+      ],
+      "before": {
+        "path": "native/modules/markdownview/image_reference_test.go",
+        "bytes": 16963,
+        "sha256": "9ef851fa5a414e0f0f26512822cc4e63ad62f128c9cc9e271a1c6c44e57000bc",
+        "inode": 31244,
+        "mode": 33188,
+        "mtime_ns": 1795087334000000000,
+        "ctime_ns": 1795274236065638626
+      },
+      "after": {
+        "path": "native/modules/markdownview/image_reference_test.go",
+        "bytes": 42132,
+        "sha256": "5ff2cdcde65af95c8efdfa0da01a7846ef1f8f446bc739cae4279aff239a0f8b",
+        "inode": 31244,
+        "mode": 33188,
+        "mtime_ns": 1795947356169800505,
+        "ctime_ns": 1795947356169800505
+      },
+      "provenance": "S413 A9 batch 02 expanded tests; S418 minimum-review corrections supply current after-image; no test executed."
+    }
+  ],
+  "directory_changes": [
+    {
+      "path": "native/modules/markdownview",
+      "before": {
+        "path": "native/modules/markdownview",
+        "children": [
+          "artifacts",
+          "blocks.go",
+          "draft.go",
+          "draft_action_reentry_test.go",
+          "draft_commit_receipt_test.go",
+          "draft_owner_reentry_test.go",
+          "draft_recovery.go",
+          "draft_recovery_test.go",
+          "draft_ui_reporting_test.go",
+          "fenced_draft_test.go",
+          "growth_test.go",
+          "history.go",
+          "history_guard_test.go",
+          "history_test.go",
+          "image_reference_test.go",
+          "inline_actions.go",
+          "inline_actions_test.go",
+          "links.go",
+          "links_probe_test.go",
+          "links_test.go",
+          "nested_list_test.go",
+          "outline.go",
+          "outline_test.go",
+          "partial_test.go",
+          "preview_limit.go",
+          "preview_limit_test.go",
+          "recovery_identity_test.go",
+          "reference.go",
+          "reference_release_reentry_test.go",
+          "reference_test.go",
+          "reference_ui_reporting_test.go",
+          "resources_test.go",
+          "rows.go",
+          "table_actions.go",
+          "table_alignment.go",
+          "table_alignment_test.go",
+          "table_cell.go",
+          "table_cell_test.go",
+          "table_columns.go",
+          "table_columns_test.go",
+          "table_rows.go",
+          "table_rows_test.go",
+          "tables.go",
+          "tables_test.go",
+          "tasks.go",
+          "tasks_test.go",
+          "view.go",
+          "view_test.go"
+        ]
+      },
+      "after": {
+        "path": "native/modules/markdownview",
+        "children": [
+          "artifacts",
+          "blocks.go",
+          "draft.go",
+          "draft_action_reentry_test.go",
+          "draft_commit_receipt_test.go",
+          "draft_owner_reentry_test.go",
+          "draft_recovery.go",
+          "draft_recovery_test.go",
+          "draft_ui_reporting_test.go",
+          "fenced_draft_test.go",
+          "growth_test.go",
+          "history.go",
+          "history_guard_test.go",
+          "history_test.go",
+          "image_reference.go",
+          "image_reference_test.go",
+          "inline_actions.go",
+          "inline_actions_test.go",
+          "links.go",
+          "links_probe_test.go",
+          "links_test.go",
+          "nested_list_test.go",
+          "outline.go",
+          "outline_test.go",
+          "partial_test.go",
+          "preview_limit.go",
+          "preview_limit_test.go",
+          "recovery_identity_test.go",
+          "reference.go",
+          "reference_release_reentry_test.go",
+          "reference_test.go",
+          "reference_ui_reporting_test.go",
+          "resources_test.go",
+          "rows.go",
+          "table_actions.go",
+          "table_alignment.go",
+          "table_alignment_test.go",
+          "table_cell.go",
+          "table_cell_test.go",
+          "table_columns.go",
+          "table_columns_test.go",
+          "table_rows.go",
+          "table_rows_test.go",
+          "tables.go",
+          "tables_test.go",
+          "tasks.go",
+          "tasks_test.go",
+          "view.go",
+          "view_test.go"
+        ]
+      },
+      "added_members": [
+        "image_reference.go"
+      ],
+      "removed_members": []
+    }
+  ],
+  "pin_expectation_changes": [
+    {
+      "group": "inputs-28-check.json",
+      "path": "native/app/source_language_rename.go",
+      "before_bytes": 28651,
+      "before_sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+      "after_bytes": 31463,
+      "after_sha256": "e3ad985e02ce8495f33d6ab0e4ab340d015990cc62bb42e80b1ff9dbee754323",
+      "basis": "S417b approved product fix; X134h source after-image review PASS; not execution acceptance."
+    },
+    {
+      "group": "four-stopped-check.json",
+      "path": "native/app/source_language_rename.go",
+      "before_bytes": 28651,
+      "before_sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+      "after_bytes": 31463,
+      "after_sha256": "e3ad985e02ce8495f33d6ab0e4ab340d015990cc62bb42e80b1ff9dbee754323",
+      "basis": "S417b approved product fix; X134h source after-image review PASS; not execution acceptance."
+    }
+  ],
+  "modified_file_count": 2,
+  "added_file_count": 1,
+  "removed_file_count": 0,
+  "unchanged_file_rows": 1538,
+  "unchanged_file_rows_exact": true,
+  "changed_directory_count": 1,
+  "unchanged_directory_rows": 136,
+  "added_directories": [],
+  "removed_directories": [],
+  "frozen_bytes": 119127035,
+  "unreported_or_unrelated_pin_refreshes": 0,
+  "other_manifest_metadata_changes": [
+    "generation/time/provenance/policy/scope describe S419; file/directory changes are exhaustively enumerated above."
+  ]
+}

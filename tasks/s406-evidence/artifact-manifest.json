@@ -1,0 +1,66 @@
+{
+  "generation": "S406-A15-Tab-Freeze-02",
+  "time": "2026-11-29T08:07:24.062110+00:00",
+  "scope": "Preparation evidence index only; no Go execution or slot acquisition is claimed. The manifest excludes its own bytes.",
+  "files": [
+    {
+      "path": "tasks/s406-evidence/execution-plan-frozen.json",
+      "bytes": 135340,
+      "sha256": "f2324f2700a26f9a3d99c728c4bc89b139ea45d5738e44b5300eb4fd4995e69c"
+    },
+    {
+      "path": "tasks/s406-evidence/execution-plan.md",
+      "bytes": 38771,
+      "sha256": "82d816f7bb56cbd3c532c4d9ff3df4ee7f309fd92329c8f7d8f2a3c0b89e0f74"
+    },
+    {
+      "path": "tasks/s406-evidence/execution-status.json",
+      "bytes": 4264,
+      "sha256": "835dc57e5a64603f629935c8728d871a9410febce8cd4fd7f77bf2fb25b6e65c"
+    },
+    {
+      "path": "tasks/s406-evidence/freeze-readback-01.json",
+      "bytes": 485,
+      "sha256": "891fcff1a185d678c00ed8df241ad94b91b5e9eb31784a27a6480c7ae3ac0807"
+    },
+    {
+      "path": "tasks/s406-evidence/freeze-readback-02.json",
+      "bytes": 485,
+      "sha256": "d1d4f846deaded7e3c1fc6bdeca68afa9ebeac3d2d4b5596b706fc2028ae5e82"
+    },
+    {
+      "path": "tasks/s406-evidence/frozen-inputs.json",
+      "bytes": 530096,
+      "sha256": "9e0b50cfa06b9bd47ee35171650a37d571a1741008c083254301d9ebbd8ae4f0"
+    },
+    {
+      "path": "tasks/s406-evidence/preparation-checks.json",
+      "bytes": 976,
+      "sha256": "a1e90f9e050b24fb2a6e5a0f4a608ec6e79e7deb9ec66b6fad5f90c7315f8d37"
+    },
+    {
+      "path": "tasks/s406-evidence/s401-source-frozen-inputs.json",
+      "bytes": 529801,
+      "sha256": "03c0408d55f1c1ee55c5c17f0f7f59b4fd0ceddac30592adb20f1315c6ec53bf"
+    },
+    {
+      "path": "tasks/s406-evidence/startup-and-pin-guards.json",
+      "bytes": 714,
+      "sha256": "e60ccd6ef54ff0423d4770853c55bdae5bbb7915197251ca9faa34e9f743f3b1"
+    },
+    {
+      "path": "tasks/s406-result.md",
+      "bytes": 3529,
+      "sha256": "a2fa824f78d84d8c70e73eb7b08d5d9141a6a533e7cc6cc5b662dc47f8a59abd"
+    }
+  ],
+  "reserved_empty_runtime_directory": "tasks/s406-evidence/run-01/",
+  "runtime_directory_entries": 0,
+  "inherited_S401_freeze_manifest_sha256": "03c0408d55f1c1ee55c5c17f0f7f59b4fd0ceddac30592adb20f1315c6ec53bf",
+  "freeze_readbacks": [
+    "tasks/s406-evidence/freeze-readback-01.json",
+    "tasks/s406-evidence/freeze-readback-02.json"
+  ],
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

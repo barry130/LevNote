@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-u",
+    "tasks/s409-evidence/run-01/s412-supervisor.py"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "pid": 4,
+  "started_utc": "2026-11-29T08:58:13.827835+00:00",
+  "started_monotonic_ns": 1747037628868,
+  "single_launch": true
+}

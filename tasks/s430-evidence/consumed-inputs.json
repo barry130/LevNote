@@ -1,0 +1,42 @@
+[
+  {
+    "path": "HANDOFF.md",
+    "bytes": 8690,
+    "sha256": "9967369fd842f60842af23ff737f8c60b2183ee4c3708e91aa41c662da1da4cb"
+  },
+  {
+    "path": "native/AGENTS.md",
+    "bytes": 44025,
+    "sha256": "c4da04a4c0b035d7d9a378252e1dabcb853c2e3930314e4599a6584787627dac"
+  },
+  {
+    "path": "tasks/s381-result.md",
+    "bytes": 15169,
+    "sha256": "6781edbc0a9c4a4da3b76e86180e61fd38d8bdc2607c00d01137231af0db5596"
+  },
+  {
+    "path": "tasks/s381-a9-refresh-20261129/batches.json",
+    "bytes": 71006,
+    "sha256": "ff4f0bde85a03dc9fa6a3011d2bdc47e7a3c49dc71528e72c55836b210ccf711"
+  },
+  {
+    "path": "tasks/s429-evidence/after-manifest.json",
+    "bytes": 942,
+    "sha256": "5a8503d775e81624c5a3f6ccbce6a53810da301ab30c9ddbc917bc0e8440c204"
+  },
+  {
+    "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x141f-result.md",
+    "bytes": 8058,
+    "sha256": "024a07b6b7f0c483905fe31079159e4680b25ee72ec7ab00b3a1a95358df5148"
+  },
+  {
+    "path": ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/oracle.json",
+    "bytes": 49283,
+    "sha256": "9cbcc048c37c9a0489a0d6fccdec8baba2ea280b95525e5bad5a6a94cdc9865d"
+  },
+  {
+    "path": ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/policy.json",
+    "bytes": 26685,
+    "sha256": "7f6f6e21a20c00d8d517c0fc7f1a37697c8d634cc2b2153c53df98edf06eb274"
+  }
+]

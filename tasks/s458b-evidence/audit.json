@@ -1,0 +1,207 @@
+{
+  "task": "S458b",
+  "created_utc": "2026-11-30T15:40:18.958416+00:00",
+  "mode": "static audit only; NO GO INVOCATION; no source write",
+  "reviewer": {
+    "name": "X148",
+    "continuation": "X148u",
+    "status": "PENDING, not impersonated"
+  },
+  "ruling": {
+    "path": ".localtools/bodhi-continuation/a7-candidate/root-ruling-r53-20261130.md",
+    "bytes": 6432,
+    "sha256": "b856cf02f848f9d2cd5d701f49fbcfb972503708f53202e558785a768f10e474"
+  },
+  "freeze06": {
+    "generation": "S455-A9-Base-Freeze-06",
+    "manifest": ".localtools/bodhi-continuation/a9-smallchain-20261130-06/frozen-inputs.json",
+    "bytes": 6956046,
+    "sha256": "c2588fc2f24ce74b2399b4b7e26a44971189895cc49f15d93fc3e00efdf39d7a"
+  },
+  "s458_product_baseline": {
+    "path": "tasks/s458-evidence/product-inputs-before.json",
+    "bytes": 91426,
+    "sha256": "9e382f5cd1ea11f31c670f398432b5b8aaa39e424906333726e21f6ccab0f91c",
+    "all_568_pins_match_freeze06": true
+  },
+  "scope": {
+    "product_roots": [
+      "native/app",
+      "native/cmd",
+      "native/core",
+      "native/formats",
+      "native/modules",
+      "native/ui"
+    ],
+    "product_file_count": 568,
+    "before_product_bytes": 6950881,
+    "after_product_bytes": 6951925,
+    "changed_product_files": [
+      "native/app/markdown_image_reference_app_test.go",
+      "native/app/open_documents.go"
+    ],
+    "product_membership_added": [],
+    "product_membership_missing": [],
+    "frozen_native_file_count": 1410,
+    "changed_frozen_native_files": [
+      "native/app/markdown_image_reference_app_test.go",
+      "native/app/open_documents.go"
+    ],
+    "vendor_patches_examples_membership_unchanged": true,
+    "unexpected_changes": []
+  },
+  "files": {
+    "native/app/markdown_image_reference_app_test.go": {
+      "freeze06_before": {
+        "bytes": 108033,
+        "sha256": "b2f3094cf9a432369135f7f0937225a4ea76e238a78af1de855700c05dd92b56"
+      },
+      "s458_after": {
+        "bytes": 108817,
+        "sha256": "9a38cbff3fe258bf71d942b408937cff880bda8568df5364a78f46d68f173002"
+      },
+      "s458b_entry": {
+        "bytes": 108817,
+        "sha256": "9a38cbff3fe258bf71d942b408937cff880bda8568df5364a78f46d68f173002"
+      },
+      "final": {
+        "bytes": 108817,
+        "sha256": "9a38cbff3fe258bf71d942b408937cff880bda8568df5364a78f46d68f173002"
+      },
+      "delta_bytes": 784,
+      "after_equals_disk_bytes": true,
+      "regenerated_diff_equals_original_bytes": true,
+      "original_diff": {
+        "bytes": 1891,
+        "sha256": "705cefc8c4074e7a7471205097e64ec2d3222885d9180d63446d2adc8c67e058"
+      }
+    },
+    "native/app/open_documents.go": {
+      "freeze06_before": {
+        "bytes": 15112,
+        "sha256": "d207cb5ab11470aeb97224388837172873ab577a4806af0baf2fcab47ae4622d"
+      },
+      "s458_after": {
+        "bytes": 15372,
+        "sha256": "7227dbf69d213a2a5eb0a115d7a0447f20eb4614c66c8858bdb412559c691adf"
+      },
+      "s458b_entry": {
+        "bytes": 15372,
+        "sha256": "7227dbf69d213a2a5eb0a115d7a0447f20eb4614c66c8858bdb412559c691adf"
+      },
+      "final": {
+        "bytes": 15372,
+        "sha256": "7227dbf69d213a2a5eb0a115d7a0447f20eb4614c66c8858bdb412559c691adf"
+      },
+      "delta_bytes": 260,
+      "after_equals_disk_bytes": true,
+      "regenerated_diff_equals_original_bytes": true,
+      "original_diff": {
+        "bytes": 547,
+        "sha256": "92016aa8a6eb52c6500eab20e34644016d9145b85852cee0f2e98790d09b6cb7"
+      }
+    }
+  },
+  "q1": {
+    "entry_status": "COMPLETE_STATIC",
+    "final_status": "COMPLETE_STATIC",
+    "source_edits_in_s458b": 0,
+    "outside_target_function_identical": true,
+    "top_level_test_names_identical": true,
+    "t_Run_lines_identical": true,
+    "three_admissions_and_all_zero_side_effect_assertions_identical": true,
+    "mechanism": "Capture original native adapter/lease/composition session before checks; after all checks, compare same capture, EndFor(original) without new text; Frame then assert original confirmed Value"
+  },
+  "q2": {
+    "entry_status": "COMPLETE_STATIC",
+    "final_status": "COMPLETE_STATIC",
+    "source_edits_in_s458b": 0,
+    "mechanism": "Only current-row flushSeamErrorReported branch adds currentRequest() && claimFlushRefusal(...); close current picker, return false; no report/flush/release/focus call added",
+    "tests_untouched": {
+      "path": "native/app/open_documents_test.go",
+      "bytes": 30122,
+      "sha256": "a70444047ded384477f2dfde2e83fe98ac53f06304633f4f65304a19ccc5444c"
+    },
+    "assets_R51_unchanged": {
+      "path": "native/app/assets.go",
+      "bytes": 56197,
+      "sha256": "013ed2422548b196673f6f3185dee3737b608f50c9f6123348d16de8e47aaa52"
+    }
+  },
+  "original_s458_evidence_files": {
+    "tasks/s458-evidence/git-status-before.txt": {
+      "bytes": 758,
+      "sha256": "4fbf286102ef25a5f6f771ecb30375075ce961b31973dcb875f452d70acf8df0"
+    },
+    "tasks/s458-evidence/goals-access.json": {
+      "bytes": 143,
+      "sha256": "a46891379709a68e4ef7c177a34f1d77a3b4e11bcee47b9c971cc281ded17a86"
+    },
+    "tasks/s458-evidence/markdown_image_reference_app_test.go.after": {
+      "bytes": 108817,
+      "sha256": "9a38cbff3fe258bf71d942b408937cff880bda8568df5364a78f46d68f173002"
+    },
+    "tasks/s458-evidence/markdown_image_reference_app_test.go.before": {
+      "bytes": 108033,
+      "sha256": "b2f3094cf9a432369135f7f0937225a4ea76e238a78af1de855700c05dd92b56"
+    },
+    "tasks/s458-evidence/markdown_image_reference_app_test.go.diff": {
+      "bytes": 1891,
+      "sha256": "705cefc8c4074e7a7471205097e64ec2d3222885d9180d63446d2adc8c67e058"
+    },
+    "tasks/s458-evidence/open_documents.go.after": {
+      "bytes": 15372,
+      "sha256": "7227dbf69d213a2a5eb0a115d7a0447f20eb4614c66c8858bdb412559c691adf"
+    },
+    "tasks/s458-evidence/open_documents.go.before": {
+      "bytes": 15112,
+      "sha256": "d207cb5ab11470aeb97224388837172873ab577a4806af0baf2fcab47ae4622d"
+    },
+    "tasks/s458-evidence/open_documents.go.diff": {
+      "bytes": 547,
+      "sha256": "92016aa8a6eb52c6500eab20e34644016d9145b85852cee0f2e98790d09b6cb7"
+    },
+    "tasks/s458-evidence/product-inputs-before.json": {
+      "bytes": 91426,
+      "sha256": "9e382f5cd1ea11f31c670f398432b5b8aaa39e424906333726e21f6ccab0f91c"
+    }
+  },
+  "runtime": {
+    "go_invocations": 0,
+    "gofmt_invocations": 0,
+    "test": "NOT_RUN",
+    "vet": "NOT_RUN",
+    "build": "NOT_RUN",
+    "identities": [
+      {
+        "identity": "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+        "result": "NOT_RUN by S458b"
+      },
+      {
+        "identity": "TestOpenDocumentsAdmissionAndReentrantIdentity",
+        "result": "NOT_RUN by S458b"
+      },
+      {
+        "identity": "TestOpenDocumentsAdmissionAndReentrantIdentity/same/fail",
+        "result": "NOT_RUN by S458b"
+      },
+      {
+        "identity": "TestOpenDocumentsRealMarkdownDraftBarriersAndFocus",
+        "result": "NOT_RUN by S458b"
+      },
+      {
+        "identity": "TestOpenDocumentsRealMarkdownDraftBarriersAndFocus/failed-same",
+        "result": "NOT_RUN by S458b"
+      }
+    ],
+    "freeze06_historical_result": "FAIL, not changed",
+    "new_freeze_or_run_created": false
+  },
+  "report_destination": {
+    "goals": "/home/hatch/workspace/goals/levnote/hidden_files/tasks",
+    "ST_RDONLY": true,
+    "W_OK": false,
+    "within_writable_roots": false,
+    "fallback": "tasks/s458b-result.md"
+  }
+}

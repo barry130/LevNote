@@ -1,0 +1,562 @@
+{
+  "checked": 111,
+  "passed": 111,
+  "failed": 0,
+  "rows": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/affected-identities.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/affected-packages.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/auditor-invocation.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/auditor-wait.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/auditor.stderr.raw",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/auditor.stdout.raw",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/cleanup.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/command-status.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/command-streams.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands-completed.jsonl",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/environment.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/identity-registry.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/identity-results.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/input-after.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/input-before.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/lock-proof.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/plan-pins.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/process-final.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/process-initial.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/process-scans.jsonl",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/reviewer-preflight.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/run-final.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/run.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/supervisor-source.py",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/toolchain.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/audit/a8-nine-check.jsonl",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/audit/a9-33-check.jsonl",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/audit/full-depth-ledger.jsonl",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/audit/mechanical-check.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/command-result.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/command.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/environment.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/exit.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0000.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0001.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0002.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0003.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0004.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0005.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0006.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0007.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0008.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0009.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0010.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0011.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0012.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0013.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0014.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0015.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0016.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0017.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0018.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0019.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0020.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0021.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0022.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0023.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0024.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0025.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0026.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0027.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0028.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0029.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0030.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0031.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0032.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0033.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0034.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0035.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0036.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0037.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0038.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0039.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0040.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0041.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0042.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0043.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0044.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0045.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0046.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0047.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0048.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0049.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0050.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0051.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0052.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0053.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0054.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0055.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0056.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0057.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0058.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0059.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0060.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0061.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0062.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0063.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0064.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0065.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0066.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/guard-live-0067.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/input-after.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/input-before.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/invocation.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/process-start.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/stderr.raw",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/stdout.raw",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/test.jsonl",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/wait.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/artifact-manifest.json",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/slot-release-receipt.json",
+      "match": true,
+      "differences": {}
+    }
+  ]
+}

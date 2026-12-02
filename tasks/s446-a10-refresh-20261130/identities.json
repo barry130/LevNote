@@ -1,0 +1,1409 @@
+{
+  "schema": "s446-identity-refresh-v1",
+  "observed_at_utc": "2026-11-30T12:21:50.159158+00:00",
+  "a10_s1": {
+    "planned_total": 52,
+    "top_level": 13,
+    "nested": 39,
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "identities": [
+      {
+        "build_tags": [],
+        "code": "P12",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner",
+        "level": "top-level",
+        "name": "TestA10TagReorderReadonlySceneAndLateOwner",
+        "oracle": "readonly Scene无重排能力，跨模式/Tab释放的旧控件不能写后继。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P12",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner/ModeSwitchRetiresControl",
+        "level": "nested",
+        "name": "TestA10TagReorderReadonlySceneAndLateOwner/ModeSwitchRetiresControl",
+        "oracle": "模式切换后旧重排控件不作用新view，成功通知沿当前挂载权限链。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": "TestA10TagReorderReadonlySceneAndLateOwner",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner/ModeSwitchRetiresControl",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P12",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner/ReadonlySceneNoMutation",
+        "level": "nested",
+        "name": "TestA10TagReorderReadonlySceneAndLateOwner/ReadonlySceneNoMutation",
+        "oracle": "实际readonly Scene路由无编辑控件，输入不改源码、选区、history/dirty。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": "TestA10TagReorderReadonlySceneAndLateOwner",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner/ReadonlySceneNoMutation",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P12",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner/TabReleaseLateOwner",
+        "level": "nested",
+        "name": "TestA10TagReorderReadonlySceneAndLateOwner/TabReleaseLateOwner",
+        "oracle": "Tab释放或owner替换后的晚到动作不写后继Buffer、不补发旧提示或Changed。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": "TestA10TagReorderReadonlySceneAndLateOwner",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderReadonlySceneAndLateOwner/TabReleaseLateOwner",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P11",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes",
+        "level": "top-level",
+        "name": "TestA10TagReorderRealAdapterSaveReopenAndModes",
+        "oracle": "真实Adapter编辑沿Changed/恢复/Save/新App重开，字节和metadata满足合同。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P11",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes/EditedSaveReopenHistory",
+        "level": "nested",
+        "name": "TestA10TagReorderRealAdapterSaveReopenAndModes/EditedSaveReopenHistory",
+        "oracle": "实际UI移动仅一次Changed并标脏/安排恢复，Save后新App顺序及metadata正确，原会话Undo/Redo精确。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": "TestA10TagReorderRealAdapterSaveReopenAndModes",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes/EditedSaveReopenHistory",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P11",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes/SourceSplitPreviewRoundTrip",
+        "level": "nested",
+        "name": "TestA10TagReorderRealAdapterSaveReopenAndModes/SourceSplitPreviewRoundTrip",
+        "oracle": "source/split/preview往返不丢顺序及输入，真编辑canonical LF并沿保存链保持既有BOM。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": "TestA10TagReorderRealAdapterSaveReopenAndModes",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes/SourceSplitPreviewRoundTrip",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P11",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes/UntouchedBOMCRLFExact",
+        "level": "nested",
+        "name": "TestA10TagReorderRealAdapterSaveReopenAndModes/UntouchedBOMCRLFExact",
+        "oracle": "未改文件经实际打开/保存/新App重开保持BOM、CRLF、原始字节及未知metadata。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "app",
+        "parent": "TestA10TagReorderRealAdapterSaveReopenAndModes",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/app/mindmap_tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/app::TestA10TagReorderRealAdapterSaveReopenAndModes/UntouchedBOMCRLFExact",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P13",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings",
+        "level": "top-level",
+        "name": "TestA10TagReorderSceneProducerLabelOrderAndWarnings",
+        "oracle": "实际previewScene输出独立预期Label/ID/warning，遵守折叠及DTO边界。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "cmd/levnote-mindmap-preview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/cmd/levnote-mindmap-preview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P13",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings/CollapsedAndMetadataBoundary",
+        "level": "nested",
+        "name": "TestA10TagReorderSceneProducerLabelOrderAndWarnings/CollapsedAndMetadataBoundary",
+        "oracle": "折叠未进入Scene的节点保持既有不可见范围，不重建可编辑metadata或JSON inspector。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "cmd/levnote-mindmap-preview",
+        "parent": "TestA10TagReorderSceneProducerLabelOrderAndWarnings",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/cmd/levnote-mindmap-preview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings/CollapsedAndMetadataBoundary",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P13",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings/ProducerOrderAndIDs",
+        "level": "nested",
+        "name": "TestA10TagReorderSceneProducerLabelOrderAndWarnings/ProducerOrderAndIDs",
+        "oracle": "Parse→MoveTag→实际previewScene输出独立手写的Label顺序和节点ID，metadata不进入DTO。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "cmd/levnote-mindmap-preview",
+        "parent": "TestA10TagReorderSceneProducerLabelOrderAndWarnings",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/cmd/levnote-mindmap-preview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings/ProducerOrderAndIDs",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P13",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings/TruncationAndLiteralEllipsis",
+        "level": "nested",
+        "name": "TestA10TagReorderSceneProducerLabelOrderAndWarnings/TruncationAndLiteralEllipsis",
+        "oracle": "自然省略号与真实LABEL_TRUNCATED分开，转义及IMAGE_PLACEHOLDER/颜色warning不丢失。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "cmd/levnote-mindmap-preview",
+        "parent": "TestA10TagReorderSceneProducerLabelOrderAndWarnings",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/cmd/levnote-mindmap-preview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/cmd/levnote-mindmap-preview::TestA10TagReorderSceneProducerLabelOrderAndWarnings/TruncationAndLiteralEllipsis",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P02",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership",
+        "level": "top-level",
+        "name": "TestA10TagReorderNoopPresenceAndOwnership",
+        "oracle": "无操作保持原文/dirty/指针，真移动结果拥有独立Raw/Style/Extra。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P02",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership/AbsentEmptySingleton",
+        "level": "nested",
+        "name": "TestA10TagReorderNoopPresenceAndOwnership/AbsentEmptySingleton",
+        "oracle": "absent与显式[]保持可区分且无有效移动，单条有效0→0不把字段删除或规范化。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderNoopPresenceAndOwnership",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership/AbsentEmptySingleton",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P02",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership/DeepOwnership",
+        "level": "nested",
+        "name": "TestA10TagReorderNoopPresenceAndOwnership/DeepOwnership",
+        "oracle": "真移动后修改新旧任一Raw/Style/Extra载荷不会改变另一份，不能只比较序列化结果证明无别名。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderNoopPresenceAndOwnership",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership/DeepOwnership",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P02",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership/NoopExactState",
+        "level": "nested",
+        "name": "TestA10TagReorderNoopPresenceAndOwnership/NoopExactState",
+        "oracle": "有效同索引及完全等价条目互换不改原字节、dirty和tags指针，转义差异不制造假编辑。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderNoopPresenceAndOwnership",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderNoopPresenceAndOwnership/NoopExactState",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P01",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata",
+        "level": "top-level",
+        "name": "TestA10TagReorderStableMoveAndMetadata",
+        "oracle": "手写稳定移动期望，保持混合标签身份及有序未知metadata。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P01",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata/MixedTagIdentity",
+        "level": "nested",
+        "name": "TestA10TagReorderStableMoveAndMetadata/MixedTagIdentity",
+        "oracle": "同文字字符串/对象、重复文字、空字符串和空class/style仍是独立ordinal内容。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderStableMoveAndMetadata",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata/MixedTagIdentity",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P01",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata/StableFinalIndex",
+        "level": "nested",
+        "name": "TestA10TagReorderStableMoveAndMetadata/StableFinalIndex",
+        "oracle": "独立字面期望验证1→3、3→1及相邻移动，其他项相对顺序不变。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderStableMoveAndMetadata",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata/StableFinalIndex",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P01",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata/UnknownMetadataLexemes",
+        "level": "nested",
+        "name": "TestA10TagReorderStableMoveAndMetadata/UnknownMetadataLexemes",
+        "oracle": "顶层/节点/图片/标签未知成员顺序、数字词法及大整数值在编辑保存后保留。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderStableMoveAndMetadata",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderStableMoveAndMetadata/UnknownMetadataLexemes",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P03",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits",
+        "level": "top-level",
+        "name": "TestA10TagReorderValidationRollbackAndLimits",
+        "oracle": "无效输入或验证失败原子回滚，格式API不继承UI预算。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P03",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits/FormatNotUIBudget",
+        "level": "nested",
+        "name": "TestA10TagReorderValidationRollbackAndLimits/FormatNotUIBudget",
+        "oracle": "65项及超过UI元数据预算的合法格式列表仍可由纯API稳定移动。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderValidationRollbackAndLimits",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits/FormatNotUIBudget",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P03",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits/NodeAndOrdinalAdmission",
+        "level": "nested",
+        "name": "TestA10TagReorderValidationRollbackAndLimits/NodeAndOrdinalAdmission",
+        "oracle": "缺节点、负索引、len及越界先拒绝，即使from==to也不能绕过验证。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderValidationRollbackAndLimits",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits/NodeAndOrdinalAdmission",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P03",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits/ValidationRollback",
+        "level": "nested",
+        "name": "TestA10TagReorderValidationRollbackAndLimits/ValidationRollback",
+        "oracle": "候选验证失败恢复原指针、内容及原dirty状态，不留半移列表。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "formats/mindmap",
+        "parent": "TestA10TagReorderValidationRollbackAndLimits",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/formats/mindmap/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/formats/mindmap::TestA10TagReorderValidationRollbackAndLimits/ValidationRollback",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P09",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry",
+        "level": "top-level",
+        "name": "TestA10TagReorderCancelScrollCompositionAndRetry",
+        "oracle": "取消/视口/owner及组合状态变化退休旧动作，解除后仅显式新动作生效。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P09",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry/CancelOutsideScrollZoom",
+        "level": "nested",
+        "name": "TestA10TagReorderCancelScrollCompositionAndRetry/CancelOutsideScrollZoom",
+        "oracle": "pointer取消、移出、滚动和缩放使旧按下退休且不编辑。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderCancelScrollCompositionAndRetry",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry/CancelOutsideScrollZoom",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P09",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry/CollapseOwnerTransition",
+        "level": "nested",
+        "name": "TestA10TagReorderCancelScrollCompositionAndRetry/CollapseOwnerTransition",
+        "oracle": "收合、换节点/Buffer/owner后旧up无效，不跳viewport或恢复跨owner焦点。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderCancelScrollCompositionAndRetry",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry/CollapseOwnerTransition",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P09",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry/CompositionRefusalExplicitRetry",
+        "level": "nested",
+        "name": "TestA10TagReorderCancelScrollCompositionAndRetry/CompositionRefusalExplicitRetry",
+        "oracle": "组合/本地markless错误不被Flush/Unmark，解除后旧动作不自动重放，只接受新激活。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderCancelScrollCompositionAndRetry",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderCancelScrollCompositionAndRetry/CompositionRefusalExplicitRetry",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P06",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit",
+        "level": "top-level",
+        "name": "TestA10TagReorderGestureIdentityAndReentrantCommit",
+        "oracle": "过期手势和可重入通知不能影响successor或否认原Buffer已提交事实。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P06",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit/BufferStampSelectionABA",
+        "level": "nested",
+        "name": "TestA10TagReorderGestureIdentityAndReentrantCommit/BufferStampSelectionABA",
+        "oracle": "可观察Buffer替换、Restore/ChangeStamp及SelectionGeneration的A→B→A使旧请求失效。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderGestureIdentityAndReentrantCommit",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit/BufferStampSelectionABA",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P06",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit/NodePanelReleaseEpoch",
+        "level": "nested",
+        "name": "TestA10TagReorderGestureIdentityAndReentrantCommit/NodePanelReleaseEpoch",
+        "oracle": "节点、标签面板或release epoch变化后，旧手势不能消费相同坐标的新目标。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderGestureIdentityAndReentrantCommit",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit/NodePanelReleaseEpoch",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P06",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit/ReentrantCommittedReceipt",
+        "level": "nested",
+        "name": "TestA10TagReorderGestureIdentityAndReentrantCommit/ReentrantCommittedReceipt",
+        "oracle": "Changed/Report重入替换Buffer、输入或搜索时仅保留原提交回执，不清后继状态、不重复通知。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderGestureIdentityAndReentrantCommit",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderGestureIdentityAndReentrantCommit/ReentrantCommittedReceipt",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P10",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure",
+        "level": "top-level",
+        "name": "TestA10TagReorderNarrowControlsAndDisclosure",
+        "oracle": "760×480深浅主题控件可达、语义清楚，规范化与失败有可读披露。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P10",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure/DarkNarrowReachability",
+        "level": "nested",
+        "name": "TestA10TagReorderNarrowControlsAndDisclosure/DarkNarrowReachability",
+        "oracle": "760×480深色真实控件可达并保持焦点/状态，截图同时对应状态断言。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderNarrowControlsAndDisclosure",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure/DarkNarrowReachability",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P10",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure/LightNarrowReachability",
+        "level": "nested",
+        "name": "TestA10TagReorderNarrowControlsAndDisclosure/LightNarrowReachability",
+        "oracle": "760×480浅色真实控件滚动可达，名称/角色/禁用原因与当前一基ordinal一致。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderNarrowControlsAndDisclosure",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure/LightNarrowReachability",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P10",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure/ReadableDisclosureOwnership",
+        "level": "nested",
+        "name": "TestA10TagReorderNarrowControlsAndDisclosure/ReadableDisclosureOwnership",
+        "oracle": "规范化、实际错误、选区夹取/历史修剪在有权owner的Details或回执披露，重复绘制不重复Report。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderNarrowControlsAndDisclosure",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderNarrowControlsAndDisclosure/ReadableDisclosureOwnership",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P04",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet",
+        "level": "top-level",
+        "name": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet",
+        "oracle": "真重排仅提交一步历史，完整定向SelectionSet及Undo/Redo精确。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P04",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet/ClampAndNormalize",
+        "level": "nested",
+        "name": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet/ClampAndNormalize",
+        "oracle": "末尾越界或surrogate内部端点向前合法夹取再Normalize，一次披露且Undo恢复完整before。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet/ClampAndNormalize",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P04",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet/DirectedPrimaryMultiRange",
+        "level": "nested",
+        "name": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet/DirectedPrimaryMultiRange",
+        "oracle": "保留正反向范围、primary及全部UTF-16端点，含256范围和emoji合法边界。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet/DirectedPrimaryMultiRange",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P04",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet/UndoRedoBudgetAdmission",
+        "level": "nested",
+        "name": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet/UndoRedoBudgetAdmission",
+        "oracle": "一步精确Undo/Redo，撤销预算零/恰限/差1以及旧历史修剪按冻结规则原子处理并披露。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderPatchHistoryAndDirectedSelectionSet",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPatchHistoryAndDirectedSelectionSet/UndoRedoBudgetAdmission",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P08",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary",
+        "level": "top-level",
+        "name": "TestA10TagReorderPointerKeyboardAndBoundary",
+        "oracle": "真实按钮和键盘按ordinal移动一次，边界和多击不误操作。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P08",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary/HeldRepeatDoubleClick",
+        "level": "nested",
+        "name": "TestA10TagReorderPointerKeyboardAndBoundary/HeldRepeatDoubleClick",
+        "oracle": "held/repeat及双击第二击不能把重排后同坐标的新行再次误移。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderPointerKeyboardAndBoundary",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary/HeldRepeatDoubleClick",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P08",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary/KeyboardExplicitActivation",
+        "level": "nested",
+        "name": "TestA10TagReorderPointerKeyboardAndBoundary/KeyboardExplicitActivation",
+        "oracle": "Tab/ShiftTab及Enter/Space一次明确激活一次移动，不破坏既有F6及标签动作。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderPointerKeyboardAndBoundary",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary/KeyboardExplicitActivation",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P08",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary/PointerOrdinalAndBoundary",
+        "level": "nested",
+        "name": "TestA10TagReorderPointerKeyboardAndBoundary/PointerOrdinalAndBoundary",
+        "oracle": "真实上下移控件按重复文字ordinal执行，首/末及0/1项禁用且不环绕。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderPointerKeyboardAndBoundary",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_ui_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderPointerKeyboardAndBoundary/PointerOrdinalAndBoundary",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P05",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts",
+        "level": "top-level",
+        "name": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts",
+        "oracle": "输入、只读、解析或预算拒绝不改变权威文档/草稿/历史。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P05",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/BudgetsAndParse",
+        "level": "nested",
+        "name": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/BudgetsAndParse",
+        "oracle": "64项/8KiB、16MiB源/输出、增长预算的恰限与限+1及坏源码按类别拒绝且原文/history/redo不变。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/BudgetsAndParse",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P05",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/LocalRetainedAndForeignGroup",
+        "level": "nested",
+        "name": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/LocalRetainedAndForeignGroup",
+        "oracle": "本地markless retained实际错误优先且foreign group不被结束，拒绝后Changed为零。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/LocalRetainedAndForeignGroup",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P05",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/ReadonlyAndLocalInput",
+        "level": "nested",
+        "name": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/ReadonlyAndLocalInput",
+        "oracle": "readonly、本地field/tag/search草稿、活动IME及marked range拒绝时均保留输入和完整业务快照。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderRefusalsPreserveAuthorityAndDrafts",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderRefusalsPreserveAuthorityAndDrafts/ReadonlyAndLocalInput",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P07",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation",
+        "level": "top-level",
+        "name": "TestA10TagReorderSearchTokenAndBoundedPresentation",
+        "oracle": "真移动退休旧搜索token，无操作保留token，native/SVG有界标签顺序正确。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": null,
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P07",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation/ChangedTokenRetired",
+        "level": "nested",
+        "name": "TestA10TagReorderSearchTokenAndBoundedPresentation/ChangedTokenRetired",
+        "oracle": "真移动使旧定位/替换token失效，保留查询/替换输入与选项，显式重搜后使用新结果。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderSearchTokenAndBoundedPresentation",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation/ChangedTokenRetired",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P07",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation/NativeSVGOrderAndWarning",
+        "level": "nested",
+        "name": "TestA10TagReorderSearchTokenAndBoundedPresentation/NativeSVGOrderAndWarning",
+        "oracle": "native实际有界Label和解析后的SVG文字按新顺序/转义显示，512字节截断有明确warning。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderSearchTokenAndBoundedPresentation",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation/NativeSVGOrderAndWarning",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      },
+      {
+        "build_tags": [],
+        "code": "P07",
+        "expected_terminal": "pass",
+        "id": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation/NoopTokenPreserved",
+        "level": "nested",
+        "name": "TestA10TagReorderSearchTokenAndBoundedPresentation/NoopTokenPreserved",
+        "oracle": "无操作不改变token、版本、全部选区、history/redo及Changed计数。",
+        "oracle_refs": [
+          "a10-policy.md",
+          "a10-oracles.json"
+        ],
+        "package": "modules/graphview",
+        "parent": "TestA10TagReorderSearchTokenAndBoundedPresentation",
+        "platform": "Linux evidence; Windows not implied",
+        "runtime_observation": null,
+        "slice": "A10-S1",
+        "source_file": "native/modules/graphview/tags_reorder_test.go",
+        "status": "RESERVED_NOT_IMPLEMENTED",
+        "canonical_key": "levnote.local/native/modules/graphview::TestA10TagReorderSearchTokenAndBoundedPresentation/NoopTokenPreserved",
+        "refreshed_status": "NOT_REGISTERED / NOT_RUN"
+      }
+    ]
+  },
+  "isolation": {
+    "a9_count": 33,
+    "a8_forbidden_count": 9,
+    "a10_a9_full_key_collisions": [],
+    "a10_a8_full_key_collisions": [],
+    "a10_a9_name_collisions": [],
+    "a10_a8_name_collisions": [],
+    "a9_or_a8_entries_in_a10_registration_set": 0,
+    "a10_top_level_declarations_found_in_live_six_roots": [],
+    "a9_keys": [
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ImageReferenceRoundTripExactBytesAndRanges",
+        "source_file": "native/formats/markdown/image_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ImageReferencePathRepresentationRefusesAmbiguity",
+        "source_file": "native/formats/markdown/image_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ImageAdmissionFormatAndBudgetBoundaries",
+        "source_file": "native/formats/markdown/image_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ImageAdmissionAggregateReservations",
+        "source_file": "native/formats/markdown/image_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/modules/markdownview::TestA9ResourceRequestRequiresCurrentMountedOwner",
+        "source_file": "native/modules/markdownview/image_reference_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/modules/markdownview::TestA9ResourceRequestRejectsBufferStampAndSelectionABA",
+        "source_file": "native/modules/markdownview/image_reference_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/modules/markdownview::TestA9ResourceCompletionRetirementAndDuplicateDelivery",
+        "source_file": "native/modules/markdownview/image_reference_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/modules/markdownview::TestA9ResourceCancellationDoesNotCancelSuccessor",
+        "source_file": "native/modules/markdownview/image_reference_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/modules/markdownview::TestA9ResourceFailureDisclosurePreservesSourceAndHistory",
+        "source_file": "native/modules/markdownview/image_reference_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/modules/markdownview::TestA9ResourceReadSuccessIsNotDocumentEdit",
+        "source_file": "native/modules/markdownview/image_reference_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetStageShortWriteCloseAndVerificationFailures",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetCleanupFailureRecordsActualOrphan",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetTransactionCommitsOneUndoableReference",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetCallbackReentryCannotWriteSuccessor",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetNotificationAndCompletionAreExactlyOnce",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetCanceledRunningWorkRetainsReservation",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetRetiredReportCannotReachSuccessor",
+        "source_file": "native/app/markdown_image_reference_app_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ExportResourceOptInPreservesLegacyLiteralBytes",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ExportTwoPassUsesOneImmutableSnapshot",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ExportRejectsStaleAndMismatchedResourceIdentity",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ExportResourceOutputAndWarningBudgetBoundaries",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ExportStrictRefusesResourceAndMermaidFailures",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      },
+      {
+        "key": "levnote.local/native/formats/markdown::TestA9MermaidContractCancellationRejectsLateArtifact",
+        "source_file": "native/formats/markdown/export_bytes_test.go",
+        "registered": false,
+        "actual_terminal": "NOT_RUN"
+      }
+    ],
+    "a8_forbidden_keys": [
+      {
+        "key": "levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+        "source_file": "native/app/find_keyboard_test.go"
+      },
+      {
+        "key": "levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+        "source_file": "native/app/find_keyboard_lifecycle_test.go"
+      },
+      {
+        "key": "levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors",
+        "source_file": "native/app/search_navigation_test.go"
+      },
+      {
+        "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel",
+        "source_file": "native/modules/graphview/scene_find_focus_test.go"
+      },
+      {
+        "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+        "source_file": "native/modules/graphview/scene_find_focus_test.go"
+      },
+      {
+        "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+        "source_file": "native/modules/graphview/scene_find_focus_test.go"
+      },
+      {
+        "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion",
+        "source_file": "native/modules/graphview/scene_find_focus_test.go"
+      },
+      {
+        "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail",
+        "source_file": "native/modules/graphview/scene_find_focus_test.go"
+      },
+      {
+        "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState",
+        "source_file": "native/modules/graphview/scene_find_focus_test.go"
+      }
+    ]
+  },
+  "source_refs": {
+    "s328_reserved_identity_manifest": ".localtools/bodhi-continuation/a10a11-firstbatch-20261128/RESERVED-IDENTITIES.json",
+    "a9_33_current_roster": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/a9-required-identities.json",
+    "a8_nine_exclusion_roster": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/a8-forbidden-identities.json"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "files": [
+    {
+      "path": "native/ui/editor/contract.go",
+      "bytes": 13981,
+      "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914",
+      "inode": 31105,
+      "mode": 33188,
+      "mtime_ns": 1795936290359726139,
+      "ctime_ns": 1795936290359726139,
+      "expected_bytes": 13981,
+      "expected_sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914",
+      "match": true,
+      "basis": "S397 consumed after-image"
+    },
+    {
+      "path": "native/formats/markdown/image.go",
+      "bytes": 31147,
+      "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c",
+      "inode": 1483659,
+      "mode": 33188,
+      "mtime_ns": 1795940468138619361,
+      "ctime_ns": 1795940468138619361,
+      "expected_bytes": 31147,
+      "expected_sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c",
+      "match": true,
+      "basis": "S408 consumed after-image"
+    },
+    {
+      "path": "native/formats/markdown/image_test.go",
+      "bytes": 34735,
+      "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83",
+      "inode": 37347,
+      "mode": 33188,
+      "mtime_ns": 1795936433542722479,
+      "ctime_ns": 1795936433542722479,
+      "expected_bytes": 34735,
+      "expected_sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83",
+      "match": true,
+      "basis": "S397 consumed after-image"
+    },
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "bytes": 25304,
+      "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "inode": 1457273,
+      "mode": 33200,
+      "mtime_ns": 1795935819600738171,
+      "ctime_ns": 1795935819600738171,
+      "expected_bytes": 25304,
+      "expected_sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "match": true,
+      "basis": "S399 stopped after-image; unchanged in S401"
+    },
+    {
+      "path": "native/app/workbench_chrome.go",
+      "bytes": 8521,
+      "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+      "inode": 29918,
+      "mode": 33188,
+      "mtime_ns": 1795930143346487919,
+      "ctime_ns": 1795930143347487919,
+      "expected_bytes": 8521,
+      "expected_sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+      "match": true,
+      "basis": "S374 after-image / R37 input"
+    }
+  ],
+  "all_match": true
+}

@@ -1,0 +1,638 @@
+{
+  "material_revision": "S463o-final-01",
+  "registered_spans": 38,
+  "atomic_literal_count": 47,
+  "rows": [
+    {
+      "file": "host-supervisor.py",
+      "previous_line": 532,
+      "current_line": 532,
+      "previous_token": "'preflight-s463n-01'",
+      "current_token": "'preflight-s463o-01'",
+      "category": "b.RUN_DIRECTORY_LITERAL",
+      "site_contexts": [
+        "仅运行目录名换代",
+        "仅运行目录名换代"
+      ]
+    },
+    {
+      "file": "host-supervisor.py",
+      "previous_line": 532,
+      "current_line": 532,
+      "previous_token": "'test-s463n-01'",
+      "current_token": "'test-s463o-01'",
+      "category": "b.RUN_DIRECTORY_LITERAL",
+      "site_contexts": [
+        "仅运行目录名换代",
+        "仅运行目录名换代"
+      ]
+    },
+    {
+      "file": "prepare-copy.py",
+      "previous_line": 18,
+      "current_line": 18,
+      "previous_token": "'/home/levnote-freeze08-s463n-01'",
+      "current_token": "'/home/levnote-freeze08-s463o-01'",
+      "category": "a.BASE_LITERAL",
+      "site_contexts": [
+        "批准新 base"
+      ]
+    },
+    {
+      "file": "prepare-copy.py",
+      "previous_line": null,
+      "current_line": 19,
+      "previous_token": null,
+      "current_token": "'/home/levnote-freeze08-s463n-01'",
+      "category": "a.CONSUMED_APPEND",
+      "site_contexts": [
+        "只在既有清单末追加 S463n；十项前缀不变"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 11,
+      "current_line": 11,
+      "previous_token": "'s463m-materials-final-01'",
+      "current_token": "'s463n-materials-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代目录 m→n"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 13,
+      "current_line": 13,
+      "previous_token": "'S463n-final-01'",
+      "current_token": "'S463o-final-01'",
+      "category": "d.REVISION_LITERAL",
+      "site_contexts": [
+        "修订标识"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 207,
+      "current_line": 207,
+      "previous_token": "'S463m-final-01'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代修订 m→n",
+        "前代完整文件数 113→120"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 207,
+      "current_line": 207,
+      "previous_token": "113",
+      "current_token": "120",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代修订 m→n",
+        "前代完整文件数 113→120"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 208,
+      "current_line": 208,
+      "previous_token": "'S463m pin coverage'",
+      "current_token": "'S463n pin coverage'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代覆盖诊断锚点"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 352,
+      "current_line": 352,
+      "previous_token": "1",
+      "current_token": "2",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "追加后保持 S463m 乙裁定指向原记录"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 362,
+      "current_line": 362,
+      "previous_token": "'s463m'",
+      "current_token": "'s463n'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 362,
+      "current_line": 362,
+      "previous_token": "'s463n'",
+      "current_token": "'s463o'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 362,
+      "current_line": 362,
+      "previous_token": "'S463m'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 362,
+      "current_line": 362,
+      "previous_token": "'S463n'",
+      "current_token": "'S463o-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 364,
+      "current_line": 364,
+      "previous_token": "'s463m'",
+      "current_token": "'s463n'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 364,
+      "current_line": 364,
+      "previous_token": "'s463n'",
+      "current_token": "'s463o'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 364,
+      "current_line": 364,
+      "previous_token": "'S463m'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 364,
+      "current_line": 364,
+      "previous_token": "'S463n'",
+      "current_token": "'S463o-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 375,
+      "current_line": 375,
+      "previous_token": "'S463m-final-01'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代 manifest 修订",
+        "前代 manifest 输入数 107→114"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 375,
+      "current_line": 375,
+      "previous_token": "107",
+      "current_token": "114",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代 manifest 修订",
+        "前代 manifest 输入数 107→114"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 381,
+      "current_line": 381,
+      "previous_token": "'S463m-final-01'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代读回修订"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 386,
+      "current_line": 386,
+      "previous_token": "10",
+      "current_token": "11",
+      "category": "c.CONSUMED_COUNT",
+      "site_contexts": [
+        "消费计数 10→11"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 387,
+      "current_line": 387,
+      "previous_token": "3",
+      "current_token": "4",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "追加后保持 S463j 事故10指向同一原记录"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 389,
+      "current_line": 389,
+      "previous_token": "'/home/levnote-freeze08-s463m-01'",
+      "current_token": "'/home/levnote-freeze08-s463n-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "新追加的直接前代 base"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 391,
+      "current_line": 391,
+      "previous_token": "'/home/levnote-freeze08-s463n-01'",
+      "current_token": "'/home/levnote-freeze08-s463o-01'",
+      "category": "c.PATH_LITERAL",
+      "site_contexts": [
+        "当前 base"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 397,
+      "current_line": 397,
+      "previous_token": "'## Bodhi 托管后台制备副本'",
+      "current_token": "'## S463n 观测落盘计数'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n 已有观测/字段章节，容量历史块应比较同一段落边界"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 399,
+      "current_line": 399,
+      "previous_token": "'s463m'",
+      "current_token": "'s463n'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 399,
+      "current_line": 399,
+      "previous_token": "'s463n'",
+      "current_token": "'s463o'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 399,
+      "current_line": 399,
+      "previous_token": "'S463m'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 399,
+      "current_line": 399,
+      "previous_token": "'S463n'",
+      "current_token": "'S463o-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "n→o 路径/精确修订滚动；裸 S463n 标题不在授权替换范围"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 402,
+      "current_line": 402,
+      "previous_token": "'S463m-final-01'",
+      "current_token": "'S463n-final-01'",
+      "category": "c.PREDECESSOR_ANCHOR",
+      "site_contexts": [
+        "前代差异表修订"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 430,
+      "current_line": 430,
+      "previous_token": "10",
+      "current_token": "11",
+      "category": "c.CONSUMED_COUNT",
+      "site_contexts": [
+        "结果消费计数 10→11"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 467,
+      "current_line": 467,
+      "previous_token": "'权威全八字段清单 material-pins.json；读回/自检等由 delivery-verification.json 绑定，delivery 和原始静态观测流由 tasks/s463n-result.md 绑定。'",
+      "current_token": "'权威全八字段清单 material-pins.json；读回/自检等由 delivery-verification.json 绑定，delivery 和原始静态观测流由 tasks/s463ob-result.md 绑定。'",
+      "category": "d.DERIVED_REPORT_PATH",
+      "site_contexts": [
+        "控制方本轮明确指定报告路径"
+      ]
+    },
+    {
+      "file": "seal-materials.py",
+      "previous_line": 476,
+      "current_line": 476,
+      "previous_token": "'Full R57_XATTR_OBSERVATION raw stderr at tasks/s463n-seal-stderr.log; external content pin in delivery report'",
+      "current_token": "'Full R57_XATTR_OBSERVATION raw stderr at tasks/s463o-seal-stderr.log; external content pin in delivery report'",
+      "category": "d.DERIVED_REPORT_PATH",
+      "site_contexts": [
+        "本代静态封存观测日志"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 135,
+      "current_line": 135,
+      "previous_token": "'.localtools/bodhi-continuation/a9-smallchain-20261201-08/s463n-materials-final-01'",
+      "current_token": "'.localtools/bodhi-continuation/a9-smallchain-20261201-08/s463o-materials-final-01'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "材料路径"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 146,
+      "current_line": 146,
+      "previous_token": "'-s463n-01'",
+      "current_token": "'-s463o-01'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "运行目录路径"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 150,
+      "current_line": 150,
+      "previous_token": "'已消费数量为 10 项（新增已消费 S463m）'",
+      "current_token": "'已消费数量为 11 项（新增已消费 S463n）'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "消费计数说明锚点",
+        "消费计数 10→11"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 150,
+      "current_line": 150,
+      "previous_token": "10",
+      "current_token": "11",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "消费计数说明锚点",
+        "消费计数 10→11"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 151,
+      "current_line": 151,
+      "previous_token": "10",
+      "current_token": "11",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "消费唯一计数 10→11"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 169,
+      "current_line": 169,
+      "previous_token": "'s463m-materials-final-01/prepare-copy.py'",
+      "current_token": "'s463n-materials-final-01/prepare-copy.py'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "直接前代路径 m→n"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 176,
+      "current_line": 176,
+      "previous_token": "'与 S463m 只存在逐项登记的修订/清单/事故12微修订'",
+      "current_token": "'与 S463n 只存在逐项登记的修订/清单/事故12微修订'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "直接前代比较锚点"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 197,
+      "current_line": 197,
+      "previous_token": "1",
+      "current_token": "2",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "S463n 追加后，保留同一 S463m 乙裁定历史锚点；不滚写历史事实"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 206,
+      "current_line": 206,
+      "previous_token": "'preflight-s463n-01'",
+      "current_token": "'preflight-s463o-01'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "新预检路径锚点"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 221,
+      "current_line": 221,
+      "previous_token": "\",'/home/levnote-freeze08-s463m-01'\"",
+      "current_token": "\",'/home/levnote-freeze08-s463n-01'\"",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "静态反例删除项改为最新追加项"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 301,
+      "current_line": 301,
+      "previous_token": "'/var/lib/levnote/freeze08/s463n-01'",
+      "current_token": "'/var/lib/levnote/freeze08/s463o-01'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "控制持久归档路径"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 303,
+      "current_line": 303,
+      "previous_token": "'/.localtools/bodhi-continuation/a9-smallchain-20261201-08/s463n-host-archives-01'",
+      "current_token": "'/.localtools/bodhi-continuation/a9-smallchain-20261201-08/s463o-host-archives-01'",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "工作区持久归档路径"
+      ]
+    },
+    {
+      "file": "static-cross-check.py",
+      "previous_line": 328,
+      "current_line": 328,
+      "previous_token": "23",
+      "current_token": "24",
+      "category": "c.STATIC_AUDIT_LITERAL",
+      "site_contexts": [
+        "新增原文 basis 的审计数量锚点 23→24"
+      ]
+    }
+  ],
+  "program_files": [
+    {
+      "file": "boundary-probe.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "common.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "continuation-audit.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "drop-exec.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "evidence_io.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "host-supervisor.py",
+      "changed": true,
+      "registered_sites": 2,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "ledger-worker.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "prepare-copy.py",
+      "changed": true,
+      "registered_sites": 2,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "reference/r53-limited-judge.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "reference/s434-revision-01/audit-jsonl.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "reference/s436-runner-fix/s437-supervisor-source.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "reference/s436-runner-fix/s460-supervisor-bound.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "replay/offline-replay.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "seal-materials.py",
+      "changed": true,
+      "registered_sites": 21,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "slot-disjointness.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "slot-probe.py",
+      "changed": false,
+      "registered_sites": 0,
+      "outside_registered_sites_byte_mismatches": 0
+    },
+    {
+      "file": "static-cross-check.py",
+      "changed": true,
+      "registered_sites": 13,
+      "outside_registered_sites_byte_mismatches": 0
+    }
+  ],
+  "unlisted_program_byte_differences": 0,
+  "nonliteral_changes_except_authorized_list_comma": 0
+}

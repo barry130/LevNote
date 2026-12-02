@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-29T06:03:56.326368+00:00",
+  "local_pid": 2,
+  "NSpid": "36333\t2",
+  "NSpgid": "36332\t1",
+  "pid_namespace": "pid:[4026532877]",
+  "competing_lock_exit": 1,
+  "lock_probe_stdout": "",
+  "lock_probe_stderr": "",
+  "ownership_rule": "same pid namespace AND NSpgid[-1] == Popen.pid; host PID retained for observation",
+  "first_generation": "Stopped before JSONL output due to host/local PID comparison bug; no demonstrated foreign Go overlap"
+}

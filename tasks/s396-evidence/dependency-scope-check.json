@@ -1,0 +1,35 @@
+{
+  "time": "2026-11-29T06:52:26.477640+00:00",
+  "checkedGoFiles": 1113,
+  "reverseAppOrCmdImportHits": [],
+  "protectedRoots": [
+    "native/app",
+    "native/cmd",
+    "native/core",
+    "native/formats",
+    "native/modules",
+    "native/ui",
+    "native/vendor",
+    "native/dependency-patches",
+    "native/examples"
+  ],
+  "protectedSupportFiles": [
+    ".localtools/env.sh",
+    ".localtools/go1.27.3/bin/go",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/asm",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/cgo",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/compile",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/cover",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/fix",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/link",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/preprofile",
+    ".localtools/go1.27.3/pkg/tool/linux_amd64/vet",
+    ".localtools/native-go.sh",
+    "native/go.mod",
+    "native/go.sum",
+    "tasks/s382-evidence/graphview-whitelist-frozen.json",
+    "tasks/s382-evidence/s374-excluded-identities.json"
+  ],
+  "exception": "native/app/source_language_rename_tab_a15_test.go",
+  "approach": "Conservative superset of formats/modules dependency closure: every original frozen input except one app _test.go. No extra Go list command."
+}

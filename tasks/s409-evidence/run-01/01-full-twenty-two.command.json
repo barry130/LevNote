@@ -1,0 +1,38 @@
+{
+  "time": "2026-11-29T08:58:18.666966+00:00",
+  "monotonic": 1751.876722019,
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-parallel",
+    "1",
+    "-count=1",
+    "-timeout=300s",
+    "-shuffle=off",
+    "-failfast",
+    "./ui/editor/",
+    "./app/",
+    "-run",
+    "^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "parent_budget_seconds": 900,
+  "executor": "S412",
+  "seat": "S409 single execution seat",
+  "environment_before_wrapper": {
+    "PATH": "/home/hatch/.codex-dist/codex-path:/home/hatch/.codex/tmp/arg0-linux/codex-arg0s9F100:/home/hatch/.codex-dist/codex-path:/home/hatch/.codex-dist/bin:/opt/hatch/bin:/opt/hatch-image/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/muse/skills/documents/scripts:/opt/muse/skills/generate_podcast/scripts:/opt/muse/skills/style-tryon/scripts"
+  },
+  "effective_environment_source": ".localtools/env.sh (frozen input)",
+  "lock_identity": {
+    "fd": 5,
+    "device": 88,
+    "inode": 1078,
+    "mode": 33152,
+    "path_device": 88,
+    "path_inode": 1078
+  }
+}

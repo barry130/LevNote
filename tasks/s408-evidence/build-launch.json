@@ -1,0 +1,17 @@
+{
+  "time_utc": "2026-11-29T08:21:48.062631+00:00",
+  "pid": 5,
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "build",
+    "-p=1",
+    "levnote.local/native/formats/markdown"
+  ],
+  "lock": {
+    "path": "/tmp/levnote-native-go.slot.lock",
+    "fd": 3,
+    "device": 88,
+    "inode": 1237
+  }
+}

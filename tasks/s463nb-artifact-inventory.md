@@ -1,0 +1,132 @@
+# S463n-b 接续逐件盘点与新修订 pin 总表
+
+材料目录：`.localtools/bodhi-continuation/a9-smallchain-20261201-08/s463n-materials-final-01/`。120 件均保留原件，八字段与 S463n 原最终核验及 material/delivery 链相符；本表未写回材料目录。完整物理八字段见 `s463nb-continuation-verification-02.json/files[]`。
+
+S463m 差异分类：`UNCHANGED_BYTES`=逐字未变；`CHANGED`=本次要求或封存依赖变化；`ADDED`=新增；`ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT`=经 manifest/delivery/report 闭合的自证文件。此分类描述修订差异，全部文件的接续处置均为“保留复验”。
+
+| 序号 | 工件（相对材料根） | S463m 差异分类 | 接续状态 | bytes | SHA-256 |
+|---:|---|---|---|---:|---|
+| 1 | `BODHI-RUNBOOK.md` | CHANGED | 完备、八字段相符、保留 | 26117 | `a9daead335cab75b8f945eca191b60c80bd6b835162fe075ef44327e95fb33ce` |
+| 2 | `BUDGET-DESIGN.md` | ADDED | 完备、八字段相符、保留 | 2660 | `b19e9f6bd07ec00f3339b0008f03afc1b098256a050ddcdfd16a2ee6a9623503` |
+| 3 | `EXCLUSION-REGISTER.md` | CHANGED | 完备、八字段相符、保留 | 1320 | `879ab648ad1deabe49db73f17929cbbabd15782c689335bd171045217e5395f2` |
+| 4 | `GUARD-DIFF.md` | CHANGED | 完备、八字段相符、保留 | 9669 | `5b3f90cd9ca09b9549d024dae6ff830df8f98d32955387ba21fb02896e4d1f2f` |
+| 5 | `INPUT-CLASSIFICATION.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 7738 | `27658a8e4da8f5c0e04b719f783ef44f765ff608ed42112ad610c4b20614a9aa` |
+| 6 | `PIN-STABILITY-SEMANTICS.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3723 | `1b5979050659363c30ae7bf5615163104db66cd2979da361e45f976a82a6a4da` |
+| 7 | `S437-DIFF.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 6081 | `74015e55e4b7dd099a9e78f5dcd4f5611d0ff5485b6d7994787a36bd3034b7bb` |
+| 8 | `SCANNER-AMENDMENT.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 5247 | `f58dda2477dcb1719f70123163ced752267e586d1fcbd0a8d9de0b3ea2affd8d` |
+| 9 | `SLOT-DISJOINTNESS.md` | CHANGED | 完备、八字段相符、保留 | 1798 | `07264f45f90ed5ba6a84e08e86f50013e4da1baeedc456530b6b71d9eb8860fd` |
+| 10 | `STATIC-CROSS-CHECK.md` | CHANGED | 完备、八字段相符、保留 | 91007 | `be1a7f12c0e396348b3d0c6efdec6bc9452cb38da8d0a9ee3196f4845f0bbb17` |
+| 11 | `XATTR-POLICY.md` | CHANGED | 完备、八字段相符、保留 | 3332 | `0f593a5bb43011c7fabb19355d3b695414bc67b49b8d81c844dbc45af6060ee5` |
+| 12 | `XATTR-SETTLING-SITES.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 5149 | `6d5f59d9abf0b56b8f4513509f3b9d2f452339e4d9f43b6068d7af3e8634700b` |
+| 13 | `arrival-audit.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 20623 | `655422005449796e30bcf1d8e55ea69c5b9ad46fdeaff65ddb4b1cffd5bcbe37` |
+| 14 | `artifact-inventory.md` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 13200 | `1f8f37ecb28bc3ef65755a18f5b37b15490983af6a94a18df7b72271e682ad6f` |
+| 15 | `basis-inventory.json` | CHANGED | 完备、八字段相符、保留 | 7763 | `df1c088ad3682e379b2007adfa2459b172d0ac7c6dd52fdafa4f134316f76ae5` |
+| 16 | `basis/ctrl-freeze08-preflight-incident-08.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1734 | `6cc9edab83af93ecbfd6976e92cbe653e1b4e59bffa05d6acae85e2560fe6195` |
+| 17 | `basis/ctrl-freeze08-preflight-incident-10.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1441 | `da03d897b025c0a886253ddd2b18345748ac60be78a06e6081da4e4dccccaafd` |
+| 18 | `basis/ctrl-freeze08-preflight-incident-12.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 2022 | `3f544adbf9b685c82fd5677dcd1d8728fa40022591685a4106e4a44ed550ddce` |
+| 19 | `basis/ctrl-freeze08-prepare-incident-01.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1493 | `01aa772052e8606136fe52625358543a2fcdc11137dbd931e07b908dc5639758` |
+| 20 | `basis/ctrl-freeze08-prepare-incident-02.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1728 | `48de40d49b1f82c6492eed204921410c0572d5634c74ac50a2ecf14e835f2b96` |
+| 21 | `basis/ctrl-freeze08-prepare-incident-03.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1773 | `b560c67e096af6fac121b1d006f13ef54c5438c431d2dcef8b7bf699a7995b48` |
+| 22 | `basis/ctrl-freeze08-prepare-incident-04.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3001 | `ee7d5d4ed5a16819e598a121aa3afde8e1025c627740d9a9eb47d2d1fc62d711` |
+| 23 | `basis/ctrl-freeze08-prepare-incident-05.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1596 | `5e8faba321d23e742c509fa80735c8e1210b79c1c1fe4d8d35069ec8c77d59fc` |
+| 24 | `basis/ctrl-freeze08-prepare-incident-06.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1196 | `c73061c19749570a27c0786d5551cb36a4e6b7692709859a29f7824520d6381a` |
+| 25 | `basis/ctrl-freeze08-prepare-incident-07.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1329 | `4e65e3fc4903a57c7103e55017adcdbda5e22d0ad461a4b26d03da71c0a9a659` |
+| 26 | `basis/ctrl-freeze08-prepare-incident-09.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1831 | `55473330fb83d89d771035e7240027c68fec9124948cf45e4a9d9bfff0baa392` |
+| 27 | `basis/ctrl-freeze08-prepare-incident-11.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 864 | `6a4f991367f084cea5a9d1241abcce8d7bc4ec4df188403a6ed67048d1ff7b51` |
+| 28 | `basis/ctrl-nonroot-probe-20261201.txt` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 891 | `dfa811d6cfd93be9804fdee459d28e31dca85873174ea3c93d3d699287ea2ca1` |
+| 29 | `basis/ctrl-void-base3-manifest-20261201.txt` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1424 | `9e1d2a0804be7a01135b3fcc330fea3b963e449c5b9b7875ad1eba0759cce313` |
+| 30 | `basis/ctrl-void-bases-manifest-20261201.txt` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 2505419 | `e17bb9b8655dd005d312544b135532f1e1057242e5fd4e9e5b9cb0eea81a02d2` |
+| 31 | `basis/r54-result.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 4816 | `5a897b4a65da4eb814868bbb735591cb8f13a5e2efa08fa7be9d802d50b9ae6b` |
+| 32 | `basis/r55-result.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3945 | `6250c09e2ef12a662a70bda6d0de4c310ee4d4887e70648a73b0b9d11fd46939` |
+| 33 | `basis/root-ruling-r56-20261201.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3961 | `cfb8dc638088bd62e65874ef8f027239a3733e69e6a401fc2e5533ceb8244188` |
+| 34 | `basis/root-ruling-r57-20261201.md` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 2592 | `61c1f3ebbde47240a65e5c0a4e813d638081637088099ea160fea2f189ea7122` |
+| 35 | `basis/s463-brief.txt` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3786 | `170084195dce421eb671527bb5ef29080060d25dbc7237bd39a3749e44e75d09` |
+| 36 | `basis/s463b-brief.txt` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1873 | `bf5873be6607e68376eef8308a365cb35564e9e8e2aa0a9f30d81748f0bae6af` |
+| 37 | `basis/x148x-result.md` | ADDED | 完备、八字段相符、保留 | 13678 | `e33fb99c198ee9cd5fe1433384550e7532db25f5924f6a89248511eed3023d32` |
+| 38 | `basis/x148x-supplement-result.md` | ADDED | 完备、八字段相符、保留 | 6045 | `b71686faaadfe7c536d0f1888962c936d9405b2265278732e0cd2d011c5163e0` |
+| 39 | `boundary-probe.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 6707 | `1a2969415d19c02701b917e13209957e7269b71ddb10bef599a3b0d217ac866f` |
+| 40 | `capacity-proof-schema.json` | ADDED | 完备、八字段相符、保留 | 2315 | `8317908e37cba1854961e495911970f5bbfe8a65e5b3148dd68218f785acae6d` |
+| 41 | `command-comparison.json` | CHANGED | 完备、八字段相符、保留 | 228906 | `3f08c2e7f67c0c1b16bf66da5d9dea0c03e84662d998ca09d4668e22cae12c87` |
+| 42 | `command-input-audit.json` | CHANGED | 完备、八字段相符、保留 | 267212 | `9aa80f03d495f9749f20f7b6d73aceecefded7c08c40f2195fe733f4588072e4` |
+| 43 | `common.py` | CHANGED | 完备、八字段相符、保留 | 14443 | `581c3606f90de4f84316e2680b98929212855ac1f926e9c656dc7931c918f3f8` |
+| 44 | `consumed-base-preservation.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 5745007 | `57e730df514c15dfc229028e8dcadb9b6fb114a92a3ed7c3d17242333bc907c5` |
+| 45 | `consumed-base3-preservation.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 2513 | `9d896216d2b112b22e1efda313e37b52b24a4dfeb28e4514ad2414e1987cafcf` |
+| 46 | `consumed-bases.json` | CHANGED | 完备、八字段相符、保留 | 5909 | `7c194ba70279e93e7bbc5dd10340a804f7a0edae45e2d7136249ea70d3fcf5f6` |
+| 47 | `continuation-audit.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1985 | `675d59f0cbf2b9b720c3d600bedce4a65e747a4ed1a6b1de9303342fa3667dd9` |
+| 48 | `continuation-audit.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 8601 | `b45a910c806147d7546f8995505568b5e4603a990f37763cda125150880aedaf` |
+| 49 | `delivery-verification.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 2511 | `cf669b716a027206215ced2b77b79da457fc0d9ed7fc934220ae8d0316f530b3` |
+| 50 | `drop-exec.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3711 | `88ca7796035533db91fd9ffa7876086309e2bf1193dbe5907792a7bdbf00545d` |
+| 51 | `evidence-contract.json` | ADDED | 完备、八字段相符、保留 | 4637 | `af06e3e97cf3e3fcb5d1f12233cd62b4b016ec4d3076e9c594b3161e189e9401` |
+| 52 | `evidence_io.py` | ADDED | 完备、八字段相符、保留 | 14610 | `f5c4dc83a542d5d26ee954391b3f9192429f1b504a6b56f3b89389eff17449cd` |
+| 53 | `exclusion-attributes.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 2240 | `ae61a9d6e6f6f9d800a1c8c287cda40e9290cb45c06fa420c1b40821dc561aa8` |
+| 54 | `execution-plan.json` | CHANGED | 完备、八字段相符、保留 | 550324 | `5a465c65a9922cf30bc22c1f97d59841b9528320cfb554dd22f8f258b566dbc3` |
+| 55 | `guard-diff.json` | CHANGED | 完备、八字段相符、保留 | 12674 | `112070b923b0fb64b91319c1f3b665e67b85758ba28f034640ba043bf3c93bc5` |
+| 56 | `host-supervisor.py` | CHANGED | 完备、八字段相符、保留 | 44826 | `6271ae71df78ba53ee57e63d34803ee573b1c8aebc19777e5660d99d38b63efa` |
+| 57 | `input-classification.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1715 | `b91a5cbc12b52051de5a00ea2b5516c0ce98363b4d5fa21833b3c9c5b47c15c7` |
+| 58 | `ledger-worker.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 7457 | `1940cb733ac35b24bec585def4652cffbc506566b8123b6abf89dbee5b701813` |
+| 59 | `managed-job-schema.json` | ADDED | 完备、八字段相符、保留 | 2862 | `f84b17a3c926ec00eb5f6c0efbdc718f74e6101bdbf7c48a5b1784290a13feea` |
+| 60 | `material-pins.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 37847 | `812c4e941f8ee830c2ae4b322404718877622f3244278e9827c4f9bbfd60e2b8` |
+| 61 | `parameter-diff.json` | CHANGED | 完备、八字段相符、保留 | 255195 | `830a5c5ff52a0f53177efeed8a3b704e6c172ea3ca8cd0275a1072287d25af63` |
+| 62 | `parameters.json` | CHANGED | 完备、八字段相符、保留 | 5024 | `eace733fe2ba104eb2c189bac443143af47ea045074e4c1f699f7b4ba6583e51` |
+| 63 | `pin-self-check.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 37845 | `af8339a09c258c105f50ca01524f89024863d5f01e752047f1f01fb04341a6cf` |
+| 64 | `prepare-copy.py` | CHANGED | 完备、八字段相符、保留 | 12621 | `4e2f753855078b5f7ed28e89c96af7e177e1eb8f6e6d415310ff61d660178612` |
+| 65 | `preparer-change-operations.json` | CHANGED | 完备、八字段相符、保留 | 52649 | `afe4883638878813a8cd066b1d8850c747195d0527ee3ea9d8dddc3ac9a5c4b7` |
+| 66 | `preservation-baseline.json` | CHANGED | 完备、八字段相符、保留 | 547920 | `ab50e25eaf113c61997bd778b8172253dd180ec7a350c8f95979bf3392e22edc` |
+| 67 | `previous-revision-pins.json` | CHANGED | 完备、八字段相符、保留 | 37132 | `21bf9cf4496ae970459203dcf35841f9b860bb2278d95e2b01516b4855af20d1` |
+| 68 | `prior-material-candidate-pins.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 15905 | `880eed96f9255e39f5f3a161576c8e96546fffbd698ebfe63ccd141f70c85aa8` |
+| 69 | `probe-contract.json` | CHANGED | 完备、八字段相符、保留 | 4827 | `69c5ce962d063e11b811d219843005626493e2937a5d170892dc2768e8a8bd95` |
+| 70 | `probe-exit0.elf` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 129 | `87858b6b4d11ebf4caff9c548fb26bd9da6dea051cc22b61006afb180c2793a3` |
+| 71 | `provenance-attributes.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 9834 | `462a3c40c1526a883e9afc7c408be144bfa246f2cfd16b4c2a7513d9b85a4f98` |
+| 72 | `readback-01.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 37627 | `a5d850882e9b59cd77e30f3807e94b42f212a2893763cededb99d7c8ab12b871` |
+| 73 | `readback-02.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 37627 | `f02f8df108de448adb6513aa01b9f7fa32c33998659d6a03f8e1b2aef2f7efd5` |
+| 74 | `receipt-schema.json` | CHANGED | 完备、八字段相符、保留 | 4341 | `48d29ed230ef5830c862db68546ef92bf003c45d50906c009e84ee8ac25212f3` |
+| 75 | `reference/execution-plan-frozen.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 557201 | `f2efeae279d56d760bbf65fb3de94668bfbe76ae9ad800f690dde40ff8184d18` |
+| 76 | `reference/external-tools.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1298 | `35efd715e9055982a859244af2723107354224d361f9daff872ea1c0120c647e` |
+| 77 | `reference/frozen-inputs.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 6985758 | `f75cf26031d1198a941b5ca1472d7a68a2b29f8a16ae05b900748dbd51ce269e` |
+| 78 | `reference/r53-limited-contract.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 4527 | `a5e8222b87f244714fd205541e5b70d54445dcd35107d01b4dfc135a45580e0a` |
+| 79 | `reference/r53-limited-judge.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 14385 | `92d25dca74782fb917edd2ddb647c549c44e6d80a0a96bd52d7bc6342b2a85fa` |
+| 80 | `reference/s434-revision-01/audit-jsonl.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 12371 | `c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4` |
+| 81 | `reference/s434-revision-01/expected-descendants.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1988463 | `5943d9d07889feb82216d12de1a5e1da59ed17bd48092315fe5bc85be8effc9b` |
+| 82 | `reference/s436-runner-fix/s437-supervisor-source.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 48265 | `a0eca5375a578cb2d7c677544ea06566d212a6b32c51a8e5f3b9e1d2e988f541` |
+| 83 | `reference/s436-runner-fix/s460-supervisor-bound.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 48468 | `163038d6751ee31a30b447825c963630e4b637c5b2c176917cdc1a6dde7cd9c4` |
+| 84 | `replay/archive-inventory.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 13843 | `3d3179bad6e6d2cec7093fcdeffeb6cea0b2f833fcf7d45c3aaaa516558fd7a7` |
+| 85 | `replay/archive/copy-pins.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 9444333 | `4e9576274a9e6e79e1cff024438be43999980ecf4c7b14b17e2773916e89a51a` |
+| 86 | `replay/archive/host-binding.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 2824 | `5d9b34211be0f1539fbf3e75ca5e271b7ddbcca40402bb0406a4ec4f988831a3` |
+| 87 | `replay/archive/preflight-job.meta` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 53 | `8d5d14d554748b7fd56ef3a09f6d41bd7c01f2a1e978a4809bd63cf9b952d2b6` |
+| 88 | `replay/archive/preflight-run/artifact-manifest-final.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 609 | `3211e402664b260aa02911c1d52b73c9966563f4882784ffd69229219cd11b29` |
+| 89 | `replay/archive/preflight-run/artifact-manifest.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3206 | `4aed8e1598135071025a6f7f7f35a5ed8a82a8b7b657f0b9c18628d64678c5a2` |
+| 90 | `replay/archive/preflight-run/cleanup.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 4642 | `b302219b6254f9609f0a44f5e00143aaa5047469121970eb6dcd2cec8a194b4e` |
+| 91 | `replay/archive/preflight-run/guard-live-0000.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1451 | `2ee358819360d60d33cd0a6e79f2fe9dde2202672941ff31f2f913f832ace927` |
+| 92 | `replay/archive/preflight-run/input-after.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1451 | `404700074222d78cfb0f7de128bae675b99d12da875381b7110ffbf871506c0d` |
+| 93 | `replay/archive/preflight-run/input-before.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1451 | `20cbbba8f3962c61642e83352890dc287155264a303840639258bcb2c6ad5e34` |
+| 94 | `replay/archive/preflight-run/process-final.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3703 | `0991cec0e026c6f6e0974e03e56999ad98a47b83342b91749dbf02ce9ecd5a87` |
+| 95 | `replay/archive/preflight-run/process-initial.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3703 | `6f1ff8b10bf31a1995171ca2579329101ded2e6d0b824154d02253560c31d142` |
+| 96 | `replay/archive/preflight-run/process-scans.jsonl` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 8874 | `93fefb07c8397d8e8595e38fe8063c2cfc0dfa2ec8b088505f3889f7e5ca4133` |
+| 97 | `replay/archive/preflight-run/run.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3460 | `27a27af8157be566abb4182be3f1535a9656633d1274c82c4b18f574a5cbb840` |
+| 98 | `replay/archive/preflight-run/slot-hold/input-before.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1451 | `48b51a1f80cacfbf7df883570dff17a439d379120883021888f939800f7d0548` |
+| 99 | `replay/archive/preflight-run/slot-hold/invocation.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1849 | `72b8b1a86029daa7a5a481e47b58c295961416bcd6bf964fc7a32154ec4420ef` |
+| 100 | `replay/archive/preflight-run/slot-release.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 4831 | `3babd897894612cde2ed2e9be54054d02e8a299d2ebdc4827a32500ba43d47b1` |
+| 101 | `replay/archive/preflight-stderr.log` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| 102 | `replay/archive/preflight-stdout.log` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 3202 | `aa4d1f6f870ce20996c8918bba0c97dbbab70bc529e7ddd021f99adaf5404eca` |
+| 103 | `replay/archive/prepare-job.meta` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 56 | `2950974de1380fc6760cd20914d2fb7c750d35c1a3049eea409a1a351e51f18a` |
+| 104 | `replay/archive/prepare-stderr.log` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| 105 | `replay/archive/prepare-stdout.log` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 103 | `804b98d744a81beabedf65c8416f923c2ca2dfad76c71e029a4dfd0aaf610ebb` |
+| 106 | `replay/offline-replay.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 8481 | `ea3868ef95611b412aea3a2d3f65c93c9bf045abcceb9f78006ab1d6c505fd01` |
+| 107 | `replay/replay-result.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 31860 | `14fa7c635fb7bb783a6f671b8c97d0ebd1e8ff8e60863bd51c1855d79e0f22a9` |
+| 108 | `review-binding-contract.json` | CHANGED | 完备、八字段相符、保留 | 2401 | `431363d15abc6118aef5952f17cdd4cc0055c561b20c92052dcc761f8497e583` |
+| 109 | `revision-diff.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 56671 | `38b21fc2252479f664c0f20aa25cad02a3ccf9642ccd42d392c663d0b1c06e2b` |
+| 110 | `s463m-arrival-audit.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 419 | `3a1f3623406de57bb1c1e22be474f055f7a80ebe9271d33798103e8690035ee1` |
+| 111 | `seal-materials.py` | CHANGED | 完备、八字段相符、保留 | 37556 | `b81b77a27e268eb3386e2150e6100b5b859a37419ae90d10209ba5ee97975bf5` |
+| 112 | `slot-disjointness.json` | CHANGED | 完备、八字段相符、保留 | 4624683 | `9d2961d6f11ca86b8ecf9985b7be0564ab2695fcb5e122ed4cf17d19083b90fb` |
+| 113 | `slot-disjointness.py` | CHANGED | 完备、八字段相符、保留 | 6160 | `67c4401e1ac5c82766137f0beec42dc7877616c1c5a66f5eb93c066ad92a604a` |
+| 114 | `slot-probe.py` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 1168 | `d4a611d55e3e8e086947f340775e269321399734a8af2ba80303b7b168e64ec3` |
+| 115 | `source-attributes.json` | UNCHANGED_BYTES | 完备、八字段相符、保留 | 14276911 | `83fa9d69afcac61e03553e01795f2c01f8e0d08444af4c172b824bc965aebfbb` |
+| 116 | `static-audit.json` | ATTESTATION_BOUND_BY_DELIVERY_OR_REPORT | 完备、八字段相符、保留 | 3471 | `7c40ecf49a4f05cbcf0a3e6829a6f0ffc414aa9949f82589e28fc858789728a5` |
+| 117 | `static-cross-check-contract.json` | CHANGED | 完备、八字段相符、保留 | 228880 | `4824af5e5ed5dd2a903aeae1300b7121fc4658f26272d5fa9155d035b677bbac` |
+| 118 | `static-cross-check.json` | CHANGED | 完备、八字段相符、保留 | 304140 | `ea5c9fa1577b7fb5e2b6ea5d2e43718f757efd9a534d3a3c7d6fabf248bb0a6c` |
+| 119 | `static-cross-check.py` | CHANGED | 完备、八字段相符、保留 | 29072 | `ae8f8048abe33eaf416169371fc2a255f855622914d93ba1056a946c9541ff72` |
+| 120 | `xattr-policy.json` | CHANGED | 完备、八字段相符、保留 | 20543 | `27ff7ccd35853fdc13774d1acfc1e98e3d6e2a7d68d3c3002575f2ba64202c0a` |
+
+共 120 件；无缺件、无额外材料文件、无内容或物理 pin 漂移。114 个 manifest 输入 + material-pins 自身 + 其余 5 件交付自证组成 120 件；static-audit 已在 114 中，不重复相加。源封存两次读回覆盖 115 件；另外 5 件由 delivery/report 链闭合。
+
+权威接续核验：`tasks/s463nb-continuation-verification-02.json`；原件：`tasks/s463n-final-verification.json`。本表仅是只读复核结果的展示，不签宿主预检或正式授权。

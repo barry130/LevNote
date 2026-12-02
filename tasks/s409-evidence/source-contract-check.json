@@ -1,0 +1,30 @@
+{
+  "generation": "S409-A15-Tab-Freeze-03",
+  "time": "2026-11-29T08:34:48.228413+00:00",
+  "stages_deep_equal_to_s406": true,
+  "stage_contract_sha256": "79703aa268150175a995d153ff576aa7d5fc4c6a71e2b515afd53cbfb1de60e0",
+  "stage_root_counts": [
+    22,
+    55,
+    166
+  ],
+  "stage_full_depth_counts": [
+    22,
+    168,
+    525
+  ],
+  "actual_source_root_sets_match": true,
+  "stage_command_markdown_tail_equal": true,
+  "allowed_skips": [
+    [],
+    [],
+    [
+      "levnote.local/native/ui/editor::TestRenderAcceptance"
+    ]
+  ],
+  "S374_excluded_count": 9,
+  "S374_intersections_empty": true,
+  "scenario_contract_sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6",
+  "owner_fd_and_independent_contender_protocol_unchanged": true,
+  "expected_descendants_basis": "Inherited EXPECTED identities, not runtime results; all frozen relevant source hashes/stat checked twice."
+}

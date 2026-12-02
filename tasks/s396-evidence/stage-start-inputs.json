@@ -1,0 +1,49 @@
+{
+  "time": "2026-11-29T06:52:27.769075+00:00",
+  "source": "tasks/s382b-evidence/frozen-inputs.json",
+  "count": 1417,
+  "actualCount": 1417,
+  "rootSetEqual": true,
+  "equal": false,
+  "differences": [
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "expected": {
+        "bytes": 18242,
+        "sha256": "ebb6b1f384cdc2bb0faf0d4f182cf865f40ce264c84900d45051ae5bc20e87a6",
+        "mode": 33200,
+        "nlink": 1,
+        "symlink": false
+      },
+      "actual": {
+        "bytes": 21762,
+        "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1",
+        "mode": 33200,
+        "nlink": 1,
+        "symlink": false
+      }
+    }
+  ],
+  "acceptedS395Differences": [
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "expected": {
+        "bytes": 18242,
+        "sha256": "ebb6b1f384cdc2bb0faf0d4f182cf865f40ce264c84900d45051ae5bc20e87a6",
+        "mode": 33200,
+        "nlink": 1,
+        "symlink": false
+      },
+      "actual": {
+        "bytes": 21762,
+        "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1",
+        "mode": 33200,
+        "nlink": 1,
+        "symlink": false
+      }
+    }
+  ],
+  "a11RelevantEqual": true,
+  "blockingDifferences": [],
+  "policy": "Only the inspected S395 app test postimage is exempt; every other original frozen input must match."
+}

@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-29T08:59:00.586553+00:00",
+  "exit_code": -15,
+  "wait_complete": true,
+  "streams_joined": true,
+  "parent_timeout": false,
+  "owned_group_terminated": true,
+  "elapsed_seconds": 41.91961074300002,
+  "reader_errors": [],
+  "raw_fail_events": [
+    {
+      "Time": "2026-11-29T16:59:00.506304831+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Elapsed": 0.04
+    },
+    {
+      "Time": "2026-11-29T16:59:00.514042532+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Elapsed": 2.092
+    }
+  ],
+  "jsonl_result_ok": false
+}

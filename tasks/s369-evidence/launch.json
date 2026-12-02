@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-11-29T05:22:50.569045+00:00",
+  "wait_started_utc": "2026-11-29T05:22:46.778354+00:00",
+  "conflicts_before_launch": [],
+  "guard": "flock + /proc exe/ancestry checks",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-parallel",
+    "1",
+    "-count=1",
+    "-timeout=300s",
+    "-run",
+    "^(TestRepositoryDiagramNotesFixtureInstallReloadLifecycle|TestRepositoryDiagramNotesFixtureRejectsInvalidManifest|TestRepositoryDiagramNotesFixtureReloadFailureDisclosure|TestRepositoryDiagramNotesFixtureInstallNewOpenRender|TestRepositoryDiagramNotesFixtureNativeSVGAndHostExport|TestRepositoryDiagramNotesFixtureDisableEnablePreservesSource|TestRepositoryDiagramNotesFixtureMissingAdapterDisclosure|TestRepositoryDiagramNotesFixtureRefreshFailureDisclosure|TestRepositoryDiagramNotesFixtureInstallFailureDisclosure|TestRepositoryDiagramNotesFixtureInvalidDocumentDisclosure|TestSchema3StrictAdmission|TestSchema3DrawioRouteInstalledLifecycle|TestSchema3InstalledLifecycleNormalizedMetadataAndCopies|TestNativeDrawioRouteCapabilitiesAndTemplate|TestDrawioRouteNewOpenModesAndExactSaveAs|TestDrawioRouteReadonlySaveAsCreatesWritableExactCopy|TestDrawioRouteSecondPageFlushesOneTransactionBeforePrepare|TestDrawioRouteLifecycleFallbackAndInstallDialog|TestDrawioRouteRealConflictRetainsDraftAndBlocksDisable|TestDrawioRouteSameIDRefreshRejectsLateExport|TestFormatRoutingNativeModesOutlineRoundTripAndSaveAs|TestFormatRoutingCreationFallbackRecoveryAndReferences|TestFormatRoutingReadonlySceneSaveAsAndDisabledFallback|TestFormatRoutingNewFlushReceiptAndInstallModalRecheck|TestFormatRoutingRealPendingDraftBlocksNewDisableAndInstall|TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner|TestFormatRoutingPostSaveLoadFailureReconcilesButPersistenceFailureRetains|TestFormatRoutingSameIDRefreshRejectsLateSceneAndExport|TestFormatRoutingPluginWorkflowCaptures|TestPluginPublicationResultReconfiguresPublishedTabs|TestPluginPublicationNormalSetEnabledUsesResultBoundary|TestPluginPublicationPrecommitRetainsTabAndExactSettings|TestPluginPublicationCombinedLoadFailureKeepsBothWarnings|TestDrawioWorkerSecondPageExactPublicationPreservesState|TestDrawioWorkerFlushesRealSecondPageDraftBeforePrepare|TestDrawioWorkerRefusesBeforePreparationWithoutRunner|TestDrawioWorkerRefusesPreparationReentryWithoutRunner|TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish|TestInvalidPluginManifestIsVisible)$",
+    "./app/",
+    "./cmd/...",
+    "./core/...",
+    "./formats/...",
+    "./modules/...",
+    "./ui/..."
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/s369-a13-dev-20261129",
+  "environment_additions": {
+    "LEVNOTE_FORMAT_ROUTING_CAPTURE_DIR": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/captures"
+  },
+  "authority": "S369 user-authorized development test, not formal round",
+  "registry_sha256": "801a4763dac11637f59c38b8604a45e459421d5ed2df082b855f30a6ab88485f"
+}

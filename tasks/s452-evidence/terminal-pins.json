@@ -1,0 +1,50 @@
+[
+  {
+    "name": "artifact-manifest.json",
+    "expected_sha256": "87917654ca2dbb67c13273d82dcb99ec65e3371c8b1fa38d55acd0365cb6bc1d",
+    "actual": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/artifact-manifest.json",
+      "bytes": 18574,
+      "sha256": "87917654ca2dbb67c13273d82dcb99ec65e3371c8b1fa38d55acd0365cb6bc1d",
+      "device": 97,
+      "inode": 1500240,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796040410469856027,
+      "ctime_ns": 1796040410469964229
+    },
+    "match": true
+  },
+  {
+    "name": "delivery-pins.json",
+    "expected_sha256": "f7eb18249ec9546d6a9f04173f1fd2563dc362a040dc03e260d3358a29e8d54f",
+    "actual": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "bytes": 19066,
+      "sha256": "f7eb18249ec9546d6a9f04173f1fd2563dc362a040dc03e260d3358a29e8d54f",
+      "device": 97,
+      "inode": 1500241,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796040410486968385,
+      "ctime_ns": 1796040410487101124
+    },
+    "match": true
+  },
+  {
+    "name": "pin-self-check.json",
+    "expected_sha256": "08d86032f227e8be2bfe58fc41e24317aacdb5fca129b889f72ac5a7e6f2d7ab",
+    "actual": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/pin-self-check.json",
+      "bytes": 14729686,
+      "sha256": "08d86032f227e8be2bfe58fc41e24317aacdb5fca129b889f72ac5a7e6f2d7ab",
+      "device": 97,
+      "inode": 1500242,
+      "mode": 33200,
+      "nlink": 1,
+      "mtime_ns": 1796040429662590028,
+      "ctime_ns": 1796040429691590028
+    },
+    "match": true
+  }
+]

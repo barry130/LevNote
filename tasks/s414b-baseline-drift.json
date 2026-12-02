@@ -1,0 +1,64 @@
+{
+  "schema": "levnote-s414b-stopped-baseline-differences-v1",
+  "session": "星驰，S414 接续会话（S414b）",
+  "status": "STOPPED_BEFORE_R4_CREATION / UNAUTHORIZED_EXTERNAL_BASELINE_DRIFT",
+  "preservation_utc": "2026-11-29 09:21:26 UTC",
+  "utc_source": "clock.curr_time; preservation time, not an asserted sampling start or end time",
+  "baseline": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129-r3/contract/observed-baseline.json",
+    "bytes": 125739,
+    "sha256": "2c4e076b6307023141c874a91dfc960b6161058d0a5b0da630cc5c9e451e60d5"
+  },
+  "method": "Independent read-only lstat/getxattr/read/hash/path-resolution checks using /tmp/s414b_readonly.py; no preparer imported, started or trial-run. Existing external comparison fields retained exactly. No baseline rewritten.",
+  "completed_before_stop": {
+    "earlier_existing_parent_chains_comparison": "NO_DIFFERENCES",
+    "prior_generation_tree_comparison_with_existing_times_fields": "MATCHED; 57 nodes",
+    "external_comparison": "FAILED; seven differing field locations preserved below",
+    "following_input_source_and_r3_manifest_member_check_in_same_call": "NOT_REACHED",
+    "r3_before_snapshot_write_in_same_call": "NOT_REACHED",
+    "r4_directory_sample": "NOT_PERFORMED; directory not created"
+  },
+  "raw_check_exit_code": 1,
+  "differences": [
+    {
+      "field": "/~1etc~1ssl~1certs~1ca-certificates.crt/metadata/inode",
+      "old": 817,
+      "new": 818
+    },
+    {
+      "field": "/~1etc~1ssl~1certs~1ca-certificates.crt/path_nodes/~1etc~1ssl~1certs~1ca-certificates.crt/inode",
+      "old": 817,
+      "new": 818
+    },
+    {
+      "field": "/~1etc~1ssl~1certs~1ca-certificates.crt/sha256",
+      "old": "da5a7e5f0b4d971a62c8d43a2b8e563134e5d2738da4a599e4b30dbe360c14c4",
+      "new": "18fee4181d89f2483dc9f1a07a8300bc7bb87b3bd38832140210977e25e83923"
+    },
+    {
+      "field": "/~1usr~1bin~1git/metadata/inode",
+      "old": 562,
+      "new": 558
+    },
+    {
+      "field": "/~1usr~1bin~1git/path_nodes/~1usr~1lib~1git-core~1hatch-git/inode",
+      "old": 562,
+      "new": 558
+    },
+    {
+      "field": "/~1usr~1lib~1git-core~1git/metadata/inode",
+      "old": 562,
+      "new": 558
+    },
+    {
+      "field": "/~1usr~1lib~1git-core~1git/path_nodes/~1usr~1lib~1git-core~1hatch-git/inode",
+      "old": 562,
+      "new": 558
+    }
+  ],
+  "difference_field_root": "baseline.external; field paths above are relative to that object",
+  "raw_stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/tmp/s414b_readonly.py\", line 127, in check_preserved\n    assert actual==baseline['external'],differences(baseline['external'],actual)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'field': '/~1etc~1ssl~1certs~1ca-certificates.crt/metadata/inode', 'old': 817, 'new': 818}, {'field': '/~1etc~1ssl~1certs~1ca-certificates.crt/path_nodes/~1etc~1ssl~1certs~1ca-certificates.crt/inode', 'old': 817, 'new': 818}, {'field': '/~1etc~1ssl~1certs~1ca-certificates.crt/sha256', 'old': 'da5a7e5f0b4d971a62c8d43a2b8e563134e5d2738da4a599e4b30dbe360c14c4', 'new': '18fee4181d89f2483dc9f1a07a8300bc7bb87b3bd38832140210977e25e83923'}, {'field': '/~1usr~1bin~1git/metadata/inode', 'old': 562, 'new': 558}, {'field': '/~1usr~1bin~1git/path_nodes/~1usr~1lib~1git-core~1hatch-git/inode', 'old': 562, 'new': 558}, {'field': '/~1usr~1lib~1git-core~1git/metadata/inode', 'old': 562, 'new': 558}, {'field': '/~1usr~1lib~1git-core~1git/path_nodes/~1usr~1lib~1git-core~1hatch-git/inode', 'old': 562, 'new': 558}]\n",
+  "response": "Preserve differences and stop; do not refresh external pins or metadata, resample to match, change permissions, create r4 or claim X146 PASS.",
+  "preparer_execution": "NOT_RUN",
+  "git_commands": "NOT_RUN"
+}

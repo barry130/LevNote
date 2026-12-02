@@ -1,0 +1,24 @@
+{
+  "schema": "levnote-s398-r3-execution-ticket-v1",
+  "bundle_manifest_sha256": "74a3923448711c4c5f59aaa508bd6c4754a23c94d8617cddbfb012930fa98644",
+  "scope": "R40(a): static NC1 seal only",
+  "exclusive_write_window": true,
+  "execution_session": "CTRL-SEAL-EXEC-01 (Bodhi controller host session)",
+  "review": {
+    "reviewer": "X140",
+    "decision": "PASS",
+    "evidence": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/x140-pass-evidence.md",
+      "bytes": 7960,
+      "sha256": "1d35c9712a9f909c2da573fe2a4df4a2a6ebd90d743fa52309895dfb5573411d"
+    }
+  },
+  "execution_authority": {
+    "decision": "ALLOW_STATIC_SEAL_IN_LATER_SESSION",
+    "evidence": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/r45-execution-authority-evidence.md",
+      "bytes": 7974,
+      "sha256": "563ce4aeb4063b0c534fee438156eb059566d71a548b45504663e7643ea0f3e5"
+    }
+  }
+}

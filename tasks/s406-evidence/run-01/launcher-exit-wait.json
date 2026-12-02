@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-29T08:17:04.150447+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-u",
+    "tasks/s406-evidence/run-01/s407-supervisor.py"
+  ],
+  "pid": 5,
+  "exit_code": 1,
+  "wait_complete": true,
+  "streams_closed": true,
+  "elapsed_seconds": 20.17607095099993
+}

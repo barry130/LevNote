@@ -1,0 +1,36 @@
+		return err
+	}
+	d.Pixels = nil
+	return nil
+}
+
+// DecodeImage fully validates the same immutable compressed bytes. Decoder
+// admission uses only the model's extra bytes (the original is already charged)
+// and a session-wide single decoder slot. Successful retained pixels receive an
+// atomic charge transfer; cancel/error releases only after Decode really returns.
+func DecodeImage(ctx context.Context, asset *ImageAsset) (*ImageDecoded, error) {
+	if ctx == nil || asset == nil || !asset.holder.Live() {
+		return nil, imageFailure("invalid-request", "decode")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, &ImageError{Code: "canceled", Stage: "decode", Cause: err}
+	}
+	extra := max(int64(0), asset.admission.DecodePayloadBytes-asset.admission.CompressedBytes)
+	charge, err := asset.holder.Reserve(ImageCharge{Memory: extra, Decoders: 1})
+	if err != nil {
+		return nil, err
+	}
+	result, err := raster.Decode(ctx, strings.NewReader(asset.payload), int64(len(asset.payload)))
+	if err != nil {
+		charge.ReleaseStopped()
+		return nil, imageRasterError(err, "decode")
+	}
+	if int64(result.Width) != asset.geometry.Width || int64(result.Height) != asset.geometry.Height || result.Pixels == nil || int64(len(result.Pixels.Pix)) != asset.geometry.RGBABytes {
+		charge.ReleaseStopped()
+		return nil, imageFailure("invalid-input", "decoded-geometry")
+	}
+	if err := charge.Replace(ImageCharge{Memory: asset.geometry.RGBABytes}); err != nil {
+		charge.ReleaseStopped()
+		return nil, err
+	}
+	asset.validated = true

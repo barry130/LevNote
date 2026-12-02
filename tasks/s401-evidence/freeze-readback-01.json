@@ -1,0 +1,11 @@
+{
+  "generation": "S401-A15-Tab-Freeze-01",
+  "label": "freeze-readback-01",
+  "time": "2026-11-29T07:32:27.574981+00:00",
+  "files_checked": 1540,
+  "directories_checked": 137,
+  "drift": [],
+  "membership_drift": [],
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

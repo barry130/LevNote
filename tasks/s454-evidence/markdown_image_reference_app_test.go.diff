@@ -1,0 +1,11 @@
+--- tasks/s454-evidence/before/markdown_image_reference_app_test.go	2026-11-30 21:07:37.666497302 +0800
++++ tasks/s454-evidence/after/markdown_image_reference_app_test.go	2026-11-30 21:14:28.090586342 +0800
+@@ -1916,7 +1916,7 @@
+ 		t.Fatal("bounded diagnostic lost the original cause identity or full path")
+ 	}
+ 	before := len(a.Issues)
+-	a.shuttingDown.Store(true)
++	a.Shutdown()
+ 	if newAssetReportSession(a, oldTab, oldOwner).retire(diagnostic) || len(a.Issues) != before {
+ 		t.Fatal("shutdown allowed late completion to mutate UI issue state")
+ 	}

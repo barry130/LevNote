@@ -1,0 +1,31 @@
+{
+  "generation": "S409-A15-Tab-Freeze-03",
+  "time": "2026-11-29T08:34:48.230049+00:00",
+  "caller_pins": {
+    "checked": 5,
+    "all_match": true,
+    "image_go_basis": "S408"
+  },
+  "inherited_pin_groups": {
+    "inputs-28-check.json": {
+      "checked": 28,
+      "all_match": true
+    },
+    "four-stopped-check.json": {
+      "checked": 4,
+      "all_match": true
+    },
+    "s374-after-check.json": {
+      "checked": 8,
+      "all_match": true
+    }
+  },
+  "S374_excluded": {
+    "count": 9,
+    "disjoint_from_all_stages": true
+  },
+  "full_readback_01_zero_drift": true,
+  "full_readback_02_zero_drift": true,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

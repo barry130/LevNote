@@ -1,0 +1,16 @@
+{
+  "source": "tasks/s374-evidence/after.json",
+  "graphview": [
+    "TestSceneHostFindFocusBufferIdentityAndVersion",
+    "TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+    "TestSceneHostFindFocusReadyLoadedLabel",
+    "TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+    "TestSceneHostFindFocusRepeatedObservationPreservesState",
+    "TestSceneHostFindFocusTruncationAndReadableDetail"
+  ],
+  "app": [
+    "TestHostFindFocusAdmissionOrderAndOwnedErrors",
+    "TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+    "TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects"
+  ]
+}

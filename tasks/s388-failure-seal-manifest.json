@@ -1,0 +1,4582 @@
+{
+  "E": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+  "E_member_names": [
+    "git",
+    "git-index-pack",
+    "git-pack-objects",
+    "git-remote-https",
+    "git-send-pack"
+  ],
+  "aliases": [
+    {
+      "link_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481961,
+        "kind": "symlink",
+        "lstat_bytes": 26,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git",
+        "uid": 0
+      },
+      "link_text": "/usr/lib/git-core/git.real",
+      "link_text_bytes": 26,
+      "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+      "name": "git",
+      "target": {
+        "bytes": 4066232,
+        "path_nodes": [
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776064,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776994,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 256,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 264,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 12639,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 29873,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 64586,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 85968,
+            "kind": "directory",
+            "mode_octal": "0775",
+            "mode_symbolic": "drwxrwxr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481948,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481949,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "errno": 95,
+                "state": "not_supported"
+              },
+              "system.posix_acl_default": {
+                "errno": 95,
+                "state": "not_supported"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481961,
+            "kind": "symlink",
+            "link_text": "/usr/lib/git-core/git.real",
+            "link_text_bytes": 26,
+            "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+            "lstat_bytes": 26,
+            "mode_octal": "0777",
+            "mode_symbolic": "lrwxrwxrwx",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git",
+            "resolved_path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854780263,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788442,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788729,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib/git-core",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788730,
+            "kind": "regular",
+            "lstat_bytes": 4066232,
+            "mode_octal": "0755",
+            "mode_symbolic": "-rwxr-xr-x",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          }
+        ],
+        "requested_path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git",
+        "resolved_path": "/usr/lib/git-core/git.real",
+        "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+        "target_metadata": {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788730,
+          "kind": "regular",
+          "lstat_bytes": 4066232,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git.real",
+          "uid": 0
+        }
+      }
+    },
+    {
+      "link_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481962,
+        "kind": "symlink",
+        "lstat_bytes": 33,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-remote-https",
+        "uid": 0
+      },
+      "link_text": "/usr/lib/git-core/git-remote-http",
+      "link_text_bytes": 33,
+      "link_text_sha256": "c17497ed6d4ed05c89d2e6865e105828ab46cbf3f5ef681e374be42a26175bbb",
+      "name": "git-remote-https",
+      "target": {
+        "bytes": 773280,
+        "path_nodes": [
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776064,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776994,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 256,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 264,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 12639,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 29873,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 64586,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 85968,
+            "kind": "directory",
+            "mode_octal": "0775",
+            "mode_symbolic": "drwxrwxr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481948,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481949,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "errno": 95,
+                "state": "not_supported"
+              },
+              "system.posix_acl_default": {
+                "errno": 95,
+                "state": "not_supported"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481962,
+            "kind": "symlink",
+            "link_text": "/usr/lib/git-core/git-remote-http",
+            "link_text_bytes": 33,
+            "link_text_sha256": "c17497ed6d4ed05c89d2e6865e105828ab46cbf3f5ef681e374be42a26175bbb",
+            "lstat_bytes": 33,
+            "mode_octal": "0777",
+            "mode_symbolic": "lrwxrwxrwx",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-remote-https",
+            "resolved_path": "/usr/lib/git-core/git-remote-http",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854780263,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788442,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788729,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib/git-core",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788844,
+            "kind": "regular",
+            "lstat_bytes": 773280,
+            "mode_octal": "0755",
+            "mode_symbolic": "-rwxr-xr-x",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/usr/lib/git-core/git-remote-http",
+            "uid": 0
+          }
+        ],
+        "requested_path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-remote-https",
+        "resolved_path": "/usr/lib/git-core/git-remote-http",
+        "sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642",
+        "target_metadata": {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788844,
+          "kind": "regular",
+          "lstat_bytes": 773280,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git-remote-http",
+          "uid": 0
+        }
+      }
+    },
+    {
+      "link_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481963,
+        "kind": "symlink",
+        "lstat_bytes": 26,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-pack-objects",
+        "uid": 0
+      },
+      "link_text": "/usr/lib/git-core/git.real",
+      "link_text_bytes": 26,
+      "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+      "name": "git-pack-objects",
+      "target": {
+        "bytes": 4066232,
+        "path_nodes": [
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776064,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776994,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 256,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 264,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 12639,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 29873,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 64586,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 85968,
+            "kind": "directory",
+            "mode_octal": "0775",
+            "mode_symbolic": "drwxrwxr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481948,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481949,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "errno": 95,
+                "state": "not_supported"
+              },
+              "system.posix_acl_default": {
+                "errno": 95,
+                "state": "not_supported"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481963,
+            "kind": "symlink",
+            "link_text": "/usr/lib/git-core/git.real",
+            "link_text_bytes": 26,
+            "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+            "lstat_bytes": 26,
+            "mode_octal": "0777",
+            "mode_symbolic": "lrwxrwxrwx",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-pack-objects",
+            "resolved_path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854780263,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788442,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788729,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib/git-core",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788730,
+            "kind": "regular",
+            "lstat_bytes": 4066232,
+            "mode_octal": "0755",
+            "mode_symbolic": "-rwxr-xr-x",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          }
+        ],
+        "requested_path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-pack-objects",
+        "resolved_path": "/usr/lib/git-core/git.real",
+        "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+        "target_metadata": {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788730,
+          "kind": "regular",
+          "lstat_bytes": 4066232,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git.real",
+          "uid": 0
+        }
+      }
+    },
+    {
+      "link_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481964,
+        "kind": "symlink",
+        "lstat_bytes": 26,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-index-pack",
+        "uid": 0
+      },
+      "link_text": "/usr/lib/git-core/git.real",
+      "link_text_bytes": 26,
+      "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+      "name": "git-index-pack",
+      "target": {
+        "bytes": 4066232,
+        "path_nodes": [
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776064,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776994,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 256,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 264,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 12639,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 29873,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 64586,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 85968,
+            "kind": "directory",
+            "mode_octal": "0775",
+            "mode_symbolic": "drwxrwxr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481948,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481949,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "errno": 95,
+                "state": "not_supported"
+              },
+              "system.posix_acl_default": {
+                "errno": 95,
+                "state": "not_supported"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481964,
+            "kind": "symlink",
+            "link_text": "/usr/lib/git-core/git.real",
+            "link_text_bytes": 26,
+            "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+            "lstat_bytes": 26,
+            "mode_octal": "0777",
+            "mode_symbolic": "lrwxrwxrwx",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-index-pack",
+            "resolved_path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854780263,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788442,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788729,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib/git-core",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788730,
+            "kind": "regular",
+            "lstat_bytes": 4066232,
+            "mode_octal": "0755",
+            "mode_symbolic": "-rwxr-xr-x",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          }
+        ],
+        "requested_path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-index-pack",
+        "resolved_path": "/usr/lib/git-core/git.real",
+        "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+        "target_metadata": {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788730,
+          "kind": "regular",
+          "lstat_bytes": 4066232,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git.real",
+          "uid": 0
+        }
+      }
+    },
+    {
+      "link_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481965,
+        "kind": "symlink",
+        "lstat_bytes": 26,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-send-pack",
+        "uid": 0
+      },
+      "link_text": "/usr/lib/git-core/git.real",
+      "link_text_bytes": 26,
+      "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+      "name": "git-send-pack",
+      "target": {
+        "bytes": 4066232,
+        "path_nodes": [
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776064,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854776994,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 256,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 264,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 12639,
+            "kind": "directory",
+            "mode_octal": "2770",
+            "mode_symbolic": "drwxrws---",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 29873,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 65534,
+            "group": "nogroup",
+            "inode": 64586,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 85968,
+            "kind": "directory",
+            "mode_octal": "0775",
+            "mode_symbolic": "drwxrwxr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481948,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481949,
+            "kind": "directory",
+            "mode_octal": "0555",
+            "mode_symbolic": "dr-xr-xr-x",
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "errno": 95,
+                "state": "not_supported"
+              },
+              "system.posix_acl_default": {
+                "errno": 95,
+                "state": "not_supported"
+              }
+            },
+            "device": 97,
+            "gid": 0,
+            "group": "root",
+            "inode": 1481965,
+            "kind": "symlink",
+            "link_text": "/usr/lib/git-core/git.real",
+            "link_text_bytes": 26,
+            "link_text_sha256": "096619c18ad0b5d344a9e0cacd96ba4c99ac8aa0e0a20d792e4eae3f86b84b86",
+            "lstat_bytes": 26,
+            "mode_octal": "0777",
+            "mode_symbolic": "lrwxrwxrwx",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-send-pack",
+            "resolved_path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854780263,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788442,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788729,
+            "kind": "directory",
+            "mode_octal": "0755",
+            "mode_symbolic": "drwxr-xr-x",
+            "owner": "root",
+            "path": "/usr/lib/git-core",
+            "uid": 0
+          },
+          {
+            "acl_and_capabilities": {
+              "security.capability": {
+                "state": "absent"
+              },
+              "system.posix_acl_access": {
+                "state": "absent"
+              },
+              "system.posix_acl_default": {
+                "state": "absent"
+              }
+            },
+            "device": 42,
+            "gid": 0,
+            "group": "root",
+            "inode": 9223372036854788730,
+            "kind": "regular",
+            "lstat_bytes": 4066232,
+            "mode_octal": "0755",
+            "mode_symbolic": "-rwxr-xr-x",
+            "nlink": 1,
+            "owner": "root",
+            "path": "/usr/lib/git-core/git.real",
+            "uid": 0
+          }
+        ],
+        "requested_path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec/git-send-pack",
+        "resolved_path": "/usr/lib/git-core/git.real",
+        "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+        "target_metadata": {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788730,
+          "kind": "regular",
+          "lstat_bytes": 4066232,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git.real",
+          "uid": 0
+        }
+      }
+    }
+  ],
+  "author": "星驰",
+  "authority": "R40(a); failed-item stop and preservation only",
+  "binary_nodes": [
+    {
+      "bytes": 4066232,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788442,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788729,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib/git-core",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788730,
+          "kind": "regular",
+          "lstat_bytes": 4066232,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git.real",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/usr/lib/git-core/git.real",
+      "resolved_path": "/usr/lib/git-core/git.real",
+      "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+      "static_elf_pt_interp": [
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854788730,
+        "kind": "regular",
+        "lstat_bytes": 4066232,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/lib/git-core/git.real",
+        "uid": 0
+      }
+    },
+    {
+      "bytes": 773280,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788442,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788729,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib/git-core",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788844,
+          "kind": "regular",
+          "lstat_bytes": 773280,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git-remote-http",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/usr/lib/git-core/git-remote-http",
+      "resolved_path": "/usr/lib/git-core/git-remote-http",
+      "sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642",
+      "static_elf_pt_interp": [
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854788844,
+        "kind": "regular",
+        "lstat_bytes": 773280,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/lib/git-core/git-remote-http",
+        "uid": 0
+      }
+    },
+    {
+      "bytes": 129784,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780264,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/bin",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780361,
+          "kind": "regular",
+          "lstat_bytes": 129784,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/bin/dash",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/usr/bin/dash",
+      "resolved_path": "/usr/bin/dash",
+      "sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+      "static_elf_pt_interp": [
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854780361,
+        "kind": "regular",
+        "lstat_bytes": 129784,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/bin/dash",
+        "uid": 0
+      }
+    },
+    {
+      "bytes": 48072,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780264,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/bin",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780441,
+          "kind": "regular",
+          "lstat_bytes": 48072,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/bin/env",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/usr/bin/env",
+      "resolved_path": "/usr/bin/env",
+      "sha256": "886e5fa8be716b03eeda48856e0f04493f2969fc148fb7812594ffac647fa050",
+      "static_elf_pt_interp": [
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854780441,
+        "kind": "regular",
+        "lstat_bytes": 48072,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/bin/env",
+        "uid": 0
+      }
+    },
+    {
+      "bytes": 236616,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "errno": 95,
+              "state": "not_supported"
+            },
+            "system.posix_acl_default": {
+              "errno": 95,
+              "state": "not_supported"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776999,
+          "kind": "symlink",
+          "link_text": "usr/lib64",
+          "link_text_bytes": 9,
+          "link_text_sha256": "1a8dcebf89cf73748aa1a3c88dd1ecc2a040ffabb45a10d9231a642e1a89913b",
+          "lstat_bytes": 9,
+          "mode_octal": "0777",
+          "mode_symbolic": "lrwxrwxrwx",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/lib64",
+          "resolved_path": "/usr/lib64",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "errno": 95,
+              "state": "not_supported"
+            },
+            "system.posix_acl_default": {
+              "errno": 95,
+              "state": "not_supported"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854839963,
+          "kind": "symlink",
+          "link_text": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "link_text_bytes": 44,
+          "link_text_sha256": "bb9802014f1e2bee7c7edb539ab3cbe7f3ebcfaa7921cc321b81169602cc5768",
+          "lstat_bytes": 44,
+          "mode_octal": "0777",
+          "mode_symbolic": "lrwxrwxrwx",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/lib64/ld-linux-x86-64.so.2",
+          "resolved_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788442,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854836536,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib/x86_64-linux-gnu",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854837025,
+          "kind": "regular",
+          "lstat_bytes": 236616,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/lib64/ld-linux-x86-64.so.2",
+      "resolved_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+      "static_elf_pt_interp": [],
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854837025,
+        "kind": "regular",
+        "lstat_bytes": 236616,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "uid": 0
+      }
+    }
+  ],
+  "chain_id": "LEVNOTE-CHECKPOINT-GIT-S385-NC1",
+  "configuration_data": [
+    {
+      "bytes": 181489,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776072,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/etc",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776627,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/etc/ssl",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776628,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/etc/ssl/certs",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 817,
+          "kind": "regular",
+          "lstat_bytes": 181489,
+          "mode_octal": "0644",
+          "mode_symbolic": "-rw-r--r--",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/etc/ssl/certs/ca-certificates.crt",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/etc/ssl/certs/ca-certificates.crt",
+      "resolved_path": "/etc/ssl/certs/ca-certificates.crt",
+      "sha256": "da5a7e5f0b4d971a62c8d43a2b8e563134e5d2738da4a599e4b30dbe360c14c4",
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 817,
+        "kind": "regular",
+        "lstat_bytes": 181489,
+        "mode_octal": "0644",
+        "mode_symbolic": "-rw-r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/etc/ssl/certs/ca-certificates.crt",
+        "uid": 0
+      }
+    }
+  ],
+  "contract_set": [
+    {
+      "bytes": 1288,
+      "relative_path": "contract/alias-policy.json",
+      "sha256": "af6c8c53740d3dfac0e7bec80d88a7de2cc04d2101686f050955463bc5de42e8"
+    },
+    {
+      "bytes": 3893,
+      "relative_path": "contract/configuration.json",
+      "sha256": "31369262a314ba3c34429049831c62c8a182fad4962a65afbdbfec841a88a236"
+    },
+    {
+      "bytes": 10492,
+      "relative_path": "contract/consumers.json",
+      "sha256": "ee8f915be736f3ba0c8926d313849e553932dc83001ee702f35e27060a93291c"
+    },
+    {
+      "bytes": 1509,
+      "relative_path": "contract/credential-helper.json",
+      "sha256": "1c4b71ebb6f9b3dcd7058d326321887f0def7415767f21e6aa1d004b01f155e6"
+    },
+    {
+      "bytes": 3270,
+      "relative_path": "contract/environment.json",
+      "sha256": "bb4505b8557d44cba44c22dbd3a54dca21381bc45977f689be14613f6c7277d9"
+    },
+    {
+      "bytes": 1653,
+      "relative_path": "contract/launcher.json",
+      "sha256": "81df95b6f700a236029612ba1ccfcda585a0fe451a8d60eda021e8bcccd10da4"
+    },
+    {
+      "bytes": 2385,
+      "relative_path": "contract/workdir-and-piece-gates.json",
+      "sha256": "3f3a9cc63feb7a34d97675a4a6eeb364e6d09711c36f6ea408fc89bc32493e0c"
+    }
+  ],
+  "contract_set_digest_rule": "SHA256 of UTF-8 json.dumps(contract_set, ensure_ascii=False, indent=2, sort_keys=True) plus LF, array ordered by relative_path",
+  "contract_set_sha256": "d9a67ee0ad3532a173de4ff55f17ae578f8b2d71f0128b5f729ce267fae08092",
+  "control_ancestors": [
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 42,
+      "gid": 0,
+      "group": "root",
+      "inode": 9223372036854776064,
+      "kind": "directory",
+      "mode_octal": "0755",
+      "mode_symbolic": "drwxr-xr-x",
+      "owner": "root",
+      "path": "/",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 42,
+      "gid": 0,
+      "group": "root",
+      "inode": 9223372036854776994,
+      "kind": "directory",
+      "mode_octal": "0755",
+      "mode_symbolic": "drwxr-xr-x",
+      "owner": "root",
+      "path": "/home",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 65534,
+      "group": "nogroup",
+      "inode": 256,
+      "kind": "directory",
+      "mode_octal": "2770",
+      "mode_symbolic": "drwxrws---",
+      "owner": "root",
+      "path": "/home/hatch",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 65534,
+      "group": "nogroup",
+      "inode": 264,
+      "kind": "directory",
+      "mode_octal": "2770",
+      "mode_symbolic": "drwxrws---",
+      "owner": "root",
+      "path": "/home/hatch/workspace",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 65534,
+      "group": "nogroup",
+      "inode": 12639,
+      "kind": "directory",
+      "mode_octal": "2770",
+      "mode_symbolic": "drwxrws---",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 65534,
+      "group": "nogroup",
+      "inode": 29873,
+      "kind": "directory",
+      "mode_octal": "0755",
+      "mode_symbolic": "drwxr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 65534,
+      "group": "nogroup",
+      "inode": 64586,
+      "kind": "directory",
+      "mode_octal": "0755",
+      "mode_symbolic": "drwxr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 85968,
+      "kind": "directory",
+      "mode_octal": "0775",
+      "mode_symbolic": "drwxrwxr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation",
+      "uid": 0
+    }
+  ],
+  "control_domain": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+  "directories": [
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481948,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481950,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481952,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481956,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/ca-path",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481953,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/home",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481955,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/hooks",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481954,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/xdg-config",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481949,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/exec",
+      "uid": 0
+    },
+    {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 97,
+      "gid": 0,
+      "group": "root",
+      "inode": 1481951,
+      "kind": "directory",
+      "mode_octal": "0555",
+      "mode_symbolic": "dr-xr-xr-x",
+      "owner": "root",
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/inputs",
+      "uid": 0
+    }
+  ],
+  "empty_directories": {
+    "empty/ca-path": {
+      "members": [],
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481956,
+        "kind": "directory",
+        "mode_octal": "0555",
+        "mode_symbolic": "dr-xr-xr-x",
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/ca-path",
+        "uid": 0
+      }
+    },
+    "empty/home": {
+      "members": [],
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481953,
+        "kind": "directory",
+        "mode_octal": "0555",
+        "mode_symbolic": "dr-xr-xr-x",
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/home",
+        "uid": 0
+      }
+    },
+    "empty/hooks": {
+      "members": [],
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481955,
+        "kind": "directory",
+        "mode_octal": "0555",
+        "mode_symbolic": "dr-xr-xr-x",
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/hooks",
+        "uid": 0
+      }
+    },
+    "empty/xdg-config": {
+      "members": [],
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481954,
+        "kind": "directory",
+        "mode_octal": "0555",
+        "mode_symbolic": "dr-xr-xr-x",
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/empty/xdg-config",
+        "uid": 0
+      }
+    }
+  },
+  "exclusions": [
+    "this external manifest itself",
+    "external s388-result.md"
+  ],
+  "failure": {
+    "code_evidence": "seal-preparer.py: directory chmod before write_json(static-observation.json)",
+    "dependent_seal_completion": "STOPPED; this external snapshot is not the missing completed seal manifest",
+    "fallback_or_whitelist_expansion": false,
+    "generation_reopened_or_repaired": false,
+    "preserved_tool_stderr": {
+      "bytes": 1713,
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s388-failure-run.txt",
+      "sha256": "ffdc637bcb66217ffbd32cc8b455fb6263afc1d3542b224657d4a352b8951968"
+    },
+    "primary": "static-observation.json could not be created",
+    "root_cause": "Preparer chmodded the control directory 0555 before writing static-observation.json, seal-manifest.json and checksum; subsequent create was denied (EACCES).",
+    "secondary": "failure.json could not be created inside the same read-only domain"
+  },
+  "goals_delivery": "NOT_WRITTEN: outside permitted writable roots; no bypass attempted",
+  "helper_shell_path": {
+    "bytes": 129784,
+    "path_nodes": [
+      {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854776064,
+        "kind": "directory",
+        "mode_octal": "0755",
+        "mode_symbolic": "drwxr-xr-x",
+        "owner": "root",
+        "path": "/",
+        "uid": 0
+      },
+      {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854776065,
+        "kind": "symlink",
+        "link_text": "usr/bin",
+        "link_text_bytes": 7,
+        "link_text_sha256": "51eb85985e2f36e92fb2e18d663412b7bb94839f546901884eda4936683d9481",
+        "lstat_bytes": 7,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/bin",
+        "resolved_path": "/usr/bin",
+        "uid": 0
+      },
+      {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "errno": 95,
+            "state": "not_supported"
+          },
+          "system.posix_acl_default": {
+            "errno": 95,
+            "state": "not_supported"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854780898,
+        "kind": "symlink",
+        "link_text": "dash",
+        "link_text_bytes": 4,
+        "link_text_sha256": "af9d2c92ddc38ca77b3cd29e944c9b61928032808d3a3cb6c3a3c8965067291e",
+        "lstat_bytes": 4,
+        "mode_octal": "0777",
+        "mode_symbolic": "lrwxrwxrwx",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/bin/sh",
+        "resolved_path": "/usr/bin/dash",
+        "uid": 0
+      },
+      {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854780263,
+        "kind": "directory",
+        "mode_octal": "0755",
+        "mode_symbolic": "drwxr-xr-x",
+        "owner": "root",
+        "path": "/usr",
+        "uid": 0
+      },
+      {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854780264,
+        "kind": "directory",
+        "mode_octal": "0755",
+        "mode_symbolic": "drwxr-xr-x",
+        "owner": "root",
+        "path": "/usr/bin",
+        "uid": 0
+      },
+      {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 9223372036854780361,
+        "kind": "regular",
+        "lstat_bytes": 129784,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/bin/dash",
+        "uid": 0
+      }
+    ],
+    "requested_path": "/bin/sh",
+    "resolved_path": "/usr/bin/dash",
+    "sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+    "static_elf_pt_interp": [
+      "/lib64/ld-linux-x86-64.so.2"
+    ],
+    "target_metadata": {
+      "acl_and_capabilities": {
+        "security.capability": {
+          "state": "absent"
+        },
+        "system.posix_acl_access": {
+          "state": "absent"
+        },
+        "system.posix_acl_default": {
+          "state": "absent"
+        }
+      },
+      "device": 42,
+      "gid": 0,
+      "group": "root",
+      "inode": 9223372036854780361,
+      "kind": "regular",
+      "lstat_bytes": 129784,
+      "mode_octal": "0755",
+      "mode_symbolic": "-rwxr-xr-x",
+      "nlink": 1,
+      "owner": "root",
+      "path": "/usr/bin/dash",
+      "uid": 0
+    }
+  },
+  "host_before_after_limit": "Initial preparer reached post-comparison write stage, but before/after values were only in memory when it failed. No serialized before/after proof is claimed.",
+  "host_git_entries_current_readonly": [
+    {
+      "bytes": 9768,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780264,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/bin",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "errno": 95,
+              "state": "not_supported"
+            },
+            "system.posix_acl_default": {
+              "errno": 95,
+              "state": "not_supported"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 647,
+          "kind": "symlink",
+          "link_text": "../lib/git-core/hatch-git",
+          "link_text_bytes": 25,
+          "link_text_sha256": "c4635bcb305d4c7f6a19f22c10efb2ceb8da65d9f729d0abab8b5325c8a83193",
+          "lstat_bytes": 25,
+          "mode_octal": "0777",
+          "mode_symbolic": "lrwxrwxrwx",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/bin/git",
+          "resolved_path": "/usr/lib/git-core/hatch-git",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788442,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788729,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib/git-core",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 562,
+          "kind": "regular",
+          "lstat_bytes": 9768,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/hatch-git",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/usr/bin/git",
+      "resolved_path": "/usr/lib/git-core/hatch-git",
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27",
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 562,
+        "kind": "regular",
+        "lstat_bytes": 9768,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/lib/git-core/hatch-git",
+        "uid": 0
+      }
+    },
+    {
+      "bytes": 9768,
+      "path_nodes": [
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854776064,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854780263,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788442,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 9223372036854788729,
+          "kind": "directory",
+          "mode_octal": "0755",
+          "mode_symbolic": "drwxr-xr-x",
+          "owner": "root",
+          "path": "/usr/lib/git-core",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "errno": 95,
+              "state": "not_supported"
+            },
+            "system.posix_acl_default": {
+              "errno": 95,
+              "state": "not_supported"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 646,
+          "kind": "symlink",
+          "link_text": "hatch-git",
+          "link_text_bytes": 9,
+          "link_text_sha256": "f04386fbdaee81c05197840d6c5bd36fce251333ddf57d10c4667c1ee3482204",
+          "lstat_bytes": 9,
+          "mode_octal": "0777",
+          "mode_symbolic": "lrwxrwxrwx",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/git",
+          "resolved_path": "/usr/lib/git-core/hatch-git",
+          "uid": 0
+        },
+        {
+          "acl_and_capabilities": {
+            "security.capability": {
+              "state": "absent"
+            },
+            "system.posix_acl_access": {
+              "state": "absent"
+            },
+            "system.posix_acl_default": {
+              "state": "absent"
+            }
+          },
+          "device": 42,
+          "gid": 0,
+          "group": "root",
+          "inode": 562,
+          "kind": "regular",
+          "lstat_bytes": 9768,
+          "mode_octal": "0755",
+          "mode_symbolic": "-rwxr-xr-x",
+          "nlink": 1,
+          "owner": "root",
+          "path": "/usr/lib/git-core/hatch-git",
+          "uid": 0
+        }
+      ],
+      "requested_path": "/usr/lib/git-core/git",
+      "resolved_path": "/usr/lib/git-core/hatch-git",
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27",
+      "target_metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 42,
+        "gid": 0,
+        "group": "root",
+        "inode": 562,
+        "kind": "regular",
+        "lstat_bytes": 9768,
+        "mode_octal": "0755",
+        "mode_symbolic": "-rwxr-xr-x",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/usr/lib/git-core/hatch-git",
+        "uid": 0
+      }
+    }
+  ],
+  "limitations": [
+    "This is a failure-preservation snapshot outside the authorized seal domain, not successful completion of R40(a).",
+    "Host binaries are referenced, not immutable copies; modes and digests are time-point metadata.",
+    "ACL not_supported is explicitly disclosed, never translated to no ACL.",
+    "Runtime closure, distribution identity, actual local effective config, caller and all signed instance slots remain unresolved."
+  ],
+  "observed_utc": "2026-11-29T06:43:59.373001+00:00",
+  "original_expected_files": {
+    "failure.json": false,
+    "manifest.sha256": false,
+    "seal-manifest.json": false,
+    "static-observation.json": false
+  },
+  "payloads": [
+    {
+      "bytes": 1991,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481973,
+        "kind": "regular",
+        "lstat_bytes": 1991,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/README.md",
+        "uid": 0
+      },
+      "relative_path": "README.md",
+      "sha256": "48b5e48133cd9c727d1382bcc2a99994a501c7251934ccde54c9d14974e5bf07"
+    },
+    {
+      "bytes": 1288,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481972,
+        "kind": "regular",
+        "lstat_bytes": 1288,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/alias-policy.json",
+        "uid": 0
+      },
+      "relative_path": "contract/alias-policy.json",
+      "sha256": "af6c8c53740d3dfac0e7bec80d88a7de2cc04d2101686f050955463bc5de42e8"
+    },
+    {
+      "bytes": 3893,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481967,
+        "kind": "regular",
+        "lstat_bytes": 3893,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/configuration.json",
+        "uid": 0
+      },
+      "relative_path": "contract/configuration.json",
+      "sha256": "31369262a314ba3c34429049831c62c8a182fad4962a65afbdbfec841a88a236"
+    },
+    {
+      "bytes": 10492,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481968,
+        "kind": "regular",
+        "lstat_bytes": 10492,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/consumers.json",
+        "uid": 0
+      },
+      "relative_path": "contract/consumers.json",
+      "sha256": "ee8f915be736f3ba0c8926d313849e553932dc83001ee702f35e27060a93291c"
+    },
+    {
+      "bytes": 1509,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481970,
+        "kind": "regular",
+        "lstat_bytes": 1509,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/credential-helper.json",
+        "uid": 0
+      },
+      "relative_path": "contract/credential-helper.json",
+      "sha256": "1c4b71ebb6f9b3dcd7058d326321887f0def7415767f21e6aa1d004b01f155e6"
+    },
+    {
+      "bytes": 3270,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481966,
+        "kind": "regular",
+        "lstat_bytes": 3270,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/environment.json",
+        "uid": 0
+      },
+      "relative_path": "contract/environment.json",
+      "sha256": "bb4505b8557d44cba44c22dbd3a54dca21381bc45977f689be14613f6c7277d9"
+    },
+    {
+      "bytes": 1653,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481969,
+        "kind": "regular",
+        "lstat_bytes": 1653,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/launcher.json",
+        "uid": 0
+      },
+      "relative_path": "contract/launcher.json",
+      "sha256": "81df95b6f700a236029612ba1ccfcda585a0fe451a8d60eda021e8bcccd10da4"
+    },
+    {
+      "bytes": 2385,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481971,
+        "kind": "regular",
+        "lstat_bytes": 2385,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/contract/workdir-and-piece-gates.json",
+        "uid": 0
+      },
+      "relative_path": "contract/workdir-and-piece-gates.json",
+      "sha256": "3f3a9cc63feb7a34d97675a4a6eeb364e6d09711c36f6ea408fc89bc32493e0c"
+    },
+    {
+      "bytes": 3258,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481957,
+        "kind": "regular",
+        "lstat_bytes": 3258,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/inputs/root-ruling-r40-20261129.md",
+        "uid": 0
+      },
+      "relative_path": "inputs/root-ruling-r40-20261129.md",
+      "sha256": "824ff5e811d15a4f097ad911f155c810bbc4eaace5b607bad1f3cc87b989e5f2"
+    },
+    {
+      "bytes": 58260,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481958,
+        "kind": "regular",
+        "lstat_bytes": 58260,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/inputs/s385-result.md",
+        "uid": 0
+      },
+      "relative_path": "inputs/s385-result.md",
+      "sha256": "0c8bcc556ba8b58fb25b28641c708577fe980beb3507eb11b34dc4fb0a0f192a"
+    },
+    {
+      "bytes": 8806,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481959,
+        "kind": "regular",
+        "lstat_bytes": 8806,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/inputs/x135-result.md",
+        "uid": 0
+      },
+      "relative_path": "inputs/x135-result.md",
+      "sha256": "10a5be34e72357216f60b7b440893c71a2a8968877bcdf5364281c865e0ee6ea"
+    },
+    {
+      "bytes": 38499,
+      "metadata": {
+        "acl_and_capabilities": {
+          "security.capability": {
+            "state": "absent"
+          },
+          "system.posix_acl_access": {
+            "state": "absent"
+          },
+          "system.posix_acl_default": {
+            "state": "absent"
+          }
+        },
+        "device": 97,
+        "gid": 0,
+        "group": "root",
+        "inode": 1481960,
+        "kind": "regular",
+        "lstat_bytes": 38499,
+        "mode_octal": "0444",
+        "mode_symbolic": "-r--r--r--",
+        "nlink": 1,
+        "owner": "root",
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/seal-preparer.py",
+        "uid": 0
+      },
+      "relative_path": "seal-preparer.py",
+      "sha256": "3951fab0b78fc982d87ef6e2adb77716d5affaa0ed7d4f28ea3278004f9afb32"
+    }
+  ],
+  "preparer_source_matches_preserved_copy": true,
+  "runtime_scope": {
+    "Git_or_helper_or_env_launcher_or_loader_execution": "NOT_RUN",
+    "actual_execution_closure": "NOT_PROVEN",
+    "credential_file_or_PAT_read_stat_hash_copy_write": "NONE",
+    "distribution_binding": "NOT_PERFORMED / S390",
+    "network": "NOT_USED",
+    "qualification": "NOT_DETERMINED / GIT_HOLD / QUALIFICATION_OPEN",
+    "real_index_or_config_inspection_or_preparation": "NOT_PERFORMED",
+    "real_repository_commands": "NOT_RUN"
+  },
+  "schema": "levnote-nc1-s388-failed-generation-preservation-v1",
+  "status": "FAILED_STOPPED / STATIC_SEAL_INCOMPLETE / NO_RUN",
+  "task": "S388"
+}

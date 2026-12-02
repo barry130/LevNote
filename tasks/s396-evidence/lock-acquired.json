@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-29T06:52:27.770347+00:00",
+  "waitCount": 0,
+  "elapsedSeconds": 0.00024396599997089652,
+  "namespacePID": 2,
+  "procPID": 14381,
+  "fd": 3,
+  "fdinfo": "pos:\t0\nflags:\t02102002\nmnt_id:\t4052\nino:\t1237\nlock:\t1: FLOCK  ADVISORY  WRITE 14381 00:58:1237 0 EOF\n"
+}

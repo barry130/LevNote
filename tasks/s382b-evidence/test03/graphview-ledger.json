@@ -1,0 +1,4762 @@
+{
+  "time": "2026-11-29T06:24:32.328643+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestA11ComplexShapeDrawPreservesDocumentState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestA11ComplexShapeNativeAndSVGSupportParity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestA11ComplexShapeNativeFixedGeometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestA11ComplexShapeVisibleIssueDetails",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestAdaptersTemplatesAndPaths",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestCullingKeepsCrossingEdgesAndHitTesting",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDenseVisibleLabelsDoNotThrashBoundedCache",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAdapterAdvertisesViewRequiredFourthEngine",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentChangedReentryKeepsReplacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentChangedReentryKeepsReplacement/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentChangedReentryKeepsReplacement/caret",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentChangedReentryKeepsReplacement/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentChangedReentryKeepsReplacement/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentChangedReentryKeepsReplacement/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/caret",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/field",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/page-round-trip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentHeldPressInvalidation/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentIneligibleAndReadonlyAreAtomic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentIneligibleAndReadonlyAreAtomic/capacity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentIneligibleAndReadonlyAreAtomic/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentIneligibleAndReadonlyAreAtomic/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentIneligibleAndReadonlyAreAtomic/relative",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentIneligibleAndReadonlyAreAtomic/zero-width",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentNoOpPreservesRedo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/右对齐/reverse=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/右对齐/reverse=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/垂直居中/reverse=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/垂直居中/reverse=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/左对齐/reverse=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/左对齐/reverse=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/底对齐/reverse=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/底对齐/reverse=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/水平居中/reverse=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/水平居中/reverse=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/顶对齐/reverse=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioAlignmentSixActionsPreserveSourceSelectionAndHistory/顶对齐/reverse=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCanvasDeleteUndoRedoPreservesSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCanvasEdgeDeletePreservesVerticesAndHistory",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryEntryAndByteBudgets",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryLargeDefaultBudgetExactReplay",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryRejectsSameLengthSourceDrift",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryRejectsSameLengthSourceDrift/after-replay",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryRejectsSameLengthSourceDrift/before-replay",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistorySeparatesSuccessfulFieldFlush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryUnavailableDisclosesCommittedClone",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryUnavailableDisclosesCommittedClone/disabled",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryUnavailableDisclosesCommittedClone/insertion-exceeds-budget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneHistoryWitnessOwnerAndReleaseReferences",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneRejectsInvalidAndLifecycleChanges",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneRejectsInvalidAndLifecycleChanges/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneRejectsInvalidAndLifecycleChanges/missing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneRejectsInvalidAndLifecycleChanges/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneRejectsInvalidAndLifecycleChanges/replaced-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCloneRejectsInvalidAndLifecycleChanges/single",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioConnectorButtonRequiresVertexSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioCtrlSelectionAndSingleActionGuards",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioDraftTracksPageIDAcrossReorderAndBlocksChangedField",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioDragShapeConnectAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestDoesNotFlushPendingDraft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestKeepsCanceledGestureWarningAfterReparse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/incompatible_view",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/invalid_index",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/missing_page",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/nil_buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/open_group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/overlong_page_ID",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/parse_failure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestRefusesInvalidState/source_limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange/nil_buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange/page_A_B_A",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange/pending_callback_draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange/replacement_buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestStopsSyncAfterReentrantOwnerChange/source_change",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioExportRequestTracksPageCacheAndReleaseEpoch",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioFieldDeletePrecedesCanvasDeletionAndPreservesTwoHistoryTransactions",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/caret",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/escape",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/page",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/pan",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/resize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/zero",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCanceledOrStaleNeverWrites/zoom",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioGroupDragCommonSnapAndEdgePreview",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioInvalidTextRetainsDraftAndCanBeCorrected",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueeContainmentUnionAndDirections",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueeContainmentUnionAndDirections/forward",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueeContainmentUnionAndDirections/partial",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueeContainmentUnionAndDirections/reverse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueeContainmentUnionAndDirections/union",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/escape",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/page",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/pan",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/resize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/tiny",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMarqueePreviewThresholdAndCancellation/zoom",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMissingDraftPageDoesNotShowOrModifyAnotherPage",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiCloneClampCompletesSelectionHistoryAndFeedback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiCloneContinuousHistoryRespectsOwnerAndSelectionEpoch",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiCloneOneTransactionSelectionAndExactUndoRedo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiClonePostFlushBudgetRefusalRetainsFieldUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiClonePreflightBudgetRefusalDoesNotCommitField",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiDeleteInvalidTargetDoesNotWrite",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiDeleteOneTransactionPreservesRemainingXMLAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiDeleteReplacedBufferKeepsOriginalSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiDeleteSecondNoSelectionKeepsSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiselectNativeCaptures",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiselectNativeCaptures/1180x780-dark-false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiselectNativeCaptures/1180x780-dark-true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiselectNativeCaptures/760x480-dark-false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioMultiselectNativeCaptures/760x480-dark-true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioPendingLabelAndDragSeparateHistory",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioPendingLabelNoMoveAndCompositionRetained",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioPendingLabelNoMoveAndCompositionRetained/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioPendingLabelNoMoveAndCompositionRetained/composition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioPendingLabelNoMoveAndCompositionRetained/zero",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioRedoCallbackReleaseStopsObsoleteOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioRedoCallbackReleaseStopsObsoleteOwner/CtrlY",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioRedoCallbackReleaseStopsObsoleteOwner/nativeRedo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioSVGExportUsesSelectedPageWithDefaultBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioSelectionPrunesMissingAndResetsBufferPage",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioSourceChangeCancelsStaleDragAndConnection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestDrawioUndoCallbackReleaseStopsObsoleteOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldConflictPreservesUnrelatedEditsAndRecoveryFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchAllInvalidLimitsAndExactFieldScanPreviewBudgets",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchBudgetPartialAndAtomicRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/options",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/query-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/query-session",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/replacement-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/replacement-session",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/same-query-new-token",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReceiptInputAndSameQueryReentry/toolbar-open",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReentryPreservesNewPublicationAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReentryPreservesNewPublicationAndUndo/all=false/persistent=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReentryPreservesNewPublicationAndUndo/all=false/persistent=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReentryPreservesNewPublicationAndUndo/all=true/persistent=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchChangedReentryPreservesNewPublicationAndUndo/all=true/persistent=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=1/budget=3009",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=1/budget=3010",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=1/budget=3011",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=2/budget=3930",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=2/budget=3931",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=2/budget=3932",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=3/budget=4851",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=3/budget=4852",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=3/budget=4853",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=4/budget=5772",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=4/budget=5773",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchCommitMultiRangeCoordinateLedgerAndHistory/ranges=4/budget=5774",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchDrawioDecodedEdgesCurrentPageAndRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchHiddenReadonlyAndNoteReveal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchHistoryBoundaryAndCallbackOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchMultipleMatchesPerFieldEmojiReverseAndSingle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchNoteClearExactAndNoopKeepsRedo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchPureOrderUTF16AndSharedOptions",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchPureOrderUTF16AndSharedOptions/case",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchPureOrderUTF16AndSharedOptions/literal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchPureOrderUTF16AndSharedOptions/regex",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchPureOrderUTF16AndSharedOptions/syntax",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchPureOrderUTF16AndSharedOptions/whole",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReadonlyVisibleAndOutputWorkBudgetRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplaceAllFieldsAtomicUndoMetadata",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/0",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/1024",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/125706",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/125707",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/125708",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/515",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/54",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/55",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementExactCommonLedgerOracle/670",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=1/budget=125706",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=1/budget=125707",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=1/budget=125708",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=2/budget=126939",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=2/budget=126940",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=2/budget=126941",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=3/budget=128172",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=3/budget=128173",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=3/budget=128174",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=4/budget=129405",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=4/budget=129406",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementMultiRangeCommonLedgerOracle/ranges=4/budget=129407",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchReplacementWorkBudgetRefusalIsAtomic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/buffer-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/other-provider",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/page-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/query-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/readonly-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchStaleOwnerQueryPageReleaseAndOtherProvider/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIChangedReentryPreservesNewPublication",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIChangedReentryPreservesNewPublication/all=false/persistent=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIChangedReentryPreservesNewPublication/all=false/persistent=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIChangedReentryPreservesNewPublication/all=true/persistent=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIChangedReentryPreservesNewPublication/all=true/persistent=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIFieldIMEAndFailedDraftAreNotFlushed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUINarrowLabelsScopeReadonlyAndHistoryNotice",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPointerCancelOutsideScrollAndFreshClick",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPointerCancelOutsideScrollAndFreshClick/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPointerCancelOutsideScrollAndFreshClick/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPointerCancelOutsideScrollAndFreshClick/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects/buffer-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects/page-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects/query-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects/readonly-return",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIPressOwnerChangeFrameReleaseRejects/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIQueryAndReplacementIMEActionsNeverConfirm",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIQueryAndReplacementIMEActionsNeverConfirm/字段替换文字",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIQueryAndReplacementIMEActionsNeverConfirm/字段查找文字",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRealToolbarKeyboardFindNoteReplaceAll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/上一个字段匹配/draft-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/上一个字段匹配/query-editor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/上一个字段匹配/query-version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/上一个字段匹配/replacement-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/上一个字段匹配/session",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/下一个字段匹配/draft-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/下一个字段匹配/query-editor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/下一个字段匹配/query-version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/下一个字段匹配/replacement-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOnlyRetiresCompletion/下一个字段匹配/session",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/上一个字段匹配/query/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/上一个字段匹配/query/mark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/上一个字段匹配/replacement/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/上一个字段匹配/replacement/mark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/下一个字段匹配/query/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/下一个字段匹配/query/mark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/下一个字段匹配/replacement/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedInputOwnership/下一个字段匹配/replacement/mark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/buffer-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/draft-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/new-query",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/options",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/publication-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/query-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/query-editor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/query-version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/readonly-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/release-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/replacement-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/replacement-editor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/replacement-version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/same-query-new-token",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/toolbar-close",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/上一个字段匹配/toolbar-session",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/buffer-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/draft-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/new-query",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/options",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/publication-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/query-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/query-editor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/query-version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/readonly-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/release-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/replacement-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/replacement-editor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/replacement-version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/same-query-new-token",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/toolbar-close",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealChangedReentryPreservesCurrentPublication/下一个字段匹配/toolbar-session",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/上一个字段匹配/hidden",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/上一个字段匹配/readonly-hidden",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/上一个字段匹配/stale-entry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/上一个字段匹配/visible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/下一个字段匹配/hidden",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/下一个字段匹配/readonly-hidden",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/下一个字段匹配/stale-entry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealCurrentErrorAndLegalTokenControls/下一个字段匹配/visible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealRefindBudgetFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealRefindBudgetFailure/上一个字段匹配/changed-refind",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealRefindBudgetFailure/上一个字段匹配/current",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealRefindBudgetFailure/下一个字段匹配/changed-refind",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestFieldSearchUIRevealRefindBudgetFailure/下一个字段匹配/current",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphColorsAreLiteralAndMatchNativeRendering",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphDraftScreenshot",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphFrameResourceProbe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphFrameResourceProbe/kind1-2000",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphFrameResourceProbe/kind1-500",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphFrameResourceProbe/kind2-2000",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphFrameResourceProbe/kind2-500",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryButtonReportsOriginalHostFailureOnce",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryButtonRetryReportsOriginalFailureOnce",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryButtonSuccessClearsPriorTagError",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityAbsentFieldEmptyComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityFailedAdmissionDoesNotOwnTag",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityFieldDifferentTextComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityFieldNewCompositionFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityFieldSameLiteralConfirmation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityFieldSameTextNewComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityFieldSurvivesTagCloses",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityNestedFieldInputRestored",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityNestedTagInputRestored",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityNoHostPreservesComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityNoPendingIsQuiet",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityOriginalErrorRetry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityReleaseEpochFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityReplacementFieldFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityReplacementTagNodeFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagDifferentTextVersion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagNewCompositionFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagSameEmptyComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagSameLiteralConfirmation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagSameLiteralTypeWithoutComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagSameTextNewComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagSelectionOnly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphRecoveryIdentityTagSurvivesFieldCloses",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphWarningDetailsKeepsHealthyMarkedInputUntilCompletion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphWarningDetailsKeepsHealthyMarkedInputUntilCompletion/field-search",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphWarningDetailsKeepsHealthyMarkedInputUntilCompletion/note",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphWarningDetailsRetainsMarklessRefusalUntilEscape",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGraphWarningDetailsRetainsSourceGroupRefusedNote",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGroupConflictRetainsNativeDraftAcrossRefreshSelectionUndoAndRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestGrowthGraphDraftRefusalRetainsOwnerThroughRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestInvalidBufferShowsFallbackWithoutEditing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestLabelCacheBoundsAndInvalidation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestLongLabelsAreBoundedWhileFieldKeepsFullText",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary/4096",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary/4097",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary/64",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary/65",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary/empty-huge",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersBudgetCurrentCandidateAndSummary/multirune",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersCandidateDocumentLimitAndSelectionClamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersClearPresenceNoopAndSingleUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersHeldSelectionRoundTripMergesOnReturn",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersInspectorImagesAndRecoveryReachable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeDiscoverySelectionAndIndependentVocabulary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/change",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/collapse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/delete",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/invalid",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/node",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/oversize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/presence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/reorder",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeHeldGestureIdentityRefusalAndMerge/unrelated",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativePointerTabEnterSpaceOneTransactionSelectionAndMetadata",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativePointerTabEnterSpaceOneTransactionSelectionAndMetadata/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativePointerTabEnterSpaceOneTransactionSelectionAndMetadata/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativePointerTabEnterSpaceOneTransactionSelectionAndMetadata/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeStaleWithoutDrawAndKeyboardIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeStaleWithoutDrawAndKeyboardIdentity/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeStaleWithoutDrawAndKeyboardIdentity/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersNativeStaleWithoutDrawAndKeyboardIdentity/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersPendingFieldFlushMergeFailureAndRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersReadonlyReleaseAndIdleCache",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent/node/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent/node/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent/node/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent/presence/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent/presence/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMarkersStaleRelayoutCancellationRemainsSilent/presence/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapExportRejectsExternalPaintWithoutChangingSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldInspectorImages",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkKeyboardSourceRecheckAndLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/href",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/node",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/pending-field",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/pending-input",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkNativeCapturedTarget/pending-source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldLinkOtherDraftFlushEmptyAndMissingHost",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldTopicFocusAndDrawioIsolation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeConflictMergeReadonlyAndRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeLinkComposePointerKeyboardAndRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeLinkComposePointerKeyboardAndRelease/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeLinkComposePointerKeyboardAndRelease/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeLinkComposePointerKeyboardAndRelease/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeLinkComposePointerKeyboardAndRelease/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsNativeOptionalNoopComposeAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle/deleted",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle/oversize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle/presence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapFieldsOptionalIdentityFailureLifecycle/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapLongFieldBoundedInspector",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapLongNoteUnchangedFieldProbe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapMoveErrorsNeverMutateBuffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineCapsInvalidSourceAndBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineExpansionClampsShorterSerializationAndSurrogate",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineExpansionPreservesSourceSelectionAndHistory",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineExpansionPreservesSourceSelectionAndHistory/{17_5}",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineExpansionPreservesSourceSelectionAndHistory/{5_17}",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineHiddenNavigationSingleUndoPreservesMetadataAndZoom",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineInspectionNoViewNoMutationIncludesFoldedNodes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineNativeComposeThenNavigateAndConflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineNativeComposeThenNavigateAndConflict/false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineNativeComposeThenNavigateAndConflict/true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineReadonlyHiddenFailureIsObservational",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineRootSelectionRevealAndUndoAcrossLayouts",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineRootSelectionRevealAndUndoAcrossLayouts/logicalStructure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineRootSelectionRevealAndUndoAcrossLayouts/logicalStructureLeft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineRootSelectionRevealAndUndoAcrossLayouts/logicalStructureRight",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapOutlineRootSelectionRevealAndUndoAcrossLayouts/orgChart",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapPresentationRetainedBaselineAndIdle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapPresentationRetainedBaselineAndIdle/blank-long",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapPresentationRetainedBaselineAndIdle/left-plain",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapPresentationRetainedBaselineAndIdle/negative-unsafe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapPresentationRetainedBaselineAndIdle/right-rich",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapSVGBackgroundCoversNegativeViewBox",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapSVGMarkersAndTagsUseBoundedSharedPresentation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapSVGMarkersAndTagsUseBoundedSharedPresentation/large-glyph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapSVGMarkersAndTagsUseBoundedSharedPresentation/many-custom",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapSVGMarkersAndTagsUseBoundedSharedPresentation/many-empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapSVGMarkersUnicodeEscapingToggleAndClear",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestMindmapToolbarInspectorUndoAndExactRoundTrip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNarrowGraphToolbarRemainsVisible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNarrowGraphToolbarRemainsVisible/drawio",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNarrowGraphToolbarRemainsVisible/mindmap",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeCompositionImmediatelyFlushesBeforeSaveSelectionAndExport",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeCompositionImmediatelyFlushesBeforeSaveSelectionAndExport/commit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeCompositionImmediatelyFlushesBeforeSaveSelectionAndExport/export",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeCompositionImmediatelyFlushesBeforeSaveSelectionAndExport/flush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeCompositionImmediatelyFlushesBeforeSaveSelectionAndExport/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeCompositionImmediatelyFlushesBeforeSaveSelectionAndExport/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneControlsOutlineThemeAndFirstPaintCenter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneFailureNoRetryAndMissingProvider",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneLifecycleStaleAndNoParserFallback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshCancelMayRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshCoalescesAndRejectsOldCallbacks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshFailureRetainsStaleThenDropsAbsentSelection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshOptionalReadonlyContract",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshSameVersionDrawPreservesDocument",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshSameVersionDrawPreservesDocument/clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneRefreshSameVersionDrawPreservesDocument/dirty-with-undo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneStylePaintSelectionAndBaseline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneStylePaintSelectionAndBaseline/dark=false-styled=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneStylePaintSelectionAndBaseline/dark=false-styled=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneStylePaintSelectionAndBaseline/dark=true-styled=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneStylePaintSelectionAndBaseline/dark=true-styled=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestNativeSceneTinyDimensionsFiniteTransformsAndLabelBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphClearsValidCacheAndBlocksMutationWithoutCopy",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphClearsValidCacheAndBlocksMutationWithoutCopy/drawio",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphClearsValidCacheAndBlocksMutationWithoutCopy/mindmap",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphCompositionDraftSurvivesFlushReleaseAndRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphCompositionDraftSurvivesFlushReleaseAndRecovery/drawio",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphCompositionDraftSurvivesFlushReleaseAndRecovery/mindmap",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphRefusesBeforeCopyAndRecovers",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphRefusesBeforeCopyAndRecovers/drawio",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestOversizeGraphRefusesBeforeCopyAndRecovers/mindmap",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestPageAndSameVersionBufferReplacementDropCachedGeometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestParseFailureAndDeletedNodeDoNotReplacePendingDraft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestParseFailureAndDeletedNodeDoNotReplacePendingDraft/deleted",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestParseFailureAndDeletedNodeDoNotReplacePendingDraft/invalid",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestReadOnlyPagesAndDocumentsPreserveBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestReleaseRebuildsSameVersionAndRetainsViewState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestSourceViewContractExportsOnlySupportedFormats",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeCanvasSVGAndOptionalCapture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeCanvasSVGAndOptionalCapture/dark=false-width=760",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeCanvasSVGAndOptionalCapture/dark=true-width=760",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeDefaultsCustomValuesAndReadOnly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeFlushCompositionAndConflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeFlushCompositionAndConflict/composition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeFlushCompositionAndConflict/conflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeFlushCompositionAndConflict/field-separate-undo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/node",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/node-roundtrip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativeHeldGestureIdentityCancelAndScroll/version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativePointerKeyboardUndoAndMetadata",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativePointerKeyboardUndoAndMetadata/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativePointerKeyboardUndoAndMetadata/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesNativePointerKeyboardUndoAndMetadata/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush/node",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestStylesRejectChangedReentryDuringFlush/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsActualLimitsCandidateAndRecoveryRemainExact",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsActualLimitsCandidateAndRecoveryRemainExact/10000",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsActualLimitsCandidateAndRecoveryRemainExact/64",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsActualLimitsCandidateAndRecoveryRemainExact/65",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsBudgetInputPresenceAndIdle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeCollapsedDualDraftRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeConfirmedFocusWarningOnly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeDualPendingAddAndReentrantBarrier",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/恢复标签及节点草稿/edit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/恢复标签及节点草稿/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/恢复标签及节点草稿/replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/恢复标签及节点草稿/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/恢复标签及节点草稿/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/放弃标签输入/edit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/放弃标签输入/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/放弃标签输入/replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/放弃标签输入/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeHeldDraftControlsCannotRetarget/放弃标签输入/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeIdentityStaleWithoutDrawAndAwayBack",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeIdentityStaleWithoutDrawAndAwayBack/away-back",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeIdentityStaleWithoutDrawAndAwayBack/collapse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeIdentityStaleWithoutDrawAndAwayBack/field",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeIdentityStaleWithoutDrawAndAwayBack/without-draw",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeKeyboardComposeBarriersAndDraftFlush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeKeyboardComposeBarriersAndDraftFlush/1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeKeyboardComposeBarriersAndDraftFlush/5",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeNodeCompositionFocusGuard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeOpenerContinuationAndExplicitDiscard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeOrdinalMetadataAndSeparateUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativePointerCompositionRepeatCancelAndScroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativePointerCompositionRepeatCancelAndScroll/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativePointerCompositionRepeatCancelAndScroll/collapse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativePointerCompositionRepeatCancelAndScroll/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativePointerCompositionRepeatCancelAndScroll/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativePointerCompositionRepeatCancelAndScroll/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsNativeRapidContinuationCannotDeleteNextOrdinal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsPendingReleaseRefreshAndSelectionClamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsPostFieldRawGrowthProspectiveBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/away-back",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/collapse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/field",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/field-input",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/field-owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/field-replace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/field-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/node",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsReceiptRejectsChangedCallbackMutations/source-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsRecoveryExactBothLegacyAndReentrantReplacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsRecoveryExactBothLegacyAndReentrantReplacement/both",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsRecoveryExactBothLegacyAndReentrantReplacement/failure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsRecoveryExactBothLegacyAndReentrantReplacement/field-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsRecoveryExactBothLegacyAndReentrantReplacement/replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsRecoveryExactBothLegacyAndReentrantReplacement/tag-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSharedDrawioReceiptAndFieldOnlyRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache/clean-field-replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache/field-replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache/tag-edit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestTagsSuccessfulCommitKeepsReplacementInputsAndReleasedCache/tag-replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "test": "TestUnsupportedGraphDataIsDisclosedAndRetained",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 589,
+    "SKIP": 3
+  },
+  "top": 206,
+  "nested": 386,
+  "expectedCount": 592,
+  "expectedKind": "full",
+  "actualFull": 592,
+  "actualTop": 206,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:24:31.74652121+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/graphview",
+      "Elapsed": 45.106
+    }
+  ]
+}

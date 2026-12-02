@@ -1,0 +1,16 @@
+{
+  "task": "S390",
+  "verdict": "PARTIAL / STOPPED / NOT_DETERMINED / GIT_HOLD",
+  "report": {
+    "path": "tasks/s390-result.md",
+    "bytes": 17875,
+    "sha256": "c72e870fd9590a7cb62d2af50b87e54faa2ede4f83a2329424774b915eb89616"
+  },
+  "evidence_manifest": {
+    "path": ".localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/evidence-manifest.json",
+    "bytes": 56144,
+    "sha256": "702765808764919a89bb2bccdf5a3374d73934bd49986a9d50d41528616e163a"
+  },
+  "file_count": 296,
+  "goals_delivery": "NOT_WRITTEN: outside session writable roots"
+}

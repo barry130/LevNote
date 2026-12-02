@@ -1,0 +1,295 @@
+{
+  "time": "2026-11-29T05:50:42.106507+00:00",
+  "writer": "S374 星驰",
+  "kind": "STATIC_SELF_CHECK_ONLY",
+  "registration": "HOLD / NOT_REGISTERED",
+  "red_green_vet_build": "HOLD / NOT_RUN",
+  "go_and_gofmt_invocations_by_s374": 0,
+  "compiler_or_typecheck": "NOT_RUN",
+  "files": [
+    {
+      "path": "native/app/search_navigation.go",
+      "bytes": 15187,
+      "sha256": "aafde7c2f97b7feffc3401031a80fe977f53ef518ca5b07685af1163823dd676",
+      "bom": false,
+      "crlf": 0,
+      "lf": 516,
+      "bare_cr": 0,
+      "inode": 29983,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [],
+      "preserved_old_test_bodies": 0,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/app/search_navigation_test.go",
+      "bytes": 28370,
+      "sha256": "db472e7d96783e1ad79218049a27fd4cf29cf4b0e35334076e8510b5ca4c14fb",
+      "bom": false,
+      "crlf": 0,
+      "lf": 807,
+      "bare_cr": 0,
+      "inode": 29895,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [
+        "TestHostFindFocusAdmissionOrderAndOwnedErrors"
+      ],
+      "preserved_old_test_bodies": 19,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/app/find_keyboard_test.go",
+      "bytes": 29118,
+      "sha256": "cb21ca876a46d6cf98e6d9d1a8d9bab2148243c2a1508f49c475814dca6c1281",
+      "bom": false,
+      "crlf": 0,
+      "lf": 730,
+      "bare_cr": 0,
+      "inode": 29966,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [
+        "TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects"
+      ],
+      "preserved_old_test_bodies": 12,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/app/find_keyboard_lifecycle_test.go",
+      "bytes": 23854,
+      "sha256": "81f47540b6220dd2ddab583861df7faccd8fdbca1b17afc6e8380858fbf867c6",
+      "bom": false,
+      "crlf": 0,
+      "lf": 557,
+      "bare_cr": 0,
+      "inode": 29904,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [
+        "TestHostFindFocusRequestDoesNotCrossCurrentOwner"
+      ],
+      "preserved_old_test_bodies": 1,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/app/command_palette.go",
+      "bytes": 17092,
+      "sha256": "e2e951758b4e455f38cb85efed479074b20edfdd9d84307287dfa8f2d99ec890",
+      "bom": false,
+      "crlf": 0,
+      "lf": 396,
+      "bare_cr": 0,
+      "inode": 30002,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [],
+      "preserved_old_test_bodies": 0,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/app/workbench_chrome.go",
+      "bytes": 8521,
+      "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+      "bom": false,
+      "crlf": 0,
+      "lf": 226,
+      "bare_cr": 0,
+      "inode": 29918,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [],
+      "preserved_old_test_bodies": 0,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/modules/graphview/scene_preview.go",
+      "bytes": 11844,
+      "sha256": "f8bfc10256db769fe13f7fee86f06fb416353805dbc5e4829bd925139e15f205",
+      "bom": false,
+      "crlf": 0,
+      "lf": 340,
+      "bare_cr": 0,
+      "inode": 31150,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [],
+      "preserved_old_test_bodies": 0,
+      "balanced_text_delimiters": true
+    },
+    {
+      "path": "native/modules/graphview/scene_find_focus_test.go",
+      "bytes": 12084,
+      "sha256": "57bcbbae1151f2feb90f88e40685b84353994d576efe71fb9aa69952e1bacc35",
+      "bom": false,
+      "crlf": 0,
+      "lf": 227,
+      "bare_cr": 0,
+      "inode": 1470440,
+      "device": 94,
+      "nlink": 1,
+      "added_top_level_names": [
+        "TestSceneHostFindFocusReadyLoadedLabel",
+        "TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+        "TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+        "TestSceneHostFindFocusBufferIdentityAndVersion",
+        "TestSceneHostFindFocusTruncationAndReadableDetail",
+        "TestSceneHostFindFocusRepeatedObservationPreservesState"
+      ],
+      "preserved_old_test_bodies": 0,
+      "balanced_text_delimiters": true
+    }
+  ],
+  "protected": [
+    {
+      "path": "native/app/view.go",
+      "bytes": 34028,
+      "sha256": "6e491e16c8ea756a4f44dfe30faaf9be1e59f03c7f275a84c82af7250dfe07ab",
+      "bom": false,
+      "crlf": 0,
+      "lf": 904,
+      "bare_cr": 0,
+      "inode": 29902,
+      "device": 94,
+      "nlink": 1,
+      "same_as_before": true
+    },
+    {
+      "path": "native/ui/editor/contract.go",
+      "bytes": 5877,
+      "sha256": "643fe9e379a99cc1e064acee1f6e7e7101d5f1bfed8d033270c30b803e1d0da6",
+      "bom": false,
+      "crlf": 0,
+      "lf": 144,
+      "bare_cr": 0,
+      "inode": 31105,
+      "device": 94,
+      "nlink": 1,
+      "same_as_before": true
+    },
+    {
+      "path": "native/app/reference.go",
+      "bytes": 11307,
+      "sha256": "4ff2a6907089623fd3efb65cb11fee780d74e87fdf2567222a7a0ca06572f8f5",
+      "bom": false,
+      "crlf": 0,
+      "lf": 309,
+      "bare_cr": 0,
+      "inode": 29985,
+      "device": 94,
+      "nlink": 1,
+      "same_as_before": true
+    }
+  ],
+  "candidate_before_matches": [
+    "native/app/search_navigation.go",
+    "native/app/search_navigation_test.go",
+    "native/app/find_keyboard_test.go",
+    "native/app/find_keyboard_lifecycle_test.go",
+    "native/app/command_palette.go",
+    "native/app/workbench_chrome.go",
+    "native/modules/graphview/scene_preview.go"
+  ],
+  "preparation_18_matches": [
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/MANIFEST.sha256",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/PINS.md",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/READINESS.md",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/RECEIPT.md",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-baseline-map.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-proposed-map.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-union.proposed.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/app-contract.md",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/audit-after.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/audit-before.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/execution-plan.md",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/execution-plan.proposed.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/graphview-contract.md",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/identities.proposed.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/source-pin-audit.json",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/stage-template/.localtools/env.sh",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/stage-template/.localtools/native-go.sh",
+    ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/wrapper-env-checklist.md"
+  ],
+  "old_test_body_changes": [],
+  "added_proposed_names": [
+    "TestHostFindFocusAdmissionOrderAndOwnedErrors",
+    "TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+    "TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+    "TestSceneHostFindFocusReadyLoadedLabel",
+    "TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+    "TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+    "TestSceneHostFindFocusBufferIdentityAndVersion",
+    "TestSceneHostFindFocusTruncationAndReadableDetail",
+    "TestSceneHostFindFocusRepeatedObservationPreservesState"
+  ],
+  "new_t_Run": 0,
+  "preserved_old_test_and_benchmark_bodies": 32,
+  "new_declaration_occurrences": {
+    "TestHostFindFocusAdmissionOrderAndOwnedErrors": [
+      "native/app/search_navigation_test.go"
+    ],
+    "TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects": [
+      "native/app/find_keyboard_test.go"
+    ],
+    "TestHostFindFocusRequestDoesNotCrossCurrentOwner": [
+      "native/app/find_keyboard_lifecycle_test.go"
+    ],
+    "TestSceneHostFindFocusReadyLoadedLabel": [
+      "native/modules/graphview/scene_find_focus_test.go"
+    ],
+    "TestSceneHostFindFocusLoadingFailureAndMissingProvider": [
+      "native/modules/graphview/scene_find_focus_test.go"
+    ],
+    "TestSceneHostFindFocusRefreshReleaseAndLateCompletion": [
+      "native/modules/graphview/scene_find_focus_test.go"
+    ],
+    "TestSceneHostFindFocusBufferIdentityAndVersion": [
+      "native/modules/graphview/scene_find_focus_test.go"
+    ],
+    "TestSceneHostFindFocusTruncationAndReadableDetail": [
+      "native/modules/graphview/scene_find_focus_test.go"
+    ],
+    "TestSceneHostFindFocusRepeatedObservationPreservesState": [
+      "native/modules/graphview/scene_find_focus_test.go"
+    ]
+  },
+  "parallel_draw_go": {
+    "path": "native/modules/graphview/draw.go",
+    "bytes": 12366,
+    "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f",
+    "bom": false,
+    "crlf": 0,
+    "lf": 428,
+    "bare_cr": 0,
+    "inode": 31206,
+    "device": 94,
+    "nlink": 1,
+    "same_as_before": false,
+    "scope": "S370 PARALLEL OBSERVATION ONLY; NOT WRITTEN BY S374"
+  },
+  "view_protected_block": {
+    "bytes": 11997,
+    "sha256": "d7535657f45da7adfa1e4642736e462333ca4aa51eb422fe41bb84efc47fd8a8",
+    "same_as_before": true
+  },
+  "preparation_manifest_17": [
+    "PINS.md",
+    "READINESS.md",
+    "RECEIPT.md",
+    "affected-baseline-map.json",
+    "affected-proposed-map.json",
+    "affected-union.proposed.json",
+    "app-contract.md",
+    "audit-after.json",
+    "audit-before.json",
+    "execution-plan.md",
+    "execution-plan.proposed.json",
+    "graphview-contract.md",
+    "identities.proposed.json",
+    "source-pin-audit.json",
+    "stage-template/.localtools/env.sh",
+    "stage-template/.localtools/native-go.sh",
+    "wrapper-env-checklist.md"
+  ]
+}

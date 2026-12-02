@@ -1,0 +1,123 @@
+{
+  "time": "2026-11-29T06:05:39.146663+00:00",
+  "processes": [],
+  "scan_count": 41,
+  "seen": [
+    {
+      "pid": 37223,
+      "ppid": 37000,
+      "pgrp": 37223,
+      "local_pgrp": 149,
+      "nspgid": [
+        37223,
+        149
+      ],
+      "nspid": [
+        37223,
+        149
+      ],
+      "comm": "bash",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-timeout=300s",
+        "-shuffle=off",
+        "./app/",
+        "-run",
+        "^(TestRenameLocalBindingPreservesShadowCommentStringAndSelector|TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit|TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes|TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget|TestRenameSameNameNoOpPreservesRedoAndNoApplyAction|TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure|TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer|TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle|TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement|TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape|TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner|TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp|TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic|TestRenameActualServiceTextBudgetRetainsNoPrefix|TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode|TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce|TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner|TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA|TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units|TestRenameName513BytePasteIsAtomicAndRetainsSamePreview|TestRenameInputErrorCannotPreserveNameTargetABA|TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA|TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix|TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal|TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess|TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame|TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher|TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch|TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape|TestRenameSavedConfirmAfterRealSaveAsNeverApplies|TestRenameHostFailuresKeepNoUsablePrefix|TestRenameTerminalOnChangeReplacementStateSurvives|TestLanguageHostSingleSlotCoalescesLatestIntent|TestLanguageHostOldPublicationCannotOverwriteLatest|TestLanguageHostUiOwnershipAndNoInlineFallback|TestLanguageHostOwnerABAMatrix|TestLanguageHostPendingChangedTargetIsExplicitStale|TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin|TestLanguageHostNativeInputAndForeignGroupsRemainOwned|TestLanguageHostRefusedCloseAndPersistenceStayRefused|TestLanguageHostCancellationAndFailureShape|TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent|TestLanguageHostAdmissionBudgetRefusalsRetainFullState|TestCommandPaletteKeyboardFilterExecuteAndEscape|TestCommandPaletteFilterSelectionAndReset|TestCommandPaletteArrowPointerAndLiveAvailability|TestCommandPaletteQueryAndSourceComposition|TestCommandPaletteStaleActionAndModalLifecycle|TestCommandPaletteWelcomeAndDocumentNavigation|TestCommandPaletteRichDraftGrowthAndReentrantOpening|TestCommandPaletteLayoutAndCapture|TestWorkbenchThemeRestoreAndPersist|TestWorkbenchThemeSelectionPersists|TestWorkbenchThemeReadableColors|TestSyntaxPalettesMeetContrastAndFollowTheme)$"
+      ]
+    },
+    {
+      "pid": 37223,
+      "ppid": 37000,
+      "pgrp": 37223,
+      "local_pgrp": 149,
+      "nspgid": [
+        37223,
+        149
+      ],
+      "nspid": [
+        37223,
+        149
+      ],
+      "comm": "go",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-timeout=300s",
+        "-shuffle=off",
+        "./app/",
+        "-run",
+        "^(TestRenameLocalBindingPreservesShadowCommentStringAndSelector|TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit|TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes|TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget|TestRenameSameNameNoOpPreservesRedoAndNoApplyAction|TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure|TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer|TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle|TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement|TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape|TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner|TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp|TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic|TestRenameActualServiceTextBudgetRetainsNoPrefix|TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode|TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce|TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner|TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA|TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units|TestRenameName513BytePasteIsAtomicAndRetainsSamePreview|TestRenameInputErrorCannotPreserveNameTargetABA|TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA|TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix|TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal|TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess|TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame|TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher|TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch|TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape|TestRenameSavedConfirmAfterRealSaveAsNeverApplies|TestRenameHostFailuresKeepNoUsablePrefix|TestRenameTerminalOnChangeReplacementStateSurvives|TestLanguageHostSingleSlotCoalescesLatestIntent|TestLanguageHostOldPublicationCannotOverwriteLatest|TestLanguageHostUiOwnershipAndNoInlineFallback|TestLanguageHostOwnerABAMatrix|TestLanguageHostPendingChangedTargetIsExplicitStale|TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin|TestLanguageHostNativeInputAndForeignGroupsRemainOwned|TestLanguageHostRefusedCloseAndPersistenceStayRefused|TestLanguageHostCancellationAndFailureShape|TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent|TestLanguageHostAdmissionBudgetRefusalsRetainFullState|TestCommandPaletteKeyboardFilterExecuteAndEscape|TestCommandPaletteFilterSelectionAndReset|TestCommandPaletteArrowPointerAndLiveAvailability|TestCommandPaletteQueryAndSourceComposition|TestCommandPaletteStaleActionAndModalLifecycle|TestCommandPaletteWelcomeAndDocumentNavigation|TestCommandPaletteRichDraftGrowthAndReentrantOpening|TestCommandPaletteLayoutAndCapture|TestWorkbenchThemeRestoreAndPersist|TestWorkbenchThemeSelectionPersists|TestWorkbenchThemeReadableColors|TestSyntaxPalettesMeetContrastAndFollowTheme)$"
+      ]
+    },
+    {
+      "pid": 37270,
+      "ppid": 37223,
+      "pgrp": 37223,
+      "local_pgrp": 149,
+      "nspgid": [
+        37223,
+        149
+      ],
+      "nspid": [
+        37270,
+        191
+      ],
+      "comm": "link",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/pkg/tool/linux_amd64/link",
+        "-o",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build4069907441/b001/app.test",
+        "-importcfg",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build4069907441/b001/importcfg.link",
+        "-s",
+        "-w",
+        "-buildmode=exe",
+        "-buildid=C_QBDarHBTSbSUn-amVh/LENyyJdM5nABHizEsWU6/c5nsR7HAuvSP2gOmkUSY/C_QBDarHBTSbSUn-amVh",
+        "-X",
+        "testing.testBinary=1",
+        "-extld=gcc",
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/build/48/48843db90e287ea26597d810dc534a12ab81a09888cd9def5dc07c5538e037ad-d"
+      ]
+    },
+    {
+      "pid": 37281,
+      "ppid": 37223,
+      "pgrp": 37223,
+      "local_pgrp": 149,
+      "nspgid": [
+        37223,
+        149
+      ],
+      "nspid": [
+        37281,
+        202
+      ],
+      "comm": "app.test",
+      "argv": [
+        "/home/hatch/workspace/projects/LevNote/.localtools/linux-cache/tmp/go-build4069907441/b001/app.test",
+        "-test.paniconexit0",
+        "-test.v=test2json",
+        "-test.parallel=1",
+        "-test.count=1",
+        "-test.timeout=5m0s",
+        "-test.shuffle=off",
+        "-test.run=^(TestRenameLocalBindingPreservesShadowCommentStringAndSelector|TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit|TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes|TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget|TestRenameSameNameNoOpPreservesRedoAndNoApplyAction|TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure|TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer|TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle|TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement|TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape|TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner|TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp|TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic|TestRenameActualServiceTextBudgetRetainsNoPrefix|TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode|TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce|TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner|TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA|TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units|TestRenameName513BytePasteIsAtomicAndRetainsSamePreview|TestRenameInputErrorCannotPreserveNameTargetABA|TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA|TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix|TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal|TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess|TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame|TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher|TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch|TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape|TestRenameSavedConfirmAfterRealSaveAsNeverApplies|TestRenameHostFailuresKeepNoUsablePrefix|TestRenameTerminalOnChangeReplacementStateSurvives|TestLanguageHostSingleSlotCoalescesLatestIntent|TestLanguageHostOldPublicationCannotOverwriteLatest|TestLanguageHostUiOwnershipAndNoInlineFallback|TestLanguageHostOwnerABAMatrix|TestLanguageHostPendingChangedTargetIsExplicitStale|TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin|TestLanguageHostNativeInputAndForeignGroupsRemainOwned|TestLanguageHostRefusedCloseAndPersistenceStayRefused|TestLanguageHostCancellationAndFailureShape|TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent|TestLanguageHostAdmissionBudgetRefusalsRetainFullState|TestCommandPaletteKeyboardFilterExecuteAndEscape|TestCommandPaletteFilterSelectionAndReset|TestCommandPaletteArrowPointerAndLiveAvailability|TestCommandPaletteQueryAndSourceComposition|TestCommandPaletteStaleActionAndModalLifecycle|TestCommandPaletteWelcomeAndDocumentNavigation|TestCommandPaletteRichDraftGrowthAndReentrantOpening|TestCommandPaletteLayoutAndCapture|TestWorkbenchThemeRestoreAndPersist|TestWorkbenchThemeSelectionPersists|TestWorkbenchThemeReadableColors|TestSyntaxPalettesMeetContrastAndFollowTheme)$"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "scope": "STATIC_MATERIAL_REVIEW_ONLY_NOT_HOST_EXECUTION_OR_PREFLIGHT_PASS",
+  "all_match": true,
+  "syntax_parsed_without_execution": [
+    "boundary-probe.py",
+    "common.py",
+    "drop-exec.py",
+    "host-supervisor.py",
+    "ledger-worker.py",
+    "prepare-copy.py",
+    "reference/r53-limited-judge.py",
+    "reference/s434-revision-01/audit-jsonl.py",
+    "reference/s436-runner-fix/s437-supervisor-source.py",
+    "reference/s436-runner-fix/s460-supervisor-bound.py",
+    "seal-materials.py",
+    "slot-probe.py"
+  ],
+  "partition": {
+    "original": 17414,
+    "copy_project": 17401,
+    "root_guard_provenance": 13,
+    "exact_existing_pins": true
+  },
+  "source_directories_checked": 1838,
+  "previous_revision_files_preserved": 60,
+  "preexisting_freeze08_files_preserved": 363,
+  "pin_stability_atime_excluded": true,
+  "pin_settling_full_measurements": 5,
+  "pin_settling_consecutive_matches": 2,
+  "pin_instability_backoff_seconds": 0.05,
+  "pin_unconditional_sleep_seconds": 0,
+  "non_pin_common_ast_changes_scoped_to_xattr_policy": true,
+  "pin_settling_pending_x148x": true,
+  "incident04_correction_original_included": true,
+  "s463e_registered_only_base_void": true,
+  "third_consumed_base_preserved_by_incident_and_manifest": true,
+  "third_base_manifest_entries": 8,
+  "third_base_manifest_sha256": "9e1d2a0804be7a01135b3fcc330fea3b963e449c5b9b7875ad1eba0759cce313",
+  "basis_originals_verified": 13,
+  "q2_void_bases": 2,
+  "q2_incident_records_verified": 5,
+  "q2_void_manifest_sha256": "e17bb9b8655dd005d312544b135532f1e1057242e5fd4e9e5b9cb0eea81a02d2",
+  "q2_void_manifest_entries": 16031,
+  "q2_manifest_partial_final_entry_preserved": true,
+  "old_payload_directories_reconstructed": false,
+  "older_domain_entries_preserved": 1878,
+  "formal_command_argv_preserved": 28,
+  "formal_command_static_input_audits": 28,
+  "app_last": true,
+  "hardening_locations": {
+    "validated_plan": {
+      "file": "prepare-copy.py",
+      "start_line": 14,
+      "end_line": 65
+    },
+    "main": {
+      "file": "prepare-copy.py",
+      "start_line": 67,
+      "end_line": 133
+    },
+    "relative_under": {
+      "file": "common.py",
+      "start_line": 85,
+      "end_line": 98
+    },
+    "absolute_under": {
+      "file": "common.py",
+      "start_line": 100,
+      "end_line": 105
+    },
+    "guard_provenance": {
+      "file": "common.py",
+      "start_line": 107,
+      "end_line": 122
+    },
+    "guard": {
+      "file": "common.py",
+      "start_line": 139,
+      "end_line": 186
+    }
+  },
+  "validated_plan_call_line": 71,
+  "first_mutation_line": 90,
+  "validation_barrier_ast_checked": true,
+  "negative_runtime_cases_executed": false,
+  "runtime_helpers_imported_or_invoked": false,
+  "s437_blocks_verbatim": true,
+  "r53_original_outcome_block_preserved": true,
+  "provenance_approval_status": "PENDING_X148x_PREFLIGHT_RULING",
+  "new_base_created": false,
+  "preparer_executed": false,
+  "probes_executed": false,
+  "formal_commands_run": 0,
+  "go_version_list_test_vet_build_run": false,
+  "xattr_policy_material_files": 57,
+  "xattr_policy_coverage_complete": true,
+  "xattr_added_missing_or_value_change_fails_closed": true,
+  "s463f_base_status_recorded": true,
+  "s463f_base_present_at_static_seal": false,
+  "s463f_base_physical_preservation_verified": false
+}

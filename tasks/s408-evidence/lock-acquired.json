@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-11-29T08:21:47.992573+00:00",
+  "pid": 3,
+  "method": "own fd flock LOCK_EX|LOCK_NB",
+  "identity": {
+    "path": "/tmp/levnote-native-go.slot.lock",
+    "fd": 3,
+    "device": 88,
+    "inode": 1237
+  }
+}

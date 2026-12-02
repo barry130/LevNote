@@ -1,0 +1,71 @@
+{
+  "started": "2026-11-30T12:24:15.350096+00:00",
+  "completed": "2026-11-30T12:24:34.908357+00:00",
+  "groups": [
+    {
+      "group": "frozen-inputs",
+      "checked": 17291,
+      "passed": 17291,
+      "failed": 0
+    },
+    {
+      "group": "preparation-inputs",
+      "checked": 47,
+      "passed": 47,
+      "failed": 0
+    },
+    {
+      "group": "consumed-inputs",
+      "checked": 23,
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "group": "contract-pins",
+      "checked": 39,
+      "passed": 39,
+      "failed": 0
+    },
+    {
+      "group": "artifact-manifest",
+      "checked": 47,
+      "passed": 47,
+      "failed": 0
+    },
+    {
+      "group": "delivery-pins",
+      "checked": 48,
+      "passed": 48,
+      "failed": 0
+    },
+    {
+      "group": "external-tools",
+      "checked": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "group": "finalization-record",
+      "checked": 41,
+      "passed": 41,
+      "failed": 0
+    }
+  ],
+  "checks": 17539,
+  "errors": [],
+  "fields": [
+    "bytes",
+    "sha256",
+    "device",
+    "inode",
+    "mode",
+    "nlink",
+    "mtime_ns",
+    "ctime_ns"
+  ],
+  "directory_count": 1838,
+  "directory_match": true,
+  "file_set_match": true,
+  "match": true,
+  "no_go_invocation": true
+}

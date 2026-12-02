@@ -1,0 +1,6 @@
+{
+  "time": "2026-11-29T06:12:51.131595+00:00",
+  "processes": [],
+  "errors": [],
+  "scope": "Post-stop observation only; prelaunch input guard stopped before intended initial proc scan. No Go child launched by this runner."
+}

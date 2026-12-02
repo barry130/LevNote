@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-29T06:05:18.099660+00:00",
+  "runner_host_pid": 37000,
+  "child_a_local": 7,
+  "child_a_host_group": 37005,
+  "child_b_local": 8,
+  "child_b_host_group": 37006,
+  "groups_distinct": true,
+  "go_invoked": false
+}

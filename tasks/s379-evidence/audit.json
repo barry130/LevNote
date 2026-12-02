@@ -1,0 +1,403 @@
+{
+  "identities": {
+    "total": 85,
+    "top_level": 12,
+    "children": 73,
+    "pass": 85,
+    "fail": 0,
+    "skip": 0,
+    "new": [
+      "TestA15S1InventoryDriftNegativeControls/implicit-extra-enum",
+      "TestA15S1InventoryDriftNegativeControls/dynamic-workbench-label"
+    ],
+    "terminals": [
+      {
+        "name": "TestA15S1CatalogExactResources",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.diagnostics",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.diagnostics",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.symbols",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.symbols",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.definition",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.definition",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.references",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.references",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.info",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.info",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.completion",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.completion",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.operation.rename",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.operation.rename",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.title",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.title",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.scope",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.scope",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.empty",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.empty",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.shown",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.shown",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.confirm",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.confirm",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.cancel",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.cancel",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/zh-CN__source.completion.row_label",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogExactResources/en__source.completion.row_label",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1FallbackDisclosure",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1FallbackDisclosure/missing-selected",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1FallbackDisclosure/missing-default",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1FallbackDisclosure/bad-template",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1FallbackDisclosure/unsupported-and-missing",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogInvalidNegativeControls",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogInvalidNegativeControls/missing",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogInvalidNegativeControls/duplicate",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogInvalidNegativeControls/placeholder-shape",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogInvalidNegativeControls/empty",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1CatalogInvalidNegativeControls/invalid-utf8",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryMatchesSource",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryMatchesSource/operations",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryMatchesSource/completion",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryClassification",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryClassification/planned-unwired",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryClassification/raw-param",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryClassification/technical-id",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/missing-source",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/changed-literal",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/new-ui-literal",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/extra-enum",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/unclassified-label",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/missing-key",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/implicit-extra-enum",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1InventoryDriftNegativeControls/dynamic-workbench-label",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageSnapshotsArgs",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/default",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/zh-CN",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/zh-alias",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/en",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/en-US",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/unsupported",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1LocaleResolution/malformed",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NamedInterpolation",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NamedInterpolation/counts",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NamedInterpolation/reordered",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NamedInterpolation/opaque",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NamedInterpolation/unicode",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NamedInterpolation/extreme-integers",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections/unknown-key",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections/missing-arg",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections/extra-arg",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections/duplicate-arg",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections/wrong-kind",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1MessageRejections/invalid-utf8",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1BudgetBoundaries",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1BudgetBoundaries/locale",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1BudgetBoundaries/key",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1BudgetBoundaries/arg-count",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1BudgetBoundaries/arg-text",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1BudgetBoundaries/result",
+        "status": "PASS"
+      },
+      {
+        "name": "TestA15S1NoAmbientState",
+        "status": "PASS"
+      }
+    ]
+  },
+  "other_seven_unchanged_from_s371": [
+    {
+      "path": "native/core/i18n/message.go",
+      "bytes": 5429,
+      "sha256": "9f877f0452e7926b9e3cb4c267456f68926879a7b03a1a4e2479b31d60df8671"
+    },
+    {
+      "path": "native/core/i18n/catalog.go",
+      "bytes": 8183,
+      "sha256": "588e4002c341f0e5ffbbe50e6f5888777212c38fc31c396d3ebf38561f97b568"
+    },
+    {
+      "path": "native/core/i18n/resources_zh_cn.go",
+      "bytes": 1523,
+      "sha256": "134e554ee4345487813fd37dd0c729a56962a6262bfc8d6e4ea3514d38800866"
+    },
+    {
+      "path": "native/core/i18n/resources_en.go",
+      "bytes": 970,
+      "sha256": "d550189d32810bd92567ab28994d2c15a9ea7def2a0684f501f1c7617f816f9f"
+    },
+    {
+      "path": "native/core/i18n/message_test.go",
+      "bytes": 12896,
+      "sha256": "5c0714a1d90a1281c3eb7a986e126bdccd07f0a937b053f5b867b0c071221dd0"
+    },
+    {
+      "path": "native/core/i18n/catalog_test.go",
+      "bytes": 6100,
+      "sha256": "57f9292b4c2999c9861295d8676f90f8f13a26d5f463922fc013c70ceb811dee"
+    },
+    {
+      "path": "native/core/i18n/testdata/a15s1-strings.json",
+      "bytes": 9125,
+      "sha256": "00adfb5fc694679a003294a1601631fce488bd23b1dff8f52644e90c7281dc6f"
+    }
+  ],
+  "inventory_test": {
+    "bytes": 16859,
+    "sha256": "6abf4e83490554032df0799c2d2249fcde5d6ea7a89de157bbd7bcc0e975d68c",
+    "utf8": true,
+    "bom": false,
+    "eol": "LF",
+    "trailing_lf": true,
+    "nlink": 1
+  },
+  "input_pins_equal": true
+}

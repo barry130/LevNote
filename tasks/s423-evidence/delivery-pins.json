@@ -1,0 +1,40 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "frozen_manifest": {
+    "path": "tasks/s423-evidence/frozen-inputs.json",
+    "bytes": 531261,
+    "sha256": "41bce6d8a9b659d2f1b6b4f2a35cac281d9f4ea11eef6f1c17ea1ba68270bd17",
+    "inode": 1490071,
+    "mode": 33200,
+    "mtime_ns": 1795952840023782958,
+    "ctime_ns": 1795952840023782958
+  },
+  "machine_plan": {
+    "path": "tasks/s423-evidence/execution-plan-frozen.json",
+    "bytes": 141804,
+    "sha256": "36b73972511d6fe116af1c28af78ec5c5e819299e0068bf072dc06b7873a547f",
+    "inode": 1490076,
+    "mode": 33200,
+    "mtime_ns": 1795952845718827440,
+    "ctime_ns": 1795952845718827440
+  },
+  "readable_plan": {
+    "path": "tasks/s423-evidence/execution-plan.md",
+    "bytes": 42390,
+    "sha256": "1b3ab577687a9fe92a539b241a42e4dd58dfbc8931c07d2caec7c7a6193c40c9",
+    "inode": 1490077,
+    "mode": 33200,
+    "mtime_ns": 1795953151259518362,
+    "ctime_ns": 1795953151259518362
+  },
+  "source_delta": {
+    "path": "tasks/s423-evidence/generation-delta.json",
+    "bytes": 2633,
+    "sha256": "53a48899010f4767985d4caf419839214d55cd61a7402769a182fb47b13060d6",
+    "inode": 1490072,
+    "mode": 33200,
+    "mtime_ns": 1795952840026018152,
+    "ctime_ns": 1795952840026101457
+  },
+  "policy": "Bind these exact pins, Control S424 assignment, X134 Freeze-05 preflight, own-fd lock/contender and startup full guards before any run."
+}

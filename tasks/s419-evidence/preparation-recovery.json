@@ -1,0 +1,46 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "time": "2026-11-29T10:26:18.964522+00:00",
+  "first_attempt": {
+    "command": [
+      "python3",
+      "tasks/s419-evidence/prepare-only.py"
+    ],
+    "exit_code": 1,
+    "stopped_at": "strict read-before/after stat assertion while pinning the newly written execution-plan.md",
+    "before_after_stat_values": "Not returned by original assertion; cause not determined.",
+    "stdout": "preparation-attempt-01/prepare.stdout.raw",
+    "stderr": "preparation-attempt-01/prepare.stderr.raw",
+    "reconstructed_from": "Exact traceback and empty stdout returned by the execution tool; original compiler preserved."
+  },
+  "completed_stages_preserved": [
+    "frozen-inputs.json",
+    "generation-delta.json",
+    "freeze-readback-01.json",
+    "freeze-readback-02.json",
+    "execution-plan-frozen.json",
+    "consumed-inputs.json"
+  ],
+  "original_unsealed_md": {
+    "path": "tasks/s419-evidence/execution-plan.md",
+    "bytes": 42013,
+    "sha256": "45f650468a434c2cdfe22d81186df28fc09d495fda2bbb6a6ee1e8b5b9c647f6",
+    "inode": 1488794,
+    "mode": 33200,
+    "mtime_ns": 1795947877745667972,
+    "ctime_ns": 1795947877745850636
+  },
+  "corrected_unsealed_md": {
+    "path": "tasks/s419-evidence/execution-plan.md",
+    "bytes": 42083,
+    "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac",
+    "inode": 1488794,
+    "mode": 33200,
+    "mtime_ns": 1795947978863080712,
+    "ctime_ns": 1795947978863080712
+  },
+  "correction": "Only unsealed S419 prose corrected: inherited command tail actually had no S402 label and was already byte-equal to Freeze-03. Source freeze, machine plan and readbacks unchanged.",
+  "recovery": "Fresh targeted readback confirmed stable file. Resume only the remaining new sealing/report writes; no completed stage replay, no historical evidence rewrite.",
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

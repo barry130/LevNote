@@ -1,0 +1,8 @@
+{
+  "time": "2026-11-29T06:16:19.815414+00:00",
+  "runner_local_pid": 2,
+  "runner_host_pid": 44085,
+  "fd": 9,
+  "competing_lock_exit": 1,
+  "initial_proc": []
+}

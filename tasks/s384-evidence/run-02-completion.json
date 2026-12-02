@@ -1,0 +1,17 @@
+{
+  "stage": "run-02",
+  "time": "2026-11-29T06:18:09.607833+00:00",
+  "exit": 1,
+  "seconds": 5.455279361000066,
+  "runs": [
+    "TestA15TabfixForeignInputsBlockTraversal"
+  ],
+  "terminals": [
+    {
+      "test": "TestA15TabfixForeignInputsBlockTraversal",
+      "action": "fail"
+    }
+  ],
+  "post_proc": [],
+  "inputs_unchanged": true
+}

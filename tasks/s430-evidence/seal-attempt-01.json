@@ -1,0 +1,12 @@
+{
+  "kind": "NON_GO_MATERIAL_SEAL_ASSERTION",
+  "exit_code": 1,
+  "error": "AssertionError at diff byte-count report check",
+  "actual_bytes": 64358,
+  "report_display_before": "64,358",
+  "failed_predicate": "str(actual_bytes) in report",
+  "diff_roundtrip_had_completed": true,
+  "go_executed": false,
+  "product_changed_to_fix": false,
+  "correction": "Report number display changed to 64358; source and diff unchanged"
+}

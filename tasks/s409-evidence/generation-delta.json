@@ -1,0 +1,50 @@
+{
+  "generation": "S409-A15-Tab-Freeze-03",
+  "source_generation": "S406-A15-Tab-Freeze-02",
+  "source_manifest_pin": {
+    "path": "tasks/s406-evidence/frozen-inputs.json",
+    "bytes": 530096,
+    "sha256": "9e0b50cfa06b9bd47ee35171650a37d571a1741008c083254301d9ebbd8ae4f0",
+    "inode": 1485975,
+    "mode": 33200,
+    "mtime_ns": 1795939250345650486,
+    "ctime_ns": 1795939250345650486
+  },
+  "source_plan_pin": {
+    "path": "tasks/s406-evidence/execution-plan-frozen.json",
+    "bytes": 135340,
+    "sha256": "f2324f2700a26f9a3d99c728c4bc89b139ea45d5738e44b5300eb4fd4995e69c",
+    "inode": 1485976,
+    "mode": 33200,
+    "mtime_ns": 1795939250349650486,
+    "ctime_ns": 1795939250349650486
+  },
+  "changed_frozen_file_count": 1,
+  "changed_file": {
+    "before": {
+      "path": "native/formats/markdown/image.go",
+      "bytes": 31129,
+      "sha256": "92becf4c68d8b5c335f8bdb4230ccc6269ca6edaaeadc5a11bbcbb9868c84efd",
+      "inode": 1483659,
+      "mode": 33188,
+      "mtime_ns": 1795936478366721334,
+      "ctime_ns": 1795936478366721334
+    },
+    "after": {
+      "path": "native/formats/markdown/image.go",
+      "bytes": 31147,
+      "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c",
+      "inode": 1483659,
+      "mode": 33188,
+      "mtime_ns": 1795940468138619361,
+      "ctime_ns": 1795940468138619361
+    }
+  },
+  "unchanged_file_count": 1539,
+  "unchanged_file_rows_byte_equal": true,
+  "unchanged_directory_member_sets": 137,
+  "added_frozen_paths": [],
+  "removed_frozen_paths": [],
+  "frozen_bytes": 119092942,
+  "historic_caller_pin_policy": "S401 caller-pins-check.json is retained unchanged as historical evidence. New startup checks use S409 caller-pins-check.json, whose image.go expectation alone is updated to S408."
+}

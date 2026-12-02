@@ -1,0 +1,25 @@
+{
+  "time": "2026-11-29T06:18:04.143029+00:00",
+  "argv": [
+    "bash",
+    "/home/hatch/workspace/projects/LevNote/tasks/s384-evidence/tree/.localtools/native-go.sh",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-parallel",
+    "1",
+    "-count=1",
+    "-timeout=180s",
+    "-shuffle=off",
+    "-run",
+    "^TestA15TabfixForeignInputsBlockTraversal$",
+    "./app/"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote/tasks/s384-evidence/tree",
+  "expected": [
+    "TestA15TabfixForeignInputsBlockTraversal"
+  ],
+  "snapshot_dir": "/home/hatch/workspace/projects/LevNote/tasks/s384-evidence/run-02-snapshots",
+  "pre_proc": []
+}

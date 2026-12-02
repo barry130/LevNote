@@ -1,0 +1,1777 @@
+{
+  "time": "2026-11-29T06:23:29.059843+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeExactTokenAdmission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeIssuePageAndCellAttribution",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeParseAndEditFailuresAreAtomic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapePositionAndCreationRemainRefused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeSVGOutputBudgetAtomicity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeSVGStructureGeometryAndSafety",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeSelectorAndTransformDisclosure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeSharedGeometryFixedVertices",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeTargetPatchesPreserveSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestA11ComplexShapeUneditedExactRoundTrip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestAddShapeAndConnector",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerDuplicateAndBudgetPaths",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerNamespaceAndRootSiblingRules",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerNamespaceAndRootSiblingRules/namespaced_id",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerNamespaceAndRootSiblingRules/non-whitespace_text_between_cells_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerNamespaceAndRootSiblingRules/preceding_text_is_visible_but_does_not_replace_first_mxCell_rule",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/NBSP_between_cells_disqualifies_without_changing_issue_emission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/NBSP_inside_first_disqualifies_without_changing_issue_emission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/attribute_order_quotes_whitespace_comments_and_explicit_close",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/child_inside_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/em_space_between_cells_disqualifies_without_changing_issue_emission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/em_space_inside_second_disqualifies_without_changing_issue_emission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/extra_empty_attribute_leaves_both_warnings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/first_parent_leaves_both_warnings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/inherited_element_namespace_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/missing_second_leaves_first_warning",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/non-whitespace_text_inside_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/non-whitespace_text_inside_second_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/preceding_unrelated_sibling_remains_visible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/processing_instruction_between_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/processing_instruction_inside_first_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/processing_instruction_inside_second_disqualifies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/reversed_pair_keeps_warnings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/self-closing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/sibling_between_pair_preserves_ordered_warnings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/third_nonvertex_cell_keeps_warning",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/unrelated_sibling_after_pair_remains_visible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/valid_cells_follow_pair",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPairRecognition/wrong_second_identity_leaves_both_warnings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerPreservesEditOffsetsAndSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCanonicalContainerWarningRemovalClearsBackingTail",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117AvoidsRawIDsAcrossOnlySelectedDiagram",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117PreservesValidEdgeGeometryAndWaypoints",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsCopiedPorts",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsCopiedPorts/duplicate-style-keys",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsCopiedPorts/empty-attribute",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsCopiedPorts/source-attribute-double-quote",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsCopiedPorts/style-without-value",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsCopiedPorts/target-attribute-single-quote",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsEmptyRoot",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/cell-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/duplicate-geometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/geometry-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/invalid-waypoint",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/missing-geometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/unknown-array-role",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/unknown-cell-child",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/unknown-geometry-child",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/unknown-geometry-role",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/unknown-point-child",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117RejectsInvalidInternalEdgeSubtrees/waypoint-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsCorrection20261117StandaloneModel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsEmitsVerticesInSelectionOrderThenInternalEdges",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/duplicate",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/edge",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/nan",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/overflow",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/page-missing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/port-style",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsFailureLeavesSourceOriginalAndClean/unknown",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsHonorsExactByteBudgetBeforeCommit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCloneCellsPreservesOriginalSpansAndRewiresInternalEdge",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestCompressedPageRendersReadOnlyAndRoundTrips",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDeleteCellPreservesUnrelatedSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDeleteCellRefusesSurvivingDuplicatePortReference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDeleteCellRemovesIncidentEdgesOnce",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDeleteCellsFailureLeavesWholeDocumentUntouched",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDeleteCellsRefusesSurvivingPortReference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDeleteCellsRemovesSelectionAndIncidentEdgesAtomically",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestDrawioSourceRetentionBenchmarkFixture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestEmptyRootStaysReadableAndExact",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits/byte_limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits/depth_limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits/doctype",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits/duplicate_cell_id",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits/element_limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestHostileInputsAndLimits/unknown_entity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestMxFileIssuesUseDocumentScopeWithoutRelabelingPageIssues",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/adjacent-expanded",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/adjacent-mixed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/adjacent-self-closing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/offset-expanded",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/offset-self-closing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/source-expanded",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/source-self-closing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/target-expanded",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestParseGeometryPointClosuresPreserveModelAndBytes/target-self-closing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds/bottom",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds/center-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds/center-y",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds/left",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds/right",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPlanAlignmentSixDirectionsUsesSelectionBounds/top",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_0_b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_0_b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_1_b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_1_b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a__b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a__b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_a_b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_a_b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_b_b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_b_b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_b_missing_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_b_missing_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_missing_b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/a_missing_b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/missing_a_b_clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsBadTargetInEveryRequestSlotIsAtomic/missing_a_b_dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsCandidateLimitsFailWithoutChangingDocument",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsCandidateLimitsFailWithoutChangingDocument/bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsCandidateLimitsFailWithoutChangingDocument/reparse-attributes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsDuplicateRawAttributesStayParserErrors",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsNoOpPreservesLexemesOmissionsAndDirtyState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsNoOpPreservesLexemesOmissionsAndDirtyState/clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsNoOpPreservesLexemesOmissionsAndDirtyState/dirty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsPreserveUnknownXMLAndCompressedOtherPages",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/alternate-bounds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/bad-relative",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/bad-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/bad-y",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/child-layout",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/child-vertex",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/collapsed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/duplicate-geometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/duplicate-shape-style",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/edge-and-vertex",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/edge-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/empty-height",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/empty-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/extent-overflow",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/flip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/geometry-transform-attribute",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/hidden-duplicate-id",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/id-local-collision",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/image",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/infinite-y",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/inherited-model-namespace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/invalid-rotation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/layer-content",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/layer-instruction",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/missing-geometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/missing-root-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/missing-width",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-geometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-id",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-parent",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-role",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-root",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-width",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/namespaced-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/nan-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/negative-height",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/noncanonical-layer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/noncanonical-root",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/offset-point",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/overflow-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/relative",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/rotation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/stencil",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/style-local-collision",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/swimlane",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/unknown-geometry-child",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/unknown-shape",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/wrapped-child",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/wrapped-geometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/wrong-role",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/x-local-collision",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/x-namespace-declaration",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/y-local-collision",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectAmbiguousAndTransformedSource/zero-width",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsRejectNonFiniteDestinationsAndSelectionOverflow",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsUsePrivateSourceAndPreserveOwnership",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestPositionsValidateArgumentsWithoutMutation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestRawGraphModelRoot",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGEscapingChunksPreserveEncodingXMLSemantics",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGEscapingChunksPreserveEncodingXMLSemantics/invalid-and-controls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGEscapingChunksPreserveEncodingXMLSemantics/valid-boundaries",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGEscapingProductionChunkBoundary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGIsSelfContainedAndEscaped",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGNewlineExpansionHonorsCapWithoutPartialOutput",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGOutputLimitContract",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGOutputLimitNormalization",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGSelectedPageAndPageLookupPrecedence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGSuccessMatchesPreChangeOracle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSVGWarningFreeSuccessPreservesNonNilIssues",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionExportedViewsAreIsolated",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionExportedViewsAreIsolated/caller_input",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionExportedViewsAreIsolated/document_source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionExportedViewsAreIsolated/original_bytes_result",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionExportedViewsAreIsolated/serialize_result",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionFailedReparseIsAtomic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionFixtureIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionInputCapBeforeClone",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionMultipleEditsPreserveCompressedPage",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestSourceRetentionPrivateOwnership",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestTextAndGeometryMutationsPreserveUnknownXML",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestUncompressedParseModelAndExactRoundTrip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/drawio",
+      "test": "TestUpdatePositionsChangesOnlyRequestedAxes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 219
+  },
+  "top": 67,
+  "nested": 152,
+  "expectedCount": 67,
+  "expectedKind": "top",
+  "actualFull": 219,
+  "actualTop": 67,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:23:28.051660498+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/drawio",
+      "Elapsed": 0.501
+    }
+  ]
+}

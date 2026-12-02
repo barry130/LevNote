@@ -1,0 +1,90 @@
+[
+  {
+    "path": "native/app/search_navigation.go",
+    "bytes": 15187,
+    "sha256": "aafde7c2f97b7feffc3401031a80fe977f53ef518ca5b07685af1163823dd676",
+    "inode": 29983,
+    "mode": 33188,
+    "mtime_ns": 1795931221895513184,
+    "ctime_ns": 1795931221895513184,
+    "expected": "aafde7c2f97b7feffc3401031a80fe977f53ef518ca5b07685af1163823dd676",
+    "match": true
+  },
+  {
+    "path": "native/app/search_navigation_test.go",
+    "bytes": 28370,
+    "sha256": "db472e7d96783e1ad79218049a27fd4cf29cf4b0e35334076e8510b5ca4c14fb",
+    "inode": 29895,
+    "mode": 33188,
+    "mtime_ns": 1795931298947514989,
+    "ctime_ns": 1795931298947514989,
+    "expected": "db472e7d96783e1ad79218049a27fd4cf29cf4b0e35334076e8510b5ca4c14fb",
+    "match": true
+  },
+  {
+    "path": "native/app/find_keyboard_test.go",
+    "bytes": 29118,
+    "sha256": "cb21ca876a46d6cf98e6d9d1a8d9bab2148243c2a1508f49c475814dca6c1281",
+    "inode": 29966,
+    "mode": 33188,
+    "mtime_ns": 1795931263151514150,
+    "ctime_ns": 1795931263151514150,
+    "expected": "cb21ca876a46d6cf98e6d9d1a8d9bab2148243c2a1508f49c475814dca6c1281",
+    "match": true
+  },
+  {
+    "path": "native/app/find_keyboard_lifecycle_test.go",
+    "bytes": 23854,
+    "sha256": "81f47540b6220dd2ddab583861df7faccd8fdbca1b17afc6e8380858fbf867c6",
+    "inode": 29904,
+    "mode": 33188,
+    "mtime_ns": 1795930680882500511,
+    "ctime_ns": 1795930680882500511,
+    "expected": "81f47540b6220dd2ddab583861df7faccd8fdbca1b17afc6e8380858fbf867c6",
+    "match": true
+  },
+  {
+    "path": "native/app/command_palette.go",
+    "bytes": 17092,
+    "sha256": "e2e951758b4e455f38cb85efed479074b20edfdd9d84307287dfa8f2d99ec890",
+    "inode": 30002,
+    "mode": 33188,
+    "mtime_ns": 1795931231922513419,
+    "ctime_ns": 1795931231922513419,
+    "expected": "e2e951758b4e455f38cb85efed479074b20edfdd9d84307287dfa8f2d99ec890",
+    "match": true
+  },
+  {
+    "path": "native/app/workbench_chrome.go",
+    "bytes": 8521,
+    "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+    "inode": 29918,
+    "mode": 33188,
+    "mtime_ns": 1795930143346487919,
+    "ctime_ns": 1795930143347487919,
+    "expected": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+    "match": true
+  },
+  {
+    "path": "native/modules/graphview/scene_preview.go",
+    "bytes": 11844,
+    "sha256": "f8bfc10256db769fe13f7fee86f06fb416353805dbc5e4829bd925139e15f205",
+    "inode": 31150,
+    "mode": 33188,
+    "mtime_ns": 1795931270831514330,
+    "ctime_ns": 1795931270831514330,
+    "expected": "f8bfc10256db769fe13f7fee86f06fb416353805dbc5e4829bd925139e15f205",
+    "match": true
+  },
+  {
+    "path": "native/modules/graphview/scene_find_focus_test.go",
+    "bytes": 12084,
+    "sha256": "57bcbbae1151f2feb90f88e40685b84353994d576efe71fb9aa69952e1bacc35",
+    "inode": 1470440,
+    "mode": 33200,
+    "mtime_ns": 1795931383462516969,
+    "ctime_ns": 1795931383462516969,
+    "expected": "57bcbbae1151f2feb90f88e40685b84353994d576efe71fb9aa69952e1bacc35",
+    "match": true
+  }
+]

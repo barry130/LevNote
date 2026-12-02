@@ -1,0 +1,64 @@
+{
+  "time": "2026-11-29T06:36:00.286896+00:00",
+  "expected": {
+    "native/formats/drawio/parse.go": {
+      "bytes": 44524,
+      "sha256": "470fdb8694ad513a8e45c21a5604bfce545e45b0e636ca197edf664a430b0d6c"
+    },
+    "native/formats/drawio/svg.go": {
+      "bytes": 16106,
+      "sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c"
+    },
+    "native/modules/graphview/draw.go": {
+      "bytes": 12366,
+      "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f"
+    },
+    "native/formats/drawio/complex_shapes_test.go": {
+      "bytes": 24539,
+      "sha256": "3028b48f6cdba4fcb09e3880ebfc0e1b61112307618bb0ae4f9d21d7776ae06e"
+    },
+    "native/modules/graphview/drawio_shapes_test.go": {
+      "bytes": 12626,
+      "sha256": "4fbe2fed5a61fd659abd003e091cbfdc3d197b309ad403d96b477afc104ce4da"
+    }
+  },
+  "actual": {
+    "native/formats/drawio/parse.go": {
+      "bytes": 44524,
+      "sha256": "470fdb8694ad513a8e45c21a5604bfce545e45b0e636ca197edf664a430b0d6c",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "native/formats/drawio/svg.go": {
+      "bytes": 16106,
+      "sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "native/modules/graphview/draw.go": {
+      "bytes": 12366,
+      "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f",
+      "mode": 33188,
+      "nlink": 1,
+      "symlink": false
+    },
+    "native/formats/drawio/complex_shapes_test.go": {
+      "bytes": 24539,
+      "sha256": "3028b48f6cdba4fcb09e3880ebfc0e1b61112307618bb0ae4f9d21d7776ae06e",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "native/modules/graphview/drawio_shapes_test.go": {
+      "bytes": 12626,
+      "sha256": "4fbe2fed5a61fd659abd003e091cbfdc3d197b309ad403d96b477afc104ce4da",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    }
+  },
+  "allFiveMatch": true,
+  "differences": []
+}

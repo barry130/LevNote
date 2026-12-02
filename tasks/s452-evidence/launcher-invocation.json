@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s445-launch-test.py",
+    "--run-dir",
+    "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01",
+    "--preflight-pins-sha256",
+    "19476e173968439a12771db65c284f70cb3cd8d94698a0bfe6836ef8589a902a",
+    "--authorization-receipt",
+    "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/s452-test-authorization.json",
+    "--authorization-sha256",
+    "299c89e961c9553303dfe25d49a0adf1099d9d723f705febe5b44a5543feac5b"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "started": "2026-11-30T12:24:49.372192+00:00",
+  "expected_content_gate": {
+    "X148o": false,
+    "PREFLIGHT_PASS": true,
+    "S445-A9-Base-Freeze-05": false
+  }
+}

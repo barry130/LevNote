@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-29T08:19:08.429427+00:00",
+  "label": "post-stop-independent-readback-outside-lock",
+  "files_checked": 1540,
+  "directories_checked": 137,
+  "drift": [],
+  "membership_drift": [],
+  "ok": true,
+  "elapsed_seconds": 0.34708742200018605,
+  "slot_held": false,
+  "not_a_runtime_guard": true
+}

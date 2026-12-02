@@ -1,0 +1,33 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "time": "2026-11-29T10:26:22.232729+00:00",
+  "stages_deep_equal_to_freeze03": true,
+  "stage_contract_sha256": "79703aa268150175a995d153ff576aa7d5fc4c6a71e2b515afd53cbfb1de60e0",
+  "actual_source_root_sets_match": true,
+  "regression_source_files_checked": 33,
+  "regression_source_hashes_unchanged": true,
+  "stage_root_counts": [
+    22,
+    55,
+    166
+  ],
+  "stage_full_depth_counts": [
+    22,
+    168,
+    525
+  ],
+  "allowed_skips": [
+    [],
+    [],
+    [
+      "levnote.local/native/ui/editor::TestRenderAcceptance"
+    ]
+  ],
+  "S374_excluded_count": 9,
+  "S374_intersections_empty": true,
+  "owner_fd_and_independent_contender_protocol_unchanged": true,
+  "proc_protocol_unchanged": true,
+  "command_markdown_only_change": "Ordered test commands tail exactly byte-equal to Freeze-03; S420 binding is only in the new preamble and machine plan.",
+  "source_contract_sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6",
+  "descendant_basis": "Inherited EXPECTED identities, never old results; all participating test source bytes and root sets match."
+}

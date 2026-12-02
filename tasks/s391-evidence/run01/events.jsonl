@@ -1,0 +1,15 @@
+{"time": "2026-11-29T06:36:57.036341+00:00", "event": "pin-check-pass", "count": 8, "product_input_count": 1399}
+{"time": "2026-11-29T06:36:57.040143+00:00", "event": "proc-scan", "phase": "01-app-pre", "conflicts": []}
+{"time": "2026-11-29T06:37:02.697040+00:00", "event": "proc-scan", "phase": "01-app-post", "conflicts": []}
+{"time": "2026-11-29T06:37:02.974684+00:00", "event": "proc-scan", "phase": "02-cmd-pre", "conflicts": []}
+{"time": "2026-11-29T06:37:07.505117+00:00", "event": "proc-scan", "phase": "02-cmd-post", "conflicts": []}
+{"time": "2026-11-29T06:37:07.896492+00:00", "event": "proc-scan", "phase": "03-core-pre", "conflicts": []}
+{"time": "2026-11-29T06:37:08.667951+00:00", "event": "proc-scan", "phase": "03-core-post", "conflicts": []}
+{"time": "2026-11-29T06:37:08.946312+00:00", "event": "proc-scan", "phase": "04-formats-pre", "conflicts": []}
+{"time": "2026-11-29T06:37:09.571261+00:00", "event": "proc-scan", "phase": "04-formats-post", "conflicts": []}
+{"time": "2026-11-29T06:37:09.855090+00:00", "event": "proc-scan", "phase": "05-modules-pre", "conflicts": []}
+{"time": "2026-11-29T06:37:10.660268+00:00", "event": "proc-scan", "phase": "05-modules-post", "conflicts": []}
+{"time": "2026-11-29T06:37:10.943318+00:00", "event": "proc-scan", "phase": "06-ui-pre", "conflicts": []}
+{"time": "2026-11-29T06:37:11.666219+00:00", "event": "proc-scan", "phase": "06-ui-post", "conflicts": []}
+{"time": "2026-11-29T06:37:12.223858+00:00", "event": "proc-scan", "phase": "stage-final-before-unlock", "conflicts": []}
+{"time": "2026-11-29T06:37:12.224399+00:00", "event": "stage-ended", "problem": null, "completed_roots": 6}

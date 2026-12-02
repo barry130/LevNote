@@ -1,0 +1,19 @@
+{
+  "material_revision": "S463o-final-01",
+  "report_path": "tasks/s463ob-result.md",
+  "report_readback_exact": true,
+  "report_bytes": 19042,
+  "report_sha256": "82425ab64ed2c3ac6685779d4785693d3d4b66c742a97e0872546646c47fd8e0",
+  "final_material_file_count": 125,
+  "final_material_pin_mismatches_after_report_write": 0,
+  "independent_final_verification": {
+    "path": "tasks/s463ob-final-verification.json",
+    "bytes": 137541,
+    "sha256": "ddcd73ee9d5d9b9f5584061968da4939e7d7e659db49a7c4e01d736d417227f8"
+  },
+  "formal_test": "0/28",
+  "preparer_executed": false,
+  "probes_executed": false,
+  "formal_commands_run": 0,
+  "goals_modified": false
+}

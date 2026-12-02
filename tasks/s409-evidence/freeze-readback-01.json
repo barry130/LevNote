@@ -1,0 +1,20 @@
+{
+  "generation": "S409-A15-Tab-Freeze-03",
+  "label": "freeze-readback-01",
+  "started_utc": "2026-11-29T08:34:39.980609+00:00",
+  "completed_utc": "2026-11-29T08:34:42.712649+00:00",
+  "started_monotonic_ns": 333190392160,
+  "completed_monotonic_ns": 335922407410,
+  "duration_seconds": 2.73201525,
+  "gap_from_previous_completion_seconds": null,
+  "files_checked": 1540,
+  "directories_checked": 137,
+  "drift": [],
+  "unreadable": [],
+  "membership_drift": [],
+  "directory_unreadable": [],
+  "zero_drift": true,
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "scope": "Static read-only preparation; neither held-lock nor runtime evidence."
+}

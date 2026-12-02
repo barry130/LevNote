@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-29T06:05:45.187900+00:00",
+  "stages": [
+    {
+      "stage": "01-gap-nine",
+      "counts": {
+        "FAIL": 2,
+        "PASS": 7
+      },
+      "set_equal": true
+    },
+    {
+      "stage": "02-full-twenty-two",
+      "counts": {
+        "PASS": 20,
+        "FAIL": 2
+      },
+      "set_equal": true
+    },
+    {
+      "stage": "03-app-related-t02-color",
+      "counts": {
+        "PASS": 168
+      },
+      "set_equal": true
+    },
+    {
+      "stage": "04-editor-existing",
+      "counts": {
+        "PASS": 524,
+        "SKIP": 1
+      },
+      "set_equal": true
+    }
+  ],
+  "all_stages_completed": true,
+  "all_tests_passed": false,
+  "independent_acceptance": "PENDING",
+  "A15_K12_TAB_001": "OPEN"
+}

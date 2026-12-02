@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "tasks/s382-evidence/run-validation.py",
+    "test"
+  ],
+  "exit": 1,
+  "exitSource": "exec_command completion receipt",
+  "goLaunched": false,
+  "goExit": null,
+  "rawGoStreamsCreated": false,
+  "stop": "INPUT_DRIFT"
+}

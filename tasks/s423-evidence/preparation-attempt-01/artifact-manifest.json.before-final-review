@@ -1,0 +1,173 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "time": "2026-11-29T11:47:25.731931+00:00",
+  "files": [
+    {
+      "path": "tasks/s423-evidence/caller-pins-check.json",
+      "bytes": 2551,
+      "sha256": "eea5350e194cc2ea2e195206431c1e2f585bfba7ee0f316f9ee625f3c35e797e",
+      "inode": 1490066,
+      "mode": 33200,
+      "mtime_ns": 1795952840004224501,
+      "ctime_ns": 1795952840004531761
+    },
+    {
+      "path": "tasks/s423-evidence/consumed-inputs.json",
+      "bytes": 7265,
+      "sha256": "6509ce2693c9ad9458e1718439ed21a0549f8d78277e6ef405537ce7edd8c0fd",
+      "inode": 1490078,
+      "mode": 33200,
+      "mtime_ns": 1795952845721467126,
+      "ctime_ns": 1795952845721486465
+    },
+    {
+      "path": "tasks/s423-evidence/delivery-pins.json",
+      "bytes": 1391,
+      "sha256": "01a66c8c77a14847709abf8a6b68d8a42043b16dfea0dabc712325c4b3d47472",
+      "inode": 1490083,
+      "mode": 33200,
+      "mtime_ns": 1795952845728888428,
+      "ctime_ns": 1795952845728910632
+    },
+    {
+      "path": "tasks/s423-evidence/execution-plan-frozen.json",
+      "bytes": 141804,
+      "sha256": "36b73972511d6fe116af1c28af78ec5c5e819299e0068bf072dc06b7873a547f",
+      "inode": 1490076,
+      "mode": 33200,
+      "mtime_ns": 1795952845718827440,
+      "ctime_ns": 1795952845718827440
+    },
+    {
+      "path": "tasks/s423-evidence/execution-plan.md",
+      "bytes": 42601,
+      "sha256": "686888409ece3685a753e9cac07e7af70cd52c6f510787b18eec9bcb20a263eb",
+      "inode": 1490077,
+      "mode": 33200,
+      "mtime_ns": 1795952845721074478,
+      "ctime_ns": 1795952845721115660
+    },
+    {
+      "path": "tasks/s423-evidence/execution-status.json",
+      "bytes": 187480,
+      "sha256": "836fb22588f871488e61abc792b0bb7ffb590146ff5e94318671ac4c698ad269",
+      "inode": 1490080,
+      "mode": 33200,
+      "mtime_ns": 1795952845725782893,
+      "ctime_ns": 1795952845725782893
+    },
+    {
+      "path": "tasks/s423-evidence/final-verification.json",
+      "bytes": 1061,
+      "sha256": "06b11a4aec8940f7bf107ac5d932485cc03571f2e2831dc1793db233b2869a1a",
+      "inode": 1490082,
+      "mode": 33200,
+      "mtime_ns": 1795952845727690022,
+      "ctime_ns": 1795952845727707589
+    },
+    {
+      "path": "tasks/s423-evidence/four-stopped-check.json",
+      "bytes": 1629,
+      "sha256": "1ad894a3821eae32e6e040616bd736781148fbdc944b6e90b0bce4db0b1b2899",
+      "inode": 1490068,
+      "mode": 33200,
+      "mtime_ns": 1795952840008167751,
+      "ctime_ns": 1795952840008193479
+    },
+    {
+      "path": "tasks/s423-evidence/freeze-readback-01.json",
+      "bytes": 883,
+      "sha256": "aa62b195ca45331202400f184a26731a8e697c4ce61db886463534ecac5f76d8",
+      "inode": 1490074,
+      "mode": 33200,
+      "mtime_ns": 1795952840389641799,
+      "ctime_ns": 1795952840389786525
+    },
+    {
+      "path": "tasks/s423-evidence/freeze-readback-02.json",
+      "bytes": 890,
+      "sha256": "8b4f9299cbcf73f015e7a3e6a07163710e17fd6f59dac3d37faa28791398489c",
+      "inode": 1490075,
+      "mode": 33200,
+      "mtime_ns": 1795952845717925859,
+      "ctime_ns": 1795952845718049735
+    },
+    {
+      "path": "tasks/s423-evidence/frozen-inputs.json",
+      "bytes": 531261,
+      "sha256": "41bce6d8a9b659d2f1b6b4f2a35cac281d9f4ea11eef6f1c17ea1ba68270bd17",
+      "inode": 1490071,
+      "mode": 33200,
+      "mtime_ns": 1795952840023782958,
+      "ctime_ns": 1795952840023782958
+    },
+    {
+      "path": "tasks/s423-evidence/generation-delta.json",
+      "bytes": 2633,
+      "sha256": "53a48899010f4767985d4caf419839214d55cd61a7402769a182fb47b13060d6",
+      "inode": 1490072,
+      "mode": 33200,
+      "mtime_ns": 1795952840026018152,
+      "ctime_ns": 1795952840026101457
+    },
+    {
+      "path": "tasks/s423-evidence/generation-delta.md",
+      "bytes": 1215,
+      "sha256": "847e3020beadbaf453575a63f97c19f1cec0053708f0b4310a6ed82c11bfb3b2",
+      "inode": 1490073,
+      "mode": 33200,
+      "mtime_ns": 1795952840026101457,
+      "ctime_ns": 1795952840026225122
+    },
+    {
+      "path": "tasks/s423-evidence/inputs-28-check.json",
+      "bytes": 10574,
+      "sha256": "ec74af0486c15577d4f58417754a0fd287d4104ebe199d25cc52b60c2d99a4f1",
+      "inode": 1490067,
+      "mode": 33200,
+      "mtime_ns": 1795952840007182885,
+      "ctime_ns": 1795952840007182885
+    },
+    {
+      "path": "tasks/s423-evidence/preparation-checks.json",
+      "bytes": 2136,
+      "sha256": "a4b30c0be484e19e60ce23f4469da6ad018f7de205dcdd1ce2c27151c1d67845",
+      "inode": 1490081,
+      "mode": 33200,
+      "mtime_ns": 1795952845726782893,
+      "ctime_ns": 1795952845727449873
+    },
+    {
+      "path": "tasks/s423-evidence/s374-after-check.json",
+      "bytes": 3030,
+      "sha256": "93cb1f041c2c481ff83654fb4acdd4d762abbe41ad05351ef056d8933f2a6759",
+      "inode": 1490069,
+      "mode": 33200,
+      "mtime_ns": 1795952840009048601,
+      "ctime_ns": 1795952840009149111
+    },
+    {
+      "path": "tasks/s423-evidence/scenario-contract-s399-as-registered.json",
+      "bytes": 3376,
+      "sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6",
+      "inode": 1490070,
+      "mode": 33200,
+      "mtime_ns": 1795952840009149111,
+      "ctime_ns": 1795952840009227298
+    },
+    {
+      "path": "tasks/s423-evidence/source-review-assertion.json",
+      "bytes": 585,
+      "sha256": "0414ebaf5456b32ac2473a513a632976107c35af0d41e8b607d7b78cc4a3d504",
+      "inode": 1490079,
+      "mode": 33200,
+      "mtime_ns": 1795952845721567247,
+      "ctime_ns": 1795952845721580737
+    }
+  ],
+  "scope": "S423 preparation evidence only; run-01 is intentionally empty and excluded from file list.",
+  "reserved_empty_runtime_directory": "tasks/s423-evidence/run-01/",
+  "runtime_directory_entries": 0,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

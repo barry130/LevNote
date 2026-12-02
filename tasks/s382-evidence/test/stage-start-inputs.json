@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-29T06:11:38.121929+00:00",
+  "count": 1419,
+  "equal": false,
+  "differences": [
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "expected": {
+        "bytes": 16859,
+        "sha256": "6abf4e83490554032df0799c2d2249fcde5d6ea7a89de157bbd7bcc0e975d68c",
+        "mode": 33200,
+        "nlink": 1,
+        "symlink": false
+      },
+      "actual": {
+        "bytes": 17316,
+        "sha256": "3f35ac47a65e78af6dc16b02b3fccee0559dd8f8b75b6cf916423c20c08c9062",
+        "mode": 33200,
+        "nlink": 1,
+        "symlink": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1711 @@
+{
+  "time": "2026-11-29T06:05:39.150714+00:00",
+  "stage": "03-app-related-t02-color",
+  "exact_at_all_depths": true,
+  "expected": [
+    "levnote.local/native/app::TestRenameLocalBindingPreservesShadowCommentStringAndSelector",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes",
+    "levnote.local/native/app::TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget",
+    "levnote.local/native/app::TestRenameSameNameNoOpPreservesRedoAndNoApplyAction",
+    "levnote.local/native/app::TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure",
+    "levnote.local/native/app::TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer",
+    "levnote.local/native/app::TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle",
+    "levnote.local/native/app::TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement",
+    "levnote.local/native/app::TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner",
+    "levnote.local/native/app::TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp",
+    "levnote.local/native/app::TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic",
+    "levnote.local/native/app::TestRenameActualServiceTextBudgetRetainsNoPrefix",
+    "levnote.local/native/app::TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner",
+    "levnote.local/native/app::TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA",
+    "levnote.local/native/app::TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units",
+    "levnote.local/native/app::TestRenameName513BytePasteIsAtomicAndRetainsSamePreview",
+    "levnote.local/native/app::TestRenameInputErrorCannotPreserveNameTargetABA",
+    "levnote.local/native/app::TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA",
+    "levnote.local/native/app::TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess",
+    "levnote.local/native/app::TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame",
+    "levnote.local/native/app::TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher",
+    "levnote.local/native/app::TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch",
+    "levnote.local/native/app::TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape",
+    "levnote.local/native/app::TestRenameSavedConfirmAfterRealSaveAsNeverApplies",
+    "levnote.local/native/app::TestRenameHostFailuresKeepNoUsablePrefix",
+    "levnote.local/native/app::TestRenameTerminalOnChangeReplacementStateSurvives",
+    "levnote.local/native/app::TestLanguageHostSingleSlotCoalescesLatestIntent",
+    "levnote.local/native/app::TestLanguageHostOldPublicationCannotOverwriteLatest",
+    "levnote.local/native/app::TestLanguageHostUiOwnershipAndNoInlineFallback",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix",
+    "levnote.local/native/app::TestLanguageHostPendingChangedTargetIsExplicitStale",
+    "levnote.local/native/app::TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned",
+    "levnote.local/native/app::TestLanguageHostRefusedCloseAndPersistenceStayRefused",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState",
+    "levnote.local/native/app::TestCommandPaletteKeyboardFilterExecuteAndEscape",
+    "levnote.local/native/app::TestCommandPaletteFilterSelectionAndReset",
+    "levnote.local/native/app::TestCommandPaletteArrowPointerAndLiveAvailability",
+    "levnote.local/native/app::TestCommandPaletteQueryAndSourceComposition",
+    "levnote.local/native/app::TestCommandPaletteStaleActionAndModalLifecycle",
+    "levnote.local/native/app::TestCommandPaletteWelcomeAndDocumentNavigation",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist",
+    "levnote.local/native/app::TestWorkbenchThemeSelectionPersists",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors",
+    "levnote.local/native/app::TestSyntaxPalettesMeetContrastAndFollowTheme",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/A",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/B",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/empty",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/keyword",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/underscore",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/space",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/newline",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/conflict",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/capture",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/captures-use",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/syntax",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/package",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/import",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/selector",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/marked-name",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/markless-name",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-group",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-composition",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-group",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-composition",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/enter",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/button",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-click-escape",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-double-final",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/markless-double-escape",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-group-double",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-composition-double",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/secondary-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/direction-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/primary-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/text-undo-journal",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/buffer-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/editor",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/readonly-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/document-readonly",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/route",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/mode-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/session",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/activation",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/encoding",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/bom",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/path",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/name",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/new-tab",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/commit-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/empty-preedit-end",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/mark-cancel",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/markless-refusal-cancel",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/attachment-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/readonly-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/view-release",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/field-replacement",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/buffer-pointer",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/caret-only",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/selection-read",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/readonly-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/buffer-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/text-undo",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/journal-over-64",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/editor",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/document",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/profile-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/mode-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/activation-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/recover-draft",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/restore",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/close-reopen",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reload",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reopen-encoding",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/native-compose",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/markless-pending",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-group",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-composition",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-go",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-json",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-limits",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/limit",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported-json-operation",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/ambiguous",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/canceled",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/service-canceled",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/host-error",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/panic",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/malformed",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-false",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-true",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/growth",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/reentry",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=760",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=1180",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=760",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=1180",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/new_config",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_preferences",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/empty_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/system_default",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/unknown_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_light",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_dark",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors/light",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors/dark"
+  ],
+  "actual_run_identities": [
+    "levnote.local/native/app::TestSyntaxPalettesMeetContrastAndFollowTheme",
+    "levnote.local/native/app::TestCommandPaletteKeyboardFilterExecuteAndEscape",
+    "levnote.local/native/app::TestCommandPaletteFilterSelectionAndReset",
+    "levnote.local/native/app::TestCommandPaletteArrowPointerAndLiveAvailability",
+    "levnote.local/native/app::TestCommandPaletteQueryAndSourceComposition",
+    "levnote.local/native/app::TestCommandPaletteStaleActionAndModalLifecycle",
+    "levnote.local/native/app::TestCommandPaletteWelcomeAndDocumentNavigation",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/growth",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/reentry",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=760",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=1180",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=760",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=1180",
+    "levnote.local/native/app::TestLanguageHostSingleSlotCoalescesLatestIntent",
+    "levnote.local/native/app::TestLanguageHostOldPublicationCannotOverwriteLatest",
+    "levnote.local/native/app::TestLanguageHostUiOwnershipAndNoInlineFallback",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/selection-read",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/readonly-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/buffer-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/text-undo",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/journal-over-64",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/editor",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/document",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/profile-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/mode-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/activation-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/recover-draft",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/restore",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/close-reopen",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reload",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reopen-encoding",
+    "levnote.local/native/app::TestLanguageHostPendingChangedTargetIsExplicitStale",
+    "levnote.local/native/app::TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/native-compose",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/markless-pending",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-group",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-composition",
+    "levnote.local/native/app::TestLanguageHostRefusedCloseAndPersistenceStayRefused",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-go",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-json",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-limits",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/limit",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported-json-operation",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/ambiguous",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/canceled",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/service-canceled",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/host-error",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/panic",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/malformed",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-false",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-true",
+    "levnote.local/native/app::TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer",
+    "levnote.local/native/app::TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle",
+    "levnote.local/native/app::TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement",
+    "levnote.local/native/app::TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/marked-name",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/markless-name",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-group",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-composition",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-group",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-composition",
+    "levnote.local/native/app::TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp",
+    "levnote.local/native/app::TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic",
+    "levnote.local/native/app::TestRenameActualServiceTextBudgetRetainsNoPrefix",
+    "levnote.local/native/app::TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/enter",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/button",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-click-escape",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-double-final",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/markless-double-escape",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-group-double",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-composition-double",
+    "levnote.local/native/app::TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA",
+    "levnote.local/native/app::TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units",
+    "levnote.local/native/app::TestRenameName513BytePasteIsAtomicAndRetainsSamePreview",
+    "levnote.local/native/app::TestRenameInputErrorCannotPreserveNameTargetABA",
+    "levnote.local/native/app::TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA",
+    "levnote.local/native/app::TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/secondary-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/direction-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/primary-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/text-undo-journal",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/buffer-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/editor",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/readonly-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/document-readonly",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/route",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/mode-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/session",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/activation",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/encoding",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/bom",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/path",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/name",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/new-tab",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/commit-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/empty-preedit-end",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/mark-cancel",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/markless-refusal-cancel",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/attachment-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/readonly-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/view-release",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/field-replacement",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/buffer-pointer",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/caret-only",
+    "levnote.local/native/app::TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame",
+    "levnote.local/native/app::TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher",
+    "levnote.local/native/app::TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch",
+    "levnote.local/native/app::TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape",
+    "levnote.local/native/app::TestRenameSavedConfirmAfterRealSaveAsNeverApplies",
+    "levnote.local/native/app::TestRenameHostFailuresKeepNoUsablePrefix",
+    "levnote.local/native/app::TestRenameTerminalOnChangeReplacementStateSurvives",
+    "levnote.local/native/app::TestRenameLocalBindingPreservesShadowCommentStringAndSelector",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/A",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/B",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/empty",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/keyword",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/underscore",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/space",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/newline",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/conflict",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/capture",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/captures-use",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/syntax",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/package",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/import",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/selector",
+    "levnote.local/native/app::TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget",
+    "levnote.local/native/app::TestRenameSameNameNoOpPreservesRedoAndNoApplyAction",
+    "levnote.local/native/app::TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/new_config",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_preferences",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/empty_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/system_default",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/unknown_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_light",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_dark",
+    "levnote.local/native/app::TestWorkbenchThemeSelectionPersists",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors/light",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors/dark"
+  ],
+  "actual_all_identities": [
+    "levnote.local/native/app::TestCommandPaletteArrowPointerAndLiveAvailability",
+    "levnote.local/native/app::TestCommandPaletteFilterSelectionAndReset",
+    "levnote.local/native/app::TestCommandPaletteKeyboardFilterExecuteAndEscape",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=1180",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=760",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=1180",
+    "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=760",
+    "levnote.local/native/app::TestCommandPaletteQueryAndSourceComposition",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/growth",
+    "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/reentry",
+    "levnote.local/native/app::TestCommandPaletteStaleActionAndModalLifecycle",
+    "levnote.local/native/app::TestCommandPaletteWelcomeAndDocumentNavigation",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-true",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-false",
+    "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-true",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/ambiguous",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/canceled",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/host-error",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-go",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-json",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-limits",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/limit",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/malformed",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/panic",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/service-canceled",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported",
+    "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported-json-operation",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-composition",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-group",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/markless-pending",
+    "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/native-compose",
+    "levnote.local/native/app::TestLanguageHostOldPublicationCannotOverwriteLatest",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/activation-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/buffer-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/close-reopen",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/document",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/editor",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/journal-over-64",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/mode-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/profile-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/readonly-ABA",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/recover-draft",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reload",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reopen-encoding",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/restore",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/selection-read",
+    "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/text-undo",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-false",
+    "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-true",
+    "levnote.local/native/app::TestLanguageHostPendingChangedTargetIsExplicitStale",
+    "levnote.local/native/app::TestLanguageHostRefusedCloseAndPersistenceStayRefused",
+    "levnote.local/native/app::TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin",
+    "levnote.local/native/app::TestLanguageHostSingleSlotCoalescesLatestIntent",
+    "levnote.local/native/app::TestLanguageHostUiOwnershipAndNoInlineFallback",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/A",
+    "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/B",
+    "levnote.local/native/app::TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle",
+    "levnote.local/native/app::TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix",
+    "levnote.local/native/app::TestRenameActualServiceTextBudgetRetainsNoPrefix",
+    "levnote.local/native/app::TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher",
+    "levnote.local/native/app::TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch",
+    "levnote.local/native/app::TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement",
+    "levnote.local/native/app::TestRenameHostFailuresKeepNoUsablePrefix",
+    "levnote.local/native/app::TestRenameInputErrorCannotPreserveNameTargetABA",
+    "levnote.local/native/app::TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA",
+    "levnote.local/native/app::TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure",
+    "levnote.local/native/app::TestRenameLocalBindingPreservesShadowCommentStringAndSelector",
+    "levnote.local/native/app::TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units",
+    "levnote.local/native/app::TestRenameName513BytePasteIsAtomicAndRetainsSamePreview",
+    "levnote.local/native/app::TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/attachment-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/buffer-pointer",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/caret-only",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/commit-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/empty-preedit-end",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/field-replacement",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/mark-cancel",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/markless-refusal-cancel",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/readonly-ABA",
+    "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/view-release",
+    "levnote.local/native/app::TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-composition",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-group",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/marked-name",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/markless-name",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-composition",
+    "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-group",
+    "levnote.local/native/app::TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer",
+    "levnote.local/native/app::TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/button",
+    "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/enter",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-composition-double",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-group-double",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/markless-double-escape",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-click-escape",
+    "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-double-final",
+    "levnote.local/native/app::TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp",
+    "levnote.local/native/app::TestRenameSameNameNoOpPreservesRedoAndNoApplyAction",
+    "levnote.local/native/app::TestRenameSavedConfirmAfterRealSaveAsNeverApplies",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/capture",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/captures-use",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/conflict",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/empty",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/import",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/keyword",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/newline",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/package",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/selector",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/space",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/syntax",
+    "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/underscore",
+    "levnote.local/native/app::TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape",
+    "levnote.local/native/app::TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/activation",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/bom",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/buffer-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/direction-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/document-readonly",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/editor",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/encoding",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/mode-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/name",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/new-tab",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/path",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/primary-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/readonly-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/route",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/secondary-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection-ABA",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/session",
+    "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/text-undo-journal",
+    "levnote.local/native/app::TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic",
+    "levnote.local/native/app::TestRenameTerminalOnChangeReplacementStateSurvives",
+    "levnote.local/native/app::TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget",
+    "levnote.local/native/app::TestSyntaxPalettesMeetContrastAndFollowTheme",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors/dark",
+    "levnote.local/native/app::TestWorkbenchThemeReadableColors/light",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/empty_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/new_config",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_preferences",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_theme",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_dark",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_light",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/system_default",
+    "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/unknown_theme",
+    "levnote.local/native/app::TestWorkbenchThemeSelectionPersists"
+  ],
+  "missing": [],
+  "extra": [],
+  "excluded_executed": [],
+  "duplicate_runs": [],
+  "missing_or_duplicate_terminals": [],
+  "parse_errors": [],
+  "package_terminals": [
+    {
+      "Time": "2026-11-29T14:05:38.817385245+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/app",
+      "Elapsed": 3.6189999999999998
+    }
+  ],
+  "equal": true,
+  "results": [
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteArrowPointerAndLiveAvailability",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteFilterSelectionAndReset",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteKeyboardFilterExecuteAndEscape",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 1.37
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=1180",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=760",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=1180",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=760",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteQueryAndSourceComposition",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.07
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.07
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/growth",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.06
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/reentry",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteStaleActionAndModalLifecycle",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteWelcomeAndDocumentNavigation",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.18
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-false",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-true",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-false",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-true",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-false",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-true",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-false",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-true",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/ambiguous",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/canceled",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/host-error",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-go",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-json",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-limits",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/limit",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/malformed",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/panic",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/service-canceled",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported-json-operation",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.08
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-composition",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-group",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/markless-pending",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/native-compose",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOldPublicationCannotOverwriteLatest",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.09
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/activation-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/buffer-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/close-reopen",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/document",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/editor",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/journal-over-64",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/mode-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/profile-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/readonly-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/recover-draft",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reload",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reopen-encoding",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/restore",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/selection-read",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/text-undo",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-false",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-true",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingChangedTargetIsExplicitStale",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostRefusedCloseAndPersistenceStayRefused",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostSingleSlotCoalescesLatestIntent",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostUiOwnershipAndNoInlineFallback",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.16
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/A",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.15
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/B",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.03
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.03
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameActualServiceTextBudgetRetainsNoPrefix",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameHostFailuresKeepNoUsablePrefix",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameInputErrorCannotPreserveNameTargetABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.03
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.12
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameLocalBindingPreservesShadowCommentStringAndSelector",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameName513BytePasteIsAtomicAndRetainsSamePreview",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/attachment-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/buffer-pointer",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/caret-only",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/commit-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/empty-preedit-end",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/field-replacement",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/mark-cancel",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/markless-refusal-cancel",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/readonly-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/view-release",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.09
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-composition",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-group",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/marked-name",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/markless-name",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.03
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-composition",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-group",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.15
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/button",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/enter",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.1
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-composition-double",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-group-double",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/markless-double-escape",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-click-escape",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-double-final",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSameNameNoOpPreservesRedoAndNoApplyAction",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSavedConfirmAfterRealSaveAsNeverApplies",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.08
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/capture",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/captures-use",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/conflict",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/empty",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/import",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/keyword",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/newline",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/package",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/selector",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/space",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/syntax",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/underscore",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.03
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.03
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/activation",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/bom",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/buffer-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/direction-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/document-readonly",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/editor",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/encoding",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/mode-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/name",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/new-tab",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/path",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/primary-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/readonly-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/route",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/secondary-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection-ABA",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/session",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/text-undo-journal",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameTerminalOnChangeReplacementStateSurvives",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.06
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestSyntaxPalettesMeetContrastAndFollowTheme",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeReadableColors",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeReadableColors/dark",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeReadableColors/light",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.17
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/empty_theme",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/new_config",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_preferences",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_theme",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_dark",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_light",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/system_default",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/unknown_theme",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.02
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeSelectionPersists",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 168
+  }
+}

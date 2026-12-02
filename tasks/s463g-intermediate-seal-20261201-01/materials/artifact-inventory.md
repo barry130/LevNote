@@ -1,0 +1,64 @@
+# S463g 新修订 pin 总表
+
+八字段权威清单见 material-pins.json；本表列材料及 manifest 的内容 pin。自身及读回证据另由 delivery-verification 和 tasks/s463g-result.md 列出。
+
+| 工件 | bytes | SHA-256 |
+|---|---:|---|
+| `BODHI-RUNBOOK.md` | 20280 | `a47b52a19ed8dfc2c5f923450a91f8965c6d998ac4db69587b9afaa2e8eed4ea` |
+| `INPUT-CLASSIFICATION.md` | 7738 | `373beb078f8b277318ffe9aef72763328f99789f2dcf847a5717cabdb47e4c17` |
+| `PIN-STABILITY-SEMANTICS.md` | 3723 | `640504d76e2b4222c8e7db77d2d5d03afbc89ebb63f8c6bc8aba77c2d0e78a96` |
+| `S437-DIFF.md` | 5918 | `6dc8f9462db72eceef99ceb14c75551de91a036058a2ed44f43b85c8c7589eef` |
+| `XATTR-POLICY.md` | 4558 | `31869fbf9079e532da93700bd5ee334100349be187cd972a415e625fece54d45` |
+| `arrival-audit.json` | 20623 | `655422005449796e30bcf1d8e55ea69c5b9ad46fdeaff65ddb4b1cffd5bcbe37` |
+| `basis/ctrl-freeze08-prepare-incident-01.md` | 1493 | `01aa772052e8606136fe52625358543a2fcdc11137dbd931e07b908dc5639758` |
+| `basis/ctrl-freeze08-prepare-incident-02.md` | 1728 | `48de40d49b1f82c6492eed204921410c0572d5634c74ac50a2ecf14e835f2b96` |
+| `basis/ctrl-freeze08-prepare-incident-03.md` | 1773 | `b560c67e096af6fac121b1d006f13ef54c5438c431d2dcef8b7bf699a7995b48` |
+| `basis/ctrl-freeze08-prepare-incident-04.md` | 3001 | `ee7d5d4ed5a16819e598a121aa3afde8e1025c627740d9a9eb47d2d1fc62d711` |
+| `basis/ctrl-freeze08-prepare-incident-05.md` | 1596 | `5e8faba321d23e742c509fa80735c8e1210b79c1c1fe4d8d35069ec8c77d59fc` |
+| `basis/ctrl-nonroot-probe-20261201.txt` | 891 | `dfa811d6cfd93be9804fdee459d28e31dca85873174ea3c93d3d699287ea2ca1` |
+| `basis/ctrl-void-base3-manifest-20261201.txt` | 1424 | `9e1d2a0804be7a01135b3fcc330fea3b963e449c5b9b7875ad1eba0759cce313` |
+| `basis/ctrl-void-bases-manifest-20261201.txt` | 2505419 | `e17bb9b8655dd005d312544b135532f1e1057242e5fd4e9e5b9cb0eea81a02d2` |
+| `basis/r54-result.md` | 4816 | `5a897b4a65da4eb814868bbb735591cb8f13a5e2efa08fa7be9d802d50b9ae6b` |
+| `basis/r55-result.md` | 3945 | `6250c09e2ef12a662a70bda6d0de4c310ee4d4887e70648a73b0b9d11fd46939` |
+| `basis/root-ruling-r56-20261201.md` | 3961 | `cfb8dc638088bd62e65874ef8f027239a3733e69e6a401fc2e5533ceb8244188` |
+| `basis/s463-brief.txt` | 3786 | `170084195dce421eb671527bb5ef29080060d25dbc7237bd39a3749e44e75d09` |
+| `basis/s463b-brief.txt` | 1873 | `bf5873be6607e68376eef8308a365cb35564e9e8e2aa0a9f30d81748f0bae6af` |
+| `basis-inventory.json` | 4730 | `d899d60a8966ac5b30dca6fa0ee7e827b79414b6800d008788a5346cdd942695` |
+| `boundary-probe.py` | 6707 | `1a2969415d19c02701b917e13209957e7269b71ddb10bef599a3b0d217ac866f` |
+| `command-comparison.json` | 228825 | `610a8bf8300f48d4ad7bcb157eb73c6208f0b2a5bbf7aab3fa4d76769373825e` |
+| `command-input-audit.json` | 267212 | `b32dbca68ba23c20ae0191a84c549fc02cbc17c1683abab071f8b5aaa1bb3411` |
+| `common.py` | 10758 | `dcd4a490f62b978879927213c2800265a0a57c7c715b480696d135ff48e33a19` |
+| `consumed-base-preservation.json` | 5745007 | `57e730df514c15dfc229028e8dcadb9b6fb114a92a3ed7c3d17242333bc907c5` |
+| `consumed-base3-preservation.json` | 2513 | `9d896216d2b112b22e1efda313e37b52b24a4dfeb28e4514ad2414e1987cafcf` |
+| `drop-exec.py` | 3357 | `6d87b332e4a2a604cfe8068570af943133a7226507013d46a03c8fca78a8cce7` |
+| `execution-plan.json` | 550324 | `bacf9499de4296af1bc96b7a96339d911638a6b4d27c0f545809401ca84ecb6f` |
+| `host-supervisor.py` | 35011 | `502bc2b905973a342249cc2786a8a22bde63a3e43b9408cde38222329cf6df57` |
+| `input-classification.json` | 1715 | `b91a5cbc12b52051de5a00ea2b5516c0ce98363b4d5fa21833b3c9c5b47c15c7` |
+| `ledger-worker.py` | 7457 | `1940cb733ac35b24bec585def4652cffbc506566b8123b6abf89dbee5b701813` |
+| `parameter-diff.json` | 35560 | `3e9f2d2047daaab232bf7238d91101d75e712b25ca3085fc205106fdd716b776` |
+| `parameters.json` | 4249 | `b63739a2e7a49517d2ffa1e845093c06c8372ed9bdbc54f477c46540e9b4e16b` |
+| `prepare-copy.py` | 10009 | `c644bf14a3a14f18eb07397aeece8965b0a1341d1c5e44e7ca28cc96e99f488c` |
+| `preservation-baseline.json` | 145643 | `2d98b01a7cb718bc32f08db2c4402fca8fa9446b7048690c767fc90c4ff6e8e7` |
+| `previous-revision-pins.json` | 19706 | `852b00c7d00f758652c1906087d2af7345426a3cd267237edd2af636c8a98891` |
+| `prior-material-candidate-pins.json` | 15905 | `880eed96f9255e39f5f3a161576c8e96546fffbd698ebfe63ccd141f70c85aa8` |
+| `probe-contract.json` | 4397 | `1689e185a794dbcb1b967cf857c857a0ce8ee19b3540f908df4708da32e1e0a2` |
+| `probe-exit0.elf` | 129 | `87858b6b4d11ebf4caff9c548fb26bd9da6dea051cc22b61006afb180c2793a3` |
+| `provenance-attributes.json` | 9834 | `462a3c40c1526a883e9afc7c408be144bfa246f2cfd16b4c2a7513d9b85a4f98` |
+| `receipt-schema.json` | 2909 | `63c4b946884f3856ded07d2432da5594a1c6e9d967ed38ac762a565058d46be6` |
+| `reference/execution-plan-frozen.json` | 557201 | `f2efeae279d56d760bbf65fb3de94668bfbe76ae9ad800f690dde40ff8184d18` |
+| `reference/external-tools.json` | 1298 | `35efd715e9055982a859244af2723107354224d361f9daff872ea1c0120c647e` |
+| `reference/frozen-inputs.json` | 6985758 | `f75cf26031d1198a941b5ca1472d7a68a2b29f8a16ae05b900748dbd51ce269e` |
+| `reference/r53-limited-contract.json` | 4527 | `a5e8222b87f244714fd205541e5b70d54445dcd35107d01b4dfc135a45580e0a` |
+| `reference/r53-limited-judge.py` | 14385 | `92d25dca74782fb917edd2ddb647c549c44e6d80a0a96bd52d7bc6342b2a85fa` |
+| `reference/s434-revision-01/audit-jsonl.py` | 12371 | `c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4` |
+| `reference/s434-revision-01/expected-descendants.json` | 1988463 | `5943d9d07889feb82216d12de1a5e1da59ed17bd48092315fe5bc85be8effc9b` |
+| `reference/s436-runner-fix/s437-supervisor-source.py` | 48265 | `a0eca5375a578cb2d7c677544ea06566d212a6b32c51a8e5f3b9e1d2e988f541` |
+| `reference/s436-runner-fix/s460-supervisor-bound.py` | 48468 | `163038d6751ee31a30b447825c963630e4b637c5b2c176917cdc1a6dde7cd9c4` |
+| `review-binding-contract.json` | 1444 | `dcb550bd9540b27ba6994c0fee85f262fe6c9575c76fbca5ca628e718fd5f74b` |
+| `revision-diff.json` | 40930 | `0670bc70fe273295b4e45a8c5e890696e1ea816f6b0c742a7c6c7de035b7f7fc` |
+| `seal-materials.py` | 22944 | `0965d345271edbc54c4ac62125af5eda99bf8511c890eb458f73aa36eca75426` |
+| `slot-probe.py` | 1168 | `d4a611d55e3e8e086947f340775e269321399734a8af2ba80303b7b168e64ec3` |
+| `source-attributes.json` | 14276911 | `83fa9d69afcac61e03553e01795f2c01f8e0d08444af4c172b824bc965aebfbb` |
+| `static-audit.json` | 3302 | `edda21a67e8265c565b0360c1d9cf24b042a4aee0cd00e50991db1a2a66fd7ba` |
+| `xattr-policy.json` | 10811 | `8ba3abdeb5bb7e8627bfb383f71908991c7593a56644f1c8bb3e4197e826c265` |
+| `material-pins.json` | 19105 | `8b00a27c7fc9dbb572510113327e43c71aeb6133b4da0c87f5d7bddedbac60a1` |

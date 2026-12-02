@@ -1,0 +1,1516 @@
+{
+  "schema": "LEVNOTE_S416_EVIDENCE_INDEX_BATCH03_V1",
+  "created_utc": "2026-11-29T09:22:16.946476+00:00",
+  "scope": "Named originals only; historical predecessor aliases resolve through preserved S377 indexes/S394",
+  "sources": {
+    "S377-RESULT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-result.md",
+      "bytes": 69460,
+      "sha256": "8da148944c8c1c111178afeefcde0e40d8b58d5f7e81c140aa7ebfceee8dcfb4"
+    },
+    "S377-RESULT-SUPPLEMENT-01": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-result-supplement-01.md",
+      "bytes": 75890,
+      "sha256": "20d3ea2e54de50580358eb81c21c89ae1b7be3435bf206a4955c368bbe45a610"
+    },
+    "S394-RESULT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s394-result.md",
+      "bytes": 70533,
+      "sha256": "8f2b8eec665f4e1f098b1bd7d80d3d258fa01480c6bedda537e20db6df32df29"
+    },
+    "PREDECESSOR:debt-ledger.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/debt-ledger.json",
+      "bytes": 65317,
+      "sha256": "81b06cd68d6b6ca5f6fe3ed0b9ed63a62cbb5b3445744823b9a6c29ccdf736d2"
+    },
+    "PREDECESSOR:identity-delta.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/identity-delta.json",
+      "bytes": 122486,
+      "sha256": "4004bb8da047102faf003e1f9af7e67db57e33ae0e30e31994ddb650be1a266d"
+    },
+    "PREDECESSOR:evidence-index.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/evidence-index.json",
+      "bytes": 55901,
+      "sha256": "6b52ac5a76d78469f131a9538318d382f87ecb04e133dad5b4de876344e27442"
+    },
+    "PREDECESSOR:accumulation-02/debt-ledger.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/accumulation-02/debt-ledger.json",
+      "bytes": 70355,
+      "sha256": "3fef1b942729ab5a58460fb76efa7a730ef35253ab22018be7fa81ae69761a8f"
+    },
+    "PREDECESSOR:accumulation-02/identity-delta.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/accumulation-02/identity-delta.json",
+      "bytes": 135753,
+      "sha256": "ea6f144cdcf0600f4954f57359d1ba7676cd85821c6d3fcf21b339f18384964b"
+    },
+    "PREDECESSOR:accumulation-02/evidence-index.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/accumulation-02/evidence-index.json",
+      "bytes": 62024,
+      "sha256": "45b9c7939fdb055ac87ce5d6e359efdef2b4e58fd09bd925a2b96cb833a2306a"
+    },
+    "GOALS:s377-result-full.md": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s377-result-full.md",
+      "bytes": 69460,
+      "sha256": "8da148944c8c1c111178afeefcde0e40d8b58d5f7e81c140aa7ebfceee8dcfb4"
+    },
+    "GOALS:s394-result-full.md": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s394-result-full.md",
+      "bytes": 70533,
+      "sha256": "8f2b8eec665f4e1f098b1bd7d80d3d258fa01480c6bedda537e20db6df32df29"
+    },
+    "X134": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134-result.md",
+      "bytes": 6782,
+      "sha256": "be94272df8f53747c02533b613474abaa2ea86df0b03a46d2c46f0b70effbede"
+    },
+    "X137": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x137-result.md",
+      "bytes": 4600,
+      "sha256": "a30daa94068fbf6803b6f1fb9ebf8510c49e218d5708918d033b656e8d358e05"
+    },
+    "X138": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x138-result.md",
+      "bytes": 4868,
+      "sha256": "1c54b3f6bd10c619372fa4919040d6a88b2ecd4c4e44fb46e4e2fdb03041ec98"
+    },
+    "X139": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x139-result.md",
+      "bytes": 5257,
+      "sha256": "ce6c73f165dcd6ed35cd88efed732335ae5e0be8baee9066694df2bd604e891e"
+    },
+    "X140": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x140-result.md",
+      "bytes": 7960,
+      "sha256": "1d35c9712a9f909c2da573fe2a4df4a2a6ebd90d743fa52309895dfb5573411d"
+    },
+    "X141": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x141-result.md",
+      "bytes": 7272,
+      "sha256": "7a4bc1bfe242e8999174eed466b1862cf51091b6ba646f94001119eda3f1ecff"
+    },
+    "X142": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x142-result.md",
+      "bytes": 3761,
+      "sha256": "dd6edfe8322dec8122f09b0153e81e3e9900eb52fc00ac903609540eb804b163"
+    },
+    "X143": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x143-result.md",
+      "bytes": 4878,
+      "sha256": "2e56fd7b6b967c3286eae71cc41e2ab4c84b68a2a709ec6652d96cfc96027b46"
+    },
+    "X144": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x144-result.md",
+      "bytes": 4487,
+      "sha256": "6265db55e6d3ee94306a8ecc16cdf75c4d3b5d87370136d1b7f8456127d4745e"
+    },
+    "X145": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x145-result.md",
+      "bytes": 9787,
+      "sha256": "130d6c530ad561b335ada1f7ffd1a6efe1cc34e1626392e2775abd67270c4b87"
+    },
+    "X134b": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134b-result.md",
+      "bytes": 5545,
+      "sha256": "79f8cbde292f2f6c4c923fa0effec4759599828852d90a4a060956bdfbe317e6"
+    },
+    "X134c": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134c-result.md",
+      "bytes": 1853,
+      "sha256": "d7369bb3bac99aea92388636fdd4a42e5de1d3e6e93b16e5475548ea1be0d20b"
+    },
+    "X134d": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134d-result.md",
+      "bytes": 5195,
+      "sha256": "9aac26775756e0a90f0fd665ae94142553c279d7a3e6a2205fb86facf770246b"
+    },
+    "X134e": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134e-result.md",
+      "bytes": 2202,
+      "sha256": "86a1b5499471a13b4638808eff3737bc8db892c212574757ecd609d353dd4926"
+    },
+    "S388": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s388-result.md",
+      "bytes": 13645,
+      "sha256": "d259ced3c3ea41ec5aa04a2729c8a47d91027e117e3f8e5e5a9931d8b27bfc5f"
+    },
+    "S389": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s389-result.md",
+      "bytes": 6381,
+      "sha256": "9ebda8efdd37436f0a08d846d6098ff6b3c3256dec3191a8974b90730fde7f0b"
+    },
+    "S390": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s390-result.md",
+      "bytes": 17875,
+      "sha256": "c72e870fd9590a7cb62d2af50b87e54faa2ede4f83a2329424774b915eb89616"
+    },
+    "S391": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s391-result.md",
+      "bytes": 4961,
+      "sha256": "f12e8125ea54597a6865aa3df13a1ae29a9d56ee0e0ef2c9c324273f484127e4"
+    },
+    "S392": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s392-result.md",
+      "bytes": 5681,
+      "sha256": "fa60de9e24b146ce7c6e15879708b68d4d01378e7c25d1ed2e60405aaf8bfbdf"
+    },
+    "S393": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s393-result.md",
+      "bytes": 5980,
+      "sha256": "fb03e7a62806dbe34d8cf249809ebd83d98b7ef8d258b4548bd31bace5478c99"
+    },
+    "S395": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s395-result.md",
+      "bytes": 13684,
+      "sha256": "96ce57b7c2b1e166605912c2df2dbfa7dd5c8e6f182007b7d0ee50d559d31046"
+    },
+    "S396": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s396-result.md",
+      "bytes": 7811,
+      "sha256": "bea6d9ce577a7ccc061c7367fc89021d8ec7c1434e4ce4705e71609bd908e64c"
+    },
+    "S397": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s397-result.md",
+      "bytes": 10597,
+      "sha256": "c1f4f6c2d0e9721a0699bbd0b16469ae7fc310c00c7ac193eddd55d0a3880fb4"
+    },
+    "S398": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s398-result.md",
+      "bytes": 9358,
+      "sha256": "5285157c324f1bd33111fa5b435a6119af02a057d89e5c7d765d0b7c202f0fb5"
+    },
+    "S399": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s399-result.md",
+      "bytes": 10730,
+      "sha256": "c3d19148d901f4f2db4206a1c4c0869e97a9a69bd812ba409ff422f8d38a531a"
+    },
+    "S400": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s400-result.md",
+      "bytes": 7140,
+      "sha256": "90e729ad95eca100482a7575379a63c266ab8b13b76520d12d6ca2a52738d68d"
+    },
+    "S401": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-result.md",
+      "bytes": 9753,
+      "sha256": "0ee47aca28a955da5436940260f9e656ab53c23af7a8f186f5a36bb4ad2073cf"
+    },
+    "S402": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s402-result.md",
+      "bytes": 3116,
+      "sha256": "fa3fbc29d04ae9758e4942a112a14ee4a26d9eb64f89ab64e18d62c80ae7e6fa"
+    },
+    "S403": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s403-result.md",
+      "bytes": 8421,
+      "sha256": "4f9f43c65e1d9336deede452b2750a0b7a9de6f50e7fdaebb32c5aeac8e8d8ca"
+    },
+    "S404": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s404-result.md",
+      "bytes": 8767,
+      "sha256": "71823126a5224f59f0decc66bef5e959fd2a61dc04fe4e6902b1025163e4dc99"
+    },
+    "S405": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s405-result.md",
+      "bytes": 3564,
+      "sha256": "79b1c08e2084ac5355efe4e7ec57b1558652631df587ee2cbf49e3d109914778"
+    },
+    "S406": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-result.md",
+      "bytes": 3529,
+      "sha256": "a2fa824f78d84d8c70e73eb7b08d5d9141a6a533e7cc6cc5b662dc47f8a59abd"
+    },
+    "S407": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s407-result.md",
+      "bytes": 12058,
+      "sha256": "3be4b2f57b15264c32750ab97cbf6c0c0e51c7e4c9b88c0361f6e6d592c25c5e"
+    },
+    "S408": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s408-result.md",
+      "bytes": 6703,
+      "sha256": "95b8bc7a61f1e126333762188bad8a3659475aa439bf1c5ae8ac49b97ea7e041"
+    },
+    "S409": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-result.md",
+      "bytes": 7644,
+      "sha256": "a3573193b1ac0e9b9b335ac41f0c2e8e58955dd7922dd20e30272e544a415e77"
+    },
+    "S410": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s410-result.md",
+      "bytes": 5916,
+      "sha256": "ff4d35955d9eb00c30ceefaf29ce408fc6dc681c8295624029bc7287eef0a6c1"
+    },
+    "S412": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s412-result.md",
+      "bytes": 10583,
+      "sha256": "9d0a920a9c395bf12969d0e1dfe1174aaf38f09e7c064b15ce8e3ebf2cd647ca"
+    },
+    "S390b": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s390b-result.md",
+      "bytes": 17997,
+      "sha256": "1f5a915ff3d31c85dba4eb6c000bf5faf89bf8e107d2a27cf41ce245a4d00c63"
+    },
+    "S390c": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s390c-result.md",
+      "bytes": 20490,
+      "sha256": "41f1d72a626dd44b8806bd86971e410b02197f15e21da913cbbf790cc3c02f57"
+    },
+    "S390d": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s390d-result.md",
+      "bytes": 16831,
+      "sha256": "ad4491e5d1a836bf052d4f9424cb3a59eab087b99029c5aba23d6ce26c5740bf"
+    },
+    "S388b": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s388b-result.md",
+      "bytes": 12113,
+      "sha256": "ac0705510a3023a5611d6c469cf8abad313d40c2796721e66b4d578edeed8369"
+    },
+    "S411": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-spawnmgr-20261129/tasks/s411-result.md",
+      "bytes": 7860,
+      "sha256": "7b15fb5aeb740e53c028bf66393731a4befebe72df8cec8da20a3ba36d72d0bb"
+    },
+    "R37": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r37-20261129.md",
+      "bytes": 2774,
+      "sha256": "20e9d743b3e82644a4f38620daec86f23a19eb5c25cec88365e5c6eb352fd777"
+    },
+    "R38": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r38-20261129.md",
+      "bytes": 2934,
+      "sha256": "2c351fff62f917a281ea2365abeea77d5a46a824ef77edb73c3a5e98b559c4a9"
+    },
+    "R39": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r39-20261129.md",
+      "bytes": 3423,
+      "sha256": "a925d3c90fd7838768d4eeeab29df4bd5089ef8e629d4cda1f415f3137b5d1a2"
+    },
+    "R40": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r40-20261129.md",
+      "bytes": 3258,
+      "sha256": "824ff5e811d15a4f097ad911f155c810bbc4eaace5b607bad1f3cc87b989e5f2"
+    },
+    "R41": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r41-20261129.md",
+      "bytes": 4216,
+      "sha256": "ebec6e45978e28fa3231f140906598918926c3da720db845e15795c7d5688df2"
+    },
+    "R42": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r42-20261129.md",
+      "bytes": 4093,
+      "sha256": "c0050cc4664cf5e412da3627e3097a7d0c82d5033d6a5661acc184516b70900f"
+    },
+    "R43": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r43-20261129.md",
+      "bytes": 5266,
+      "sha256": "3b5624ce117990de44adf60f1c1b6b1e8304abb6c947976959fc7e222469c2cc"
+    },
+    "R44": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r44-20261129.md",
+      "bytes": 6571,
+      "sha256": "631026e0490b97b5c5d4a2d7cda48e294c081de3a355c781095a4314b078e85c"
+    },
+    "R45": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r45-20261129.md",
+      "bytes": 7974,
+      "sha256": "563ce4aeb4063b0c534fee438156eb059566d71a548b45504663e7643ea0f3e5"
+    },
+    "R46": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r46-20261129.md",
+      "bytes": 5055,
+      "sha256": "cc9df401023f282d90dc2333adb102811f0949e0cafdbd09afde930f21238e98"
+    },
+    "S413-DISPATCH": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s413-brief.txt",
+      "bytes": 1333,
+      "sha256": "8282556b139d23e6133109dadcaf8d8fa20c2568fd4459ebf361f4b851742075"
+    },
+    "S414-DISPATCH": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s414-brief.txt",
+      "bytes": 2296,
+      "sha256": "a74e1c591bcc98e2f137e523cfa733cd57e054d8a1b3c30a71b5e716a4bd8f3e"
+    },
+    "S416-DISPATCH": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s416-brief.txt",
+      "bytes": 1943,
+      "sha256": "4981dd5bd01161e04d2bd5254c94b30234a47cd065b5976ec0a41186bac21e43"
+    },
+    "CTRL-HOST-SAMPLE-20261129-01": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/ctrl-host-identity-sample-20261129.txt",
+      "bytes": 409,
+      "sha256": "88333215d48986f182f2cf5b29df5889d148742c270d2c9c8dc967211c3dd4e4"
+    },
+    "CTRL-SEAL-EXEC-01": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/ctrl-seal-exec-01-failure-preservation.md",
+      "bytes": 3250,
+      "sha256": "eff9734f41c8227e78ec4e64c099f8ba2815dab8e295937cf895c2b266fe2c37"
+    },
+    "CTRL-SEAL-RESULT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s411-spawnmgr-execution-01/result.json",
+      "bytes": 568,
+      "sha256": "f693eaaca01ebe9d4e908dbd89f61aa3f4bd2ea26a3379df36a79447bf34495f"
+    },
+    "CTRL-SEAL-REQUEST": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s411-spawnmgr-execution-01/execve-request.json",
+      "bytes": 1210,
+      "sha256": "7c77a3c593e89e5a990e9134d4fcb0420c1fc68b80682616c623121386a06631"
+    },
+    "SESSION-LEDGER": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/session-ledger.md",
+      "bytes": 294783,
+      "sha256": "a03bb6f79c8835a1a77beae06270a9e0d4519bbe4f3e063d23567d33e1a29b13"
+    },
+    "V6G1": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-validation6-fix6-20261125-02/inputs/expected/g1-73-expected-list.json",
+      "bytes": 9158,
+      "sha256": "41d14e99965f8bd0dd457b2898d602a283c48997ad4498b9aceda508f643ff15"
+    },
+    "V6G2": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-validation6-fix6-20261125-02/inputs/expected/g2-5369-expected-list.json",
+      "bytes": 713006,
+      "sha256": "96e6ea631965ebc0de555b68ad0dc9461519dd2aa290a90b2d5a182893ff5c8c"
+    },
+    "S383-STDOUT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s383-evidence/run01/stdout.txt",
+      "bytes": 10808,
+      "sha256": "3aed1d016097f5125a37f1ef26f8acdc8223d1b61b9defd4f811d53bbe598813"
+    },
+    "S381-A9-PLAN": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/batches.json",
+      "bytes": 71006,
+      "sha256": "ff4f0bde85a03dc9fa6a3011d2bdc47e7a3c49dc71528e72c55836b210ccf711"
+    },
+    "S412-CASES": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/01-full-twenty-two.results.json",
+      "bytes": 10649,
+      "sha256": "e0301a0107a531257a98abafae51fee8ed18a28969ea1e2f4965b879b333e9aa"
+    },
+    "S412-RAW": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/01-full-twenty-two.jsonl",
+      "bytes": 85242,
+      "sha256": "8619273998c98f2d116225ce3867a5a9252693f60cfe04a0d7c3cf4d9f6a31a3"
+    },
+    "S412:02-app-related-t02-color.not-run.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/02-app-related-t02-color.not-run.json",
+      "bytes": 37079,
+      "sha256": "7536b5d898bd40fdd154639dc2185a09ed0c343e23d841d2869fd42d1079d534"
+    },
+    "S412:03-editor-existing.not-run.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/03-editor-existing.not-run.json",
+      "bytes": 118773,
+      "sha256": "a8aeeac751a6fac229d3099222c278f69b0b73d524ec1599339a8620baa3bcf9"
+    },
+    "S412-ACCOUNTING-CORRECTION": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/post-stop-identity-accounting-correction.json",
+      "bytes": 237313,
+      "sha256": "7a7eeba6af0e78dccbd8268e4ab2747aabeaa3edad756055fd575059677fc6ae"
+    },
+    "S412-RECEIPT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/01-full-twenty-two.receipt.json",
+      "bytes": 672,
+      "sha256": "fa25797be0ed189aba12d44117d53ed7e76128a0e7eee30adb2b0762f756a57c"
+    },
+    "S412-EXECUTION-RESULT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/run-01/execution-result.json",
+      "bytes": 260921,
+      "sha256": "802302e47a69a4b92eef947b04e8e575ba31dcfbcc2ff743af9bd2ac34754656"
+    },
+    "S401-FREEZE:artifact-manifest.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/artifact-manifest.json",
+      "bytes": 3149,
+      "sha256": "25ce6c12fcbb191fb4b35071973b1dfe65cf1c2dd7e4ac25acd0350a7257b68b"
+    },
+    "S401-FREEZE:caller-pins-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/caller-pins-check.json",
+      "bytes": 2512,
+      "sha256": "3eadcd2fbc172b2f93a07c94bc95ca66baada79fdc171fcce215701b8ee843f7"
+    },
+    "S401-FREEZE:execution-plan-frozen.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/execution-plan-frozen.json",
+      "bytes": 130099,
+      "sha256": "6ebc990ec9911365a1151ddcbf47529389056f2a1eb7bcee23725d83b5f46795"
+    },
+    "S401-FREEZE:execution-status.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/execution-status.json",
+      "bytes": 4097,
+      "sha256": "27659a6b08891f322092897ed4fc4c1258c3bb26e9b34788eb07801bf1893d48"
+    },
+    "S401-FREEZE:final-verification.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/final-verification.json",
+      "bytes": 1112,
+      "sha256": "a644fadeb3d63dd4db1142692e0515a1d2d4bf70e2b1504e4ca5772fdcd0dd45"
+    },
+    "S401-FREEZE:four-stopped-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/four-stopped-check.json",
+      "bytes": 1722,
+      "sha256": "1de5339257ef5566b9c1bd67a36e582b06d724544015fd644f1b06df99d740d9"
+    },
+    "S401-FREEZE:freeze-readback-01.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/freeze-readback-01.json",
+      "bytes": 268,
+      "sha256": "f99d324a083f45ec976dc8bb63bd1ed918d907cf9673b3b0fafeb62619d10a3e"
+    },
+    "S401-FREEZE:freeze-readback-02.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/freeze-readback-02.json",
+      "bytes": 268,
+      "sha256": "75041aa718dafde2760535310eba6cc9c07392ddf3e046d87fa3424440c74fa9"
+    },
+    "S401-FREEZE:frozen-inputs.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/frozen-inputs.json",
+      "bytes": 529801,
+      "sha256": "03c0408d55f1c1ee55c5c17f0f7f59b4fd0ceddac30592adb20f1315c6ec53bf"
+    },
+    "S401-FREEZE:inputs-28-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/inputs-28-check.json",
+      "bytes": 11791,
+      "sha256": "99075f16ccc90cfef271415616547e9c6bea27ed1b65e969460222855913264b"
+    },
+    "S401-FREEZE:preparation-complete.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/preparation-complete.json",
+      "bytes": 1360,
+      "sha256": "df5e6215265d9555e989f475d13a5c672e151bde1f92e4dfa1c1ec4284dc714f"
+    },
+    "S401-FREEZE:regression-current-source-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/regression-current-source-check.json",
+      "bytes": 12565,
+      "sha256": "54c6aef4d925fae6193f6fab41de7034792cf746a590954da919af2506b4986d"
+    },
+    "S401-FREEZE:s374-after-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/s374-after-check.json",
+      "bytes": 3030,
+      "sha256": "93cb1f041c2c481ff83654fb4acdd4d762abbe41ad05351ef056d8933f2a6759"
+    },
+    "S401-FREEZE:s374-excluded-identities.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/s374-excluded-identities.json",
+      "bytes": 818,
+      "sha256": "7d7827f34bd9d89df9b7f74046c92ea6dffbbac64d0ddd7ca505161b56fe036b"
+    },
+    "S401-FREEZE:scenario-contract-s399-as-registered.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/scenario-contract-s399-as-registered.json",
+      "bytes": 3376,
+      "sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6"
+    },
+    "S406-FREEZE:artifact-manifest.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/artifact-manifest.json",
+      "bytes": 2393,
+      "sha256": "180563a30134d443132dae23b664a9c7f88f755c45e41168f46cb440c5f19155"
+    },
+    "S406-FREEZE:execution-plan-frozen.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/execution-plan-frozen.json",
+      "bytes": 135340,
+      "sha256": "f2324f2700a26f9a3d99c728c4bc89b139ea45d5738e44b5300eb4fd4995e69c"
+    },
+    "S406-FREEZE:execution-status.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/execution-status.json",
+      "bytes": 4264,
+      "sha256": "835dc57e5a64603f629935c8728d871a9410febce8cd4fd7f77bf2fb25b6e65c"
+    },
+    "S406-FREEZE:freeze-readback-01.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/freeze-readback-01.json",
+      "bytes": 485,
+      "sha256": "891fcff1a185d678c00ed8df241ad94b91b5e9eb31784a27a6480c7ae3ac0807"
+    },
+    "S406-FREEZE:freeze-readback-02.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/freeze-readback-02.json",
+      "bytes": 485,
+      "sha256": "d1d4f846deaded7e3c1fc6bdeca68afa9ebeac3d2d4b5596b706fc2028ae5e82"
+    },
+    "S406-FREEZE:frozen-inputs.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/frozen-inputs.json",
+      "bytes": 530096,
+      "sha256": "9e0b50cfa06b9bd47ee35171650a37d571a1741008c083254301d9ebbd8ae4f0"
+    },
+    "S406-FREEZE:preparation-checks.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/preparation-checks.json",
+      "bytes": 976,
+      "sha256": "a1e90f9e050b24fb2a6e5a0f4a608ec6e79e7deb9ec66b6fad5f90c7315f8d37"
+    },
+    "S406-FREEZE:s401-source-frozen-inputs.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/s401-source-frozen-inputs.json",
+      "bytes": 529801,
+      "sha256": "03c0408d55f1c1ee55c5c17f0f7f59b4fd0ceddac30592adb20f1315c6ec53bf"
+    },
+    "S406-FREEZE:startup-and-pin-guards.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s406-evidence/startup-and-pin-guards.json",
+      "bytes": 714,
+      "sha256": "e60ccd6ef54ff0423d4770853c55bdae5bbb7915197251ca9faa34e9f743f3b1"
+    },
+    "S409-FREEZE:artifact-manifest.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/artifact-manifest.json",
+      "bytes": 6721,
+      "sha256": "8d96d797e68402102aa464fa1a93ab09b13881f22a25664fbfe9d44eeb2ff3a7"
+    },
+    "S409-FREEZE:caller-pins-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/caller-pins-check.json",
+      "bytes": 2512,
+      "sha256": "217e71ca14f3dd5a9293bb9af28aee9495b6873aba923176535aff064de606a1"
+    },
+    "S409-FREEZE:consumed-inputs.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/consumed-inputs.json",
+      "bytes": 21325,
+      "sha256": "7e284ff3c51e19f65201b4bc2c4e14fb1b30e44f6124a9ae678130d1791e2383"
+    },
+    "S409-FREEZE:execution-plan-frozen.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/execution-plan-frozen.json",
+      "bytes": 140196,
+      "sha256": "d6066a6105eac2f61c74482e3c8e19c4fbfceba66dd126256ec1c1fc0e21045e"
+    },
+    "S409-FREEZE:execution-status.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/execution-status.json",
+      "bytes": 184445,
+      "sha256": "bd60de36257324a5e1140a52720a51301742e87fa7db1918ffb5c4b4adaa066c"
+    },
+    "S409-FREEZE:four-stopped-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/four-stopped-check.json",
+      "bytes": 1530,
+      "sha256": "edae90d9fcbf7a8d1db27eceaa1004b0ad98652918bc494a4e6474e0f6420d8a"
+    },
+    "S409-FREEZE:freeze-readback-01.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/freeze-readback-01.json",
+      "bytes": 650,
+      "sha256": "ce1ba8a95a0fdb3acaa003402681210e0bad1a532e0a5868b7c49dd0ee5aac1a"
+    },
+    "S409-FREEZE:freeze-readback-02.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/freeze-readback-02.json",
+      "bytes": 657,
+      "sha256": "17daeba1ccd223bbc3a7efc20d15b6593eb86d5c434537987500a52a5608d319"
+    },
+    "S409-FREEZE:frozen-inputs.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/frozen-inputs.json",
+      "bytes": 530079,
+      "sha256": "ba2df77f80822496b3e16bf7747e7b273268d772f1cd761e6c66e98c4f7ccf77"
+    },
+    "S409-FREEZE:generation-delta.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/generation-delta.json",
+      "bytes": 1780,
+      "sha256": "4e205c31942a6016a44cb569bfe800e448a3aa24c8ed7a165d36ffde9d07a028"
+    },
+    "S409-FREEZE:inputs-28-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/inputs-28-check.json",
+      "bytes": 10574,
+      "sha256": "36b050bd768fb8c97a38abc632a19abe175ec42cc167a787680363362433f785"
+    },
+    "S409-FREEZE:preparation-checks.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/preparation-checks.json",
+      "bytes": 924,
+      "sha256": "f4ab97924482cb1857cc912a9cd998af8d8485667f5aeda49b94eb182dc1945d"
+    },
+    "S409-FREEZE:s374-after-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/s374-after-check.json",
+      "bytes": 3030,
+      "sha256": "93cb1f041c2c481ff83654fb4acdd4d762abbe41ad05351ef056d8933f2a6759"
+    },
+    "S409-FREEZE:s374-excluded-identities.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/s374-excluded-identities.json",
+      "bytes": 818,
+      "sha256": "7d7827f34bd9d89df9b7f74046c92ea6dffbbac64d0ddd7ca505161b56fe036b"
+    },
+    "S409-FREEZE:s406-source-execution-plan-frozen.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/s406-source-execution-plan-frozen.json",
+      "bytes": 135340,
+      "sha256": "f2324f2700a26f9a3d99c728c4bc89b139ea45d5738e44b5300eb4fd4995e69c"
+    },
+    "S409-FREEZE:s406-source-frozen-inputs.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/s406-source-frozen-inputs.json",
+      "bytes": 530096,
+      "sha256": "9e0b50cfa06b9bd47ee35171650a37d571a1741008c083254301d9ebbd8ae4f0"
+    },
+    "S409-FREEZE:scenario-contract-s399-as-registered.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/scenario-contract-s399-as-registered.json",
+      "bytes": 3376,
+      "sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6"
+    },
+    "S409-FREEZE:source-contract-check.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/source-contract-check.json",
+      "bytes": 907,
+      "sha256": "2db661fd70215ac4c81c430afc6d3df74f705cd0a31690c89c5c18c9f691505a"
+    },
+    "S409-FREEZE:startup-and-pin-guards.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s409-evidence/startup-and-pin-guards.json",
+      "bytes": 670,
+      "sha256": "c23cf31378f35ece4d259c088b8598726586c0cdffb1c1cf9898190c47feb400"
+    },
+    "S390d:component-matrix.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-04/component-matrix.json",
+      "bytes": 126463,
+      "sha256": "f9135412383f4a5627f6eaf67a595c44615be0148a3afb68d23e85f3f1387098"
+    },
+    "S390d:matrix-summary.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-04/matrix-summary.json",
+      "bytes": 524,
+      "sha256": "8ea7f50698b2ae4cab2d32614bacec80b39119b18e2d56ffe49ffe4e8bfe7f44"
+    },
+    "S390d:binding-chain.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-04/binding-chain.json",
+      "bytes": 18522,
+      "sha256": "caec35752c79fd6213221ffcea9010261556ea5030fdd372b24b37f6b6ec8c1d"
+    },
+    "S390d:member-comparisons.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-04/member-comparisons.json",
+      "bytes": 49866,
+      "sha256": "3be57b84a373b367c7d8ae8bfec4f2ed20046c182d14d4b02b0a30c42c405e70"
+    },
+    "Q-APPENDIX:MANIFEST.txt": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-q-controller-appendix-20261129-s410/MANIFEST.txt",
+      "bytes": 2345,
+      "sha256": "b766450507db3eb41363b9b6d4039c3e94abe1a00df061d37a701c41739491ec"
+    },
+    "Q-APPENDIX:LIMITS-OPEN.md": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-q-controller-appendix-20261129-s410/LIMITS-OPEN.md",
+      "bytes": 1038,
+      "sha256": "65a17579389398cb6c91e998bdff9f10e91a445769bd11a43cbcd39dbf65c437"
+    },
+    "Q-APPENDIX:CGROUP-PERSISTENCE-OPEN.md": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-q-controller-appendix-20261129-s410/CGROUP-PERSISTENCE-OPEN.md",
+      "bytes": 1455,
+      "sha256": "be15c72421f1d20a2847531d628d4be880dbe8c40c1ff4c9ba4d4db5deec85fe"
+    },
+    "Q-APPENDIX:ALLOCATIONS-INDEX.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-q-controller-appendix-20261129-s410/ALLOCATIONS-INDEX.json",
+      "bytes": 14724,
+      "sha256": "a3e6146b90532801fd5b55644831a09f8dae406ce7bfc76123de6cd0b58524a8"
+    },
+    "Q-APPENDIX:HOST-IDENTITY.json": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-q-controller-appendix-20261129-s410/HOST-IDENTITY.json",
+      "bytes": 414,
+      "sha256": "3ea3018209023d0d6badd2c5d45e9765de83aa4da9b4877b65397552ad59b448"
+    }
+  },
+  "session_ledger_cut": {
+    "first_line": 1273,
+    "last_line": 1354,
+    "sha256": "b0c2f76a22077024bd82e6dd06e2ef482390b9132906e2f58994658a11b0535d",
+    "rows": [
+      {
+        "line": 1273,
+        "text": "| S388 | 2026-11-29 14:44 | Xingchi gpt-6.1-sol | NC1 physical sealing (R40 (a)) | FAILED_STOPPED: E was created correctly (five aliases with correct targets/pins, seven contract files landed), but the preparer chmod-ed the control domain to 0555 before writing its own manifest/failure records, so the seal could not complete. Failure preserved honestly (external failure manifest 133,978 B); generation left untouched per R40 stop rule | S388b corrected generation dispatched (write all records first, freeze last) |"
+      },
+      {
+        "line": 1274,
+        "text": "| S390 | 2026-11-29 14:45 | Xingchi gpt-6.1-sol | NC1 distribution binding verification (R40 (b)) | PARTIAL / STOPPED: signature ring fully verified - both InRelease signatures VALID under the local keyring (Ubuntu Archive Automatic Signing Key 2018, GOODSIG+VALIDSIG; keyring independence caveat registered, it is an installed system file); index hashes/lengths match the signed Release for both pockets; each index has exactly one git 1:2.43.0-1ubuntu7.4 entry and both point to the fetched .deb (Size/SHA256 exact match). The .deb-to-member-to-installed-bytes step did NOT run: the verifier wrongly asserted .tar.xz members while the real package uses .tar.zst - script bug, stopped honestly, NO byte MATCH claimed. Matrix 41 rows all unbound; libzstd1 +hatch2 flagged revision-unbound | S390b corrected generation dispatched (accept .zst members, safe extraction, byte compares) |"
+      },
+      {
+        "line": 1276,
+        "text": "| X134 | 2026-11-29 14:45 | Xingchi gpt-6.1-sol | S387 Tab design successor review (pre-named) | PASS (all five items): focus segment verbatim-equal to R39 Q2 with per-station single-key assertions and all four prohibitions in force; source-preedit retirement oracle correctly scoped (other four scenarios keep their own generation contracts, pre-run determination gate for source-retained, no post-hoc branch picking); change set exactly the two identities with original_oracle preserved and 20 oracles verbatim; regression plan complete; sealed S315b originals intact. Design stage of the Tab fix generation is review-closed | S395 test fix + 22-identity rerun in flight; X134 reviews it on landing |"
+      },
+      {
+        "line": 1278,
+        "text": "| S393 | 2026-11-29 14:48 | Xingchi gpt-6.1-sol | NC1 PAT custodian attestation package (R40 (d)) | Done to draft-signable state (DRAFT_UNSIGNED): issuer-side non-secret records compiled from existing sources only (2026-11-21/22 permission correction, 2026-11-23 verified push with full SHAs and local reflog/object evidence, no new GitHub contact, token never read); custodian declaration draft covers all R40 elements (repo/ref, C2 write + C3 read, UTC window, revocation/rotation, helper match, store/erase acceptance) with all confirmation fields left blank; gap list honestly notes the package holds controller records, not original GitHub-side headers - sufficiency is for review/Root to judge. Custodian signature comes at the end of the unlock chain | - |"
+      },
+      {
+        "line": 1280,
+        "text": "| S394 | 2026-11-29 14:49 | Xingchi gpt-6.1-sol | A17 acceptance-debt ledger batch 2 | Done: unclosed detail items 64 -> 58 (honest lineage: S377 supplement had added X125-F1/F2 making 66, then 8 discharged with named evidence - A11 two items via X128, i18n five via X132/X133 chain, A8 one via X127); identity increments 173 -> 175, still strictly separated from validation6 baselines. Snapshot cutoff 14:42 CST; results landing after the cutoff (X137, X138, S388/S390 stops, S393) accrue in batch 3. Ledger grants no slice or product acceptance | - |"
+      },
+      {
+        "line": 1282,
+        "text": "| X138 | 2026-11-29 14:49 | Xingchi gpt-6.1-sol | S392 A11-S1 vet-stage evidence review (pre-named) | PASS (all five items): appointment registered before lock acquisition; both vet originals genuine (exit 0, zero-byte streams, 32/32 manifest entries verified); opening checks true (5/5 pins, 1,417-item freeze consistent); slot discipline clean; stage scope not overstated. A11-S1 vet stage review-closed | S396 build stage dispatched, reviewer X139 pre-named |"
+      },
+      {
+        "line": 1284,
+        "text": "| S396 | 2026-11-29 14:54 | Xingchi gpt-6.1-sol | A11-S1 build stage | PASS: build ./formats/... and ./modules/... both exit 0, zero output; A11 five pins 5/5 match; of the 1,417-item freeze exactly one difference - the S395-authorized in-domain Tab test edit - verified and registered, formats/modules and dependency closure zero drift; slot acquired immediately | X139 review dispatched (pre-named); on PASS the A11-S1 staged chain closes and A9 starts |"
+      },
+      {
+        "line": 1286,
+        "text": "| X139 | 2026-11-29 14:57 | Xingchi gpt-6.1-sol | S396 A11-S1 build-stage evidence review (pre-named) | PASS. **A11-S1 staged validation fully closed: test (X136) -> vet (X138) -> build (X139), all PASS. Status X_REVIEW_PASS / GIT_HOLD; A9 base slice now starts per R35 hard order** | S397 A9 batch 1 dispatched (SHARED-HOST writer; reviewer X141 pre-named) |"
+      },
+      {
+        "line": 1287,
+        "text": "| S395 | 2026-11-29 14:57 | Xingchi gpt-6.1-sol | A15 Tab fix generation (R39 Q4) | Both oracles fixed exactly in-domain and write stopped (test file 21,762 B / 4fed602f...; 8,434-file integrity check shows the single authorized change; 1,472-item post-image freeze built, R37 28 inputs verified). Run NOT started: executor found the source-retained scenario static contract conflict (original post-cleanup oracle demands the name field survive, but the code chain - retainCompositionError/clearComposition advancing compositionGeneration + strict CheckSourceTarget - retires the panel on generation change, same mechanism as source-preedit) and stopped at the pre-run determination gate the successor design itself set, referring the determination to the controller/Root. 22 identities and regressions all NOT_RUN; A15-K12-TAB-001 stays OPEN | R41 Q1 asks Root for the source-retained determination |"
+      },
+      {
+        "line": 1288,
+        "text": "| S388b | 2026-11-29 14:57 | Xingchi gpt-6.1-sol | NC1 sealing corrected generation r2 (R40 (a)) | FAILED_STOPPED again, different preparer bug: asserted mkdir mode exactly 0755 while inherited umask 0007 yields 0750; tripped after subdomains froze but before root records were written. Failure preserved (external manifest 216,402 B); no r3 auto-created. Root causes are environment-assumption defects in the preparer, not chain defects | Remediation changed: S398 authors the r3 preparer + lifecycle contract only, X140 statically reviews it BEFORE any execution, then a separate session executes |"
+      },
+      {
+        "line": 1289,
+        "text": "| S390b | 2026-11-29 14:58 | Xingchi gpt-6.1-sol | NC1 binding corrected generation run-02 (R40 (b)) | FAILED_STOPPED: the .zst member fix worked (ar parsing PASS, chain-to-deb re-verified MATCH on both pockets), but extraction prep hit chown(65534) EINVAL under the sandbox single UID/GID mapping - byte comparison still NOT_RUN, no MATCH/MISMATCH claimed, matrix still 0 bound / 41 unbound | S390c dispatched: extraction without ownership application (member uid/gid/mode read from tar headers only) |"
+      },
+      {
+        "line": 1291,
+        "text": "| R41 | 2026-11-29 15:00 | ChatFlowsAI gpt-6.2-astra (Root) | A15 Tab source-retained determination + NC1 status annex | Q1: option (a) ADOPTED - source-retained also lawfully retires after cleanup (barrier lifting restores admission for new operations, never the old target validity; same generation mechanism as source-preedit), with scene-specific terms: no rollback notification may be counted (the scene never accepted temporary text), barrier-phase assertions verified separately, retirement must be observable (panel gone, exact notice, zero rollback/commit/analysis/replay, no opener-focus requirement, explicit OPEN to continue). Write domain stays inside the same test function source-retained branch on the S395 post-image (Root itself verified pin 4fed602f...). name-group/find/goto need no further Root ruling but X134 must pre-verify post-image/write-domain/scene expectations before the run; run + acceptance per R37/R39. Annex noted, GIT_HOLD unchanged. Persisted as root-ruling-r41-20261129.md | S399 assertion fix dispatched |"
+      },
+      {
+        "line": 1293,
+        "text": "| S389 | 2026-11-29 15:05 | Xingchi gpt-6.1-sol | NC1 isolated run-kit preparation (R40 (c) preparation only) | Done: all eight material classes complete in git-nc1-isokit-20261129 (submission manifest 180,539 B / b24d79ad...; image 656 files + 51 links with per-file pins; fixture with public seed and dummy credential S385_DUMMY_NOT_A_TOKEN; loopback-only gateway with proxy trap; single observer observer.py 20,542 B / 1ada1407...; 34-case F/H/P1 matrix; budgets and stop conditions; two-step signing runbook Q then SUITE). Honest limits registered: static host readings cannot prove namespace/ptrace/cgroup delegation; shared-VM thread cases stop immediately; HTTPS/pack compatibility unproven - the Q stage exists to measure exactly this. Zero dynamic execution this round | R42 submitted to Root requesting Q-stage sign-off only |"
+      },
+      {
+        "line": 1295,
+        "text": "| S390c | 2026-11-29 15:03 | Xingchi gpt-6.1-sol | NC1 binding generation run-03 (R40 (b)) | FAILED_STOPPED (fourth tooling stop on this line): chown EINVAL successfully bypassed and both tars decoded, but the verifier safety audit was over-strict - it required every symlink target to exist inside the same package, which legitimate Debian packages violate; member extraction and all cmp stayed NOT_RUN, matrix still 0/41 bound | S390d dispatched with a structurally different method: in-stream member SHA-256 comparison (no extraction, links recorded never materialized, escape check on member paths only) plus a synthetic-fixture self-test gate before touching the real package |"
+      },
+      {
+        "line": 1297,
+        "text": "| S390d | 2026-11-29 15:11 | Xingchi gpt-6.1-sol | NC1 binding generation run-04 (R40 (b)) | BYTE RING CLOSED: in-stream comparison gives git.real = MATCH (4,066,232 B / eb54b535...) and git-remote-http = MATCH (773,280 B / 71cdcfbb...) against the signed Ubuntu package members; synthetic self-test gate 4/4 PASS before the real package was touched; prior-evidence continuity 362 files unchanged. Matrix now 3/41 bound, 38 unbound (37 no distribution source + libzstd1 +hatch2). The full chain signed Release -> index -> entry -> .deb -> ar -> tar member -> installed bytes is now proven for the git binaries. Remaining for (b): independent keyring admission/revocation/freshness policy, verifier TCB acceptance, other components certified packages, exact +hatch2 attestation, CA policy, dynamic closure (separate approval). Consumers remain NOT_DETERMINED / GIT_HOLD | - |"
+      },
+      {
+        "line": 1299,
+        "text": "| S399 | 2026-11-29 15:08 | Xingchi gpt-6.1-sol | A15 Tab source-retained assertion fix (R41 option (a)) | Done: only the source-retained post-cleanup assertions changed inside the one authorized function (post-image 25,304 B / 7811d1f9...; 8,524 originals compared, single authorized change); R41 terms implemented exactly (barrier-cleared proven before target-invalidity, retirement observable, exact notice, strict source invariants with OnChange count 0 - no borrowed rollback notification, zero analysis/commit/replay, no opener-focus demand). New freeze generation built (1,521 files); three-scene contracts registered for preflight. Nothing run | X134 preflight dispatched; run follows only on PREFLIGHT_PASS |"
+      },
+      {
+        "line": 1301,
+        "text": "| X134b | 2026-11-29 15:16 | Xingchi gpt-6.1-sol | S399 Tab fix-generation preflight (R41 gate) | PREFLIGHT_FAIL - run blocked, correctly: items 2/3 PASS (R41 terms statically correct; three-scene contracts consistent, no post-hoc branch choice). Item 1/4 FAIL on live input drift: the three drifted files (formats/markdown/image.go, image_test.go, ui/editor/contract.go) are exactly S397 A9 batch-1 in-domain writes still in flight - the S399 freeze was built while another slice writer was active (controller scheduling collision, owned by Bodhi). Blocker B: this generation execution plan does not itself specify the guarded entry / flock / proc-scan discipline or its own evidence dir (old S395 runner cannot be inherited by reference). Minimal fix: close the concurrent write window (S397 lands), rebuild the freeze on the adjudicated actual post-image in a new generation with a complete run plan, X134 re-preflight, then run | Tab run held until S397 completes |"
+      },
+      {
+        "line": 1303,
+        "text": "| S398 | 2026-11-29 15:15 | Xingchi gpt-6.1-sol | NC1 seal r3 preparer authoring (no execution) | READY_FOR_X140_STATIC_REVIEW: preparer 27,783 B / b89b5144... with structural fixes for all three failure root causes (record area freezes last with post-freeze external-only results; explicit umask 0027 with dual readback and mode assertions only after explicit chmod; environment probes measured and checked before any filesystem side effect, fail-before-side-effects). Compilation manifest 13,818 B / 74a39234...; consumer contracts byte-equivalent to S388 except domain path rebinding; both failed generations untouched | X140 static review dispatched (pre-named) |"
+      },
+      {
+        "line": 1305,
+        "text": "| R42 | 2026-11-29 15:09 | ChatFlowsAI gpt-6.2-astra (Root) | NC1 iso-kit Q-stage sign-off request | NOT SIGNED - kit defects, not host capability: (1) read-only root conflict (launcher creates /home/hatch and /tmp/s389 links after bind-mounting the image read-only; links must be pre-placed and pinned in a new image); (2) resource limits neither proven (no dedicated-cgroup-v2 verification or membership readback; control.stderr outside the log budget) nor reliably stoppable (launcher can return 0 after INCOMPLETE); (3) positive/negative cases do not prove specific causes (final check requires no exec snapshots and never reconciles the complete count; empty-E probe asserts only nonzero exit; egress branch throws before writing the decoded endpoint); (4) observer abnormal termination not attributable (observer/bwrap conflated; cgroup.kill alone does not prove EXITKILL). Resubmission: S389 generation untouched, static revision in a new generation + offline review; Q capped at 10 domains serial no-retry; SUITE excluded. Q is NOT_RUN / QUALIFICATION_OPEN, not a measured FAIL; GIT_HOLD unchanged. Persisted as root-ruling-r42-20261129.md | S400 static revision dispatched, reviewer X142 pre-named |"
+      },
+      {
+        "line": 1307,
+        "text": "| X140 | 2026-11-29 15:19 | Xingchi gpt-6.1-sol | S398 NC1 seal r3 preparer static review (pre-named) | PASS, empty fix list: freeze order structurally sound (only two freeze_directory calls, root freeze dominated by all record writes + readbacks); umask 0027 set first with dual readback, exact mode assertions only after explicit chmod/fchmod; all environment probes precede the first filesystem write with fail-before-side-effects; per-step freeze readbacks compare full subtree bytes/metadata; package integrity 31/31 payloads and 12/12 inputs verified; execution instructions complete with layered manifests and fixed external receipt/failure paths | S402 one-shot execution dispatched per EXECUTION.md |"
+      },
+      {
+        "line": 1309,
+        "text": "| S402 | 2026-11-29 15:26 | Xingchi gpt-6.1-sol | NC1 seal r3 one-shot execution (X140-cleared) | STOPPED BEFORE EXECUTION, nothing created: the executor shell tooling cannot start the launch ring with a truly empty outer env (its env parameter does not clear inheritance - env -0 still showed 3,213 bytes), and EXECUTION.md requires the launch ring itself to run empty-env rather than relying on a later env -i; the executor refused a shell-wrapper workaround. Preparer never invoked (no import/help/preflight), no ticket created, no receipt/failure fabricated. Whether env -i as the outermost boundary command satisfies the contract (the preparer and all children would see exactly the three specified variables) is a contract-interpretation question for Root - added to the R43 agenda; the one-execution allowance is recorded as unconsumed since the attempt never started | R43 to Root with X142 resubmission + S390d byte-ring closure |"
+      },
+      {
+        "line": 1311,
+        "text": "| S397 | 2026-11-29 15:17 | Xingchi gpt-6.1-sol | A9 base slice batch 1 (SHARED-HOST writer) | Done, no deviations from S381: contract.go 13,981 B / ce07c3b6... (neutral resource contract, single SourceMutationError, BeginResource seam kept nil in production), formats/markdown/image.go created 31,129 B / 92becf4c... (path planning, UTF16/byte exact conversion, reference snapshot/planning, PNG/JPEG admission pre-checks), image_test.go 34,735 B / eed8c1a4.... Nothing run; identities stay REFRESHED_RESERVED. A9 batch 2 is HELD by the controller until the Tab run completes, to keep the tree quiet for the Tab freeze window (the X134b collision must not repeat) | S401 Tab freeze rebuild dispatched |"
+      },
+      {
+        "line": 1313,
+        "text": "| S401 | 2026-11-29 15:38 | Xingchi gpt-6.1-sol | A15 Tab new freeze generation + complete run plan (X134b fix list) | Done: freeze generation S401-A15-Tab-Freeze-01 on the adjudicated actual tree - 1,540 files + 137 directories, two full readbacks 3.6 s apart with zero drift; all pin checks pass (caller pins 5/5, R37 inputs 28/28, S374 post-images 8/8, Tab test file at the S399 post-image). Execution plan now fully specifies the guarded entry, single flock held from baseline scan through evidence sealing, 250 ms proc scans + 1 s input re-checks, stop-on-drift/overlap, own evidence dir run-01/, launch-anchored selectors, banned-identity check points. Plan seat label says S402 (since consumed by the seal execution); controller assigns S403 to the seat - flagged for X134 to judge in re-preflight | X134 re-preflight dispatched |"
+      },
+      {
+        "line": 1315,
+        "text": "| S400 | 2026-11-29 15:25 | Xingchi gpt-6.1-sol | NC1 iso-kit static revision (R42 four fixes) | Done in new generation git-nc1-isokit-20261129-r2 (manifest 185,403 B / bba443bc...; 858 members read back MATCH; S389 original generation verified untouched): (1) image pre-places and pins /home/hatch and /tmp/s389 links, launcher no longer creates links, root stays read-only; (2) dedicated cgroup v2 verified with membership/limit readback behind a SIGSTOP gate, control.stderr inside the log budget, named non-zero stop states 70/71/72, no completion claim without confirmed empty domain; (3) per-case criteria frozen - 16 children with birth/exec-snapshot/death correspondence, empty-E proven by helper ENOENT with no fallback, egress endpoint written before the throw, independently frozen expected-pins, complete-count conservation in the final check; (4) observer stable identity + live-tracee evidence + pidfd termination sequence frozen, NO_SIGNAL when identity unverifiable, EXITKILL-vs-teardown attribution honestly kept OPEN. Q list exactly 10 domains, SUITE refused by the launcher. Zero dynamic execution | X142 offline review dispatched (pre-named) |"
+      },
+      {
+        "line": 1317,
+        "text": "| X142 | 2026-11-29 15:46 | Xingchi gpt-6.1-sol | S400 NC1 iso-kit r2 offline review (pre-named) | PASS - resubmittable (all five items): read-only root launchable (links pre-placed and pinned, no launch-time creation); limits provable and stoppable (cgroup v2 verification + gated readback, merged log budget, named stop states, no completion without confirmed empty domain); case criteria prove specific causes (16-child correspondence, ENOENT-based empty-E, endpoint-before-throw, independently frozen expected-pins, count conservation); termination attribution boundary honestly frozen with EXITKILL-vs-teardown kept OPEN; resubmission attachments complete, Q list exactly 10 domains, SUITE refused, S389 generation untouched. PASS is not a Q launch permit | R43 submitted: Q resubmission + seal empty-env contract question + S390d closure annex |"
+      },
+      {
+        "line": 1319,
+        "text": "| X134c | 2026-11-29 15:45 | Xingchi gpt-6.1-sol | S401 Tab freeze generation re-preflight | PREFLIGHT_PASS: blocker A cleared (independent full recompute - 1,540 files + 137 directories match the live tree, all pin checks pass, banned set disjoint, run-01/ still empty); blocker B cleared (the frozen plan defines the seat as controller-assigned before launch, so S403 filling the S402 seat is a binding, not a second seat or plan change; run records must name S403 as actual executor). Prior PASS items unchanged, no old PASS mixed in | S403 run dispatched |"
+      },
+      {
+        "line": 1321,
+        "text": "| R43 | 2026-11-29 15:50 | ChatFlowsAI gpt-6.2-astra (Root) | NC1 iso-kit Q resubmission + seal empty-env question + S390d annex | Item 1: Q NOT signed again, but X142 resubmittable verdict accepted, links/expected-pins/criteria not sent back, and the EXITKILL OPEN item ruled NOT blocking Q evidence (and never a basis for SUITE). Two statically fixable mismatches: (1) cleanup gated on diagnostic snapshot success (launch.py:258 evaluates cg_snapshot before identity check + cgroup.kill; a stat failure would skip cleanup) and finalization errors can mask 71 as 72 - diagnostics and cleanup must be separated, opened-unconfirmed domains keep 71, never finished, never release the next domain; (2) the abort branch never cross-checks abort-ready tracee_pid against the host-seen same process at its stop point - must bind root exec snapshot + abort-ready + NSpid + start time + stop state, else NO_SIGNAL. Resubmission: new static generation + named offline review of the two branches; launch signing still separate. Item 2: option (b) - env -i wrapper does NOT satisfy the contract (it binds the process-creation boundary of the launch ring itself); acceptable form is an approved identity-verifiable host process manager creating /usr/bin/env directly with an empty env map {}; S402 recorded as pre-launch stop, quota consumed 0/1, the single execution remains under the original authorization and pins. Item 3: S390d byte-binding accepted under the recorded candidate keyring; matrix 3/41 bound stands; GIT_HOLD unchanged. Persisted as root-ruling-r43-20261129.md | S404 iso-kit r3 revision (reviewer X144 pre-named) and S405 seal launch-boundary design via host process manager (reviewer X143 pre-named) dispatched |"
+      },
+      {
+        "line": 1323,
+        "text": "| S403 | 2026-11-29 15:52 | Xingchi gpt-6.1-sol | A15 Tab fix-generation run (S402 seat, X134c PREFLIGHT_PASS) | STOPPED BEFORE ANY GO RAN - run supervisor guard could not be established in the sandbox environment: (1) its inherited-flock proof matched namespace os.getpid()=3 against /proc/locks host PID 30646 (NSpid 30646 3), so the same-descriptor proof failed; (2) multiple live processes /proc exe/cwd return PermissionError(13), making the frozen plan full process-identity scan unreachable - a partial scan cannot support a no-overlap claim. Executor did not patch-and-retry: freeze re-verified twice more at 1,540/1,540 + 137/137 zero drift, all pin checks still match; 22 identities and all regressions NOT_RUN (not FAIL); A15-K12-TAB-001 stays OPEN | S406 successor generation dispatched: lock proof becomes holder-internal (own fd + same-namespace child contention probes), no-overlap rests primarily on exclusive-flock semantics + full freeze guards, proc scan demoted to best-effort record with invisible items honestly logged |"
+      },
+      {
+        "line": 1325,
+        "text": "| S405 | 2026-11-29 16:02 | Xingchi gpt-6.1-sol | NC1 seal launch-boundary design (R43 option b) | Done (design + measurements, package manifest 76ac6042...): systemd UnsetEnvironment could in theory clear the full name set before final exec, but from inside the Codex sandbox the session cannot connect to PID 1 management bus, cannot verify the PID 1 executable or transient unit state - so the option-(b) boundary is NOT provable from a sandbox session; no diagnostic unit created, preparer never invoked, no ticket. Controller host check (Bodhi, read-only): PID 1 IS systemd (/usr/lib/systemd/systemd, 255.4), is-system-running=running, controller is host root - the manager route is reachable from the host shell (controller host-run precedent), just not from sandboxes | X143 static review dispatched on the design plus the refined controller-host execution proposal |"
+      },
+      {
+        "line": 1327,
+        "text": "| X143 | 2026-11-29 16:11 | Xingchi gpt-6.1-sol | S405 seal launch design + controller-host systemd proposal review (pre-named) | Design package PASS; host systemd proposal FAIL under R43 option (b): UnsetEnvironment + a separate probe proves a diagnostic process saw zero variables, but is not the manager API explicitly passing envp={} at creation of the actual /usr/bin/env - different unit, different time, manager-env race unclosed; manager identity evidence also incomplete (PID 1 pins, D-Bus Version/SystemState, control-tool paths/versions/hashes, authorization originals, X140 PASS citation). Minimum fix per X143: use an approved spawn interface natively accepting argv/cwd/env={}, OR obtain an explicit Root ruling that systemd full-clearance effective-empty equals explicit {}; plus trusted creation-time observation of the ACTUAL env process and three-variable delivery verification. Seal still unexecuted, quota 0/1 | Controller collected host manager identity evidence read-only (HOST-MANAGER-IDENTITY.txt); equivalence question goes to Root in R44 together with the iso-kit resubmission |"
+      },
+      {
+        "line": 1329,
+        "text": "| S406 | 2026-11-29 16:08 | Xingchi gpt-6.1-sol | A15 Tab successor freeze generation (S403 guard-method fix) | Done: generation S406-A15-Tab-Freeze-02 on the same S401 post-image (1,540 files + 137 directories, two prep readbacks zero drift, all pin checks match). Proof methods corrected: (1) lock holding proven holder-internally - supervisor own fd flock(LOCK_EX|LOCK_NB), fd/path dev+inode re-checked periodically, same-namespace short-lived child must get EWOULDBLOCK on independent open; /proc/locks PID matching abolished. (2) No-overlap rests primarily on exclusive-flock semantics (all compliant project Go runs take the same lock) plus full freeze guards at pre-run/inter-stage/per-second/final; /proc demoted to auxiliary record, unreadable items logged invisible, no whole-system claim from a partial scan. Stage commands, selectors, expected sets, single allowed SKIP, banned set and DEFERRED app package carried over verbatim; new evidence dir, run-01 empty; S403 stop originals untouched | X134 re-preflight dispatched; run seat assigned to S407 on PASS |"
+      },
+      {
+        "line": 1331,
+        "text": "| X134d | 2026-11-29 16:13 | Xingchi gpt-6.1-sol | S406 Tab Freeze-02 re-preflight | PREFLIGHT_PASS: holder-internal lock proof accepted (own-fd flock + inode re-checks + same-namespace EWOULDBLOCK contention probes; no /proc/locks PID matching); no-overlap equivalence accepted (exclusive-flock semantics for compliant runs + full freeze guards, proc scan auxiliary with invisible items honestly logged, no whole-system claim); freeze independently re-read at 1,540/1,540 files and 137/137 directories, zero drift, run-01 empty. Reviewer note: the wrapper has no built-in flock, so the run supervisor must hold the lock continuously while invoking it | S407 run dispatched |"
+      },
+      {
+        "line": 1333,
+        "text": "| S404 | 2026-11-29 16:07 | Xingchi gpt-6.1-sol | NC1 iso-kit r3 static revision (R43 two branches) | Done, create-only new generation git-nc1-isokit-20261129-r3: manifest 189,804 B / 49e503d2..., 880 members all MATCH; 48 diffs vs r2, all within the two ruled branches plus their docs/criteria; 27 negative-case forms honestly marked NOT_EXECUTED; accepted calibers not rolled back; S389/r2/X142 originals verified unchanged; PID 1 causality OPEN preserved. Zero dynamic execution | X144 named offline review dispatched (pre-named) |"
+      },
+      {
+        "line": 1335,
+        "text": "| S407 | 2026-11-29 16:19 | Xingchi gpt-6.1-sol | A15 Tab Freeze-02 run (X134d PREFLIGHT_PASS) | RAN AND STOPPED ON A REAL BUILD FAILURE: supervisor lock discipline fully proven (own-fd flock held throughout, 23/23 contention probes EWOULDBLOCK, all freeze guards zero drift). Stage 1: 12 editor A15 identities PASS (all editor-side, incl. fixed-oracle counterparts); then app package build-fail - formats/markdown/image.go:877-878 int/int64 type errors in S397 A9 batch-1 code (max() argument types; struct literal field) - so the 10 app A15 identities are NOT_RUN (never started, not FAIL) and stages 2-3 never started. Honest blemish recorded: full-guard longest start interval was 2.32 s (119 MB hash pass on the throttled VM), so a strict 1 s guard cadence was not literally met. A15-K12-TAB-001 stays OPEN | S408 dispatched: minimal type fix in image.go only (A9 writer line), single-package build verification under the slot, no test identities run; Tab Freeze-03 will follow on the new pin |"
+      },
+      {
+        "line": 1337,
+        "text": "| X144 | 2026-11-29 16:21 | Xingchi gpt-6.1-sol | S404 NC1 iso-kit r3 named offline review (pre-named) | PASS - resubmittable (all three items): branch 1 verified in code (diagnostics best-effort and separated, cleanup via dir-fd identity check + original-group cgroup.kill, no signal to substitute groups, 71 preserved unconfirmable, no finished, next domain refused); branch 2 verified (root exec snapshot + abort-ready tracee_pid + NSpid + start time + TracerPid + stop state cross-checked, unique in-group match, re-read immediately before signaling, any gap = NO_SIGNAL, pidfd only fixes the recipient); completeness verified (880 members match, 48 diffs confined to the two branches and their docs, accepted calibers intact, 27 negative forms marked not-executed, S389/r2/X142 originals unchanged). PASS is not a Q launch permit; launch-signing materials remain separate | R44 submitted: iso-kit Q resubmission + seal systemd effective-empty equivalence question |"
+      },
+      {
+        "line": 1339,
+        "text": "| R44 | 2026-11-29 16:26 | ChatFlowsAI gpt-6.2-astra (Root) | NC1 iso-kit Q resubmission + seal systemd equivalence | Item 1: Q STAGE SIGNED WITH CONDITIONS - scope pinned to r3 + expected-pins d016e3de..., max 10 domains serial no retries in frozen order, early stop allowed, no skipping/substitution/11th domain. Launch needs a SEPARATE Root countersigning: host + control-tool identity, actual outside-domain cleanup body with named responsible person, supervision receipt + escalation routing (Bodhi is escalation recipient, not the host executor substitute), fixed UTC window, per-domain allocation originals (mode, sequence, unique run_id, new output dir, dedicated new empty exclusive cgroup with hierarchy + device/inode). R44 itself must not be used as the launcher start receipt; 0 domains started. Per-domain: prior domain needs emptied-evidence + sealing + named offline continuation opinion; 71/incomplete/unknown = stop; exit 0 is not Q PASS; PID 1 OPEN continues. Item 2: seal equivalence REJECTED (option b again) with two decisive reasons - (1) show-environment is the manager block, systemd assembles per-service variables (e.g. INVOCATION_ID) and UnsetEnvironment only deletes listed names, so LANG/PATH clearance cannot guarantee empty; (2) MainPID observation cannot bind between the two execs (env execs Python in the same PID; /proc environ reflects the current image). Acceptable form restated: a separately approved, identity/implementation-verifiable host manager natively taking absolute path + full argv + cwd + mandatory env={} with full-replacement semantics at the execve boundary (envp[0]==NULL), no shell, no wrappers, contract argv unchanged, with trusted association of the same request to the env image zero-entry env and to the Python exec three variables. Quota still 0/1, X140 PASS stands. Persisted as root-ruling-r44-20261129.md | Next: S410 Q launch-signing package + S411 minimal spawn-manager authoring (reviewer X145 pre-named), then R45 |"
+      },
+      {
+        "line": 1341,
+        "text": "| S410 | 2026-11-29 16:37 | Xingchi gpt-6.1-sol | NC1 Q launch-signing package (R44 condition 2) | Done, create-only package git-nc1-q-launch-signing-20261129 (manifest ccfda7ac..., 34 files): object binding vs X144/R44 item by item, host/control-tool identity (hostname htch-runtime, boot 4b6fa1cd..., kernel 7.0.0-44, python3 e50d468e..., bwrap e3189038...), controller host-run form with Bodhi as escalation recipient only, window PROPOSAL 2026-11-29T10:00-16:00Z (unsigned, not a receipt), 10-domain allocation plan in frozen order with pending actuals. Zero domains started | Controller appendix executed: all 10 dedicated cgroups created exclusively on the host, empty, unique inodes 33059-33230 (dev 30), receipts + raw readbacks filed; BUT all four frozen limit files are absent in every leaf (controllers not delegated in root subtree_control) - recorded OPEN per the package stop rule, no root policy changed unilaterally; goes to Root in R45 |"
+      },
+      {
+        "line": 1343,
+        "text": "| CTRL | 2026-11-29 16:41 | Bodhi (controller host) | Q cgroup allocation persistence + controllers diagnosis | DECISIVE HOST FACT: the 10 allocated cgroups (real receipts at 08:37:28Z) were ALL GONE ~25 s later under the same boot_id; a controlled create-in-one-invocation / check-in-the-next diagnostic reproduced the disappearance - each host invocation lives in its own cgroup-namespace lifecycle, so pre-allocation cannot persist to a later launch on this runtime. Additionally the namespace root cgroup.controllers is EMPTY: no cpu/memory/pids controllers exist in the delegated subtree at all, so the frozen limit files can never appear in any leaf. R44 advance-allocation launch model is therefore not executable as specified on this host; both blockers documented in the appendix (LIMITS-OPEN + CGROUP-PERSISTENCE-OPEN) and go to Root in R45 for a model ruling (in-process allocation amendment / stay unlaunched / other) | R45 will combine this with the S411 spawn-manager approval once X145 lands |"
+      },
+      {
+        "line": 1345,
+        "text": "| S411 | 2026-11-29 16:41 | Xingchi gpt-6.1-sol | NC1 seal dedicated spawn manager authoring (R44 option-b form) | Done, create-only package git-nc1-seal-spawnmgr-20261129: design + single-file manager source (sha256 358d5572...) + fixed contract request + offline self-checks + approval checklist. Syntax/AST and contract dry-run pass; 12 bad requests all rejected with zero fork/execve/execution-branch calls; 70 payload members match, 99 old-material nodes unchanged. Manager never dynamically run; no seal, no preparer, no ticket | X145 static review dispatched (pre-named) |"
+      },
+      {
+        "line": 1347,
+        "text": "| S409 | 2026-11-29 16:35 | Xingchi gpt-6.1-sol | A15 Tab Freeze-03 generation (after restart re-dispatch) | Done: generation S409-A15-Tab-Freeze-03, manifest ba2df77f... (1,540 files / 137 directories, 119,092,942 B); only image.go swapped to the S408 post-image (0e0e72ae...), other 1,539 files and all directory sets exactly equal to Freeze-02, two spaced full readbacks zero drift; S408 build receipt registered as consumed input. Guard cadence corrected to back-to-back full passes with recorded actual start/finish/duration (S407 measured longest start interval 2.32 s - the fixed 1 s claim dropped); /proc keeps the 250 ms target with actuals logged. All identities NOT_RUN; S407 12 PASS not carried in | X134 Freeze-03 preflight dispatched; run seat S412 on PASS |"
+      },
+      {
+        "line": 1349,
+        "text": "| X145 | 2026-11-29 16:44 | Xingchi gpt-6.1-sol | S411 NC1 seal spawn manager static review (pre-named) | PASS - submittable for Root written approval (all four items): interface admits no env mode other than {} (exact key set, byte-pin bound request, 12 bad requests all rejected pre-fork with named reasons, sentinel counts 0); record-before-release ordering verified in source (pipe, single fork, latch, parent writes + fsyncs the full execve record, single release, child os.execve(path, argv, {})); association model verified (WNOWAIT identity keeping, same-child sampling, exactly-three-variables over three coherent stable samples, sticky nonconformity); minimality and identity pins verified (manifest af689f53..., source 358d5572..., request b0d0e211... matching EXECUTION.md step-5 argv item by item). Scope note stated openly: the first-layer zero-env proof is the declared trusted-manager causal model, NOT a captured kernel event of the first exec - Root must explicitly accept or reject that model | R45 submitted: Q launch-model ruling (two measured host blockers) + spawn-manager written approval |"
+      },
+      {
+        "line": 1351,
+        "text": "| X134e | 2026-11-29 16:49 | Xingchi gpt-6.1-sol | S409 Tab Freeze-03 re-preflight | PREFLIGHT_PASS: X141 precondition satisfied with the consumed image.go pin matching; freeze delta exactly one file vs Freeze-02, independent full re-read zero drift; back-to-back guard cadence accepted (no fixed-interval claim, inter-stage/final guards unchanged); plan carried over verbatim, all NOT_RUN, S407 12 PASS not merged | S412 run dispatched after the seal window closed |"
+      },
+      {
+        "line": 1352,
+        "text": "| CTRL-SEAL-EXEC-01 | 2026-11-29 16:50 | Bodhi controller host (manager: Xingchi-authored S411, Root-approved R45) | NC1 r3 static seal - THE one execution | FAILED_STOPPED AT P0, ZERO SIDE EFFECTS: the approved spawn manager performed exactly as approved (single fork, record fsynced before release, os.execve(env, argv, {}), 16/16 samples of the Python image exactly-three-variables, stable, no sticky issues; layer-1 zero-env stands on the R45-accepted causal proof, not directly observed). The preparer emitted ENVIRONMENT_MEASURED then self-stopped: environment contract mismatch: identity - the frozen contract pins uid_map/gid_map = 0 0 1 (probed in the authoring sandbox namespace) while the approved host executor runs under this runtime userns mapping 0 131072 65536; every other environment field matched. sealed-generation-01/receipt/failure all absent (P0 writes nothing by design); failure preservation manifest filed create-only at tasks/ctrl-seal-exec-01-failure-preservation.md; NO retry. Quota accounting and successor path put to Root in R46 |"
+      },
+      {
+        "line": 1354,
+        "text": "| R46 | 2026-11-29 16:52 | ChatFlowsAI gpt-6.2-astra (Root) | NC1 seal execution accounting + successor path ruling | (1) QUOTA CONSUMED 1/1, balance zero - launch accounting not product accounting; the preparer DID start (ENVIRONMENT_MEASURED 08:49:57Z) and self-stopped at P0, so it is not an unconsumed pre-launch stop; r3 closed FAILED_STOPPED / STATIC_SEAL_UNCONFIRMED / GIT_HOLD, originals preserved, no retry, no backfilled failure/receipt. (2) Successor option A approved for AUTHORING + REVIEW ONLY (no execution, no new quota): a new isolated generation may change ONLY required_observations.identity uid_map/gid_map, re-pinned to the host-measured originals (0 131072 65536) with a named host-session sampling original (UTC/bytes/SHA-256); compilation_observation stays verbatim as sandbox history; every generation binding (package path, manifest, request, ticket, seal root, receipt/failure, manager evidence dir) listed old/new/reason - the S411 manager hard-pins the old request/evidence dir so a successor manager generation is required too. Two pre-named independent reviewers re-review at the X140 and X145 scopes respectively; dual PASS goes back to Root, which alone may grant a new one-time quota in writing before any new ticket. Option B rejected; C is the stop point if conditions cannot be proven | Host identity sampling original taken by the controller (CTRL-HOST-SAMPLE-20261129-01, filed in goals tasks); successor authoring (preparer r4 + manager gen-2, reviewers X146/X147 pre-named) held until the S412 Tab run finishes (freeze-window discipline) |"
+      }
+    ],
+    "supplemental_scope": [
+      "X137 report despite earlier ledger position",
+      "S412 actual report/raw",
+      "S413 dispatch only",
+      "S414 dispatch only"
+    ]
+  },
+  "accounting": {
+    "debts": {
+      "opening": 58,
+      "added": 6,
+      "closed": 2,
+      "ending": 62
+    },
+    "identities": {
+      "opening": 175,
+      "added": 4,
+      "removed": 0,
+      "ending": 179
+    }
+  },
+  "mechanical_checks": {
+    "debt_unique_ids": 72,
+    "debt_total_closed": 10,
+    "debt_total_open": 62,
+    "identity_unique": 179,
+    "identity_top": 99,
+    "identity_sub": 80,
+    "validation6_G1": 73,
+    "validation6_G2": 5369,
+    "collisions": {
+      "G1": [],
+      "G2": []
+    },
+    "S412_raw_counts": {
+      "PASS": 13,
+      "FAIL": 1,
+      "NOT_RUN": 8
+    },
+    "S412_actual_unique_run": 14,
+    "S412_actual_unique_terminal": 14,
+    "S412_duplicate_runs": 0,
+    "S412_duplicate_terminals": 0,
+    "S412_unexpected_identities": [],
+    "S412_package_terminals": [
+      {
+        "package": "levnote.local/native/ui/editor",
+        "action": "pass",
+        "line": 113
+      },
+      {
+        "package": "levnote.local/native/app",
+        "action": "fail",
+        "line": 172
+      }
+    ],
+    "S412_regressions": [
+      {
+        "source": "S412:02-app-related-t02-color.not-run.json",
+        "roots": 55,
+        "full_depth": 168,
+        "status": "NOT_RUN"
+      },
+      {
+        "source": "S412:03-editor-existing.not-run.json",
+        "roots": 166,
+        "full_depth": 525,
+        "status": "NOT_RUN"
+      }
+    ],
+    "S407_results_merged": false,
+    "S416_new_product_execution": "NOT_RUN",
+    "review_scope": "AUTHOR_MECHANICAL_CHECK_NOT_INDEPENDENT_REVIEW"
+  },
+  "originals_readback": [
+    {
+      "source": "S377-RESULT",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S377-RESULT-SUPPLEMENT-01",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S394-RESULT",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "PREDECESSOR:debt-ledger.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "PREDECESSOR:identity-delta.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "PREDECESSOR:evidence-index.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "PREDECESSOR:accumulation-02/debt-ledger.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "PREDECESSOR:accumulation-02/identity-delta.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "PREDECESSOR:accumulation-02/evidence-index.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "GOALS:s377-result-full.md",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "GOALS:s394-result-full.md",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X134",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X137",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X138",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X139",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X140",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X141",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X142",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X143",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X144",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X145",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X134b",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X134c",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X134d",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "X134e",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S388",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S389",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S391",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S392",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S393",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S395",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S396",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S397",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S398",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S399",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S400",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S402",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S403",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S404",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S405",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S407",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S408",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S410",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390b",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390c",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390d",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S388b",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S411",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R37",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R38",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R39",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R40",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R41",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R42",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R43",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R44",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R45",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "R46",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S413-DISPATCH",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S414-DISPATCH",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S416-DISPATCH",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "CTRL-HOST-SAMPLE-20261129-01",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "CTRL-SEAL-EXEC-01",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "CTRL-SEAL-RESULT",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "CTRL-SEAL-REQUEST",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "SESSION-LEDGER",
+      "bounded_segment_equal": true,
+      "whole_file_equal": true
+    },
+    {
+      "source": "V6G1",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "V6G2",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S383-STDOUT",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S381-A9-PLAN",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412-CASES",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412-RAW",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412:02-app-related-t02-color.not-run.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412:03-editor-existing.not-run.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412-ACCOUNTING-CORRECTION",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412-RECEIPT",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S412-EXECUTION-RESULT",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:artifact-manifest.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:caller-pins-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:execution-plan-frozen.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:execution-status.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:final-verification.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:four-stopped-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:freeze-readback-01.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:freeze-readback-02.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:frozen-inputs.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:inputs-28-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:preparation-complete.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:regression-current-source-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:s374-after-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:s374-excluded-identities.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S401-FREEZE:scenario-contract-s399-as-registered.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:artifact-manifest.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:execution-plan-frozen.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:execution-status.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:freeze-readback-01.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:freeze-readback-02.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:frozen-inputs.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:preparation-checks.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:s401-source-frozen-inputs.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S406-FREEZE:startup-and-pin-guards.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:artifact-manifest.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:caller-pins-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:consumed-inputs.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:execution-plan-frozen.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:execution-status.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:four-stopped-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:freeze-readback-01.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:freeze-readback-02.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:frozen-inputs.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:generation-delta.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:inputs-28-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:preparation-checks.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:s374-after-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:s374-excluded-identities.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:s406-source-execution-plan-frozen.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:s406-source-frozen-inputs.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:scenario-contract-s399-as-registered.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:source-contract-check.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S409-FREEZE:startup-and-pin-guards.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390d:component-matrix.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390d:matrix-summary.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390d:binding-chain.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "S390d:member-comparisons.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "Q-APPENDIX:MANIFEST.txt",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "Q-APPENDIX:LIMITS-OPEN.md",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "Q-APPENDIX:CGROUP-PERSISTENCE-OPEN.md",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "Q-APPENDIX:ALLOCATIONS-INDEX.json",
+      "bytes_and_sha256_unchanged": true
+    },
+    {
+      "source": "Q-APPENDIX:HOST-IDENTITY.json",
+      "bytes_and_sha256_unchanged": true
+    }
+  ],
+  "deliverables_excluding_this_index": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s416-evidence/batch-03.md",
+      "bytes": 75484,
+      "sha256": "d49825f27be9990408cf05f3c58a48c9aff228f88f5134e4ddfd318dfbf613a0",
+      "preimage": "ABSENT",
+      "operation": "CREATE_ONLY"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s416-evidence/debt-ledger.json",
+      "bytes": 149600,
+      "sha256": "68e2f131b82b6a7b14ba102506ab3a6713c018b867ff3f626a5b3bdea5f09ce0",
+      "preimage": "ABSENT",
+      "operation": "CREATE_ONLY"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s416-evidence/identity-delta.json",
+      "bytes": 141306,
+      "sha256": "0d7adcb4f8157d45c56530f3945ef98589de0f26bf1bea2ffc585b0c881a725f",
+      "preimage": "ABSENT",
+      "operation": "CREATE_ONLY"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s416-evidence/reconciliation.md",
+      "bytes": 3268,
+      "sha256": "9591aa9c3657d75f6241f41f732ec173fa149524263c205e6b44592f598e55ab",
+      "preimage": "ABSENT",
+      "operation": "CREATE_ONLY"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s416-result.md",
+      "bytes": 2316,
+      "sha256": "d435cfb43f8bc2c3376a1ddc8889dd23d5d8d19f03c10a3b1e9469075b2ca6f1",
+      "preimage": "ABSENT",
+      "operation": "CREATE_ONLY"
+    }
+  ],
+  "goals_delivery": {
+    "status": "NOT_COMPLETED_OUTSIDE_WRITABLE_ROOT",
+    "intended_path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s416-result.md",
+    "actual_report": "/home/hatch/workspace/projects/LevNote/tasks/s416-result.md",
+    "approval_policy": "never"
+  },
+  "acceptance": "NOT_ACCEPTANCE_NOT_FINAL_FREEZE_L5_NOT_RUN"
+}

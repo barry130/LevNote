@@ -1,0 +1,624 @@
+{
+  "schema": "LEVNOTE_S380_EFFECTIVE_CONFIG_V1",
+  "observed_utc": "2026-11-29T06:01:20.874625+00:00",
+  "preflight": {
+    "result": "PASS_STATIC_PRECONDITIONS",
+    "index_version": 2,
+    "index_entries": 7748,
+    "gitlinks": [],
+    "global_config_absent": true,
+    "home_gitconfig_absent": true,
+    "repo_config_exact_allowlist_only": true,
+    "hooks_samples_only": true,
+    "worktree_config_and_modules_absent": true,
+    "note": "Wrapper can mutate in other states; this is an observation of this one query window, not generic purity."
+  },
+  "effective_configs": [
+    {
+      "label": "environment-default",
+      "argv": [
+        "git",
+        "config",
+        "--list",
+        "--show-origin",
+        "--show-scope",
+        "--null"
+      ],
+      "exit": 0,
+      "records": [
+        {
+          "scope": "system",
+          "origin": "file:/etc/gitconfig",
+          "key": "safe.directory",
+          "value": "/home/hatch",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.repositoryformatversion",
+          "value": "0",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.filemode",
+          "value": "true",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.bare",
+          "value": "false",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.logallrefupdates",
+          "value": "true",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "remote.origin.url",
+          "value": "https://github.com/barry130/LevNote.git",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "remote.origin.fetch",
+          "value": "+refs/heads/*:refs/remotes/origin/*",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "branch.main.remote",
+          "value": "origin",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "branch.main.merge",
+          "value": "refs/heads/main",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "user.name",
+          "value": "canace",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "user.email",
+          "value": "2358196372@qq.com",
+          "value_present": true
+        },
+        {
+          "scope": "command",
+          "origin": "command line:",
+          "key": "core.hookspath",
+          "value": "/dev/null",
+          "value_present": true
+        }
+      ],
+      "record_count": 12,
+      "raw_saved": false,
+      "note": "All returned entries are retained in order; only sensitive values are redacted. Empty helper resets helper list."
+    },
+    {
+      "label": "selected-network-command-overlay",
+      "argv": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=store --file=/home/hatch/.git-credentials-levnote",
+        "config",
+        "--list",
+        "--show-origin",
+        "--show-scope",
+        "--null"
+      ],
+      "exit": 0,
+      "records": [
+        {
+          "scope": "system",
+          "origin": "file:/etc/gitconfig",
+          "key": "safe.directory",
+          "value": "/home/hatch",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.repositoryformatversion",
+          "value": "0",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.filemode",
+          "value": "true",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.bare",
+          "value": "false",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "core.logallrefupdates",
+          "value": "true",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "remote.origin.url",
+          "value": "https://github.com/barry130/LevNote.git",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "remote.origin.fetch",
+          "value": "+refs/heads/*:refs/remotes/origin/*",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "branch.main.remote",
+          "value": "origin",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "branch.main.merge",
+          "value": "refs/heads/main",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "user.name",
+          "value": "canace",
+          "value_present": true
+        },
+        {
+          "scope": "local",
+          "origin": "file:.git/config",
+          "key": "user.email",
+          "value": "2358196372@qq.com",
+          "value_present": true
+        },
+        {
+          "scope": "command",
+          "origin": "command line:",
+          "key": "core.hookspath",
+          "value": "/dev/null",
+          "value_present": true
+        },
+        {
+          "scope": "command",
+          "origin": "command line:",
+          "key": "credential.helper",
+          "value": "",
+          "value_present": true
+        },
+        {
+          "scope": "command",
+          "origin": "command line:",
+          "key": "credential.helper",
+          "value": "store --file=/home/hatch/.git-credentials-levnote",
+          "value_present": true
+        }
+      ],
+      "record_count": 14,
+      "raw_saved": false,
+      "note": "All returned entries are retained in order; only sensitive values are redacted. Empty helper resets helper list."
+    }
+  ],
+  "config_source_pins": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.git/config",
+      "type": "file",
+      "mode": "0o660",
+      "uid": 0,
+      "gid": 0,
+      "device": 94,
+      "inode": 877952,
+      "nlink": 1,
+      "lstat_bytes": 309,
+      "mtime_ns": 1795702821999486792,
+      "acl_xattrs": {},
+      "bytes": 309,
+      "sha256": "55f626889901f40a7d4159be16c8e665dbb8492862a517577eae25e4ec6ea51f",
+      "content_utf8": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = false\n\tlogallrefupdates = true\n[remote \"origin\"]\n\turl = https://github.com/barry130/LevNote.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n[branch \"main\"]\n\tremote = origin\n\tmerge = refs/heads/main\n[user]\n\tname = canace\n\temail = 2358196372@qq.com\n"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.git/config.worktree",
+      "type": "absent"
+    },
+    {
+      "path": "/etc/gitconfig",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 65534,
+      "gid": 65534,
+      "device": 42,
+      "inode": 546,
+      "nlink": 1,
+      "lstat_bytes": 32,
+      "mtime_ns": 1795928879130458305,
+      "acl_xattrs": {},
+      "bytes": 32,
+      "sha256": "57a425ad8642d488756ba0498c962fc834a236a8b4142b186341abc637f2b8cc",
+      "content_utf8": "[safe]\n\tdirectory = /home/hatch\n"
+    },
+    {
+      "path": "/var/lib/hatch/git/config",
+      "type": "absent"
+    },
+    {
+      "path": "/home/hatch/.gitconfig",
+      "type": "absent"
+    },
+    {
+      "path": "/home/hatch/.config/git/config",
+      "type": "absent"
+    }
+  ],
+  "environment_related_keys_only": [
+    "ALL_PROXY",
+    "CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS",
+    "GIT_PAGER",
+    "GIT_SSL_CAINFO",
+    "HOME",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "JARVIS_INFERENCE_PROXY_SOCK",
+    "JARVIS_STEFI_PROXY_SOCK",
+    "JARVIS_TELEMETRY_PROXY_SOCK",
+    "LANG",
+    "LC_ALL",
+    "NODE_EXTRA_CA_CERTS",
+    "NODE_USE_ENV_PROXY",
+    "NO_PROXY",
+    "PATH",
+    "SSL_CERT_FILE",
+    "all_proxy",
+    "http_proxy",
+    "https_proxy",
+    "no_proxy"
+  ],
+  "environment_values_not_collected": true,
+  "caller_overlay": {
+    "GIT_OPTIONAL_LOCKS": "0 (collection only)",
+    "credential.helper": [
+      "",
+      "store --file=/home/hatch/.git-credentials-levnote"
+    ],
+    "GIT_TERMINAL_PROMPT": "0 (proposed future network template, not current environment)"
+  },
+  "hooks": {
+    "effective_core_hookspath": "/dev/null via wrapper command-scope injection",
+    "samples": [
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/applypatch-msg.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64215,
+        "nlink": 1,
+        "lstat_bytes": 478,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 478,
+        "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/commit-msg.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64220,
+        "nlink": 1,
+        "lstat_bytes": 896,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 896,
+        "sha256": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/fsmonitor-watchman.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64218,
+        "nlink": 1,
+        "lstat_bytes": 4726,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 4726,
+        "sha256": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/post-update.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64214,
+        "nlink": 1,
+        "lstat_bytes": 189,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 189,
+        "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/pre-applypatch.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64211,
+        "nlink": 1,
+        "lstat_bytes": 424,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 424,
+        "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/pre-commit.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64223,
+        "nlink": 1,
+        "lstat_bytes": 1649,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 1649,
+        "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/pre-merge-commit.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64213,
+        "nlink": 1,
+        "lstat_bytes": 416,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 416,
+        "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/pre-push.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64219,
+        "nlink": 1,
+        "lstat_bytes": 1374,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 1374,
+        "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/pre-rebase.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64216,
+        "nlink": 1,
+        "lstat_bytes": 4898,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 4898,
+        "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/pre-receive.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64212,
+        "nlink": 1,
+        "lstat_bytes": 544,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 544,
+        "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/prepare-commit-msg.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64224,
+        "nlink": 1,
+        "lstat_bytes": 1492,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 1492,
+        "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/push-to-checkout.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64217,
+        "nlink": 1,
+        "lstat_bytes": 2783,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 2783,
+        "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/sendemail-validate.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64222,
+        "nlink": 1,
+        "lstat_bytes": 2308,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 2308,
+        "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92"
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/.git/hooks/update.sample",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 65534,
+        "device": 94,
+        "inode": 64221,
+        "nlink": 1,
+        "lstat_bytes": 3650,
+        "mtime_ns": 1795087330000000000,
+        "acl_xattrs": {},
+        "bytes": 3650,
+        "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+      }
+    ],
+    "caller_override_remains_possible": true
+  },
+  "attributes": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.git/info/attributes",
+      "type": "absent"
+    },
+    {
+      "path": "/etc/gitattributes",
+      "type": "absent"
+    },
+    {
+      "path": "/home/hatch/.config/git/attributes",
+      "type": "absent"
+    },
+    {
+      "path": "/home/hatch/.gitattributes",
+      "type": "absent"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.gitattributes",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 64585,
+      "nlink": 1,
+      "lstat_bytes": 3324,
+      "mtime_ns": 1795087332000000000,
+      "acl_xattrs": {},
+      "bytes": 3324,
+      "sha256": "888a7b07fb555cbf945cb79ae9dce841a120610d11c773140bb1e0ddd416aa35",
+      "content_utf8": "# 行尾归属与二进制判定。\n#\n# ## 为什么这个文件必须在第一次提交之前就存在\n#\n# 本机的全局 git 配置是 `core.autocrlf = true`（Windows 上的常见默认）。没有这个文件时：\n#\n# - `git add` 会把工作区里的 CRLF 归一成 LF 存进 blob；\n# - 换一台机器 clone 出来，又会把 LF 展开成 CRLF。\n#\n# 对普通源码这无所谓。但 `tests/fixtures/` 里放的是**逐字节敏感**的\n# 编码 / 行尾测试样本 —— 它们的字节序列**就是被测对象本身**。\n# 归一化不是「格式差异」，是**把测试意图删掉**：\n#\n#   mixed-endings.txt  工作区 10B（`a\\n b\\r\\n c\\n d\\r\\n`）\n#                      归一化后 8B  ——「混排」这个唯一的测试点没了\n#   crlf-gbk.md        工作区 28B（GBK 字节 + CRLF）\n#                      归一化后 25B ——「保存不改行尾」测不到了\n#\n# 实测过：在这两条规则加进来之前，暂存区里的 blob 已经就是被改写过的\n# 8B / 25B。**一旦提交，错误的字节就进了历史**，之后只能改写历史才能修。\n# 所以这个文件是「第一次提交前的一次性动作」，不是可以往后排的收尾项。\n\n# ---------------------------------------------------------------------------\n# 默认：仓库里存 LF，检出时也保持 LF\n# ---------------------------------------------------------------------------\n# 与 `.editorconfig` 的 `end_of_line = lf` 对齐。\n# 不依赖 `text=auto` 的裸默认行为：在 `core.autocrlf=true` 的机器上它会把检出\n# 变成 CRLF，既和 `.editorconfig` 冲突，也会让 diff 里混进大量行尾噪声。\n* text=auto eol=lf\n\n# ---------------------------------------------------------------------------\n# 例外：逐字节敏感的测试样本，不参与任何转换\n# ---------------------------------------------------------------------------\n# `-text` = 按二进制处理，进出原样。这比 `binary` 精确：只关掉文本转换，\n# 不额外关掉 diff（这些是纯文本样本，出问题时希望 diff 能看）。\ntests/fixtures/** -text\n\n# ---------------------------------------------------------------------------\n# 冻结交接/验收证据（native/handoffs）：字节即证据，任何转换都是改写证据。\n# 2026-11-11 实测：* text=auto eol=lf 把钉死的 inputs-02.json（244,715B，\n# 混排行尾，SHA256 a51734c0…）归一成 238,674B 的 LF blob，Linux 检出后\n# 失配，守卫 prepare 的 pinned_file 直接拒绝。同 tests/fixtures 先例，进出原样。\nnative/handoffs/** -text\n\n# Selected original-path evidence included for the 2026-11-19 Harness handoff.\n# Preserve logs, SHA-pinned manifests and baseline fixture bytes exactly.\n.localtools/noteboard-parity-20261119/** -text\n.localtools/flowix-chrome-20261116-test-03/** -text\n.localtools/gate.sh -text\n.localtools/flowix-chrome-validate-20261116.py -text\n.localtools/flowix-chrome-preview-build-20261116.py -text\n\n# native 测试样本同 tests/fixtures：逐字节敏感的被测对象。\nnative/formats/mindmap/testdata/** -text\n\n# ---------------------------------------------------------------------------\n# 真·二进制\n# ---------------------------------------------------------------------------\n*.png  binary\n*.ico  binary\n*.icns binary\n"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/native/handoffs/remote-box-preparation-20261111/snapshot-01/native/vendor/github.com/egoist/mygo/.gitattributes",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 35091,
+      "nlink": 1,
+      "lstat_bytes": 19,
+      "mtime_ns": 1795087334000000000,
+      "acl_xattrs": {},
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+      "content_utf8": "* text=auto eol=lf\n"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/native/handoffs/remote-box-preparation-20261111/snapshot-02/native/vendor/github.com/egoist/mygo/.gitattributes",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 33742,
+      "nlink": 1,
+      "lstat_bytes": 19,
+      "mtime_ns": 1795087334000000000,
+      "acl_xattrs": {},
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+      "content_utf8": "* text=auto eol=lf\n"
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/native/vendor/github.com/egoist/mygo/.gitattributes",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 30884,
+      "nlink": 1,
+      "lstat_bytes": 19,
+      "mtime_ns": 1795087334000000000,
+      "acl_xattrs": {},
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+      "content_utf8": "* text=auto eol=lf\n"
+    }
+  ],
+  "include_filter_eol": {
+    "all_effective_include_filter_autocrlf_eol_safecrlf_keys": [],
+    "note": "Empty configured-key list is not a claim of no Git defaults or no attributes. Future add/commit exact path list and CLI/env/config must be frozen again; index/worktree and attributes are not accepted as final here."
+  },
+  "network": "NOT_RUN; no credential helper, credential fill/reject, PAT read, auth or ls-remote executed by S380",
+  "queries_authorization": "User S380 expressly permits read-only Git inspection; policy does not authorize commit/push. No alternate git.real entry selected."
+}

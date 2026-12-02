@@ -1,0 +1,40 @@
+{
+  "time_utc": "2026-11-29T10:57:37.821773+00:00",
+  "contract": {
+    "x134": "PREFLIGHT_PASS",
+    "x134_sha256": "ec395694d06e94dad90bb2abf41b3eca3e878cf3afbfeba2f4c35f92310c518f",
+    "assignment_sha256": "7cda34ed5f4e845cca9f83d34491086b81d374a90733640be304500f6160e6f1",
+    "executor_seat": "S420-ONLY",
+    "pid": 4659,
+    "namespace_pid": 2,
+    "starttime": "164427",
+    "namespace": {
+      "pid": "pid:[4026532925]",
+      "mnt": "mnt:[4026532753]",
+      "user": "user:[4026532749]"
+    },
+    "generation": "S419-A15-Tab-Freeze-04",
+    "manifest_sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29",
+    "plan_sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b",
+    "stage_counts": {
+      "01-full-twenty-two": [
+        22,
+        22
+      ],
+      "02-app-related-t02-color": [
+        55,
+        168
+      ],
+      "03-editor-existing": [
+        166,
+        525
+      ]
+    },
+    "S374": 9,
+    "app_full_package": "DEFERRED"
+  },
+  "initial_run_entries": [
+    "s420-supervisor.py"
+  ],
+  "run_root": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/run-01"
+}

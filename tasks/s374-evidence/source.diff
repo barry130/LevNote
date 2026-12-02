@@ -1,0 +1,1141 @@
+--- before/native/app/search_navigation.go
++++ after/native/app/search_navigation.go
+@@ -24,6 +24,9 @@
+ )
+ 
+ type findNavigationCache struct {
++	// Host focus/issue ownership outlives a cold search scan. Keep it across
++	// cache invalidation; it is not itself a search result or a new epoch.
++	host          findHostState
+ 	tab           *Tab
+ 	doc           *document.Document
+ 	editor        *editor.Editor
+@@ -36,12 +39,128 @@
+ 	lastSelection text.Range
+ }
+ 
++// These optional observations use existing View lifecycle state. In particular
++// a readonly Scene exposes its existing request epoch, never a host-made epoch.
++type findSceneEpoch interface {
++	HostFindFocusIdentity() (epoch uint64, buffer *text.Buffer, version uint64)
++}
++
++type findIssueReason interface{ HostFindFocusIssue() (state, detail string) }
++
++var errFindComposition = errors.New("输入法正在组合文本；请先完成组合后再查找")
++
++type findFocusOwner struct {
++	tab          *Tab
++	doc          *document.Document
++	input        *editor.Editor
++	buffer       *text.Buffer
++	view         editor.View
++	version      uint64
++	hostEpoch    uint64
++	sceneEpoch   uint64
++	sceneBuffer  *text.Buffer
++	sceneVersion uint64
++	mode         string
++}
++
++type findIssueKey struct {
++	owner         findFocusOwner
++	state, detail string
++}
++
++type findHostState struct {
++	focus  *findFocusOwner
++	issues []findIssueKey
++}
++
++func captureFindOwner(t *Tab) findFocusOwner {
++	owner := findFocusOwner{tab: t, doc: t.Doc, input: t.Editor, buffer: t.Doc.Buffer,
++		view: t.View, version: t.Doc.Buffer.Version(), hostEpoch: t.formatHostEpoch, mode: t.Mode}
++	if scene, ok := t.View.(findSceneEpoch); ok {
++		owner.sceneEpoch, owner.sceneBuffer, owner.sceneVersion = scene.HostFindFocusIdentity()
++	}
++	return owner
++}
++
++func (a *App) findOwnerCurrent(owner findFocusOwner) bool {
++	return a.findTargetCurrent(owner.tab, owner.doc, owner.input, owner.buffer) &&
++		captureFindOwner(owner.tab) == owner
++}
++
++// hostFindFocusError is observational. Attachment is checked before consulting
++// either owner; retained Editor errors win unchanged over any View refusal.
++func (a *App) hostFindFocusError(t *Tab) error {
++	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil ||
++		!a.findTargetCurrent(t, t.Doc, t.Editor, t.Doc.Buffer) {
++		return errors.New("没有可查找的当前文档；请重新选择文档")
++	}
++	if a.commandPalette.composing || a.openDocuments.composing || a.findCompositionActive() || a.GoToLineComposing {
++		return errFindComposition
++	}
++	if err := t.Editor.InputActionError(); err != nil {
++		return err
++	}
++	if t.Doc.ReadOnly && t.Adapter != nil && t.Adapter.SceneEngine != nil && t.View == nil && t.Mode != "source" {
++		return errors.New("请等待本图就绪后显式重试查找")
++	}
++	if guard, ok := t.View.(editor.HostFindFocusGuard); ok {
++		return guard.HostFindFocusError()
++	}
++	if composer, ok := t.View.(editor.Composer); ok && composer.CompositionActive() {
++		return errFindComposition
++	}
++	return nil
++}
++
++func (a *App) admitHostFind(t *Tab) bool {
++	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil ||
++		!a.findTargetCurrent(t, t.Doc, t.Editor, t.Doc.Buffer) {
++		// No successor View or input is observed on an unattached request.
++		a.Message = "没有可查找的当前文档；请重新选择文档"
++		return false
++	}
++	owner := captureFindOwner(t)
++	err := a.hostFindFocusError(t)
++	if !a.findOwnerCurrent(owner) {
++		return false
++	}
++	if err == nil {
++		return true
++	}
++	a.Message = err.Error()
++	if errors.Is(err, text.ErrComposition) || errors.Is(err, text.ErrCompositionPending) {
++		a.Message = errFindComposition.Error() + "：" + err.Error()
++	} else if owner.input.InputActionError() != nil {
++		// Keep the native error itself intact; only its visible explanation
++		// adds the explicit recovery step required for retained refusals.
++		a.Message += "；请先处理当前输入后显式重试查找"
++	}
++	// Only actual provider/request/completion failures have this capability.
++	// Input, loading, stale and Label refusals are transient Message-only cases.
++	if reason, ok := err.(findIssueReason); ok {
++		state, detail := reason.HostFindFocusIssue()
++		key := findIssueKey{owner: owner, state: state, detail: detail}
++		for _, previous := range a.findNavigation.host.issues {
++			if previous == key {
++				return false
++			}
++		}
++		a.report(err)
++		issues := append(a.findNavigation.host.issues, key)
++		if len(issues) > issueHistoryLimit {
++			issues = append([]findIssueKey(nil), issues[len(issues)-issueHistoryLimit:]...)
++		}
++		a.findNavigation.host.issues = issues
++	}
++	return false
++}
++
+ // searchNavigationFind is a tiny test seam for counting cold scans. Production
+ // always uses the shared search implementation.
+ var searchNavigationFind = search.Find
+ 
+ func (a *App) invalidateFindCache() {
+-	a.findNavigation = findNavigationCache{lastIndex: -1}
++	a.findNavigation = findNavigationCache{lastIndex: -1, host: a.findNavigation.host}
+ 	a.FindIndex = -1
+ }
+ 
+@@ -74,6 +193,7 @@
+ }
+ 
+ func (a *App) clearFindFocusRequest() {
++	a.findNavigation.host.focus = nil
+ 	a.findFocus = findFocusNone
+ 	a.findFocusGeneration = 0
+ 	a.findFocusTab = nil
+@@ -87,7 +207,7 @@
+ 		return
+ 	}
+ 	if !a.ShowFind || a.ShowPlugins || a.findGeneration != a.findFocusGeneration ||
+-		!a.findTargetCurrent(a.findFocusTab, a.findFocusDoc, a.findFocusEditor, a.findFocusBuffer) {
++		a.findNavigation.host.focus == nil || !a.findOwnerCurrent(*a.findNavigation.host.focus) {
+ 		a.clearFindFocusRequest()
+ 	}
+ }
+@@ -100,7 +220,9 @@
+ 
+ func (a *App) toggleFind() {
+ 	if a.ShowFind {
+-		a.cancelFind()
++		if a.admitHostFind(a.Current()) {
++			a.cancelFind()
++		}
+ 		return
+ 	}
+ 	a.openFind()
+@@ -111,19 +233,15 @@
+ }
+ 
+ func (a *App) openFind() bool {
+-	if a.findCompositionActive() || a.GoToLineComposing {
+-		a.Message = "输入法正在组合文本；请先完成组合后再查找"
+-		return false
+-	}
+ 	t := a.Current()
+-	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil {
+-		a.Message = "没有可查找的文档"
+-		return false
+-	}
+-	if a.sourceCompositionActive(t) {
+-		a.Message = "输入法正在组合文本；请先完成组合后再查找"
+-		return false
+-	}
++	if !a.admitHostFind(t) {
++		return false
++	}
++	// Admission precedes all panel/focus effects for every caller.
++	if a.commandPalette.open {
++		a.closeCommandPalette()
++	}
++	a.ShowPlugins = false
+ 	if !a.ShowFind {
+ 		a.findGeneration++
+ 		a.ShowFind = true
+@@ -209,6 +327,8 @@
+ 	// A valid repeated request may keep the same Find generation; record the
+ 	// intent even when its one-shot target is consumed before completion builds.
+ 	a.findFocusIntentEpoch++
++	owner := captureFindOwner(t)
++	a.findNavigation.host.focus = &owner
+ 	input.CancelFocus()
+ 	a.findFocus = target
+ 	a.findFocusGeneration = generation
+@@ -218,30 +338,54 @@
+ 	a.findFocusBuffer = buffer
+ }
+ 
+-// resolveFindFocus applies a key/open request from the prior event after the
+-// Find controls have been bound. requestFindFocusAt already cancels the source
+-// reveal's pending focus, so this one-shot request owns the next focused target.
++// resolveFindFocus is called by the unchanged findbar after binding controls.
++// Retain a valid request until the frame's last App builder has finished; a
++// later document mount/Draw in this same frame can still replace its owner.
+ func (a *App) resolveFindFocus(generation uint64) {
++	if a.findFocus == findFocusNone {
++		return
++	}
++	owner := a.findNavigation.host.focus
++	if !a.ShowFind || a.ShowPlugins || generation != a.findGeneration ||
++		generation != a.findFocusGeneration || owner == nil || !a.findOwnerCurrent(*owner) {
++		a.clearFindFocusRequest()
++	}
++}
++
++// applyFindFocus runs at the end of commandPaletteDialog, the existing final
++// App builder (also when no palette is open). Resolve the current-pass binding
++// and focus it synchronously: Handle.Focus would leave an unguarded request
++// for MyGo to execute after subsequent builders/input callbacks.
++func (a *App) applyFindFocus(c *ui.Context) {
+ 	target := a.findFocus
+ 	if target == findFocusNone {
+ 		return
+ 	}
+-	t, doc, input, buffer := a.findFocusTab, a.findFocusDoc, a.findFocusEditor, a.findFocusBuffer
++	generation := a.findFocusGeneration
++	owner := a.findNavigation.host.focus
++	a.findNavigation.host.focus = nil
+ 	a.findFocus = findFocusNone
+ 	a.findFocusTab = nil
+ 	a.findFocusDoc = nil
+ 	a.findFocusEditor = nil
+ 	a.findFocusBuffer = nil
+-	if !a.ShowFind || generation != a.findGeneration ||
+-		generation != a.findFocusGeneration ||
+-		!a.findTargetCurrent(t, doc, input, buffer) {
++	a.findFocusGeneration = 0
++	if !a.ShowFind || a.findGeneration != generation ||
++		a.ShowPlugins || owner == nil || !a.findOwnerCurrent(*owner) {
++		return
++	}
++	// The actual effect is delayed. Recheck the same owner and readiness now;
++	// an expired owner is consumed silently, without messaging its successor.
++	if !a.admitHostFind(owner.tab) || !a.findOwnerCurrent(*owner) {
+ 		return
+ 	}
+ 	switch target {
+ 	case findFocusQuery:
+-		a.findQueryHandle.Focus()
++		a.findQueryHandle.CancelFocus()
++		c.Resolve(a.findQueryHandle).Focus()
+ 	case findFocusReplacement:
+-		a.findReplacementHandle.Focus()
++		a.findReplacementHandle.CancelFocus()
++		c.Resolve(a.findReplacementHandle).Focus()
+ 	}
+ }
+ 
+@@ -269,6 +413,7 @@
+ 		}
+ 	}
+ 	a.findNavigation = findNavigationCache{
++		host: a.findNavigation.host,
+ 		tab: t, doc: t.Doc, editor: t.Editor, buffer: buffer,
+ 		version: version, options: options, matches: offsets, err: searchErr,
+ 		lastIndex: -1,
+--- before/native/app/search_navigation_test.go
++++ after/native/app/search_navigation_test.go
+@@ -618,6 +618,147 @@
+ 
+ var benchmarkFindSink []findMatchOffset
+ 
++type hostFindGuardFixture struct {
++	err error
++	calls, flushes, warnings, releases, compositions int
++	epoch uint64
++	sceneBuffer *text.Buffer
++	composing bool
++	draw func()
++}
++
++func (v *hostFindGuardFixture) Draw(*ui.Context) {
++	if v.draw != nil { v.draw() }
++}
++func (v *hostFindGuardFixture) Release() { v.releases++ }
++func (v *hostFindGuardFixture) Warnings() []string { v.warnings++; return nil }
++func (*hostFindGuardFixture) Export(string) ([]byte, error) { return nil, nil }
++func (v *hostFindGuardFixture) Flush() error { v.flushes++; return nil }
++func (v *hostFindGuardFixture) CompositionActive() bool { v.compositions++; return v.composing }
++func (v *hostFindGuardFixture) HostFindFocusError() error { v.calls++; return v.err }
++func (v *hostFindGuardFixture) HostFindFocusIdentity() (uint64, *text.Buffer, uint64) {
++	if v.sceneBuffer == nil { return v.epoch, nil, 0 }
++	return v.epoch, v.sceneBuffer, v.sceneBuffer.Version()
++}
++
++type hostFindComposerFixture struct {
++	hostFindGuardFixture
++}
++
++// Hide the promoted guard by giving its name an incompatible method signature.
++func (*hostFindComposerFixture) HostFindFocusError(bool) error { return nil }
++
++type hostFindIssueFixture struct { state, detail string }
++func (e *hostFindIssueFixture) Error() string { return e.detail }
++func (e *hostFindIssueFixture) HostFindFocusIssue() (string, string) { return e.state, e.detail }
++
++func hostFindRetainedRefusal(t *testing.T, tab *Tab) error {
++	t.Helper()
++	buffer := text.NewWithLimit("a", 1)
++	tab.Doc.Buffer = buffer
++	tab.Editor.SetBuffer(buffer)
++	if err := buffer.ReplaceUTF16(0, 1, "b"); err != nil || !buffer.Undo() {
++		t.Fatal("cannot prepare redo branch", err)
++	}
++	if err := buffer.SetSelection(1, 0); err != nil { t.Fatal(err) }
++	tab.Editor.SetMarkedText(nil, "🙂", ui.TextInputRange{})
++	err := tab.Editor.InputActionError()
++	_, marked := tab.Editor.MarkedRange()
++	if !errors.Is(err, text.ErrSizeLimit) || tab.Editor.CompositionActive() || marked || buffer.InGroup() || !buffer.CanRedo() {
++		t.Fatal("fixture requires the actual first, retained, markless native refusal", err)
++	}
++	return err
++}
++
++func TestHostFindFocusAdmissionOrderAndOwnedErrors(t *testing.T) {
++	a, tab := newSearchTextApp(t, "needle")
++	viewError := errors.New("owned rich draft error")
++	v := &hostFindGuardFixture{err: viewError, composing: true}
++	tab.View = v
++	retained := hostFindRetainedRefusal(t, tab)
++	before := tab.Doc.Buffer.Snapshot()
++	stamp, version, history := tab.Doc.Buffer.ChangeStamp(), tab.Doc.Buffer.Version(), tab.Doc.Buffer.History()
++	selection := tab.Doc.Buffer.SelectionSet()
++	for i := 0; i < 3; i++ {
++		if got := a.hostFindFocusError(tab); got != retained || v.calls != 0 || v.compositions != 0 {
++			t.Fatalf("Editor-first short circuit lost original error: %v; guard=%d composer=%d", got, v.calls, v.compositions)
++		}
++	}
++	for _, flag := range []*bool{&a.FindQueryComposing, &a.FindReplacementComposing, &a.GoToLineComposing, &a.commandPalette.composing, &a.openDocuments.composing} {
++		*flag = true
++		if got := a.hostFindFocusError(tab); got == nil || got == retained || v.calls != 0 {
++			t.Fatal("utility barrier must precede either input owner", got)
++		}
++		*flag = false
++	}
++	if !tab.Doc.Buffer.EqualSnapshot(before) || tab.Doc.Buffer.Version() != version || tab.Doc.Buffer.ChangeStamp() != stamp ||
++		tab.Doc.Buffer.History() != history || !reflect.DeepEqual(tab.Doc.Buffer.SelectionSet(), selection) || tab.Editor.InputActionError() != retained {
++		t.Fatal("admission settled native input or changed full source state")
++	}
++	tab.Editor.HandleInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
++	if got := a.hostFindFocusError(tab); got != viewError || v.calls != 1 || v.compositions != 0 {
++		t.Fatal("View-owned error not preserved after native owner explicitly settles", got)
++	}
++	v.err, v.composing = nil, false
++	if got := a.hostFindFocusError(tab); got != nil { t.Fatal(got) }
++	composer := &hostFindComposerFixture{}
++	composer.composing = true
++	tab.View = composer
++	if got := a.hostFindFocusError(tab); got != errFindComposition || composer.compositions != 1 {
++		t.Fatal("Composer fallback did not refuse", got)
++	}
++	tab.View = &failingView{}
++	tab.Doc.ReadOnly, tab.Editor.ReadOnly = true, true
++	if got := a.hostFindFocusError(tab); got != nil { t.Fatal("idle readonly/no guard", got) }
++	tab.View = v
++	calls := v.calls
++	oldDoc, oldInput, oldBuffer := tab.Doc, tab.Editor, tab.Doc.Buffer
++	for _, missing := range []string{"tab", "doc", "editor", "buffer", "different-buffer", "closed"} {
++		candidate := tab
++		switch missing {
++		case "tab": candidate = nil
++		case "doc": tab.Doc = nil
++		case "editor": tab.Editor = nil
++		case "buffer": oldDoc.Buffer = nil
++		case "different-buffer": oldInput.Buffer = text.New("other")
++		case "closed": candidate = &Tab{Doc: oldDoc, Editor: oldInput, View: v}
++		}
++		if got := a.hostFindFocusError(candidate); got == nil || v.calls != calls {
++			t.Fatal("invalid owner observed a View or passed", missing, got)
++		}
++		tab.Doc, tab.Editor, oldDoc.Buffer, oldInput.Buffer = oldDoc, oldInput, oldBuffer, oldBuffer
++	}
++	if v.flushes != 0 || v.warnings != 0 || v.releases != 0 { t.Fatal("guard crossed lifecycle boundary", v) }
++
++	// Issues use owner + failure state + original detail, surviving a cold
++	// cache invalidation. Transient errors never enter the persistent ledger.
++	v.err = &hostFindIssueFixture{state: "completion", detail: "raw EACCES: fixture detail"}
++	count := len(a.Issues)
++	for i := 0; i < 3; i++ { a.admitHostFind(tab); a.invalidateFindCache() }
++	if len(a.Issues) != count+1 || !strings.Contains(a.Issues[count], "raw EACCES") { t.Fatal("Issues lost detail or repeated observation was counted", a.Issues) }
++	v.err = viewError
++	a.admitHostFind(tab)
++	if len(a.Issues) != count+1 { t.Fatal("transient draft refusal entered Issues") }
++	v.err = &hostFindIssueFixture{state: "request", detail: "raw EACCES: fixture detail"}
++	a.admitHostFind(tab)
++	v.err = &hostFindIssueFixture{state: "request", detail: "different original reason"}
++	a.admitHostFind(tab)
++	tab.View = &hostFindGuardFixture{err: v.err}
++	a.admitHostFind(tab)
++	if len(a.Issues) != count+4 { t.Fatal("state/detail/new owner did not get distinct Issues records", a.Issues) }
++	current := tab.View.(*hostFindGuardFixture)
++	current.err = &hostFindIssueFixture{state: "provider", detail: "missing provider: original detail"}
++	for i := 0; i < 3; i++ { a.admitHostFind(tab) }
++	if len(a.Issues) != count+5 || !strings.Contains(a.Message, "original detail") { t.Fatal("provider route lost detail or failed dedup", a.Issues) }
++	current.epoch++
++	a.admitHostFind(tab)
++	// A new Scene epoch is a distinct owner even with unchanged pointers.
++	if len(a.Issues) != count+6 { t.Fatal("new Scene owner reused old Issues key", a.Issues) }
++	if err := oldBuffer.ReplaceUTF16(0, 1, "b"); err != nil || !oldBuffer.Undo() { t.Fatal("Issues version fixture", err) }
++	a.admitHostFind(tab)
++	if len(a.Issues) != count+7 { t.Fatal("new Buffer version reused old Issues key", a.Issues) }
++}
++
+ func BenchmarkSearchNavigationCacheWarmCold(b *testing.B) {
+ 	b.Run("warm", func(b *testing.B) {
+ 		a := New(b.TempDir())
+--- before/native/app/find_keyboard_test.go
++++ after/native/app/find_keyboard_test.go
+@@ -2,12 +2,139 @@
+ 
+ import (
+ 	"errors"
++	"reflect"
+ 	"strings"
+ 	"testing"
+ 
+ 	"github.com/egoist/mygo/ui"
+ 	"levnote.local/native/core/document"
++	"levnote.local/native/core/text"
+ )
++
++// Copy retained slices and Handle focus facts: an alias is not a before image.
++// Palette pendingID/pendingClose and App.Message are the only omitted fields.
++// These read-only facts follow the pinned MyGo Handle implementation; they
++// deliberately do not retain its mutable pending/requested pointers.
++func hostFindHandleState(handle ui.Handle) []any {
++	state := reflect.ValueOf(handle).FieldByName("state")
++	if state.IsNil() { return nil }
++	value := state.Elem()
++	facts := []any{state.Pointer(), value.FieldByName("pending").Bool()}
++	bindings := value.FieldByName("bindings")
++	for i := 0; i < bindings.Len(); i++ {
++		binding := bindings.Index(i).Elem()
++		facts = append(facts, binding.FieldByName("window").Pointer(), binding.FieldByName("id").Uint(),
++			binding.FieldByName("requested").Bool(), binding.FieldByName("closed").Bool())
++	}
++	return facts
++}
++
++func hostFindRouteState(a *App, tab *Tab) []any {
++	cache := a.findNavigation
++	cache.matches = append([]findMatchOffset(nil), cache.matches...)
++	p := &a.commandPalette
++	return []any{a.ShowFind, a.ShowPlugins, a.Query, a.Replacement, a.CaseSensitive, a.Regex, a.WholeWord,
++		a.FindIndex, cache, a.findGeneration, a.findFocusGeneration, a.findFocusIntentEpoch,
++		a.findFocus, a.findFocusTab, a.findFocusDoc, a.findFocusEditor, a.findFocusBuffer,
++		a.findPanel, a.findQueryHandle, a.findReplacementHandle,
++		p.open, p.generation, p.origin, p.query, p.filteredQuery, p.message, p.composing,
++		p.selected, p.selectedID, p.reveal, append([]int(nil), p.matches...), p.list.Handle, p.queryHandle,
++		hostFindHandleState(a.findQueryHandle), hostFindHandleState(a.findReplacementHandle),
++		hostFindHandleState(p.queryHandle), hostFindHandleState(p.list.Handle),
++		tab.View, tab.Editor, tab.Doc, tab.Doc.Buffer, tab.Doc.Buffer.String(), tab.Doc.Buffer.Version(),
++		tab.Doc.Buffer.ChangeStamp(), tab.Doc.Buffer.SelectionSet(), tab.Doc.Buffer.History(),
++		append([]string(nil), a.Issues...), a.IssuesDropped}
++}
++
++// This is also the future RED identity. Run against the saved product before
++// image only after registration/execution is released; it is not run by S374.
++func TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects(t *testing.T) {
++	for _, route := range []string{"ctrl-first", "ctrl-repeat", "button", "activity", "palette", "command"} {
++		for _, shown := range []bool{false, true} {
++			for _, plugins := range []bool{false, true} {
++				a, tab := newSearchTextApp(t, "a")
++				buffer := text.NewWithLimit("a", 1)
++				tab.Doc.Buffer = buffer
++				tab.Editor.SetBuffer(buffer)
++				a.Query, a.Replacement, a.CaseSensitive, a.WholeWord = "a", "replacement", true, true
++				a.find(true)
++				a.ShowFind, a.ShowPlugins = shown || route == "ctrl-repeat", plugins || route == "activity"
++				tester := ui.NewTester(a.View, 1180, 780)
++				tester.Frame()
++				if route == "palette" {
++					if !a.openCommandPalette() { t.Fatal("cannot prepare palette") }
++					tester.Frame()
++				}
++				// Preserve a directed selection and redo branch in the same mounted
++				// Buffer. No fake guard replaces the main Editor's retained error.
++				if err := buffer.ReplaceUTF16(0, 1, "b"); err != nil || !buffer.Undo() { t.Fatal("redo fixture", err) }
++				if err := buffer.SetSelection(1, 0); err != nil { t.Fatal(err) }
++				// Rewarm after the fixture edit, before any refusal or route action.
++				if _, err := a.searchMatchesCurrent(tab, a.findOptions()); err != nil { t.Fatal(err) }
++				tab.Editor.SetMarkedText(nil, "🙂", ui.TextInputRange{})
++				owned := tab.Editor.InputActionError()
++				if !errors.Is(owned, text.ErrSizeLimit) || tab.Editor.CompositionActive() || buffer.InGroup() { t.Fatal("missing real retained refusal", owned) }
++				before := hostFindRouteState(a, tab)
++				focusedSource, focusedQuery, focusedReplacement, focusedPalette := tester.Focused("文档编辑区"), tester.Focused("查找内容"), tester.Focused("替换内容"), tester.Focused(commandPaletteQueryLabel)
++				switch route {
++				case "ctrl-first", "ctrl-repeat": tester.Key(ui.Cmd, ui.KeyF)
++				case "button", "activity":
++					if err := tester.Click("查找"); err != nil { t.Fatal(err) }
++				case "palette":
++					a.commandPalette.pendingID, a.commandPalette.pendingClose = "navigation.find", true
++					a.processCommandPalette()
++				case "command":
++					found := false
++					for _, command := range workbenchCommands {
++						if command.id == "navigation.find" { command.run(a); found = true; break }
++					}
++					if !found { t.Fatal("real command missing") }
++				}
++				if !reflect.DeepEqual(before, hostFindRouteState(a, tab)) || a.Message == "" || tab.Editor.InputActionError() != owned ||
++					tester.Focused("文档编辑区") != focusedSource || tester.Focused("查找内容") != focusedQuery ||
++					tester.Focused("替换内容") != focusedReplacement || tester.Focused(commandPaletteQueryLabel) != focusedPalette {
++					t.Fatalf("route %s changed panel/query/cache/generation/selection/focus on rejection (shown=%v plugins=%v): %s", route, shown, plugins, a.Message)
++				}
++				if route == "palette" && (a.commandPalette.pendingID != "" || a.commandPalette.pendingClose) { t.Fatal("refused intent can replay") }
++				tab.Editor.HandleInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
++				tester.Frame()
++				if a.ShowFind != before[0].(bool) || a.ShowPlugins != before[1].(bool) || a.findFocus != findFocusNone { t.Fatal("settlement replayed a refused request", route) }
++				if !a.openFind() { t.Fatal("explicit retry refused", route, a.Message) }
++				tester.Frame()
++				if !a.ShowFind || a.ShowPlugins || a.commandPalette.open || !tester.Focused("查找内容") { t.Fatal("explicit retry did not focus once", route) }
++			}
++		}
++	}
++	// Ctrl+F and direct command invocation can occur while the palette is
++	// already open. Pointer-only activity controls are covered above, without
++	// pretending that a control behind the modal palette can be clicked.
++	for _, route := range []string{"ctrl-first", "ctrl-repeat", "command"} {
++		for _, plugins := range []bool{false, true} {
++			a, tab := newSearchTextApp(t, "a")
++			buffer := text.NewWithLimit("a", 1)
++			tab.Doc.Buffer = buffer
++			tab.Editor.SetBuffer(buffer)
++			a.ShowFind, a.ShowPlugins = route == "ctrl-repeat", plugins
++			tester := ui.NewTester(a.View, 1180, 780)
++			if !a.openCommandPalette() { t.Fatal(a.Message) }
++			tester.Frame()
++			tab.Editor.SetMarkedText(nil, "🙂", ui.TextInputRange{})
++			owned := tab.Editor.InputActionError()
++			if !errors.Is(owned, text.ErrSizeLimit) { t.Fatal("missing retained palette fixture", owned) }
++			before := hostFindRouteState(a, tab)
++			if route == "command" {
++				for _, command := range workbenchCommands { if command.id == "navigation.find" { command.run(a); break } }
++			} else { tester.Key(ui.Cmd, ui.KeyF) }
++			if !reflect.DeepEqual(before, hostFindRouteState(a, tab)) || !tester.Focused(commandPaletteQueryLabel) ||
++				tab.Editor.InputActionError() != owned || !strings.Contains(a.Message, owned.Error()) || !strings.Contains(a.Message, "重试") {
++				t.Fatal("refused Find changed already-open palette or lost native reason/retry", route, plugins, a.Message)
++			}
++			tab.Editor.HandleInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
++			tester.Frame()
++			if !a.commandPalette.open || a.findFocus != findFocusNone { t.Fatal("palette refusal replayed after settlement", route) }
++		}
++	}
++}
+ 
+ func TestFindKeyboardCtrlFFocusesQueryOnceAndPreservesFieldState(t *testing.T) {
+ 	a, tab := newSearchTextApp(t, "needle needle")
+--- before/native/app/find_keyboard_lifecycle_test.go
++++ after/native/app/find_keyboard_lifecycle_test.go
+@@ -5,7 +5,109 @@
+ 
+ 	"github.com/egoist/mygo/ui"
+ 	"levnote.local/native/core/document"
++	"levnote.local/native/core/text"
++	"levnote.local/native/ui/editor"
+ )
++
++func TestHostFindFocusRequestDoesNotCrossCurrentOwner(t *testing.T) {
++	for _, change := range []string{"tab", "doc", "editor", "buffer", "closed", "generation", "plugins", "view", "scene", "host", "version-undo", "observed-view-aba", "observed-buffer-aba", "observed-scene-buffer-aba"} {
++		a, tab := newSearchTextApp(t, "needle")
++		v := &hostFindGuardFixture{epoch: 7}
++		tab.View = v
++		a.ShowFind = true
++		tester := ui.NewTester(a.View, 1180, 780)
++		tester.Frame()
++		if err := tester.Click("文档编辑区"); err != nil { t.Fatal(err) }
++		if !a.openFind() || a.findFocus != findFocusQuery { t.Fatal("request not queued") }
++		doc, input, buffer, tabs := tab.Doc, tab.Editor, tab.Doc.Buffer, append([]*Tab(nil), a.Tabs...)
++		sentinel := "successor must not receive old request or message"
++		a.Message = sentinel
++		switch change {
++		case "tab": a.Tabs = []*Tab{{ID: tab.ID + 1, Doc: doc, Editor: input, Mode: "source"}}
++		case "doc": tab.Doc = document.New("new document")
++		case "editor": tab.Editor = editor.New(buffer)
++		case "buffer": doc.Buffer = text.New("new buffer")
++		case "closed": a.Tabs = nil
++		case "generation": a.findGeneration++
++		case "plugins": a.ShowPlugins = true
++		case "view": tab.View = &hostFindGuardFixture{err: &hostFindIssueFixture{state: "completion", detail: "successor failure"}, epoch: 7}
++		case "scene": v.epoch++
++		case "host": tab.formatHostEpoch++
++		case "version-undo":
++			if err := buffer.ReplaceUTF16(0, 0, "x"); err != nil || !buffer.Undo() { t.Fatal("undo fixture", err) }
++		case "observed-view-aba":
++			tab.View = &hostFindGuardFixture{epoch: 7}
++			a.expireFindFocus() // existing frame observation boundary
++			tab.View = v
++		case "observed-buffer-aba":
++			doc.Buffer = text.New("B")
++			a.expireFindFocus()
++			doc.Buffer = buffer
++		case "observed-scene-buffer-aba":
++			v.sceneBuffer = text.New("B inside Scene")
++			a.expireFindFocus()
++			v.sceneBuffer = nil
++		}
++		// Exercise both observation and effect boundaries. The effect cannot
++		// rely only on expireFindFocus having happened earlier in the frame.
++		a.resolveFindFocus(a.findGeneration)
++		if a.findFocus != findFocusNone || a.findNavigation.host.focus != nil || a.Message != sentinel || len(a.findNavigation.host.issues) != 0 {
++			t.Fatal("stale request focused/messaged/recorded for a successor", change, a.Message)
++		}
++		// Restore fixture attachment before a real frame/cleanup; the consumed
++		// request must stay consumed even when the final pointers are A again.
++		a.Tabs, a.Active, tab.Doc, tab.Editor, doc.Buffer, input.Buffer, tab.View = tabs, 0, doc, input, buffer, buffer, v
++		a.ShowPlugins = false
++		tester.Frame()
++		tester.Frame()
++		if tester.Focused("查找内容") { t.Fatal("late request revived after restoration", change) }
++	}
++	// The actual document builder runs AFTER findbar has checked the request.
++	// These replacements prove that its check alone cannot authorize Focus.
++	for _, change := range []string{"view-during-draw", "scene-during-draw"} {
++		a, tab := newSearchTextApp(t, "needle")
++		v := &hostFindGuardFixture{epoch: 7}
++		tab.View, tab.Mode = v, "preview"
++		tab.Adapter = &editor.Adapter{ID: "host-find-lifecycle-fixture", Create: func(editor.Host) editor.View { return v }}
++		a.ShowFind = true
++		tester := ui.NewTester(a.View, 1180, 780)
++		tester.Frame()
++		if !a.openFind() { t.Fatal(a.Message) }
++		a.Message = "do not message successor"
++		v.draw = func() {
++			v.draw = nil
++			if change == "view-during-draw" {
++				tab.View = &hostFindGuardFixture{err: &hostFindIssueFixture{state: "completion", detail: "successor failure"}}
++			} else { v.epoch++ }
++		}
++		tester.Frame()
++		if tester.Focused("查找内容") || a.findFocus != findFocusNone || a.Message != "do not message successor" || len(a.findNavigation.host.issues) != 0 {
++			t.Fatal("post-findbar View/Scene replacement crossed actual Focus", change, a.Message)
++		}
++	}
++
++	// Same owner may become refused between queue and actual Focus. Consume
++	// that request, retain visible cause, and require an explicit retry.
++	a, tab := newSearchTextApp(t, "needle")
++	v := &hostFindGuardFixture{epoch: 2}
++	tab.View, a.ShowFind = v, true
++	tester := ui.NewTester(a.View, 1180, 780)
++	tester.Frame()
++	if err := tester.Click("文档编辑区"); err != nil { t.Fatal(err) }
++	if !a.openFind() { t.Fatal(a.Message) }
++	v.err = editor.ErrHostFindFocusDraft
++	tester.Frame()
++	if tester.Focused("查找内容") || a.findFocus != findFocusNone || a.Message != v.err.Error() { t.Fatal("late refusal not enforced at actual focus") }
++	v.err = nil
++	tester.Frame()
++	if tester.Focused("查找内容") { t.Fatal("settlement replayed consumed request") }
++	if !a.openFind() { t.Fatal(a.Message) }
++	tester.Frame()
++	if !tester.Focused("查找内容") { t.Fatal("explicit retry did not focus") }
++	if err := tester.Click("文档编辑区"); err != nil { t.Fatal(err) }
++	tester.Frame()
++	if tester.Focused("查找内容") { t.Fatal("one-shot success stole focus again") }
++}
+ 
+ func TestFindKeyboardFocusLeaveReconcilesComposition(t *testing.T) {
+ 	t.Run("query to source", func(t *testing.T) {
+--- before/native/app/command_palette.go
++++ after/native/app/command_palette.go
+@@ -38,7 +38,7 @@
+ 	{"file.close", "文件：关闭当前文档", "close tab", "Ctrl+W", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.CloseTab(a.Active) }},
+ 	{"navigation.documents", "导航：搜索已打开文档", "open documents tabs switch", "Ctrl+P", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.openDocumentPicker() }},
+ 	{"navigation.line", "导航：转到行号", "go to line column", "Ctrl+G", commandHasText, func(a *App) { a.ShowPlugins = false; a.openGoToLine() }},
+-	{"navigation.find", "编辑：查找与替换", "find search replace", "Ctrl+F", commandHasText, func(a *App) { a.ShowPlugins = false; a.openFind() }},
++	{"navigation.find", "编辑：查找与替换", "find search replace", "Ctrl+F", commandHasText, func(a *App) { a.openFind() }},
+ 	{"fold.current", "编辑：折叠当前位置", "fold collapse current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(foldCurrentPosition) }},
+ 	{"fold.unfoldCurrent", "编辑：展开当前位置", "unfold expand current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldCurrentPosition) }},
+ 	{"fold.unfoldAll", "编辑：展开全部", "unfold expand all", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldEverything) }},
+@@ -184,6 +184,23 @@
+ 		a.closeCommandPalette()
+ 		return
+ 	}
++	// Find has its own Editor-first, View-aware admission. Do not close the
++	// palette, flush input, or run the generic command guard ahead of it.
++	if p.pendingID == "navigation.find" {
++		generation, origin := p.generation, p.origin
++		allowed := a.openFind()
++		if !allowed && a.commandPaletteCurrent(generation) && p.origin == origin {
++			// Consume this owner's refused intent only. Settlement cannot replay
++			// it automatically, and no successor queue is touched.
++			p.pendingID, p.pendingClose = "", false
++		}
++		return
++	}
++	// An idle palette has no action to admit. In particular it must not write
++	// its own message while a refused Ctrl+F leaves this panel untouched.
++	if p.pendingID == "" && !p.pendingClose {
++		return
++	}
+ 	// Do not consume close/execute intent until every input owner has passed
+ 	// its pure admission check. In particular a markless first-refusal must
+ 	// retain the original editor's Escape/final-text route and the palette's
+@@ -259,6 +276,10 @@
+ }
+ 
+ func (a *App) commandPaletteDialog(c *ui.Context) {
++	// This is the last App builder, after document View/Scene work. The Find
++	// effect revalidates ownership here and uses a current-pass Element, never
++	// a deferred Handle focus request. Keep this before the early returns.
++	defer a.applyFindFocus(c)
+ 	p := &a.commandPalette
+ 	if !p.open {
+ 		return
+--- before/native/app/workbench_chrome.go
++++ after/native/app/workbench_chrome.go
+@@ -138,7 +138,6 @@
+ 		}
+ 		if workbenchActivity(c, "activity-search", "查找", workbenchSearchIcon, a.ShowFind && !a.ShowPlugins, !a.Current().textCapable()) {
+ 			if a.ShowPlugins {
+-				a.ShowPlugins = false
+ 				a.openFind()
+ 			} else {
+ 				a.toggleFind()
+--- before/native/modules/graphview/scene_preview.go
++++ after/native/modules/graphview/scene_preview.go
+@@ -3,6 +3,7 @@
+ import (
+ 	"errors"
+ 	"fmt"
++	"unicode"
+ 
+ 	"github.com/egoist/mygo/ui"
+ 	"levnote.local/native/core/enginescene"
+@@ -21,6 +22,8 @@
+ 	scene                                                                  enginescene.Scene
+ 	warnings                                                               []string
+ 	err                                                                    error
++	findCompleted, findTruncated, findIndexed                               bool
++	findFailure                                                            string
+ 	selectedID                                                             string
+ 	pendingCenter                                                          string
+ 	index                                                                  map[string]int
+@@ -45,6 +48,7 @@
+ 	v.cancel = nil
+ 	v.started, v.loading, v.stale = false, false, len(v.scene.Nodes) > 0
+ 	v.err, v.warnings = nil, nil
++	v.findCompleted, v.findTruncated, v.findIndexed, v.findFailure = false, false, false, ""
+ 	v.pendingCenter = ""
+ 	v.panning = false
+ 	v.panStartX, v.panStartY, v.panOriginX, v.panOriginY = 0, 0, 0, 0
+@@ -76,9 +80,11 @@
+ 	v.buffer, v.version, v.started = buffer, version, true
+ 	v.loading, v.stale, v.err = true, len(v.scene.Nodes) > 0, nil
+ 	v.warnings = nil
++	v.findCompleted, v.findTruncated, v.findIndexed, v.findFailure = false, false, false, ""
+ 	if v.host.SceneEngine == nil || v.host.BeginScene == nil {
+ 		v.loading = false
+ 		v.err = errors.New("此只读预览缺少场景引擎服务，请查看源码")
++		v.findFailure = "provider"
+ 		return
+ 	}
+ 	epoch := v.epoch
+@@ -90,13 +96,19 @@
+ 		v.cancel = nil
+ 		v.loading, v.err = false, err
+ 		if err != nil {
++			v.findFailure = "completion"
+ 			return
+ 		}
++		v.findCompleted, v.findIndexed = true, true
++		v.findTruncated, v.findFailure = false, ""
+ 		v.scene = result.Scene
+ 		v.stale = false
+ 		v.labels = labelCache{}
+ 		v.index = make(map[string]int, len(result.Scene.Nodes))
+ 		for i, node := range result.Scene.Nodes {
++			if _, duplicate := v.index[node.ID]; duplicate || node.ID == "" {
++				v.findIndexed = false
++			}
+ 			v.index[node.ID] = i
+ 		}
+ 		if _, exists := v.index[v.selectedID]; !exists {
+@@ -105,10 +117,14 @@
+ 		v.warnings = make([]string, len(result.Warnings))
+ 		for i, warning := range result.Warnings {
+ 			v.warnings[i] = warning.Message
++			if warning.Code == "LABEL_TRUNCATED" {
++				v.findTruncated = true
++			}
+ 		}
+ 	})
+ 	if err != nil {
+ 		v.loading, v.err = false, err
++		v.findFailure = "request"
+ 		return
+ 	}
+ 	v.cancel = cancel
+@@ -124,11 +140,97 @@
+ 	v.buffer = nil
+ 	v.scene = enginescene.Scene{}
+ 	v.index, v.warnings, v.err = nil, nil, nil
++	v.findCompleted, v.findTruncated, v.findIndexed, v.findFailure = false, false, false, ""
+ 	v.labels = labelCache{}
+ 	v.panning = false
+ 	v.pendingCenter = ""
+ 	v.canvasRect = ui.Rect{}
+ 	v.canvasHandle.CancelFocus()
++}
++
++var (
++	errSceneFindWaiting   = errors.New("请等待本图就绪后显式重试查找")
++	errSceneFindEmpty     = errors.New("当前图没有已加载的可读文字；请切换源码视图查找")
++	errSceneFindTruncated = errors.New("图中文字已截断，不能完整查找；请切换源码视图查找")
++	errSceneFindUnknown   = errors.New("当前图的文字尚不能完整核对，请就绪后重试")
++	errSceneFindProvider  = errors.New("此只读预览缺少场景引擎服务")
++)
++
++// sceneFindFailure carries the original provider detail through the existing
++// HostFindFocusGuard error without changing Host or importing app. Only these
++// persistent failures request an Issues record; transient refusals do not.
++type sceneFindFailure struct {
++	state string
++	cause error
++}
++
++func (e *sceneFindFailure) Error() string {
++	return "当前图查找不可用：" + e.cause.Error() + "；请刷新后重试或切换源码视图查找"
++}
++
++func (e *sceneFindFailure) Unwrap() error { return e.cause }
++
++func (e *sceneFindFailure) HostFindFocusIssue() (string, string) {
++	return e.state, e.cause.Error()
++}
++
++// HostFindFocusIdentity observes the existing request epoch and live Buffer.
++// An App observation while Buffer is B consumes A's pending request, even if
++// no paint/ensureScene happens before the Buffer returns to A. No new epoch is
++// created here; unobserved ABA remains outside this contract.
++func (v *sceneView) HostFindFocusIdentity() (uint64, *text.Buffer, uint64) {
++	buffer := v.host.Buffer
++	if buffer == nil {
++		return v.epoch, nil, 0
++	}
++	return v.epoch, buffer, buffer.Version()
++}
++
++// HostFindFocusError never calls ensureScene/Warnings, parses source, requests
++// work, selects a node or touches layout/focus. A loaded readable Label is an
++// admission fact only: host Find continues to search source, not Scene labels.
++func (v *sceneView) HostFindFocusError() error {
++	buffer := v.host.Buffer
++	if buffer == nil {
++		return errSceneFindWaiting
++	}
++	if v.host.SceneEngine == nil || v.host.BeginScene == nil {
++		if v.findFailure == "provider" && v.err != nil && v.buffer == buffer && v.version == buffer.Version() {
++			return &sceneFindFailure{state: "provider", cause: v.err}
++		}
++		return &sceneFindFailure{state: "provider", cause: errSceneFindProvider}
++	}
++	if !v.started || v.buffer != buffer || v.version != buffer.Version() {
++		return errSceneFindWaiting
++	}
++	if v.err != nil {
++		return &sceneFindFailure{state: v.findFailure, cause: v.err}
++	}
++	if v.loading || v.stale {
++		return errSceneFindWaiting
++	}
++	if !v.findCompleted || !v.findIndexed || len(v.index) != len(v.scene.Nodes) {
++		return errSceneFindUnknown
++	}
++	if v.findTruncated {
++		return errSceneFindTruncated
++	}
++	readable := false
++	for i, node := range v.scene.Nodes {
++		if index, ok := v.index[node.ID]; !ok || index != i {
++			return errSceneFindUnknown
++		}
++		for _, r := range node.Label {
++			if !unicode.IsSpace(r) && !unicode.IsControl(r) && !unicode.Is(unicode.Cf, r) {
++				readable = true
++				break
++			}
++		}
++	}
++	if !readable {
++		return errSceneFindEmpty
++	}
++	return nil
+ }
+ 
+ func (v *sceneView) Warnings() []string {
+--- before/native/modules/graphview/scene_find_focus_test.go
++++ after/native/modules/graphview/scene_find_focus_test.go
+@@ -0,0 +1,227 @@
++package graphview
++
++import (
++	"errors"
++	"reflect"
++	"strings"
++	"testing"
++
++	"github.com/egoist/mygo/ui"
++	"levnote.local/native/core/enginescene"
++	"levnote.local/native/core/text"
++	"levnote.local/native/ui/editor"
++)
++
++var _ editor.HostFindFocusGuard = (*sceneView)(nil)
++
++func sceneFindReady(t *testing.T, result editor.SceneResult) (*sceneView, *[]*sceneRequestRecord, *int) {
++	t.Helper()
++	v, requests, actions := nativeSceneFixture(t)
++	v.ensureScene()
++	if len(*requests) != 1 { t.Fatal("missing real fixture request") }
++	(*requests)[0].complete(result, nil)
++	return v, requests, actions
++}
++
++func TestSceneHostFindFocusReadyLoadedLabel(t *testing.T) {
++	for _, label := range []string{"中文", "🙂", "e\u0301", "自然…省略号"} {
++		result := literalNativeScene()
++		result.Scene.Nodes[0].Label = " \t"
++		result.Scene.Nodes[1].Label = label
++		v, requests, actions := sceneFindReady(t, result)
++		if v.selectedID != "" || v.HostFindFocusError() != nil { t.Fatal("any loaded Label must pass without selection", label) }
++		v.selectedID = "root" // selected whitespace does not hide another Label
++		if v.HostFindFocusError() != nil || len(*requests) != 1 || *actions != 0 { t.Fatal("guard used selection, source or request", label) }
++		v.index["fold"] = 0
++		if v.HostFindFocusError() != errSceneFindUnknown { t.Fatal("Scene/index-ID mismatch was admitted") }
++	}
++}
++
++func TestSceneHostFindFocusLoadingFailureAndMissingProvider(t *testing.T) {
++	for _, state := range []string{"unstarted", "loading", "buffer", "engine", "begin", "engine-started", "begin-started", "request", "completion", "stale-loading", "stale-failure"} {
++		v, requests, _ := nativeSceneFixture(t)
++		cause := errors.New("raw worker failure: EIO / fixture detail")
++		persistent := false
++		switch state {
++		case "buffer": v.host.Buffer = nil
++		case "engine", "engine-started":
++			v.host.SceneEngine = nil; persistent = true
++			if state == "engine-started" { v.ensureScene() }
++		case "begin", "begin-started":
++			v.host.BeginScene = nil; persistent = true
++			if state == "begin-started" { v.ensureScene() }
++		case "request":
++			v.host.BeginScene = func(editor.View, editor.SceneRequest, func(editor.SceneResult, error)) (func(), error) { return nil, cause }
++			v.ensureScene(); persistent = true
++		case "completion":
++			v.ensureScene(); (*requests)[0].complete(editor.SceneResult{}, cause); persistent = true
++		case "loading": v.ensureScene()
++		case "stale-loading", "stale-failure":
++			v.ensureScene(); (*requests)[0].complete(literalNativeScene(), nil)
++			v.RefreshScene(); v.ensureScene()
++			if state == "stale-failure" { (*requests)[1].complete(editor.SceneResult{}, cause); persistent = true }
++		}
++		count, epoch := len(*requests), v.epoch
++		for i := 0; i < 3; i++ {
++			err := v.HostFindFocusError()
++			if err == nil || err == editor.ErrHostFindFocusDraft { t.Fatal("state was admitted or mislabeled as a draft", state, err) }
++			failure, ok := err.(*sceneFindFailure)
++			if ok != persistent { t.Fatal("wrong transient/Issues route", state, err) }
++			if ok {
++				if failure.state == "" || !strings.Contains(err.Error(), "源码") || !strings.Contains(err.Error(), "重试") { t.Fatal("failure has no state or next step", state, err) }
++				if strings.HasSuffix(state, "-started") && (!errors.Is(err, v.err) || !strings.Contains(err.Error(), v.err.Error())) { t.Fatal("provider lifecycle cause lost", state, err) }
++				if state == "request" || state == "completion" || state == "stale-failure" {
++					if !errors.Is(err, cause) || !strings.Contains(err.Error(), cause.Error()) { t.Fatal("original failure detail lost", state, err) }
++				}
++			}
++		}
++		if len(*requests) != count || v.epoch != epoch { t.Fatal("guard restarted/retired a request", state) }
++	}
++}
++
++func TestSceneHostFindFocusRefreshReleaseAndLateCompletion(t *testing.T) {
++	v, requests, _ := sceneFindReady(t, literalNativeScene())
++	if v.HostFindFocusError() != nil { t.Fatal("ready fixture rejected") }
++	first, epoch := (*requests)[0], v.epoch
++	v.cancel = func() { first.canceled = true; first.complete(literalNativeScene(), nil) }
++	v.RefreshScene()
++	if v.epoch <= epoch || v.HostFindFocusError() == nil || v.findCompleted { t.Fatal("refresh retained admission or reentrant completion") }
++	count := len(*requests)
++	first.complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() == nil || len(*requests) != count { t.Fatal("late success revived refreshed Scene") }
++	v.ensureScene()
++	second := (*requests)[1]
++	second.complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() != nil { t.Fatal("new successful completion did not restore admission") }
++	epoch = v.epoch
++	v.Release()
++	second.complete(literalNativeScene(), nil)
++	second.complete(editor.SceneResult{}, errors.New("late released failure"))
++	if v.HostFindFocusError() == nil || v.epoch <= epoch || v.findCompleted || v.err != nil { t.Fatal("Release/late completion revived admission") }
++	v.ensureScene()
++	third := (*requests)[2]
++	third.complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() != nil { t.Fatal("explicit new lifecycle cannot become ready") }
++}
++
++func TestSceneHostFindFocusBufferIdentityAndVersion(t *testing.T) {
++	v, requests, _ := sceneFindReady(t, literalNativeScene())
++	a := v.host.Buffer
++	v.host.Buffer = text.New("different invalid source B")
++	if v.HostFindFocusError() == nil { t.Fatal("different Buffer admitted old Scene") }
++	v.ensureScene() // observed A -> B invalidation boundary
++	bRequest := (*requests)[1]
++	v.host.Buffer = a
++	if v.HostFindFocusError() == nil { t.Fatal("observed A -> B -> A reused old Scene") }
++	v.ensureScene()
++	bRequest.complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() == nil { t.Fatal("late B result revived A") }
++	(*requests)[2].complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() != nil { t.Fatal("current A completion refused") }
++	version := a.Version()
++	if err := a.ReplaceUTF16(0, 0, "x"); err != nil || !a.Undo() { t.Fatal("undo fixture", err) }
++	if a.Version() == version || v.HostFindFocusError() == nil { t.Fatal("edit/undo version reused old Scene") }
++	v.ensureScene()
++	(*requests)[3].complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() != nil { t.Fatal("post-undo current Scene refused") }
++	// No claim is made about A -> B -> A without an observation boundary.
++}
++
++func TestSceneHostFindFocusTruncationAndReadableDetail(t *testing.T) {
++	for _, label := range []string{"自然…", strings.Repeat("a", 515), "中文截断这只是文案"} {
++		result := literalNativeScene()
++		result.Scene.Nodes[0].Label = label
++		result.Warnings = []editor.SceneWarning{{Code: "UNKNOWN", Message: "图中文字已截断…普通未知告警"}}
++		v, _, _ := sceneFindReady(t, result)
++		if v.HostFindFocusError() != nil || !reflect.DeepEqual(v.warnings, []string{result.Warnings[0].Message}) { t.Fatal("heuristic truncation or lost unknown warning", label) }
++	}
++	result := literalNativeScene()
++	result.Warnings = []editor.SceneWarning{{Code: "LABEL_TRUNCATED", Message: "original engine detail"}}
++	v, requests, _ := sceneFindReady(t, result)
++	if v.HostFindFocusError() != errSceneFindTruncated || errSceneFindTruncated.Error() != "图中文字已截断，不能完整查找；请切换源码视图查找" { t.Fatal("explicit truncation not refused") }
++	v.RefreshScene()
++	if v.findTruncated || v.HostFindFocusError() == errSceneFindTruncated { t.Fatal("refresh retained old truncation Code") }
++	v.ensureScene()
++	(*requests)[0].complete(result, nil)
++	(*requests)[1].complete(literalNativeScene(), nil)
++	if v.HostFindFocusError() != nil { t.Fatal("late truncation poisoned new completion") }
++	for _, label := range []string{"", " \t\n\u3000", "\x00\x01\x7f", "\u200b\ufeff"} {
++		empty := literalNativeScene()
++		for i := range empty.Scene.Nodes { empty.Scene.Nodes[i].Label = label }
++		view, _, _ := sceneFindReady(t, empty)
++		if view.HostFindFocusError() != errSceneFindEmpty { t.Fatal("non-readable Label passed", label) }
++	}
++	empty := literalNativeScene()
++	empty.Scene.Nodes, empty.Scene.Edges = nil, nil
++	view, _, _ := sceneFindReady(t, empty)
++	if view.HostFindFocusError() != errSceneFindEmpty { t.Fatal("empty scene passed") }
++	view, _, _ = sceneFindReady(t, literalNativeScene())
++	view.findCompleted = false
++	if view.HostFindFocusError() != errSceneFindUnknown || errSceneFindUnknown.Error() != "当前图的文字尚不能完整核对，请就绪后重试" { t.Fatal("unknown completeness confused with truncation") }
++	duplicate := literalNativeScene()
++	duplicate.Scene.Nodes[1].ID = duplicate.Scene.Nodes[0].ID
++	view, _, _ = sceneFindReady(t, duplicate)
++	if view.HostFindFocusError() != errSceneFindUnknown { t.Fatal("duplicate index identity passed") }
++}
++
++func sceneFindObservation(v *sceneView) sceneView {
++	copy := *v
++	copy.scene.Nodes = append([]enginescene.Node(nil), v.scene.Nodes...)
++	copy.scene.Edges = append([]enginescene.Edge(nil), v.scene.Edges...)
++	copy.warnings = append([]string(nil), v.warnings...)
++	if v.index != nil {
++		copy.index = make(map[string]int, len(v.index))
++		for key, value := range v.index { copy.index[key] = value }
++	}
++	if v.labels.layouts != nil {
++		copy.labels.layouts = make(map[labelKey]int, len(v.labels.layouts))
++		for key, value := range v.labels.layouts { copy.labels.layouts[key] = value }
++	}
++	// Non-nil functions are never DeepEqual; their identity/absence is checked
++	// separately, and no callback is invoked by this snapshot helper.
++	copy.host.BeginScene, copy.host.ShowSource, copy.cancel = nil, nil, nil
++	return copy
++}
++
++func TestSceneHostFindFocusRepeatedObservationPreservesState(t *testing.T) {
++	for _, state := range []string{"ready", "truncated", "loading", "failure"} {
++		result := literalNativeScene()
++		if state == "truncated" { result.Warnings = []editor.SceneWarning{{Code: "LABEL_TRUNCATED", Message: "raw warning"}} }
++		v, requests, actions := sceneFindReady(t, result)
++		buffer := v.host.Buffer
++		if err := buffer.ReplaceUTF16(0, 0, "x"); err != nil || !buffer.Undo() { t.Fatal("redo fixture", err) }
++		if err := buffer.SetSelection(5, 1); err != nil { t.Fatal(err) }
++		v.ensureScene()
++		(*requests)[1].complete(result, nil)
++		tester := ui.NewTester(v.Draw, 760, 480)
++		tester.Frame()
++		v.zoom, v.panX, v.panY, v.selectedID, v.pendingCenter = 1.25, 17, 23, "fold", "root"
++		if state == "loading" || state == "failure" {
++			v.RefreshScene(); v.ensureScene()
++			if state == "failure" { (*requests)[2].complete(editor.SceneResult{}, errors.New("raw failure")) }
++		}
++		before := sceneFindObservation(v)
++		source := buffer.Snapshot()
++		stamp, version, selection, history := buffer.ChangeStamp(), buffer.Version(), buffer.SelectionSet(), buffer.History()
++		count, actionCount := len(*requests), *actions
++		beginPointer, sourcePointer := reflect.ValueOf(v.host.BeginScene).Pointer(), reflect.ValueOf(v.host.ShowSource).Pointer()
++		cancelPointer := uintptr(0)
++		if v.cancel != nil { cancelPointer = reflect.ValueOf(v.cancel).Pointer() }
++		canceled := make([]bool, count)
++		for i, request := range *requests { canceled[i] = request.canceled }
++		focused := tester.Focused("只读思维导图画布")
++		for i := 0; i < 4; i++ {
++			err := v.HostFindFocusError()
++			if (err == nil) != (state == "ready") { t.Fatal("wrong admission", state, err) }
++		}
++		if !reflect.DeepEqual(before, sceneFindObservation(v)) || !buffer.EqualSnapshot(source) || buffer.ChangeStamp() != stamp || buffer.Version() != version ||
++			!reflect.DeepEqual(buffer.SelectionSet(), selection) || buffer.History() != history || !buffer.CanRedo() || len(*requests) != count || *actions != actionCount ||
++			tester.Focused("只读思维导图画布") != focused || reflect.ValueOf(v.host.BeginScene).Pointer() != beginPointer || reflect.ValueOf(v.host.ShowSource).Pointer() != sourcePointer {
++			t.Fatal("repeated guard changed Scene/source/cache/viewport/focus", state)
++		}
++		afterCancel := uintptr(0)
++		if v.cancel != nil { afterCancel = reflect.ValueOf(v.cancel).Pointer() }
++		if afterCancel != cancelPointer { t.Fatal("guard changed cancellation handle", state) }
++		for i, request := range *requests { if request.canceled != canceled[i] { t.Fatal("guard canceled request", state) } }
++	}
++}

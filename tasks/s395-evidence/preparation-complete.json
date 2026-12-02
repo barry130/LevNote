@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-29T06:53:08.762980+00:00",
+  "Go_invoked": false,
+  "freeze_count": 1472,
+  "inputs_28_equal": true,
+  "four_stopped_equal": true,
+  "s374_equal": true,
+  "full_22_count": 22,
+  "app_roots": 55,
+  "app_all_depth": 168,
+  "editor_roots": 166,
+  "editor_all_depth": 525,
+  "execution": "PENDING pre-run scenario-contract gate; no Go launch"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/s383-evidence/source-frozen.json",
+    "bytes": 2798,
+    "sha256": "a1ea8e8616ac933c2d2738f9869e80e66dd3e7f1196a142dde63d6e1d490f8c8",
+    "regular": true,
+    "nlink": 1
+  },
+  {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/s383-result.md",
+    "bytes": 13852,
+    "sha256": "08b3dcc5c3d4fb0823ba0224d9416dcd0929408642b80dc05496f5bad6db5a7a",
+    "regular": true,
+    "nlink": 1
+  },
+  {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/s386-result.md",
+    "bytes": 3661,
+    "sha256": "c6d6d523ac12e1c5931221ad6e64db2be216d1717e39521d0cac0cb131c27b00",
+    "regular": true,
+    "nlink": 1
+  },
+  {
+    "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x132-result.md",
+    "bytes": 4767,
+    "sha256": "39bec3e3f0d3902c4e2052c4bd5332f94f732f71a065020046c79a0128c5b517",
+    "regular": true,
+    "nlink": 1
+  },
+  {
+    "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x133-result.md",
+    "bytes": 5191,
+    "sha256": "ba92c87163d636a0d6a14d36e2f1a62d64ef1b4adfc606e0032b706b5b6297da",
+    "regular": true,
+    "nlink": 1
+  }
+]

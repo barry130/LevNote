@@ -1,0 +1,299 @@
+[
+  {
+    "key": "levnote.local/native/app::TestA9AssetCallbackReentryCannotWriteSuccessor",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetCanceledRunningWorkRetainsReservation",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetCleanupFailureRecordsActualOrphan",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetNotificationAndCompletionAreExactlyOnce",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetRetiredReportCannotReachSuccessor",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetStageShortWriteCloseAndVerificationFailures",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetTransactionCommitsOneUndoableReference",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/app::TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ExportRejectsStaleAndMismatchedResourceIdentity",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ExportResourceOptInPreservesLegacyLiteralBytes",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ExportResourceOutputAndWarningBudgetBoundaries",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ExportStrictRefusesResourceAndMermaidFailures",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ExportTwoPassUsesOneImmutableSnapshot",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ImageAdmissionAggregateReservations",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ImageAdmissionFormatAndBudgetBoundaries",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ImageReferencePathRepresentationRefusesAmbiguity",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9ImageReferenceRoundTripExactBytesAndRanges",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/formats/markdown::TestA9MermaidContractCancellationRejectsLateArtifact",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/modules/markdownview::TestA9ResourceCancellationDoesNotCancelSuccessor",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/modules/markdownview::TestA9ResourceCompletionRetirementAndDuplicateDelivery",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/modules/markdownview::TestA9ResourceFailureDisclosurePreservesSourceAndHistory",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/modules/markdownview::TestA9ResourceReadSuccessIsNotDocumentEdit",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/modules/markdownview::TestA9ResourceRequestRejectsBufferStampAndSelectionABA",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  },
+  {
+    "key": "levnote.local/native/modules/markdownview::TestA9ResourceRequestRequiresCurrentMountedOwner",
+    "status": "NOT_REGISTERED / NOT_RUN",
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "terminal": null
+  }
+]

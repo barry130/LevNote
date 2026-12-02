@@ -1,0 +1,12 @@
+你是 LevNote A15 Tab 修正代第三冻结代的实跑执行者（星驰，S412），充任 `S409-A15-Tab-Freeze-03` 计划的唯一执行席位（X134 本轮前置核定已判 PREFLIGHT_PASS 并确认本席位指派）。目标：严格按 S409 冻结计划同代完整实跑三阶段（22 身份 + 两组回归），原始证据落 tasks/s409-evidence/run-01/。
+
+先读：S409 报告与其 execution-plan-frozen.json / execution-plan.md（tasks/s409-evidence/）、X134 本轮前置核定结论、S407 停止报告（同型运行的前代教训）、R41/R39/R37 口径。
+
+执行要求：
+- 按计划原文执行，不增删阶段、不换选择器：唯一入口 `bash .localtools/native-go.sh`，由持续持锁的 supervisor 调用（wrapper 无内置 flock）；持锁按 Freeze-02/03 证明方法：supervisor 自身 fd flock(LOCK_EX|LOCK_NB)、全程保留 fd、周期核对 fd 与路径设备/inode、同命名空间短命子进程独立打开试抢须 EWOULDBLOCK/EAGAIN 并留收据；禁止 /proc/locks PID 匹配。
+- 开工先全量复核冻结清单（1,540 文件 + 137 目录，含 S408 后像 image.go 0e0e72ae…）与实际树一致，不一致即停保全、不开跑；全量守卫背靠背连续执行（完成即续轮），逐轮记录起止/耗时/实际间隔；/proc 250ms 目标扫描只作辅助记录，不可读项如实登记不可见，可见的外部 Go/wrapper/test/compiler 重叠仍即停。
+- 三阶段同代完整实跑：完整 A15（22）；app 相关回归/T02/颜色（55 根 / 168 全深度）；Editor 回归（166 根 / 525 全深度，唯一允许 SKIP 为既有 TestRenderAcceptance）；S374 九身份禁跑并逐阶段核对零交集；app 全包不跑（DEFERRED）。不得拼入 S407 的 12 PASS 或任何旧成绩。
+- 证据全部落 tasks/s409-evidence/run-01/（原始 JSONL、逐命令 argv/exit/stdout/stderr、持锁与试抢收据、守卫与扫描记录、证据封存）；逐项终态以 JSONL 为准如实登记。
+- 真实 FAIL、输入漂移或可见重叠即停并保全，不改断言、不改产品、不重跑换通过；完成后停手回报，不自称片级接受（待 X134 结果独审与 Root 片级接受）。
+
+报告写 tasks/s412-result.md（goals 任务目录即本次输出路径）；首段明确写出 22 身份逐项结果汇总、两组回归结果、持锁/守卫实测、仍缺什么。

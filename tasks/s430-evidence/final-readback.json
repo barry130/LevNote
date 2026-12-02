@@ -1,0 +1,29 @@
+{
+  "kind": "FINAL_NON_GO_READBACK",
+  "go_executed": false,
+  "gofmt_executed": false,
+  "registration_written": false,
+  "actual_terminal": "NOT_RUN",
+  "diff_check_exit": 0,
+  "diff_reconstructed_exactly": [
+    "native/formats/markdown/export.go",
+    "native/formats/markdown/export_bytes_test.go"
+  ],
+  "report_pins_match": true,
+  "protected_count": 10,
+  "static_pass": 35,
+  "static_fail": 0,
+  "material_seal_prior_attempt_failures": 1,
+  "source_after": [
+    {
+      "path": "native/formats/markdown/export.go",
+      "bytes": 42190,
+      "sha256": "2af911bd02985a94d694c05a1acfd71b74553cf0464e6eaf82d9d57871122b0e"
+    },
+    {
+      "path": "native/formats/markdown/export_bytes_test.go",
+      "bytes": 42301,
+      "sha256": "9da7384ad870dacfde123817dd857d3fa06d5ddc4abcdc17238352defacb73ed"
+    }
+  ]
+}

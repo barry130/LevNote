@@ -1,0 +1,19 @@
+S388b r2 preparer invocation: python3 /tmp/levnote-s388b-seal-r2.py
+Tool exit_code: 1
+The following stderr is preserved from the tool response; no preparer retry was made.
+
+Traceback (most recent call last):
+  File "/tmp/levnote-s388b-seal-r2.py", line 527, in <module>
+    build()
+  File "/tmp/levnote-s388b-seal-r2.py", line 325, in build
+    need(metadata(SEAL)['mode_octal'] == '0755', 'Premature root freeze')
+  File "/tmp/levnote-s388b-seal-r2.py", line 189, in need
+    raise ValueError(message)
+ValueError: Premature root freeze
+
+Read-only diagnosis: actual r2 root mode is 0750; inherited umask is 0007.
+os.mkdir(SEAL, 0755) was filtered by umask. Owner write remains set.
+The exception label is misleading: this was an exact-mode assertion failure,
+not evidence that the final root freeze happened. static-observation.json,
+seal-manifest.json, manifest.sha256 and the external success receipt are absent.
+No chmod repair, preparer retry, replacement or new evidence generation followed.

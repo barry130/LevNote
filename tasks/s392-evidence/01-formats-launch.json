@@ -1,0 +1,6 @@
+{
+  "time": "2026-11-29T06:37:31.401049+00:00",
+  "namespacePID": 3,
+  "runnerProcPID": 7656,
+  "fdinfo": "pos:\t0\nflags:\t02102002\nmnt_id:\t4660\nino:\t1237\nlock:\t1: FLOCK  ADVISORY  WRITE 7656 00:58:1237 0 EOF\n"
+}

@@ -1,0 +1,25 @@
+{
+  "time": "2026-11-29T07:04:12.110346+00:00",
+  "executor": "S399 星驰",
+  "ruling": "R41 甲 + R39/R37",
+  "path": "native/app/source_language_rename_tab_a15_test.go",
+  "before": {
+    "bytes": 21762,
+    "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1"
+  },
+  "stopped": {
+    "bytes": 25304,
+    "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d"
+  },
+  "changed_function": "TestA15TabfixForeignInputsBlockTraversal",
+  "scope": "source-retained cleanup oracle and required observational evidence only",
+  "other_four_scenarios_byte_equal": true,
+  "public_barrier_assertions_byte_equal": true,
+  "ReadyButtons_and_all_other_functions_byte_equal": true,
+  "encoding": "UTF-8 without BOM",
+  "EOL": "LF",
+  "final_newline": true,
+  "source_write_stop": true,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

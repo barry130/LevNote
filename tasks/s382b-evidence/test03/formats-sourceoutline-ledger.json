@@ -1,0 +1,145 @@
+{
+  "time": "2026-11-29T06:23:44.754114+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead/byte-cut-line",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead/exact-byte-line",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead/exact-items",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead/exact-lines",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead/item-cut",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanBudgetsAndReadAhead/line-cut",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanEmptyFirstMatchAndExactTerminalCR",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanExactEOFAndCrossBudgetRune",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanHugeCompletedLabelIsBoundedAndUTF8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanMatchesSimpleReferenceAcrossLiteralSuffixAndLongWhitespace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanNoProgressReaderErrorsAndInvalidUTF8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanSixteenByteLiteralSuffixAfterLongWhitespace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanUnicodeOffsetsCRAndFirstRuleAcrossFragmentation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/sourceoutline",
+      "test": "TestScanZeroProgressResetsAfterDataAndPropagatesLimitError",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 15
+  },
+  "top": 9,
+  "nested": 6,
+  "expectedCount": 9,
+  "expectedKind": "top",
+  "actualFull": 15,
+  "actualTop": 9,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:23:44.072961133+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/sourceoutline",
+      "Elapsed": 0.526
+    }
+  ]
+}

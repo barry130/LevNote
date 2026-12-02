@@ -1,0 +1,88 @@
+{
+  "generation": "S401-A15-Tab-Freeze-01",
+  "scope": "Create-only output index; frozen-inputs.json is the separate static input manifest. This index does not claim runtime results.",
+  "files": [
+    {
+      "path": "tasks/s401-evidence/caller-pins-check.json",
+      "bytes": 2512,
+      "sha256": "3eadcd2fbc172b2f93a07c94bc95ca66baada79fdc171fcce215701b8ee843f7"
+    },
+    {
+      "path": "tasks/s401-evidence/execution-plan-frozen.json",
+      "bytes": 130099,
+      "sha256": "6ebc990ec9911365a1151ddcbf47529389056f2a1eb7bcee23725d83b5f46795"
+    },
+    {
+      "path": "tasks/s401-evidence/execution-plan.md",
+      "bytes": 36540,
+      "sha256": "c5322c2b17b7d8794015eadfd58831c17a88c6996a094d0890fc4faf3db1dbe7"
+    },
+    {
+      "path": "tasks/s401-evidence/execution-status.json",
+      "bytes": 4097,
+      "sha256": "27659a6b08891f322092897ed4fc4c1258c3bb26e9b34788eb07801bf1893d48"
+    },
+    {
+      "path": "tasks/s401-evidence/four-stopped-check.json",
+      "bytes": 1722,
+      "sha256": "1de5339257ef5566b9c1bd67a36e582b06d724544015fd644f1b06df99d740d9"
+    },
+    {
+      "path": "tasks/s401-evidence/freeze-readback-01.json",
+      "bytes": 268,
+      "sha256": "f99d324a083f45ec976dc8bb63bd1ed918d907cf9673b3b0fafeb62619d10a3e"
+    },
+    {
+      "path": "tasks/s401-evidence/freeze-readback-02.json",
+      "bytes": 268,
+      "sha256": "75041aa718dafde2760535310eba6cc9c07392ddf3e046d87fa3424440c74fa9"
+    },
+    {
+      "path": "tasks/s401-evidence/frozen-inputs.json",
+      "bytes": 529801,
+      "sha256": "03c0408d55f1c1ee55c5c17f0f7f59b4fd0ceddac30592adb20f1315c6ec53bf"
+    },
+    {
+      "path": "tasks/s401-evidence/inputs-28-check.json",
+      "bytes": 11791,
+      "sha256": "99075f16ccc90cfef271415616547e9c6bea27ed1b65e969460222855913264b"
+    },
+    {
+      "path": "tasks/s401-evidence/preparation-complete.json",
+      "bytes": 1360,
+      "sha256": "df5e6215265d9555e989f475d13a5c672e151bde1f92e4dfa1c1ec4284dc714f"
+    },
+    {
+      "path": "tasks/s401-evidence/prepare-only.py",
+      "bytes": 23981,
+      "sha256": "76da1e0792b1439a7ed43ba18032fc695899d31330e8b292d675101bc6c74edb"
+    },
+    {
+      "path": "tasks/s401-evidence/regression-current-source-check.json",
+      "bytes": 12565,
+      "sha256": "54c6aef4d925fae6193f6fab41de7034792cf746a590954da919af2506b4986d"
+    },
+    {
+      "path": "tasks/s401-evidence/s374-after-check.json",
+      "bytes": 3030,
+      "sha256": "93cb1f041c2c481ff83654fb4acdd4d762abbe41ad05351ef056d8933f2a6759"
+    },
+    {
+      "path": "tasks/s401-evidence/s374-excluded-identities.json",
+      "bytes": 818,
+      "sha256": "7d7827f34bd9d89df9b7f74046c92ea6dffbbac64d0ddd7ca505161b56fe036b"
+    },
+    {
+      "path": "tasks/s401-evidence/scenario-contract-s399-as-registered.json",
+      "bytes": 3376,
+      "sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6"
+    },
+    {
+      "path": "tasks/s401-result.md",
+      "bytes": 9753,
+      "sha256": "0ee47aca28a955da5436940260f9e656ab53c23af7a8f186f5a36bb4ad2073cf"
+    }
+  ],
+  "empty_runtime_directory": "tasks/s401-evidence/run-01",
+  "empty_runtime_directory_children": []
+}

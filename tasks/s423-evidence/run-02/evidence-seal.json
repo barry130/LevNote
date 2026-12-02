@@ -1,0 +1,87 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "sealed_utc": "2026-11-29T12:53:30.266196+00:00",
+  "files": [
+    {
+      "path": "tasks/s423-evidence/run-02/execution-result.json",
+      "bytes": 178036,
+      "sha256": "e42dbd37d2da28a4fedbc14628a2eab8a33aa1df7a244a17c77c68c732a113eb",
+      "inode": 1490315,
+      "mode": 33200,
+      "mtime_ns": 1795956810263250005,
+      "ctime_ns": 1795956810263250005
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/final-full-guard.json",
+      "bytes": 3480,
+      "sha256": "a4b0313562d658f89fd3cc83a2a7b35d31d6c91684790508d083bac42ff626e1",
+      "inode": 1490314,
+      "mode": 33200,
+      "mtime_ns": 1795956810258457166,
+      "ctime_ns": 1795956810258457166
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/input-monitor.jsonl",
+      "bytes": 2653,
+      "sha256": "e4fd59edccafd9de94647936b422c8d1194296abc3ca62800d646c5bd262c823",
+      "inode": 1490313,
+      "mode": 33200,
+      "mtime_ns": 1795956810258184727,
+      "ctime_ns": 1795956810258203395
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/lock-acquired.json",
+      "bytes": 426,
+      "sha256": "2031f08b1b8b0ca51489c95148f6b8be0abcba30d6029e9bd0aa21d9e2373d2e",
+      "inode": 1490309,
+      "mode": 33200,
+      "mtime_ns": 1795956807880598306,
+      "ctime_ns": 1795956807880678426
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/lock-probes.jsonl",
+      "bytes": 498,
+      "sha256": "28746fa4c348e7a3ae4ead07827271a1efff3548f4492b794eaf6f41717e4542",
+      "inode": 1490312,
+      "mode": 33200,
+      "mtime_ns": 1795956810257693160,
+      "ctime_ns": 1795956810258042824
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/monitor-waits.json",
+      "bytes": 115,
+      "sha256": "e9879617c9b78af2b669c7bd840398cea412248b5205b36db90c2f07d56c8211",
+      "inode": 1490311,
+      "mode": 33200,
+      "mtime_ns": 1795956807886474700,
+      "ctime_ns": 1795956807886474700
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/s424-supervisor.py",
+      "bytes": 24346,
+      "sha256": "cc85c4ec601d2361cdf5a6978bcf8097cba8301d05316c997a09e6afbacab042",
+      "inode": 1490308,
+      "mode": 33200,
+      "mtime_ns": 1795956677111694185,
+      "ctime_ns": 1795956677111694185
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/supervisor-error.json",
+      "bytes": 1093,
+      "sha256": "0700a9112c1caa0cd0d616ec40288ca89ce0db6c0355c8e016775e101846b27d",
+      "inode": 1490310,
+      "mode": 33200,
+      "mtime_ns": 1795956807886228230,
+      "ctime_ns": 1795956807886228230
+    }
+  ],
+  "lock_held_at_seal": {
+    "fd_device": 88,
+    "fd_inode": 422,
+    "path_device": 88,
+    "path_inode": 422
+  },
+  "post_monitor_join_final_guard": true,
+  "final_guard_round": 1,
+  "report_path": "tasks/s424b-result.md"
+}

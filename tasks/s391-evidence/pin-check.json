@@ -1,0 +1,73 @@
+{
+  "time": "2026-11-29T06:36:55.545785+00:00",
+  "baseline": "tasks/s383-evidence/source-frozen.json",
+  "baseline_sha256": "a1ea8e8616ac933c2d2738f9869e80e66dd3e7f1196a142dde63d6e1d490f8c8",
+  "count": 8,
+  "all_match": true,
+  "inputs": [
+    {
+      "path": "native/core/i18n/catalog.go",
+      "bytes": 8183,
+      "sha256": "588e4002c341f0e5ffbbe50e6f5888777212c38fc31c396d3ebf38561f97b568",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/catalog_test.go",
+      "bytes": 6100,
+      "sha256": "57f9292b4c2999c9861295d8676f90f8f13a26d5f463922fc013c70ceb811dee",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "bytes": 17316,
+      "sha256": "3f35ac47a65e78af6dc16b02b3fccee0559dd8f8b75b6cf916423c20c08c9062",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/message.go",
+      "bytes": 5429,
+      "sha256": "9f877f0452e7926b9e3cb4c267456f68926879a7b03a1a4e2479b31d60df8671",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/message_test.go",
+      "bytes": 12896,
+      "sha256": "5c0714a1d90a1281c3eb7a986e126bdccd07f0a937b053f5b867b0c071221dd0",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/resources_en.go",
+      "bytes": 970,
+      "sha256": "d550189d32810bd92567ab28994d2c15a9ea7def2a0684f501f1c7617f816f9f",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/resources_zh_cn.go",
+      "bytes": 1523,
+      "sha256": "134e554ee4345487813fd37dd0c729a56962a6262bfc8d6e4ea3514d38800866",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/testdata/a15s1-strings.json",
+      "bytes": 9125,
+      "sha256": "00adfb5fc694679a003294a1601631fce488bd23b1dff8f52644e90c7281dc6f",
+      "regular": true,
+      "nlink": 1,
+      "match": true
+    }
+  ]
+}

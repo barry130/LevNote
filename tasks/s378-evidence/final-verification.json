@@ -1,0 +1,43 @@
+{
+  "time": "2026-11-29T05:54:45.456852+00:00",
+  "sourceStillStopped": true,
+  "frozen1275FilesStillMatch": true,
+  "oldEvidenceAndProductionProtectedFilesUnchanged": true,
+  "results14ExactAndPass": true,
+  "beforeTime": "2026-11-29T05:53:49.793259+00:00",
+  "afterTime": "2026-11-29T05:54:14.991640+00:00",
+  "postScan": {
+    "time": "2026-11-29T05:54:14.994205+00:00",
+    "processes": [],
+    "errors": []
+  },
+  "lockRequested": "2026-11-29T05:53:49.556448071Z",
+  "lockAcquired": "2026-11-29T05:53:49.564428244Z",
+  "lockReleased": "2026-11-29T05:54:15.027140269Z",
+  "lockMode": "immediate",
+  "stderrBytes": 0,
+  "stdoutBytes": 22317,
+  "stdoutSHA256": "aeebe4a6939f938c739dafc63b5f2ba1e37ecb5d12c339b27f02f5c11c31cda2",
+  "targets": {
+    "native/formats/drawio/parse.go": {
+      "bytes": 44524,
+      "sha256": "470fdb8694ad513a8e45c21a5604bfce545e45b0e636ca197edf664a430b0d6c",
+      "mode": "0o644",
+      "nlink": 1
+    },
+    "native/formats/drawio/complex_shapes_test.go": {
+      "bytes": 24539,
+      "sha256": "3028b48f6cdba4fcb09e3880ebfc0e1b61112307618bb0ae4f9d21d7776ae06e",
+      "mode": "0o660",
+      "nlink": 1
+    },
+    "native/modules/graphview/drawio_shapes_test.go": {
+      "bytes": 12626,
+      "sha256": "4fbe2fed5a61fd659abd003e091cbfdc3d197b309ad403d96b477afc104ce4da",
+      "mode": "0o660",
+      "nlink": 1
+    }
+  },
+  "goalReportWritten": false,
+  "goalOutputLimitation": "outside permitted writable roots"
+}

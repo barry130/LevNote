@@ -1,0 +1,43 @@
+{
+  "time": "2026-11-29T06:37:30.286002+00:00",
+  "executor": "星驰 S392",
+  "independentReviewer": {
+    "name": "星驰",
+    "id": "X138",
+    "appointedBy": "Bodhi in S392 brief",
+    "status": "PENDING"
+  },
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "commands": [
+    {
+      "label": "01-formats",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "vet",
+        "-p=1",
+        "./formats/..."
+      ]
+    },
+    {
+      "label": "02-modules",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "vet",
+        "-p=1",
+        "./modules/..."
+      ]
+    }
+  ],
+  "inputManifest": "tasks/s382b-evidence/frozen-inputs.json",
+  "inputManifestPin": {
+    "bytes": 334695,
+    "sha256": "6552527ec8d11001c0264a843a5b80a35c9fc793050785cf5831c97109a3ec77",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "slot": "/tmp/levnote-native-go.slot.lock",
+  "policy": "exclusive flock plus /proc scans; wait on conflicts; stop on drift, nonzero exit, or any vet output; no source edits; no build"
+}

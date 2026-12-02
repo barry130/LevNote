@@ -1,0 +1,17 @@
+{
+  "stage": "run-01",
+  "time": "2026-11-29T06:18:03.725090+00:00",
+  "exit": 1,
+  "seconds": 103.27144471300016,
+  "runs": [
+    "TestA15TabfixReadyButtonsAndListSequence"
+  ],
+  "terminals": [
+    {
+      "test": "TestA15TabfixReadyButtonsAndListSequence",
+      "action": "fail"
+    }
+  ],
+  "post_proc": [],
+  "inputs_unchanged": true
+}

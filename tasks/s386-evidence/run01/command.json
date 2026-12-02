@@ -1,0 +1,12 @@
+{
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "vet",
+    "./core/i18n/..."
+  ],
+  "stage": "vet",
+  "scope": "./core/i18n/...",
+  "wrapper": ".localtools/native-go.sh"
+}

@@ -1,0 +1,30 @@
+{
+  "generation": "S406-A15-Tab-Freeze-02",
+  "time": "2026-11-29T08:02:00.688125+00:00",
+  "source_generation": "S401-A15-Tab-Freeze-01",
+  "source_manifest_sha256": "03c0408d55f1c1ee55c5c17f0f7f59b4fd0ceddac30592adb20f1315c6ec53bf",
+  "inherited_freeze_file_count": 1540,
+  "inherited_directory_count": 137,
+  "stage_root_counts": [
+    22,
+    55,
+    166
+  ],
+  "stage_expected_full_depth_counts": [
+    22,
+    168,
+    525
+  ],
+  "stage_commands_and_selectors_unchanged": true,
+  "s374_excluded_count": 9,
+  "s374_intersections_empty": true,
+  "scenario_contract_sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6",
+  "scenario_contract_unchanged": true,
+  "A15_K12_TAB_001": "OPEN",
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "X134_preflight": "PENDING; X134 pre-appointed by Control Bodhi in caller brief; not represented as complete",
+  "formal_run": "NOT_RUN",
+  "X134_result_review": "PENDING",
+  "Root_slice_acceptance": "PENDING"
+}

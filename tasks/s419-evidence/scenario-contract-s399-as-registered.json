@@ -1,0 +1,55 @@
+{
+  "generation": "S399-source-retained-freeze-01",
+  "time": "2026-11-29T07:06:12.099560+00:00",
+  "writer": "S399 星驰",
+  "source_after_image": {
+    "bytes": 25304,
+    "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d"
+  },
+  "authority": "R41 甲; R39/R37",
+  "kind": "STATIC_EXPECTED_CONTRACT_ONLY; no execution or X134 preflight claimed",
+  "preserved_barrier": "One Tab and one Shift+Tab, immediate original field focus/source/name/error/foreign-input checks remain byte-identical.",
+  "source_retained": {
+    "before_refusal": "Save original SourceTarget, full source/selection-generation/history/ChangeStamp/disk and name state; install observational OnChange/analyzer counters.",
+    "cleanup": "Original source Editor Escape; assert Editor/app barriers clear first; separately check saved original SourceTarget is stale.",
+    "after_frame": "Old dialog/owner/field callbacks/request/patch/presentation retired; name AT node absent; exact reopen message.",
+    "exact_message": "重命名原目标已变化；请重新打开重命名",
+    "invariant": "Full source state including version and selection generation unchanged without normalization; ChangeStamp/disk/name state unchanged.",
+    "source_rollback": 0,
+    "rename_commits": 0,
+    "analyzer_starts": 0,
+    "old_key_or_action_replays": 0,
+    "followup": "One bounded follow-up Frame repeats retirement and invariant checks; request/activation stable.",
+    "navigation": "No opener-focus requirement; later navigation requires separate explicit OPEN."
+  },
+  "other_three": {
+    "name-group": {
+      "setup": "BeginGroup on d.buffer only",
+      "cleanup": "d.buffer.CancelGroup()",
+      "source_effect": "Name Buffer only; empty group has no source edits, owner replacement or source-composition generation change."
+    },
+    "find": {
+      "setup": "FindQueryComposing = true",
+      "cleanup": "FindQueryComposing = false",
+      "source_effect": "Host flag only; no source text/selection/attachment/composition change."
+    },
+    "goto": {
+      "setup": "GoToLineComposing = true",
+      "cleanup": "GoToLineComposing = false",
+      "source_effect": "Host flag only; no source text/selection/attachment/composition change."
+    }
+  },
+  "other_three_expected": "Saved source original target remains valid; same dialog and name field survive and are focused; no old key replay. These are pre-run contracts, not new PASS.",
+  "other_three_code": "All three setup/cleanup and shared post-cleanup focus code byte-identical to S395; no assertions added outside retained scope.",
+  "references": [
+    "native/app/source_language_rename_tab_a15_test.go::TestA15TabfixForeignInputsBlockTraversal",
+    "native/core/text/buffer.go::CancelGroup",
+    "native/app/source_language.go::sourceLanguageInputError",
+    "native/app/source_language_rename.go::sourceRenameInputError/sourceRenameOriginalValid/checkSourceRenameFrame",
+    "native/ui/editor/language.go::CheckSourceTarget/sourceReadAdmission",
+    "native/ui/editor/editor.go::retainCompositionError/cancelInputAction",
+    "native/ui/editor/native_input.go::clearComposition"
+  ],
+  "protected_design": "S387 three documents unchanged; R41 settles only the previously pending source-retained cleanup contract.",
+  "X134_actual_after_image_preflight": "PENDING; historical design-only PASS is insufficient"
+}

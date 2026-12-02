@@ -1,0 +1,22 @@
+[
+  {
+    "path": "native/formats/markdown/parser.go",
+    "bytes": 18246,
+    "sha256": "9219d54bc40cc0813900b9e4e38c75cc39bd92c2cb6a6eb7d1992e0a7e7e963e"
+  },
+  {
+    "path": "tasks/s381-a9-refresh-20261129/batches.json",
+    "bytes": 71006,
+    "sha256": "ff4f0bde85a03dc9fa6a3011d2bdc47e7a3c49dc71528e72c55836b210ccf711"
+  },
+  {
+    "path": "tasks/x141g-result.md",
+    "bytes": 7697,
+    "sha256": "ea54fb67e76cff02c310ff0ad9f84f4979b12c67f4af557e80f9d627e0328f75"
+  },
+  {
+    "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x141g-result.md",
+    "bytes": 7697,
+    "sha256": "ea54fb67e76cff02c310ff0ad9f84f4979b12c67f4af557e80f9d627e0328f75"
+  }
+]

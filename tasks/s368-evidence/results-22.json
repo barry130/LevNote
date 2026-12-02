@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 2.27,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0.02,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0.06,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0.01,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0.02,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0.1,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0.05,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+      "file": "native/ui/editor/tab_navigation_a15_test.go",
+      "status": "PASS",
+      "elapsed": 0,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": true
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "PASS",
+      "elapsed": 4.11,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "FAIL",
+      "elapsed": 0.11,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+      "file": "native/app/source_language_rename_tab_a15_test.go",
+      "status": "NOT_RUN",
+      "elapsed": null,
+      "evidence": "green-01.jsonl",
+      "latest_helper_revision_tested": false
+    }
+  ],
+  "pass_count": 13,
+  "fail_count": 1,
+  "not_run": 8
+}

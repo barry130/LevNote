@@ -1,0 +1,119 @@
+{
+  "time": "2026-11-29T07:08:02.882266+00:00",
+  "generation": "S399-source-retained-freeze-01",
+  "files": [
+    {
+      "path": "tasks/s399-evidence/authorized-only.diff",
+      "bytes": 4917,
+      "sha256": "1dc6f2b38d95df55a8ec208e08be043376277215eb01a47101521c438e4cf034"
+    },
+    {
+      "path": "tasks/s399-evidence/baseline-check.json",
+      "bytes": 369,
+      "sha256": "35ee2f6d8b36e1b659bcd776f9e2c78c1fe5bcfadb32da71e37271826b54fccd"
+    },
+    {
+      "path": "tasks/s399-evidence/execution-plan-frozen.json",
+      "bytes": 125482,
+      "sha256": "c36f52312d60abc5497b2f8049034a167926bb00fe8ae276072c03dd2c7db507"
+    },
+    {
+      "path": "tasks/s399-evidence/execution-status.json",
+      "bytes": 3973,
+      "sha256": "264acec1b7819dd02b2cdf823dbd7002f91a624ed91431b53d7fb2ed4a178e2c"
+    },
+    {
+      "path": "tasks/s399-evidence/final-verification.json",
+      "bytes": 549,
+      "sha256": "6198ca2272ed6c424625ba173e55d506e9ca73983f7f075d7467698471a79612"
+    },
+    {
+      "path": "tasks/s399-evidence/four-stopped-check.json",
+      "bytes": 1722,
+      "sha256": "1de5339257ef5566b9c1bd67a36e582b06d724544015fd644f1b06df99d740d9"
+    },
+    {
+      "path": "tasks/s399-evidence/freeze-readback.json",
+      "bytes": 243,
+      "sha256": "c30b33958716b2c51090ed5b0422bec59dcda8871f3513dfd763c559bda43895"
+    },
+    {
+      "path": "tasks/s399-evidence/frozen-inputs.json",
+      "bytes": 523305,
+      "sha256": "d97a446d8fb4fba5c7837ecc4ad81d19d2e865c724950d68419d77af48c7985c"
+    },
+    {
+      "path": "tasks/s399-evidence/inputs-28-check.json",
+      "bytes": 11791,
+      "sha256": "99075f16ccc90cfef271415616547e9c6bea27ed1b65e969460222855913264b"
+    },
+    {
+      "path": "tasks/s399-evidence/post-write-integrity.json",
+      "bytes": 279,
+      "sha256": "341d6d2ce258cf17f90d36e002ed6eaa6b024c6c0830abb575b3d883ea0d534e"
+    },
+    {
+      "path": "tasks/s399-evidence/pre-write-integrity.json",
+      "bytes": 1793849,
+      "sha256": "91f1bb6e055628e238e117c02247be72f51874f62b58383b38cca5dd9ff45b57"
+    },
+    {
+      "path": "tasks/s399-evidence/preparation-complete.json",
+      "bytes": 1316,
+      "sha256": "1134576df4288c9bd3e2fa895a1e5d89d782cc779e51d9e3dd6a47568310885b"
+    },
+    {
+      "path": "tasks/s399-evidence/prepare-only.py",
+      "bytes": 17224,
+      "sha256": "e94b2a1488494e25fbb011d69e5bb539c14b916d111e513e81e64b7e64dacb31"
+    },
+    {
+      "path": "tasks/s399-evidence/regression-current-source-check.json",
+      "bytes": 12565,
+      "sha256": "54c6aef4d925fae6193f6fab41de7034792cf746a590954da919af2506b4986d"
+    },
+    {
+      "path": "tasks/s399-evidence/s374-after-check.json",
+      "bytes": 3030,
+      "sha256": "93cb1f041c2c481ff83654fb4acdd4d762abbe41ad05351ef056d8933f2a6759"
+    },
+    {
+      "path": "tasks/s399-evidence/s374-excluded-identities.json",
+      "bytes": 818,
+      "sha256": "7d7827f34bd9d89df9b7f74046c92ea6dffbbac64d0ddd7ca505161b56fe036b"
+    },
+    {
+      "path": "tasks/s399-evidence/scenario-contract-preflight.json",
+      "bytes": 3376,
+      "sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6"
+    },
+    {
+      "path": "tasks/s399-evidence/source_language_rename_tab_a15_test.go.before",
+      "bytes": 21762,
+      "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1"
+    },
+    {
+      "path": "tasks/s399-evidence/source_language_rename_tab_a15_test.go.stopped",
+      "bytes": 25304,
+      "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d"
+    },
+    {
+      "path": "tasks/s399-evidence/write-stop.json",
+      "bytes": 869,
+      "sha256": "1a768d268870094f6450c5d58fc56f949aec74ef9b363ddd79ec46bdc9210744"
+    },
+    {
+      "path": "tasks/s399-result.md",
+      "bytes": 10730,
+      "sha256": "c3d19148d901f4f2db4206a1c4c0869e97a9a69bd812ba409ff422f8d38a531a"
+    }
+  ],
+  "includes_index_itself": false,
+  "source_pin": {
+    "bytes": 25304,
+    "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d"
+  },
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "goals_written": false
+}

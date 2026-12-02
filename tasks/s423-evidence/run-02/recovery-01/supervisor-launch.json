@@ -1,0 +1,44 @@
+{
+  "time_utc": "2026-11-29T12:58:36.366439+00:00",
+  "contract": {
+    "x134": "PREFLIGHT_PASS",
+    "x134_result_path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134l-result.md",
+    "x134_sha256": "4e37ae276f475cf5edb849f1f429e6ef97f792ec4a6c6d2a8380f188620a63a5",
+    "assignment_source_path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s424-brief.txt",
+    "assignment_text": "你是 LevNote A15 Tab Freeze-05 的唯一执行席位（星驰，S424-ONLY）。X134 前置核定 **PREFLIGHT_PASS**（结论在 goals 任务目录 x134l-result.md）。冻结代：tasks/s423-evidence/（清单 41bce6d8…、机器计划 36b73972…）。\n\n严格按冻结计划执行，三阶段同一代内从头实跑，输出写入 tasks/s423-evidence/run-01/：\n- 唯一入口 bash .localtools/native-go.sh；supervisor 自身 fd 持锁 /tmp/levnote-native-go.slot.lock + 同命名空间试抢收据全集；/proc/locks PID 匹配禁用；守卫按计划在每阶段前后背靠背全量执行并登记实际间隔；运行前 /proc 同名进程扫描辅助记录。\n- 阶段 1：A15 白名单 22 身份精确运行，逐项收据取自原始 JSONL；S374 九个禁跑身份零执行。\n- 阶段 1 全过后阶段 2：app 相关/T02/颜色回归（55 顶层根/168 全深度，白名单）；再阶段 3：Editor 回归（166 根/525 全深度）。app 全包保持 DEFERRED，不跑。\n- 任一真实 FAIL 即停：封存该阶段原始 JSONL 与收据、如实报告计数（含 NOT_RUN），不重试、不改参、不动冻结输入；唯一允许 SKIP 为既有 TestRenderAcceptance，出现其他 SKIP 即停报。\n- 不得修改任何源码/测试/冻结材料；不得并入任何旧代成绩（Freeze-04 的 17 PASS 不算本代）。\n交付：三阶段逐项收据汇总（PASS/FAIL/SKIP/NOT_RUN 计数与身份清单）、守卫与锁纪律全记录、原始输出位置与 pin。报告写 goals 任务目录 s424-result.md（若 goals 只读则存项目 tasks 并在最终消息中明示）。\n",
+    "assignment_sha256": "9330ade3f9c5d6feb33da7df767a2b87ddc114c65fe6c6b8939f1a39b74be429",
+    "executor_seat": "S424-ONLY",
+    "executor_identity": "caller-designated Xingchi execution seat",
+    "pid": 4668,
+    "namespace_pid": 2,
+    "starttime": "163747",
+    "namespace": {
+      "pid": "pid:[4026532749]",
+      "mnt": "mnt:[4026532925]",
+      "user": "user:[4026532748]"
+    },
+    "generation": "S423-A15-Tab-Freeze-05",
+    "manifest_sha256": "41bce6d8a9b659d2f1b6b4f2a35cac281d9f4ea11eef6f1c17ea1ba68270bd17",
+    "plan_sha256": "36b73972511d6fe116af1c28af78ec5c5e819299e0068bf072dc06b7873a547f",
+    "stage_counts": {
+      "01-full-twenty-two": [
+        22,
+        22
+      ],
+      "02-app-related-t02-color": [
+        55,
+        168
+      ],
+      "03-editor-existing": [
+        166,
+        525
+      ]
+    },
+    "S374": 9,
+    "app_full_package": "DEFERRED"
+  },
+  "initial_run_entries": [
+    "s424-supervisor.py"
+  ],
+  "run_root": "/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/run-02/recovery-01"
+}

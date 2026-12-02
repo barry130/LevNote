@@ -1,0 +1,59 @@
+{
+  "scope": "STATIC_AST_JSON_LEXICAL_ONLY",
+  "all_match": true,
+  "checks": 247,
+  "literal_sites": 329,
+  "failed": [],
+  "negative_fixtures": [
+    {
+      "fixture": "incident11_stale_eight_consumed",
+      "detected": true,
+      "failed_checkpoints": [
+        "INVENTORY",
+        "REVIEWED_SOURCE",
+        "CONSUMED_LIST",
+        "PREPARER_MINIMAL_DIFF"
+      ],
+      "preparer_executed": false
+    },
+    {
+      "fixture": "parameter_uid_disagrees",
+      "detected": true,
+      "failed_checkpoints": [
+        "RECEIPT_UID",
+        "WRITE_0_uid",
+        "WRITE_1_uid",
+        "WRITE_2_uid",
+        "WRITE_3_uid",
+        "WRITE_4_uid",
+        "WRITE_5_uid"
+      ],
+      "preparer_executed": false
+    },
+    {
+      "fixture": "parameter_slot_mode_disagrees",
+      "detected": true,
+      "failed_checkpoints": [
+        "SLOT_OPEN_MODE",
+        "SLOT_FCHMOD",
+        "SLOT_CHECK_MODE"
+      ],
+      "preparer_executed": false
+    },
+    {
+      "fixture": "unregistered_source_constant",
+      "detected": true,
+      "failed_checkpoints": [
+        "INVENTORY",
+        "REVIEWED_SOURCE",
+        "PREPARER_MINIMAL_DIFF"
+      ],
+      "preparer_executed": false
+    }
+  ],
+  "protected_paths": 19421,
+  "slot_mismatches": 0,
+  "preparer_executed": false,
+  "probes_executed": false,
+  "formal_commands_run": 0
+}

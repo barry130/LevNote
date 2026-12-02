@@ -1,0 +1,218 @@
+{
+  "time": "2026-11-29T06:25:02.086072+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestAdapterIsNarrowAndReadOnly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestBeginFailureAndSynchronousCompletionRemainVisible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestErrorSourceRefusalAndPixelsStayExplicit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestExplicit100PercentFitAtOneRemainsManualAcrossResize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestExplicit100PercentFitAtOneRemainsManualAcrossResize/key_1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestExplicit100PercentFitAtOneRemainsManualAcrossResize/public_button",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestGeometryFitAspectResizeAndBounds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestGeometryZoomAnchorPanClampAndFiniteGuards",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestImageKeyboardFocusAndInputContainment",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestImageKeyboardGeometryThroughPublicEvents",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestImageKeyboardGeometryThroughPublicEvents/manual_limits_pan_edges_and_center_anchor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestImageKeyboardGeometryThroughPublicEvents/sub-floor_fit_stays_fitted_on_no-op_zoom_and_pan",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestImageKeyboardReleasedViewHasNoRoutes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestMalformedResultAndDisposeFailureAreExplicit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestManualResizePreservesCenterThroughTester",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestOneRequestAndPublicToolbarInput",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestOrientedJPEGAndTransparentPalettePNGDecodeIntegration",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestResizePreservesCenterBeforeClamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestStaleCompletionAfterReleaseCannotReviveOrReplace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestSyntheticTesterCaptures",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestTallImageFitBelowManualZoomFloor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestToolbarControlsRemainReachableAtNarrowWidths",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestToolbarControlsRemainReachableAtNarrowWidths/300",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/imageview",
+      "test": "TestToolbarControlsRemainReachableAtNarrowWidths/532",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 23,
+    "SKIP": 1
+  },
+  "top": 18,
+  "nested": 6,
+  "expectedCount": 18,
+  "expectedKind": "top",
+  "actualFull": 24,
+  "actualTop": 18,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:25:01.380235029+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/imageview",
+      "Elapsed": 25.155
+    }
+  ]
+}

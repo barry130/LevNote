@@ -1,0 +1,218 @@
+{
+  "authority": "Root R1 section 3; Root decides technical/scope matters, Bodhi assigns writers and independent reviewers",
+  "go_or_ci_execution_authorized_by_this_file": false,
+  "items": [
+    {
+      "affected_gates": [
+        "A16 document acceptance",
+        "D1"
+      ],
+      "closure_evidence": "Actual selected source with dated authoritative entry, scoped links, readback and independent review",
+      "id": "A16-01",
+      "owner": "Root chooses authoritative entry; Bodhi assigns document writer",
+      "prepared": "D01/D02/D09: dated successor entry and historical stop/ownership preservation plan",
+      "reopen_if": "Authority, source selection, scope or ownership changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "OPEN_FOR_FINALIZATION",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16",
+        "D1"
+      ],
+      "closure_evidence": "Selected-source documentation delta matches accepted subcapabilities and immutable history; links and affected text read back",
+      "id": "A16-02",
+      "owner": "Bodhi assigns document writer; Root accepts exact result",
+      "prepared": "20-document consistency register and eleven rev2 item dispositions",
+      "reopen_if": "Capability acceptance, source, release identity or environment changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "OPEN_FOR_FINALIZATION",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16 capability claims",
+        "A17 oracle",
+        "D1"
+      ],
+      "closure_evidence": "Selected source/dependency delta and exact acceptance mapping for confirmed-cell capture, lists, folding, SelectionSet, language stages, topic/note, Tag.Text, Scene and draw.io subscopes",
+      "id": "A16-03",
+      "owner": "Product slice owners supply exact accepted postimages; document writer consumes them; Root adjudicates",
+      "prepared": "22/23 rev2 source pointers byte-equal to first-batch accepted mapping; two extra list tests equal; 36 historical run7 RUN/PASS identities and three Task130 identities located",
+      "reopen_if": "App/Host/tool dependencies or claimed subcapability scope changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "HISTORY_MATCHED_CURRENT_INTEGRATION_OPEN",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16",
+        "B1/W1",
+        "D1"
+      ],
+      "closure_evidence": "Third-patch notice/README/copy/link/required checks and worker-import consumers synchronized with selected exact asset set; independent missing/extra/bad/duplicate checks",
+      "id": "A16-04",
+      "owner": "Root decides local attribution and manifest distribution; Bodhi assigns packaging/provenance writer",
+      "prepared": "Three patches, 26+7 exact manifest members, zero overlap, 30 affected vendor paths, consumer matrix",
+      "reopen_if": "Patch, manifest, consumer, package member set or local attribution wording changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "PINS_MATCHED_ATTRIBUTION_CHAIN_OPEN",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16 license closure",
+        "source archive",
+        "B1/W1",
+        "D1"
+      ],
+      "closure_evidence": "Exact selected Unicode/Bidi/CLDR/PSL and Go-derived member provenance; necessary license/notice materials and documented reviewer disposition, without inferring sufficiency from module LICENSE alone; separately close MyGo CLDR 48.2.0 M09-01 through M09-05: exact upstream release/data, pinned generation/modification chain, applicable original license/attribution texts, source versus compile/link/final-package membership, assigned reviewer and dated per-member disposition, Root decision and independent readback",
+      "derived_source_ids": [
+        "L-D01",
+        "L-D02",
+        "L-D03",
+        "L-D04",
+        "L-D05",
+        "L-D06",
+        "L-D07",
+        "L-D08",
+        "L-D09"
+      ],
+      "id": "A16-05",
+      "new_entry_ref": "license-attribution-register.json#/derived_sources/8",
+      "new_review_material_ids": [
+        "M09-01",
+        "M09-02",
+        "M09-03",
+        "M09-04",
+        "M09-05"
+      ],
+      "owner": "Bodhi appoints provenance/license reviewer; Root dispositions require source-based reasoning; assigned reviewer supplies originals and member matrix; Root-authorized document/packaging writer consumes decision; independent reviewer verifies exact results",
+      "prepared": "Six module versions, seven byte-equal copied license texts, nine vendor legal texts, derivative-source and header witnesses; successor -03 preserves L-D01 through L-D08 and adds L-D09: MyGo v0.8.3 / CLDR 48.2.0 with three pinned i18n members, separate from x/text CLDR 32 / L-D04; four independent explicit source-version chains indexed",
+      "reopen_if": "Dependency, target, derived-data version or distribution membership changes; MyGo generator/input configuration, any of the three L-D09 member pins, attribution material or exception changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "versioned_source_entries": [
+        {
+          "derived_source_id": "L-D04",
+          "family": "CLDR",
+          "version": "32",
+          "via_module": "golang.org/x/text"
+        },
+        {
+          "derived_source_id": "L-D09",
+          "family": "CLDR",
+          "version": "48.2.0",
+          "via_module": "github.com/egoist/mygo"
+        },
+        {
+          "derived_source_id": "L-D05",
+          "family": "PSL",
+          "version": "d6c92f1bbb7433e5db7b8405c25d4035fb8ff376",
+          "via_module": "golang.org/x/net"
+        },
+        {
+          "derived_source_id": "L-D02",
+          "family": "Unicode",
+          "version": "17.0.0",
+          "via_module": "github.com/go-text/typesetting"
+        }
+      ],
+      "inherited_status": "LOCAL_LICENSE_COPIES_MATCHED_DERIVATIVE_REVIEW_OPEN",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16",
+        "A12/backend admission if changed",
+        "B1/W1",
+        "D1"
+      ],
+      "closure_evidence": "Per-icon author/source attestation, exact Flowix token origin and necessary attribution, fixture/example provenance; any approved font/stencil/Mermaid/backend exact members and licenses",
+      "id": "A16-06",
+      "owner": "Bodhi appoints provenance writer; Root accepts scope and new-asset admission",
+      "prepared": "18 inline SVG bodies, 15 embed expansions, 1422 native files, fonts/stencil boundaries, Flowix token and fixture source leads",
+      "reopen_if": "New visuals, fonts, samples, backends, rendering assets or claims are introduced",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "ASSETS_INVENTORIED_PROVENANCE_OPEN",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16 CI configuration",
+        "D1 actual native CI"
+      ],
+      "closure_evidence": "Reviewed native configuration, action/runner trust, provisioning, credentials, artifact retention and cleanup, exact scope and explicit activation decision; actual run remains separately required",
+      "id": "A16-07",
+      "owner": "Root decides legacy/events/runner/security policy; CI writer submits exact successor for independent review",
+      "prepared": "GitHub legacy, CNB legacy and inactive Windows native draft reviewed; 15 explicit findings/design boundaries",
+      "reopen_if": "Workflow, action commit, runner image, event, permissions or transport policy changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "CI_STATIC_REVIEW_COMPLETE_ACTIVATION_OPEN",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A14",
+        "A16 final environment claims",
+        "A17/L5",
+        "Windows source chain",
+        "D1"
+      ],
+      "closure_evidence": "Accepted coherent tool/entry/env/33-member contract, exact stable-vs-mutable inputs, clean checkout and actual same-source platform chain with early-failure receipts and full identity/capture oracles",
+      "id": "A16-08",
+      "owner": "A14 controller/entry owners and CI writer; Root qualifies exact tools and scope",
+      "prepared": "Linux Node/env distribution and Windows vet guard/tool path gaps, real telemetry and six-root constraints, early-failure/phase/oracle CI gaps",
+      "reopen_if": "Actual tool, environment, stage controller, identity/capture contract or input classification changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "ENV_INTERFACE_PREPARED_A14_AND_RUNTIME_OPEN",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    },
+    {
+      "affected_gates": [
+        "A16 final declaration",
+        "source archive",
+        "B1/W1",
+        "D1"
+      ],
+      "closure_evidence": "Final actual source and archive members; signed-or-explicitly-unsigned final package/version/member hashes; release manifest excluding itself; source-to-build-to-signing mapping; updated license and capability declarations; required L5/W1-W3/D1 evidence",
+      "id": "A16-09",
+      "owner": "Root selects source/package/archive; packaging/Windows/Git owners provide actual receipts",
+      "prepared": "Seven unchanged historical ZIP inventories reused, 494 tracked historical files delimited, proposed third-patch/new-manifest package paths",
+      "reopen_if": "Rebuild, signing, source archive selection, final package bytes, member set or milestone scope changes",
+      "status": "OPEN_NOT_CLOSED_BY_S373",
+      "inherited_status": "BOUNDARY_PREPARED_FINAL_SOURCE_AND_PACKAGE_NOT_SELECTED",
+      "s373_progress": "See new entry, capability crosswalk and per-member registers; historical requirements preserved."
+    }
+  ],
+  "no_new_user_approval_items_created": true,
+  "schema": "s373-a16-open-items-v1",
+  "status": "FIRST_WAVE_DOCS_IMPLEMENTED_AWAITING_INDEPENDENT_REVIEW_A16_NOT_CLOSED",
+  "inherited_from": ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a16-static-audit-r1-20261126-03/open-items.json",
+  "independent_reviewer": "NOT_ASSIGNED_BY_BODHI",
+  "license_sufficiency": "NOT_DETERMINED",
+  "additional_unresolved": [
+    {
+      "id": "S373-GOALS-ARCHIVE",
+      "status": "HOST_COPY_REQUIRED",
+      "requested_path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s373-result.md",
+      "local_staged_path": "tasks/s373-result.md",
+      "reason": "Requested goals path is outside workspace-write roots; no write attempt or denial fabricated."
+    },
+    {
+      "id": "S373-X-REVIEW",
+      "status": "NOT_ASSIGNED_BY_BODHI",
+      "owner": "Bodhi assigns independent X reviewer; S373 cannot self-approve"
+    },
+    {
+      "id": "S373-GIT",
+      "status": "GIT_HOLD",
+      "reason": "No qualified Git write/push in this documentation task; remote SHA not read back."
+    },
+    {
+      "id": "S373-FINAL-BINDING",
+      "status": "NOT_SELECTED",
+      "reason": "Need accepted final integrated source, tools, compile/link evidence, actual package and independent provenance/notice dispositions."
+    }
+  ]
+}

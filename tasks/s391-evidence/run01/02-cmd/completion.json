@@ -1,0 +1,24 @@
+{
+  "scope": "./cmd/...",
+  "command": [
+    "bash",
+    ".localtools/native-go.sh",
+    "build",
+    "./cmd/..."
+  ],
+  "started": "2026-11-29T06:37:03.248256+00:00",
+  "ended": "2026-11-29T06:37:07.502001+00:00",
+  "exit": 0,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "regular": true,
+    "nlink": 1
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "regular": true,
+    "nlink": 1
+  }
+}

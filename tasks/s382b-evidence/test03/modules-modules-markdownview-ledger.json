@@ -1,0 +1,5418 @@
+{
+  "time": "2026-11-29T06:25:21.920581+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestAddParagraphFollowsCRLFWithoutFinalNewline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestChangedPrecedingBlockRemapsNextActualDoubleClick",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestCleanExternalReplacementWinsWithoutLocalInput",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestCleanSourceUndoWinsAndDirtyUndoConflicts",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestConflictDraftFitsActualSplitContentBounds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable/canceled-target",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable/changed-syntax",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable/deleted-target",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable/expired",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestDraftIdentityRestoreExpiryAndForeignCancellationStayRecoverable/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestEveryPartialParseShowsSourceGuidanceAndRefusesHTML",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestEveryPartialParseShowsSourceGuidanceAndRefusesHTML/blocks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestEveryPartialParseShowsSourceGuidanceAndRefusesHTML/bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestEveryPartialParseShowsSourceGuidanceAndRefusesHTML/inline-scan",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestEveryPartialParseShowsSourceGuidanceAndRefusesHTML/lines",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestEveryPartialParseShowsSourceGuidanceAndRefusesHTML/list",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/delete-crlf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/delete-lf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/empty-crlf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/empty-lf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/explicit-final-line-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/long-fence-no-final-newline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/replace-crlf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/unclosed-crlf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBoundaryVariants/unclosed-eof",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftBudgetFailurePreservesInputAndRetries",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftContinuedInputAndCleanHostUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftEnterPreservesClosingLineEnding",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftEnterPreservesClosingLineEnding/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftEnterPreservesClosingLineEnding/replace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftExternalConflictPreservesInputForRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftForeignGroupFailureRetries",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftReplacementPreservesFollowingParagraph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestFencedDraftUnchangedAndReadOnlyPreserveBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestForeignGroupRetainsDraftAndRetryDoesNotStealTransaction",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestGrowthMarkdownDraftRefusalRetainsRecoveryAndRetry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestGrowthMarkdownDraftRefusalRetainsRecoveryAndRetry/recover",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestGrowthMarkdownDraftRefusalRetainsRecoveryAndRetry/shorten-retry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceComposeFlushAndConflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceComposeFlushAndConflict/conflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceComposeFlushAndConflict/other",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceComposeFlushAndConflict/same",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceKeyboardPrefixAndSynchronousRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/duplicate-prefix",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/href",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/image-to-link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/open-fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/prefix",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceMappedIdentityAndKind/unchanged",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNarrowWrappedEmptyAndBoundedMetadata",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/href",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/kind",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/modifier-loss",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/owner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/repeat",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativeGestureCancellationStaleAndRepeat/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativePointerKeyboardSelectionReadonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativePointerKeyboardSelectionReadonly/false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceNativePointerKeyboardSelectionReadonly/true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceOwnedSyntaxAndOuterLinkRemainLiteral",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestImageReferenceSharedBudgetsAndLiteralFallback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkBoundedMetadataEmptyAndUnavailable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkControlsBoundaryPreservesTextAndSelection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkDecoratedWorkBoundaryProbe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkDecoratedWorkBoundaryProbe/16_links_among512bold_spans",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkDecoratedWorkBoundaryProbe/one_30KiB_ASCII_link_label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkDenseRowsFarVirtualizationResource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkDenseRowsFarVirtualizationResource/1000_link_task_rows",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkDenseRowsFarVirtualizationResource/700_links_in_one_row",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/closed-fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/delete",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/duplicate-before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/expired",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/href",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/open-fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/oversize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/partial",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkExactIdentityAfterJournalAndContextChanges/unchanged",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkInlineCostCurve",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkInlineCostCurve/16",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkInlineCostCurve/32",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkInlineCostCurve/64",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkInlineCostCurve/8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeComposeFlushConflictAndSameList",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeComposeFlushConflictAndSameList/conflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeComposeFlushConflictAndSameList/other",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeComposeFlushConflictAndSameList/same",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeGestureIdentityCancellationAndModifierLoss",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeGestureIdentityCancellationAndModifierLoss/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeGestureIdentityCancellationAndModifierLoss/duplicate-prefix",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeGestureIdentityCancellationAndModifierLoss/modifier-loss",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeGestureIdentityCancellationAndModifierLoss/prefix",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeKeyboardCapturedIdentitySurvivesPrefixEdit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeSelectionDoubleClickPointerKeyboardReadonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeSelectionDoubleClickPointerKeyboardReadonly/false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeSelectionDoubleClickPointerKeyboardReadonly/true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkNativeWrappedFragmentsAndTaskCoexist",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkReadableThemeContrastAndNarrowGeometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkStyledBudgetBoundaryAndVisibleFallback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestLinkSynchronousReleaseKeepsActiveListBuild",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/deep_independent_runs_resume_ancestors",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/multi_digit_starts_use_real_content_columns",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/nested_skipped_source_markers",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/parent_resumes_after_descendants",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/top_level_type_and_block_boundaries",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/type_switches_reopen_runs_and_new_parent_resets_children",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingFollowsParentAndTypeRuns/zero_is_a_valid_ordered_start",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingLargestStartContinuesBeyondMarkerWidth",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestListPreviewNumberingVirtualScrollPreservesCheckboxIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/image/direct",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/image/ui",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/link/direct",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/link/ui",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/reference/direct",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/reference/ui",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/task/direct",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionCellChangedStops/task/ui",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/image/direct/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/image/direct/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/image/direct/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/image/ui/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/image/ui/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/image/ui/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/link/direct/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/link/direct/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/link/direct/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/link/ui/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/link/ui/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/link/ui/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/reference/direct/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/reference/direct/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/reference/direct/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/reference/ui/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/reference/ui/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/reference/ui/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/task/direct/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/task/direct/cell-readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/task/direct/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/task/ui/cell-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionNativeRefusalReporting/task/ui/ordinary-size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOpenCallbackOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOpenCallbackOwner/image",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOpenCallbackOwner/link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOpenCallbackOwner/reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOrdinaryChangedReceipt",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOrdinaryChangedReceipt/image",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOrdinaryChangedReceipt/link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOrdinaryChangedReceipt/reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionOrdinaryChangedReceipt/task",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionPublicFlushControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionPublicFlushControls/cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionPublicFlushControls/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionPublicFlushControls/no-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionPublicFlushControls/ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionReportingIsActionLocal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionReportingIsActionLocal/image",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionReportingIsActionLocal/link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionReportingIsActionLocal/reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionReportingIsActionLocal/task",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/image/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/image/clean-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/image/dirty-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/image/dirty-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/image/no-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/link/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/link/clean-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/link/dirty-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/link/dirty-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/link/no-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/reference/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/reference/clean-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/reference/dirty-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/reference/dirty-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/reference/no-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/task/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/task/clean-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/task/dirty-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/task/dirty-ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionSuccessfulControls/task/no-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/image/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/image/stale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/link/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/link/stale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/reference/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/reference/stale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/task/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftActionTargetAndReadonlyControls/task/stale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerChangedCommitReceipt",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerChangedCommitReceipt/clean-outline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerChangedCommitReceipt/outline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerChangedCommitReceipt/public-flush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerCleanRebaseReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerClearNotification",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerClearNotification/ordinary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerClearNotification/recursive-discard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerClearNotification/recursive-release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerDiscardReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFailedReleaseReportReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry/add-paragraph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry/finish",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry/open-block",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry/open-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry/outline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerFinishAndCallerReentry/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerOrdinaryBlockChangedCommitReceipt",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerOrdinaryBlockChangedCommitReceipt/outline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerOrdinaryBlockChangedCommitReceipt/public-flush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerOrdinaryBlockNoFalseCommitReceipt",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerOrdinaryBlockNoFalseCommitReceipt/clean",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerOrdinaryBlockNoFalseCommitReceipt/rejected-replace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerRecoverReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerRecoverReentry/error-replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerRecoverReentry/error-retains",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerRecoverReentry/success-clear",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownDraftOwnerRetainedEditorReleaseReportReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownExtensionsAndExportWarningsAreNotDuplicated",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownFrameResourceProbe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownFrameResourceProbe/1000_list_items",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownFrameResourceProbe/2000_headings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/held-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/host-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/local-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/pending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineAdmissionReadonlyConflictAndHeldSelection/replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineButtonsKeysUndoRedoAndFinish",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineButtonsKeysUndoRedoAndFinish/斜体",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineButtonsKeysUndoRedoAndFinish/粗体",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineButtonsKeysUndoRedoAndFinish/行内代码",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineCompositionRetainedUntilExplicitCommit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineMultilineAndNestedFeedback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownInlineReversedUTF16AndEmptyCaret",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentityErrorDoesNotPoisonReplacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentityNestedErrorObserverRestored",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentityNormalSuccessAndNoDraft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentityOriginalErrorAndRetry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentityRefusedCompositionAcceptedBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentityReplacementOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentitySameOwnerChangedText",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentitySameTextNewComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentitySizeRefusedNewComposition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentitySizeRefusedReplacementOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentitySizeRefusedSameLiteralInput",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownRecoveryIdentitySizeRefusedSuccessCloses",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownReferenceReleaseClickedFullControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownReferenceReleaseClickedFullControls/changed-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownReferenceReleaseClickedFullControls/failed-cell-flush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownReferenceReleaseClickedFullControls/no-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownReferenceReleaseReentryClicked",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellChangedSuccessor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellChangedSuccessor/direct",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellChangedSuccessor/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellChangedSuccessor/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/direct/changed-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/direct/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/direct/readonly-after-commit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/enter/changed-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/enter/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/enter/readonly-after-commit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/pointer/changed-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/pointer/clean-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellPostFlushTarget/pointer/readonly-after-commit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/direct/pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/direct/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/direct/size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/enter/pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/enter/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/enter/size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/pointer/pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/pointer/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellRefusalSuccessor/pointer/size",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/direct/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/direct/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/direct/success",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/enter/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/enter/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/enter/success",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/invalid-target-and-open-validation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/pointer/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/pointer/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingCellTargetControls/pointer/success",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceForeignGroup",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls/canceled",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls/group-canceled",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls/group-outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls/no-capture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceGestureControls/row-rebuild",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceReportReentry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceReportReentry/new-host-successor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownUIReportingReferenceReportReentry/same-view-successor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestMarkdownViewScreenshots",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeConflictRecoveryReleaseAndBlockedActions",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/add",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/commit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/done",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/export",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/flush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeDoubleClickEntryAndCompositionFlushBarriers/switch",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeInlineModifierHitProbe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeInlineModifierHitProbe/context-read-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeInlineModifierHitProbe/observed-event-modifiers",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeInlineWrappedHitAndCancellationProbe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNativeUnicodeMultiStepEditDeleteExportThenContinue",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestNestedTaskControlsToggleExactMarkerAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineBoundedCopiedCacheAndPreMaterializationGuard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineDuplicateInsertedByFlushDoesNotRetarget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineFarHeadingVirtualScroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineIdentityMapsDuplicateInsertionsAndUTF16",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineNavigationFlushesNativeCompositionAndRejectsConflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineNavigationFlushesNativeCompositionAndRejectsConflict/false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineNavigationFlushesNativeCompositionAndRejectsConflict/true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineParserPartialKeepsSourceOffsetsButRejectsPreviewNavigation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineRejectsEditedExpiredRestoredOrReplacedTargets",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineRejectsEditedExpiredRestoredOrReplacedTargets/edit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineRejectsEditedExpiredRestoredOrReplacedTargets/expiry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineRejectsEditedExpiredRestoredOrReplacedTargets/malformed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineRejectsEditedExpiredRestoredOrReplacedTargets/replace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineRejectsEditedExpiredRestoredOrReplacedTargets/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOutlineTargetEditedByCompositionFailsAfterSynchronizingDraft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizeMarkdownCompositionSafeRangeFlushAndConflictRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizeMarkdownCompositionSafeRangeFlushAndConflictRecovery/conflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizeMarkdownCompositionSafeRangeFlushAndConflictRecovery/safe-range",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizeMarkdownDropsStaleRowsBeforeBegin",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizeMarkdownRefusalBeforeCopyAndCacheRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizeMarkdownShrinksWhileIndependentCompositionStaysOpen",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestOversizedPreviewShowsGuidanceAndDoesNotExportEmptyHTML",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPartialSourceAfterActiveIMEFlushRetainsDraft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPendingDraftRebasesOutsideSourceEdits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryButtonsReachPlainAndEmptyDocument",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryButtonsReachPlainAndEmptyDocument/#00",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryButtonsReachPlainAndEmptyDocument/普通正文🙂__",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryChangedIdentityReceiptDoesNotStealFocus",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryChangedIdentityReceiptDoesNotStealFocus/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryChangedIdentityReceiptDoesNotStealFocus/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryChangedIdentityReceiptDoesNotStealFocus/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryChangedIdentityReceiptDoesNotStealFocus/version",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryChangedReleaseDoesNotStealNewFocus",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryControlsKeepContinuousKeysOnPartialDocument",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryDeferredShortcutDoesNotRetargetChangedOwner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryDraftEditorOwnsContinuousUndoRedo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryIMERefusalStaysInDraftAndFailedFlushStopsHistory",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryKeyboardRedoReplaysUndoneEdit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryKeyboardUndoRevertsDocumentEdit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryNativeCommandsFromPreview",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryPendingCellDoesNotFlushOrUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryReadonlyRefusesDocumentUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestPreviewHistoryRetainedHandleSurvivesRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReadOnlyAndSameVersionReleaseAreLossless",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCallbackReleaseAndUnavailableStates",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCallbackReleaseAndUnavailableStates/host-unavailable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCallbackReleaseAndUnavailableStates/release-in-open",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCapturedHeaderRangeAndUncertainJournal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCapturedHeaderRangeAndUncertainJournal/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCapturedHeaderRangeAndUncertainJournal/expired",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCapturedHeaderRangeAndUncertainJournal/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceCapturedHeaderRangeAndUncertainJournal/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceFailedFlushRetainsDraft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/host-unavailable-after-down",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/new-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/nil",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/oversize-target-after-down",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/partial-source-after-down",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/release-outside-drops-pending-and-refreshes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceHeldLifecycleInvalidationClearsCapture/virtualized-out-cancels",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativePointerEnterSpaceCancelAndFlush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativePointerEnterSpaceCancelAndFlush/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativePointerEnterSpaceCancelAndFlush/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativePointerEnterSpaceCancelAndFlush/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativeStalePressSourceIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativeStalePressSourceIdentity/release-before-frame",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceNativeStalePressSourceIdentity/widget-gone",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceSecondVisibleTargetKeepsItsGesture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceSecondVisibleTargetKeepsItsGesture/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceSecondVisibleTargetKeepsItsGesture/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceTargetBoundDisplayAndDiagnostics",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceTargetBoundDisplayAndDiagnostics/4096",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceTargetBoundDisplayAndDiagnostics/4097",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceTargetBoundDisplayAndDiagnostics/inline-src",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceTargetBoundDisplayAndDiagnostics/rune-safe-tooltip",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceUnrelatedInsertionRebasesAndSameBlockEditRefuses",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceUnrelatedInsertionRebasesAndSameBlockEditRefuses/insertion-before/frame=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceUnrelatedInsertionRebasesAndSameBlockEditRefuses/insertion-before/frame=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestReferenceUnrelatedInsertionRebasesAndSameBlockEditRefuses/same-block-payload",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/alignment-changed/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/alignment-changed/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/alignment-changed/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/cell-changed/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/cell-changed/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/cell-changed/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/report/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/report/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentChangedAndReportOwnership/report/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentCompositionGeometryAndSeparateUndos",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/draft-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/replace-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentHeldSourceIdentityAndScroll/source",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNarrowBoundsAndRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNarrowBoundsAndRecovery/265",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNarrowBoundsAndRecovery/760",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNativePointerKeyboardAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNativePointerKeyboardAndUndo/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNativePointerKeyboardAndUndo/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNativePointerKeyboardAndUndo/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNoopClosesPanelWithoutSecondEdit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNoopClosesPanelWithoutSecondEdit/false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentNoopClosesPanelWithoutSecondEdit/true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentPostCellLimitRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentRapidContinuationAndHeldRepeat",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentRapidContinuationAndHeldRepeat/held-key",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentRapidContinuationAndHeldRepeat/rapid-pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentReportInPlaceChangesDoNotReceiveOldLocalError",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentReportInPlaceChangesDoNotReceiveOldLocalError/draft-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentReportInPlaceChangesDoNotReceiveOldLocalError/draft-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentReportInPlaceChangesDoNotReceiveOldLocalError/source-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentReportInPlaceChangesDoNotReceiveOldLocalError/source-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectedHeaderColumnReadonlyAndPriorOutsideEdit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/idle/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/idle/noop",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/idle/refused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/idle/success",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/inside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableAlignmentSelectionAndIdle/reverse-astral",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes/crlf-and-eof-preserved",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes/escaped-literal-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes/leading-pipe-to-empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes/no-outer-leading-padding-growth",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes/non-target-ranges-shift-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellCandidateOracleExactBytes/trailing-backslash-cannot-absorb-outer-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellDraftByteCap",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellDraftByteCap/bytes-4096",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellDraftByteCap/bytes-4097",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellEmptyCommitAndSourceIdentityRefusals",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellEmptyCommitAndSourceIdentityRefusals/document-parse-bound",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellEmptyCommitAndSourceIdentityRefusals/empty-stacked-cell-insert",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellEmptyCommitAndSourceIdentityRefusals/table-32k-bound",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellFailedFlushRetainsAndCorrects",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery/expired-journal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery/failed-release-recovery/invalid",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery/failed-release-recovery/stale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery/group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery/partial-current-document",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellHeldBufferGroupExpiryPartialAndReleaseRecovery/replaced-buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable/header-enter-space-and-body-enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable/header-enter-space-and-body-enter/备注",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable/header-enter-space-and-body-enter/甲",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable/pointer-nonzero-source-offset",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable/second-duplicate-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellNativePointerKeyboardStackedAndSecondTable/stacked-empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellPointerCancelAndReleaseClearGesture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellPointerCancelAndReleaseClearGesture/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellPointerCancelAndReleaseClearGesture/release-view",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellReadonlyAndHeldIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellReadonlyAndHeldIdentity/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellReadonlyAndHeldIdentity/rebase/frame=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellReadonlyAndHeldIdentity/rebase/frame=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellReadonlyAndHeldIdentity/same-table/frame=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellReadonlyAndHeldIdentity/same-table/frame=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellScreenshotsLightDark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellSessionDraftCaptureAcceptsExactFourMiBBoundary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellSessionDraftCaptureCompositionBaselineAndUnmark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellSessionDraftCapturePreservesConfirmedTextAndHost",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellSessionDraftCaptureRejectsBudgetAndInvalidLimit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellSessionDraftCaptureSeparatesObservedAndConfirmedSelection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellSessionDraftCaptureSnapshotBudgetAndEmptyValue",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellStagedFlushNoopAndDiscard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellStagedFlushNoopAndDiscard/discard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableCellStagedFlushNoopAndDiscard/noop",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsBoundaryDisabledAndReadonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsBoundaryDisabledAndReadonly/1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsBoundaryDisabledAndReadonly/8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/cell-changed/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/cell-changed/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/cell-changed/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/column-changed/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/column-changed/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/column-changed/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/report/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/report/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCallbackReplacementOwnership/report/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsCompositionGeometryAndTwoUndos",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/outside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldGestureInvalidation/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsHeldKeyCannotRetargetReplacementPanel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsInvalidDraftConflictAndPostFlushRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsInvalidDraftConflictAndPostFlushRefusal/conflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsInvalidDraftConflictAndPostFlushRefusal/invalid",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsInvalidDraftConflictAndPostFlushRefusal/post-flush-context",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNarrowGeometryAndFocusOrder",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNarrowGeometryAndFocusOrder/265",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNarrowGeometryAndFocusOrder/300",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNarrowGeometryAndFocusOrder/760",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/删除此列/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/删除此列/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/删除此列/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/在此列前插入列/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/在此列前插入列/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/在此列前插入列/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/在此列后插入列/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/在此列后插入列/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsNativePointerKeyboardOneUndo/在此列后插入列/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsOriginalRangeValidationAndOwnedRollback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsOriginalRangeValidationAndOwnedRollback/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsOriginalRangeValidationAndOwnedRollback/original-byte-validation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsOriginalRangeValidationAndOwnedRollback/replace-error",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsOriginalRangeValidationAndOwnedRollback/selection-error",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsRapidPointerCannotDeleteThroughNewPanel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsSelectionAcrossEditsAndInsertionAffinity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsSelectionAcrossEditsAndInsertionAffinity/deleted-interior",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsSelectionAcrossEditsAndInsertionAffinity/insert-boundary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableColumnsSelectionAcrossEditsAndInsertionAffinity/retained-reverse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableDoubleClickUsesCellSourceIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableEightColumnHeaderActionAndBoundedLiteralCells",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableFallbackDoubleClickUsesSnapshotAcrossInsertion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableFarRowsVirtualizeWithoutIdleWork",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableHeldSourceIdentityRebaseAndRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableHeldSourceIdentityRebaseAndRefusal/insertion-before/frame=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableHeldSourceIdentityRebaseAndRefusal/insertion-before/frame=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableHeldSourceIdentityRebaseAndRefusal/same-table-edit/frame=false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableHeldSourceIdentityRebaseAndRefusal/same-table-edit/frame=true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableNativePointerEnterSpaceCancelAndFlush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableNativePointerEnterSpaceCancelAndFlush/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableNativePointerEnterSpaceCancelAndFlush/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableNativePointerEnterSpaceCancelAndFlush/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableOverPreviewLimitDoubleClickOpensExplicitSourceFallback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableReadonlyFailedFlushRecoveryAndRelease",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableReadonlyFailedFlushRecoveryAndRelease/failed-flush-recovery",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableReadonlyFailedFlushRecoveryAndRelease/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableReadonlyFailedFlushRecoveryAndRelease/readonly-after-pointer-down-retains-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableReadonlyFailedFlushRecoveryAndRelease/release-cache",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableReadonlyFailedFlushRecoveryAndRelease/whole-table-conflict-controls-fit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableResponsiveSettlesAndKeepsRowIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsF6PreservesCompositionAndHeldKeys",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsF6PreservesCompositionAndHeldKeys/1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsF6PreservesCompositionAndHeldKeys/5",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsF6PreservesCompositionAndHeldKeys/composition-focus-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeaderAndNarrowControls",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeaderAndNarrowControls/265",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeaderAndNarrowControls/760",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/cancel",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/discard-new-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/draft-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/draft-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/host-selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/outside-during-press",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/scroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsHeldGestureSourceDraftSelectionAndCancel/source-same-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsInvalidDraftRecoveryAndWrittenButRefused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsInvalidDraftRecoveryAndWrittenButRefused/cell-written-row-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsInvalidDraftRecoveryAndWrittenButRefused/invalid-retained",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsNativePointerEnterSpaceAndUndo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsNativePointerEnterSpaceAndUndo/enter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsNativePointerEnterSpaceAndUndo/key-repeat",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsNativePointerEnterSpaceAndUndo/pointer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsNativePointerEnterSpaceAndUndo/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsNativeScrollCancelsWithoutTakingPreviewScroll",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOutsideEditBeforeGestureAndHistoryExpiry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOutsideEditBeforeGestureAndHistoryExpiry/false",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOutsideEditBeforeGestureAndHistoryExpiry/true",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/new-draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/outside-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/readonly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/release",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/replacement",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/same-text-undo",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsOwnFlushCallbackInvalidation/selection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsPendingCompositionFlushAndTwoUndos",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsPendingCompositionFlushAndTwoUndos/删除此数据行",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsPendingCompositionFlushAndTwoUndos/在下方插入行",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsRapidClickContinuationCannotDeleteReopenedCell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSelectionMappingAndExactDuplicateRow",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSelectionMappingAndExactDuplicateRow/after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSelectionMappingAndExactDuplicateRow/before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSelectionMappingAndExactDuplicateRow/insert-boundary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSelectionMappingAndExactDuplicateRow/inside",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSelectionMappingAndExactDuplicateRow/reverse-astral",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSettledFramesKeepPreviewAndReleaseCapture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSettledFramesKeepPreviewAndReleaseCapture/canceled",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSettledFramesKeepPreviewAndReleaseCapture/draft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSettledFramesKeepPreviewAndReleaseCapture/refused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableRowsSettledFramesKeepPreviewAndReleaseCapture/success",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableScreenshotsLightDark",
+      "runs": 1,
+      "terminals": 1,
+      "result": "SKIP",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableSecondVisiblePointerTarget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTableTooltipBoundIsRuneSafe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/buffer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/closed-fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/delete",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/duplicate-before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/expired",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/foreign-group",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/open-fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/oversize",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/partial",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/restore",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/target-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskCapturedRangeMappingsAndContext/target-marker",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskControlDoesNotEditLabelAndLargeLabelIsBounded",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskEmptyClippedNamesReadonlyAndLiveReadonlyRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNarrowLightDarkReadonlyGeometry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNativeCompositionFlushAndConflict",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNativeCompositionFlushAndConflict/failed-flush",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNativeCompositionFlushAndConflict/other-block",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNativeCompositionFlushAndConflict/same-list",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNativeDuplicateAfterInsertionAndRepeatedSpace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskNativePointerSpaceRapidClicksPreserveBytesHistoryAndFocus",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskPartialHasNoActiveControlsAndRefusedFrameRestoresState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestTaskVirtualFarRowsAndImmutableBuild",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestVirtualListItemsAndNarrowDraftRemainUsable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules/markdownview",
+      "test": "TestVirtualPreviewFarRowsAndSourceInsertionRetainIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 671,
+    "SKIP": 3
+  },
+  "top": 206,
+  "nested": 468,
+  "expectedCount": 206,
+  "expectedKind": "top",
+  "actualFull": 674,
+  "actualTop": 206,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:25:21.250936758+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/markdownview",
+      "Elapsed": 17.559
+    }
+  ]
+}

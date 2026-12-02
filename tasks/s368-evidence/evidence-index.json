@@ -1,0 +1,122 @@
+[
+  {
+    "path": "tasks/s368-evidence/before.json",
+    "bytes": 5868,
+    "sha256": "313ae7bda061aa2d07aab1d4a75783d29829afb9da89847ae7576408e0900b3f"
+  },
+  {
+    "path": "tasks/s368-evidence/commands.txt",
+    "bytes": 1564,
+    "sha256": "a80a06da67733068d2180260b16c17fa1d5c6aab164b12b154d855ddf2bc90b7"
+  },
+  {
+    "path": "tasks/s368-evidence/contrast-156.json",
+    "bytes": 108931,
+    "sha256": "0492ea767a38ead3f589cf53b4b108188b19efa60caa0179a3c618cff6f0d58b"
+  },
+  {
+    "path": "tasks/s368-evidence/editor.go.before",
+    "bytes": 40743,
+    "sha256": "39fbe22feffc82ab0864999d80afc6f6b62480de1d2af890704de464f9ce46ef"
+  },
+  {
+    "path": "tasks/s368-evidence/editor.go.stopped",
+    "bytes": 41493,
+    "sha256": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb"
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-before-green.json",
+    "bytes": 67,
+    "sha256": "620f88f85c99778b9937a642fbacb21a15534231253bd8a13ea8f07a5a56430a"
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-before-green02.json",
+    "bytes": 3337,
+    "sha256": "14290b0a025faea0e3a07d3e7a1873abe10a071fc4c587e1c192aa7934be64ec"
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-before-red.json",
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-conflict-green.json",
+    "bytes": 24077,
+    "sha256": "8386c6ca2be59d0597d823db2f5f774634e28a955a8dee340aabe23be7e754b9"
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-conflict.json",
+    "bytes": 5474,
+    "sha256": "3c11728fe93aa8308d600b847a56149e0166ad4fd1d9d160fdfbb98ef7e20701"
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-wait-01.json",
+    "bytes": 8726,
+    "sha256": "fd0d9a1f117abf7e7cc661224380e73f4c6c4f42f42161a0315f9887073e570f"
+  },
+  {
+    "path": "tasks/s368-evidence/green-01.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  {
+    "path": "tasks/s368-evidence/green-01.jsonl",
+    "bytes": 76428,
+    "sha256": "1ace794e33cd97892c8e397746ef213575abe2554dbb6a3e24d73dc2308db973"
+  },
+  {
+    "path": "tasks/s368-evidence/green-01.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "tasks/s368-evidence/readonly-dependency-drift.diff",
+    "bytes": 333,
+    "sha256": "3c9a5db29d72900bc0fe5ce39d16d738b3f312317d2cbde63276b99cc8c9366d"
+  },
+  {
+    "path": "tasks/s368-evidence/red.exit",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  {
+    "path": "tasks/s368-evidence/red.jsonl",
+    "bytes": 3682,
+    "sha256": "886569e11945c1298d9c637948bfc7b2e5f9d49a83ded5e22734f6286756b4f7"
+  },
+  {
+    "path": "tasks/s368-evidence/red.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "tasks/s368-evidence/results-22.json",
+    "bytes": 6579,
+    "sha256": "8ccb75a93c6ddc736e100c9b830738725eecb39022d956fd56329f204e075956"
+  },
+  {
+    "path": "tasks/s368-evidence/source-after.json",
+    "bytes": 7381,
+    "sha256": "6f0056146b04544fa9189fad86d14ce95768718bc7717bebdf1723e1952cbcfd"
+  },
+  {
+    "path": "tasks/s368-evidence/source_language_rename.go.before",
+    "bytes": 28099,
+    "sha256": "f6b83d664db3dc1d3057bbb2e0164ee1378a9835c1eab5a9c2a7adc24b3b23f4"
+  },
+  {
+    "path": "tasks/s368-evidence/source_language_rename.go.stopped",
+    "bytes": 28651,
+    "sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b"
+  },
+  {
+    "path": "tasks/s368-evidence/source_language_rename_tab_a15_test.go.stopped",
+    "bytes": 18242,
+    "sha256": "ebb6b1f384cdc2bb0faf0d4f182cf865f40ce264c84900d45051ae5bc20e87a6"
+  },
+  {
+    "path": "tasks/s368-evidence/tab_navigation_a15_test.go.stopped",
+    "bytes": 11908,
+    "sha256": "18d0e607da2ac0f72e72426c3927239116c0d705efdf2dc81a2e08c1882a6c01"
+  }
+]

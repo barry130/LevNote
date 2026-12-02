@@ -1,0 +1,31 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "frozen_manifest": {
+    "path": "tasks/s419-evidence/frozen-inputs.json",
+    "bytes": 531186,
+    "sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29",
+    "inode": 1488782,
+    "mode": 33200,
+    "mtime_ns": 1795947867914812492,
+    "ctime_ns": 1795947867914812492
+  },
+  "machine_plan": {
+    "path": "tasks/s419-evidence/execution-plan-frozen.json",
+    "bytes": 140898,
+    "sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b",
+    "inode": 1488793,
+    "mode": 33200,
+    "mtime_ns": 1795947877741812722,
+    "ctime_ns": 1795947877741812722
+  },
+  "readable_plan": {
+    "path": "tasks/s419-evidence/execution-plan.md",
+    "bytes": 42083,
+    "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac",
+    "inode": 1488794,
+    "mode": 33200,
+    "mtime_ns": 1795947978863080712,
+    "ctime_ns": 1795947978863080712
+  },
+  "policy": "Executor binds these exact pins plus Control S420 assignment; artifact-manifest.json seals remaining preparation files."
+}

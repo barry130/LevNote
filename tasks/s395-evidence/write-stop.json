@@ -1,0 +1,22 @@
+{
+  "executor": "S395",
+  "independent_reviewer": "X134; design-only PASS read; test-after-image/result review PENDING",
+  "changed_functions": [
+    "TestA15TabfixReadyButtonsAndListSequence",
+    "TestA15TabfixForeignInputsBlockTraversal"
+  ],
+  "other_functions_and_header_byte_equal": true,
+  "barrier_assertions_byte_equal": true,
+  "other_scenario_setups_byte_equal": true,
+  "encoding": "UTF-8 without BOM",
+  "EOL": "LF",
+  "before": {
+    "bytes": 18242,
+    "sha256": "ebb6b1f384cdc2bb0faf0d4f182cf865f40ce264c84900d45051ae5bc20e87a6"
+  },
+  "stopped": {
+    "bytes": 21762,
+    "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1"
+  },
+  "product_write_stop": true
+}

@@ -1,0 +1,145 @@
+{
+  "files": [
+    {
+      "path": "tasks/s453-execute.py",
+      "bytes": 15494,
+      "sha256": "0c525af594f0b11298a5b42fd1f3630c15446dffc857b81e341d14dde731f380"
+    },
+    {
+      "path": "tasks/s453-deliver.py",
+      "bytes": 17620,
+      "sha256": "6f2d3db584109bd9b79086f5a6a4c25e8614ecfebdca571fbce0eb72aa1afeef"
+    },
+    {
+      "path": "tasks/s453-result.md",
+      "bytes": 18483,
+      "sha256": "b624d324082fd094c3701d3ab74b46ba7e73bff8254f0cd3e29c8d374f128b3b"
+    },
+    {
+      "path": "tasks/s453-evidence/archive-assembly.json",
+      "bytes": 2829,
+      "sha256": "3c98f00fb0af9ae9681c43ab91cdad7e6fed51f4c4f8758acd6919fbee7ef569"
+    },
+    {
+      "path": "tasks/s453-evidence/archive-before.json",
+      "bytes": 1865,
+      "sha256": "6c13b5a27086b15d2b799bf19d5bab84ba2db4172a538345d579c7893e1bca50"
+    },
+    {
+      "path": "tasks/s453-evidence/delivery-readback.json",
+      "bytes": 650,
+      "sha256": "fbf2b6d39864628757ce7c2e70bd1175fc27968593e44182a204a76c9ba74386"
+    },
+    {
+      "path": "tasks/s453-evidence/directory-readback.json",
+      "bytes": 805816,
+      "sha256": "2f0289f3033ad726daf693c4837ad430ef7db71ae7128ee09703ba1cb901e1ec"
+    },
+    {
+      "path": "tasks/s453-evidence/execution-set-differences.json",
+      "bytes": 1014402,
+      "sha256": "4274f42a35041f5c4972df6f9ad6b8e05275cd77f2a6c614f453868342ee2ecb"
+    },
+    {
+      "path": "tasks/s453-evidence/failure-original-index.json",
+      "bytes": 3483,
+      "sha256": "1ba6f19a0a15c868215508514dcca6914bc6cef24e9b1dedbe8f2d01480f6504"
+    },
+    {
+      "path": "tasks/s453-evidence/final-seal-verification.json",
+      "bytes": 515,
+      "sha256": "931205579ade6a45b8b5f3911e3acc266ed2a375101a371e1ee2e6ae60cea462"
+    },
+    {
+      "path": "tasks/s453-evidence/full-pin-summary.json",
+      "bytes": 1264,
+      "sha256": "06062a1b62a6ccd0128f36f31e997e33262ffba230739c1da951399455a430c1"
+    },
+    {
+      "path": "tasks/s453-evidence/goals-access.json",
+      "bytes": 143,
+      "sha256": "a46891379709a68e4ef7c177a34f1d77a3b4e11bcee47b9c971cc281ded17a86"
+    },
+    {
+      "path": "tasks/s453-evidence/launch-binding.json",
+      "bytes": 1271,
+      "sha256": "f6c3f9d5e9e0c94754b94befbc6250604a36b1aa954db7980a4049f936fcbe8e"
+    },
+    {
+      "path": "tasks/s453-evidence/launcher-invocation.json",
+      "bytes": 782,
+      "sha256": "ce882130a332a363112ece7f35c51a281b5a65e9f3b360ced640214e28324387"
+    },
+    {
+      "path": "tasks/s453-evidence/launcher-wait.json",
+      "bytes": 814,
+      "sha256": "0c953ed8ff37eb3eb807377661f7229c070fea8e06d27336301c2f7b8733a3f0"
+    },
+    {
+      "path": "tasks/s453-evidence/launcher.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s453-evidence/launcher.stdout.raw",
+      "bytes": 375,
+      "sha256": "c06951ca344f56a3b3b8585435a79b23fc17d1868be50eb1e009700c1d88abc9"
+    },
+    {
+      "path": "tasks/s453-evidence/ownership-declaration.json",
+      "bytes": 1265,
+      "sha256": "2a95cae2fdecc8199df58a8fd0c6e29aeed094e66ccf2961ba8cbec36ff9a2c4"
+    },
+    {
+      "path": "tasks/s453-evidence/per-package-results.json",
+      "bytes": 7799,
+      "sha256": "fe50a38e0f387fb21a7748e7a3130750c638eb6da0ff93e4312c5cf2b77b7507"
+    },
+    {
+      "path": "tasks/s453-evidence/pin-readback.jsonl",
+      "bytes": 12287306,
+      "sha256": "1c77f479232114674394898d016d04e60d51b3f72cd4d0e394fab925d884b13e"
+    },
+    {
+      "path": "tasks/s453-evidence/process-preflight.json",
+      "bytes": 292285,
+      "sha256": "a66e11409938ada2b51a1fe1c8fdbcf4d5369b9fa3706e3bfee7c81e5dfcfbeb"
+    },
+    {
+      "path": "tasks/s453-evidence/report-pin.json",
+      "bytes": 135,
+      "sha256": "1e909d8fa895ef520ddaf4818d1704d3687ebed304cb130d6966fa0ad51530f3"
+    },
+    {
+      "path": "tasks/s453-evidence/revision-01-full-input-guard.json",
+      "bytes": 926,
+      "sha256": "ce3eaaea079e84cb5a493f9863bbe7bc51cebe2e05443558ac02114e8ba1fae1"
+    },
+    {
+      "path": "tasks/s453-evidence/run-artifact-pin-readback.json",
+      "bytes": 24645,
+      "sha256": "78b304162f247cfe0a9a5c0e6bab5313dde7ad64f4cc591ebb090c62d62a2126"
+    },
+    {
+      "path": "tasks/s453-evidence/s437-pin-gate.json",
+      "bytes": 88381,
+      "sha256": "827beb9cb8421b021057949b8086bb5f2af0647fc331ce52e5490dca9db87772"
+    },
+    {
+      "path": "tasks/s453-evidence/slot-observation.json",
+      "bytes": 236,
+      "sha256": "510a1e41d3d01d6f2eec1876176e8d37f637b215dc27a4c52f1449d3328615af"
+    },
+    {
+      "path": "tasks/s453-evidence/terminal-counts.json",
+      "bytes": 2234,
+      "sha256": "57903ebad88d024368699b06c316b266a6916d9cdc64c6a201eabf7a85675e15"
+    },
+    {
+      "path": "tasks/s453-evidence/terminal-pins.json",
+      "bytes": 1735,
+      "sha256": "6401d10ef4ba49f9a8b5639beb344b35a884d16de705aca5f3e3860244543858"
+    }
+  ],
+  "self_included": false
+}

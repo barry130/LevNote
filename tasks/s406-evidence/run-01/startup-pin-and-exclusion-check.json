@@ -1,0 +1,316 @@
+{
+  "caller-pins-check.json": {
+    "expected_count": 5,
+    "actual": [
+      {
+        "path": "native/ui/editor/contract.go",
+        "bytes": 13981,
+        "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914",
+        "match": true
+      },
+      {
+        "path": "native/formats/markdown/image.go",
+        "bytes": 31129,
+        "sha256": "92becf4c68d8b5c335f8bdb4230ccc6269ca6edaaeadc5a11bbcbb9868c84efd",
+        "match": true
+      },
+      {
+        "path": "native/formats/markdown/image_test.go",
+        "bytes": 34735,
+        "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_rename_tab_a15_test.go",
+        "bytes": 25304,
+        "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+        "match": true
+      },
+      {
+        "path": "native/app/workbench_chrome.go",
+        "bytes": 8521,
+        "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+        "match": true
+      }
+    ],
+    "ok": true
+  },
+  "inputs-28-check.json": {
+    "expected_count": 28,
+    "actual": [
+      {
+        "path": "native/app/source_language_rename.go",
+        "bytes": 28651,
+        "sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/editor.go",
+        "bytes": 41493,
+        "sha256": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/native_input.go",
+        "bytes": 15143,
+        "sha256": "a0f88444eabadb8cb1b5d4d69ddeb87126f40cee998ee12608dfef11afe7bb28",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/input_admission.go",
+        "bytes": 1011,
+        "sha256": "7a0013f0904a321208a9448438f181331c1395879a34eb2c9f07984cd1d7b072",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/language.go",
+        "bytes": 16611,
+        "sha256": "09b0ebc0b501049380ed2dc425a743b24f37a30e87b464b27b9c25101449afc2",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/confirmed_change.go",
+        "bytes": 22951,
+        "sha256": "2700263058a51f03890cc38b85e9da17f346c00783450582ca6f3d4a795b7a2f",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language.go",
+        "bytes": 53290,
+        "sha256": "b09cc0411c3d6405ca2cf1fc544a915036ca8cd4a61d3c11e93bb22d8b6c520b",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_ui.go",
+        "bytes": 25818,
+        "sha256": "187bec60c12ca903bff5ba1f94c7d0504c21d50209ba83a0aa5c7d62e3e344a1",
+        "match": true
+      },
+      {
+        "path": "native/app/view.go",
+        "bytes": 34028,
+        "sha256": "6e491e16c8ea756a4f44dfe30faaf9be1e59f03c7f275a84c82af7250dfe07ab",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_rename_controls_test.go",
+        "bytes": 39840,
+        "sha256": "08e2b40110c9236ddd225b01baef77900bcfef13cae27dc41ee09b18e20f8ab2",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_rename_lifecycle_test.go",
+        "bytes": 19475,
+        "sha256": "b8b1a027a408ccf1770c7ceb0ff6e85f8f5db3f865e9c6146410de63bc329f9f",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_rename_test.go",
+        "bytes": 15813,
+        "sha256": "83520e6816125f91c5747a37cc384ac8d71f23b29d46c622acece476329f68ef",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_lifecycle_test.go",
+        "bytes": 27735,
+        "sha256": "ce0d9a4d14f0292b7274ee15a474528f730f1574dc13e94a64217089755fad09",
+        "match": true
+      },
+      {
+        "path": "native/app/command_palette_test.go",
+        "bytes": 10745,
+        "sha256": "9ae585e4d9ddbd3a7a0619778875dc60d024c6d4f39de469dccfee1299a1b82f",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/editor_test.go",
+        "bytes": 8022,
+        "sha256": "b27de4eae1428880483da9239ec4550101b802701c7650a569dbe8a0a5fab670",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/multi_lifecycle_test.go",
+        "bytes": 13138,
+        "sha256": "71f62c04f00b4abd295aaa7fb0753d7b8d39c33351e44098c60130680a3b5c09",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/input_admission_test.go",
+        "bytes": 13195,
+        "sha256": "7f13a97a725196339e16f3b4f2f65ff7e0d9b708b4a3605a10a00b52204b3538",
+        "match": true
+      },
+      {
+        "path": "native/app/workbench_theme.go",
+        "bytes": 2920,
+        "sha256": "40271f2af0be1c9b9d1cf637f22287a8605c1110196a9c4b465181e9e4023c82",
+        "match": true
+      },
+      {
+        "path": "native/app/workbench_chrome.go",
+        "bytes": 8521,
+        "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+        "match": true
+      },
+      {
+        "path": "native/app/workbench_theme_test.go",
+        "bytes": 5648,
+        "sha256": "5a9d0e665d2be75e611b40021f303911ab75174108dfade4d2255bc397dcad9b",
+        "match": true
+      },
+      {
+        "path": "native/app/plugins.go",
+        "bytes": 22267,
+        "sha256": "3e5f9ff4b3119474aefb541692f0b41a04ae2ca6c6828a396e8eaf05b56ebdd5",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/layout.go",
+        "bytes": 25747,
+        "sha256": "93f700719a6baf67531337f9bff11a520cd78f70af30c01cfcbb51114f440874",
+        "match": true
+      },
+      {
+        "path": "native/vendor/github.com/egoist/mygo/ui/input.go",
+        "bytes": 67124,
+        "sha256": "c7fc6a27a9e5a58663a0a60c29274eef3cdc39c0fc9da27df63ee8438b38d7d9",
+        "match": true
+      },
+      {
+        "path": "native/vendor/github.com/egoist/mygo/ui/list.go",
+        "bytes": 62412,
+        "sha256": "e10dcfe58e256a43f181650c7d0094f0b01133bc4e5f4d0712c3aaecfc042f9a",
+        "match": true
+      },
+      {
+        "path": "native/vendor/github.com/egoist/mygo/ui/focusgroup.go",
+        "bytes": 4766,
+        "sha256": "7058d39c104112c4e318db45f7c0d902bf64c9b175ae06a83475ea40be753dc5",
+        "match": true
+      },
+      {
+        "path": "native/vendor/github.com/egoist/mygo/ui/paint.go",
+        "bytes": 61178,
+        "sha256": "9aa64b97dfc7143eb679675ead0ffbc1e9cc8602bdc0e2330053e7875b67a3c1",
+        "match": true
+      },
+      {
+        "path": "native/vendor/github.com/egoist/mygo/ui/color.go",
+        "bytes": 4019,
+        "sha256": "c2224a6e42fb24e1656fd7d4810ff3e57aaaee625f061cc75290e3a920457143",
+        "match": true
+      },
+      {
+        "path": "native/go.mod",
+        "bytes": 309,
+        "sha256": "376860538beff9e47dafbc110afd5e2c92513c206dfc6947a3061e0a0b0308c3",
+        "match": true
+      }
+    ],
+    "ok": true
+  },
+  "four-stopped-check.json": {
+    "expected_count": 4,
+    "actual": [
+      {
+        "path": "native/ui/editor/editor.go",
+        "bytes": 41493,
+        "sha256": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_rename.go",
+        "bytes": 28651,
+        "sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+        "match": true
+      },
+      {
+        "path": "native/ui/editor/tab_navigation_a15_test.go",
+        "bytes": 11908,
+        "sha256": "18d0e607da2ac0f72e72426c3927239116c0d705efdf2dc81a2e08c1882a6c01",
+        "match": true
+      },
+      {
+        "path": "native/app/source_language_rename_tab_a15_test.go",
+        "bytes": 25304,
+        "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+        "match": true
+      }
+    ],
+    "ok": true
+  },
+  "s374-after-check.json": {
+    "expected_count": 8,
+    "actual": [
+      {
+        "path": "native/app/search_navigation.go",
+        "bytes": 15187,
+        "sha256": "aafde7c2f97b7feffc3401031a80fe977f53ef518ca5b07685af1163823dd676",
+        "match": true
+      },
+      {
+        "path": "native/app/search_navigation_test.go",
+        "bytes": 28370,
+        "sha256": "db472e7d96783e1ad79218049a27fd4cf29cf4b0e35334076e8510b5ca4c14fb",
+        "match": true
+      },
+      {
+        "path": "native/app/find_keyboard_test.go",
+        "bytes": 29118,
+        "sha256": "cb21ca876a46d6cf98e6d9d1a8d9bab2148243c2a1508f49c475814dca6c1281",
+        "match": true
+      },
+      {
+        "path": "native/app/find_keyboard_lifecycle_test.go",
+        "bytes": 23854,
+        "sha256": "81f47540b6220dd2ddab583861df7faccd8fdbca1b17afc6e8380858fbf867c6",
+        "match": true
+      },
+      {
+        "path": "native/app/command_palette.go",
+        "bytes": 17092,
+        "sha256": "e2e951758b4e455f38cb85efed479074b20edfdd9d84307287dfa8f2d99ec890",
+        "match": true
+      },
+      {
+        "path": "native/app/workbench_chrome.go",
+        "bytes": 8521,
+        "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+        "match": true
+      },
+      {
+        "path": "native/modules/graphview/scene_preview.go",
+        "bytes": 11844,
+        "sha256": "f8bfc10256db769fe13f7fee86f06fb416353805dbc5e4829bd925139e15f205",
+        "match": true
+      },
+      {
+        "path": "native/modules/graphview/scene_find_focus_test.go",
+        "bytes": 12084,
+        "sha256": "57bcbbae1151f2feb90f88e40685b84353994d576efe71fb9aa69952e1bacc35",
+        "match": true
+      }
+    ],
+    "ok": true
+  },
+  "S374": {
+    "excluded": [
+      "levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors",
+      "levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+      "levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+      "levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion",
+      "levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+      "levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel",
+      "levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+      "levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState",
+      "levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail"
+    ],
+    "intersections": {
+      "01-full-twenty-two": [],
+      "02-app-related-t02-color": [],
+      "03-editor-existing": []
+    },
+    "ok": true
+  },
+  "ok": true
+}

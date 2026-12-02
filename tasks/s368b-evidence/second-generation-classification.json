@@ -1,0 +1,7 @@
+{
+  "status": "GUARD_METADATA_UNAVAILABLE / ABORTED / NO_TEST_TERMINALS",
+  "cause": "go process /proc/<hostpid>/ns/pid symlink permission denied; stat, status, comm and cmdline remain readable",
+  "product_source_modified": false,
+  "recovery": "run-03 resolves owned child using host PPid and NSpid then compares kernel-global process group; no exe/ns symlink metadata required",
+  "raw_preserved": true
+}

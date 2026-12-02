@@ -1,0 +1,9 @@
+{
+  "total": 1452,
+  "mismatches": [
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "match": false
+    }
+  ]
+}

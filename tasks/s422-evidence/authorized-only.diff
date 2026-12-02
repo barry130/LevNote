@@ -1,0 +1,14 @@
+--- a/native/app/source_language_rename_tab_a15_test.go
++++ b/native/app/source_language_rename_tab_a15_test.go
+@@ -307,6 +307,11 @@
+ 		}
+ 		want := a.sourceRenameInputError()
+ 		if want == nil { t.Fatal("foreign input fixture has no gate error") }
++		if kind == "name-group" {
++			// The field rejects its own open group before the App navigation callback.
++			want = d.field.InputActionError()
++			if want == nil { t.Fatal("name-group fixture has no field input error") }
++		}
+ 		before := languageState(tab); value, history, stamp := d.buffer.String(), d.buffer.History(), d.buffer.ChangeStamp()
+ 		for _, mods := range []ui.Modifiers{0, ui.Shift} {
+ 			tester.Key(mods, ui.KeyTab)

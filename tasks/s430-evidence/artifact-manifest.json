@@ -1,0 +1,62 @@
+[
+  {
+    "path": "tasks/s430-evidence/after-manifest.json",
+    "bytes": 1985,
+    "sha256": "32f0807b2583dbe60cf85b736f199bc031e19aa4ac879356bc5d7b99a033fdee"
+  },
+  {
+    "path": "tasks/s430-evidence/before/native/formats/markdown/export.go",
+    "bytes": 14618,
+    "sha256": "a22641f39d99de7daaf67e3b9ba4a20fe145172d56ba400a9f47b0f77b4622eb"
+  },
+  {
+    "path": "tasks/s430-evidence/before/native/formats/markdown/export_bytes_test.go",
+    "bytes": 10059,
+    "sha256": "f39f5dd0a3b6053b9ed048f532b273814e7988e764aa3c47e79bcbcb36d2cfa5"
+  },
+  {
+    "path": "tasks/s430-evidence/before-manifest.json",
+    "bytes": 1985,
+    "sha256": "72f4822052e5953661e5acb7d70d87d87b9aca54d573979b94b053c5072639dd"
+  },
+  {
+    "path": "tasks/s430-evidence/consumed-inputs.json",
+    "bytes": 1417,
+    "sha256": "cf30b0dde37ba73e4cc0ef1ec658b09a620533cde15779eabdc574b285c16290"
+  },
+  {
+    "path": "tasks/s430-evidence/final-readback.json",
+    "bytes": 822,
+    "sha256": "d26735cd8b55dd5acc76917c4b3f7584eebe22bfc96ba96121457166883d8f81"
+  },
+  {
+    "path": "tasks/s430-evidence/full.diff",
+    "bytes": 64358,
+    "sha256": "a032b7afd650d45e043ab45ab80efbb2dad565259af0cc2b7ab4c28524fc2b62"
+  },
+  {
+    "path": "tasks/s430-evidence/product-before.json",
+    "bytes": 93635,
+    "sha256": "2cacdd58df454672afa930f9bb3d42a6656ddcef928605dad6183aecc7942b31"
+  },
+  {
+    "path": "tasks/s430-evidence/seal-attempt-01.json",
+    "bytes": 425,
+    "sha256": "57de5b540bbede519a567a1cec113593763af07f6dc9d898909f261fdb01129b"
+  },
+  {
+    "path": "tasks/s430-evidence/static-checks.json",
+    "bytes": 7537,
+    "sha256": "4a021b80cca1d400d3469d6283a8079bf83134f41d88f90d6813bc84d3adae54"
+  },
+  {
+    "path": "tasks/s430-evidence/verify-static.py",
+    "bytes": 7976,
+    "sha256": "9a7fdb6beaa136cf6894358888837de635a6f8384d9755bce22631db4fc5c0ca"
+  },
+  {
+    "path": "tasks/s430-result.md",
+    "bytes": 12487,
+    "sha256": "4f6e6da420bba33cb0a0097fb5fa6e22979ed5099863e394ac5f566b108ea217"
+  }
+]

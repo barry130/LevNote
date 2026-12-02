@@ -1,0 +1,284 @@
+{
+  "time": "2026-11-29T07:51:06.556004+00:00",
+  "os_getpid": 3,
+  "os_getppid": 2,
+  "scope": "read-only diagnostic after stopped supervisor; no flock acquired and no Go invoked",
+  "checks": {
+    "/proc/self": {
+      "path": "/proc/self",
+      "mode": 16749,
+      "inode": 1235350,
+      "device": 92,
+      "symlink": "30646",
+      "children": [
+        "arch_status",
+        "attr",
+        "autogroup",
+        "auxv",
+        "cgroup",
+        "clear_refs",
+        "cmdline",
+        "comm",
+        "coredump_filter",
+        "cpu_resctrl_groups",
+        "cwd",
+        "environ",
+        "exe",
+        "fd",
+        "fdinfo",
+        "gid_map",
+        "io",
+        "ksm_merging_pages",
+        "ksm_stat",
+        "latency",
+        "limits",
+        "loginuid",
+        "map_files",
+        "maps",
+        "mem",
+        "mountinfo",
+        "mounts",
+        "mountstats",
+        "net",
+        "ns",
+        "numa_maps",
+        "oom_adj",
+        "oom_score",
+        "oom_score_adj",
+        "pagemap",
+        "personality",
+        "projid_map",
+        "root",
+        "sched",
+        "schedstat",
+        "sessionid",
+        "setgroups",
+        "smaps",
+        "smaps_rollup",
+        "stack",
+        "stat",
+        "statm",
+        "status",
+        "syscall",
+        "task",
+        "timens_offsets",
+        "timers",
+        "timerslack_ns",
+        "uid_map",
+        "wchan"
+      ]
+    },
+    "/proc/self/status": {
+      "path": "/proc/self/status",
+      "mode": 33060,
+      "inode": 1235359,
+      "device": 92,
+      "symlink": null,
+      "text": "Name:\tpython3\nUmask:\t0007\nState:\tR (running)\nTgid:\t30646\nNgid:\t0\nPid:\t30646\nPPid:\t30645\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t \nNStgid:\t30646\t3\nNSpid:\t30646\t3\nNSpgid:\t30644\t1\nNSsid:\t30644\t1\nKthread:\t0\nVmPeak:\t   22796 kB\nVmSize:\t   22708 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   16540 kB\nVmRSS:\t   16540 kB\nRssAnon:\t    6476 kB\nRssFile:\t   10064 kB\nRssShmem:\t       0 kB\nVmData:\t    7056 kB\nVmStk:\t     140 kB\nVmExe:\t    2956 kB\nVmLib:\t    5788 kB\nVmPTE:\t      80 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t5\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t8\nnonvoluntary_ctxt_switches:\t11\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    "/proc/self/stat": {
+      "path": "/proc/self/stat",
+      "mode": 33060,
+      "inode": 1235368,
+      "device": 92,
+      "symlink": null,
+      "text": "30646 (python3) R 30645 30644 30644 0 -1 4194560 1877 0 0 0 5 2 0 0 20 0 1 0 494428 23252992 4105 18446744073709551615 4325376 7352253 140732803006848 0 0 0 0 16781312 2 0 0 0 17 0 0 0 0 0 0 10653128 12216448 556568576 140732803011656 140732803011666 140732803011666 140732803022823 0\n"
+    },
+    "/proc/self/fd": {
+      "path": "/proc/self/fd",
+      "mode": 16704,
+      "inode": 1235352,
+      "device": 92,
+      "symlink": null,
+      "children": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "/proc/locks": {
+      "path": "/proc/locks",
+      "mode": 33060,
+      "inode": 4026531895,
+      "device": 92,
+      "symlink": null,
+      "text": "1: POSIX  ADVISORY  READ 29998 00:5e:1455685 128 128\n2: POSIX  ADVISORY  READ 29998 00:5e:12107 1073741826 1073742335\n3: POSIX  ADVISORY  READ 29998 00:5e:1455683 128 128\n4: POSIX  ADVISORY  READ 29998 00:5e:12102 1073741826 1073742335\n5: POSIX  ADVISORY  READ 30000 00:5e:1455681 128 128\n6: POSIX  ADVISORY  READ 30000 00:5e:12097 1073741826 1073742335\n7: POSIX  ADVISORY  READ 30000 00:5e:1455677 128 128\n8: POSIX  ADVISORY  READ 30000 00:5e:12087 1073741826 1073742335\n9: FLOCK  ADVISORY  WRITE 28568 00:5e:12158 0 EOF\n10: POSIX  ADVISORY  READ 28568 00:5e:1455685 128 128\n11: POSIX  ADVISORY  READ 28568 00:5e:12107 1073741826 1073742335\n12: POSIX  ADVISORY  READ 28568 00:5e:1455683 128 128\n13: POSIX  ADVISORY  READ 28568 00:5e:12102 1073741826 1073742335\n14: POSIX  ADVISORY  READ 28568 00:5e:1455681 128 128\n15: POSIX  ADVISORY  READ 28568 00:5e:12097 1073741826 1073742335\n16: POSIX  ADVISORY  READ 28568 00:5e:1455679 128 128\n17: POSIX  ADVISORY  READ 28568 00:5e:12092 1073741826 1073742335\n18: POSIX  ADVISORY  READ 28568 00:5e:1455677 128 128\n19: POSIX  ADVISORY  READ 28568 00:5e:12087 1073741826 1073742335\n20: FLOCK  ADVISORY  WRITE 706 00:5e:263 0 EOF\n24: POSIX  ADVISORY  READ 30000 00:5e:1455697 128 128\n25: POSIX  ADVISORY  READ 30000 00:5e:12290 1073741826 1073742335\n26: FLOCK  ADVISORY  WRITE 29998 00:5e:1484997 0 EOF\n27: POSIX  ADVISORY  READ 29998 00:5e:1455679 128 128\n28: POSIX  ADVISORY  READ 29998 00:5e:12092 1073741826 1073742335\n29: FLOCK  ADVISORY  WRITE 30000 00:5e:1484989 0 EOF\n30: FLOCK  ADVISORY  READ 782 00:5e:1484924 0 EOF\n31: FLOCK  ADVISORY  WRITE 28568 00:5e:1484921 0 EOF\n34: OFDLCK ADVISORY  WRITE -1 00:1c:2185 0 EOF\n35: OFDLCK ADVISORY  WRITE -1 00:2a:585 0 EOF\n38: POSIX  ADVISORY  READ 29998 00:5e:1455697 128 128\n39: POSIX  ADVISORY  READ 29998 00:5e:12290 1073741826 1073742335\n40: POSIX  ADVISORY  READ 30000 00:5e:1455683 128 128\n41: POSIX  ADVISORY  READ 30000 00:5e:12102 1073741826 1073742335\n42: POSIX  ADVISORY  READ 29998 00:5e:1455681 128 128\n43: POSIX  ADVISORY  READ 29998 00:5e:12097 1073741826 1073742335\n44: FLOCK  ADVISORY  WRITE 29998 00:5e:1484990 0 EOF\n45: POSIX  ADVISORY  READ 28568 00:5e:1455697 128 128\n46: POSIX  ADVISORY  READ 28568 00:5e:12290 1073741826 1073742335\n47: FLOCK  ADVISORY  WRITE 28568 00:5e:1484917 0 EOF\n55: FLOCK  ADVISORY  WRITE 30000 00:5e:1484998 0 EOF\n56: POSIX  ADVISORY  READ 30000 00:5e:1455685 128 128\n57: POSIX  ADVISORY  READ 30000 00:5e:12107 1073741826 1073742335\n58: POSIX  ADVISORY  READ 30000 00:5e:1455679 128 128\n59: POSIX  ADVISORY  READ 30000 00:5e:12092 1073741826 1073742335\n60: POSIX  ADVISORY  READ 29998 00:5e:1455677 128 128\n61: POSIX  ADVISORY  READ 29998 00:5e:12087 1073741826 1073742335\n"
+    },
+    "/tmp/levnote-native-go.slot.lock": {
+      "path": "/tmp/levnote-native-go.slot.lock",
+      "mode": 33152,
+      "inode": 1237,
+      "device": 88,
+      "symlink": null
+    },
+    "1": {
+      "cmdline": {
+        "ok": true,
+        "value": {
+          "base64": "L3Vzci9saWIvc3lzdGVtZC9zeXN0ZW1kAA=="
+        }
+      },
+      "comm": {
+        "ok": true,
+        "value": "systemd\n"
+      },
+      "exe": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      "stat": {
+        "ok": true,
+        "value": "1 (systemd) S 0 1 1 0 -1 4194560 9842 644112 24 981 31 40 1225 1029 20 0 1 0 1742 21581824 1254 18446744073709551615 1 1 0 0 0 0 671173123 4096 1260 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      "status": {
+        "ok": true,
+        "value": "Name:\tsystemd\nUmask:\t0000\nState:\tS (sleeping)\nTgid:\t1\nNgid:\t0\nPid:\t1\nPPid:\t0\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t \nNStgid:\t1\nNSpid:\t1\nNSpgid:\t1\nNSsid:\t1\nKthread:\t0\nVmPeak:\t   21112 kB\nVmSize:\t   21076 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   12036 kB\nVmRSS:\t    5376 kB\nRssAnon:\t    2808 kB\nRssFile:\t    2568 kB\nRssShmem:\t       0 kB\nVmData:\t    2020 kB\nVmStk:\t     132 kB\nVmExe:\t      44 kB\nVmLib:\t   12212 kB\nVmPTE:\t      84 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t7fefc1fe28014a03\nSigIgn:\t0000000000001000\nSigCgt:\t00000000000004ec\nCapInh:\t000001fff7b4cfff\nCapPrm:\t000001fff7b4cfff\nCapEff:\t000001fff7b4cfff\nCapBnd:\t000001fff7b4cfff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t5\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t837\nnonvoluntary_ctxt_switches:\t225\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      "cwd": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    },
+    "17": {
+      "cmdline": {
+        "ok": true,
+        "value": {
+          "base64": "L3Vzci9saWIvc3lzdGVtZC9zeXN0ZW1kLWpvdXJuYWxkAA=="
+        }
+      },
+      "comm": {
+        "ok": true,
+        "value": "systemd-journal\n"
+      },
+      "exe": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      "stat": {
+        "ok": true,
+        "value": "17 (systemd-journal) S 1 17 17 0 -1 4194560 3824 0 50 0 7 32 0 0 20 0 1 0 1778 34852864 1315 18446744073709551615 1 1 0 0 0 0 18946 4096 64 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      "status": {
+        "ok": true,
+        "value": "Name:\tsystemd-journal\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t17\nNgid:\t0\nPid:\t17\nPPid:\t1\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t \nNStgid:\t17\nNSpid:\t17\nNSpgid:\t17\nNSsid:\t17\nKthread:\t0\nVmPeak:\t   42164 kB\nVmSize:\t   34036 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   11420 kB\nVmRSS:\t    5384 kB\nRssAnon:\t     948 kB\nRssFile:\t    4432 kB\nRssShmem:\t       4 kB\nVmData:\t    8864 kB\nVmStk:\t     132 kB\nVmExe:\t     112 kB\nVmLib:\t   11100 kB\nVmPTE:\t      88 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0008000400004a02\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000040\nCapInh:\t0000000000000000\nCapPrm:\t00000025402000cf\nCapEff:\t00000025402000cf\nCapBnd:\t00000025402000cf\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t22\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t914\nnonvoluntary_ctxt_switches:\t125\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      "cwd": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    },
+    "706": {
+      "cmdline": {
+        "ok": true,
+        "value": {
+          "base64": "L29wdC9oYXRjaC9iaW4vaGF0Y2gAZGFlbW9uAC0tcnVudGltZS1jZWxsLWxlYWRlcj0yNTU5AA=="
+        }
+      },
+      "comm": {
+        "ok": true,
+        "value": "hatch\n"
+      },
+      "exe": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      "stat": {
+        "ok": true,
+        "value": "706 (hatch) S 0 0 0 0 -1 4194624 5390430 1993986 13295 2422 11646 9394 412 2560 20 0 21 0 2072 1694629888 57995 18446744073709551615 1 1 0 0 0 0 0 4096 17474 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      "status": {
+        "ok": true,
+        "value": "Name:\thatch\nUmask:\t0007\nState:\tS (sleeping)\nTgid:\t706\nNgid:\t0\nPid:\t706\nPPid:\t0\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t512\nGroups:\t \nNStgid:\t706\nNSpid:\t706\nNSpgid:\t0\nNSsid:\t0\nKthread:\t0\nVmPeak:\t 1720476 kB\nVmSize:\t 1654912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  428576 kB\nVmRSS:\t  232124 kB\nRssAnon:\t  138224 kB\nRssFile:\t   93900 kB\nRssShmem:\t       0 kB\nVmData:\t  957496 kB\nVmStk:\t     136 kB\nVmExe:\t  543584 kB\nVmLib:\t    3232 kB\nVmPTE:\t    1660 kB\nVmSwap:\t   11648 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t21\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004442\nCapInh:\t0000000000000000\nCapPrm:\t000001ffffb7cfff\nCapEff:\t000001ffffb7cfff\nCapBnd:\t000001ffffb7cfff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t4\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1329\nnonvoluntary_ctxt_switches:\t23\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      "cwd": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    },
+    "782": {
+      "cmdline": {
+        "ok": true,
+        "value": {
+          "base64": "L29wdC9oYXRjaC9iaW4vaGF0Y2gtZXhlY2QALS1ydW50aW1lLWNlbGwtbGVhZGVyPTI1NTkA"
+        }
+      },
+      "comm": {
+        "ok": true,
+        "value": "hatch-execd\n"
+      },
+      "exe": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      "stat": {
+        "ok": true,
+        "value": "782 (hatch-execd) S 0 0 0 0 -1 4194624 32550 13420730 48 2687 1781 2365 33258 81971 20 0 2 0 4793 35958784 1285 18446744073709551615 1 1 0 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      "status": {
+        "ok": true,
+        "value": "Name:\thatch-execd\nUmask:\t0007\nState:\tS (sleeping)\nTgid:\t782\nNgid:\t0\nPid:\t782\nPPid:\t0\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t128\nGroups:\t \nNStgid:\t782\nNSpid:\t782\nNSpgid:\t0\nNSsid:\t0\nKthread:\t0\nVmPeak:\t   35128 kB\nVmSize:\t   35116 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    9416 kB\nVmRSS:\t    5024 kB\nRssAnon:\t    1572 kB\nRssFile:\t    3452 kB\nRssShmem:\t       0 kB\nVmData:\t   19512 kB\nVmStk:\t     132 kB\nVmExe:\t    6880 kB\nVmLib:\t    3232 kB\nVmPTE:\t     100 kB\nVmSwap:\t     676 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t2\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000440\nCapInh:\t0000000000000000\nCapPrm:\t000001ffffb7cfff\nCapEff:\t000001ffffb7cfff\nCapBnd:\t000001ffffb7cfff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t3\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t428040\nnonvoluntary_ctxt_switches:\t54403\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      "cwd": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    },
+    "28566": {
+      "cmdline": {
+        "ok": true,
+        "value": {
+          "base64": "L2Jpbi9iYXNoAC0tbm9yYwAtLW5vcHJvZmlsZQAtYwB1bWFzayAwMDA3OyBjYXQgPiB+L3dvcmtzcGFjZS9nb2Fscy9sZXZub3RlL2hpZGRlbl9maWxlcy90YXNrcy9zNDAzLWJyaWVmLnR4dCA8PCdFT0YnCuS9oOaYryBMZXZOb3RlIEExNSBUYWIg5L+u5q2j5Luj55qE5a6e6LeR5omn6KGM6ICF77yI5pif6amw77yMUzQwM++8ie+8jOWFheS7uyBTNDAxIOWGu+e7k+iuoeWIkueahCBTNDAyIOaJp+ihjOW4reS9je+8iFgxMzQg6YeN5paw5YmN572u5qC45a6a5bey5YikIFBSRUZMSUdIVF9QQVNT77yM5bm256Gu6K6k5pys5bit5L2N5oyH5rS+77yJ44CC55uu5qCH77ya5Lil5qC85oyJ5Ya757uT6K6h5YiS5ZCM5Luj5a6M5pW05a6e6LeRIDIyIOi6q+S7veS4juaXouWumuWbnuW9ku+8jOWOn+Wni+ivgeaNruiQveacrOS7o+S4k+WxnuebruW9leOAggoK5YWI6K+777yaUzQwMSDmiqXlkYrkuI7lhbYgZXhlY3V0aW9uLXBsYW4tZnJvemVuLmpzb24gLyBleGVjdXRpb24tcGxhbi5tZO+8iHRhc2tzL3M0MDEtZXZpZGVuY2Uv77yJ44CBWDEzNCDph43mlrDliY3nva7moLjlrprnu5PorrrjgIFSNDEvUjM5L1IzNyDlj6PlvoTjgIIKCuaJp+ihjOimgeaxgu+8mgotIOaMieiuoeWIkuWOn+aWh+aJp+ihjO+8jOS4jeWinuWIoOmYtuauteOAgeS4jeaNoumAieaLqeWZqO+8muWUr+S4gOWFpeWPoyBgYmFzaCAubG9jYWx0b29scy9uYXRpdmUtZ28uc2hg77yb5ZSv5LiA5qe9IGAvdG1wL2xldm5vdGUtbmF0aXZlLWdvLnNsb3QubG9ja2Ag5Lul5ZCM5LiAIGZsb2NrIC1uIOiHqummlui9riAvcHJvYyDln7rnur/miavmj4/liY3mjIHmnInoh7Plhajpg6jpmLbmrrXjgIHlrZDov5vnqIvnrYnlvoXjgIHmnKvmrKHlrojljavkuI7or4Hmja7lsIHlrZjvvJvov5DooYzkuK3mr48gMjUwbXMgL3Byb2Mg5omr5o+P44CB5q+PIDEg56eS6L6T5YWl5ZOI5biML3N0YXQv55uu5b2V5oiQ5ZGY5aSN5qC477yb5byA5bel5YWI5YWo6YeP5aSN5qC45Ya757uT5riF5Y2V77yIMSw1NDAg5paH5Lu2ICsgMTM3IOebruW9le+8ieS4juWunumZheagkeS4gOiHtO+8jOS4jeS4gOiHtOWNs+WBnOS/neWFqOOAgeS4jeW8gOi3keOAggotIOWQjOS7o+WujOaVtOWunui3kSAyMiDouqvku73vvIjkuI3lvpfmi7zlhaXku7vkvZXml6fmiJDnu6nvvInvvIzlho3mjInorqHliJLot5Hml6Llrprlm57lvZLvvIjnm7jlhbMgYXBwIOeZveWQjeWNleOAgVQwMuOAgeminOiJsuOAgXVpL2VkaXRvcu+8ie+8m1MzNzQg5Lmd5Liq5paw6Lqr5Lu956aB6LeR5bm25Zyo5q+P6Zi25q615qC45a+56Zu25Lqk6ZuG77ybYXBwIOWFqOWMheS4jei3keOAggotIOivgeaNruWFqOmDqOiQvSB0YXNrcy9zNDAxLWV2aWRlbmNlL3J1bi0wMS/vvIjlkKvljp/lp4sgSlNPTkzjgIHpgJDlkb3ku6QgYXJndi9leGl0L3N0ZG91dC9zdGRlcnLjgIHlrojljavkuI7miavmj4/orrDlvZXvvInvvJvpgJDpobnnu4jmgIHku6UgSlNPTkwg5Li65YeG5aaC5a6e55m76K6w44CCCi0g55yf5a6eIEZBSUzjgIHovpPlhaXmvILnp7vmiJbmp73kvY3ph43lj6DljbPlgZzlubbkv53lhajvvIzkuI3mlLnmlq3oqIDjgIHkuI3mlLnkuqflk4HjgIHkuI3ph43ot5HmjaLpgJrov4fvvJvlrozmiJDlkI7lgZzmiYvlm57miqXvvIzkuI3oh6rnp7DniYfnuqfmjqXlj5fvvIjlvoUgWDEzNCDnu5Pmnpzni6zlrqHkuI4gUm9vdCDniYfnuqfmjqXlj5fvvInjgIIKCuaKpeWRiuWGmSB0YXNrcy9zNDAzLXJlc3VsdC5tZO+8iGdvYWxzIOS7u+WKoeebruW9leWNs+acrOasoei+k+WHuui3r+W+hO+8ie+8m+mmluauteaYjuehruWGmeWHuiAyMiDouqvku73pgJDpobnnu5PmnpzmsYfmgLvjgIHlm57lvZLnu5PmnpzjgIHlhrvnu5Mv5qe957qq5b6L5a6e5rWL44CB5LuN57y65LuA5LmI44CCCkVPRgpjZCB+L3dvcmtzcGFjZS9wcm9qZWN0cy9MZXZOb3RlICYmIFBBVEg9JEhPTUUvLmNvZGV4LWRpc3QvYmluOiRQQVRIIHB5dGhvbjMgfi93b3Jrc3BhY2UvY3VzdG9tLWNvbm5lY3RvcnMvY3VzdG9tLnhpbmdjaGlhcGkvYmluL2NvZGV4LXhpbmdjaGkucHkgZXhlYyAtLXNhbmRib3ggd29ya3NwYWNlLXdyaXRlIC0tb3V0cHV0LWxhc3QtbWVzc2FnZSB+L3dvcmtzcGFjZS9nb2Fscy9sZXZub3RlL2hpZGRlbl9maWxlcy90YXNrcy9zNDAzLXJlc3VsdC5tZCAtIDwgfi93b3Jrc3BhY2UvZ29hbHMvbGV2bm90ZS9oaWRkZW5fZmlsZXMvdGFza3MvczQwMy1icmllZi50eHQgPiB+L3dvcmtzcGFjZS9nb2Fscy9sZXZub3RlL2hpZGRlbl9maWxlcy90YXNrcy9zNDAzLXJ1bi5sb2cgMj4mMTsgZWNobyAiZXhpdD0kPyIKY2F0ID4gL3RtcC9sZWRnZXJfcm93czM3LnB5IDw8J1BZRU9GJwpyb3dzID0gWyd8IFgxMzRjIHwgMjAyNi0xMS0yOSAxNTo0NSB8IFhpbmdjaGkgZ3B0LTYuMS1zb2wgfCBTNDAxIFRhYiBmcmVlemUgZ2VuZXJhdGlvbiByZS1wcmVmbGlnaHQgfCBQUkVGTElHSFRfUEFTUzogYmxvY2tlciBBIGNsZWFyZWQgKGluZGVwZW5kZW50IGZ1bGwgcmVjb21wdXRlIC0gMSw1NDAgZmlsZXMgKyAxMzcgZGlyZWN0b3JpZXMgbWF0Y2ggdGhlIGxpdmUgdHJlZSwgYWxsIHBpbiBjaGVja3MgcGFzcywgYmFubmVkIHNldCBkaXNqb2ludCwgcnVuLTAxLyBzdGlsbCBlbXB0eSk7IGJsb2NrZXIgQiBjbGVhcmVkICh0aGUgZnJvemVuIHBsYW4gZGVmaW5lcyB0aGUgc2VhdCBhcyBjb250cm9sbGVyLWFzc2lnbmVkIGJlZm9yZSBsYXVuY2gsIHNvIFM0MDMgZmlsbGluZyB0aGUgUzQwMiBzZWF0IGlzIGEgYmluZGluZywgbm90IGEgc2Vjb25kIHNlYXQgb3IgcGxhbiBjaGFuZ2U7IHJ1biByZWNvcmRzIG11c3QgbmFtZSBTNDAzIGFzIGFjdHVhbCBleGVjdXRvcikuIFByaW9yIFBBU1MgaXRlbXMgdW5jaGFuZ2VkLCBubyBvbGQgUEFTUyBtaXhlZCBpbiB8IFM0MDMgcnVuIGRpc3BhdGNoZWQgfCddCm9wZW4oJy9ob21lL2hhdGNoL3dvcmtzcGFjZS9nb2Fscy9sZXZub3RlL2hpZGRlbl9maWxlcy9zZXNzaW9uLWxlZGdlci5tZCcsJ2EnKS53cml0ZSgnXG4nICsgJ1xuJy5qb2luKHJvd3MpICsgJ1xuJyk7IHByaW50KCdvaycpClBZRU9GCnB5dGhvbjMgL3RtcC9sZWRnZXJfcm93czM3LnB5AA=="
+        }
+      },
+      "comm": {
+        "ok": true,
+        "value": "bash\n"
+      },
+      "exe": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      "stat": {
+        "ok": true,
+        "value": "28566 (bash) S 782 28566 0 0 -1 4194560 319 116 0 0 0 0 0 0 20 0 1 0 461574 4452352 217 18446744073709551615 1 1 0 0 0 0 65536 4 65538 0 0 0 17 1 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      "status": {
+        "ok": true,
+        "value": "Name:\tbash\nUmask:\t0007\nState:\tS (sleeping)\nTgid:\t28566\nNgid:\t0\nPid:\t28566\nPPid:\t782\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t \nNStgid:\t28566\nNSpid:\t28566\nNSpgid:\t28566\nNSsid:\t0\nKthread:\t0\nVmPeak:\t    4348 kB\nVmSize:\t    4348 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    3428 kB\nVmRSS:\t     752 kB\nRssAnon:\t     324 kB\nRssFile:\t     428 kB\nRssShmem:\t       0 kB\nVmData:\t     304 kB\nVmStk:\t     144 kB\nVmExe:\t     956 kB\nVmLib:\t    1828 kB\nVmPTE:\t      52 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000010000\nSigIgn:\t0000000000000004\nSigCgt:\t0000000000010002\nCapInh:\t0000000000000000\nCapPrm:\t000001ffffb7cfff\nCapEff:\t000001ffffb7cfff\nCapBnd:\t000001ffffb7cfff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t4\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t3\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      "cwd": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    },
+    "28568": {
+      "cmdline": {
+        "ok": true,
+        "value": {
+          "base64": "Y29kZXgAZXhlYwAtLXNhbmRib3gAd29ya3NwYWNlLXdyaXRlAC0tb3V0cHV0LWxhc3QtbWVzc2FnZQAvaG9tZS9oYXRjaC93b3Jrc3BhY2UvZ29hbHMvbGV2bm90ZS9oaWRkZW5fZmlsZXMvdGFza3MvczQwMy1yZXN1bHQubWQALQA="
+        }
+      },
+      "comm": {
+        "ok": true,
+        "value": "codex\n"
+      },
+      "exe": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      "stat": {
+        "ok": true,
+        "value": "28568 (codex) S 28566 28566 0 0 -1 4194560 34742 185024 249 98 293 235 495 1144 20 0 23 0 461576 602132480 18988 18446744073709551615 1 1 0 0 0 0 0 16781312 66626 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      "status": {
+        "ok": true,
+        "value": "Name:\tcodex\nUmask:\t0007\nState:\tS (sleeping)\nTgid:\t28568\nNgid:\t0\nPid:\t28568\nPPid:\t28566\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t128\nGroups:\t \nNStgid:\t28568\nNSpid:\t28568\nNSpgid:\t28566\nNSsid:\t0\nKthread:\t0\nVmPeak:\t  650116 kB\nVmSize:\t  588020 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  157184 kB\nVmRSS:\t   76416 kB\nRssAnon:\t   35164 kB\nRssFile:\t   41252 kB\nRssShmem:\t       0 kB\nVmData:\t  293816 kB\nVmStk:\t     140 kB\nVmExe:\t  234904 kB\nVmLib:\t       8 kB\nVmPTE:\t     860 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t23\nSigQ:\t0/27114\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000010442\nCapInh:\t0000000000000000\nCapPrm:\t000001ffffb7cfff\nCapEff:\t000001ffffb7cfff\nCapBnd:\t000001ffffb7cfff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t4\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t112\nnonvoluntary_ctxt_switches:\t4\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+      },
+      "cwd": {
+        "ok": false,
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    }
+  }
+}

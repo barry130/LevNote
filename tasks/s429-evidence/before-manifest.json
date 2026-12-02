@@ -1,0 +1,27 @@
+[
+  {
+    "path": "native/app/assets.go",
+    "bytes": 56152,
+    "sha256": "dda619351ab73c832e38db978004d3e319677a7a98b89fde6a9bcfc0a8a0648c"
+  },
+  {
+    "path": "native/app/reference.go",
+    "bytes": 11656,
+    "sha256": "369c3cbf8fbeeb66b260ab07e83705908f367e853fd3310622e20662a345c519"
+  },
+  {
+    "path": "native/app/markdown_image_reference_app_test.go",
+    "bytes": 78587,
+    "sha256": "68a7573c7ed9538ac03c043d4ccfe8bff4d11128ea0d3eb244b5403f1f7eb264"
+  },
+  {
+    "path": "native/modules/markdownview/source_mutation_readiness.go",
+    "bytes": 596,
+    "sha256": "e58126e75211e9f78dbaff14c25cd6ae26009a8641fd825125014e164d61e586"
+  },
+  {
+    "path": "native/modules/markdownview/image_reference_controlled.go",
+    "bytes": 444,
+    "sha256": "42fa855cc7a7737d38ed01d73f41aaa58c366fca16fa55065fff7ad7ff3fbaa5"
+  }
+]

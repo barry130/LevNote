@@ -1,0 +1,99 @@
+{
+  "files": [
+    {
+      "path": "tasks/s383-evidence/audit.json",
+      "bytes": 9581,
+      "sha256": "1937a2ce554905b8c21f75dc709aab15789c202d48a1733397dfc32fc4fb99d4"
+    },
+    {
+      "path": "tasks/s383-evidence/before-inputs.json",
+      "bytes": 2519,
+      "sha256": "28b1cddea0d8e07d205762de2bfd670c0ee053afd81d7b9d4c89fe75ace8c5e4"
+    },
+    {
+      "path": "tasks/s383-evidence/final-integrity.json",
+      "bytes": 536,
+      "sha256": "20ea8f354c8db21e47e6f47112b9ef2c2ec0476071dc590aeaab73c73396848e"
+    },
+    {
+      "path": "tasks/s383-evidence/inventory_test.go.before",
+      "bytes": 16859,
+      "sha256": "6abf4e83490554032df0799c2d2249fcde5d6ea7a89de157bbd7bcc0e975d68c"
+    },
+    {
+      "path": "tasks/s383-evidence/run-validation.py",
+      "bytes": 5734,
+      "sha256": "3813e516e0e5193d0ccc39dfc8cb00986c30652577348fd37b9c578fc59b2f53"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/command.json",
+      "bytes": 301,
+      "sha256": "1c53e0b065e5516c0944bdf983d15c78810bf457d8fbb797bc4c46dc30d74fb3"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/completion.json",
+      "bytes": 140,
+      "sha256": "ac2623310d37009dd5ec6081b82559dbedfe83622450e94931467dc70446d7f1"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/lock-acquired.json",
+      "bytes": 175,
+      "sha256": "8467b9d5209cc5a99657db2fb222a1715e81e22fea715013d544d6f3dee728e0"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/lock-released.json",
+      "bytes": 95,
+      "sha256": "a93854575119c2b9e924fec2d70fddd060746d8ad1f16759aff730d25c7caaff"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/lock-requested.json",
+      "bytes": 107,
+      "sha256": "190f8f9752a62cd86d16961d0485c558467c9092f249e92b9fba04f50cab822a"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/post-run-inputs.json",
+      "bytes": 2519,
+      "sha256": "7a18e3202568a23e750edaccb80302dae3115323e1a5bf5f196ba8c7a815badc"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/pre-run-inputs.json",
+      "bytes": 2519,
+      "sha256": "7a18e3202568a23e750edaccb80302dae3115323e1a5bf5f196ba8c7a815badc"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/proc-scans.jsonl",
+      "bytes": 165,
+      "sha256": "df38c60b64e3e78e326f7e4700dc9d22759981d77cbce3a392a2c26d76db8a26"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/stdout.txt",
+      "bytes": 10808,
+      "sha256": "3aed1d016097f5125a37f1ef26f8acdc8223d1b61b9defd4f811d53bbe598813"
+    },
+    {
+      "path": "tasks/s383-evidence/run01/terminal-statuses.txt",
+      "bytes": 4469,
+      "sha256": "54c412085faa83ee12cc890045a2f0614825138111ae104fc29d91a6f56052d2"
+    },
+    {
+      "path": "tasks/s383-evidence/source-change.patch",
+      "bytes": 1685,
+      "sha256": "0c8177e0d30f4c82d99933eda873f1155ab1ece34692850b3c441c94a96abb71"
+    },
+    {
+      "path": "tasks/s383-evidence/source-frozen.json",
+      "bytes": 2798,
+      "sha256": "a1ea8e8616ac933c2d2738f9869e80e66dd3e7f1196a142dde63d6e1d490f8c8"
+    },
+    {
+      "path": "tasks/s383-result.md",
+      "bytes": 13852,
+      "sha256": "08b3dcc5c3d4fb0823ba0224d9416dcd0929408642b80dc05496f5bad6db5a7a"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+--- a/native/app/markdown_image_reference_app_test.go
++++ b/native/app/markdown_image_reference_app_test.go
+@@ -883,8 +883,8 @@
+ 	if err == nil || fault.createCalls != creates { t.Fatal("full diagnostic table did not refuse before filesystem creation", err) }
+ 
+ 	for _, mode := range []string{"destination-stat", "remove-stage", "destination-stat-and-remove-stage"} {
+-		t.Run(mode, func(t *testing.T) {
+-			_, failureTab, _, failureHost, failureChanges, failurePath := a9AssetAppFixture(t, false)
++		{ // Unnamed failure scene; rebuild and close its own App/temp namespace.
++			failureApp, failureTab, _, failureHost, failureChanges, failurePath := a9AssetAppFixture(t, false)
+ 			failure := &a9AssetFaults{mode: mode}
+ 			statCause := &fs.PathError{Op: "lstat", Path: failurePath + ".assets/destination.png", Err: fs.ErrPermission}
+ 			cleanupCause := errors.New("controlled staging cleanup failure")
+@@ -921,7 +921,9 @@
+ 			}
+ 			if failure.saltCalls != 1 || failure.createCalls != 1 { t.Fatal("non-collision failure retried a candidate", failure) }
+ 			a9AssertDisk(t, p, failureLedger)
+-		})
++			failureApp.Shutdown()
++			if err := os.RemoveAll(filepath.Dir(failurePath)); err != nil { t.Fatal(err) }
++		}
+ 	}
+ 
+ 	// Publication evidence and an error are independent. The actual link is
+@@ -929,8 +931,8 @@
+ 	for _, mode := range []string{"publish-unknown", "publish-receipt-error"} {
+ 		for _, cleanup := range []string{"clean", "stage-failure", "final-failure"} {
+ 			if mode == "publish-unknown" && cleanup == "final-failure" { continue } // no final owner receipt exists
+-			t.Run(mode+"/"+cleanup, func(t *testing.T) {
+-				_, receiptTab, _, receiptHost, receiptChanges, receiptPath := a9AssetAppFixture(t, false)
++			{ // Unnamed receipt/cleanup scene; no mutable fixture crosses iterations.
++				receiptApp, receiptTab, _, receiptHost, receiptChanges, receiptPath := a9AssetAppFixture(t, false)
+ 				primary := errors.New("controlled publication receipt error")
+ 				secondary := &fs.PathError{Op: "remove", Path: receiptPath + ".assets/retained", Err: fs.ErrPermission}
+ 				fault := &a9AssetFaults{mode: mode, publishFailure: primary}
+@@ -975,7 +977,9 @@
+ 					if !filepath.IsAbs(object.Path) || object.Bytes != int64(len(a9AssetPNG(t))) { t.Fatal("retained object is not the actual full path/size", object) }
+ 				}
+ 				a9AssertDisk(t, p, ledger)
+-			})
++				receiptApp.Shutdown()
++				if err := os.RemoveAll(filepath.Dir(receiptPath)); err != nil { t.Fatal(err) }
++			}
+ 		}
+ 	}
+ }
+@@ -1333,7 +1337,7 @@
+ 		}
+ 	}
+ 
+-	t.Run("joint-positive-original-mount", func(t *testing.T) {
++	{ // Unnamed positive scene through the original mount.
+ 		f := a9NewJointFixture(t)
+ 		binding, beforeHistory := f.tab.inputBinding, f.tab.Doc.Buffer.History()
+ 		event := binding.event
+@@ -1373,10 +1377,13 @@
+ 		if gotBytes, err := os.ReadFile(receipt.Path); err != nil || !bytes.Equal(gotBytes, a9AssetPNG(t)) { t.Fatal("joint publication bytes mismatch", err) }
+ 		cancel() // completed operation must not cancel a later request or reclaim committed disk
+ 		if run.cancels != 0 || f.coordinator.ledger.used.Disk != int64(len(a9AssetPNG(t))) { t.Fatal("completed handle revoked committed publication") }
+-	})
++		for _, run := range f.provider.runs { run.stopWork() }
++		f.a.Shutdown()
++		if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++	}
+ 
+ 	for _, axis := range []string{"operation", "target", "mount", "input", "policy"} {
+-		t.Run("joint-aba/"+axis, func(t *testing.T) {
++		{ // Unnamed ABA scene; each axis gets fresh leases, App and ledger.
+ 			f := a9NewJointFixture(t)
+ 			var got error
+ 			done := 0
+@@ -1401,11 +1408,14 @@
+ 			}
+ 			a9AssertJointUnpatched(t, f, run)
+ 			cancel()
+-		})
++			for _, run := range f.provider.runs { run.stopWork() }
++			f.a.Shutdown()
++			if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++		}
+ 	}
+ 
+ 	for _, missing := range []string{"coverage", "coverage-operation", "coverage-target", "coverage-mount", "coverage-input", "coverage-policy", "policy-lease", "issue", "current", "watch", "retire"} {
+-		t.Run("joint-missing/"+missing, func(t *testing.T) {
++		{ // Unnamed missing-capability scene; rebuild before removing one capability.
+ 			f := a9NewJointFixture(t)
+ 			snapshot, history, version := f.tab.Doc.Buffer.Snapshot(), f.tab.Doc.Buffer.History(), f.tab.Doc.Buffer.Version()
+ 			authority := f.provider.authority()
+@@ -1427,11 +1437,14 @@
+ 			}
+ 			if !f.tab.Doc.Buffer.EqualSnapshot(snapshot) || f.tab.Doc.Buffer.History() != history || f.tab.Doc.Buffer.Version() != version { t.Fatal("missing capability changed the original source/history") }
+ 			a9AssertNoAssetIO(t, f.fault)
+-		})
++			for _, run := range f.provider.runs { run.stopWork() }
++			f.a.Shutdown()
++			if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++		}
+ 	}
+ 
+ 	for _, delta := range []int{-1, 0, 1} {
+-		t.Run(fmt.Sprintf("joint-payload-16MiB%+d", delta), func(t *testing.T) {
++		{ // Unnamed payload-boundary scene; independent fixture for every delta.
+ 			f := a9NewJointFixture(t)
+ 			payload := strings.Repeat("x", int(markdown.ImageMaxCompressed)+delta)
+ 			cancel, run, err := f.tryPayload(t, payload, f.provider.authority(), nil)
+@@ -1443,7 +1456,10 @@
+ 					t.Fatalf("16MiB+1 was not refused before reservation/provider: %+v %v", resource, err)
+ 				}
+ 				a9AssertNoAssetIO(t, f.fault)
+-				return
++				for _, run := range f.provider.runs { run.stopWork() }
++				f.a.Shutdown()
++				if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++				continue
+ 			}
+ 			// Admission only: these opaque bytes are not asserted to be a valid PNG.
+ 			if err != nil || cancel == nil || run == nil || run.request.Payload() != payload || f.provider.starts != 1 ||
+@@ -1452,10 +1468,13 @@
+ 			run.stopWork()
+ 			a9AssertJointUnpatched(t, f, run)
+ 			if f.coordinator.ledger.used != (assetCharge{}) || f.coordinator.ledger.activeRecords != 0 { t.Fatal("boundary admission leaked after real cancel/stop") }
+-		})
+-	}
+-
+-	t.Run("joint-read-finished-policy-revoked-before-publication", func(t *testing.T) {
++			for _, run := range f.provider.runs { run.stopWork() }
++			f.a.Shutdown()
++			if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++		}
++	}
++
++	{ // Unnamed post-read, pre-publication policy-revocation scene.
+ 		f := a9NewJointFixture(t)
+ 		var got error
+ 		done, seam := 0, 0
+@@ -1472,7 +1491,10 @@
+ 			t.Fatalf("post-read revocation did not refuse the same transaction: got=%v seam=%d run=%+v", got, seam, run)
+ 		}
+ 		a9AssertJointUnpatched(t, f, run)
+-	})
++		for _, run := range f.provider.runs { run.stopWork() }
++		f.a.Shutdown()
++		if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++	}
+ }
+ 
+ func TestA9AssetCallbackReentryCannotWriteSuccessor(t *testing.T) {
+@@ -1618,7 +1640,7 @@
+ 		tab.Doc.Buffer.String() != source || *changes != 1 || !receipt.TextCommitted {
+ 		t.Fatal("duplicate completion created a second Patch, history entry, or Changed")
+ 	}
+-	t.Run("real-view-success-duplicates", func(t *testing.T) {
++	{ // Unnamed successful real-View duplicate-completion scene.
+ 		f := a9NewJointFixture(t)
+ 		done := 0
+ 		var got error
+@@ -1635,9 +1657,12 @@
+ 			f.coordinator.ledger.used != (assetCharge{Disk: int64(len(a9AssetPNG(t)))}) {
+ 			t.Fatalf("real duplicate completion replayed publication/Patch/Changed or leaked result: err=%v run=%+v", got, run)
+ 		}
+-	})
+-
+-	t.Run("real-cancel-late-duplicates-and-successor", func(t *testing.T) {
++		for _, run := range f.provider.runs { run.stopWork() }
++		f.a.Shutdown()
++		if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++	}
++
++	{ // Unnamed cancel/late-duplicate scene with its own successor.
+ 		f := a9NewJointFixture(t)
+ 		doneA, doneB := 0, 0
+ 		var gotA, gotB error
+@@ -1679,11 +1704,14 @@
+ 		runB.dispatch(runB.result(t, string(a9AssetPNG(t))), nil, true)
+ 		if gotB != nil || doneB != 1 || *f.changes != 1 || runB.releases != 1 || runB.cancels != 0 { t.Fatal("successor B did not retain its own original completion/Changed", gotB) }
+ 		cancelB()
+-	})
++		for _, run := range f.provider.runs { run.stopWork() }
++		f.a.Shutdown()
++		if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++	}
+ }
+ 
+ func TestA9AssetCanceledRunningWorkRetainsReservation(t *testing.T) {
+-	t.Run("cancel-worker-and-held-result-barriers", func(t *testing.T) {
++	{ // Unnamed cancellation/worker/result-barrier scene.
+ 		f := a9NewJointFixture(t)
+ 		cancel, run := f.begin(t, nil)
+ 		firstCharge := f.coordinator.ledger.used.Memory
+@@ -1727,9 +1755,12 @@
+ 		next.dispatch(nextResult, nil, false)
+ 		a9AssertJointUnpatched(t, f, next)
+ 		if next.cancels != 1 || next.releases != 1 || f.coordinator.ledger.used != (assetCharge{}) || f.coordinator.ledger.activeRecords != 0 { t.Fatal("successor cancel/real completion leaked or changed source") }
+-	})
+-
+-	t.Run("deadline-at-boundary-late-completion-and-successor", func(t *testing.T) {
++		for _, run := range f.provider.runs { run.stopWork() }
++		f.a.Shutdown()
++		if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++	}
++
++	{ // Unnamed deadline-boundary/late-completion scene with a fresh fixture.
+ 		f := a9NewJointFixture(t)
+ 		f.deadline = f.now.Add(10 * time.Millisecond)
+ 		var got error
+@@ -1769,7 +1800,10 @@
+ 		runB.dispatch(resultB, nil, true)
+ 		a9AssertJointUnpatched(t, f, runB)
+ 		if runB.cancels != 1 || runB.releases != 1 || f.coordinator.ledger.used != (assetCharge{}) || f.coordinator.ledger.activeRecords != 0 { t.Fatal("deadline successor cleanup leaked") }
+-	})
++		for _, run := range f.provider.runs { run.stopWork() }
++		f.a.Shutdown()
++		if err := os.RemoveAll(filepath.Dir(f.path)); err != nil { t.Fatal(err) }
++	}
+ }
+ 
+ func TestA9AssetCrashWindowMatchesDeclaredRecoveryContract(t *testing.T) {

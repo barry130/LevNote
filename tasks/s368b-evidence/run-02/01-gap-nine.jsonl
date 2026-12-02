@@ -1,0 +1,13 @@
+{"Time":"2026-11-29T14:04:24.141842013+08:00","Action":"start","Package":"levnote.local/native/app"}
+{"Time":"2026-11-29T14:04:24.151120183+08:00","Action":"run","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence"}
+{"Time":"2026-11-29T14:04:24.151295095+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"=== RUN   TestA15TabfixReadyButtonsAndListSequence\n","OutputType":"frame"}
+{"Time":"2026-11-29T14:04:24.151547834+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"    source_language_rename_tab_a15_test.go:129: scenario ready\n"}
+{"Time":"2026-11-29T14:04:24.190924127+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.191701452+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.191960811+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.192195903+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.466825755+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.474469094+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.480180827+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.481019354+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T14:04:24.484859161+08:00","Action":"output","Package":"levnote.local/native/app","Test":"TestA15TabfixReadyButtonsAndListSequence","Output":"Fontconfig error: No writable cache directories\n"}

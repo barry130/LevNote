@@ -1,0 +1,3 @@
+START test-01 levnote.local/native/app
+DONE test-01 exit=1 status=FAIL duration_s=344.011
+{"run_id": "S435b", "stage_status": "AUDIT_FAILED", "commands_launched": 1, "commands_passed": 0, "commands_not_run": 27, "stop_reason": "test-01 exited 1", "run_dir": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01"}

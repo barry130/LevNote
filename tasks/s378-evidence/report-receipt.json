@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-29T05:56:24.674160+00:00",
+  "report": {
+    "path": "tasks/s378-result.md",
+    "bytes": 11730,
+    "sha256": "4c0c2524866244950b6783d96fbdd7e59051f64320de84849a53ca3390747833"
+  },
+  "reportAll14RowsMatchRun02": true,
+  "engineeringTargetsStillAtStoppedImages": true,
+  "protectedFilesUnchanged": true,
+  "goalOutputWritten": false,
+  "goalOutputLimitation": "outside permitted writable roots"
+}

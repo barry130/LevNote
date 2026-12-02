@@ -1,0 +1,14 @@
+--- .localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a13-diagram-notes-r1-draft-01/native/app/plugin_fixture_test.go
++++ native/app/plugin_fixture_test.go
+@@ -241,9 +241,10 @@
+ 
+ func TestRepositoryDiagramNotesFixtureNativeSVGAndHostExport(t *testing.T) {
+ 	a, root, _, _ := a13FixtureApp(t)
++	tab, tester, path := a13OpenDiagram(t, a, root, false)
+ 	f, queue := newControlledExporter(), make(chan func(), 16)
++	// Open synchronously before queuing the export publication callback.
+ 	a.exporter, a.uiDispatch = f, func(fn func()) { queue <- fn }
+-	tab, tester, path := a13OpenDiagram(t, a, root, false)
+ 	clickDrawioPageButton(t, tester, "下一页")
+ 	a13RequireCanvasFill(t, tester, "draw.io 画布：A13 第二页", [3]uint8{0x2c, 0x8e, 0x84})
+ 	if err := tab.Doc.Buffer.SetSelection(9, 3); err != nil {

@@ -1,0 +1,6 @@
+{
+  "time": "2026-11-29T06:02:19.171871+00:00",
+  "error": "RuntimeError('Go slot overlap')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s368b-evidence/run-validation.py\", line 251, in <module>\n    for stage in PLAN['stages']:result.append(run_stage(stage,FROZEN,WATCH,log))\n                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s368b-evidence/run-validation.py\", line 221, in run_stage\n    save('STOP-go-slot-overlap.json',dict(time=now(),stage=stage['name'],foreign=foreign));raise RuntimeError('Go slot overlap')\n                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Go slot overlap\n",
+  "owned_process_exit": -15
+}

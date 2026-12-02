@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-29T06:36:03.789022+00:00",
+  "source": "tasks/s382b-evidence/frozen-inputs.json",
+  "sourcePin": {
+    "bytes": 334695,
+    "sha256": "6552527ec8d11001c0264a843a5b80a35c9fc793050785cf5831c97109a3ec77",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "count": 1417,
+  "actualCount": 1417,
+  "rootSetEqual": true,
+  "equal": true,
+  "differences": []
+}

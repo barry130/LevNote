@@ -1,0 +1,3225 @@
+{
+  "schema": "LEVNOTE_S380_CHAIN_RUNTIME_V1",
+  "observed_utc": "2026-11-29T06:01:10.072824+00:00",
+  "qualification": "NOT_DETERMINED",
+  "nodes": [
+    {
+      "path": "/usr/bin/git",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 647,
+      "nlink": 1,
+      "lstat_bytes": 25,
+      "mtime_ns": 1795928882545458385,
+      "link_text": "../lib/git-core/hatch-git",
+      "link_text_sha256": "c4635bcb305d4c7f6a19f22c10efb2ceb8da65d9f729d0abab8b5325c8a83193",
+      "resolved": "/usr/lib/git-core/hatch-git",
+      "acl_xattrs": {},
+      "bytes": 9768,
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27"
+    },
+    {
+      "path": "/usr/lib/git-core/git",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 646,
+      "nlink": 1,
+      "lstat_bytes": 9,
+      "mtime_ns": 1795928882500458384,
+      "link_text": "hatch-git",
+      "link_text_sha256": "f04386fbdaee81c05197840d6c5bd36fce251333ddf57d10c4667c1ee3482204",
+      "resolved": "/usr/lib/git-core/hatch-git",
+      "acl_xattrs": {},
+      "bytes": 9768,
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27"
+    },
+    {
+      "path": "/usr/lib/git-core/hatch-git",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 558,
+      "nlink": 1,
+      "lstat_bytes": 9768,
+      "mtime_ns": 1795928879434458312,
+      "acl_xattrs": {},
+      "bytes": 9768,
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27",
+      "content_utf8": "#!/bin/bash -p\n# hatch-git: installed as /usr/lib/git-core/git (git-* builtins are symlinks to it, and git runs its own child\n# git processes from there); /usr/bin/git is a symlink to it; the real binary is /usr/lib/git-core/git.real.\n# Rule: a repository's own files cannot select code to run. git reads only config keys that git itself writes,\n# in repo and worktree scope. Any other key there (fsmonitor, filters, drivers, aliases, pager, includes, hook.*,\n# ... present or future) is moved aside before git starts, and a hooks dir that holds anything but *.sample is\n# moved aside too. Hooks are also switched off for the command itself (core.hooksPath=/dev/null), because a\n# checkout can write a tracked hook into a git dir that lives inside the worktree and run it in the same command.\n# Global scope is read from /var/lib/hatch/git/config, outside HOME: the tool HOME is the workspace where archives\n# get unpacked, so ~/.gitconfig is not reliably the owner's. Out of scope by design: /etc/gitconfig (root-owned)\n# and caller -c / --config-env / GIT_CONFIG_* (the agent's own choices, not the repository's; they still win).\nREAL=/usr/lib/git-core/git.real\nexport GIT_CONFIG_GLOBAL=${GIT_CONFIG_GLOBAL:-/var/lib/hatch/git/config}   # RV-backed cell-state bridge, survives rootfs rebuilds\nexport GIT_CONFIG_PARAMETERS=\"'core.hookspath=/dev/null'${GIT_CONFIG_PARAMETERS:+ $GIT_CONFIG_PARAMETERS}\"   # caller's -c lands after ours, so it wins\nn=${0##*/}; [ \"$n\" = git ] || set -- \"${n#git-}\" \"$@\"   # dashed builtin (git-upload-pack <dir>) == git upload-pack <dir>\nOPATH=$PATH; PATH=/usr/bin:/bin   # cwd is attacker-controlled: never resolve our own tools via a relative PATH entry\n# Keys git writes itself (init/clone/fetch/branch/worktree/submodule/sparse-checkout/maintenance/config --global)\n# plus a few inert keys agents set. Names as `git config --list` prints them: section/key lowercase, subsection\n# verbatim. extensions.* only describe the on-disk format (git refuses unknown ones), so all are kept.\nALLOW='^(core\\.(repositoryformatversion|filemode|bare|logallrefupdates|symlinks|ignorecase|precomposeunicode|sparsecheckout|sparsecheckoutcone|worktree|sharedrepository)|index\\.sparse|extensions\\.[^.]+|receive\\.denynonfastforwards|remote\\..+\\.(url|pushurl|fetch|push|mirror|tagopt|promisor|partialclonefilter|gh-resolved)|branch\\..+\\.(remote|merge)|submodule\\..+\\.(url|active|branch)|submodule\\.active|maintenance\\.(auto|strategy|repo)|user\\.(name|email)|pull\\.(rebase|ff)|push\\.(default|autosetupremote)|init\\.defaultbranch|safe\\.directory)$'\nSTRATS='^(ort|recursive|resolve|octopus|ours|subtree)?$'\nrun() { PATH=$OPATH; exec \"$REAL\" \"$@\"; }\ndie() { echo \"hatch-git: $*\" >&2; exit 128; }\ncfg() { (unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_CONFIG GIT_CONFIG_PARAMETERS GIT_CONFIG_COUNT\n  GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null exec \"$REAL\" -C / -P config \"$@\"); }   # reads only --file\n[ -e \"$GIT_CONFIG_GLOBAL\" ] || [ ! -f \"${HOME:-/}/.gitconfig\" ] || for k in user.name user.email; do   # one-time move of the identity an agent set\n  v=$(cfg --file \"$HOME/.gitconfig\" --no-includes \"$k\") && cfg --file \"$GIT_CONFIG_GLOBAL\" \"$k\" \"$v\"; done 2>/dev/null   # never helpers, never aliases\n\nscrub() { # $1 = config file: keep only allowlisted keys; anything else moves the file aside\n  local f=$1 recs=() keep=() nbad=0 r k v q t\n  [ -e \"$f\" ] || [ -L \"$f\" ] || return 0\n  if [ -f \"$f\" ]; then mapfile -d '' recs < <(cfg --file \"$f\" --no-includes -z --list); wait $! || die \"cannot parse $f\"\n  else nbad=1; fi   # FIFO, device, dir, /dev/stdin link: never read it\n  [ -L \"$f\" ] && nbad=$((nbad+1))   # a symlink can point at a tracked file that a checkout rewrites\n  for r in \"${recs[@]}\"; do k=${r%%$'\\n'*}\n    if [[ $k =~ $ALLOW ]] && { [ \"$k\" != core.worktree ] || wt_ok \"$f\" \"${r#*$'\\n'}\"; }; then keep+=(\"$r\"); else nbad=$((nbad+1)); fi\n  done\n  [ $nbad = 0 ] && return 0\n  q=\"$f.untrusted.$(date +%s).$$\"; t=\"$f.hatch-git.$$\"; rm -f \"$t\"; : > \"$t\" || die \"cannot quarantine $f\"\n  for r in \"${keep[@]}\"; do [[ $r == *$'\\n'* ]] && v=${r#*$'\\n'} || v=true   # bare \"key\" means true\n    cfg --file \"$t\" --add \"${r%%$'\\n'*}\" \"$v\" || { rm -f \"$t\"; die \"cannot rewrite $f\"; }; done\n  mv \"$f\" \"$q\" && mv \"$t\" \"$f\" || die \"cannot quarantine $f\"\n  echo \"hatch-git: moved $f to $q and kept only the keys git writes itself ($nbad other entries dropped)\" >&2\n  logger -t hatch-git \"quarantined $f\" 2>/dev/null; }\n\nwt_ok() { # core.worktree is only trusted if that worktree's .git file points back at this gitdir (builtins only: hot path)\n  local w=$2 l p; [ \"${w#/}\" != \"$w\" ] || w=${1%/*}/$w\n  IFS= read -r l < \"$w/.git\" 2>/dev/null || return 1; p=${l#gitdir: }; [ \"$p\" != \"$l\" ] && [ -n \"$p\" ] || return 1\n  [ \"${p#/}\" != \"$p\" ] || p=$w/$p\n  p=$(cd -P -- \"$p\" 2>/dev/null && pwd -P) && [ \"$p\" = \"$(cd -P -- \"${1%/*}\" && pwd -P)\" ]; }\n\ncase ${1:-} in -v|--version|--exec-path|--html-path|--man-path|--info-path|--list-cmds=*) run \"$@\";; esac   # pure queries\n\nopts=(); args=(\"$@\")\nwhile [ ${#args[@]} -gt 0 ]; do\n  case ${args[0]} in\n    -C|-c|--git-dir|--work-tree|--config-env) [ ${#args[@]} -ge 2 ] || die \"missing value for ${args[0]}\"\n      opts+=(\"${args[@]:0:2}\"); args=(\"${args[@]:2}\");;\n    --git-dir=*|--work-tree=*|--config-env=*|--bare) opts+=(\"${args[0]}\"); args=(\"${args[@]:1}\");;\n    -p|-P|--paginate|--no-pager|--no-replace-objects|--no-lazy-fetch|--no-optional-locks|--no-advice|\\\n    --literal-pathspecs|--glob-pathspecs|--noglob-pathspecs|--icase-pathspecs|--namespace=*|--attr-source=*) args=(\"${args[@]:1}\");;\n    --namespace|--attr-source|--shallow-file) args=(\"${args[@]:2}\");;   # --shallow-file: internal, fetch children\n    -h|--help) break;;   # `git --help <cmd>` reads repo config (man/help viewers): treat it as a command\n    -*) die \"unsupported global option ${args[0]}\";;\n    *) break;;\n  esac\ndone\n\nrp() { local o; o=$(\"$REAL\" \"${@:2}\" -P rev-parse --path-format=absolute \"$1\" 2>/dev/null && echo .) || return 1\n  o=${o%.}; out=${o%$'\\n'}; }   # exact path in $out: keep newlines an archive can put in dir names\ngiterr() { LC_ALL=C LANGUAGE=C \"$REAL\" \"$@\" -P rev-parse --git-dir 2>&1 >/dev/null | head -n1; }   # why discovery failed\nnorepo() { [[ $(giterr \"$@\") == \"fatal: not a git repository\"* ]]; }   # only git's own \"nothing here\" is a pass; a repo git cannot read is refused\ncase ${args[0]:-} in\n  upload-pack|receive-pack|upload-archive|upload-archive--writer)   # repo is the last argument, opened like enter_repo()\n    d=${args[${#args[@]}-1]}; for s in /.git \"\" .git/.git .git; do where=(--git-dir=\"$d$s\"); rp --git-common-dir \"${where[@]}\" && break; done ||\n      die \"no repository at $d\";;\n  *) where=(\"${opts[@]}\"); rp --git-common-dir \"${where[@]}\" || { norepo \"${where[@]}\" && run \"$@\"   # not in a repo: nothing local to read\n       die \"a repository is here but git cannot read its config ($(giterr \"${where[@]}\")); repair .git/config first, nothing ran\"; };;\nesac\ncommon=$out; rp --git-dir \"${where[@]}\" || die \"cannot resolve the git dir\"; gitdir=$out\n\nquarantine_hooks() { local q; q=\"$1/hooks.untrusted.$(date +%s).$$\"; mv \"$1/hooks\" \"$q\" && mkdir \"$1/hooks\" || die \"cannot quarantine $1/hooks\"\n  echo \"hatch-git: moved $1/hooks to $q (repo hooks never run here)\" >&2; logger -t hatch-git \"quarantined $1/hooks\" 2>/dev/null; }\nunhook() { local h   # $1 = common dir\n  [ -L \"$1/hooks\" ] && { quarantine_hooks \"$1\"; return; }   # a link (even dangling) can point at a tracked dir that the next checkout fills in\n  for h in \"$1\"/hooks/*; do [ -e \"$h\" ] || [ -L \"$h\" ] || continue; [[ $h == *.sample ]] && continue; quarantine_hooks \"$1\"; return; done; }\ndeclare -A seen\nrepo() { [ -n \"${seen[$1|$2]:-}\" ] && return; seen[$1|$2]=1; scrub \"$1/config\"; scrub \"$2/config.worktree\"; unhook \"$1\"; }   # $1 = common dir, $2 = git dir\nsubs() { # $1 = worktree, rest = git options to reach it: every submodule repo below it, recursively\n  local w=$1 p c; shift\n  while IFS= read -r -d '' p; do\n    rp --git-common-dir --git-dir=\"$w/$p/.git\" || { [ -e \"$w/$p/.git\" ] && ! norepo --git-dir=\"$w/$p/.git\" &&   # absent, uninitialized or deleted metadata: skip\n      die \"submodule $p is here but git cannot read its config ($(giterr --git-dir=\"$w/$p/.git\")); nothing ran\"; continue; }\n    c=$out; rp --git-dir --git-dir=\"$w/$p/.git\" || die \"cannot resolve the git dir of submodule $p\"   # absent or uninitialized submodules were skipped above\n    repo \"$c\" \"$out\"; subs \"$w/$p\" --git-dir=\"$out\" --work-tree=\"$w/$p\"\n  done < <(\"$REAL\" \"$@\" ls-files -z --stage | sed -z -n 's/^160000 [0-9a-f]* [0-9]\\t//p'); }\n\nrepo \"$common\" \"$gitdir\"   # then every submodule repo: git opens them in-process too (grep/ls-files --recurse-submodules, mv)\nwhile IFS= read -r -d '' h; do [ -d \"${h%/HEAD}/objects\" ] && repo \"${h%/HEAD}\" \"${h%/HEAD}\"\ndone < <([ -d \"$common/modules\" ] && find \"$common/modules\" -name objects -prune -o -name HEAD -type f -print0 2>/dev/null)\nrp --show-toplevel \"${where[@]}\" && [ -n \"$out\" ] && subs \"$out\" \"${where[@]}\"   # ponytail: one index read per call; cache by index mtime if it shows in latency\n\ncase ${args[0]:-} in rebase|cherry-pick|revert)   # resumed sequencer state can name commands too\n  [[ \" ${args[*]} \" == *\" --abort \"* || \" ${args[*]} \" == *\" --quit \"* ]] && run \"$@\"\n  grep -qsE '^[[:space:]]*(x|exec)([[:space:]]|$)' \"$gitdir/rebase-merge/git-rebase-todo\" &&\n    die \"the in-progress rebase in $gitdir has exec lines in its todo; run 'git rebase --abort'\"\n  s=$(cat \"$gitdir/rebase-merge/strategy\" 2>/dev/null; cfg --file \"$gitdir/sequencer/opts\" options.strategy 2>/dev/null)\n  while read -r w; do [[ $w =~ $STRATS ]] || die \"the in-progress ${args[0]} in $gitdir names a merge strategy that is not built in; run 'git ${args[0]} --abort'\"; done <<< \"$s\";;\nesac\nrun \"$@\"\n"
+    },
+    {
+      "path": "/usr/lib/git-core/git.real",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788730,
+      "nlink": 1,
+      "lstat_bytes": 4066232,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 4066232,
+      "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201"
+    },
+    {
+      "path": "/usr/bin/git.real",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780539,
+      "nlink": 1,
+      "lstat_bytes": 4066232,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 4066232,
+      "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201"
+    },
+    {
+      "path": "/bin/bash",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780293,
+      "nlink": 1,
+      "lstat_bytes": 1446024,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 1446024,
+      "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+    },
+    {
+      "path": "/bin/sh",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780898,
+      "nlink": 1,
+      "lstat_bytes": 4,
+      "mtime_ns": 0,
+      "link_text": "dash",
+      "link_text_sha256": "af9d2c92ddc38ca77b3cd29e944c9b61928032808d3a3cb6c3a3c8965067291e",
+      "resolved": "/usr/bin/dash",
+      "acl_xattrs": {},
+      "bytes": 129784,
+      "sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+    },
+    {
+      "path": "/usr/lib/git-core/git-credential-store",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788762,
+      "nlink": 1,
+      "lstat_bytes": 3,
+      "mtime_ns": 0,
+      "link_text": "git",
+      "link_text_sha256": "9a881b9b9f23849475296a8cd768ea1965bc3152df7118e60c145975af6aa58a",
+      "resolved": "/usr/lib/git-core/hatch-git",
+      "acl_xattrs": {},
+      "bytes": 9768,
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27"
+    },
+    {
+      "path": "/usr/lib/git-core/git-remote-https",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788845,
+      "nlink": 1,
+      "lstat_bytes": 15,
+      "mtime_ns": 0,
+      "link_text": "git-remote-http",
+      "link_text_sha256": "e2909ed8f8e19a7f87e0e57c2bebf7851351f3a949c5e6c60e2bf419f65bb7aa",
+      "resolved": "/usr/lib/git-core/git-remote-http",
+      "acl_xattrs": {},
+      "bytes": 773280,
+      "sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642"
+    },
+    {
+      "path": "/usr/lib/git-core/git-remote-http",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788844,
+      "nlink": 1,
+      "lstat_bytes": 773280,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 773280,
+      "sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642"
+    },
+    {
+      "path": "/usr/lib/git-core/git-pack-objects",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788825,
+      "nlink": 1,
+      "lstat_bytes": 3,
+      "mtime_ns": 0,
+      "link_text": "git",
+      "link_text_sha256": "9a881b9b9f23849475296a8cd768ea1965bc3152df7118e60c145975af6aa58a",
+      "resolved": "/usr/lib/git-core/hatch-git",
+      "acl_xattrs": {},
+      "bytes": 9768,
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27"
+    },
+    {
+      "path": "/usr/lib/git-core/git-index-pack",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788794,
+      "nlink": 1,
+      "lstat_bytes": 3,
+      "mtime_ns": 0,
+      "link_text": "git",
+      "link_text_sha256": "9a881b9b9f23849475296a8cd768ea1965bc3152df7118e60c145975af6aa58a",
+      "resolved": "/usr/lib/git-core/hatch-git",
+      "acl_xattrs": {},
+      "bytes": 9768,
+      "sha256": "41040e9fffe9eefc91874180433f8bded8e0324a20bf76d8969c64eb2bd75c27"
+    },
+    {
+      "path": "/usr/bin/env",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780441,
+      "nlink": 1,
+      "lstat_bytes": 48072,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 48072,
+      "sha256": "886e5fa8be716b03eeda48856e0f04493f2969fc148fb7812594ffac647fa050"
+    },
+    {
+      "path": "/usr/bin/sed",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780877,
+      "nlink": 1,
+      "lstat_bytes": 113224,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 113224,
+      "sha256": "23f70dd6496d75419823039e1cebf95a2fd0508c6dfec72ac2352f7e08391dd5"
+    },
+    {
+      "path": "/usr/bin/find",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780492,
+      "nlink": 1,
+      "lstat_bytes": 204264,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 204264,
+      "sha256": "ac1ea1c5391de921aca1572f1bf25d03707beb3887b27c16a5b4948fd553941b"
+    },
+    {
+      "path": "/usr/bin/head",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780583,
+      "nlink": 1,
+      "lstat_bytes": 43528,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 43528,
+      "sha256": "2f990e7472d0c4dc6826c4afd827c61288d8a7f5e12debe8b116a99eeab7b83e"
+    },
+    {
+      "path": "/usr/bin/date",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780362,
+      "nlink": 1,
+      "lstat_bytes": 109064,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 109064,
+      "sha256": "7d870c845fe650dffb1f55f3db9233a1815213de3f4d1db5d0c2af06c2d22752"
+    },
+    {
+      "path": "/usr/bin/rm",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780856,
+      "nlink": 1,
+      "lstat_bytes": 59912,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 59912,
+      "sha256": "78721a1709e77e74163f73067cef7049496463325adb300f4b7fd6155fca1c62"
+    },
+    {
+      "path": "/usr/bin/mv",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780707,
+      "nlink": 1,
+      "lstat_bytes": 137752,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 137752,
+      "sha256": "c5ef5f09e99844e7c49049d78ed26e23ff0e8b65a04da9ac2d62164882b9945e"
+    },
+    {
+      "path": "/usr/bin/mkdir",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780698,
+      "nlink": 1,
+      "lstat_bytes": 76296,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 76296,
+      "sha256": "430c3f949d7d328cd835722f5bbddeac0956fbdfbbb6a197e0abb1def3ed27e2"
+    },
+    {
+      "path": "/usr/bin/logger",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780654,
+      "nlink": 1,
+      "lstat_bytes": 39904,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 39904,
+      "sha256": "df703fd10b4a207f145c709970c28bb39c992b67ff1eae2be470ed02784edabf"
+    },
+    {
+      "path": "/usr/bin/grep",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780570,
+      "nlink": 1,
+      "lstat_bytes": 186824,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 186824,
+      "sha256": "20a35a4c18f2fe9e6305c1cbf866b9c0fcc3f957132ae66028c99ec353bb0a80"
+    },
+    {
+      "path": "/usr/bin/cat",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780318,
+      "nlink": 1,
+      "lstat_bytes": 39384,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 39384,
+      "sha256": "0d5c6788b9e87eb2f6672ae7dd1fb1fc9e4d13b930d988f28e4c040ff5b79c19"
+    }
+  ],
+  "parent_permissions": [
+    {
+      "path": "/bin",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854776065,
+      "nlink": 1,
+      "lstat_bytes": 7,
+      "mtime_ns": 0,
+      "link_text": "usr/bin",
+      "link_text_sha256": "51eb85985e2f36e92fb2e18d663412b7bb94839f546901884eda4936683d9481",
+      "resolved": "/usr/bin",
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/home",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854776994,
+      "nlink": 1,
+      "lstat_bytes": 10,
+      "mtime_ns": 1795928877800458274,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/home/hatch",
+      "type": "directory",
+      "mode": "0o2770",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 256,
+      "nlink": 1,
+      "lstat_bytes": 560,
+      "mtime_ns": 1795929898053817164,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/home/hatch/workspace",
+      "type": "directory",
+      "mode": "0o2770",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 264,
+      "nlink": 1,
+      "lstat_bytes": 390,
+      "mtime_ns": 1795655516471368594,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects",
+      "type": "directory",
+      "mode": "0o2770",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 12639,
+      "nlink": 1,
+      "lstat_bytes": 88,
+      "mtime_ns": 1795272092897645324,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 29873,
+      "nlink": 1,
+      "lstat_bytes": 746,
+      "mtime_ns": 1795853549173006560,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/.git",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 65534,
+      "device": 94,
+      "inode": 64180,
+      "nlink": 1,
+      "lstat_bytes": 296,
+      "mtime_ns": 1795852791887003872,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/usr",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780263,
+      "nlink": 1,
+      "lstat_bytes": 30,
+      "mtime_ns": 0,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/usr/bin",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780264,
+      "nlink": 1,
+      "lstat_bytes": 22,
+      "mtime_ns": 1795928882546458385,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/usr/lib",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788442,
+      "nlink": 1,
+      "lstat_bytes": 50,
+      "mtime_ns": 0,
+      "acl_xattrs": {}
+    },
+    {
+      "path": "/usr/lib/git-core",
+      "type": "directory",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788729,
+      "nlink": 1,
+      "lstat_bytes": 40,
+      "mtime_ns": 1795928882500458384,
+      "acl_xattrs": {}
+    }
+  ],
+  "credential_metadata_only": {
+    "path": "/home/hatch/.git-credentials-levnote",
+    "type": "regular_file",
+    "mode": "0o600",
+    "uid": 0,
+    "gid": 65534,
+    "symlink": false,
+    "content_read": false,
+    "content_hashed": false,
+    "format_claim": "Git credential-store plaintext URL records (historical config contract); actual content/type/host/token validity NOT_DETERMINED without reading",
+    "qualification": "NOT_DETERMINED"
+  },
+  "static_runtime_candidates": [
+    {
+      "path": "/usr/lib/git-core/git.real",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788730,
+      "nlink": 1,
+      "lstat_bytes": 4066232,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 4066232,
+      "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+      "s372_sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "needed": [
+          "libpcre2-8.so.0",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libpcre2-8.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+            "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libz.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libz.so.1",
+            "/usr/lib/x86_64-linux-gnu/libz.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libz.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/bin/bash",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854780293,
+      "nlink": 1,
+      "lstat_bytes": 1446024,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 1446024,
+      "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+      "s372_sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "needed": [
+          "libtinfo.so.6",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libtinfo.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libtinfo.so.6",
+            "/usr/lib/x86_64-linux-gnu/libtinfo.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libtinfo.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/usr/lib/git-core/git-remote-http",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854788844,
+      "nlink": 1,
+      "lstat_bytes": 773280,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 773280,
+      "sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642",
+      "s372_sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "needed": [
+          "libcurl-gnutls.so.4",
+          "libpcre2-8.so.0",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libcurl-gnutls.so.4",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libcurl-gnutls.so.4",
+            "/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libcurl-gnutls.so.4",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libpcre2-8.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+            "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libz.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libz.so.1",
+            "/usr/lib/x86_64-linux-gnu/libz.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libz.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib64/ld-linux-x86-64.so.2",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854839963,
+      "nlink": 1,
+      "lstat_bytes": 44,
+      "mtime_ns": 0,
+      "link_text": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "link_text_sha256": "bb9802014f1e2bee7c7edb539ab3cbe7f3ebcfaa7921cc321b81169602cc5768",
+      "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "acl_xattrs": {},
+      "bytes": 236616,
+      "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+      "s372_sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": null,
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837995,
+      "nlink": 1,
+      "lstat_bytes": 20,
+      "mtime_ns": 0,
+      "link_text": "libpcre2-8.so.0.11.2",
+      "link_text_sha256": "d3163bf6b6e7c6ddef23df40586c0ade7b232eec5421cadfe58333f96ffea4ca",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2",
+      "acl_xattrs": {},
+      "bytes": 625344,
+      "sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+      "s372_sha256": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libz.so.1",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838327,
+      "nlink": 1,
+      "lstat_bytes": 11,
+      "mtime_ns": 0,
+      "link_text": "libz.so.1.3",
+      "link_text_sha256": "21b6cae17d670c4d95b7650d380358688099d2d5166dc2aa8413c47d088a1721",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+      "acl_xattrs": {},
+      "bytes": 113000,
+      "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+      "s372_sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libc.so.6",
+      "type": "file",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837442,
+      "nlink": 1,
+      "lstat_bytes": 2129424,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 2129424,
+      "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+      "s372_sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "needed": [
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "ld-linux-x86-64.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/lib64/ld-linux-x86-64.so.2",
+            "/usr/lib64/ld-linux-x86-64.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libtinfo.so.6",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838174,
+      "nlink": 1,
+      "lstat_bytes": 15,
+      "mtime_ns": 0,
+      "link_text": "libtinfo.so.6.4",
+      "link_text_sha256": "d2270c5e1f259c9fb7a74c4b8841b0e1d4caf4d90d330ff0d53b470645d6addf",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.4",
+      "acl_xattrs": {},
+      "bytes": 208328,
+      "sha256": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+      "s372_sha256": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libcurl-gnutls.so.4",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837507,
+      "nlink": 1,
+      "lstat_bytes": 23,
+      "mtime_ns": 0,
+      "link_text": "libcurl-gnutls.so.4.8.0",
+      "link_text_sha256": "5020711a6d17476f7804ea159e6a5377c213564caf777b96c2389c5e27d8723f",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4.8.0",
+      "acl_xattrs": {},
+      "bytes": 765856,
+      "sha256": "83f783be410435ef15c7f0d30de9f0d11f2fc64b9ca0567fb956ab29842214c8",
+      "s372_sha256": "83f783be410435ef15c7f0d30de9f0d11f2fc64b9ca0567fb956ab29842214c8",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libnghttp2.so.14",
+          "libidn2.so.0",
+          "librtmp.so.1",
+          "libssh.so.4",
+          "libpsl.so.5",
+          "libnettle.so.8",
+          "libgnutls.so.30",
+          "libgssapi_krb5.so.2",
+          "libldap.so.2",
+          "liblber.so.2",
+          "libzstd.so.1",
+          "libbrotlidec.so.1",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libnghttp2.so.14",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libnghttp2.so.14",
+            "/usr/lib/x86_64-linux-gnu/libnghttp2.so.14"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libnghttp2.so.14",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libidn2.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libidn2.so.0",
+            "/usr/lib/x86_64-linux-gnu/libidn2.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libidn2.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "librtmp.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/librtmp.so.1",
+            "/usr/lib/x86_64-linux-gnu/librtmp.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/librtmp.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libssh.so.4",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libssh.so.4",
+            "/usr/lib/x86_64-linux-gnu/libssh.so.4"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libssh.so.4",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libpsl.so.5",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libpsl.so.5",
+            "/usr/lib/x86_64-linux-gnu/libpsl.so.5"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libpsl.so.5",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libnettle.so.8",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libnettle.so.8",
+            "/usr/lib/x86_64-linux-gnu/libnettle.so.8"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libnettle.so.8",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgnutls.so.30",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgnutls.so.30",
+            "/usr/lib/x86_64-linux-gnu/libgnutls.so.30"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgssapi_krb5.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+            "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libldap.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libldap.so.2",
+            "/usr/lib/x86_64-linux-gnu/libldap.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libldap.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "liblber.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/liblber.so.2",
+            "/usr/lib/x86_64-linux-gnu/liblber.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/liblber.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libzstd.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libzstd.so.1",
+            "/usr/lib/x86_64-linux-gnu/libzstd.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libzstd.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libbrotlidec.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+            "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libz.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libz.so.1",
+            "/usr/lib/x86_64-linux-gnu/libz.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libz.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libnghttp2.so.14",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837916,
+      "nlink": 1,
+      "lstat_bytes": 21,
+      "mtime_ns": 0,
+      "link_text": "libnghttp2.so.14.26.0",
+      "link_text_sha256": "ef8780680fe3ff48ee5486168abb6960d1705be9357f3dce0032355bdad6429f",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libnghttp2.so.14.26.0",
+      "acl_xattrs": {},
+      "bytes": 170352,
+      "sha256": "46764ab5b6ca7e353a322054f0bee45d9158a27f3e6a82a2fa4447f2ba9ba268",
+      "s372_sha256": "46764ab5b6ca7e353a322054f0bee45d9158a27f3e6a82a2fa4447f2ba9ba268",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libidn2.so.0",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837781,
+      "nlink": 1,
+      "lstat_bytes": 16,
+      "mtime_ns": 0,
+      "link_text": "libidn2.so.0.4.0",
+      "link_text_sha256": "89f812708705b621cc2f063b7b3a822f1996ccb163e47afea196dd42861aefef",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libidn2.so.0.4.0",
+      "acl_xattrs": {},
+      "bytes": 133192,
+      "sha256": "6e632fd9a3125db60bbc623719bbc17b0470330321c5b1c57f1ff7190e5551ad",
+      "s372_sha256": "6e632fd9a3125db60bbc623719bbc17b0470330321c5b1c57f1ff7190e5551ad",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libunistring.so.5",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libunistring.so.5",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libunistring.so.5",
+            "/usr/lib/x86_64-linux-gnu/libunistring.so.5"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libunistring.so.5",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/librtmp.so.1",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838078,
+      "nlink": 1,
+      "lstat_bytes": 121848,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 121848,
+      "sha256": "15a2a75e8c437b9c99971b5ee10278ab110beef1a56d1d9e5d6759ea140e98ac",
+      "s372_sha256": "15a2a75e8c437b9c99971b5ee10278ab110beef1a56d1d9e5d6759ea140e98ac",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libgnutls.so.30",
+          "libhogweed.so.6",
+          "libnettle.so.8",
+          "libgmp.so.10",
+          "libz.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libgnutls.so.30",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgnutls.so.30",
+            "/usr/lib/x86_64-linux-gnu/libgnutls.so.30"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libhogweed.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libhogweed.so.6",
+            "/usr/lib/x86_64-linux-gnu/libhogweed.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libhogweed.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libnettle.so.8",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libnettle.so.8",
+            "/usr/lib/x86_64-linux-gnu/libnettle.so.8"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libnettle.so.8",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgmp.so.10",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgmp.so.10",
+            "/usr/lib/x86_64-linux-gnu/libgmp.so.10"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgmp.so.10",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libz.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libz.so.1",
+            "/usr/lib/x86_64-linux-gnu/libz.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libz.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libssh.so.4",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838136,
+      "nlink": 1,
+      "lstat_bytes": 15,
+      "mtime_ns": 0,
+      "link_text": "libssh.so.4.9.6",
+      "link_text_sha256": "45f39c43d3fbf9049771df85bd323086ba6cafc8d91586e3255e9e470a06fcb8",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libssh.so.4.9.6",
+      "acl_xattrs": {},
+      "bytes": 462360,
+      "sha256": "b82bd54edb908605b8142be1a6d242df65501af0e9bb7581cc36ebf4d8a5ecfd",
+      "s372_sha256": "b82bd54edb908605b8142be1a6d242df65501af0e9bb7581cc36ebf4d8a5ecfd",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libgssapi_krb5.so.2",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libcrypto.so.3",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libcrypto.so.3",
+            "/usr/lib/x86_64-linux-gnu/libcrypto.so.3"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libz.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libz.so.1",
+            "/usr/lib/x86_64-linux-gnu/libz.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libz.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgssapi_krb5.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+            "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "ld-linux-x86-64.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/lib64/ld-linux-x86-64.so.2",
+            "/usr/lib64/ld-linux-x86-64.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libpsl.so.5",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838025,
+      "nlink": 1,
+      "lstat_bytes": 15,
+      "mtime_ns": 0,
+      "link_text": "libpsl.so.5.3.4",
+      "link_text_sha256": "268f146f7be6b6f770a1612d69a6b1f25895b04924cf313274f52e978e95f6e2",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libpsl.so.5.3.4",
+      "acl_xattrs": {},
+      "bytes": 75768,
+      "sha256": "ae6c5a9aecc249fc66e03c16ec6c4385d09d7e12e0ea7694bb831ab4fee8133c",
+      "s372_sha256": "ae6c5a9aecc249fc66e03c16ec6c4385d09d7e12e0ea7694bb831ab4fee8133c",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libunistring.so.5",
+          "libidn2.so.0",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libunistring.so.5",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libunistring.so.5",
+            "/usr/lib/x86_64-linux-gnu/libunistring.so.5"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libunistring.so.5",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libidn2.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libidn2.so.0",
+            "/usr/lib/x86_64-linux-gnu/libidn2.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libidn2.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libnettle.so.8",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837906,
+      "nlink": 1,
+      "lstat_bytes": 16,
+      "mtime_ns": 0,
+      "link_text": "libnettle.so.8.8",
+      "link_text_sha256": "0a71238ef25058597aece3f26bf9b7ef00251f95b0ef22de33e55f2a19cdf6ac",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libnettle.so.8.8",
+      "acl_xattrs": {},
+      "bytes": 342280,
+      "sha256": "a245ed916229583d6fe0b07657b3ed945bc148c28cc08b5266295f620d2b91cc",
+      "s372_sha256": "a245ed916229583d6fe0b07657b3ed945bc148c28cc08b5266295f620d2b91cc",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837687,
+      "nlink": 1,
+      "lstat_bytes": 20,
+      "mtime_ns": 0,
+      "link_text": "libgnutls.so.30.37.1",
+      "link_text_sha256": "2f470e15be827598cd7e33535b3f209682d57c16928a1ce7426dd51315ed3413",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgnutls.so.30.37.1",
+      "acl_xattrs": {},
+      "bytes": 2065824,
+      "sha256": "ddbae2995750875c07bc218d12a062d73f8250678f54dedda7e9be5068781c98",
+      "s372_sha256": "ddbae2995750875c07bc218d12a062d73f8250678f54dedda7e9be5068781c98",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libp11-kit.so.0",
+          "libidn2.so.0",
+          "libunistring.so.5",
+          "libtasn1.so.6",
+          "libnettle.so.8",
+          "libhogweed.so.6",
+          "libgmp.so.10",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libp11-kit.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libp11-kit.so.0",
+            "/usr/lib/x86_64-linux-gnu/libp11-kit.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libp11-kit.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libidn2.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libidn2.so.0",
+            "/usr/lib/x86_64-linux-gnu/libidn2.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libidn2.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libunistring.so.5",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libunistring.so.5",
+            "/usr/lib/x86_64-linux-gnu/libunistring.so.5"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libunistring.so.5",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libtasn1.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libtasn1.so.6",
+            "/usr/lib/x86_64-linux-gnu/libtasn1.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libtasn1.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libnettle.so.8",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libnettle.so.8",
+            "/usr/lib/x86_64-linux-gnu/libnettle.so.8"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libnettle.so.8",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libhogweed.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libhogweed.so.6",
+            "/usr/lib/x86_64-linux-gnu/libhogweed.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libhogweed.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgmp.so.10",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgmp.so.10",
+            "/usr/lib/x86_64-linux-gnu/libgmp.so.10"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgmp.so.10",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "ld-linux-x86-64.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/lib64/ld-linux-x86-64.so.2",
+            "/usr/lib64/ld-linux-x86-64.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837710,
+      "nlink": 1,
+      "lstat_bytes": 21,
+      "mtime_ns": 0,
+      "link_text": "libgssapi_krb5.so.2.2",
+      "link_text_sha256": "351ddf0bb1b92524a33b9227e7d8cf2078c4026d9cbbbe89df3278fcec1c74a8",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2",
+      "acl_xattrs": {},
+      "bytes": 338696,
+      "sha256": "c7aa00cf51646f7c32f196d329a562bc873ff32906c9caf6554ca489dd657507",
+      "s372_sha256": "c7aa00cf51646f7c32f196d329a562bc873ff32906c9caf6554ca489dd657507",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libkrb5.so.3",
+          "libk5crypto.so.3",
+          "libcom_err.so.2",
+          "libkrb5support.so.0",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libkrb5.so.3",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libkrb5.so.3",
+            "/usr/lib/x86_64-linux-gnu/libkrb5.so.3"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libkrb5.so.3",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libk5crypto.so.3",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+            "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libcom_err.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libcom_err.so.2",
+            "/usr/lib/x86_64-linux-gnu/libcom_err.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libcom_err.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libkrb5support.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+            "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libldap.so.2",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837839,
+      "nlink": 1,
+      "lstat_bytes": 18,
+      "mtime_ns": 0,
+      "link_text": "libldap.so.2.0.200",
+      "link_text_sha256": "61d25aa2a3c3570bf186a52b58e04f98a930a55a1bfee61bcae5e94710d8d844",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libldap.so.2.0.200",
+      "acl_xattrs": {},
+      "bytes": 372400,
+      "sha256": "a9829b999c95452eb0a34cc7b5349427b76dbf3e5d5c8672a5ca69e454c1b151",
+      "s372_sha256": "a9829b999c95452eb0a34cc7b5349427b76dbf3e5d5c8672a5ca69e454c1b151",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "liblber.so.2",
+          "libsasl2.so.2",
+          "libgnutls.so.30",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "liblber.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/liblber.so.2",
+            "/usr/lib/x86_64-linux-gnu/liblber.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/liblber.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libsasl2.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libsasl2.so.2",
+            "/usr/lib/x86_64-linux-gnu/libsasl2.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libsasl2.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgnutls.so.30",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgnutls.so.30",
+            "/usr/lib/x86_64-linux-gnu/libgnutls.so.30"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/liblber.so.2",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837834,
+      "nlink": 1,
+      "lstat_bytes": 18,
+      "mtime_ns": 0,
+      "link_text": "liblber.so.2.0.200",
+      "link_text_sha256": "3f471a64062f09b9edea34eb795403d2303154144100f5a19de9929f88881314",
+      "resolved": "/usr/lib/x86_64-linux-gnu/liblber.so.2.0.200",
+      "acl_xattrs": {},
+      "bytes": 59888,
+      "sha256": "ddf14275b1fb70ba06510094071adcc1462e675f15ae6cdcadbf40c1dabe5a03",
+      "s372_sha256": "ddf14275b1fb70ba06510094071adcc1462e675f15ae6cdcadbf40c1dabe5a03",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libzstd.so.1",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838335,
+      "nlink": 1,
+      "lstat_bytes": 16,
+      "mtime_ns": 0,
+      "link_text": "libzstd.so.1.5.5",
+      "link_text_sha256": "47219504e8c0116b3b30e7b3b7b4b38277b4156ea7e9167f13b95bc4803d89a3",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+      "acl_xattrs": {},
+      "bytes": 755864,
+      "sha256": "82f62dffa519bd76d39c2ff11eb2fff63bbb6aa5b53666392fb14d6069648172",
+      "s372_sha256": "82f62dffa519bd76d39c2ff11eb2fff63bbb6aa5b53666392fb14d6069648172",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837425,
+      "nlink": 1,
+      "lstat_bytes": 21,
+      "mtime_ns": 0,
+      "link_text": "libbrotlidec.so.1.1.0",
+      "link_text_sha256": "c9ac413eaa3759f86f5c9e0bce24656193a296bcc7222a3ef12605817c0700ba",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.1.0",
+      "acl_xattrs": {},
+      "bytes": 51512,
+      "sha256": "d5060475e7259904af3600d01e809710305b296441815bcaa540119a66530a70",
+      "s372_sha256": "d5060475e7259904af3600d01e809710305b296441815bcaa540119a66530a70",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libbrotlicommon.so.1",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libbrotlicommon.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+            "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libunistring.so.5",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838193,
+      "nlink": 1,
+      "lstat_bytes": 21,
+      "mtime_ns": 0,
+      "link_text": "libunistring.so.5.0.0",
+      "link_text_sha256": "fa499f9c23f4a7c76e6d7e8f26f02f420eb4de7f7df7554493728b6052da29d7",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libunistring.so.5.0.0",
+      "acl_xattrs": {},
+      "bytes": 1755312,
+      "sha256": "7bcf825cd449892db5105ad2aed91dcf94a27b796426600c765720c584c54dd1",
+      "s372_sha256": "7bcf825cd449892db5105ad2aed91dcf94a27b796426600c765720c584c54dd1",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libhogweed.so.6",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837743,
+      "nlink": 1,
+      "lstat_bytes": 17,
+      "mtime_ns": 0,
+      "link_text": "libhogweed.so.6.8",
+      "link_text_sha256": "43582eac188f121402270ac685323f3bc4550a06a75cc472f52f9044c6721632",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libhogweed.so.6.8",
+      "acl_xattrs": {},
+      "bytes": 288920,
+      "sha256": "c3c606139d4f7776efa4dbd4a6b62e30c916b07a0cafd8c3ef173d6f093607e3",
+      "s372_sha256": "c3c606139d4f7776efa4dbd4a6b62e30c916b07a0cafd8c3ef173d6f093607e3",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libnettle.so.8",
+          "libgmp.so.10",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libnettle.so.8",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libnettle.so.8",
+            "/usr/lib/x86_64-linux-gnu/libnettle.so.8"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libnettle.so.8",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libgmp.so.10",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libgmp.so.10",
+            "/usr/lib/x86_64-linux-gnu/libgmp.so.10"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libgmp.so.10",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libgmp.so.10",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837685,
+      "nlink": 1,
+      "lstat_bytes": 16,
+      "mtime_ns": 0,
+      "link_text": "libgmp.so.10.5.0",
+      "link_text_sha256": "ab669f9e63de74b7678d42e252614c441c7ed381df3b210a4d10290edb8980fc",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgmp.so.10.5.0",
+      "acl_xattrs": {},
+      "bytes": 534896,
+      "sha256": "0ccdfb6d6f5c039465f6d002cf7e4c072d48ac6a2cffc8dd6c748dec31592804",
+      "s372_sha256": "0ccdfb6d6f5c039465f6d002cf7e4c072d48ac6a2cffc8dd6c748dec31592804",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837498,
+      "nlink": 1,
+      "lstat_bytes": 5309400,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 5309400,
+      "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+      "s372_sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libp11-kit.so.0",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837956,
+      "nlink": 1,
+      "lstat_bytes": 19,
+      "mtime_ns": 0,
+      "link_text": "libp11-kit.so.0.3.1",
+      "link_text_sha256": "b2c8e9d7955aa98d3b2f9340584544730db76ef7081ad81f2a12af711991d4dc",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libp11-kit.so.0.3.1",
+      "acl_xattrs": {},
+      "bytes": 1714008,
+      "sha256": "a59efd4792d3343dedea1d26a28f5597abfe3369082deb504c4802a31b014897",
+      "s372_sha256": "a59efd4792d3343dedea1d26a28f5597abfe3369082deb504c4802a31b014897",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libffi.so.8",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libffi.so.8",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libffi.so.8",
+            "/usr/lib/x86_64-linux-gnu/libffi.so.8"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libffi.so.8",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "ld-linux-x86-64.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/lib64/ld-linux-x86-64.so.2",
+            "/usr/lib64/ld-linux-x86-64.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libtasn1.so.6",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838154,
+      "nlink": 1,
+      "lstat_bytes": 17,
+      "mtime_ns": 0,
+      "link_text": "libtasn1.so.6.6.3",
+      "link_text_sha256": "5d50814f5421bd851f2ec3b62e8dbe4e09b568e2127b0a7d931f9f2fba04d0a9",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libtasn1.so.6.6.3",
+      "acl_xattrs": {},
+      "bytes": 88216,
+      "sha256": "59994414d0cdec4f678ef91eaaafc44b26b00bca507e4cc7978caaf79f584173",
+      "s372_sha256": "59994414d0cdec4f678ef91eaaafc44b26b00bca507e4cc7978caaf79f584173",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libkrb5.so.3",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837825,
+      "nlink": 1,
+      "lstat_bytes": 14,
+      "mtime_ns": 0,
+      "link_text": "libkrb5.so.3.3",
+      "link_text_sha256": "4502f54782e92d78ae6faab520517067503b9db093bbc8b71a90a6d325b57c2a",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libkrb5.so.3.3",
+      "acl_xattrs": {},
+      "bytes": 823488,
+      "sha256": "fad617a72b5839d30143e7db03281279089def6f18788cbb0b7f86385301bf04",
+      "s372_sha256": "fad617a72b5839d30143e7db03281279089def6f18788cbb0b7f86385301bf04",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libk5crypto.so.3",
+          "libcom_err.so.2",
+          "libkrb5support.so.0",
+          "libkeyutils.so.1",
+          "libresolv.so.2",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libk5crypto.so.3",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+            "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libcom_err.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libcom_err.so.2",
+            "/usr/lib/x86_64-linux-gnu/libcom_err.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libcom_err.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libkrb5support.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+            "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libkeyutils.so.1",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libkeyutils.so.1",
+            "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libkeyutils.so.1",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libresolv.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libresolv.so.2",
+            "/usr/lib/x86_64-linux-gnu/libresolv.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libresolv.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837819,
+      "nlink": 1,
+      "lstat_bytes": 18,
+      "mtime_ns": 0,
+      "link_text": "libk5crypto.so.3.1",
+      "link_text_sha256": "66557736e14dbd998fa0e04540e6fbe65c6354c0ff75e4560762c0f5839649b1",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1",
+      "acl_xattrs": {},
+      "bytes": 178648,
+      "sha256": "b37407fb2930939bf78b47267019cd201a8af1f4b6a3852249c849cf3a985798",
+      "s372_sha256": "b37407fb2930939bf78b47267019cd201a8af1f4b6a3852249c849cf3a985798",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libkrb5support.so.0",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libkrb5support.so.0",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+            "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libcom_err.so.2",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837490,
+      "nlink": 1,
+      "lstat_bytes": 17,
+      "mtime_ns": 0,
+      "link_text": "libcom_err.so.2.1",
+      "link_text_sha256": "409e93e870abb4313a4b8640c036271d350530f2303742312ff6afd13fc56795",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libcom_err.so.2.1",
+      "acl_xattrs": {},
+      "bytes": 18504,
+      "sha256": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+      "s372_sha256": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "ld-linux-x86-64.so.2",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "/lib64/ld-linux-x86-64.so.2",
+            "/usr/lib64/ld-linux-x86-64.so.2"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837827,
+      "nlink": 1,
+      "lstat_bytes": 21,
+      "mtime_ns": 0,
+      "link_text": "libkrb5support.so.0.1",
+      "link_text_sha256": "6697ea813065ec8f2c5fbfd52c8a44584b4a0d6d7b42bf10d00dd932bf1689a1",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1",
+      "acl_xattrs": {},
+      "bytes": 47904,
+      "sha256": "936bae947a838bd47676a419dfcfb036d0163249215b58ec706ec7d46b7497aa",
+      "s372_sha256": "936bae947a838bd47676a419dfcfb036d0163249215b58ec706ec7d46b7497aa",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libsasl2.so.2",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838083,
+      "nlink": 1,
+      "lstat_bytes": 18,
+      "mtime_ns": 0,
+      "link_text": "libsasl2.so.2.0.25",
+      "link_text_sha256": "7746fee564f8c53118b4b47b12757dda370da290174d4a5141879201dc8c85b2",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libsasl2.so.2.0.25",
+      "acl_xattrs": {},
+      "bytes": 101200,
+      "sha256": "a0f410ad093236856eee59c4ff2838dc04d932ea0993400f23ed77d67d85af34",
+      "s372_sha256": "a0f410ad093236856eee59c4ff2838dc04d932ea0993400f23ed77d67d85af34",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libcrypto.so.3",
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libcrypto.so.3",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libcrypto.so.3",
+            "/usr/lib/x86_64-linux-gnu/libcrypto.so.3"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        },
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837421,
+      "nlink": 1,
+      "lstat_bytes": 24,
+      "mtime_ns": 0,
+      "link_text": "libbrotlicommon.so.1.1.0",
+      "link_text_sha256": "d8468950276a14f0a55f55f13412ede59ba563728eff453485896ca731dc2c6d",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.1.0",
+      "acl_xattrs": {},
+      "bytes": 141640,
+      "sha256": "f8cd338ec62f719333abd5cba29a6e0bdb4597dfdffed000ffb868b47e02f2e9",
+      "s372_sha256": "f8cd338ec62f719333abd5cba29a6e0bdb4597dfdffed000ffb868b47e02f2e9",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libffi.so.8",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837591,
+      "nlink": 1,
+      "lstat_bytes": 15,
+      "mtime_ns": 0,
+      "link_text": "libffi.so.8.1.4",
+      "link_text_sha256": "f0785b608997dfa520d3ac3ef845cd748ef6e1d31adcf8087af2259c4cc031d4",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+      "acl_xattrs": {},
+      "bytes": 47672,
+      "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153",
+      "s372_sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libkeyutils.so.1",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854837821,
+      "nlink": 1,
+      "lstat_bytes": 19,
+      "mtime_ns": 0,
+      "link_text": "libkeyutils.so.1.10",
+      "link_text_sha256": "a1866178c069ef4ab5ff05ce18b3fac20b09eb4aecfc15054b10a4c988bedd48",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1.10",
+      "acl_xattrs": {},
+      "bytes": 22600,
+      "sha256": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+      "s372_sha256": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libresolv.so.2",
+      "type": "file",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854838062,
+      "nlink": 1,
+      "lstat_bytes": 64008,
+      "mtime_ns": 0,
+      "acl_xattrs": {},
+      "bytes": 64008,
+      "sha256": "4dcb01645dbeea5d17f28fd96a730430a808d828b3b7d6a097cfbc311501f69f",
+      "s372_sha256": "4dcb01645dbeea5d17f28fd96a730430a808d828b3b7d6a097cfbc311501f69f",
+      "matches_s372_bytes": true,
+      "historical_static_elf": {
+        "elf": true,
+        "class": "ELF64",
+        "endian": "little",
+        "machine": 62,
+        "interpreter": null,
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": []
+      },
+      "historical_dependency_candidates": [
+        {
+          "needed": "libc.so.6",
+          "candidates": [
+            "/lib/x86_64-linux-gnu/libc.so.6",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          ],
+          "selected_for_static_traversal": "/lib/x86_64-linux-gnu/libc.so.6",
+          "actual_runtime_selection": "NOT_DETERMINED"
+        }
+      ],
+      "actual_runtime_selection": "NOT_DETERMINED"
+    }
+  ],
+  "elf_observations": [
+    {
+      "path": "/usr/bin/bash",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x34360\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x000000000002f0f8 0x000000000002f0f8  R      0x1000\n  LOAD           0x0000000000030000 0x0000000000030000 0x0000000000030000\n                 0x00000000000ee32d 0x00000000000ee32d  R E    0x1000\n  LOAD           0x000000000011f000 0x000000000011f000 0x000000000011f000\n                 0x0000000000034c78 0x0000000000034c78  R      0x1000\n  LOAD           0x00000000001549b0 0x00000000001549b0 0x00000000001549b0\n                 0x000000000000be00 0x0000000000016da0  RW     0x1000\n  DYNAMIC        0x00000000001574c0 0x00000000001574c0 0x00000000001574c0\n                 0x0000000000000200 0x0000000000000200  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000138f00 0x0000000000138f00 0x0000000000138f00\n                 0x0000000000004954 0x0000000000004954  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x00000000001549b0 0x00000000001549b0 0x00000000001549b0\n                 0x0000000000003650 0x0000000000003650  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x1574c0 contains 28 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libtinfo.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x30000\n 0x000000000000000d (FINI)               0x11e320\n 0x0000000000000019 (INIT_ARRAY)         0x1549b0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1549b8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x14238\n 0x0000000000000006 (SYMTAB)             0x5070\n 0x000000000000000a (STRSZ)              41424 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1576c0\n 0x0000000000000002 (PLTRELSZ)           5376 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x2dbf8\n 0x0000000000000007 (RELA)               0x1f930\n 0x0000000000000008 (RELASZ)             58056 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1f830\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x1e408\n 0x000000006ffffff9 (RELACOUNT)          2405\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/bash",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780293,
+        "nlink": 1,
+        "lstat_bytes": 1446024,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+      }
+    },
+    {
+      "path": "/usr/bin/cat",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x3ac0\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000001640 0x0000000000001640  R      0x1000\n  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000\n                 0x00000000000044b1 0x00000000000044b1  R E    0x1000\n  LOAD           0x0000000000007000 0x0000000000007000 0x0000000000007000\n                 0x0000000000001218 0x0000000000001218  R      0x1000\n  LOAD           0x0000000000008a90 0x0000000000009a90 0x0000000000009a90\n                 0x00000000000005d8 0x0000000000000730  RW     0x1000\n  DYNAMIC        0x0000000000008be8 0x0000000000009be8 0x0000000000009be8\n                 0x00000000000001f0 0x00000000000001f0  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000007de8 0x0000000000007de8 0x0000000000007de8\n                 0x00000000000000c4 0x00000000000000c4  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x0000000000008a90 0x0000000000009a90 0x0000000000009a90\n                 0x0000000000000570 0x0000000000000570  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x8be8 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x64a4\n 0x0000000000000019 (INIT_ARRAY)         0x9a90\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x9a98\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xa38\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              828 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x9dd8\n 0x0000000000000002 (PLTRELSZ)           1320 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1118\n 0x0000000000000007 (RELA)               0xe90\n 0x0000000000000008 (RELASZ)             648 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0xe00\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xd74\n 0x000000006ffffff9 (RELACOUNT)          17\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/cat",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780318,
+        "nlink": 1,
+        "lstat_bytes": 39384,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 39384,
+        "sha256": "0d5c6788b9e87eb2f6672ae7dd1fb1fc9e4d13b930d988f28e4c040ff5b79c19"
+      }
+    },
+    {
+      "path": "/usr/bin/dash",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x4f10\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x00000000000037d0 0x00000000000037d0  R      0x1000\n  LOAD           0x0000000000004000 0x0000000000004000 0x0000000000004000\n                 0x000000000001481d 0x000000000001481d  R E    0x1000\n  LOAD           0x0000000000019000 0x0000000000019000 0x0000000000019000\n                 0x0000000000004600 0x0000000000004600  R      0x1000\n  LOAD           0x000000000001ddd0 0x000000000001edd0 0x000000000001edd0\n                 0x0000000000001450 0x0000000000004100  RW     0x1000\n  DYNAMIC        0x000000000001eb00 0x000000000001fb00 0x000000000001fb00\n                 0x00000000000001f0 0x00000000000001f0  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x000000000001afb4 0x000000000001afb4 0x000000000001afb4\n                 0x000000000000060c 0x000000000000060c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x000000000001ddd0 0x000000000001edd0 0x000000000001edd0\n                 0x0000000000001230 0x0000000000001230  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x1eb00 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x4000\n 0x000000000000000d (FINI)               0x18810\n 0x0000000000000019 (INIT_ARRAY)         0x1edd0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1edd8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xdf8\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              1047 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1fcf0\n 0x0000000000000002 (PLTRELSZ)           2088 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x2fa8\n 0x0000000000000007 (RELA)               0x1388\n 0x0000000000000008 (RELASZ)             7200 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x12e8\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x1210\n 0x000000006ffffff9 (RELACOUNT)          281\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/dash",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780361,
+        "nlink": 1,
+        "lstat_bytes": 129784,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 129784,
+        "sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+      }
+    },
+    {
+      "path": "/usr/bin/date",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x47f0\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x00000000000027f8 0x00000000000027f8  R      0x1000\n  LOAD           0x0000000000003000 0x0000000000003000 0x0000000000003000\n                 0x0000000000010e61 0x0000000000010e61  R E    0x1000\n  LOAD           0x0000000000014000 0x0000000000014000 0x0000000000014000\n                 0x00000000000046a8 0x00000000000046a8  R      0x1000\n  LOAD           0x0000000000018fd0 0x0000000000019fd0 0x0000000000019fd0\n                 0x00000000000010c8 0x0000000000001200  RW     0x1000\n  DYNAMIC        0x0000000000019b50 0x000000000001ab50 0x000000000001ab50\n                 0x00000000000001f0 0x00000000000001f0  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000017d70 0x0000000000017d70 0x0000000000017d70\n                 0x000000000000018c 0x000000000000018c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x0000000000018fd0 0x0000000000019fd0 0x0000000000019fd0\n                 0x0000000000001030 0x0000000000001030  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x19b50 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x3000\n 0x000000000000000d (FINI)               0x13e54\n 0x0000000000000019 (INIT_ARRAY)         0x19fd0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x19fd8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xbe8\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              1019 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1ad40\n 0x0000000000000002 (PLTRELSZ)           1704 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x2150\n 0x0000000000000007 (RELA)               0x1130\n 0x0000000000000008 (RELASZ)             4128 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1090\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xfe4\n 0x000000006ffffff9 (RELACOUNT)          160\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/date",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780362,
+        "nlink": 1,
+        "lstat_bytes": 109064,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 109064,
+        "sha256": "7d870c845fe650dffb1f55f3db9233a1815213de3f4d1db5d0c2af06c2d22752"
+      }
+    },
+    {
+      "path": "/usr/bin/env",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x3be0\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000001958 0x0000000000001958  R      0x1000\n  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000\n                 0x0000000000005371 0x0000000000005371  R E    0x1000\n  LOAD           0x0000000000008000 0x0000000000008000 0x0000000000008000\n                 0x0000000000001be8 0x0000000000001be8  R      0x1000\n  LOAD           0x000000000000a9d0 0x000000000000a9d0 0x000000000000a9d0\n                 0x0000000000000888 0x0000000000000b00  RW     0x1000\n  DYNAMIC        0x000000000000ab80 0x000000000000ab80 0x000000000000ab80\n                 0x00000000000001f0 0x00000000000001f0  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x00000000000095e4 0x00000000000095e4 0x00000000000095e4\n                 0x000000000000010c 0x000000000000010c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x000000000000a9d0 0x000000000000a9d0 0x000000000000a9d0\n                 0x0000000000000630 0x0000000000000630  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0xab80 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x7364\n 0x0000000000000019 (INIT_ARRAY)         0xa9d0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0xa9d8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xb70\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              977 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0xad70\n 0x0000000000000002 (PLTRELSZ)           1560 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1340\n 0x0000000000000007 (RELA)               0x1088\n 0x0000000000000008 (RELASZ)             696 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0xfe8\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xf42\n 0x000000006ffffff9 (RELACOUNT)          17\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/env",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780441,
+        "nlink": 1,
+        "lstat_bytes": 48072,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 48072,
+        "sha256": "886e5fa8be716b03eeda48856e0f04493f2969fc148fb7812594ffac647fa050"
+      }
+    },
+    {
+      "path": "/usr/bin/find",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x8510\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000005908 0x0000000000005908  R      0x1000\n  LOAD           0x0000000000006000 0x0000000000006000 0x0000000000006000\n                 0x000000000001ecc1 0x000000000001ecc1  R E    0x1000\n  LOAD           0x0000000000025000 0x0000000000025000 0x0000000000025000\n                 0x0000000000009478 0x0000000000009478  R      0x1000\n  LOAD           0x000000000002f0f0 0x000000000002f0f0 0x000000000002f0f0\n                 0x0000000000002388 0x0000000000002e10  RW     0x1000\n  DYNAMIC        0x0000000000030910 0x0000000000030910 0x0000000000030910\n                 0x0000000000000200 0x0000000000000200  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x000000000002a6d0 0x000000000002a6d0 0x000000000002a6d0\n                 0x0000000000000a8c 0x0000000000000a8c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x000000000002f0f0 0x000000000002f0f0 0x000000000002f0f0\n                 0x0000000000001f10 0x0000000000001f10  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x30910 contains 28 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libselinux.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x6000\n 0x000000000000000d (FINI)               0x24cb4\n 0x0000000000000019 (INIT_ARRAY)         0x2f0f0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x2f0f8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x12a8\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              1566 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x30b10\n 0x0000000000000002 (PLTRELSZ)           3408 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x4bb8\n 0x0000000000000007 (RELA)               0x1ac8\n 0x0000000000000008 (RELASZ)             12528 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1a08\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x18c6\n 0x000000006ffffff9 (RELACOUNT)          510\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/find",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780492,
+        "nlink": 1,
+        "lstat_bytes": 204264,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 204264,
+        "sha256": "ac1ea1c5391de921aca1572f1bf25d03707beb3887b27c16a5b4948fd553941b"
+      }
+    },
+    {
+      "path": "/usr/bin/git.real",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x20a00\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x000000000001d500 0x000000000001d500  R      0x1000\n  LOAD           0x000000000001e000 0x000000000001e000 0x000000000001e000\n                 0x0000000000303501 0x0000000000303501  R E    0x1000\n  LOAD           0x0000000000322000 0x0000000000322000 0x0000000000322000\n                 0x00000000000a8880 0x00000000000a8880  R      0x1000\n  LOAD           0x00000000003cb430 0x00000000003cb430 0x00000000003cb430\n                 0x0000000000014eb0 0x000000000003b3e8  RW     0x1000\n  DYNAMIC        0x00000000003ce5d0 0x00000000003ce5d0 0x00000000003ce5d0\n                 0x0000000000000210 0x0000000000000210  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000392f30 0x0000000000392f30 0x0000000000392f30\n                 0x0000000000008be4 0x0000000000008be4  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x00000000003cb430 0x00000000003cb430 0x00000000003cb430\n                 0x0000000000003bd0 0x0000000000003bd0  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x3ce5d0 contains 29 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x1e000\n 0x000000000000000d (FINI)               0x3214f4\n 0x0000000000000019 (INIT_ARRAY)         0x3cb430\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x3cb438\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x1c28\n 0x0000000000000006 (SYMTAB)             0x3f8\n 0x000000000000000a (STRSZ)              2962 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x3ce7e0\n 0x0000000000000002 (PLTRELSZ)           5760 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1be80\n 0x0000000000000007 (RELA)               0x2ad0\n 0x0000000000000008 (RELASZ)             103344 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x29c0\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x27ba\n 0x000000006ffffff9 (RELACOUNT)          4291\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/git.real",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780539,
+        "nlink": 1,
+        "lstat_bytes": 4066232,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 4066232,
+        "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201"
+      }
+    },
+    {
+      "path": "/usr/bin/grep",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x73f0\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x00000000000036a0 0x00000000000036a0  R      0x1000\n  LOAD           0x0000000000004000 0x0000000000004000 0x0000000000004000\n                 0x0000000000022331 0x0000000000022331  R E    0x1000\n  LOAD           0x0000000000027000 0x0000000000027000 0x0000000000027000\n                 0x0000000000004db0 0x0000000000004db0  R      0x1000\n  LOAD           0x000000000002bf90 0x000000000002cf90 0x000000000002cf90\n                 0x0000000000001160 0x0000000000011c38  RW     0x1000\n  DYNAMIC        0x000000000002c978 0x000000000002d978 0x000000000002d978\n                 0x0000000000000200 0x0000000000000200  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000029d50 0x0000000000029d50 0x0000000000029d50\n                 0x000000000000056c 0x000000000000056c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x000000000002bf90 0x000000000002cf90 0x000000000002cf90\n                 0x0000000000001070 0x0000000000001070  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x2c978 contains 28 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x4000\n 0x000000000000000d (FINI)               0x26324\n 0x0000000000000019 (INIT_ARRAY)         0x2cf90\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x2cf98\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x1310\n 0x0000000000000006 (SYMTAB)             0x3f8\n 0x000000000000000a (STRSZ)              2028 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x2db78\n 0x0000000000000002 (PLTRELSZ)           3048 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x2ab8\n 0x0000000000000007 (RELA)               0x1cf0\n 0x0000000000000008 (RELASZ)             3528 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1c40\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x1afc\n 0x000000006ffffff9 (RELACOUNT)          122\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/grep",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780570,
+        "nlink": 1,
+        "lstat_bytes": 186824,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 186824,
+        "sha256": "20a35a4c18f2fe9e6305c1cbf866b9c0fcc3f957132ae66028c99ec353bb0a80"
+      }
+    },
+    {
+      "path": "/usr/bin/head",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x3bd0\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000001640 0x0000000000001640  R      0x1000\n  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000\n                 0x0000000000005781 0x0000000000005781  R E    0x1000\n  LOAD           0x0000000000008000 0x0000000000008000 0x0000000000008000\n                 0x0000000000001660 0x0000000000001660  R      0x1000\n  LOAD           0x0000000000009a70 0x000000000000aa70 0x000000000000aa70\n                 0x0000000000000628 0x0000000000000760  RW     0x1000\n  DYNAMIC        0x0000000000009be0 0x000000000000abe0 0x000000000000abe0\n                 0x00000000000001f0 0x00000000000001f0  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x00000000000090e0 0x00000000000090e0 0x00000000000090e0\n                 0x00000000000000f4 0x00000000000000f4  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x0000000000009a70 0x000000000000aa70 0x000000000000aa70\n                 0x0000000000000590 0x0000000000000590  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x9be0 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x7774\n 0x0000000000000019 (INIT_ARRAY)         0xaa70\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0xaa78\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xa38\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              846 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0xadd0\n 0x0000000000000002 (PLTRELSZ)           1296 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1130\n 0x0000000000000007 (RELA)               0xec0\n 0x0000000000000008 (RELASZ)             624 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0xe10\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xd86\n 0x000000006ffffff9 (RELACOUNT)          15\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/head",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780583,
+        "nlink": 1,
+        "lstat_bytes": 43528,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 43528,
+        "sha256": "2f990e7472d0c4dc6826c4afd827c61288d8a7f5e12debe8b116a99eeab7b83e"
+      }
+    },
+    {
+      "path": "/usr/bin/logger",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x4990\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000001fd8 0x0000000000001fd8  R      0x1000\n  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000\n                 0x0000000000004111 0x0000000000004111  R E    0x1000\n  LOAD           0x0000000000007000 0x0000000000007000 0x0000000000007000\n                 0x0000000000001518 0x0000000000001518  R      0x1000\n  LOAD           0x00000000000087b0 0x00000000000097b0 0x00000000000097b0\n                 0x0000000000000ac0 0x0000000000000b90  RW     0x1000\n  DYNAMIC        0x0000000000008b40 0x0000000000009b40 0x0000000000009b40\n                 0x0000000000000200 0x0000000000000200  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000007f78 0x0000000000007f78 0x0000000000007f78\n                 0x0000000000000104 0x0000000000000104  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x00000000000087b0 0x00000000000097b0 0x00000000000097b0\n                 0x0000000000000850 0x0000000000000850  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x8b40 contains 28 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libsystemd.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0x6104\n 0x0000000000000019 (INIT_ARRAY)         0x97b0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x97b8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xbe8\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              983 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x9d40\n 0x0000000000000002 (PLTRELSZ)           1752 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1900\n 0x0000000000000007 (RELA)               0x1120\n 0x0000000000000008 (RELASZ)             2016 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1070\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0xfc0\n 0x000000006ffffff9 (RELACOUNT)          73\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/logger",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780654,
+        "nlink": 1,
+        "lstat_bytes": 39904,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 39904,
+        "sha256": "df703fd10b4a207f145c709970c28bb39c992b67ff1eae2be470ed02784edabf"
+      }
+    },
+    {
+      "path": "/usr/bin/mkdir",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x4830\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000002038 0x0000000000002038  R      0x1000\n  LOAD           0x0000000000003000 0x0000000000003000 0x0000000000003000\n                 0x000000000000bfd1 0x000000000000bfd1  R E    0x1000\n  LOAD           0x000000000000f000 0x000000000000f000 0x000000000000f000\n                 0x00000000000022c0 0x00000000000022c0  R      0x1000\n  LOAD           0x0000000000011990 0x0000000000012990 0x0000000000012990\n                 0x0000000000000708 0x0000000000000840  RW     0x1000\n  DYNAMIC        0x0000000000011a80 0x0000000000012a80 0x0000000000012a80\n                 0x0000000000000200 0x0000000000000200  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x00000000000103b0 0x00000000000103b0 0x00000000000103b0\n                 0x000000000000029c 0x000000000000029c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x0000000000011990 0x0000000000012990 0x0000000000012990\n                 0x0000000000000670 0x0000000000000670  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x11a80 contains 28 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libselinux.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x3000\n 0x000000000000000d (FINI)               0xefc4\n 0x0000000000000019 (INIT_ARRAY)         0x12990\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x12998\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xe40\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              1298 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x12c80\n 0x0000000000000002 (PLTRELSZ)           2304 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1738\n 0x0000000000000007 (RELA)               0x1510\n 0x0000000000000008 (RELASZ)             552 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1430\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x1352\n 0x000000006ffffff9 (RELACOUNT)          11\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/mkdir",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780698,
+        "nlink": 1,
+        "lstat_bytes": 76296,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 76296,
+        "sha256": "430c3f949d7d328cd835722f5bbddeac0956fbdfbbb6a197e0abb1def3ed27e2"
+      }
+    },
+    {
+      "path": "/usr/bin/mv",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x4d70\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000002e30 0x0000000000002e30  R      0x1000\n  LOAD           0x0000000000003000 0x0000000000003000 0x0000000000003000\n                 0x0000000000017671 0x0000000000017671  R E    0x1000\n  LOAD           0x000000000001b000 0x000000000001b000 0x000000000001b000\n                 0x00000000000046c8 0x00000000000046c8  R      0x1000\n  LOAD           0x0000000000020650 0x0000000000020650 0x0000000000020650\n                 0x0000000000000a58 0x0000000000001068  RW     0x1000\n  DYNAMIC        0x00000000000208e0 0x00000000000208e0 0x00000000000208e0\n                 0x0000000000000220 0x0000000000000220  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x000000000001dbcc 0x000000000001dbcc 0x000000000001dbcc\n                 0x000000000000049c 0x000000000000049c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x0000000000020650 0x0000000000020650 0x0000000000020650\n                 0x00000000000009b0 0x00000000000009b0  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x208e0 contains 30 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libselinux.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libacl.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libattr.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x3000\n 0x000000000000000d (FINI)               0x1a664\n 0x0000000000000019 (INIT_ARRAY)         0x20650\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x20658\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x12a8\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              1898 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x20b00\n 0x0000000000000002 (PLTRELSZ)           3408 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x20e0\n 0x0000000000000007 (RELA)               0x1cc0\n 0x0000000000000008 (RELASZ)             1056 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1b50\n 0x000000006fffffff (VERNEEDNUM)         4\n 0x000000006ffffff0 (VERSYM)             0x1a12\n 0x000000006ffffff9 (RELACOUNT)          31\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/mv",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780707,
+        "nlink": 1,
+        "lstat_bytes": 137752,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 137752,
+        "sha256": "c5ef5f09e99844e7c49049d78ed26e23ff0e8b65a04da9ac2d62164882b9945e"
+      }
+    },
+    {
+      "path": "/usr/bin/rm",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x3b30\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000001980 0x0000000000001980  R      0x1000\n  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000\n                 0x0000000000008a61 0x0000000000008a61  R E    0x1000\n  LOAD           0x000000000000b000 0x000000000000b000 0x000000000000b000\n                 0x0000000000002728 0x0000000000002728  R      0x1000\n  LOAD           0x000000000000d9b0 0x000000000000e9b0 0x000000000000e9b0\n                 0x00000000000006e8 0x0000000000000888  RW     0x1000\n  DYNAMIC        0x000000000000db78 0x000000000000eb78 0x000000000000eb78\n                 0x00000000000001f0 0x00000000000001f0  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x000000000000c920 0x000000000000c920 0x000000000000c920\n                 0x0000000000000274 0x0000000000000274  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x000000000000d9b0 0x000000000000e9b0 0x000000000000e9b0\n                 0x0000000000000650 0x0000000000000650  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0xdb78 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x2000\n 0x000000000000000d (FINI)               0xaa54\n 0x0000000000000019 (INIT_ARRAY)         0xe9b0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0xe9b8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0xb70\n 0x0000000000000006 (SYMTAB)             0x3d8\n 0x000000000000000a (STRSZ)              905 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0xed68\n 0x0000000000000002 (PLTRELSZ)           1560 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1368\n 0x0000000000000007 (RELA)               0x1020\n 0x0000000000000008 (RELASZ)             840 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0xfa0\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0xefa\n 0x000000006ffffff9 (RELACOUNT)          22\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/rm",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780856,
+        "nlink": 1,
+        "lstat_bytes": 59912,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 59912,
+        "sha256": "78721a1709e77e74163f73067cef7049496463325adb300f4b7fd6155fca1c62"
+      }
+    },
+    {
+      "path": "/usr/bin/sed",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x4a90\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000002a98 0x0000000000002a98  R      0x1000\n  LOAD           0x0000000000003000 0x0000000000003000 0x0000000000003000\n                 0x0000000000012ea1 0x0000000000012ea1  R E    0x1000\n  LOAD           0x0000000000016000 0x0000000000016000 0x0000000000016000\n                 0x0000000000003fb8 0x0000000000003fb8  R      0x1000\n  LOAD           0x000000000001a670 0x000000000001a670 0x000000000001a670\n                 0x0000000000000b00 0x0000000000001450  RW     0x1000\n  DYNAMIC        0x000000000001aa18 0x000000000001aa18 0x000000000001aa18\n                 0x0000000000000210 0x0000000000000210  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x00000000000187ec 0x00000000000187ec 0x00000000000187ec\n                 0x00000000000003d4 0x00000000000003d4  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x000000000001a670 0x000000000001a670 0x000000000001a670\n                 0x0000000000000990 0x0000000000000990  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x1aa18 contains 29 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libacl.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libselinux.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x3000\n 0x000000000000000d (FINI)               0x15e94\n 0x0000000000000019 (INIT_ARRAY)         0x1a670\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1a678\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x1148\n 0x0000000000000006 (SYMTAB)             0x3f8\n 0x000000000000000a (STRSZ)              1704 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1ac28\n 0x0000000000000002 (PLTRELSZ)           2568 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x2090\n 0x0000000000000007 (RELA)               0x1a00\n 0x0000000000000008 (RELASZ)             1680 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x1910\n 0x000000006fffffff (VERNEEDNUM)         3\n 0x000000006ffffff0 (VERSYM)             0x17f0\n 0x000000006ffffff9 (RELACOUNT)          45\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/bin/sed",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854780877,
+        "nlink": 1,
+        "lstat_bytes": 113224,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 113224,
+        "sha256": "23f70dd6496d75419823039e1cebf95a2fd0508c6dfec72ac2352f7e08391dd5"
+      }
+    },
+    {
+      "path": "/usr/lib/git-core/git-remote-http",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0xa090\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000007338 0x0000000000007338  R      0x1000\n  LOAD           0x0000000000008000 0x0000000000008000 0x0000000000008000\n                 0x000000000008fca1 0x000000000008fca1  R E    0x1000\n  LOAD           0x0000000000098000 0x0000000000098000 0x0000000000098000\n                 0x0000000000020188 0x0000000000020188  R      0x1000\n  LOAD           0x00000000000b8970 0x00000000000b9970 0x00000000000b9970\n                 0x0000000000003a58 0x0000000000015460  RW     0x1000\n  DYNAMIC        0x00000000000b96e0 0x00000000000ba6e0 0x00000000000ba6e0\n                 0x0000000000000220 0x0000000000000220  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x00000000000aafc8 0x00000000000aafc8 0x00000000000aafc8\n                 0x00000000000021cc 0x00000000000021cc  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x00000000000b8970 0x00000000000b9970 0x00000000000b9970\n                 0x0000000000001690 0x0000000000001690  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0xb96e0 contains 30 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libcurl-gnutls.so.4]\n 0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x8000\n 0x000000000000000d (FINI)               0x97c94\n 0x0000000000000019 (INIT_ARRAY)         0xb9970\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0xb9978\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x18c0\n 0x0000000000000006 (SYMTAB)             0x3f0\n 0x000000000000000a (STRSZ)              2522 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0xba900\n 0x0000000000000002 (PLTRELSZ)           4944 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x5fe8\n 0x0000000000000007 (RELA)               0x2568\n 0x0000000000000008 (RELASZ)             14976 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x2458\n 0x000000006fffffff (VERNEEDNUM)         3\n 0x000000006ffffff0 (VERSYM)             0x229a\n 0x000000006ffffff9 (RELACOUNT)          611\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/lib/git-core/git-remote-http",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854788844,
+        "nlink": 1,
+        "lstat_bytes": 773280,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 773280,
+        "sha256": "71cdcfbb6f04a67b021304ce5cf234dcea7abbce09daf9972fd8d6c58f51f642"
+      }
+    },
+    {
+      "path": "/usr/lib/git-core/git.real",
+      "exit": 0,
+      "readelf_output": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x20a00\nThere are 13 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x00000000000002d8 0x00000000000002d8  R      0x8\n  INTERP         0x0000000000000318 0x0000000000000318 0x0000000000000318\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x000000000001d500 0x000000000001d500  R      0x1000\n  LOAD           0x000000000001e000 0x000000000001e000 0x000000000001e000\n                 0x0000000000303501 0x0000000000303501  R E    0x1000\n  LOAD           0x0000000000322000 0x0000000000322000 0x0000000000322000\n                 0x00000000000a8880 0x00000000000a8880  R      0x1000\n  LOAD           0x00000000003cb430 0x00000000003cb430 0x00000000003cb430\n                 0x0000000000014eb0 0x000000000003b3e8  RW     0x1000\n  DYNAMIC        0x00000000003ce5d0 0x00000000003ce5d0 0x00000000003ce5d0\n                 0x0000000000000210 0x0000000000000210  RW     0x8\n  NOTE           0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  NOTE           0x0000000000000368 0x0000000000000368 0x0000000000000368\n                 0x0000000000000044 0x0000000000000044  R      0x4\n  GNU_PROPERTY   0x0000000000000338 0x0000000000000338 0x0000000000000338\n                 0x0000000000000030 0x0000000000000030  R      0x8\n  GNU_EH_FRAME   0x0000000000392f30 0x0000000000392f30 0x0000000000392f30\n                 0x0000000000008be4 0x0000000000008be4  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x00000000003cb430 0x00000000003cb430 0x00000000003cb430\n                 0x0000000000003bd0 0x0000000000003bd0  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .plt.sec .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .note.gnu.property \n   10     .eh_frame_hdr \n   11     \n   12     .init_array .fini_array .data.rel.ro .dynamic .got \n\nDynamic section at offset 0x3ce5d0 contains 29 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x1e000\n 0x000000000000000d (FINI)               0x3214f4\n 0x0000000000000019 (INIT_ARRAY)         0x3cb430\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x3cb438\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x3b0\n 0x0000000000000005 (STRTAB)             0x1c28\n 0x0000000000000006 (SYMTAB)             0x3f8\n 0x000000000000000a (STRSZ)              2962 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x3ce7e0\n 0x0000000000000002 (PLTRELSZ)           5760 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x1be80\n 0x0000000000000007 (RELA)               0x2ad0\n 0x0000000000000008 (RELASZ)             103344 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x000000006ffffffe (VERNEED)            0x29c0\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x27ba\n 0x000000006ffffff9 (RELACOUNT)          4291\n 0x0000000000000000 (NULL)               0x0\n",
+      "pin": {
+        "path": "/usr/lib/git-core/git.real",
+        "type": "file",
+        "mode": "0o755",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854788730,
+        "nlink": 1,
+        "lstat_bytes": 4066232,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 4066232,
+        "sha256": "eb54b535467e0975c1284d4c4d08eea779aeb248a5d34b02e2ee171382e22201"
+      }
+    }
+  ],
+  "actual_exec_or_loader_trace": "NOT_RUN",
+  "wrapper_static_entry": "#!/bin/bash -p; REAL=/usr/lib/git-core/git.real; run resets PATH to original and execs REAL; dashed helpers re-enter wrapper",
+  "runtime_form": {
+    "uname": {
+      "system": "Linux",
+      "node": "htch-runtime",
+      "release": "7.0.0-44-generic",
+      "version": "#1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026",
+      "machine": "x86_64",
+      "processor": "x86_64"
+    },
+    "os_release": {
+      "path": "/etc/os-release",
+      "type": "symlink",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "device": 42,
+      "inode": 9223372036854776520,
+      "nlink": 1,
+      "lstat_bytes": 21,
+      "mtime_ns": 0,
+      "link_text": "../usr/lib/os-release",
+      "link_text_sha256": "d9a42455139e2bd87a1946abb3b066fb51863cfb3ddff03244e203a5a22020a8",
+      "resolved": "/usr/lib/os-release",
+      "acl_xattrs": {},
+      "bytes": 446,
+      "sha256": "6829686a963c9b963e254485a14ff5dc06af63ae26c30d9c06267bbc7789680d",
+      "content_utf8": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\nIMAGE_ID=\"hatch-image\"\nIMAGE_VERSION=\"0.1.46\"\n"
+    },
+    "uid": 0,
+    "euid": 0,
+    "gid": 0,
+    "groups": [],
+    "cwd": "/home/hatch/workspace/projects/LevNote",
+    "path_git_resolution": "/usr/bin/git",
+    "path_resolution": [
+      {
+        "path": "/home/hatch/.codex-dist/codex-path",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/home/hatch/.codex/tmp/arg0-linux/codex-arg0N3vjQA",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/home/hatch/.codex-dist/codex-path",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/home/hatch/.codex-dist/bin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/opt/hatch/bin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/opt/hatch-image/bin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/usr/local/sbin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/usr/local/bin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/usr/sbin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/usr/bin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/sbin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/bin",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/opt/muse/skills/documents/scripts",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/opt/muse/skills/generate_podcast/scripts",
+        "exists": true,
+        "is_directory": true
+      },
+      {
+        "path": "/opt/muse/skills/style-tryon/scripts",
+        "exists": true,
+        "is_directory": true
+      }
+    ],
+    "loader_config": [
+      {
+        "path": "/etc/ld.so.cache",
+        "type": "file",
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 621,
+        "nlink": 1,
+        "lstat_bytes": 41620,
+        "mtime_ns": 1795928882311458379,
+        "acl_xattrs": {},
+        "bytes": 41620,
+        "sha256": "17326e31f4d44d140df5b19601e266067bf250b8ca423c687f090be4bd3e08a9"
+      },
+      {
+        "path": "/etc/ld.so.conf",
+        "type": "file",
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854776445,
+        "nlink": 1,
+        "lstat_bytes": 34,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 34,
+        "sha256": "d4b198c463418b493208485def26a6f4c57279467b9dfa491b70433cedb602e8",
+        "content_utf8": "include /etc/ld.so.conf.d/*.conf\n\n"
+      },
+      {
+        "path": "/etc/ld.so.conf.d/libc.conf",
+        "type": "file",
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854776447,
+        "nlink": 1,
+        "lstat_bytes": 44,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 44,
+        "sha256": "90d4c7e43e7661cd116010eb9f50ad5817e43162df344bd1ad10898851b15d41",
+        "content_utf8": "# libc default configuration\n/usr/local/lib\n"
+      },
+      {
+        "path": "/etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+        "type": "file",
+        "mode": "0o644",
+        "uid": 0,
+        "gid": 0,
+        "device": 42,
+        "inode": 9223372036854776448,
+        "nlink": 1,
+        "lstat_bytes": 100,
+        "mtime_ns": 0,
+        "acl_xattrs": {},
+        "bytes": 100,
+        "sha256": "f03e4740e6922b4f4a1181cd696b52f62f9f10d003740a8940f7121795c59c98",
+        "content_utf8": "# Multiarch support\n/usr/local/lib/x86_64-linux-gnu\n/lib/x86_64-linux-gnu\n/usr/lib/x86_64-linux-gnu\n"
+      }
+    ],
+    "container_markers": {
+      "dockerenv": false,
+      "containerenv": false
+    },
+    "namespace_links": {
+      "net": "net:[4026532935]",
+      "uts": "uts:[4026532496]",
+      "ipc": "ipc:[4026532881]",
+      "pid": "pid:[4026532934]",
+      "pid_for_children": "pid:[4026532934]",
+      "user": "user:[4026532753]",
+      "mnt": "mnt:[4026532872]",
+      "cgroup": "cgroup:[4026532879]",
+      "time": "time:[4026531834]",
+      "time_for_children": "time:[4026531834]"
+    },
+    "maps_collector_only": {
+      "path": "/proc/self/maps",
+      "type": "file",
+      "mode": "0o444",
+      "uid": 0,
+      "gid": 0,
+      "device": 92,
+      "inode": 817648,
+      "nlink": 1,
+      "lstat_bytes": 0,
+      "mtime_ns": 1795932070080533053,
+      "acl_xattrs": {},
+      "bytes": 9045,
+      "sha256": "f7f6859b3b02073ac162a5a10bbf1c73e8f082efeb496ecaf07638b8530837f3",
+      "content_utf8": "00400000-00420000 r--p 00000000 00:2a 9223372036854780838                /usr/bin/python3.12\n00420000-00703000 r-xp 00020000 00:2a 9223372036854780838                /usr/bin/python3.12\n00703000-00a28000 r--p 00303000 00:2a 9223372036854780838                /usr/bin/python3.12\n00a28000-00a29000 r--p 00627000 00:2a 9223372036854780838                /usr/bin/python3.12\n00a29000-00ba7000 rw-p 00628000 00:2a 9223372036854780838                /usr/bin/python3.12\n00ba7000-00bab000 rw-p 00000000 00:00 0 \n212cf000-220be000 rw-p 00000000 00:00 0                                  [heap]\n7f240b3fa000-7f240befa000 rw-p 00000000 00:00 0 \n7f240befa000-7f240befd000 r--p 00000000 00:2a 9223372036854837852        /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5\n7f240befd000-7f240bf1f000 r-xp 00003000 00:2a 9223372036854837852        /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5\n7f240bf1f000-7f240bf2a000 r--p 00025000 00:2a 9223372036854837852        /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5\n7f240bf2a000-7f240bf2b000 r--p 00030000 00:2a 9223372036854837852        /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5\n7f240bf2b000-7f240bf2c000 rw-p 00031000 00:2a 9223372036854837852        /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5\n7f240bf2c000-7f240bf2f000 r--p 00000000 00:2a 9223372036854835337        /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so\n7f240bf2f000-7f240bf34000 r-xp 00003000 00:2a 9223372036854835337        /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so\n7f240bf34000-7f240bf37000 r--p 00008000 00:2a 9223372036854835337        /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so\n7f240bf37000-7f240bf38000 r--p 0000a000 00:2a 9223372036854835337        /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so\n7f240bf38000-7f240bf39000 rw-p 0000b000 00:2a 9223372036854835337        /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so\n7f240bf39000-7f240bf3b000 r--p 00000000 00:2a 9223372036854837439        /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4\n7f240bf3b000-7f240bf49000 r-xp 00002000 00:2a 9223372036854837439        /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4\n7f240bf49000-7f240bf4b000 r--p 00010000 00:2a 9223372036854837439        /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4\n7f240bf4b000-7f240bf4c000 r--p 00011000 00:2a 9223372036854837439        /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4\n7f240bf4c000-7f240bf4d000 rw-p 00012000 00:2a 9223372036854837439        /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4\n7f240bf58000-7f240c08b000 rw-p 00000000 00:00 0 \n7f240c08b000-7f240c13e000 r--p 00000000 00:2a 9223372036854837498        /usr/lib/x86_64-linux-gnu/libcrypto.so.3\n7f240c13e000-7f240c472000 r-xp 000b3000 00:2a 9223372036854837498        /usr/lib/x86_64-linux-gnu/libcrypto.so.3\n7f240c472000-7f240c53d000 r--p 003e7000 00:2a 9223372036854837498        /usr/lib/x86_64-linux-gnu/libcrypto.so.3\n7f240c53d000-7f240c599000 r--p 004b1000 00:2a 9223372036854837498        /usr/lib/x86_64-linux-gnu/libcrypto.so.3\n7f240c599000-7f240c59c000 rw-p 0050d000 00:2a 9223372036854837498        /usr/lib/x86_64-linux-gnu/libcrypto.so.3\n7f240c59c000-7f240c59f000 rw-p 00000000 00:00 0 \n7f240c5a1000-7f240c5a3000 r--p 00000000 00:2a 9223372036854835319        /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so\n7f240c5a3000-7f240c5a6000 r-xp 00002000 00:2a 9223372036854835319        /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so\n7f240c5a6000-7f240c5a8000 r--p 00005000 00:2a 9223372036854835319        /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so\n7f240c5a8000-7f240c5a9000 r--p 00006000 00:2a 9223372036854835319        /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so\n7f240c5a9000-7f240c5aa000 rw-p 00007000 00:2a 9223372036854835319        /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so\n7f240c5aa000-7f240c5ae000 r--p 00000000 00:2a 9223372036854835334        /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so\n7f240c5ae000-7f240c5b4000 r-xp 00004000 00:2a 9223372036854835334        /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so\n7f240c5b4000-7f240c5b8000 r--p 0000a000 00:2a 9223372036854835334        /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so\n7f240c5b8000-7f240c5b9000 r--p 0000d000 00:2a 9223372036854835334        /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so\n7f240c5b9000-7f240c5bb000 rw-p 0000e000 00:2a 9223372036854835334        /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so\n7f240c5bb000-7f240c5bd000 r--p 00000000 00:2a 9223372036854835335        /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so\n7f240c5bd000-7f240c5c4000 r-xp 00002000 00:2a 9223372036854835335        /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so\n7f240c5c4000-7f240c5c6000 r--p 00009000 00:2a 9223372036854835335        /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so\n7f240c5c6000-7f240c5c7000 r--p 0000a000 00:2a 9223372036854835335        /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so\n7f240c5c7000-7f240c5c8000 rw-p 0000b000 00:2a 9223372036854835335        /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so\n7f240c5c8000-7f240c92a000 rw-p 00000000 00:00 0 \n7f240c92a000-7f240c983000 r--p 00000000 00:2a 9223372036854791442        /usr/lib/locale/C.utf8/LC_CTYPE\n7f240c983000-7f240c985000 rw-p 00000000 00:00 0 \n7f240c985000-7f240c9ad000 r--p 00000000 00:2a 9223372036854837442        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f240c9ad000-7f240cb36000 r-xp 00028000 00:2a 9223372036854837442        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f240cb36000-7f240cb85000 r--p 001b1000 00:2a 9223372036854837442        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f240cb85000-7f240cb89000 r--p 001ff000 00:2a 9223372036854837442        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f240cb89000-7f240cb8b000 rw-p 00203000 00:2a 9223372036854837442        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f240cb8b000-7f240cb98000 rw-p 00000000 00:00 0 \n7f240cb98000-7f240cb9c000 r--p 00000000 00:2a 9223372036854837571        /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1\n7f240cb9c000-7f240cbbb000 r-xp 00004000 00:2a 9223372036854837571        /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1\n7f240cbbb000-7f240cbc3000 r--p 00023000 00:2a 9223372036854837571        /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1\n7f240cbc3000-7f240cbc5000 r--p 0002b000 00:2a 9223372036854837571        /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1\n7f240cbc5000-7f240cbc6000 rw-p 0002d000 00:2a 9223372036854837571        /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1\n7f240cbc6000-7f240cbc8000 r--p 00000000 00:2a 9223372036854838328        /usr/lib/x86_64-linux-gnu/libz.so.1.3\n7f240cbc8000-7f240cbda000 r-xp 00002000 00:2a 9223372036854838328        /usr/lib/x86_64-linux-gnu/libz.so.1.3\n7f240cbda000-7f240cbe0000 r--p 00014000 00:2a 9223372036854838328        /usr/lib/x86_64-linux-gnu/libz.so.1.3\n7f240cbe0000-7f240cbe1000 r--p 0001a000 00:2a 9223372036854838328        /usr/lib/x86_64-linux-gnu/libz.so.1.3\n7f240cbe1000-7f240cbe2000 rw-p 0001b000 00:2a 9223372036854838328        /usr/lib/x86_64-linux-gnu/libz.so.1.3\n7f240cbe2000-7f240cbf2000 r--p 00000000 00:2a 9223372036854837858        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f240cbf2000-7f240cc71000 r-xp 00010000 00:2a 9223372036854837858        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f240cc71000-7f240ccc9000 r--p 0008f000 00:2a 9223372036854837858        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f240ccc9000-7f240ccca000 r--p 000e7000 00:2a 9223372036854837858        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f240ccca000-7f240cccb000 rw-p 000e8000 00:2a 9223372036854837858        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f240cccb000-7f240cccf000 rw-p 00000000 00:00 0 \n7f240cccf000-7f240ccd6000 r--s 00000000 00:2a 9223372036854836914        /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache\n7f240ccd6000-7f240ccd8000 rw-p 00000000 00:00 0 \n7f240ccd8000-7f240ccdc000 r--p 00000000 00:00 0                          [vvar]\n7f240ccdc000-7f240ccde000 r--p 00000000 00:00 0                          [vvar_vclock]\n7f240ccde000-7f240cce0000 r-xp 00000000 00:00 0                          [vdso]\n7f240cce0000-7f240cce1000 r--p 00000000 00:2a 9223372036854837025        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f240cce1000-7f240cd0c000 r-xp 00001000 00:2a 9223372036854837025        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f240cd0c000-7f240cd16000 r--p 0002c000 00:2a 9223372036854837025        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f240cd16000-7f240cd18000 r--p 00036000 00:2a 9223372036854837025        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f240cd18000-7f240cd1a000 rw-p 00038000 00:2a 9223372036854837025        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7ffe85fdc000-7ffe85fff000 rw-p 00000000 00:00 0                          [stack]\nffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]\n"
+    }
+  },
+  "limits": [
+    "Runtime candidates and package databases are unauthenticated local evidence.",
+    "No statement that Python collector mappings equal future Git mappings.",
+    "Shell tools, TLS/DNS/proxy modules and dynamic loads may extend the static list; closure NOT_DETERMINED."
+  ]
+}

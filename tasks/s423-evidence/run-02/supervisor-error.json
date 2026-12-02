@@ -1,0 +1,6 @@
+{
+  "time_utc": "2026-11-29T12:53:27.881915+00:00",
+  "error": "Stop('X134 Freeze-05 preflight gate failed')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/run-02/s424-supervisor.py\", line 337, in main\n    try:first,base=s.execute()\n                   ^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/run-02/s424-supervisor.py\", line 293, in execute\n    contract=self.contract()\n             ^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/run-02/s424-supervisor.py\", line 120, in contract\n    if hashlib.sha256(self.x).hexdigest()!=XH or 'PREFLIGHT_PASS' not in self.x.decode() or G not in self.x.decode():raise Stop('X134 Freeze-05 preflight gate failed')\n                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStop: X134 Freeze-05 preflight gate failed\n",
+  "stop_reason": "Stop('X134 Freeze-05 preflight gate failed')"
+}

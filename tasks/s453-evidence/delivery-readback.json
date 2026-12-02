@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-30T12:51:15.218310+00:00",
+  "archive_byte_checks": true,
+  "raw_counts_equal_original_auditor_ledger": true,
+  "final_input_guard_match": true,
+  "slot_release": {
+    "released_at": "2026-11-30T12:50:56.336625+00:00",
+    "post_release_contender": {
+      "acquired": true,
+      "device": 88,
+      "inode": 1843,
+      "exit_code": 0
+    },
+    "lock_released": true,
+    "same_lock_path": "/tmp/levnote-native-go.slot.lock"
+  },
+  "launcher_exit": 1,
+  "stage_status": "AUDIT_FAILED",
+  "independent_review": "X148 / X148q PENDING",
+  "source_edits_by_executor": 0,
+  "reruns": 0,
+  "vet": "NOT_RUN",
+  "build": "NOT_RUN"
+}

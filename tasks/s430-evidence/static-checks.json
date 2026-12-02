@@ -1,0 +1,272 @@
+{
+  "kind": "NON_GO_STATIC_ONLY",
+  "go_executed": false,
+  "gofmt_executed": false,
+  "registered": false,
+  "actual_terminal": "NOT_RUN",
+  "checks": [
+    {
+      "name": "protected-after-image:native/app/assets.go",
+      "ok": true,
+      "detail": {
+        "path": "native/app/assets.go",
+        "bytes": 56152,
+        "sha256": "dda619351ab73c832e38db978004d3e319677a7a98b89fde6a9bcfc0a8a0648c"
+      }
+    },
+    {
+      "name": "protected-after-image:native/app/reference.go",
+      "ok": true,
+      "detail": {
+        "path": "native/app/reference.go",
+        "bytes": 11656,
+        "sha256": "369c3cbf8fbeeb66b260ab07e83705908f367e853fd3310622e20662a345c519"
+      }
+    },
+    {
+      "name": "protected-after-image:native/app/markdown_image_reference_app_test.go",
+      "ok": true,
+      "detail": {
+        "path": "native/app/markdown_image_reference_app_test.go",
+        "bytes": 106256,
+        "sha256": "bd3094c0cbd0307413590aa46c48f89adb08e01210054c7dc90dccab59e7655e"
+      }
+    },
+    {
+      "name": "protected-after-image:native/modules/markdownview/source_mutation_readiness.go",
+      "ok": true,
+      "detail": {
+        "path": "native/modules/markdownview/source_mutation_readiness.go",
+        "bytes": 596,
+        "sha256": "e58126e75211e9f78dbaff14c25cd6ae26009a8641fd825125014e164d61e586"
+      }
+    },
+    {
+      "name": "protected-after-image:native/modules/markdownview/image_reference_controlled.go",
+      "ok": true,
+      "detail": {
+        "path": "native/modules/markdownview/image_reference_controlled.go",
+        "bytes": 444,
+        "sha256": "42fa855cc7a7737d38ed01d73f41aaa58c366fca16fa55065fff7ad7ff3fbaa5"
+      }
+    },
+    {
+      "name": "protected-after-image:native/ui/editor/contract.go",
+      "ok": true,
+      "detail": {
+        "path": "native/ui/editor/contract.go",
+        "bytes": 13981,
+        "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914"
+      }
+    },
+    {
+      "name": "protected-after-image:native/formats/markdown/image.go",
+      "ok": true,
+      "detail": {
+        "path": "native/formats/markdown/image.go",
+        "bytes": 31147,
+        "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c"
+      }
+    },
+    {
+      "name": "protected-after-image:native/formats/markdown/image_test.go",
+      "ok": true,
+      "detail": {
+        "path": "native/formats/markdown/image_test.go",
+        "bytes": 34735,
+        "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83"
+      }
+    },
+    {
+      "name": "protected-after-image:native/modules/markdownview/image_reference.go",
+      "ok": true,
+      "detail": {
+        "path": "native/modules/markdownview/image_reference.go",
+        "bytes": 6112,
+        "sha256": "9f44f9169865a3ee8ca949d166444d7ea27c09120ad53229407fef5b1d585a33"
+      }
+    },
+    {
+      "name": "protected-after-image:native/modules/markdownview/image_reference_test.go",
+      "ok": true,
+      "detail": {
+        "path": "native/modules/markdownview/image_reference_test.go",
+        "bytes": 42132,
+        "sha256": "5ff2cdcde65af95c8efdfa0da01a7846ef1f8f446bc739cae4279aff239a0f8b"
+      }
+    },
+    {
+      "name": "planned-before-image:native/formats/markdown/export.go",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "UTF8-LF-no-BOM:native/formats/markdown/export.go",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "balanced-lexical-delimiters:native/formats/markdown/export.go",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "original-function-preservation:native/formats/markdown/export.go",
+      "ok": true,
+      "detail": [
+        "(out *htmlSink)WriteString",
+        "(out *htmlSink)escaped",
+        "htmlEscapeEntity",
+        "exportWarning",
+        "safeURL",
+        "validateInlineRanges",
+        "ExportHTML",
+        "ExportHTMLChecked",
+        "ExportHTMLBytes",
+        "listTag",
+        "openHTMLList",
+        "closeHTMLListFrame",
+        "renderPre",
+        "validExportTable",
+        "writeTableCell",
+        "clampHeading"
+      ]
+    },
+    {
+      "name": "planned-before-image:native/formats/markdown/export_bytes_test.go",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "UTF8-LF-no-BOM:native/formats/markdown/export_bytes_test.go",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "balanced-lexical-delimiters:native/formats/markdown/export_bytes_test.go",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "original-function-preservation:native/formats/markdown/export_bytes_test.go",
+      "ok": true,
+      "detail": [
+        "requireExactExport",
+        "TestExportBytesExactSupportedBlocksAndEscapes",
+        "TestExportBytesSafeURLsAndWarningOrder",
+        "TestExportBytesBudgetOwnershipAndPartialPrecedence",
+        "TestExportSinkRefusesWithoutResultGrowthAndStops"
+      ]
+    },
+    {
+      "name": "exact-seven-reserved-identities-in-order",
+      "ok": true,
+      "detail": [
+        "TestA9ExportResourceOptInPreservesLegacyLiteralBytes",
+        "TestA9ExportTwoPassUsesOneImmutableSnapshot",
+        "TestA9ExportRejectsStaleAndMismatchedResourceIdentity",
+        "TestA9ExportResourceOutputAndWarningBudgetBoundaries",
+        "TestA9ExportStrictRefusesResourceAndMermaidFailures",
+        "TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning",
+        "TestA9MermaidContractCancellationRejectsLateArtifact"
+      ]
+    },
+    {
+      "name": "no-new-nested-identities",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unregistered-not-run-plan-unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no-duplicate-package-test-names",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "independent-F-EXPORT-literal:a9HTMLSource",
+      "ok": true,
+      "detail": {
+        "bytes": 20
+      }
+    },
+    {
+      "name": "independent-F-EXPORT-literal:a9HTMLLegacy",
+      "ok": true,
+      "detail": {
+        "bytes": 80
+      }
+    },
+    {
+      "name": "independent-F-EXPORT-literal:a9HTMLPNG",
+      "ok": true,
+      "detail": {
+        "bytes": 202
+      }
+    },
+    {
+      "name": "independent-F-EXPORT-literal:a9HTMLMermaidSource",
+      "ok": true,
+      "detail": {
+        "bytes": 40
+      }
+    },
+    {
+      "name": "independent-F-EXPORT-literal:a9HTMLFallback",
+      "ok": true,
+      "detail": {
+        "bytes": 241
+      }
+    },
+    {
+      "name": "independent-F-EXPORT-literal:a9HTMLFixedWarningJSON",
+      "ok": true,
+      "detail": {
+        "bytes": 125
+      }
+    },
+    {
+      "name": "no-format-layer-host-import",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "model-reservation-before-parse",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "explicit-shared-parent-and-HTML-child-cap",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "capture-full-validates-image",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no-acquisition-or-parse-in-(s *HTMLSnapshot)Count",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no-acquisition-or-parse-in-(s *HTMLSnapshot)Export",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "only-two-product-files-changed",
+      "ok": true,
+      "detail": [
+        "native/formats/markdown/export.go",
+        "native/formats/markdown/export_bytes_test.go"
+      ]
+    }
+  ],
+  "pass": 35,
+  "fail": 0
+}

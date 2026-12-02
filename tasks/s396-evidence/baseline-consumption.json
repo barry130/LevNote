@@ -1,0 +1,82 @@
+{
+  "time": "2026-11-29T06:52:25.758257+00:00",
+  "sources": {
+    "tasks/s382b-evidence/frozen-inputs.json": {
+      "bytes": 334695,
+      "sha256": "6552527ec8d11001c0264a843a5b80a35c9fc793050785cf5831c97109a3ec77",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s378-evidence/frozen-inputs02.json": {
+      "bytes": 222887,
+      "sha256": "38c41e4b7b44357e7859dc7ac99a4a9a3bdc269f7a92b973fa56cff22fa482fe",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s382b-evidence/a11-x128-pin-check.json": {
+      "bytes": 2116,
+      "sha256": "80e9fa4546a063270f0ca98da45fcab8d00865559b2ea135ec9a68d16c791992",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s382b-result.md": {
+      "bytes": 4377,
+      "sha256": "4b21b8fbbcc18a18f6861bbba3a185addcdf0360040ac2003164924c4251c746",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s392-result.md": {
+      "bytes": 5681,
+      "sha256": "fa60de9e24b146ce7c6e15879708b68d4d01378e7c25d1ed2e60405aaf8bfbdf",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "tasks/s392-evidence/stage-result.json": {
+      "bytes": 1589,
+      "sha256": "1a0a28280d9e87f8fb8545346fb3db51e5f6950f1ad035bca0e622e6530c9997",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x128-result.md": {
+      "bytes": 11454,
+      "sha256": "7fa9cab660fae97a3ffa84d1593cbf0469d6545cfba218084cba7201c3993006",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x136-result.md": {
+      "bytes": 9472,
+      "sha256": "9214b6e1f55f4e872d481c64d7c93f47731d977dc1eff98a30476f1c524939d4",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x138-result.md": {
+      "bytes": 4868,
+      "sha256": "1c54b3f6bd10c619372fa4919040d6a88b2ecd4c4e44fb46e4e2fdb03041ec98",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s395-brief.txt": {
+      "bytes": 2392,
+      "sha256": "29f69d47a4746fa930b6a86adc41682568fcbc5f02b808b2634bfa3a1969476b",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    },
+    "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s396-brief.txt": {
+      "bytes": 1717,
+      "sha256": "3f29f9413071d51f56867e03c001951daedf399ecf1f54777fca16fc38b87fa4",
+      "mode": 33200,
+      "nlink": 1,
+      "symlink": false
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "time": "2026-11-29T11:52:31.259961+00:00",
+  "events": [
+    {
+      "event": "initial_artifact_seal_readback_stopped",
+      "detail": "The first immediate stat/read of the newly written artifact-manifest.json observed a ctime change during the lstat/read/lstat window and stopped before writing the result report. No source file, frozen manifest, plan JSON, or readback record was rewritten. Three subsequent stable reads confirmed the same artifact bytes and stat.",
+      "first_artifact_manifest_sha256": "0ae1a3003d69e036200c8e782a95413f455775156c039e328e8ac3739ff48215"
+    },
+    {
+      "event": "readable_plan_final_review_correction",
+      "detail": "Final review found inherited Freeze-04 prose still described the older Freeze-03 source delta and review context. The initial generated readable-plan and artifact-manifest copies are preserved in preparation-attempt-01. The corrected human plan now states the S423 source baseline, sole changed file, current X134 review scope, and the exact dependent pin updates. Frozen source readbacks remain unchanged and zero-drift; regenerated delivery/artifact pins seal the corrected plan."
+    }
+  ],
+  "preserved_first_attempt": [
+    {
+      "path": "tasks/s423-evidence/preparation-attempt-01/execution-plan.md.before-final-review",
+      "bytes": 42601,
+      "sha256": "686888409ece3685a753e9cac07e7af70cd52c6f510787b18eec9bcb20a263eb",
+      "inode": 1490090,
+      "mode": 33200,
+      "mtime_ns": 1795953151258346055,
+      "ctime_ns": 1795953151258346055
+    },
+    {
+      "path": "tasks/s423-evidence/preparation-attempt-01/artifact-manifest.json.before-final-review",
+      "bytes": 5780,
+      "sha256": "0ae1a3003d69e036200c8e782a95413f455775156c039e328e8ac3739ff48215",
+      "inode": 1490091,
+      "mode": 33200,
+      "mtime_ns": 1795953151258684813,
+      "ctime_ns": 1795953151258700777
+    }
+  ],
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "run01_entries": 0
+}

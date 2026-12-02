@@ -1,0 +1,1425 @@
+{
+  "schema": "LEVNOTE_S377_EVIDENCE_INDEX_V1",
+  "created_utc": "2026-11-29T05:55:22.764943+00:00",
+  "scope": "Bounded source-document/readback pins and historical raw stream counts; NOT final source/tool/environment/identity/capture freeze",
+  "author": "星驰 S377",
+  "artifacts_excluding_this_index": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-result.md",
+      "preimage": "ABSENT",
+      "bytes": 69460,
+      "sha256": "8da148944c8c1c111178afeefcde0e40d8b58d5f7e81c140aa7ebfceee8dcfb4",
+      "readback_equal": true,
+      "nlink": 1
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/debt-ledger.json",
+      "preimage": "ABSENT",
+      "bytes": 65317,
+      "sha256": "81b06cd68d6b6ca5f6fe3ed0b9ed63a62cbb5b3445744823b9a6c29ccdf736d2",
+      "readback_equal": true,
+      "nlink": 1
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s377-evidence/identity-delta.json",
+      "preimage": "ABSENT",
+      "bytes": 122486,
+      "sha256": "4004bb8da047102faf003e1f9af7e67db57e33ae0e30e31994ddb650be1a266d",
+      "readback_equal": true,
+      "nlink": 1
+    }
+  ],
+  "index_self_hash": "EXCLUDED_TO_AVOID_SELF_REFERENCE; externally printed on successful readback",
+  "source_count": 94,
+  "sources": {
+    "R35": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r35-20261129.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.946716+00:00",
+      "bytes": 6973,
+      "sha256": "c7b0a68bc5eee8fa1866b197316fe26d6a92226bc79c75a369c7a4670d67254f",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929785669094525,
+      "same_bytes_at_material_readback": true
+    },
+    "R1": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r1-20261126.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.948782+00:00",
+      "bytes": 16867,
+      "sha256": "add653e938756d01bdb657221747a8c5546f9a1efe9ba1bd2660f3d142312f9b",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795702601707493331,
+      "same_bytes_at_material_readback": true
+    },
+    "R2": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r2-20261126.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.949043+00:00",
+      "bytes": 43885,
+      "sha256": "16a5bf398cc4341818668b6a90509fc0b40e593c24cea4de42bebb6fdc9dfc51",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795707147147667233,
+      "same_bytes_at_material_readback": true
+    },
+    "R36": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/root-ruling-r36-20261129.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.949210+00:00",
+      "bytes": 2163,
+      "sha256": "6f5c95d0fb97788d3af8a7857a9e3c71b9fa014e625fb5e9234a82183df4a43b",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930989663045704,
+      "same_bytes_at_material_readback": true
+    },
+    "R34": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/x61-g1g5-ruling-r34-20261128.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.951664+00:00",
+      "bytes": 3114,
+      "sha256": "7cba4c95373125d0f209be6b23d4f1ac7873cbb60ba74d6a2b0f84c558c0c242",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795880168641228921,
+      "same_bytes_at_material_readback": true
+    },
+    "LEDGER": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/session-ledger.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.954854+00:00",
+      "bytes": 234249,
+      "sha256": "a876007f5f6def850f04a33710eafb990efcf665693170bbed847bb25261092a",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931635259522867,
+      "same_bytes_at_material_readback": true
+    },
+    "LEDGER_TASKS": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/session-ledger.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.955364+00:00",
+      "bytes": 1265,
+      "sha256": "67812ffd0a5746016e90bdf0ab5d8fe39843aecda54a45b2a7a7f36e7b95d336",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795681338856167641,
+      "same_bytes_at_material_readback": true
+    },
+    "S368": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.955577+00:00",
+      "bytes": 9135,
+      "sha256": "2baf6e8237b6f21775cc1a84531638a286ef7624c95ecdb3307f6fe1ddda9305",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930555256497568,
+      "same_bytes_at_material_readback": true
+    },
+    "S369": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.958464+00:00",
+      "bytes": 22606,
+      "sha256": "3e1e370f9cc2fafa24bdd72e41607139f90717cbcc3061828be6a6eaab0c6adc",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930483378495884,
+      "same_bytes_at_material_readback": true
+    },
+    "S370": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.958897+00:00",
+      "bytes": 103160,
+      "sha256": "b1aa13b3f504a3883c898a93e080fccbdeaffee6a4f44b6767b2d3fda068981f",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930828216503962,
+      "same_bytes_at_material_readback": true
+    },
+    "S371": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s371-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.959192+00:00",
+      "bytes": 14131,
+      "sha256": "d9e1957975e617abf1bc3ca1e2a1ac3426c3246173b7c9169b42b4d1bf0ed7f5",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930883548505258,
+      "same_bytes_at_material_readback": true
+    },
+    "S373": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.961042+00:00",
+      "bytes": 8963,
+      "sha256": "e3cd914dcafa993a6c8fae26874d56b5ba0e8d6a4130bdfc468642488cf8aea7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930628367872053,
+      "same_bytes_at_material_readback": true
+    },
+    "S375": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s375-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.961268+00:00",
+      "bytes": 9548,
+      "sha256": "5e2c7c7247c90f35edd1276bd285a203a397591717295294ecb9462511f0fd85",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931199341899627,
+      "same_bytes_at_material_readback": true
+    },
+    "S376": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.961447+00:00",
+      "bytes": 9463,
+      "sha256": "c3d1d789befd04779ed324eb2a608685df8dbf12fb3b658629d12bc037701a4f",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931343374516029,
+      "same_bytes_at_material_readback": true
+    },
+    "S367": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s367-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.961642+00:00",
+      "bytes": 9812,
+      "sha256": "16fc01ef66b6ff2a5c246170816ac56508f3bbf6e20125a1b51d23fdb697ccb6",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795881250931511038,
+      "same_bytes_at_material_readback": true
+    },
+    "S372": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-02/tasks/s372-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.963687+00:00",
+      "bytes": 7000,
+      "sha256": "c29e953ac15e87ee6b41d0a3fe0bc9251ddbd3724f0a21b05fdc2416280cf514",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930699642476581,
+      "same_bytes_at_material_readback": true
+    },
+    "S372_GOALS": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s372-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.963980+00:00",
+      "bytes": 1452,
+      "sha256": "5dbb075d40b1cec42186f99b813f1c067531a25e7b25ec188165abe5ed9f75cc",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930751054502154,
+      "same_bytes_at_material_readback": true
+    },
+    "S375_GOALS": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s375-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.964223+00:00",
+      "bytes": 993,
+      "sha256": "33bd35115aa8af3d049c8001bf14cbda5ad533b69dcd4da0ac7c3a3dd50148db",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931262514514135,
+      "same_bytes_at_material_readback": true
+    },
+    "X121": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x121-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.969269+00:00",
+      "bytes": 3867,
+      "sha256": "c75c4296105e4e614d78bbf699db83c4a10ffda26f9decebbe4706cae3f40bf3",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931020458508465,
+      "same_bytes_at_material_readback": true
+    },
+    "X122": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x122-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.969479+00:00",
+      "bytes": 4782,
+      "sha256": "335efee8cf01307cbaf59b984f3aa8e4161a4dafd7ba2833c55c61767bc5a05f",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930998443507950,
+      "same_bytes_at_material_readback": true
+    },
+    "X123": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x123-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.971199+00:00",
+      "bytes": 9043,
+      "sha256": "2e0e72970c57c26600c1725baa64310756665ab62db2528bbf723f76f5023c59",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931073682509712,
+      "same_bytes_at_material_readback": true
+    },
+    "X124": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x124-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.972864+00:00",
+      "bytes": 11161,
+      "sha256": "68a0efedaa9dedd17f73bee7194229517acc9a5b6b294cf43cf3a3d2a454374b",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931169706511961,
+      "same_bytes_at_material_readback": true
+    },
+    "S316": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s316-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.975066+00:00",
+      "bytes": 15488,
+      "sha256": "774b419fd2816186f65b0cdb902167d0a7ec15a6fa868d44723355bfbd2f7bd7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795779235121033992,
+      "same_bytes_at_material_readback": true
+    },
+    "S325": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s325-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.977982+00:00",
+      "bytes": 18992,
+      "sha256": "31c80fbcb2758b8a72231890ea5a8c353b871e73fba7a026fbf354bde373761d",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795789727673992555,
+      "same_bytes_at_material_readback": true
+    },
+    "A8IDS": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/identities.proposed.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.979909+00:00",
+      "bytes": 9644,
+      "sha256": "028fcc39776af50c54ed365a1a5de6fd60e90fe1c3c897579b5fca6f66463781",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795703248816190476,
+      "same_bytes_at_material_readback": true
+    },
+    "A8UNION": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-union.proposed.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.980134+00:00",
+      "bytes": 1440,
+      "sha256": "1be1ce011fd490289e73d84200f133b8fa6371535d9aab6c458431e89c9fe029",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795703248838082648,
+      "same_bytes_at_material_readback": true
+    },
+    "A8PLAN": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/execution-plan.proposed.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.980306+00:00",
+      "bytes": 2660,
+      "sha256": "44271ea2817b87d339ad61be2e52c1ebd19adfccf3de4c74f332f37ef67e1b63",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795703248842084901,
+      "same_bytes_at_material_readback": true
+    },
+    "A8BEFORE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s374-evidence/before.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.980466+00:00",
+      "bytes": 9076,
+      "sha256": "fceb3c625f91fd42dadc509ac3b710f3ebbce5fa37487f11a782f886aabdc05b",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929985559484223,
+      "same_bytes_at_material_readback": true
+    },
+    "A8OLD": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s374-evidence/old-ctrl-f.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.980653+00:00",
+      "bytes": 4026,
+      "sha256": "de80d912388a268dc8c4abbcf766d4f1df09eeab6772df79b3d2c3cb00f3be1e",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931467849518945,
+      "same_bytes_at_material_readback": true
+    },
+    "A12FREEZE": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a12-contract-freeze-pack.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.982709+00:00",
+      "bytes": 26650,
+      "sha256": "e38a46e4130deeb20ce396b0481b939933eafae548718eb72cf08c4f4b78fb5e",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795695469607722224,
+      "same_bytes_at_material_readback": true
+    },
+    "A12UND": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a12-contract-successor-s375-20261129/UNDELIVERED.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.984917+00:00",
+      "bytes": 9815,
+      "sha256": "adeef11c7e95c2c4e7eec52af9c6a9967e2ca2e907ff2621f58540cc55e3e768",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931045920509062,
+      "same_bytes_at_material_readback": true
+    },
+    "A12OBS": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a12-contract-successor-s375-20261129/SOURCE-OBSERVATION.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.989924+00:00",
+      "bytes": 171086,
+      "sha256": "c8c0954dc9140c2d9445b765ba26b852d23c531a88b33fa8bc7ebd841e0e7dee",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930891703715030,
+      "same_bytes_at_material_readback": true
+    },
+    "A12PINS": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a12-contract-successor-s375-20261129/INPUT-PINS.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.992875+00:00",
+      "bytes": 43177,
+      "sha256": "2babaa690fd7cc79b8ad5f891d9aa83f7453811969511191267f773f50c4a93e",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930891697505449,
+      "same_bytes_at_material_readback": true
+    },
+    "A12VERIFY": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a12-contract-successor-s375-20261129/VERIFICATION.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.994954+00:00",
+      "bytes": 111636,
+      "sha256": "328f686e816c7a4dcdf618ca9477dcf4935370eb0436e43346846667dfe33bdc",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931110477510574,
+      "same_bytes_at_material_readback": true
+    },
+    "A12ART": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a12-contract-successor-s375-20261129/ARTIFACTS.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.996732+00:00",
+      "bytes": 20548,
+      "sha256": "0166100009209b0db2709bf9729e8089b587f955c57fdbee70734f2eb20dfcc9",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931228070513760,
+      "same_bytes_at_material_readback": true
+    },
+    "A16OPEN": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-a16-20261129/open-items.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:21.998338+00:00",
+      "bytes": 11842,
+      "sha256": "9068159cb3ac72c790392c1eaa4d9c25e16e5d0c78b55160f3400ea82bb32be3",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930087109998070,
+      "same_bytes_at_material_readback": true
+    },
+    "A16INPUT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-a16-20261129/inputs.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.002606+00:00",
+      "bytes": 680484,
+      "sha256": "937db9b9cb54c1273651ea5f05d12a26e5d9af33dd3c3531d466ddbd742e5d9a",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930086966486598,
+      "same_bytes_at_material_readback": true
+    },
+    "A16SOURCE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-a16-20261129/source-register.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.010410+00:00",
+      "bytes": 2973933,
+      "sha256": "c6774b86d45f7b3607d2cf9e7b3cd94dd37ebd356e0f4b457b236edb5af62fd7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930087096486601,
+      "same_bytes_at_material_readback": true
+    },
+    "A16PACKAGE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-a16-20261129/package-register.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.016519+00:00",
+      "bytes": 341259,
+      "sha256": "0e7b2f27654da8db99952e89a09b769c8904a8e03838b6d296aa5f234fa30fb2",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930087108486602,
+      "same_bytes_at_material_readback": true
+    },
+    "A16VERIFY": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-a16-20261129/verification.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.018917+00:00",
+      "bytes": 42763,
+      "sha256": "4634bdb5a42640118a412845f9c8b51b4e3f300f7623d7a6be471b40bb6926a9",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930628243499278,
+      "same_bytes_at_material_readback": true
+    },
+    "A16ART": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s373-a16-20261129/artifact-manifest.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.023104+00:00",
+      "bytes": 4420,
+      "sha256": "17590d8d9a147d8db5888488bcc35f80e015000d68d6bbdcdba696cb69c66c11",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930628447887721,
+      "same_bytes_at_material_readback": true
+    },
+    "A14IDS": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-01/identity/inventory.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.063235+00:00",
+      "bytes": 9758734,
+      "sha256": "339a7f142b18bad6711d25eb28eda53eeb5a03273d1730bda08d614208bf1ea7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930322201492109,
+      "same_bytes_at_material_readback": true
+    },
+    "A14CAP": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-01/capture/inventory.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.077646+00:00",
+      "bytes": 250912,
+      "sha256": "c5e94350ac329463e0083cdfd82021ae33bb76ecfebb1f3cdc037bd1803bcd73",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930366064493136,
+      "same_bytes_at_material_readback": true
+    },
+    "A14M1": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-01/MANIFEST.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.094736+00:00",
+      "bytes": 2137111,
+      "sha256": "385524b299c73a52994703a43e186c963eee17701451e67aa411f817641a70dc",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930557560497622,
+      "same_bytes_at_material_readback": true
+    },
+    "A14M2": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-02/MANIFEST.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.099716+00:00",
+      "bytes": 7371,
+      "sha256": "ac6abbfcc427db8773ee6eda7574fd2a3cc8022194403dec372c4d18ec56e1c8",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930735343192399,
+      "same_bytes_at_material_readback": true
+    },
+    "A14DISP": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-02/CHANGE-DISPOSITION.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.116267+00:00",
+      "bytes": 2028228,
+      "sha256": "c1f6a1c035c1b76b8578bf1af5a6915d77a2e0423d612948a97c6c82f4f1504c",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930631549499355,
+      "same_bytes_at_material_readback": true
+    },
+    "A14SEL": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a14-convergence-20261127/successor/s372-20261129-01/selection.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.141045+00:00",
+      "bytes": 335044,
+      "sha256": "3017b44aeddc85dbc269ce4f625ebbb31cc0fc61120190ae3f1cc8a764d7d4cf",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930181879488822,
+      "same_bytes_at_material_readback": true
+    },
+    "V6G1": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-validation6-fix6-20261125-02/inputs/expected/g1-73-expected-list.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.143623+00:00",
+      "bytes": 9158,
+      "sha256": "41d14e99965f8bd0dd457b2898d602a283c48997ad4498b9aceda508f643ff15",
+      "mode": "0o644",
+      "nlink": 1,
+      "mtime_ns": 1795515370713191430,
+      "same_bytes_at_material_readback": true
+    },
+    "V6G2": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-validation6-fix6-20261125-02/inputs/expected/g2-5369-expected-list.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.150300+00:00",
+      "bytes": 713006,
+      "sha256": "96e6ea631965ebc0de555b68ad0dc9461519dd2aa290a90b2d5a182893ff5c8c",
+      "mode": "0o644",
+      "nlink": 1,
+      "mtime_ns": 1795515370723769545,
+      "same_bytes_at_material_readback": true
+    },
+    "A13IDS": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/identity-registry.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.153171+00:00",
+      "bytes": 59026,
+      "sha256": "c4135d1a26de8a0d1b2a01d51bcd192dc32580425dbd8bb15a8a8ca8717f0c86",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930117052487303,
+      "same_bytes_at_material_readback": true
+    },
+    "A13RES": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/results.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.155554+00:00",
+      "bytes": 78834,
+      "sha256": "27a576c1f5335b02dc20ba1912775eb2d33e0ce84fd985a550b35d6b7b20a342",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930283012491191,
+      "same_bytes_at_material_readback": true
+    },
+    "A13BEFORE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/before.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.157357+00:00",
+      "bytes": 426944,
+      "sha256": "a81eb33645f56f43f56a92f23e2ed549ddb89aaef2dc96b6fa0ac3d29cd31b3c",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929593153482984,
+      "same_bytes_at_material_readback": true
+    },
+    "A13COPY": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/copy-freeze.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.162841+00:00",
+      "bytes": 354127,
+      "sha256": "ce79e3329753403fe099d0515f0787bceba09223e73eb5242d3d99ac6dfd4bac",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930117067487303,
+      "same_bytes_at_material_readback": true
+    },
+    "A13AFTER": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/after.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.165488+00:00",
+      "bytes": 4500,
+      "sha256": "ddaacd55fce28d53c9a1ce7c66bff5ef6ac40944d9fc42784ac05bf665a57107",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930336549002385,
+      "same_bytes_at_material_readback": true
+    },
+    "TABRES": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/results-22.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.168001+00:00",
+      "bytes": 6579,
+      "sha256": "8ccb75a93c6ddc736e100c9b830738725eecb39022d956fd56329f204e075956",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930430676729397,
+      "same_bytes_at_material_readback": true
+    },
+    "TABBEFORE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/before.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.170111+00:00",
+      "bytes": 5868,
+      "sha256": "313ae7bda061aa2d07aab1d4a75783d29829afb9da89847ae7576408e0900b3f",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929607145901309,
+      "same_bytes_at_material_readback": true
+    },
+    "TABAFTER": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/source-after.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.170298+00:00",
+      "bytes": 7381,
+      "sha256": "6f0056146b04544fa9189fad86d14ce95768718bc7717bebdf1723e1952cbcfd",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930430657494649,
+      "same_bytes_at_material_readback": true
+    },
+    "TABDRIFT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/readonly-dependency-drift.diff",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.170488+00:00",
+      "bytes": 333,
+      "sha256": "3c9a5db29d72900bc0fe5ce39d16d738b3f312317d2cbde63276b99cc8c9366d",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930430664494649,
+      "same_bytes_at_material_readback": true
+    },
+    "A11MAN": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/result-manifest.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.170697+00:00",
+      "bytes": 8233,
+      "sha256": "d55025bd6363550686e6ffa9e6c65d8fbe5976cc4a442bc39881491c74047875",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930828219503962,
+      "same_bytes_at_material_readback": true
+    },
+    "CALBEFORE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/pre-edit.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.170881+00:00",
+      "bytes": 7835,
+      "sha256": "9c96f07d826292cb31663db84bfd3eddd77490c32d4532327deabbe8f334b246",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931137870511216,
+      "same_bytes_at_material_readback": true
+    },
+    "CALFREEZE": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/frozen-inputs.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.171036+00:00",
+      "bytes": 9731,
+      "sha256": "2bbb954604068f2db25b32a74d467c5997aba43198493253f7b6d2a22f774bc6",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931178906512177,
+      "same_bytes_at_material_readback": true
+    },
+    "CALAFTER": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/run01/after.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.171214+00:00",
+      "bytes": 8757,
+      "sha256": "e4a13b4de09d83a23d49495f2fd8080d39ac16eaf644399282739beb0d684085",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931225168513261,
+      "same_bytes_at_material_readback": true
+    },
+    "CALMAN": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/evidence-manifest.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.171325+00:00",
+      "bytes": 2489,
+      "sha256": "9a7771c0e65f0fa65a8f71145e2089c69c77f95d3774c19838ee488bb26806a7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931246502513760,
+      "same_bytes_at_material_readback": true
+    },
+    "I18NREPORT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s371-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.171480+00:00",
+      "bytes": 14131,
+      "sha256": "d9e1957975e617abf1bc3ca1e2a1ac3426c3246173b7c9169b42b4d1bf0ed7f5",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930883548505258,
+      "same_bytes_at_material_readback": true
+    },
+    "WRAPPER": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/native-go.sh",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.171648+00:00",
+      "bytes": 4723,
+      "sha256": "069c4662603cb1ae5b45a87a1bebf79c69abe98d9c89c0bde928f9e3879153b4",
+      "mode": "0o644",
+      "nlink": 1,
+      "mtime_ns": 1795282106438753552,
+      "same_bytes_at_material_readback": true
+    },
+    "ENV": {
+      "path": "/home/hatch/workspace/projects/LevNote/.localtools/env.sh",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.171814+00:00",
+      "bytes": 1115,
+      "sha256": "baf08a691e73a828a59ecdae6b9971f814b223ce903033307827782a9c8d09cf",
+      "mode": "0o644",
+      "nlink": 1,
+      "mtime_ns": 1795087737000000000,
+      "same_bytes_at_material_readback": true
+    },
+    "FIXTURE": {
+      "path": "/home/hatch/workspace/projects/LevNote/native/examples/plugins/diagram-notes.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.172016+00:00",
+      "bytes": 179,
+      "sha256": "317fb43c43863a092ff7aa346c1a436a26c75a8be41dc5e74c7f184aae529a07",
+      "mode": "0o644",
+      "nlink": 1,
+      "mtime_ns": 1795087333000000000,
+      "same_bytes_at_material_readback": true
+    },
+    "S374_REPORT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s374-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.172253+00:00",
+      "bytes": 13698,
+      "sha256": "2b6b2afbed3b1f76772219da870f1ab6719e2e083da0967198ecf3509d37d92b",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931559570521094,
+      "same_bytes_at_material_readback": true
+    },
+    "S374_GOALS": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s374-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.172464+00:00",
+      "bytes": 720,
+      "sha256": "96858520ee59f36a3adb69ee32d189f00412b104b7f92631175835119d10b044",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931571755521379,
+      "same_bytes_at_material_readback": true
+    },
+    "S376_GOALS": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s376-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.172788+00:00",
+      "bytes": 761,
+      "sha256": "6ae435c2172420cb2f13acff46d6a83399c171bd72849117f0644057198628e4",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931356043516326,
+      "same_bytes_at_material_readback": true
+    },
+    "X125": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x125-result.md",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.174246+00:00",
+      "bytes": 7215,
+      "sha256": "4bc720136023c1d3a1ad1275cc770780abba5f85f4dfa09bab2dd9b792813617",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931409296517574,
+      "same_bytes_at_material_readback": true
+    },
+    "X126": {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x126-result.md",
+      "status": "NOT_FOUND_AT_INTAKE",
+      "observed_utc": "2026-11-29T05:55:22.174350+00:00",
+      "bytes": null,
+      "sha256": null,
+      "exists_at_material_readback": false
+    },
+    "S378_REPORT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s378-result.md",
+      "status": "NOT_FOUND_AT_INTAKE",
+      "observed_utc": "2026-11-29T05:55:22.174389+00:00",
+      "bytes": null,
+      "sha256": null,
+      "exists_at_material_readback": false
+    },
+    "TAB_RED": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/red.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.174629+00:00",
+      "bytes": 3682,
+      "sha256": "886569e11945c1298d9c637948bfc7b2e5f9d49a83ded5e22734f6286756b4f7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929806642480032,
+      "same_bytes_at_material_readback": true
+    },
+    "TAB_GREEN": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/green-01.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.177366+00:00",
+      "bytes": 76428,
+      "sha256": "1ace794e33cd97892c8e397746ef213575abe2554dbb6a3e24d73dc2308db973",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930195585489143,
+      "same_bytes_at_material_readback": true
+    },
+    "A13_FIRST": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/stdout.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.182814+00:00",
+      "bytes": 153775,
+      "sha256": "be91e907b2a7894e95f3361326f2bac655c69bc7b8633c1efd506b83ba3988b3",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930030947485286,
+      "same_bytes_at_material_readback": true
+    },
+    "A13_SECOND": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/stdout.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.192167+00:00",
+      "bytes": 149733,
+      "sha256": "29f9fa037ae4b119e1b0a9b78d197087c7d7b0d2d686ce8942771adbd71c6288",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930282660491182,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_FIRST": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/attempt01/stdout.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.197350+00:00",
+      "bytes": 23439,
+      "sha256": "02dee5d82bd46e73372468e3077846dcacae3a5744af94e53f90248f00efa795",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930559360497664,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_SECOND": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/attempt02/stdout.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.241354+00:00",
+      "bytes": 25806,
+      "sha256": "1b5389e5f34d79fd72a36fa034c591c5239831690ca6c810943c4912b8a55926",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930703276501035,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_CALIBRATED": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/run01/stdout.jsonl",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.242617+00:00",
+      "bytes": 22322,
+      "sha256": "535a252040741b9429cfffb4107d0cda1c0ea257577d5dfb9f363a42e18ceca7",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931225136513260,
+      "same_bytes_at_material_readback": true
+    },
+    "TAB_RED_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/red.exit",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.243576+00:00",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929807541329382,
+      "same_bytes_at_material_readback": true
+    },
+    "TAB_RED_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/red.stderr",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.243709+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929645759476263,
+      "same_bytes_at_material_readback": true
+    },
+    "TAB_GREEN_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/green-01.exit",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.243868+00:00",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930195777979357,
+      "same_bytes_at_material_readback": true
+    },
+    "TAB_GREEN_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s368-evidence/green-01.stderr",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.243988+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930115597487269,
+      "same_bytes_at_material_readback": true
+    },
+    "A13_FIRST_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/wait-and-cleanup.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.251254+00:00",
+      "bytes": 2576317,
+      "sha256": "6d5de82b69548e370519041f09263da10b1da8ac12ac2cbe91c9c9818501ebaa",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930031349485295,
+      "same_bytes_at_material_readback": true
+    },
+    "A13_FIRST_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/stderr.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.254376+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795929770571479187,
+      "same_bytes_at_material_readback": true
+    },
+    "A13_SECOND_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/wait-and-cleanup.json",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.267486+00:00",
+      "bytes": 1833719,
+      "sha256": "f6a0348f9beb21a97b17b62aa9eaa41f928e05c523fabd55da04fb06aa6269aa",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930283004491190,
+      "same_bytes_at_material_readback": true
+    },
+    "A13_SECOND_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s369-evidence/attempt02/stderr.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.269847+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930117668487317,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_FIRST_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/attempt01/exit.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.269979+00:00",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930559404497665,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_FIRST_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/attempt01/stderr.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.270086+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930530368496985,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_SECOND_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/attempt02/exit.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.270186+00:00",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930703294501036,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_SECOND_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s370-evidence/attempt02/stderr.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.270282+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795930684364597417,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_CAL_META_EXIT": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/run01/exit.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.270382+00:00",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931225160513260,
+      "same_bytes_at_material_readback": true
+    },
+    "A11_CAL_META_STDERR": {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s376-evidence/run01/stderr.txt",
+      "status": "READ",
+      "observed_utc": "2026-11-29T05:55:22.270477+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o660",
+      "nlink": 1,
+      "mtime_ns": 1795931208432636910,
+      "same_bytes_at_material_readback": true
+    }
+  },
+  "source_changes_during_material_build": [],
+  "generation_attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "reason": "Reader expected identity/id fields, original baseline has package/test fields; failed before output open",
+      "outputs_present_after_failure": false
+    },
+    {
+      "attempt": 2,
+      "status": "SCHEMA_CORRECTED_WITHOUT_CHANGING_ORIGINALS"
+    }
+  ],
+  "live_slice_observations": [
+    {
+      "path": "native/app/command_palette.go",
+      "observed_utc": "2026-11-29T05:55:22.663612+00:00",
+      "bytes": 17092,
+      "sha256": "e2e951758b4e455f38cb85efed479074b20edfdd9d84307287dfa8f2d99ec890",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/find_keyboard_lifecycle_test.go",
+      "observed_utc": "2026-11-29T05:55:22.663850+00:00",
+      "bytes": 23854,
+      "sha256": "81f47540b6220dd2ddab583861df7faccd8fdbca1b17afc6e8380858fbf867c6",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/find_keyboard_test.go",
+      "observed_utc": "2026-11-29T05:55:22.666721+00:00",
+      "bytes": 29118,
+      "sha256": "cb21ca876a46d6cf98e6d9d1a8d9bab2148243c2a1508f49c475814dca6c1281",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/plugin_fixture_test.go",
+      "observed_utc": "2026-11-29T05:55:22.668613+00:00",
+      "bytes": 26173,
+      "sha256": "1b63a6cc9bcb3383d96c6682748e8ee7570b057a6c2e24c33613815009f1f9d3",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/search_navigation.go",
+      "observed_utc": "2026-11-29T05:55:22.671245+00:00",
+      "bytes": 15187,
+      "sha256": "aafde7c2f97b7feffc3401031a80fe977f53ef518ca5b07685af1163823dd676",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/search_navigation_test.go",
+      "observed_utc": "2026-11-29T05:55:22.671434+00:00",
+      "bytes": 28370,
+      "sha256": "db472e7d96783e1ad79218049a27fd4cf29cf4b0e35334076e8510b5ca4c14fb",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/source_language_rename.go",
+      "observed_utc": "2026-11-29T05:55:22.671606+00:00",
+      "bytes": 28651,
+      "sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "observed_utc": "2026-11-29T05:55:22.671742+00:00",
+      "bytes": 18242,
+      "sha256": "ebb6b1f384cdc2bb0faf0d4f182cf865f40ce264c84900d45051ae5bc20e87a6",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/app/workbench_chrome.go",
+      "observed_utc": "2026-11-29T05:55:22.671884+00:00",
+      "bytes": 8521,
+      "sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/catalog.go",
+      "observed_utc": "2026-11-29T05:55:22.671989+00:00",
+      "bytes": 8183,
+      "sha256": "588e4002c341f0e5ffbbe50e6f5888777212c38fc31c396d3ebf38561f97b568",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/catalog_test.go",
+      "observed_utc": "2026-11-29T05:55:22.672081+00:00",
+      "bytes": 6100,
+      "sha256": "57f9292b4c2999c9861295d8676f90f8f13a26d5f463922fc013c70ceb811dee",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "observed_utc": "2026-11-29T05:55:22.672173+00:00",
+      "bytes": 15459,
+      "sha256": "0c15a4e497535a96ecc37d695c3a88f89dd629a7817588718db9fda494da011e",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/message.go",
+      "observed_utc": "2026-11-29T05:55:22.672973+00:00",
+      "bytes": 5429,
+      "sha256": "9f877f0452e7926b9e3cb4c267456f68926879a7b03a1a4e2479b31d60df8671",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/message_test.go",
+      "observed_utc": "2026-11-29T05:55:22.673092+00:00",
+      "bytes": 12896,
+      "sha256": "5c0714a1d90a1281c3eb7a986e126bdccd07f0a937b053f5b867b0c071221dd0",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/resources_en.go",
+      "observed_utc": "2026-11-29T05:55:22.673193+00:00",
+      "bytes": 970,
+      "sha256": "d550189d32810bd92567ab28994d2c15a9ea7def2a0684f501f1c7617f816f9f",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/resources_zh_cn.go",
+      "observed_utc": "2026-11-29T05:55:22.673278+00:00",
+      "bytes": 1523,
+      "sha256": "134e554ee4345487813fd37dd0c729a56962a6262bfc8d6e4ea3514d38800866",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/i18n/testdata/a15s1-strings.json",
+      "observed_utc": "2026-11-29T05:55:22.673367+00:00",
+      "bytes": 9125,
+      "sha256": "00adfb5fc694679a003294a1601631fce488bd23b1dff8f52644e90c7281dc6f",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/core/plugins/fixture_test.go",
+      "observed_utc": "2026-11-29T05:55:22.675099+00:00",
+      "bytes": 7854,
+      "sha256": "2c7ebbd7a0bc90810fa223d9a844983b746d49a92fa2465f694778cbc9446a78",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/formats/drawio/complex_shapes_test.go",
+      "observed_utc": "2026-11-29T05:55:22.675276+00:00",
+      "bytes": 24539,
+      "sha256": "3028b48f6cdba4fcb09e3880ebfc0e1b61112307618bb0ae4f9d21d7776ae06e",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/formats/drawio/parse.go",
+      "observed_utc": "2026-11-29T05:55:22.675406+00:00",
+      "bytes": 44524,
+      "sha256": "470fdb8694ad513a8e45c21a5604bfce545e45b0e636ca197edf664a430b0d6c",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/formats/drawio/svg.go",
+      "observed_utc": "2026-11-29T05:55:22.675669+00:00",
+      "bytes": 16106,
+      "sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/modules/graphview/draw.go",
+      "observed_utc": "2026-11-29T05:55:22.675830+00:00",
+      "bytes": 12366,
+      "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/modules/graphview/drawio_shapes_test.go",
+      "observed_utc": "2026-11-29T05:55:22.676114+00:00",
+      "bytes": 12626,
+      "sha256": "4fbe2fed5a61fd659abd003e091cbfdc3d197b309ad403d96b477afc104ce4da",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/modules/graphview/scene_find_focus_test.go",
+      "observed_utc": "2026-11-29T05:55:22.676233+00:00",
+      "bytes": 12084,
+      "sha256": "57bcbbae1151f2feb90f88e40685b84353994d576efe71fb9aa69952e1bacc35",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/modules/graphview/scene_preview.go",
+      "observed_utc": "2026-11-29T05:55:22.676338+00:00",
+      "bytes": 11844,
+      "sha256": "f8bfc10256db769fe13f7fee86f06fb416353805dbc5e4829bd925139e15f205",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/ui/editor/editor.go",
+      "observed_utc": "2026-11-29T05:55:22.676471+00:00",
+      "bytes": 41493,
+      "sha256": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    },
+    {
+      "path": "native/ui/editor/tab_navigation_a15_test.go",
+      "observed_utc": "2026-11-29T05:55:22.676639+00:00",
+      "bytes": 11908,
+      "sha256": "18d0e607da2ac0f72e72426c3927239116c0d705efdf2dc81a2e08c1882a6c01",
+      "nlink": 1,
+      "role": "MOVING_WORKSPACE_OBSERVATION_ONLY_NOT_APPROVED_POSTIMAGE"
+    }
+  ],
+  "historical_raw_stream_readback": {
+    "TAB_RED": {
+      "counts": {
+        "FAIL": 1
+      },
+      "unique_terminal_identities": 1,
+      "run_count": 1,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "FAIL": 1
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    },
+    "TAB_GREEN": {
+      "counts": {
+        "PASS": 13,
+        "FAIL": 1
+      },
+      "unique_terminal_identities": 14,
+      "run_count": 14,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    },
+    "A13_FIRST": {
+      "counts": {
+        "PASS": 124,
+        "FAIL": 18
+      },
+      "unique_terminal_identities": 142,
+      "run_count": 142,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "FAIL": 1,
+        "SKIP": 2,
+        "PASS": 24
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    },
+    "A13_SECOND": {
+      "counts": {
+        "PASS": 142
+      },
+      "unique_terminal_identities": 142,
+      "run_count": 142,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "PASS": 25,
+        "SKIP": 2
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    },
+    "A11_FIRST": {
+      "counts": {
+        "PASS": 11,
+        "FAIL": 3
+      },
+      "unique_terminal_identities": 14,
+      "run_count": 14,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "PASS": 10,
+        "FAIL": 1
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    },
+    "A11_SECOND": {
+      "counts": {
+        "PASS": 13,
+        "FAIL": 1
+      },
+      "unique_terminal_identities": 14,
+      "run_count": 14,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "PASS": 10,
+        "FAIL": 1
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    },
+    "A11_CALIBRATED": {
+      "counts": {
+        "PASS": 14
+      },
+      "unique_terminal_identities": 14,
+      "run_count": 14,
+      "duplicated_terminals": [],
+      "package_terminal_counts": {
+        "PASS": 11
+      },
+      "scope": "Historical stream readback only; S377 did not execute this command."
+    }
+  },
+  "checks": {
+    "slice_records": 9,
+    "debt_items": 64,
+    "expanded_unique_delta_identities": 173,
+    "identity_counts": {
+      "A13": 17,
+      "A11-S1": 14,
+      "A15-Tab": 22,
+      "A15-S1": 83,
+      "A8-S1": 9,
+      "A12-S1-future": 28
+    },
+    "baseline_original_lists_equal_reviewed_A14_index": true,
+    "V6_registry_modified": false,
+    "product_files_written_by_S377": 0,
+    "formal_Go_or_worker_execution_by_S377": false,
+    "L5_executed": false,
+    "acceptance_signed": false,
+    "new_material_files_this_batch": 4,
+    "material_target_preimages": "ALL_ABSENT",
+    "three_payloads_byte_read_back": true
+  },
+  "goals_delivery": {
+    "requested_path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s377-result.md",
+    "status": "NOT_WRITTEN_OUTSIDE_ALLOWED_ROOT",
+    "reason": "workspace-write permits project and /tmp only; approval never",
+    "required_action": "Authorized host archives report plus three JSON files create-only, verifies full hashes and records its own receipt."
+  },
+  "limitations": [
+    "Sources are sampled in a moving shared workspace; no full candidate/validation6/product-tree hash sweep was made.",
+    "Initial git status --short was executed before reading R2-23; it is not qualified Git evidence or remote proof. No Git write/push command was issued; wrapper side effects were not audited.",
+    "No source-patch attribution is inferred from timestamps or dirty status. The initial git-status wrapper side effects were not audited; repository metadata is not claimed globally unchanged.",
+    "No acceptance, final integration freeze, signature, execution permission or registration is created."
+  ]
+}

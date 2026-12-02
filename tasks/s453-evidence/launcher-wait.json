@@ -1,0 +1,27 @@
+{
+  "exit_code": 1,
+  "completed": "2026-11-30T12:50:56.427322+00:00",
+  "run_exists": true,
+  "stdout": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/s453-evidence/launcher.stdout.raw",
+    "bytes": 375,
+    "sha256": "c06951ca344f56a3b3b8585435a79b23fc17d1868be50eb1e009700c1d88abc9",
+    "device": 97,
+    "inode": 1500903,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796043056408522893,
+    "ctime_ns": 1796043056408522893
+  },
+  "stderr": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/s453-evidence/launcher.stderr.raw",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "device": 97,
+    "inode": 1500904,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042689283532276,
+    "ctime_ns": 1796042689283532276
+  }
+}

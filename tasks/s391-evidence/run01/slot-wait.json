@@ -1,0 +1,6 @@
+{
+  "wait_events": [],
+  "flock_busy_observations": 0,
+  "process_conflict_observations": 0,
+  "scheduled_wait_seconds": 0
+}

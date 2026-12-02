@@ -1,0 +1,768 @@
+{
+  "schema": "s373-a16-sealed-preverification-v1",
+  "recorded_at_utc": "2026-11-29T05:37:08.182325+00:00",
+  "status": "PRESEAL_PASS_FINAL_READBACK_REQUIRED",
+  "writer": "S373 星驰",
+  "independent_reviewer": "NOT_ASSIGNED_BY_BODHI",
+  "scope": "Static document/source/container integrity self-check, not independent review, legal sufficiency, A7/A17/L5/Windows/CI/release acceptance.",
+  "verifier_pin": {
+    "path": "tasks/s373-a16-20261129/verify.py",
+    "bytes": 19939,
+    "sha256": "8e44cd1d43cb5cb3c3cddab7bac78b67abca15b57a2c5a199103d845a5c2e03f",
+    "nlink": 1,
+    "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+  },
+  "attempt1": {
+    "argv": [
+      "python3",
+      "-B",
+      "tasks/s373-a16-20261129/verify.py"
+    ],
+    "exit": 1,
+    "stdout_bytes": 11843,
+    "stdout_sha256": "a90e85f0f4001197358ea16bb03fbdee47e5eccf5aad51a0fcf3aaf67e9b7acd",
+    "stdout_raw": "{\n  \"schema\": \"s373-a16-readonly-verification-v1\",\n  \"recorded_at_utc\": \"2026-11-29T05:33:32.701019+00:00\",\n  \"status\": \"FAIL\",\n  \"passed\": 25,\n  \"total\": 27,\n  \"scope\": \"Document and per-member static integrity checks only; S373 self-check, independent X review still pending; no legal, A7, A17/L5, Windows, CI or release approval.\",\n  \"checks\": [\n    {\n      \"id\": \"immutable-inputs-identity-and-content\",\n      \"passed\": true,\n      \"detail\": {\n        \"count\": 1913,\n        \"mismatches\": []\n      }\n    },\n    {\n      \"id\": \"A7-reference-tree-exact-member-set\",\n      \"passed\": true,\n      \"detail\": {\n        \"before\": 1836,\n        \"after\": 1836,\n        \"missing\": [],\n        \"extra\": []\n      }\n    },\n    {\n      \"id\": \"new-files-create-only-no-hardlinks\",\n      \"passed\": true,\n      \"detail\": {\n        \"output_count_at_check\": 9,\n        \"outputs\": [\n          \"CAPABILITY-CROSSWALK.md\",\n          \"HANDOFF.md\",\n          \"LICENSES-AND-SOURCES.md\",\n          \"PACKAGE-SOURCES.md\",\n          \"inputs.json\",\n          \"open-items.json\",\n          \"package-register.json\",\n          \"source-register.json\",\n          \"verify.py\"\n        ]\n      }\n    },\n    {\n      \"id\": \"batch-lists-disjoint-and-at-most-ten\",\n      \"passed\": true,\n      \"detail\": [\n        {\n          \"id\": \"B01\",\n          \"count\": 4\n        },\n        {\n          \"id\": \"B02\",\n          \"count\": 5\n        },\n        {\n          \"id\": \"B03\",\n          \"count\": 3\n        }\n      ]\n    },\n    {\n      \"id\": \"sufficiency-and-production-selection-stay-open\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"module-versions-and-license-copies-per-module\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"Go-license-origin-and-copy\",\n      \"passed\": true,\n      \"detail\": \"Go toolchain not executed; local license identity only.\"\n    },\n    {\n      \"id\": \"native-inventory-every-member-and-source-pointer\",\n      \"passed\": true,\n      \"detail\": {\n        \"count\": 1422,\n        \"mismatches\": []\n      }\n    },\n    {\n      \"id\": \"native-each-row-has-origin-and-explicit-membership-boundary\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"four-local-version-chains-exact-member-binding\",\n      \"passed\": false,\n      \"detail\": {\n        \"chains\": 4,\n        \"member_bindings\": 18,\n        \"scan_scope\": \"MyGo i18n + x/text CLDR const/header; typesetting unicodedata Unicode version header; PSL table revision; immutable local reference files only.\"\n      }\n    },\n    {\n      \"id\": \"CLDR-48.2.0-separate-materials-and-NOT_DETERMINED\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"six-in-memory-version-controls-rejected\",\n      \"passed\": true,\n      \"detail\": [\n        {\n          \"case\": \"delete-L-D09\",\n          \"rejected\": true\n        },\n        {\n          \"case\": \"duplicate-source-id\",\n          \"rejected\": true\n        },\n        {\n          \"case\": \"borrow-CLDR32-record\",\n          \"rejected\": true\n        },\n        {\n          \"case\": \"member-hash-tamper\",\n          \"rejected\": true\n        },\n        {\n          \"case\": \"missing-version-member\",\n          \"rejected\": true\n        },\n        {\n          \"case\": \"delete-record-and-version-index\",\n          \"rejected\": true\n        }\n      ]\n    },\n    {\n      \"id\": \"embed-expansions-per-member-and-directive\",\n      \"passed\": true,\n      \"detail\": {\n        \"directives\": 15,\n        \"expanded_members\": 15,\n        \"platform_reachability_proved\": false\n      }\n    },\n    {\n      \"id\": \"inline-SVG-bodies-exact-not-authorship\",\n      \"passed\": true,\n      \"detail\": {\n        \"count\": 18,\n        \"provenance\": \"NOT_DETERMINED\"\n      }\n    },\n    {\n      \"id\": \"fixture-example-capture-list-per-member\",\n      \"passed\": true,\n      \"detail\": {\n        \"count\": 29,\n        \"literal-fixtures-exhaustive-origin-proof\": false\n      }\n    },\n    {\n      \"id\": \"three-patches-exact-diff-paths-and-file-pins\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"patch-manifest-mygo-v0.8.3-patch-files.json\",\n      \"passed\": true,\n      \"detail\": {\n        \"members\": 26\n      }\n    },\n    {\n      \"id\": \"patch-manifest-mygo-v0.8.3-native-input-files.json\",\n      \"passed\": true,\n      \"detail\": {\n        \"members\": 7\n      }\n    },\n    {\n      \"id\": \"patch-manifests-disjoint\",\n      \"passed\": true,\n      \"detail\": {\n        \"union_count\": 33,\n        \"intersection\": []\n      }\n    },\n    {\n      \"id\": \"historical-source-correspondence-per-file\",\n      \"passed\": true,\n      \"detail\": {\n        \"files\": 25,\n        \"same_as_first_batch\": 24,\n        \"workspace_same_as_reference_at_B01\": 24\n      }\n    },\n    {\n      \"id\": \"run7-historical-36-named-RUN-PASS-readback\",\n      \"passed\": true,\n      \"detail\": {\n        \"identities\": [\n          \"levnote.local/native/app::TestDrawioCloneAppExactDiskUndoRedoAndReopen\",\n          \"levnote.local/native/modules/markdownview::TestTableCellSessionDraftCapturePreservesConfirmedTextAndHost\",\n          \"levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureRejectsBudgetAndInvalidLimit\",\n          \"levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureSnapshotBudgetAndEmptyValue\",\n          \"levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureAcceptsExactFourMiBBoundary\",\n          \"levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureSeparatesObservedAndConfirmedSelection\",\n          \"levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureCompositionBaselineAndUnmark\",\n          \"levnote.local/native/app::TestDrawioMultiDeleteAppExactDiskUndoAndReopen\",\n          \"levnote.local/native/modules/graphview::TestFieldSearchPureOrderUTF16AndSharedOptions\",\n          \"levnote.local/native/modules/graphview::TestFieldSearchDrawioDecodedEdgesCurrentPageAndRefusal\",\n          \"levnote.local/native/modules/graphview::TestFieldSearchUIRealToolbarKeyboardFindNoteReplaceAll\",\n          \"levnote.local/native/app::TestBuiltinSourceFoldProviderUsesGoAndStrictJSONStructure\",\n          \"levnote.local/native/app::TestSourceFoldFailureDiagnosticsAndUnsupportedProfilesStayVisible\",\n          \"levnote.local/native/app::TestSourceFoldCommandsUseCurrentCaretAndRemainViewOnly\",\n          \"levnote.local/native/app::TestSourceFoldCommandsAreAvailableForReadonlyAndSplitAndRejectIME\",\n          \"levnote.local/native/app::TestSourceFoldOpeningBracketCommandsPreserveReadonlySourceAndSplit\",\n          \"levnote.local/native/app::TestInstalledCustomGoRouteIsNotForcedGoAndReconfigurationInvalidatesTargets\",\n          \"levnote.local/native/app::TestConfigureTabClearsFoldingForInspectorAndBinaryOwners\",\n          \"levnote.local/native/app::TestSourceFoldOversizeStopsAtEditorByteBudget\",\n          \"levnote.local/native/app::TestFoldPaletteRejectsOldOwnerAfterTabSwitch\",\n          \"levnote.local/native/app::TestSourceFoldPaletteAvailabilityTracksProfileAndReadonly\",\n          \"levnote.local/native/formats/markdown::TestNestedListDescriptorsPreserveSourceAndTaskRanges\",\n          \"levnote.local/native/formats/markdown::TestNestedListExportKeepsMixedListStructureAndInertTasks\",\n          \"levnote.local/native/formats/markdown::TestListColumnsPreserveRealNestingReturnsTasksAndOrderedStarts\",\n          \"levnote.local/native/formats/markdown::TestNestedSameDepthTypeSwitchStaysInsideParentListItem\",\n          \"levnote.local/native/formats/markdown::TestUnsupportedListContinuationAndInnerFenceWarnAndStayVisible\",\n          \"levnote.local/native/formats/markdown::TestNestedListDepthLimitPreservesRemainingSource\",\n          \"levnote.local/native/modules/markdownview::TestNestedTaskControlsToggleExactMarkerAndUndo\",\n          \"levnote.local/native/modules/markdownview::TestListPreviewNumberingFollowsParentAndTypeRuns\",\n          \"levnote.local/native/modules/markdownview::TestListPreviewNumberingLargestStartContinuesBeyondMarkerWidth\",\n          \"levnote.local/native/modules/markdownview::TestListPreviewNumberingVirtualScrollPreservesCheckboxIdentity\",\n          \"levnote.local/native/core/text::TestSelectionSetNormalizationDirectionsPrimaryAndBoundaries\",\n          \"levnote.local/native/core/text::TestSelectionSetValidationAnd256Limit\",\n          \"levnote.local/native/core/text::TestSelectionSetGenerationCompatibilityAndNoSingleSelectionAllocation\",\n          \"levnote.local/native/core/text::TestSelectionSetSnapshotAndHistoryOwnTheirSlices\",\n          \"levnote.local/native/core/text::TestSelectionSetOrdinaryAndCompositionGroupsRestoreEverything\"\n        ],\n        \"new_go_execution\": false\n      }\n    },\n    {\n      \"id\": \"Task130-three-historical-field-search-identities\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"every-historical-ZIP-member-bytes-hash-manifest-set\",\n      \"passed\": true,\n      \"detail\": [\n        {\n          \"archive\": \"native/downloads/LevNote-Drawio-preview-20261115.4-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        },\n        {\n          \"archive\": \"native/downloads/LevNote-Features-preview-20261115.3-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        },\n        {\n          \"archive\": \"native/downloads/LevNote-Flowix-preview-20261116.5-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        },\n        {\n          \"archive\": \"native/downloads/LevNote-Flowix-preview-20261116.6-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        },\n        {\n          \"archive\": \"native/downloads/LevNote-Modern-UI-preview-20261115.2-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        },\n        {\n          \"archive\": \"native/downloads/LevNote-VSCode-UI-preview-20261115.1-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        },\n        {\n          \"archive\": \"native/downloads/LevNote-native-worker-20261110.29-windows-x64.zip\",\n          \"members\": 26,\n          \"payloads\": 25,\n          \"passed\": true\n        }\n      ]\n    },\n    {\n      \"id\": \"fourteen-static-copy-mappings-individually-sourced\",\n      \"passed\": true,\n      \"detail\": \"Current contract only; not generation or legal approval.\"\n    },\n    {\n      \"id\": \"third-patch-and-manifests-only-candidates\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"all-nine-A16-final-gates-remain-open\",\n      \"passed\": true,\n      \"detail\": null\n    },\n    {\n      \"id\": \"new-entry-and-crosswalk-local-links\",\n      \"passed\": false,\n      \"detail\": {\n        \"checked\": 78,\n        \"broken\": [\n          {\n            \"document\": \"HANDOFF.md\",\n            \"target\": \"../s373-result.md\"\n          },\n          {\n            \"document\": \"HANDOFF.md\",\n            \"target\": \"verification.json\"\n          },\n          {\n            \"document\": \"HANDOFF.md\",\n            \"target\": \"artifact-manifest.json\"\n          }\n        ],\n        \"limits\": \"Inline local link existence only; no fragments, remote requests or semantic approval.\"\n      }\n    }\n  ],\n  \"workspace_changes_since_B01_snapshot\": [\n    \"native/app/command_palette.go\",\n    \"native/app/find_keyboard_lifecycle_test.go\",\n    \"native/app/find_keyboard_test.go\",\n    \"native/app/search_navigation.go\",\n    \"native/app/search_navigation_test.go\",\n    \"native/app/workbench_chrome.go\",\n    \"native/formats/drawio/parse.go\",\n    \"native/modules/graphview/scene_preview.go\"\n  ],\n  \"workspace_observation_limit\": \"Changes by other slices do not rewrite frozen reference history; rebind to selected source before final use.\",\n  \"goals_report_archive\": \"HOST_COPY_REQUIRED_OUTSIDE_WRITABLE_ROOT\",\n  \"production_signing_or_formal_execution\": false\n}\n",
+    "parsed_result": {
+      "schema": "s373-a16-readonly-verification-v1",
+      "recorded_at_utc": "2026-11-29T05:33:32.701019+00:00",
+      "status": "FAIL",
+      "passed": 25,
+      "total": 27,
+      "scope": "Document and per-member static integrity checks only; S373 self-check, independent X review still pending; no legal, A7, A17/L5, Windows, CI or release approval.",
+      "checks": [
+        {
+          "id": "immutable-inputs-identity-and-content",
+          "passed": true,
+          "detail": {
+            "count": 1913,
+            "mismatches": []
+          }
+        },
+        {
+          "id": "A7-reference-tree-exact-member-set",
+          "passed": true,
+          "detail": {
+            "before": 1836,
+            "after": 1836,
+            "missing": [],
+            "extra": []
+          }
+        },
+        {
+          "id": "new-files-create-only-no-hardlinks",
+          "passed": true,
+          "detail": {
+            "output_count_at_check": 9,
+            "outputs": [
+              "CAPABILITY-CROSSWALK.md",
+              "HANDOFF.md",
+              "LICENSES-AND-SOURCES.md",
+              "PACKAGE-SOURCES.md",
+              "inputs.json",
+              "open-items.json",
+              "package-register.json",
+              "source-register.json",
+              "verify.py"
+            ]
+          }
+        },
+        {
+          "id": "batch-lists-disjoint-and-at-most-ten",
+          "passed": true,
+          "detail": [
+            {
+              "id": "B01",
+              "count": 4
+            },
+            {
+              "id": "B02",
+              "count": 5
+            },
+            {
+              "id": "B03",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": "sufficiency-and-production-selection-stay-open",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "module-versions-and-license-copies-per-module",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "Go-license-origin-and-copy",
+          "passed": true,
+          "detail": "Go toolchain not executed; local license identity only."
+        },
+        {
+          "id": "native-inventory-every-member-and-source-pointer",
+          "passed": true,
+          "detail": {
+            "count": 1422,
+            "mismatches": []
+          }
+        },
+        {
+          "id": "native-each-row-has-origin-and-explicit-membership-boundary",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "four-local-version-chains-exact-member-binding",
+          "passed": false,
+          "detail": {
+            "chains": 4,
+            "member_bindings": 18,
+            "scan_scope": "MyGo i18n + x/text CLDR const/header; typesetting unicodedata Unicode version header; PSL table revision; immutable local reference files only."
+          }
+        },
+        {
+          "id": "CLDR-48.2.0-separate-materials-and-NOT_DETERMINED",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "six-in-memory-version-controls-rejected",
+          "passed": true,
+          "detail": [
+            {
+              "case": "delete-L-D09",
+              "rejected": true
+            },
+            {
+              "case": "duplicate-source-id",
+              "rejected": true
+            },
+            {
+              "case": "borrow-CLDR32-record",
+              "rejected": true
+            },
+            {
+              "case": "member-hash-tamper",
+              "rejected": true
+            },
+            {
+              "case": "missing-version-member",
+              "rejected": true
+            },
+            {
+              "case": "delete-record-and-version-index",
+              "rejected": true
+            }
+          ]
+        },
+        {
+          "id": "embed-expansions-per-member-and-directive",
+          "passed": true,
+          "detail": {
+            "directives": 15,
+            "expanded_members": 15,
+            "platform_reachability_proved": false
+          }
+        },
+        {
+          "id": "inline-SVG-bodies-exact-not-authorship",
+          "passed": true,
+          "detail": {
+            "count": 18,
+            "provenance": "NOT_DETERMINED"
+          }
+        },
+        {
+          "id": "fixture-example-capture-list-per-member",
+          "passed": true,
+          "detail": {
+            "count": 29,
+            "literal-fixtures-exhaustive-origin-proof": false
+          }
+        },
+        {
+          "id": "three-patches-exact-diff-paths-and-file-pins",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "patch-manifest-mygo-v0.8.3-patch-files.json",
+          "passed": true,
+          "detail": {
+            "members": 26
+          }
+        },
+        {
+          "id": "patch-manifest-mygo-v0.8.3-native-input-files.json",
+          "passed": true,
+          "detail": {
+            "members": 7
+          }
+        },
+        {
+          "id": "patch-manifests-disjoint",
+          "passed": true,
+          "detail": {
+            "union_count": 33,
+            "intersection": []
+          }
+        },
+        {
+          "id": "historical-source-correspondence-per-file",
+          "passed": true,
+          "detail": {
+            "files": 25,
+            "same_as_first_batch": 24,
+            "workspace_same_as_reference_at_B01": 24
+          }
+        },
+        {
+          "id": "run7-historical-36-named-RUN-PASS-readback",
+          "passed": true,
+          "detail": {
+            "identities": [
+              "levnote.local/native/app::TestDrawioCloneAppExactDiskUndoRedoAndReopen",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCapturePreservesConfirmedTextAndHost",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureRejectsBudgetAndInvalidLimit",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureSnapshotBudgetAndEmptyValue",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureAcceptsExactFourMiBBoundary",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureSeparatesObservedAndConfirmedSelection",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureCompositionBaselineAndUnmark",
+              "levnote.local/native/app::TestDrawioMultiDeleteAppExactDiskUndoAndReopen",
+              "levnote.local/native/modules/graphview::TestFieldSearchPureOrderUTF16AndSharedOptions",
+              "levnote.local/native/modules/graphview::TestFieldSearchDrawioDecodedEdgesCurrentPageAndRefusal",
+              "levnote.local/native/modules/graphview::TestFieldSearchUIRealToolbarKeyboardFindNoteReplaceAll",
+              "levnote.local/native/app::TestBuiltinSourceFoldProviderUsesGoAndStrictJSONStructure",
+              "levnote.local/native/app::TestSourceFoldFailureDiagnosticsAndUnsupportedProfilesStayVisible",
+              "levnote.local/native/app::TestSourceFoldCommandsUseCurrentCaretAndRemainViewOnly",
+              "levnote.local/native/app::TestSourceFoldCommandsAreAvailableForReadonlyAndSplitAndRejectIME",
+              "levnote.local/native/app::TestSourceFoldOpeningBracketCommandsPreserveReadonlySourceAndSplit",
+              "levnote.local/native/app::TestInstalledCustomGoRouteIsNotForcedGoAndReconfigurationInvalidatesTargets",
+              "levnote.local/native/app::TestConfigureTabClearsFoldingForInspectorAndBinaryOwners",
+              "levnote.local/native/app::TestSourceFoldOversizeStopsAtEditorByteBudget",
+              "levnote.local/native/app::TestFoldPaletteRejectsOldOwnerAfterTabSwitch",
+              "levnote.local/native/app::TestSourceFoldPaletteAvailabilityTracksProfileAndReadonly",
+              "levnote.local/native/formats/markdown::TestNestedListDescriptorsPreserveSourceAndTaskRanges",
+              "levnote.local/native/formats/markdown::TestNestedListExportKeepsMixedListStructureAndInertTasks",
+              "levnote.local/native/formats/markdown::TestListColumnsPreserveRealNestingReturnsTasksAndOrderedStarts",
+              "levnote.local/native/formats/markdown::TestNestedSameDepthTypeSwitchStaysInsideParentListItem",
+              "levnote.local/native/formats/markdown::TestUnsupportedListContinuationAndInnerFenceWarnAndStayVisible",
+              "levnote.local/native/formats/markdown::TestNestedListDepthLimitPreservesRemainingSource",
+              "levnote.local/native/modules/markdownview::TestNestedTaskControlsToggleExactMarkerAndUndo",
+              "levnote.local/native/modules/markdownview::TestListPreviewNumberingFollowsParentAndTypeRuns",
+              "levnote.local/native/modules/markdownview::TestListPreviewNumberingLargestStartContinuesBeyondMarkerWidth",
+              "levnote.local/native/modules/markdownview::TestListPreviewNumberingVirtualScrollPreservesCheckboxIdentity",
+              "levnote.local/native/core/text::TestSelectionSetNormalizationDirectionsPrimaryAndBoundaries",
+              "levnote.local/native/core/text::TestSelectionSetValidationAnd256Limit",
+              "levnote.local/native/core/text::TestSelectionSetGenerationCompatibilityAndNoSingleSelectionAllocation",
+              "levnote.local/native/core/text::TestSelectionSetSnapshotAndHistoryOwnTheirSlices",
+              "levnote.local/native/core/text::TestSelectionSetOrdinaryAndCompositionGroupsRestoreEverything"
+            ],
+            "new_go_execution": false
+          }
+        },
+        {
+          "id": "Task130-three-historical-field-search-identities",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "every-historical-ZIP-member-bytes-hash-manifest-set",
+          "passed": true,
+          "detail": [
+            {
+              "archive": "native/downloads/LevNote-Drawio-preview-20261115.4-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Features-preview-20261115.3-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Flowix-preview-20261116.5-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Flowix-preview-20261116.6-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Modern-UI-preview-20261115.2-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-VSCode-UI-preview-20261115.1-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-native-worker-20261110.29-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "fourteen-static-copy-mappings-individually-sourced",
+          "passed": true,
+          "detail": "Current contract only; not generation or legal approval."
+        },
+        {
+          "id": "third-patch-and-manifests-only-candidates",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "all-nine-A16-final-gates-remain-open",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "new-entry-and-crosswalk-local-links",
+          "passed": false,
+          "detail": {
+            "checked": 78,
+            "broken": [
+              {
+                "document": "HANDOFF.md",
+                "target": "../s373-result.md"
+              },
+              {
+                "document": "HANDOFF.md",
+                "target": "verification.json"
+              },
+              {
+                "document": "HANDOFF.md",
+                "target": "artifact-manifest.json"
+              }
+            ],
+            "limits": "Inline local link existence only; no fragments, remote requests or semantic approval."
+          }
+        }
+      ],
+      "workspace_changes_since_B01_snapshot": [
+        "native/app/command_palette.go",
+        "native/app/find_keyboard_lifecycle_test.go",
+        "native/app/find_keyboard_test.go",
+        "native/app/search_navigation.go",
+        "native/app/search_navigation_test.go",
+        "native/app/workbench_chrome.go",
+        "native/formats/drawio/parse.go",
+        "native/modules/graphview/scene_preview.go"
+      ],
+      "workspace_observation_limit": "Changes by other slices do not rewrite frozen reference history; rebind to selected source before final use.",
+      "goals_report_archive": "HOST_COPY_REQUIRED_OUTSIDE_WRITABLE_ROOT",
+      "production_signing_or_formal_execution": false
+    },
+    "stderr": "",
+    "initial_verifier_bytes_separately_pinned": false,
+    "classification": "Document verifier failure preserved, not a product run."
+  },
+  "correction": {
+    "problem": "Scanner consumed the prose full stop as CLDR version 48.2.0.; default check also found three B03 targets not yet created.",
+    "evidence": "Actual three first-line headers contain from CLDR 48.2.0. DO NOT EDIT.; tables.go separately declares 48.2.0. No input/version/source register was changed.",
+    "repair": "Version regex now requires digit groups separated by internal dots; --preseal lists only the three declared B03 links as not yet checked. Final default mode defers nothing and requires artifact manifest.",
+    "failure_disposition": "No rejected result deleted; complete original stdout is above."
+  },
+  "preseal_attempt": {
+    "argv": [
+      "python3",
+      "-B",
+      "tasks/s373-a16-20261129/verify.py",
+      "--preseal"
+    ],
+    "exit": 0,
+    "stdout_bytes": 12719,
+    "stdout_sha256": "90f03bc2a1df8de43a405ad52be29360ff32e0f601aaf20927791093435d32a0",
+    "result": {
+      "schema": "s373-a16-readonly-verification-v1",
+      "phase": "PRESEAL",
+      "recorded_at_utc": "2026-11-29T05:34:56.605656+00:00",
+      "status": "PASS",
+      "passed": 27,
+      "total": 27,
+      "explicitly_deferred_B03_targets": [
+        {
+          "document": "HANDOFF.md",
+          "target": "../s373-result.md",
+          "state": "NEXT_BATCH_NOT_YET_CREATED_NOT_CHECKED"
+        },
+        {
+          "document": "HANDOFF.md",
+          "target": "verification.json",
+          "state": "NEXT_BATCH_NOT_YET_CREATED_NOT_CHECKED"
+        },
+        {
+          "document": "HANDOFF.md",
+          "target": "artifact-manifest.json",
+          "state": "NEXT_BATCH_NOT_YET_CREATED_NOT_CHECKED"
+        }
+      ],
+      "scope": "Document and per-member static integrity checks only; S373 self-check, independent X review still pending; no legal, A7, A17/L5, Windows, CI or release approval.",
+      "checks": [
+        {
+          "id": "immutable-inputs-identity-and-content",
+          "passed": true,
+          "detail": {
+            "count": 1913,
+            "mismatches": []
+          }
+        },
+        {
+          "id": "A7-reference-tree-exact-member-set",
+          "passed": true,
+          "detail": {
+            "before": 1836,
+            "after": 1836,
+            "missing": [],
+            "extra": []
+          }
+        },
+        {
+          "id": "new-files-create-only-no-hardlinks",
+          "passed": true,
+          "detail": {
+            "output_count_at_check": 9,
+            "outputs": [
+              "CAPABILITY-CROSSWALK.md",
+              "HANDOFF.md",
+              "LICENSES-AND-SOURCES.md",
+              "PACKAGE-SOURCES.md",
+              "inputs.json",
+              "open-items.json",
+              "package-register.json",
+              "source-register.json",
+              "verify.py"
+            ]
+          }
+        },
+        {
+          "id": "batch-lists-disjoint-and-at-most-ten",
+          "passed": true,
+          "detail": [
+            {
+              "id": "B01",
+              "count": 4
+            },
+            {
+              "id": "B02",
+              "count": 5
+            },
+            {
+              "id": "B03",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": "sufficiency-and-production-selection-stay-open",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "module-versions-and-license-copies-per-module",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "Go-license-origin-and-copy",
+          "passed": true,
+          "detail": "Go toolchain not executed; local license identity only."
+        },
+        {
+          "id": "native-inventory-every-member-and-source-pointer",
+          "passed": true,
+          "detail": {
+            "count": 1422,
+            "mismatches": []
+          }
+        },
+        {
+          "id": "native-each-row-has-origin-and-explicit-membership-boundary",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "four-local-version-chains-exact-member-binding",
+          "passed": true,
+          "detail": {
+            "chains": 4,
+            "member_bindings": 18,
+            "scan_scope": "MyGo i18n + x/text CLDR const/header; typesetting unicodedata Unicode version header; PSL table revision; immutable local reference files only."
+          }
+        },
+        {
+          "id": "CLDR-48.2.0-separate-materials-and-NOT_DETERMINED",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "six-in-memory-version-controls-rejected",
+          "passed": true,
+          "detail": [
+            {
+              "case": "delete-L-D09",
+              "rejected": true
+            },
+            {
+              "case": "duplicate-source-id",
+              "rejected": true
+            },
+            {
+              "case": "borrow-CLDR32-record",
+              "rejected": true
+            },
+            {
+              "case": "member-hash-tamper",
+              "rejected": true
+            },
+            {
+              "case": "missing-version-member",
+              "rejected": true
+            },
+            {
+              "case": "delete-record-and-version-index",
+              "rejected": true
+            }
+          ]
+        },
+        {
+          "id": "embed-expansions-per-member-and-directive",
+          "passed": true,
+          "detail": {
+            "directives": 15,
+            "expanded_members": 15,
+            "platform_reachability_proved": false
+          }
+        },
+        {
+          "id": "inline-SVG-bodies-exact-not-authorship",
+          "passed": true,
+          "detail": {
+            "count": 18,
+            "provenance": "NOT_DETERMINED"
+          }
+        },
+        {
+          "id": "fixture-example-capture-list-per-member",
+          "passed": true,
+          "detail": {
+            "count": 29,
+            "literal-fixtures-exhaustive-origin-proof": false
+          }
+        },
+        {
+          "id": "three-patches-exact-diff-paths-and-file-pins",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "patch-manifest-mygo-v0.8.3-patch-files.json",
+          "passed": true,
+          "detail": {
+            "members": 26
+          }
+        },
+        {
+          "id": "patch-manifest-mygo-v0.8.3-native-input-files.json",
+          "passed": true,
+          "detail": {
+            "members": 7
+          }
+        },
+        {
+          "id": "patch-manifests-disjoint",
+          "passed": true,
+          "detail": {
+            "union_count": 33,
+            "intersection": []
+          }
+        },
+        {
+          "id": "historical-source-correspondence-per-file",
+          "passed": true,
+          "detail": {
+            "files": 25,
+            "same_as_first_batch": 24,
+            "workspace_same_as_reference_at_B01": 24
+          }
+        },
+        {
+          "id": "run7-historical-36-named-RUN-PASS-readback",
+          "passed": true,
+          "detail": {
+            "identities": [
+              "levnote.local/native/app::TestDrawioCloneAppExactDiskUndoRedoAndReopen",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCapturePreservesConfirmedTextAndHost",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureRejectsBudgetAndInvalidLimit",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureSnapshotBudgetAndEmptyValue",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureAcceptsExactFourMiBBoundary",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureSeparatesObservedAndConfirmedSelection",
+              "levnote.local/native/modules/markdownview::TestTableCellSessionDraftCaptureCompositionBaselineAndUnmark",
+              "levnote.local/native/app::TestDrawioMultiDeleteAppExactDiskUndoAndReopen",
+              "levnote.local/native/modules/graphview::TestFieldSearchPureOrderUTF16AndSharedOptions",
+              "levnote.local/native/modules/graphview::TestFieldSearchDrawioDecodedEdgesCurrentPageAndRefusal",
+              "levnote.local/native/modules/graphview::TestFieldSearchUIRealToolbarKeyboardFindNoteReplaceAll",
+              "levnote.local/native/app::TestBuiltinSourceFoldProviderUsesGoAndStrictJSONStructure",
+              "levnote.local/native/app::TestSourceFoldFailureDiagnosticsAndUnsupportedProfilesStayVisible",
+              "levnote.local/native/app::TestSourceFoldCommandsUseCurrentCaretAndRemainViewOnly",
+              "levnote.local/native/app::TestSourceFoldCommandsAreAvailableForReadonlyAndSplitAndRejectIME",
+              "levnote.local/native/app::TestSourceFoldOpeningBracketCommandsPreserveReadonlySourceAndSplit",
+              "levnote.local/native/app::TestInstalledCustomGoRouteIsNotForcedGoAndReconfigurationInvalidatesTargets",
+              "levnote.local/native/app::TestConfigureTabClearsFoldingForInspectorAndBinaryOwners",
+              "levnote.local/native/app::TestSourceFoldOversizeStopsAtEditorByteBudget",
+              "levnote.local/native/app::TestFoldPaletteRejectsOldOwnerAfterTabSwitch",
+              "levnote.local/native/app::TestSourceFoldPaletteAvailabilityTracksProfileAndReadonly",
+              "levnote.local/native/formats/markdown::TestNestedListDescriptorsPreserveSourceAndTaskRanges",
+              "levnote.local/native/formats/markdown::TestNestedListExportKeepsMixedListStructureAndInertTasks",
+              "levnote.local/native/formats/markdown::TestListColumnsPreserveRealNestingReturnsTasksAndOrderedStarts",
+              "levnote.local/native/formats/markdown::TestNestedSameDepthTypeSwitchStaysInsideParentListItem",
+              "levnote.local/native/formats/markdown::TestUnsupportedListContinuationAndInnerFenceWarnAndStayVisible",
+              "levnote.local/native/formats/markdown::TestNestedListDepthLimitPreservesRemainingSource",
+              "levnote.local/native/modules/markdownview::TestNestedTaskControlsToggleExactMarkerAndUndo",
+              "levnote.local/native/modules/markdownview::TestListPreviewNumberingFollowsParentAndTypeRuns",
+              "levnote.local/native/modules/markdownview::TestListPreviewNumberingLargestStartContinuesBeyondMarkerWidth",
+              "levnote.local/native/modules/markdownview::TestListPreviewNumberingVirtualScrollPreservesCheckboxIdentity",
+              "levnote.local/native/core/text::TestSelectionSetNormalizationDirectionsPrimaryAndBoundaries",
+              "levnote.local/native/core/text::TestSelectionSetValidationAnd256Limit",
+              "levnote.local/native/core/text::TestSelectionSetGenerationCompatibilityAndNoSingleSelectionAllocation",
+              "levnote.local/native/core/text::TestSelectionSetSnapshotAndHistoryOwnTheirSlices",
+              "levnote.local/native/core/text::TestSelectionSetOrdinaryAndCompositionGroupsRestoreEverything"
+            ],
+            "new_go_execution": false
+          }
+        },
+        {
+          "id": "Task130-three-historical-field-search-identities",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "every-historical-ZIP-member-bytes-hash-manifest-set",
+          "passed": true,
+          "detail": [
+            {
+              "archive": "native/downloads/LevNote-Drawio-preview-20261115.4-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Features-preview-20261115.3-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Flowix-preview-20261116.5-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Flowix-preview-20261116.6-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-Modern-UI-preview-20261115.2-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-VSCode-UI-preview-20261115.1-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            },
+            {
+              "archive": "native/downloads/LevNote-native-worker-20261110.29-windows-x64.zip",
+              "members": 26,
+              "payloads": 25,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "fourteen-static-copy-mappings-individually-sourced",
+          "passed": true,
+          "detail": "Current contract only; not generation or legal approval."
+        },
+        {
+          "id": "third-patch-and-manifests-only-candidates",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "all-nine-A16-final-gates-remain-open",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "id": "new-entry-and-crosswalk-local-links",
+          "passed": true,
+          "detail": {
+            "observed_existing": 75,
+            "broken": [],
+            "explicitly_deferred_B03_targets": [
+              {
+                "document": "HANDOFF.md",
+                "target": "../s373-result.md",
+                "state": "NEXT_BATCH_NOT_YET_CREATED_NOT_CHECKED"
+              },
+              {
+                "document": "HANDOFF.md",
+                "target": "verification.json",
+                "state": "NEXT_BATCH_NOT_YET_CREATED_NOT_CHECKED"
+              },
+              {
+                "document": "HANDOFF.md",
+                "target": "artifact-manifest.json",
+                "state": "NEXT_BATCH_NOT_YET_CREATED_NOT_CHECKED"
+              }
+            ],
+            "limits": "Inline local link existence only; no fragments, remote requests or semantic approval. --preseal permits only three declared next-batch targets to remain absent; default final mode permits none."
+          }
+        }
+      ],
+      "workspace_changes_since_B01_snapshot": [
+        "native/app/command_palette.go",
+        "native/app/find_keyboard_lifecycle_test.go",
+        "native/app/find_keyboard_test.go",
+        "native/app/search_navigation.go",
+        "native/app/search_navigation_test.go",
+        "native/app/workbench_chrome.go",
+        "native/formats/drawio/parse.go",
+        "native/modules/graphview/draw.go",
+        "native/modules/graphview/scene_preview.go"
+      ],
+      "workspace_observation_limit": "Changes by other slices do not rewrite frozen reference history; rebind to selected source before final use.",
+      "goals_report_archive": "HOST_COPY_REQUIRED_OUTSIDE_WRITABLE_ROOT",
+      "production_signing_or_formal_execution": false
+    },
+    "stderr": ""
+  },
+  "postseal_readback_command": [
+    "python3",
+    "-B",
+    "tasks/s373-a16-20261129/verify.py"
+  ],
+  "postseal_policy": "Run after all B03 files exist. Default mode checks their links and artifact-manifest hashes; prints fresh read-only receipt without rewriting this preseal receipt. Manifest-self check adds one item, explaining 27 preseal versus 28 final checks.",
+  "license_sufficiency": "NOT_DETERMINED",
+  "production_signing_or_formal_execution": false
+}

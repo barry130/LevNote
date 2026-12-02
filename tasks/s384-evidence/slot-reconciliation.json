@@ -1,0 +1,11 @@
+{
+  "samples": 403,
+  "first": "2026-11-29T06:16:20.480139+00:00",
+  "last": "2026-11-29T06:18:09.277860+00:00",
+  "foreign_samples": [],
+  "launch_groups": {
+    "run-01": 44106,
+    "run-02": 45555
+  },
+  "competing_lock_exit": 1
+}

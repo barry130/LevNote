@@ -1,0 +1,197 @@
+{
+  "kind": "STATIC_ONLY_NOT_GO_VALIDATION",
+  "task": "S429",
+  "reviewer": "X141",
+  "review": "X141f",
+  "baselineMatch": true,
+  "x141eReportSHA256": "4e1130b0c54039b805f0cd9052dfba028014d7ff060e981e9948ee8a5823b8dd",
+  "scopeChanged": [
+    "native/app/markdown_image_reference_app_test.go"
+  ],
+  "protectedImages": [
+    {
+      "path": "native/ui/editor/contract.go",
+      "bytes": 13981,
+      "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914",
+      "unchanged": true
+    },
+    {
+      "path": "native/formats/markdown/image.go",
+      "bytes": 31147,
+      "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c",
+      "unchanged": true
+    },
+    {
+      "path": "native/formats/markdown/image_test.go",
+      "bytes": 34735,
+      "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83",
+      "unchanged": true
+    },
+    {
+      "path": "native/modules/markdownview/image_reference.go",
+      "bytes": 6112,
+      "sha256": "9f44f9169865a3ee8ca949d166444d7ea27c09120ad53229407fef5b1d585a33",
+      "unchanged": true
+    },
+    {
+      "path": "native/modules/markdownview/image_reference_test.go",
+      "bytes": 42132,
+      "sha256": "5ff2cdcde65af95c8efdfa0da01a7846ef1f8f446bc739cae4279aff239a0f8b",
+      "unchanged": true
+    }
+  ],
+  "topLevelIdentities": {
+    "before": 18,
+    "after": 16,
+    "s421b": 16,
+    "equalToS421b": true,
+    "names": [
+      "TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+      "TestA9AssetStageShortWriteCloseAndVerificationFailures",
+      "TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+      "TestA9AssetCleanupFailureRecordsActualOrphan",
+      "TestA9AssetTransactionCommitsOneUndoableReference",
+      "TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+      "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+      "TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+      "TestA9AssetCallbackReentryCannotWriteSuccessor",
+      "TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+      "TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+      "TestA9AssetNotificationAndCompletionAreExactlyOnce",
+      "TestA9AssetCanceledRunningWorkRetainsReservation",
+      "TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+      "TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+      "TestA9AssetRetiredReportCannotReachSuccessor"
+    ]
+  },
+  "preservedOracles": [
+    {
+      "name": "TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+      "sha256": "be55a893d651c50b10b10e0bae7df9f94c8c85e3389d7f3daa0cd68fd2bdce87",
+      "equalToS421b": true,
+      "equalToS429Before": true
+    },
+    {
+      "name": "TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+      "sha256": "8b9b852c8959f0fbcb970fe5322a8fe9ba17e177a59094df889b6fd0ca321adb",
+      "equalToS421b": true,
+      "equalToS429Before": true
+    },
+    {
+      "name": "TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+      "sha256": "3c23858b41e814dccc06d94169bf35f70aa0e970392b945e5ce0f02978752af7",
+      "equalToS421b": true,
+      "equalToS429Before": true
+    },
+    {
+      "name": "TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+      "sha256": "416795e3bf66e4fc430e9135f408dfc12a1984b140eb01ac9e387956f76a0750",
+      "equalToS421b": true,
+      "equalToS429Before": true
+    },
+    {
+      "name": "TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+      "sha256": "40dd7e29d7873d6546443aa50be17dadd82435a5b0e2dad713010cf8cf349f4a",
+      "equalToS421b": true,
+      "equalToS429Before": true
+    }
+  ],
+  "lexicalDelimitersBalanced": true,
+  "whitespaceCheck": {
+    "command": "git diff --check -- native/app/markdown_image_reference_app_test.go",
+    "exit": 0,
+    "output": ""
+  },
+  "lineIndex": {
+    "O14": 861,
+    "O17": 1104,
+    "O18": 1289,
+    "O22": 1608,
+    "O23": 1685
+  },
+  "statuses": [
+    {
+      "oracle": "O11",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O12",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O13",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O14",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O15",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O16",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O17",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O18",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O19",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O20",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O21",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O22",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O23",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O24",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O25",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    },
+    {
+      "oracle": "O26",
+      "registration": "NOT_REGISTERED",
+      "run": "NOT_RUN"
+    }
+  ],
+  "goInvoked": false,
+  "gofmtInvoked": false,
+  "productTestsRun": false
+}

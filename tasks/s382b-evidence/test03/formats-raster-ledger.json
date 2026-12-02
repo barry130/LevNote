@@ -1,0 +1,785 @@
+{
+  "time": "2026-11-29T06:23:41.447050+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitEncodedJPEGVariants",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitEncodedJPEGVariants/grayscale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitEncodedJPEGVariants/three_component",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGGrayscaleBudgetAndFillBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGPublicEXIF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGSOSEnvelope",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGSOSEnvelope/bad_spectral_end",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGSOSEnvelope/bad_spectral_start",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGSOSEnvelope/bad_table_selector",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGSOSEnvelope/unknown_selector",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGTruncatedAndOversized",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/four_component",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/lossless",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/mixed_chroma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/nonmaximal_luma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/progressive",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/sampling_three",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/total_sampling",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitJPEGUnsupportedModesAndSampling/unsupported_marker",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGLengthAndCRCIndependentEnvelope",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGMetadataAndTransparency",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/apng_control",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/apng_frame_control",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/apng_frame_data",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/compressed_limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/illegal_color_depth",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/interlaced",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/sixteen_bit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/too_many_chunks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/too_many_pixels",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/too_wide",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/trailing_bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/trns_after_idat",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/truncated_ihdr",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitPNGRejections/unknown_critical",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitReaderAtFailures",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitValidPNGVariants",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitValidPNGVariants/grayscale8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitValidPNGVariants/paletted1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitValidPNGVariants/paletted8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitValidPNGVariants/truecolor8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestAdmitValidPNGVariants/truecoloralpha8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeCancellation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeCancellation/after_codec",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeCancellation/between_conversion_rows",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeCancellation/during_final_row",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeCancellation/during_reads",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeCancellation/initially",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeJPEGEXIFOrientation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeJPEGKnownRegions",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeJPEGKnownRegions/grayscale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeJPEGKnownRegions/three_component",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGExactPixels",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGExactPixels/grayscale",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGExactPixels/palette",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGExactPixels/truecolor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGExactPixels/truecolor_alpha",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_2",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_3",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_4",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_5",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_6",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_7",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodePNGOrientationExact/orientation_8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeReaderFailures",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeReaderFailures/before_admission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeReaderFailures/during_codec",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsCorruptAdmittedPayloads",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsCorruptAdmittedPayloads/jpeg_truncated_after_sos",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsCorruptAdmittedPayloads/png_bad_idat_crc",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsCorruptAdmittedPayloads/png_corrupt_idat",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication/dimension_mismatch",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication/empty_surface",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication/orientation_outside_range",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication/oversize_side",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication/pixel_count_disagrees",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRejectsDecodedBoundsBeforePublication/too_many_pixels",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeResultRetainsNoReader",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestDecodeRunsAdmissionInternally",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestExactLimitsAndCheckedArithmetic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestExifBoundedParsing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestExifBoundedParsing/absent",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestExifBoundedParsing/big_endian",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestExifBoundedParsing/little_endian",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestJPEGDecoderSurfaceBySampling",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestJPEGDecoderSurfaceBySampling/4:2:0_16x16",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestJPEGDecoderSurfaceBySampling/4:2:0_17x19",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestJPEGDecoderSurfaceBySampling/4:2:2_17x17",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestJPEGDecoderSurfaceBySampling/4:4:0_17x17",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/raster",
+      "test": "TestJPEGDecoderSurfaceBySampling/4:4:4_16x16",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 95
+  },
+  "top": 24,
+  "nested": 71,
+  "expectedCount": 24,
+  "expectedKind": "top",
+  "actualFull": 95,
+  "actualTop": 24,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:23:40.289800056+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/raster",
+      "Elapsed": 0.741
+    }
+  ]
+}

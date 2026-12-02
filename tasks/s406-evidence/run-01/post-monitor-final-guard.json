@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-29T08:17:03.489282+00:00",
+  "finished": "2026-11-29T08:17:03.790121+00:00",
+  "monotonic": 6501.365517986,
+  "label": "after-all-monitor-waits",
+  "elapsed_seconds": 0.30086802400001034,
+  "files_checked": 1540,
+  "directories_checked": 137,
+  "bytes_read": 119092924,
+  "drift": [],
+  "membership_drift": [],
+  "plan_and_freeze_pins": {
+    "execution-plan-frozen.json": true,
+    "frozen-inputs.json": true
+  },
+  "actual_files_sha256": "e0b5818368e5a870f5153efdf7d79729e46fb5d770989272eeb209c3419d997d",
+  "actual_directories_sha256": "374242cf419857edddfee753a4c293c00d4266633b6154567a7539c98d8bb07b",
+  "ok": true
+}

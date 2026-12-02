@@ -1,0 +1,70 @@
+{
+  "time": "2026-11-30T12:44:49.211264+00:00",
+  "original_report": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/x148o-original-report.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500604,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489314459841,
+    "ctime_ns": 1796042689157532279
+  },
+  "supplement": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/x148p-supplement.txt",
+    "bytes": 1909,
+    "sha256": "9fcdba3e07c5d24e2ce98ba409779a3f58d6a8a9455ff6745a68fa205e54fb77",
+    "device": 97,
+    "inode": 1500896,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042689159271598,
+    "ctime_ns": 1796042689159362514
+  },
+  "combined_report": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/x148o-result.md",
+    "bytes": 5047,
+    "sha256": "79ca8c5b9e0dc81ca1fbed2830e97219cfeca3456c6f6590db71adc9af4640a7",
+    "device": 97,
+    "inode": 1500897,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042689175532279,
+    "ctime_ns": 1796042689176251588
+  },
+  "original_binding": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/report-pins.s452-original.json",
+    "bytes": 636,
+    "sha256": "19476e173968439a12771db65c284f70cb3cd8d94698a0bfe6836ef8589a902a",
+    "device": 97,
+    "inode": 1500605,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489341279940,
+    "ctime_ns": 1796042689158532279
+  },
+  "updated_binding": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/report-pins.json",
+    "bytes": 1872,
+    "sha256": "8061d52c420697271899af83c5e1e9e3166e71f57c0f05cb8355022b40a99233",
+    "device": 97,
+    "inode": 1500898,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042689193738417,
+    "ctime_ns": 1796042689193878878
+  },
+  "boundary_bytes": 63,
+  "boundary_hex": "0a2d2d2d2d2d20583134386f204f524947494e414c205245504f5254202f20583134387020535550504c454d454e5420424f554e44415259202d2d2d2d2d0a",
+  "original_prefix_byte_equal": true,
+  "original_source_byte_equal": true,
+  "supplement_source_byte_equal": true,
+  "required_literal_checks": {
+    "X148o": true,
+    "PREFLIGHT_PASS": true,
+    "S445-A9-Base-Freeze-05": true
+  },
+  "discrepancy": "Reported 4245 B / c0c7867ac240c6c7e8afe370b7f4bc4740a949d4a6c3b8a9fe10b0cf44fcbd5a; delivered actual 1909 B / 9fcdba3e07c5d24e2ce98ba409779a3f58d6a8a9455ff6745a68fa205e54fb77; preserved delivered bytes; X148q adjudication pending.",
+  "no_go_invocation": true
+}

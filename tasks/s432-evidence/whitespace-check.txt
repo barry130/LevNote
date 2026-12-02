@@ -1,0 +1,4 @@
+git diff --check -- native/app/markdown_image_reference_app_test.go
+exit=0
+stdout=
+stderr=

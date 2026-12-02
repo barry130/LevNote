@@ -1,0 +1,65 @@
+{
+  "time": "2026-11-29T06:21:43.655364+00:00",
+  "exit": -15,
+  "interrupted": {
+    "reason": "GO_SLOT_OVERLAP",
+    "foreign": [
+      {
+        "pid": 46798,
+        "ppid": 46797,
+        "pgid": 46798,
+        "argv": [
+          "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+          "test",
+          "-json",
+          "-list",
+          ".",
+          "-run",
+          "^$",
+          "-vet=off",
+          "-p=1",
+          "./formats/...",
+          "./modules/..."
+        ]
+      }
+    ],
+    "scan": {
+      "time": "2026-11-29T06:21:43.646852+00:00",
+      "processes": [
+        {
+          "pid": 46798,
+          "ppid": 46797,
+          "pgid": 46798,
+          "argv": [
+            "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+            "test",
+            "-json",
+            "-list",
+            ".",
+            "-run",
+            "^$",
+            "-vet=off",
+            "-p=1",
+            "./formats/...",
+            "./modules/..."
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  }
+}

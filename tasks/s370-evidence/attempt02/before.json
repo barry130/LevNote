@@ -1,0 +1,43 @@
+{
+  "time": "2026-11-29T05:38:04.348Z",
+  "lock": "/tmp/levnote-native-go.slot.lock",
+  "procs": [],
+  "errors": [],
+  "files": [
+    {
+      "path": "native/formats/drawio/parse.go",
+      "bytes": 44156,
+      "sha256": "a4eef6933a05a0c5beaaad8375fe5205381c13068194d46d508e214db1c0d51b"
+    },
+    {
+      "path": "native/formats/drawio/svg.go",
+      "bytes": 16106,
+      "sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c"
+    },
+    {
+      "path": "native/formats/drawio/complex_shapes_test.go",
+      "bytes": 22540,
+      "sha256": "0f4efcc83016b80cf8a91faee2b876aa2631a0f72b35919d4b70f8f78d15e541"
+    },
+    {
+      "path": "native/modules/graphview/draw.go",
+      "bytes": 12366,
+      "sha256": "8204dcc684231e0663ecdba054074d78b49ae6aaa3c820a059bfd35c7c45de8f"
+    },
+    {
+      "path": "native/modules/graphview/drawio_shapes_test.go",
+      "bytes": 11158,
+      "sha256": "7a3343b7fddca4ac96e3c6e6f0cd40acfdb660d89bb9a9e47b208d4d09c5d3b7"
+    },
+    {
+      "path": ".localtools/native-go.sh",
+      "bytes": 4723,
+      "sha256": "069c4662603cb1ae5b45a87a1bebf79c69abe98d9c89c0bde928f9e3879153b4"
+    },
+    {
+      "path": ".localtools/env.sh",
+      "bytes": 1115,
+      "sha256": "baf08a691e73a828a59ecdae6b9971f814b223ce903033307827782a9c8d09cf"
+    }
+  ]
+}

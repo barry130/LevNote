@@ -1,0 +1,645 @@
+{
+  "kind": "STATIC_ONLY_NOT_GO_VALIDATION",
+  "task": "S432",
+  "reviewer": "X148",
+  "review": "continuation",
+  "scopeChanged": [
+    "native/app/markdown_image_reference_app_test.go"
+  ],
+  "preflight12Of12Matched": true,
+  "protected11Of11Unchanged": true,
+  "wholeFileTokensEquivalentAfterExplicitNormalization": true,
+  "normalizations": [
+    "remove exactly 11 subtest call wrappers versus ordinary block braces",
+    "remove only explicit end-of-scene stopWork/Shutdown/RemoveAll teardown",
+    "bind formerly discarded O14 App values for cleanup",
+    "payload overflow: subtest-local return becomes enclosing-loop continue"
+  ],
+  "historyPrefixByteIdentical": true,
+  "historyPrefixBytes": 8234,
+  "historyPrefixSHA256": "28fcd60eebc03cbd074acec047e7e24e27f25a68426384ccdd665a14c56dc1c4",
+  "a9RunSitesBefore": 11,
+  "a9RunSitesAfter": 0,
+  "historyRunSitesBeforeAndAfter": 1,
+  "scenarioGroupsBefore": 33,
+  "scenarioGroupsAfter": 33,
+  "groupsByOracle": {
+    "O14": 8,
+    "O18": 21,
+    "O22": 2,
+    "O23": 2
+  },
+  "topLevelA9AllFiles": 33,
+  "topLevelAppBeforeAndAfter": 16,
+  "appNameOrderUnchanged": true,
+  "noAddedFunctionOrHelperDeclaration": true,
+  "all33A9BodiesHaveZeroRunCalls": true,
+  "appIdentities": [
+    {
+      "oracle": "O11",
+      "name": "TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 717,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O12",
+      "name": "TestA9AssetStageShortWriteCloseAndVerificationFailures",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 788,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O13",
+      "name": "TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 806,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O14",
+      "name": "TestA9AssetCleanupFailureRecordsActualOrphan",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 861,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O15",
+      "name": "TestA9AssetTransactionCommitsOneUndoableReference",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 987,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O16",
+      "name": "TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1086,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O17",
+      "name": "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1108,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O18",
+      "name": "TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1293,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O19",
+      "name": "TestA9AssetCallbackReentryCannotWriteSuccessor",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1500,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O20",
+      "name": "TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1577,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O21",
+      "name": "TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1600,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O22",
+      "name": "TestA9AssetNotificationAndCompletionAreExactlyOnce",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1630,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O23",
+      "name": "TestA9AssetCanceledRunningWorkRetainsReservation",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1713,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O24",
+      "name": "TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1809,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O25",
+      "name": "TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1851,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O26",
+      "name": "TestA9AssetRetiredReportCannotReachSuccessor",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1895,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    }
+  ],
+  "allA9Identities": [
+    {
+      "oracle": "O01",
+      "name": "TestA9ImageReferenceRoundTripExactBytesAndRanges",
+      "sourceFile": "native/formats/markdown/image_test.go",
+      "line": 379,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O02",
+      "name": "TestA9ImageReferencePathRepresentationRefusesAmbiguity",
+      "sourceFile": "native/formats/markdown/image_test.go",
+      "line": 469,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O03",
+      "name": "TestA9ImageAdmissionFormatAndBudgetBoundaries",
+      "sourceFile": "native/formats/markdown/image_test.go",
+      "line": 549,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O04",
+      "name": "TestA9ImageAdmissionAggregateReservations",
+      "sourceFile": "native/formats/markdown/image_test.go",
+      "line": 727,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O05",
+      "name": "TestA9ResourceRequestRequiresCurrentMountedOwner",
+      "sourceFile": "native/modules/markdownview/image_reference_test.go",
+      "line": 633,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O06",
+      "name": "TestA9ResourceRequestRejectsBufferStampAndSelectionABA",
+      "sourceFile": "native/modules/markdownview/image_reference_test.go",
+      "line": 692,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O07",
+      "name": "TestA9ResourceCompletionRetirementAndDuplicateDelivery",
+      "sourceFile": "native/modules/markdownview/image_reference_test.go",
+      "line": 742,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O08",
+      "name": "TestA9ResourceCancellationDoesNotCancelSuccessor",
+      "sourceFile": "native/modules/markdownview/image_reference_test.go",
+      "line": 836,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O09",
+      "name": "TestA9ResourceFailureDisclosurePreservesSourceAndHistory",
+      "sourceFile": "native/modules/markdownview/image_reference_test.go",
+      "line": 937,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O10",
+      "name": "TestA9ResourceReadSuccessIsNotDocumentEdit",
+      "sourceFile": "native/modules/markdownview/image_reference_test.go",
+      "line": 1025,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O11",
+      "name": "TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 717,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O12",
+      "name": "TestA9AssetStageShortWriteCloseAndVerificationFailures",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 788,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O13",
+      "name": "TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 806,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O14",
+      "name": "TestA9AssetCleanupFailureRecordsActualOrphan",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 861,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O15",
+      "name": "TestA9AssetTransactionCommitsOneUndoableReference",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 987,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O16",
+      "name": "TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1086,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O17",
+      "name": "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1108,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O18",
+      "name": "TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1293,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O19",
+      "name": "TestA9AssetCallbackReentryCannotWriteSuccessor",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1500,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O20",
+      "name": "TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1577,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O21",
+      "name": "TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1600,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O22",
+      "name": "TestA9AssetNotificationAndCompletionAreExactlyOnce",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1630,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O23",
+      "name": "TestA9AssetCanceledRunningWorkRetainsReservation",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1713,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O24",
+      "name": "TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1809,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O25",
+      "name": "TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1851,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O26",
+      "name": "TestA9AssetRetiredReportCannotReachSuccessor",
+      "sourceFile": "native/app/markdown_image_reference_app_test.go",
+      "line": 1895,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O27",
+      "name": "TestA9ExportResourceOptInPreservesLegacyLiteralBytes",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 246,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O28",
+      "name": "TestA9ExportTwoPassUsesOneImmutableSnapshot",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 272,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O29",
+      "name": "TestA9ExportRejectsStaleAndMismatchedResourceIdentity",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 318,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O30",
+      "name": "TestA9ExportResourceOutputAndWarningBudgetBoundaries",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 383,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O31",
+      "name": "TestA9ExportStrictRefusesResourceAndMermaidFailures",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 479,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O32",
+      "name": "TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 531,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    },
+    {
+      "oracle": "O33",
+      "name": "TestA9MermaidContractCancellationRejectsLateArtifact",
+      "sourceFile": "native/formats/markdown/export_bytes_test.go",
+      "line": 675,
+      "registration": "NOT_REGISTERED",
+      "execution": "NOT_RUN",
+      "nested": 0
+    }
+  ],
+  "noGoGofmtTestVetBuildWorkerInvoked": true,
+  "identityRegistrationChanged": false,
+  "whitespaceCheckExit": 0,
+  "limitation": "Python lexical/text/delimiter comparison only; not a Go parser, compiler, runtime test, or independent acceptance.",
+  "unchangedFunctionChunks": [
+    {
+      "name": "requireMarkdownImageReference",
+      "sha256": "6bf2a66050ff1d1972bdb7528dc5ca1633bd3c3c9a3dd6f04308cd0d3362a244"
+    },
+    {
+      "name": "settleMarkdownImageReader",
+      "sha256": "bbac593d5a3021146875c4bce2da6b7f5931d3e822b22ea74bf14d9ab2569a76"
+    },
+    {
+      "name": "TestMarkdownImageReferenceRealAdapterOpenPreservesSource",
+      "sha256": "06eb0eb9b99cb4b2d4901c8bd28011dddce39746589d7a180f855a1c52f129e1"
+    },
+    {
+      "name": "TestMarkdownImageReferenceRealAdapterRefusalAndDisabledFallback",
+      "sha256": "41ca4b3b51c0ba1931d81595cd6b84c8048a6b141b866874f4bfa89659a566c2"
+    },
+    {
+      "name": "a9AssetPNG",
+      "sha256": "2d37026cf327313adb93754843cce4c7246e6314642f6498216e381b84a4c76e"
+    },
+    {
+      "name": "a9AssetJPEG",
+      "sha256": "94ae20361d858138bf4548f52b1507f5be59f9e2917b2074c69c7525073d0bc7"
+    },
+    {
+      "name": "Write",
+      "sha256": "4f5ecf8a2a177d3de9f67b9b50ddbeb06f4b4e06b838beb7b3d354616679a5d4"
+    },
+    {
+      "name": "Sync",
+      "sha256": "56f167baa63ede0d47b78ded4ef123c4dfe05ca5dddcf4de8c0a2b2596bdb910"
+    },
+    {
+      "name": "Close",
+      "sha256": "83ce6148c5a8b9ac28335b76f02acf6777938b966a621e5ba393a1cf7a70841f"
+    },
+    {
+      "name": "a9AssetIO",
+      "sha256": "087fcc210e16a7e86c81d963e148e9cd96e3f30101090ebbf1022bbd4dad756c"
+    },
+    {
+      "name": "a9AssetAppFixture",
+      "sha256": "e75c8b494d48ff75c9ee0b07c75dd97aed9fc5cf33fc0da3761667b41f486ad6"
+    },
+    {
+      "name": "a9AssetTargetFor",
+      "sha256": "9b7b3322af95e78842a1c289c71f5b5284611e5aa136d6c8ad6683f9f35109d9"
+    },
+    {
+      "name": "issueLease",
+      "sha256": "191d0e28aca68dda966ad804e0283948b3a8cccbc591935ea51d30e5ccf21564"
+    },
+    {
+      "name": "coversLifecycle",
+      "sha256": "c3cd1f21c238bb1aeadb896bdc38cb699e6527bac5fb4687c4dccd507c6e19d1"
+    },
+    {
+      "name": "rotate",
+      "sha256": "3b25809804e86d2863cc4123e0a4b88306ca575c7c7e1d578dbcbf07d44b7405"
+    },
+    {
+      "name": "current",
+      "sha256": "d1fab78dced54266c8fcbcdb5e71e656f102cb809ed274c012e851ee6731994e"
+    },
+    {
+      "name": "authority",
+      "sha256": "7666728fb56b30cd4f3f2c69a2f75e24244955ef6b6877753738ed114dd852a0"
+    },
+    {
+      "name": "begin",
+      "sha256": "86b4d9e36f39eb5d766b2572528ae907b1ec06de05ea172ef60fbc8e151e011e"
+    },
+    {
+      "name": "stopWork",
+      "sha256": "06ab2ef8cf0db63b442213eb4949edf7fd113c78cae396c61c28bb503081e93e"
+    },
+    {
+      "name": "result",
+      "sha256": "efc4558f1fa4f5d91fe4447a85320e367f4c0f42f54ae8d8c692c5281325732e"
+    },
+    {
+      "name": "dispatch",
+      "sha256": "eca399db45c14c80f8248dd86e37604975febfe65236ac2500b2d57169f23c48"
+    },
+    {
+      "name": "a9NewJointFixture",
+      "sha256": "94bad1ca339250472f35e3b89a7c2b50962642e1144313b83b5b8672a55aa514"
+    },
+    {
+      "name": "tryBegin",
+      "sha256": "00863f5a337e8159efa1e893a685ead84df1fad44f88e7905bc5e6add03e48e5"
+    },
+    {
+      "name": "tryPayload",
+      "sha256": "16403f6827b391d33d8f02f89b476393d5faf5a1bdf35757e759286f2fcf93ce"
+    },
+    {
+      "name": "a9AssertDisk",
+      "sha256": "01aa1426ed97afa4c93e574834265608f2d2de0357978c093672b895649b5a20"
+    },
+    {
+      "name": "a9AssertNoAssetIO",
+      "sha256": "67b69746f374e8d429a6c8a1048fb6f080b710c8cea4770b23524e4f8e1ff2bf"
+    },
+    {
+      "name": "a9AssertJointUnpatched",
+      "sha256": "7fa284fbc6eff74861aae26482db4f12df54c6a24bdc99e1046fb593c681d282"
+    },
+    {
+      "name": "TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+      "sha256": "d22de04e0aaffd22912f57e15e4dbd2fca93a6b0b97c46fc937014fdb5a050b4"
+    },
+    {
+      "name": "TestA9AssetStageShortWriteCloseAndVerificationFailures",
+      "sha256": "e896833e9aa5dda53798d239a54f98d0bea901ad4c894054d4ade49d28e3267e"
+    },
+    {
+      "name": "TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+      "sha256": "4c6ab1cdb9c2fbeee8c053f9467e2cd4cb2fb7891a2196f344af1b67c5f96140"
+    },
+    {
+      "name": "TestA9AssetTransactionCommitsOneUndoableReference",
+      "sha256": "fed9908aa1404faa357e0f863be353b2c8873579467bd87d8bd69c818dc0f733"
+    },
+    {
+      "name": "TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+      "sha256": "ae889f3757307b8ba3a97462da0b3b86f1f423f7f971cbe2aa20f52967d6b5ef"
+    },
+    {
+      "name": "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+      "sha256": "1c7a37d1102bdcd9f69770b594863513189afbb883320d628d45f6c0f7f21db8"
+    },
+    {
+      "name": "TestA9AssetCallbackReentryCannotWriteSuccessor",
+      "sha256": "7aa26e13f9c34d35bba6729ee81af457448b4a846428fc7a3ea5e2b87f990ccb"
+    },
+    {
+      "name": "TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+      "sha256": "8597ee8f9b79865828c78d9bddf14b3878da5b441b39ad83f87ad2114cffa7e4"
+    },
+    {
+      "name": "TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+      "sha256": "ed146df264f267d4571cdae7ee12f8ddc1a0425f0273bbd0cbb9877ce1c6bc53"
+    },
+    {
+      "name": "TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+      "sha256": "ccafe34d00ad9c8248ac5a0f9ff3fcc7f95c006e279af8852a41595d629356c1"
+    },
+    {
+      "name": "TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+      "sha256": "151e1c580b60e733e8fb3f25b466c57c29074c42aed298f3b6b9fdccc5037716"
+    },
+    {
+      "name": "TestA9AssetRetiredReportCannotReachSuccessor",
+      "sha256": "b78265cd2ed93fb35f1c5b9b69211f486226cd2feb5bbe4ce117f665228d9e89"
+    }
+  ],
+  "unchangedAppA9FunctionChunks": 12
+}

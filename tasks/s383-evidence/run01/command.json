@@ -1,0 +1,16 @@
+{
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "test",
+    "-vet=off",
+    "-count=1",
+    "-timeout=300s",
+    "-p=1",
+    "-v",
+    "./core/i18n/..."
+  ],
+  "independent_vet_build": "NOT_RUN",
+  "test_vet": "disabled via -vet=off"
+}

@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-29T06:05:18.090065+00:00",
+  "local_pid": 2,
+  "NSpid": "37000\t2",
+  "NSpgid": "36999\t1",
+  "pid_namespace": "pid:[4026532881]",
+  "competing_lock_exit": 1,
+  "lock_probe_stdout": "",
+  "lock_probe_stderr": "",
+  "ownership_rule": "resolve direct child by host PPid plus NSpid[-1]; compare kernel-global /proc stat process group thereafter; no /proc/<go>/ns or exe required",
+  "first_generation": "Stopped before JSONL output due to host/local PID comparison bug; no demonstrated foreign Go overlap"
+}

@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-29T05:32:16.367396+00:00",
+  "frozen_copy_unique_inputs": 1393,
+  "frozen_copy_drift": [],
+  "fixture": {
+    "path": "native/examples/plugins/diagram-notes.json",
+    "bytes": 179,
+    "sha256": "317fb43c43863a092ff7aa346c1a436a26c75a8be41dc5e74c7f184aae529a07",
+    "unchanged": true
+  },
+  "live_tests_match_executed_copy": true,
+  "new_test_files": [
+    {
+      "path": "native/core/plugins/fixture_test.go",
+      "bytes": 7854,
+      "sha256": "2c7ebbd7a0bc90810fa223d9a844983b746d49a92fa2465f694778cbc9446a78",
+      "utf8": true,
+      "bom": false,
+      "lf": 224,
+      "crlf": 0
+    },
+    {
+      "path": "native/app/plugin_fixture_test.go",
+      "bytes": 26173,
+      "sha256": "1b63a6cc9bcb3383d96c6682748e8ee7570b057a6c2e24c33613815009f1f9d3",
+      "utf8": true,
+      "bom": false,
+      "lf": 605,
+      "crlf": 0
+    }
+  ],
+  "concurrent_live_input_changes_not_imported": [
+    {
+      "path": "native/app/command_palette.go",
+      "before_sha256": "d6d01e710afaf6b3d76be267de69412bb33f9c18f45b564b8c0ae55cde702c9a",
+      "after_sha256": "54ca9c81f890ef69a041f6eab8b27d8de3632baf8e338072f0150c8cb89166f5"
+    },
+    {
+      "path": "native/app/find_keyboard_test.go",
+      "before_sha256": "1c9d0408dde6899e134351763e9373d61e7a0537e8b150a1eb2cb2aec64fad81",
+      "after_sha256": "5b6685b11117cbb2fbe81926d293379a16d9cc3789f4f31540f84565d1935117"
+    },
+    {
+      "path": "native/app/search_navigation.go",
+      "before_sha256": "65fda195e3f532183c1bf980c29eac9e5e6fe30bb63ad7148b84797341b373fa",
+      "after_sha256": "0f18c390e4379b37ccb780eec575310b7698d3e083e277d26ab103f924e122c1"
+    },
+    {
+      "path": "native/app/search_navigation_test.go",
+      "before_sha256": "fa8ef3c1daf50b67aa03f7ade032f465eb0535202fab4328eb7c28dfc4e72a40",
+      "after_sha256": "0dcad2674757427dadc9d8ca5a77c72b82ac088d34effaa15a5600962f715853"
+    },
+    {
+      "path": "native/app/source_language_rename.go",
+      "before_sha256": "f6b83d664db3dc1d3057bbb2e0164ee1378a9835c1eab5a9c2a7adc24b3b23f4",
+      "after_sha256": "1a33dc68b5cd6d27a8e77d8871349c4eb8370cbcdf3d2c447c3b06fba814974b"
+    },
+    {
+      "path": "native/app/workbench_chrome.go",
+      "before_sha256": "a26dab5690c0768ca2c3e1237ffd41d665356c06ea3097beb4a29b32cf612258",
+      "after_sha256": "f7877e0246e44d77486e4285d55873a8bcbd29366e2a2b7e88255c12200a06ec"
+    },
+    {
+      "path": "native/formats/drawio/parse.go",
+      "before_sha256": "dadda92d1d11ebb6264cf33f9400e5306c957c778f231af84aaf115b6f1669b0",
+      "after_sha256": "033cf30ffe4bc78033a93bda4b49385ab9a9f78df08681ed026cb25108913a79"
+    },
+    {
+      "path": "native/formats/drawio/svg.go",
+      "before_sha256": "47f3e584eef6e2ad981fae539ee6e2eca3e93ddbd16f22b7dec3d5fa086944cf",
+      "after_sha256": "1b9c4c3a6251fd8b506d4d709006805f17f1f7785195d55ab96ac48995ad283c"
+    },
+    {
+      "path": "native/modules/graphview/draw.go",
+      "before_sha256": "79fac34c621f309b755368bed700c432229c061f506babf0bd0dfbaae3cee0ee",
+      "after_sha256": "d2971d6ba4c4805a5f7e68f764737b7317a62ad7a087add22fd3892eb632ad04"
+    },
+    {
+      "path": "native/modules/graphview/scene_preview.go",
+      "before_sha256": "e3420fc1200b6454014674bbd135284329b7eaedc146c3efa17779c3ff8b597b",
+      "after_sha256": "2257c48e16dc207f3c9c5f608cebc5bae42ebde1e2f1d601113cc977b10811be"
+    },
+    {
+      "path": "native/ui/editor/editor.go",
+      "before_sha256": "39fbe22feffc82ab0864999d80afc6f6b62480de1d2af890704de464f9ce46ef",
+      "after_sha256": "10e3cf316da4f9fd876c60b1312a9c346f7ffaf212e219f3ad8097ffb2000bbb"
+    }
+  ],
+  "toolchain": {
+    "version_file": "go1.27.3\ntime 2026-10-19T22:20:36Z\n",
+    "go_binary_sha256": "5f5eb6d0b2fb6aa0bb5d5f8c5f1c944e0de955c925f0111af92a9d8f79680b5b"
+  },
+  "git_status": " M native/app/command_palette.go\n M native/app/find_keyboard_test.go\n M native/app/search_navigation.go\n M native/app/search_navigation_test.go\n M native/app/source_language_rename.go\n M native/app/workbench_chrome.go\n M native/formats/drawio/parse.go\n M native/formats/drawio/svg.go\n M native/modules/graphview/draw.go\n M native/modules/graphview/scene_preview.go\n M native/ui/editor/editor.go\n?? a7-candidate/\n?? hidden_files/\n?? native/app/plugin_fixture_test.go\n?? native/app/source_language_rename_tab_a15_test.go\n?? native/core/i18n/\n?? native/core/plugins/fixture_test.go\n?? native/formats/drawio/complex_shapes_test.go\n?? native/ui/editor/tab_navigation_a15_test.go\n?? runs/\n?? tasks/\n"
+}

@@ -1,0 +1,119 @@
+{"Time":"2026-11-29T13:53:53.743458665+08:00","Action":"start","Package":"levnote.local/native/formats/code"}
+{"Time":"2026-11-29T13:53:53.750170878+08:00","Action":"output","Package":"levnote.local/native/formats/code","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:53:53.750293532+08:00","Action":"output","Package":"levnote.local/native/formats/code","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:53.75091248+08:00","Action":"output","Package":"levnote.local/native/formats/code","Output":"ok  \tlevnote.local/native/formats/code\t0.007s [no tests to run]\n"}
+{"Time":"2026-11-29T13:53:53.750969055+08:00","Action":"pass","Package":"levnote.local/native/formats/code","Elapsed":0.008}
+{"Time":"2026-11-29T13:53:57.337672565+08:00","Action":"start","Package":"levnote.local/native/formats/drawio"}
+{"Time":"2026-11-29T13:53:57.342106823+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeExactTokenAdmission"}
+{"Time":"2026-11-29T13:53:57.342194504+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeExactTokenAdmission","Output":"=== RUN   TestA11ComplexShapeExactTokenAdmission\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.343945679+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeExactTokenAdmission","Output":"--- PASS: TestA11ComplexShapeExactTokenAdmission (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.343999851+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeExactTokenAdmission","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.344038368+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSelectorAndTransformDisclosure"}
+{"Time":"2026-11-29T13:53:57.344061093+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSelectorAndTransformDisclosure","Output":"=== RUN   TestA11ComplexShapeSelectorAndTransformDisclosure\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.364194697+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSelectorAndTransformDisclosure","Output":"--- PASS: TestA11ComplexShapeSelectorAndTransformDisclosure (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.364269469+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSelectorAndTransformDisclosure","Elapsed":0.02}
+{"Time":"2026-11-29T13:53:57.364297951+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSharedGeometryFixedVertices"}
+{"Time":"2026-11-29T13:53:57.364322268+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSharedGeometryFixedVertices","Output":"=== RUN   TestA11ComplexShapeSharedGeometryFixedVertices\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.364354747+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSharedGeometryFixedVertices","Output":"--- PASS: TestA11ComplexShapeSharedGeometryFixedVertices (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.36437673+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSharedGeometryFixedVertices","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.364400215+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeUneditedExactRoundTrip"}
+{"Time":"2026-11-29T13:53:57.364422338+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeUneditedExactRoundTrip","Output":"=== RUN   TestA11ComplexShapeUneditedExactRoundTrip\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.365019683+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeUneditedExactRoundTrip","Output":"--- PASS: TestA11ComplexShapeUneditedExactRoundTrip (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.365082548+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeUneditedExactRoundTrip","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.36511723+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeTargetPatchesPreserveSource"}
+{"Time":"2026-11-29T13:53:57.365134656+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeTargetPatchesPreserveSource","Output":"=== RUN   TestA11ComplexShapeTargetPatchesPreserveSource\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.365470309+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeTargetPatchesPreserveSource","Output":"--- PASS: TestA11ComplexShapeTargetPatchesPreserveSource (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.365495387+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeTargetPatchesPreserveSource","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.365550459+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeParseAndEditFailuresAreAtomic"}
+{"Time":"2026-11-29T13:53:57.365574055+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeParseAndEditFailuresAreAtomic","Output":"=== RUN   TestA11ComplexShapeParseAndEditFailuresAreAtomic\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.366065611+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeParseAndEditFailuresAreAtomic","Output":"--- PASS: TestA11ComplexShapeParseAndEditFailuresAreAtomic (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.366091651+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeParseAndEditFailuresAreAtomic","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.366109988+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapePositionAndCreationRemainRefused"}
+{"Time":"2026-11-29T13:53:57.366126663+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapePositionAndCreationRemainRefused","Output":"=== RUN   TestA11ComplexShapePositionAndCreationRemainRefused\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.367068745+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapePositionAndCreationRemainRefused","Output":"--- PASS: TestA11ComplexShapePositionAndCreationRemainRefused (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.367094754+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapePositionAndCreationRemainRefused","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.367112321+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGStructureGeometryAndSafety"}
+{"Time":"2026-11-29T13:53:57.367128635+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGStructureGeometryAndSafety","Output":"=== RUN   TestA11ComplexShapeSVGStructureGeometryAndSafety\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.368118559+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGStructureGeometryAndSafety","Output":"--- PASS: TestA11ComplexShapeSVGStructureGeometryAndSafety (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.368147533+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGStructureGeometryAndSafety","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.36816546+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGOutputBudgetAtomicity"}
+{"Time":"2026-11-29T13:53:57.368181824+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGOutputBudgetAtomicity","Output":"=== RUN   TestA11ComplexShapeSVGOutputBudgetAtomicity\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.368314643+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGOutputBudgetAtomicity","Output":"--- PASS: TestA11ComplexShapeSVGOutputBudgetAtomicity (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.3683459+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeSVGOutputBudgetAtomicity","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.368363276+08:00","Action":"run","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeIssuePageAndCellAttribution"}
+{"Time":"2026-11-29T13:53:57.368381884+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeIssuePageAndCellAttribution","Output":"=== RUN   TestA11ComplexShapeIssuePageAndCellAttribution\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.368821323+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeIssuePageAndCellAttribution","Output":"--- PASS: TestA11ComplexShapeIssuePageAndCellAttribution (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.368850797+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Test":"TestA11ComplexShapeIssuePageAndCellAttribution","Elapsed":0}
+{"Time":"2026-11-29T13:53:57.36887273+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.37048669+08:00","Action":"output","Package":"levnote.local/native/formats/drawio","Output":"ok  \tlevnote.local/native/formats/drawio\t0.033s\n"}
+{"Time":"2026-11-29T13:53:57.370577085+08:00","Action":"pass","Package":"levnote.local/native/formats/drawio","Elapsed":0.033}
+{"Time":"2026-11-29T13:53:57.651230858+08:00","Action":"start","Package":"levnote.local/native/formats/markdown"}
+{"Time":"2026-11-29T13:53:57.656052537+08:00","Action":"output","Package":"levnote.local/native/formats/markdown","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:53:57.656146949+08:00","Action":"output","Package":"levnote.local/native/formats/markdown","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.656726788+08:00","Action":"output","Package":"levnote.local/native/formats/markdown","Output":"ok  \tlevnote.local/native/formats/markdown\t0.005s [no tests to run]\n"}
+{"Time":"2026-11-29T13:53:57.656781229+08:00","Action":"pass","Package":"levnote.local/native/formats/markdown","Elapsed":0.006}
+{"Time":"2026-11-29T13:53:57.943586936+08:00","Action":"start","Package":"levnote.local/native/formats/mindmap"}
+{"Time":"2026-11-29T13:53:57.947735886+08:00","Action":"output","Package":"levnote.local/native/formats/mindmap","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:53:57.947831539+08:00","Action":"output","Package":"levnote.local/native/formats/mindmap","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:57.948314704+08:00","Action":"output","Package":"levnote.local/native/formats/mindmap","Output":"ok  \tlevnote.local/native/formats/mindmap\t0.005s [no tests to run]\n"}
+{"Time":"2026-11-29T13:53:57.948364648+08:00","Action":"pass","Package":"levnote.local/native/formats/mindmap","Elapsed":0.005}
+{"Time":"2026-11-29T13:53:58.28587455+08:00","Action":"start","Package":"levnote.local/native/formats/raster"}
+{"Time":"2026-11-29T13:53:58.290323249+08:00","Action":"output","Package":"levnote.local/native/formats/raster","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:53:58.290434206+08:00","Action":"output","Package":"levnote.local/native/formats/raster","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:58.291380254+08:00","Action":"output","Package":"levnote.local/native/formats/raster","Output":"ok  \tlevnote.local/native/formats/raster\t0.005s [no tests to run]\n"}
+{"Time":"2026-11-29T13:53:58.291435777+08:00","Action":"pass","Package":"levnote.local/native/formats/raster","Elapsed":0.006}
+{"Time":"2026-11-29T13:53:58.588185411+08:00","Action":"start","Package":"levnote.local/native/formats/sourceoutline"}
+{"Time":"2026-11-29T13:53:58.601722206+08:00","Action":"output","Package":"levnote.local/native/formats/sourceoutline","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:53:58.610946364+08:00","Action":"output","Package":"levnote.local/native/formats/sourceoutline","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:53:58.612700534+08:00","Action":"output","Package":"levnote.local/native/formats/sourceoutline","Output":"ok  \tlevnote.local/native/formats/sourceoutline\t0.024s [no tests to run]\n"}
+{"Time":"2026-11-29T13:53:58.612801946+08:00","Action":"pass","Package":"levnote.local/native/formats/sourceoutline","Elapsed":0.025}
+{"Time":"2026-11-29T13:54:02.102880647+08:00","Action":"start","Package":"levnote.local/native/modules"}
+{"Time":"2026-11-29T13:54:02.110397757+08:00","Action":"output","Package":"levnote.local/native/modules","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:54:02.110504427+08:00","Action":"output","Package":"levnote.local/native/modules","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:02.111451917+08:00","Action":"output","Package":"levnote.local/native/modules","Output":"ok  \tlevnote.local/native/modules\t0.008s [no tests to run]\n"}
+{"Time":"2026-11-29T13:54:02.11155369+08:00","Action":"pass","Package":"levnote.local/native/modules","Elapsed":0.009}
+{"Time":"2026-11-29T13:54:08.362767648+08:00","Action":"start","Package":"levnote.local/native/modules/graphview"}
+{"Time":"2026-11-29T13:54:08.36969947+08:00","Action":"run","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry"}
+{"Time":"2026-11-29T13:54:08.369792299+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"=== RUN   TestA11ComplexShapeNativeFixedGeometry\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:08.468378138+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.469329925+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.469677857+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.470084436+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.653948273+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.669660599+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.688649707+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.690114213+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:08.697650391+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:10.719858876+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"Fontconfig error: No writable cache directories\n"}
+{"Time":"2026-11-29T13:54:10.749318872+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Output":"--- PASS: TestA11ComplexShapeNativeFixedGeometry (2.38s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:10.749423759+08:00","Action":"pass","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeFixedGeometry","Elapsed":2.38}
+{"Time":"2026-11-29T13:54:10.749454475+08:00","Action":"run","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeAndSVGSupportParity"}
+{"Time":"2026-11-29T13:54:10.749475346+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeAndSVGSupportParity","Output":"=== RUN   TestA11ComplexShapeNativeAndSVGSupportParity\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.554134493+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeAndSVGSupportParity","Output":"--- PASS: TestA11ComplexShapeNativeAndSVGSupportParity (0.80s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.560410923+08:00","Action":"pass","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeNativeAndSVGSupportParity","Elapsed":0.8}
+{"Time":"2026-11-29T13:54:11.560488699+08:00","Action":"run","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeVisibleIssueDetails"}
+{"Time":"2026-11-29T13:54:11.5605088+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeVisibleIssueDetails","Output":"=== RUN   TestA11ComplexShapeVisibleIssueDetails\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.709551032+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeVisibleIssueDetails","Output":"--- PASS: TestA11ComplexShapeVisibleIssueDetails (0.16s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.709642499+08:00","Action":"pass","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeVisibleIssueDetails","Elapsed":0.16}
+{"Time":"2026-11-29T13:54:11.709666946+08:00","Action":"run","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeDrawPreservesDocumentState"}
+{"Time":"2026-11-29T13:54:11.709684773+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeDrawPreservesDocumentState","Output":"=== RUN   TestA11ComplexShapeDrawPreservesDocumentState\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.729298868+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeDrawPreservesDocumentState","Output":"--- PASS: TestA11ComplexShapeDrawPreservesDocumentState (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.729381682+08:00","Action":"pass","Package":"levnote.local/native/modules/graphview","Test":"TestA11ComplexShapeDrawPreservesDocumentState","Elapsed":0.02}
+{"Time":"2026-11-29T13:54:11.729423845+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:11.743008942+08:00","Action":"output","Package":"levnote.local/native/modules/graphview","Output":"ok  \tlevnote.local/native/modules/graphview\t3.380s\n"}
+{"Time":"2026-11-29T13:54:11.743083784+08:00","Action":"pass","Package":"levnote.local/native/modules/graphview","Elapsed":3.38}
+{"Time":"2026-11-29T13:54:12.374237494+08:00","Action":"start","Package":"levnote.local/native/modules/imageview"}
+{"Time":"2026-11-29T13:54:12.441887313+08:00","Action":"output","Package":"levnote.local/native/modules/imageview","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:54:12.442119451+08:00","Action":"output","Package":"levnote.local/native/modules/imageview","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:12.44796168+08:00","Action":"output","Package":"levnote.local/native/modules/imageview","Output":"ok  \tlevnote.local/native/modules/imageview\t0.074s [no tests to run]\n"}
+{"Time":"2026-11-29T13:54:12.448064324+08:00","Action":"pass","Package":"levnote.local/native/modules/imageview","Elapsed":0.074}
+{"Time":"2026-11-29T13:54:13.301500848+08:00","Action":"start","Package":"levnote.local/native/modules/markdownview"}
+{"Time":"2026-11-29T13:54:13.309418618+08:00","Action":"output","Package":"levnote.local/native/modules/markdownview","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:54:13.309516785+08:00","Action":"output","Package":"levnote.local/native/modules/markdownview","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:13.310656143+08:00","Action":"output","Package":"levnote.local/native/modules/markdownview","Output":"ok  \tlevnote.local/native/modules/markdownview\t0.009s [no tests to run]\n"}
+{"Time":"2026-11-29T13:54:13.31072082+08:00","Action":"pass","Package":"levnote.local/native/modules/markdownview","Elapsed":0.009}
+{"Time":"2026-11-29T13:54:13.805313138+08:00","Action":"start","Package":"levnote.local/native/modules/sourceview"}
+{"Time":"2026-11-29T13:54:13.81185833+08:00","Action":"output","Package":"levnote.local/native/modules/sourceview","Output":"testing: warning: no tests to run\n"}
+{"Time":"2026-11-29T13:54:13.811956297+08:00","Action":"output","Package":"levnote.local/native/modules/sourceview","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T13:54:13.812926862+08:00","Action":"output","Package":"levnote.local/native/modules/sourceview","Output":"ok  \tlevnote.local/native/modules/sourceview\t0.008s [no tests to run]\n"}
+{"Time":"2026-11-29T13:54:13.812980202+08:00","Action":"pass","Package":"levnote.local/native/modules/sourceview","Elapsed":0.008}

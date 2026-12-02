@@ -1,0 +1,362 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "executor_seat": "S420-ONLY",
+  "assignment_sha256": "7cda34ed5f4e845cca9f83d34491086b81d374a90733640be304500f6160e6f1",
+  "x134": "PREFLIGHT_PASS",
+  "x134_sha256": "ec395694d06e94dad90bb2abf41b3eca3e878cf3afbfeba2f4c35f92310c518f",
+  "pid": 4659,
+  "namespace_pid": 2,
+  "starttime": "164427",
+  "namespace": {
+    "pid": "pid:[4026532925]",
+    "mnt": "mnt:[4026532753]",
+    "user": "user:[4026532749]"
+  },
+  "manifest_sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29",
+  "plan_sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b",
+  "lock_identity": [
+    88,
+    507
+  ],
+  "lock_path": "/tmp/levnote-native-go.slot.lock",
+  "proc_locks_pid_matching": "DISABLED",
+  "stages": [
+    {
+      "stage": "01-full-twenty-two",
+      "counts": {
+        "PASS": 17,
+        "FAIL": 1,
+        "SKIP": 0,
+        "NOT_RUN": 4
+      },
+      "identities": [
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "PASS"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+          "run_count": 1,
+          "terminal_count": 1,
+          "status": "FAIL"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+          "run_count": 0,
+          "terminal_count": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+          "run_count": 0,
+          "terminal_count": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+          "run_count": 0,
+          "terminal_count": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+          "run_count": 0,
+          "terminal_count": 0,
+          "status": "NOT_RUN"
+        }
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wait_complete": true,
+      "stage_pass": false,
+      "unauthorized_skips": [],
+      "incomplete": [
+        "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+        "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+        "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+        "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged"
+      ],
+      "unexpected": [],
+      "S374_runs": [],
+      "S374_terminals": [],
+      "invalid_jsonl": [],
+      "started_utc": "2026-11-29T10:57:43.182109+00:00",
+      "completed_utc": "2026-11-29T10:58:19.043546+00:00",
+      "duration_seconds": 35.85340324,
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-timeout=300s",
+        "-shuffle=off",
+        "-failfast",
+        "./ui/editor/",
+        "./app/",
+        "-run",
+        "^(TestA15TabfixIdleForwardAndBackward|TestA15TabfixSelectionDoesNotIndent|TestA15TabfixDefaultEditorStillIndents|TestA15TabfixModifiedTabDoesNotNavigate|TestA15TabfixMarkedInputRetainsOwner|TestA15TabfixMarklessRefusalRetainsOwner|TestA15TabfixForeignGroupRetainsOwner|TestA15TabfixPendingMultiRetainsOwner|TestA15TabfixNativeClientReplacementRejectsOldTab|TestA15TabfixNavigationGuardRejectsWithoutReplay|TestA15TabfixReadOnlyAndNoSuccessor|TestA15TabfixRepeatAndKeyUpDoNotEdit|TestA15TabfixPaletteToGenerateAndBack|TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+      ],
+      "jsonl": "tasks/s419-evidence/run-01/01-01-full-twenty-two.jsonl",
+      "jsonl_sha256": "b440e467c463ee09c75aa95844581fd24ed8046574131470c0c53ea498519e39",
+      "stdout_raw": "tasks/s419-evidence/run-01/01-01-full-twenty-two.stdout.raw",
+      "stdout_sha256": "b440e467c463ee09c75aa95844581fd24ed8046574131470c0c53ea498519e39",
+      "stderr_raw": "tasks/s419-evidence/run-01/01-01-full-twenty-two.stderr.raw",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capture_errors": []
+    }
+  ],
+  "later_stages_NOT_RUN": [
+    "02-app-related-t02-color",
+    "03-editor-existing"
+  ],
+  "stop_reason": "Stop('stage failed/incomplete; later stages NOT_RUN')",
+  "startup_guard": null,
+  "final_guard": {
+    "round": 44,
+    "label": "post-monitor-join-final",
+    "started_utc": "2026-11-29T10:58:19.864249+00:00",
+    "completed_utc": "2026-11-29T10:58:20.315021+00:00",
+    "started_monotonic_ns": 1686476869731,
+    "completed_monotonic_ns": 1686927630526,
+    "duration_seconds": 0.450760795,
+    "start_interval_seconds": 0.364798627,
+    "gap_from_previous_completion_seconds": 0.000976433,
+    "files_checked": 1541,
+    "directories_checked": 137,
+    "consumed_files_checked": 79,
+    "consumed_directories_checked": 3,
+    "sealed_artifacts_checked": 35,
+    "drift": [],
+    "unreadable": [],
+    "membership_drift": [],
+    "pin_checks": [
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/frozen-inputs.json",
+        "matches": true,
+        "actual": {
+          "bytes": 531186,
+          "inode": 1488782,
+          "mode": 33200,
+          "mtime_ns": 1795947867914812492,
+          "ctime_ns": 1795947867914812492,
+          "sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29"
+        },
+        "expected": {
+          "bytes": 531186,
+          "inode": 1488782,
+          "mode": 33200,
+          "mtime_ns": 1795947867914812492,
+          "ctime_ns": 1795947867914812492,
+          "sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29"
+        }
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/execution-plan-frozen.json",
+        "matches": true,
+        "actual": {
+          "bytes": 140898,
+          "inode": 1488793,
+          "mode": 33200,
+          "mtime_ns": 1795947877741812722,
+          "ctime_ns": 1795947877741812722,
+          "sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b"
+        },
+        "expected": {
+          "bytes": 140898,
+          "inode": 1488793,
+          "mode": 33200,
+          "mtime_ns": 1795947877741812722,
+          "ctime_ns": 1795947877741812722,
+          "sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b"
+        }
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/execution-plan.md",
+        "matches": true,
+        "actual": {
+          "bytes": 42083,
+          "inode": 1488794,
+          "mode": 33200,
+          "mtime_ns": 1795947978863080712,
+          "ctime_ns": 1795947978863080712,
+          "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac"
+        },
+        "expected": {
+          "bytes": 42083,
+          "inode": 1488794,
+          "mode": 33200,
+          "mtime_ns": 1795947978863080712,
+          "ctime_ns": 1795947978863080712,
+          "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac"
+        }
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/artifact-manifest.json",
+        "matches": true,
+        "actual": {
+          "bytes": 11058,
+          "inode": 1488876,
+          "mode": 33200,
+          "mtime_ns": 1795947982386231114,
+          "ctime_ns": 1795947982386231114,
+          "sha256": "7a8706b3258c76aa4437913c69c90521a0c493de4c1ef315591fed71d37aa4c2"
+        },
+        "expected": {
+          "bytes": 11058,
+          "inode": 1488876,
+          "mode": 33200,
+          "mtime_ns": 1795947982386231114,
+          "ctime_ns": 1795947982386231114,
+          "sha256": "7a8706b3258c76aa4437913c69c90521a0c493de4c1ef315591fed71d37aa4c2"
+        }
+      },
+      {
+        "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-result.md",
+        "matches": true,
+        "actual": {
+          "bytes": 7211,
+          "inode": 1488875,
+          "mode": 33200,
+          "mtime_ns": 1795947982244161795,
+          "ctime_ns": 1795947982244224759,
+          "sha256": "1c0d7dcbe3dd38cd41c2b58255e068d98403a0d29c1f6ac91205fbf98c97b8c0"
+        },
+        "expected": {
+          "bytes": 7211,
+          "inode": 1488875,
+          "mode": 33200,
+          "mtime_ns": 1795947982244161795,
+          "ctime_ns": 1795947982244224759,
+          "sha256": "1c0d7dcbe3dd38cd41c2b58255e068d98403a0d29c1f6ac91205fbf98c97b8c0"
+        }
+      }
+    ],
+    "errors": [],
+    "lock_identity": {
+      "fd_device": 88,
+      "fd_inode": 507,
+      "path_device": 88,
+      "path_inode": 507
+    },
+    "zero_drift": true,
+    "complete": true
+  },
+  "monitor_waits": [
+    {
+      "thread": "input-guard",
+      "joined": true
+    },
+    {
+      "thread": "proc-monitor",
+      "joined": true
+    }
+  ],
+  "baseline_external_relevant": [],
+  "app_full_package": "DEFERRED",
+  "old_results_imported": 0,
+  "Freeze03_passes_imported": 0,
+  "S374_intersections": 0
+}

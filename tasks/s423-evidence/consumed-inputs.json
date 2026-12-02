@@ -1,0 +1,220 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "time": "2026-11-29T11:47:25.721121+00:00",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 135788,
+      "sha256": "20a6196f2135d76a98c1675935ee9659b5e0653a5deeef4d38a59cb5523d1577",
+      "inode": 64485,
+      "mode": 33188,
+      "mtime_ns": 1795087333000000000,
+      "ctime_ns": 1795274241253638610
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 8690,
+      "sha256": "9967369fd842f60842af23ff737f8c60b2183ee4c3708e91aa41c662da1da4cb",
+      "inode": 64089,
+      "mode": 33188,
+      "mtime_ns": 1795087333000000000,
+      "ctime_ns": 1795274241205638610
+    },
+    {
+      "path": "native/AGENTS.md",
+      "bytes": 44025,
+      "sha256": "c4da04a4c0b035d7d9a378252e1dabcb853c2e3930314e4599a6584787627dac",
+      "inode": 37441,
+      "mode": 33188,
+      "mtime_ns": 1795087333000000000,
+      "ctime_ns": 1795274236963638623
+    },
+    {
+      "path": "tasks/s419-evidence/artifact-manifest.json",
+      "bytes": 11058,
+      "sha256": "7a8706b3258c76aa4437913c69c90521a0c493de4c1ef315591fed71d37aa4c2",
+      "inode": 1488876,
+      "mode": 33200,
+      "mtime_ns": 1795947982386231114,
+      "ctime_ns": 1795947982386231114
+    },
+    {
+      "path": "tasks/s419-evidence/caller-pins-check.json",
+      "bytes": 2512,
+      "sha256": "e0a465db39dd748737530c2e610c952e4cc43bd968b7d598f03697b68dbf1b01",
+      "inode": 1488784,
+      "mode": 33200,
+      "mtime_ns": 1795947867918063195,
+      "ctime_ns": 1795947867918117997
+    },
+    {
+      "path": "tasks/s419-evidence/delivery-pins.json",
+      "bytes": 1078,
+      "sha256": "9da6350316aa11d3620f0a11204c4d6c852d156a604ef71bbcd0ed9a3dee3191",
+      "inode": 1488869,
+      "mode": 33200,
+      "mtime_ns": 1795947982232667984,
+      "ctime_ns": 1795947982232852731
+    },
+    {
+      "path": "tasks/s419-evidence/execution-plan-frozen.json",
+      "bytes": 140898,
+      "sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b",
+      "inode": 1488793,
+      "mode": 33200,
+      "mtime_ns": 1795947877741812722,
+      "ctime_ns": 1795947877741812722
+    },
+    {
+      "path": "tasks/s419-evidence/execution-plan.md",
+      "bytes": 42083,
+      "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac",
+      "inode": 1488794,
+      "mode": 33200,
+      "mtime_ns": 1795947978863080712,
+      "ctime_ns": 1795947978863080712
+    },
+    {
+      "path": "tasks/s419-evidence/execution-status.json",
+      "bytes": 184520,
+      "sha256": "aab619b615bac9e19a02c5ea8f2ee4cba8261c37b94e87a5a4b004483b63b0b9",
+      "inode": 1488872,
+      "mode": 33200,
+      "mtime_ns": 1795947982241815170,
+      "ctime_ns": 1795947982241815170
+    },
+    {
+      "path": "tasks/s419-evidence/four-stopped-check.json",
+      "bytes": 1530,
+      "sha256": "2fb41d35b1bd76b272c91197e34541980a7d63b692a6a8b445a0467e29bfa50a",
+      "inode": 1488786,
+      "mode": 33200,
+      "mtime_ns": 1795947867919108592,
+      "ctime_ns": 1795947867919143815
+    },
+    {
+      "path": "tasks/s419-evidence/freeze-readback-01.json",
+      "bytes": 783,
+      "sha256": "0abf1b3568e4e67124d26d6e84cca502c623c84b4893da3e0e035093212fd3af",
+      "inode": 1488791,
+      "mode": 33200,
+      "mtime_ns": 1795947870352958396,
+      "ctime_ns": 1795947870353093698
+    },
+    {
+      "path": "tasks/s419-evidence/freeze-readback-02.json",
+      "bytes": 790,
+      "sha256": "0b209ecf2f4729ccf6b9690ffd87697008eede907c1879ae6c78d70e5128ec75",
+      "inode": 1488792,
+      "mode": 33200,
+      "mtime_ns": 1795947877738798113,
+      "ctime_ns": 1795947877738978483
+    },
+    {
+      "path": "tasks/s419-evidence/frozen-inputs.json",
+      "bytes": 531186,
+      "sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29",
+      "inode": 1488782,
+      "mode": 33200,
+      "mtime_ns": 1795947867914812492,
+      "ctime_ns": 1795947867914812492
+    },
+    {
+      "path": "tasks/s419-evidence/inputs-28-check.json",
+      "bytes": 10574,
+      "sha256": "ec74af0486c15577d4f58417754a0fd287d4104ebe199d25cc52b60c2d99a4f1",
+      "inode": 1488785,
+      "mode": 33200,
+      "mtime_ns": 1795947867918708402,
+      "ctime_ns": 1795947867918708402
+    },
+    {
+      "path": "tasks/s419-evidence/s374-after-check.json",
+      "bytes": 3030,
+      "sha256": "93cb1f041c2c481ff83654fb4acdd4d762abbe41ad05351ef056d8933f2a6759",
+      "inode": 1488787,
+      "mode": 33200,
+      "mtime_ns": 1795947867919494140,
+      "ctime_ns": 1795947867919544596
+    },
+    {
+      "path": "tasks/s419-evidence/scenario-contract-s399-as-registered.json",
+      "bytes": 3376,
+      "sha256": "d8f63a8ca5a9a1ad008015e469118a01020e1d68857b1cbcffd34019f6f57bc6",
+      "inode": 1488790,
+      "mode": 33200,
+      "mtime_ns": 1795947867921859296,
+      "ctime_ns": 1795947867921910573
+    },
+    {
+      "path": "tasks/s419-result.md",
+      "bytes": 7211,
+      "sha256": "1c0d7dcbe3dd38cd41c2b58255e068d98403a0d29c1f6ac91205fbf98c97b8c0",
+      "inode": 1488875,
+      "mode": 33200,
+      "mtime_ns": 1795947982244161795,
+      "ctime_ns": 1795947982244224759
+    },
+    {
+      "path": "tasks/s420-result.md",
+      "bytes": 91331,
+      "sha256": "9ee27df087510c969fb2399d3a0a115165068588d92bee7839d567cb962dd755",
+      "inode": 1489880,
+      "mode": 33200,
+      "mtime_ns": 1795950279102075744,
+      "ctime_ns": 1795950279102075744
+    },
+    {
+      "path": "tasks/s422-evidence/artifact-manifest.json",
+      "bytes": 1716,
+      "sha256": "a56f5a671ec12ce34af01588e4f37ebd2a36f2e4df4292f499359c88285f88c8",
+      "inode": 1489988,
+      "mode": 33200,
+      "mtime_ns": 1795951652363822441,
+      "ctime_ns": 1795951652363959176
+    },
+    {
+      "path": "tasks/s422-evidence/source_language_rename_tab_a15_test.go.after",
+      "bytes": 25529,
+      "sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+      "inode": 1489982,
+      "mode": 33200,
+      "mtime_ns": 1795951536005932161,
+      "ctime_ns": 1795951536006004850
+    },
+    {
+      "path": "tasks/s422-evidence/source_language_rename_tab_a15_test.go.before",
+      "bytes": 25304,
+      "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "inode": 1489979,
+      "mode": 33200,
+      "mtime_ns": 1795951489405798439,
+      "ctime_ns": 1795951489405798439
+    },
+    {
+      "path": "tasks/s422-evidence/verification.json",
+      "bytes": 1475,
+      "sha256": "10b7b1b6f1fa7ee4c29a2619ec0736ebf7084ee9ca324d7696fd3a6795c95185",
+      "inode": 1489986,
+      "mode": 33200,
+      "mtime_ns": 1795951571165797502,
+      "ctime_ns": 1795951571166540701
+    },
+    {
+      "path": "tasks/s422-result.md",
+      "bytes": 12671,
+      "sha256": "dcefbaee1b3bb256e1abd73587a41bc1b660a4eed2cf77b8c44d97bfcd8feb00",
+      "inode": 1489987,
+      "mode": 33200,
+      "mtime_ns": 1795951652328666995,
+      "ctime_ns": 1795951652328781647
+    }
+  ],
+  "directory_membership": [],
+  "scope": "Named Freeze-04 contracts/results and S422 source evidence, separately pinned for readback. Historical execution outcomes are provenance only and are not imported.",
+  "historical_result_policy": {
+    "Freeze-04_passes_imported": 0,
+    "Freeze-03_passes_imported": 0,
+    "all_old_case_statuses_imported": 0
+  }
+}

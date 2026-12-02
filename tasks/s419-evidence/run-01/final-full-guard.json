@@ -1,0 +1,130 @@
+{
+  "round": 44,
+  "label": "post-monitor-join-final",
+  "started_utc": "2026-11-29T10:58:19.864249+00:00",
+  "completed_utc": "2026-11-29T10:58:20.315021+00:00",
+  "started_monotonic_ns": 1686476869731,
+  "completed_monotonic_ns": 1686927630526,
+  "duration_seconds": 0.450760795,
+  "start_interval_seconds": 0.364798627,
+  "gap_from_previous_completion_seconds": 0.000976433,
+  "files_checked": 1541,
+  "directories_checked": 137,
+  "consumed_files_checked": 79,
+  "consumed_directories_checked": 3,
+  "sealed_artifacts_checked": 35,
+  "drift": [],
+  "unreadable": [],
+  "membership_drift": [],
+  "pin_checks": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/frozen-inputs.json",
+      "matches": true,
+      "actual": {
+        "bytes": 531186,
+        "inode": 1488782,
+        "mode": 33200,
+        "mtime_ns": 1795947867914812492,
+        "ctime_ns": 1795947867914812492,
+        "sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29"
+      },
+      "expected": {
+        "bytes": 531186,
+        "inode": 1488782,
+        "mode": 33200,
+        "mtime_ns": 1795947867914812492,
+        "ctime_ns": 1795947867914812492,
+        "sha256": "33b1e7574d2c687cbdf44a80cc29bb2839d4277578ee8a93a9ef91c1005c3f29"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/execution-plan-frozen.json",
+      "matches": true,
+      "actual": {
+        "bytes": 140898,
+        "inode": 1488793,
+        "mode": 33200,
+        "mtime_ns": 1795947877741812722,
+        "ctime_ns": 1795947877741812722,
+        "sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b"
+      },
+      "expected": {
+        "bytes": 140898,
+        "inode": 1488793,
+        "mode": 33200,
+        "mtime_ns": 1795947877741812722,
+        "ctime_ns": 1795947877741812722,
+        "sha256": "d243e46c3af7f1b6a526d3e489ff9a56e09d6207bbce2002dd8df0aa4ee7534b"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/execution-plan.md",
+      "matches": true,
+      "actual": {
+        "bytes": 42083,
+        "inode": 1488794,
+        "mode": 33200,
+        "mtime_ns": 1795947978863080712,
+        "ctime_ns": 1795947978863080712,
+        "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac"
+      },
+      "expected": {
+        "bytes": 42083,
+        "inode": 1488794,
+        "mode": 33200,
+        "mtime_ns": 1795947978863080712,
+        "ctime_ns": 1795947978863080712,
+        "sha256": "9945bda3f7e452a3baf00df7100522801e671bc6271bee65ea4bf4153193caac"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/artifact-manifest.json",
+      "matches": true,
+      "actual": {
+        "bytes": 11058,
+        "inode": 1488876,
+        "mode": 33200,
+        "mtime_ns": 1795947982386231114,
+        "ctime_ns": 1795947982386231114,
+        "sha256": "7a8706b3258c76aa4437913c69c90521a0c493de4c1ef315591fed71d37aa4c2"
+      },
+      "expected": {
+        "bytes": 11058,
+        "inode": 1488876,
+        "mode": 33200,
+        "mtime_ns": 1795947982386231114,
+        "ctime_ns": 1795947982386231114,
+        "sha256": "7a8706b3258c76aa4437913c69c90521a0c493de4c1ef315591fed71d37aa4c2"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s419-result.md",
+      "matches": true,
+      "actual": {
+        "bytes": 7211,
+        "inode": 1488875,
+        "mode": 33200,
+        "mtime_ns": 1795947982244161795,
+        "ctime_ns": 1795947982244224759,
+        "sha256": "1c0d7dcbe3dd38cd41c2b58255e068d98403a0d29c1f6ac91205fbf98c97b8c0"
+      },
+      "expected": {
+        "bytes": 7211,
+        "inode": 1488875,
+        "mode": 33200,
+        "mtime_ns": 1795947982244161795,
+        "ctime_ns": 1795947982244224759,
+        "sha256": "1c0d7dcbe3dd38cd41c2b58255e068d98403a0d29c1f6ac91205fbf98c97b8c0"
+      }
+    }
+  ],
+  "errors": [],
+  "lock_identity": {
+    "fd_device": 88,
+    "fd_inode": 507,
+    "path_device": 88,
+    "path_inode": 507
+  },
+  "zero_drift": true,
+  "complete": true
+}

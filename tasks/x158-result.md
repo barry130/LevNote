@@ -1,0 +1,17 @@
+无法写入 `tasks/x158-result.md`：当前环境对工作区强制只读。以下为完整报告内容；本次只读检查源码，未修改文件、未运行 Go。报告中引用的路径和行号来自当前工作区。
+
+# X158 独立复审：binary.go 定界诊断（R62-三 / S473）
+
+**总结论：有范围限定地同意「等价」。** `binary.go` 的直接 `Create` 只用于内置图片预览。对这条路径，专用 Host 的 owner 检查和二进制请求的身份校验覆盖了此处需要的生命周期保护；不能把结论外推为其他 Adapter 或二进制视图模式也等价于标准挂载。
+
+1. **可达性：PASS。** `configureBinary` 先清空 `Adapter`；只有二进制内容存在且图片插件启用、激活，并且编译 Adapter 表中有 `image` 时才注入 Adapter（[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:113)、[modules.go](/home/hatch/workspace/projects/LevNote/native/modules/modules.go:20)）。内置 `imageview.Adapter()` 的 ID 是 `image`，构造函数创建 `imageview` 视图（[adapter.go](/home/hatch/workspace/projects/LevNote/native/modules/imageview/adapter.go:12)）。`documentView` 对 `t.isBinary()` 立即转入 `binaryDocumentView` 并返回，因而不会进入标准挂载分支（[view.go](/home/hatch/workspace/projects/LevNote/native/app/view.go:620)）。该分支也允许 `Adapter == nil`：此时呈现只读字节视图，不会调用 `Create`。
+
+2. **Owner 等价性：PASS，限本路径。** `BeginImage` 和 `ShowSource` 都要求传入 owner 等于 `t.View`（[reference.go](/home/hatch/workspace/projects/LevNote/native/app/reference.go:268)）。图片请求发起时，`beginImage` 还要求应用未关闭、标签仍打开且为当前标签、`Binary` 存在、模式为 `preview`、回调有效、图片插件可用（[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:208)）。请求完成时，`deliverBinary` 再次核对标签仍打开且当前、Binary 对象与 token/generation 未变；预览请求还核对模式、View、Adapter 和插件状态（[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:242)）。`Create` 返回后 `t.View` 已赋值，随后 `Draw` 才会发起图片请求。因此在请求发起和结果交付两个时点，owner 都与当前视图关联。这个结论只覆盖图片 Host 的受限回调，不代表它等同于通用挂载 Host 的全部能力与校验。
+
+3. **Epoch、seal、输入绑定的“不适用”：PASS，限图片读取请求。** 图片视图自己的 `epoch` 配合 `Release`、请求取消和完成回调检查，拒绝已释放或过期的视图请求（[imageview/view.go](/home/hatch/workspace/projects/LevNote/native/modules/imageview/view.go:45)）。应用侧另以 `BinaryToken` 和 `BinaryGeneration` 识别二进制替换及失效，完成时再次验证（[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:214)、[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:242)）。图片 Host 不读写可变文档缓冲区，因而不需要文档输入的 terminal seal。二进制标签没有 `Doc`；`bindSourceInput` 对 `Doc == nil` 直接返回（[source_language.go](/home/hatch/workspace/projects/LevNote/native/app/source_language.go:886)），二进制 flush 校验也明确要求 `inputBinding == nil`（[app.go](/home/hatch/workspace/projects/LevNote/native/app/app.go:2326)）。这些证据支持此读取路径没有 source input binding 的需求；不能据此省略其他二进制写入操作自身的校验。
+
+4. **反例搜索：PASS，检查范围内未发现可接受的过期请求窗口。** 非当前标签不能发起图片请求，结果交付时也必须仍为当前标签。释放视图会递增图片视图 epoch 并取消请求；离开二进制预览时的释放路径会递增 `BinaryGeneration` 并取消预览（[app.go](/home/hatch/workspace/projects/LevNote/native/app/app.go:1703)、[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:183)）。关闭标签由 `tabIsOpen` 检查拒绝。替换后的二进制会因 Binary 对象/token 或 generation 不同而被拒绝。检查到的 imageview UI 提供缩放、平移和只读字节切换，没有编辑图片内容或写回文档的入口（[ui.go](/home/hatch/workspace/projects/LevNote/native/modules/imageview/ui.go:10)）。只读判断限于内置 imageview 实现。
+
+5. **结论口径及同类调用点：PASS，须限定。** 在 `view.go` 与 `binary.go` 两个相关文件中，Adapter `Create` 的调用点分别是标准文档挂载和 `binaryDocumentView` 的二进制预览入口（[view.go](/home/hatch/workspace/projects/LevNote/native/app/view.go:766)、[binary.go](/home/hatch/workspace/projects/LevNote/native/app/binary.go:322)）。二进制源码模式展示只读字节编辑器，不走 Adapter `Create`。因此“S473 这次直接 `Create` 是图片预览专用路径”成立；若把「等价」表述成所有二进制视图或所有 Adapter 都具有标准挂载的相同保护，则证据不足。
+
+**最小依据：** 二进制标签在标准挂载前分流；唯一可注入的预览 Adapter 是 `image`；图片请求在发起与完成时均校验 owner/标签状态，并通过 view epoch、binary token 和 generation 处理释放、切换及替换。

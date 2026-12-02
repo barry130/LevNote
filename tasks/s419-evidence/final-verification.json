@@ -1,0 +1,43 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "started_utc": "2026-11-29T10:27:03.320305+00:00",
+  "completed_utc": "2026-11-29T10:27:06.439434+00:00",
+  "duration_seconds": 3.119117209,
+  "source_files_checked": 1541,
+  "source_directories_checked": 137,
+  "consumed_files_checked": 79,
+  "consumed_directories_checked": 3,
+  "sealed_artifacts_checked": 35,
+  "all_hash_stat_member_pins_match": true,
+  "current_recursive_scope_matches": true,
+  "stage_contract_deep_equal_to_freeze03": true,
+  "markdown_command_tail_byte_equal_to_freeze03": true,
+  "all_715_stage_identities_NOT_RUN": true,
+  "old_passes_imported": 0,
+  "source_change_count": 3,
+  "directory_change_count": 1,
+  "pin_expectation_change_count": 2,
+  "run_directory_entries": 0,
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "artifact_manifest_pin": {
+    "path": "tasks/s419-evidence/artifact-manifest.json",
+    "bytes": 11058,
+    "sha256": "7a8706b3258c76aa4437913c69c90521a0c493de4c1ef315591fed71d37aa4c2",
+    "inode": 1488876,
+    "mode": 33200,
+    "mtime_ns": 1795947982386231114,
+    "ctime_ns": 1795947982386231114
+  },
+  "report_pin": {
+    "path": "tasks/s419-result.md",
+    "bytes": 7211,
+    "sha256": "1c0d7dcbe3dd38cd41c2b58255e068d98403a0d29c1f6ac91205fbf98c97b8c0",
+    "inode": 1488875,
+    "mode": 33200,
+    "mtime_ns": 1795947982244161795,
+    "ctime_ns": 1795947982244224759
+  },
+  "errors": [],
+  "scope": "Final static readback and seal verification only; no stage replay, runtime monitor, Go or lock operation."
+}

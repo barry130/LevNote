@@ -1,0 +1,23 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "label": "freeze-readback-02",
+  "started_utc": "2026-11-29T10:24:35.353139+00:00",
+  "completed_utc": "2026-11-29T10:24:37.738449+00:00",
+  "started_monotonic_ns": 6928562939892,
+  "completed_monotonic_ns": 6930948204257,
+  "duration_seconds": 2.385264365,
+  "gap_from_previous_completion_seconds": 5.000569694,
+  "files_checked": 1541,
+  "directories_checked": 137,
+  "consumed_files_checked": 79,
+  "consumed_directories_checked": 3,
+  "current_recursive_path_sets_equal": true,
+  "drift": [],
+  "unreadable": [],
+  "membership_drift": [],
+  "directory_unreadable": [],
+  "zero_drift": true,
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "scope": "Static full hash/stat/member readback only; no runtime continuity or held-lock claim."
+}

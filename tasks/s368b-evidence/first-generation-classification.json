@@ -1,0 +1,8 @@
+{
+  "status": "GUARD_FALSE_POSITIVE / ABORTED / NO_TEST_TERMINALS",
+  "cause": "Popen PID 7 versus host-mounted /proc PID 35239; exact same S368b argv, not demonstrated foreign Go overlap",
+  "raw_stream_bytes": 0,
+  "owned_wait_returncode": -15,
+  "product_source_modified": false,
+  "recovery": "new create-only run-02 with NSpgid and pid namespace ownership guard; first-generation evidence untouched"
+}

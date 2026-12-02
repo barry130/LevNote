@@ -1,0 +1,20 @@
+Repository cwd: /home/hatch/workspace/projects/LevNote
+
+RED, before either product edit:
+bash .localtools/native-go.sh test -json -count=1 -timeout=180s ./app/ -run '^TestA15TabfixPaletteToGenerateAndBack$'
+stdout: red.jsonl; stderr: red.stderr; exit: red.exit (1)
+Actual test terminal: FAIL, "Tab edited the name instead of navigating".
+
+Formatting attempt (not executed):
+gofmt -w native/ui/editor/tab_navigation_a15_test.go native/app/source_language_rename_tab_a15_test.go native/ui/editor/editor.go native/app/source_language_rename.go
+Shell exit 127: /bin/bash: line 1: gofmt: command not found
+No formatting executable ran and no file was changed by this command.
+
+GREEN attempt 01:
+LEVNOTE_A15_CAPTURE_DIR="$PWD/tasks/s368-evidence" bash .localtools/native-go.sh test -json -p 1 -parallel 1 -count=1 -timeout=300s -failfast ./ui/editor/ ./app/ -run '^TestA15Tabfix'
+stdout: green-01.jsonl; stderr: green-01.stderr; exit: green-01.exit (1)
+Actual test terminals: 13 PASS, 1 FAIL, remaining 8 NOT_RUN due to failfast.
+The App List focus observation helper was subsequently corrected from raw List.Focused to selected-row AT focus plus containing toolkit focus. That revision has NOT been run.
+
+No green-02 launch, affected full suite, vet, build, GUI/worker/package, formal validation or signing.
+Go-slot observations: go-slot-before-red.json (exe-read method was incomplete on this host); go-slot-conflict.json; go-slot-before-green.json (comm/cmdline method, empty at start); go-slot-conflict-green.json; go-slot-before-green02.json; go-slot-wait-01.json.

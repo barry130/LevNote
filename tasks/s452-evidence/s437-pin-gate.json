@@ -1,0 +1,2345 @@
+{
+  "match": true,
+  "checks": [
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/a8-forbidden-identities.json",
+        "bytes": 2640,
+        "sha256": "9160559e50329168244a8713b42b8b567518c04ac951bc7e6294dec5f5cb2006",
+        "device": 97,
+        "inode": 1500200,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265103594234,
+        "ctime_ns": 1796040265104229557
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/a8-forbidden-identities.json",
+        "bytes": 2640,
+        "sha256": "9160559e50329168244a8713b42b8b567518c04ac951bc7e6294dec5f5cb2006",
+        "device": 97,
+        "inode": 1500200,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265103594234,
+        "ctime_ns": 1796040265104229557
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/a8-nine-NOT_RUN.jsonl",
+        "bytes": 2138,
+        "sha256": "62f4b9b06445860512fbb427da3ac00ede1edc8e1d52adfbc18df98d25e7b9ce",
+        "device": 97,
+        "inode": 1500225,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302051623976,
+        "ctime_ns": 1796040302051814632
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/a8-nine-NOT_RUN.jsonl",
+        "bytes": 2138,
+        "sha256": "62f4b9b06445860512fbb427da3ac00ede1edc8e1d52adfbc18df98d25e7b9ce",
+        "device": 97,
+        "inode": 1500225,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302051623976,
+        "ctime_ns": 1796040302051814632
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/a9-required-identities.json",
+        "bytes": 13033,
+        "sha256": "35b84850529270e77db2177a0afb3c0e8418b24b3efb8f6365dac1fb705848f5",
+        "device": 97,
+        "inode": 1500201,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265113594234,
+        "ctime_ns": 1796040265114434905
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/a9-required-identities.json",
+        "bytes": 13033,
+        "sha256": "35b84850529270e77db2177a0afb3c0e8418b24b3efb8f6365dac1fb705848f5",
+        "device": 97,
+        "inode": 1500201,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265113594234,
+        "ctime_ns": 1796040265114434905
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/a9-status.jsonl",
+        "bytes": 7837,
+        "sha256": "5b8882f6d59f9606efc41787dd34d20314e00d604c1b3fa88b3620279401655e",
+        "device": 97,
+        "inode": 1500224,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302031854272,
+        "ctime_ns": 1796040302032016856
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/a9-status.jsonl",
+        "bytes": 7837,
+        "sha256": "5b8882f6d59f9606efc41787dd34d20314e00d604c1b3fa88b3620279401655e",
+        "device": 97,
+        "inode": 1500224,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302031854272,
+        "ctime_ns": 1796040302032016856
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/catalogue-revalidation.json",
+        "bytes": 794,
+        "sha256": "e6b01b409a8eeca71fdc6a0882f6ee0c27de095951eb74aabe264c8cd20dc5bb",
+        "device": 97,
+        "inode": 1500222,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301775546717,
+        "ctime_ns": 1796040301775721980
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/catalogue-revalidation.json",
+        "bytes": 794,
+        "sha256": "e6b01b409a8eeca71fdc6a0882f6ee0c27de095951eb74aabe264c8cd20dc5bb",
+        "device": 97,
+        "inode": 1500222,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301775546717,
+        "ctime_ns": 1796040301775721980
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/consumed-inputs.json",
+        "bytes": 9033,
+        "sha256": "62c10cb2804510f46473963275c832bb9872562dc76fd2cf5d2081ec4cde92ff",
+        "device": 97,
+        "inode": 1500199,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265087577950,
+        "ctime_ns": 1796040265087813534
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/consumed-inputs.json",
+        "bytes": 9033,
+        "sha256": "62c10cb2804510f46473963275c832bb9872562dc76fd2cf5d2081ec4cde92ff",
+        "device": 97,
+        "inode": 1500199,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265087577950,
+        "ctime_ns": 1796040265087813534
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delta-from-freeze-02.json",
+        "bytes": 1317,
+        "sha256": "a416b9b7421a0e75be5262ba930d9eb92afcaee8ef103a7bac7c70d2aa7dbf27",
+        "device": 97,
+        "inode": 1500196,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264865729583,
+        "ctime_ns": 1796040264865845377
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/delta-from-freeze-02.json",
+        "bytes": 1317,
+        "sha256": "a416b9b7421a0e75be5262ba930d9eb92afcaee8ef103a7bac7c70d2aa7dbf27",
+        "device": 97,
+        "inode": 1500196,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264865729583,
+        "ctime_ns": 1796040264865845377
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delta-from-freeze-03.json",
+        "bytes": 464,
+        "sha256": "758cb808cda6e1eca50ee4d66eea2ad8ead4c0b303d7a68a83f9dc38fe5eccf2",
+        "device": 97,
+        "inode": 1500197,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264874527170,
+        "ctime_ns": 1796040264874726068
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/delta-from-freeze-03.json",
+        "bytes": 464,
+        "sha256": "758cb808cda6e1eca50ee4d66eea2ad8ead4c0b303d7a68a83f9dc38fe5eccf2",
+        "device": 97,
+        "inode": 1500197,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264874527170,
+        "ctime_ns": 1796040264874726068
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delta-from-freeze-04.json",
+        "bytes": 464,
+        "sha256": "3a4b0d9e6aa09d89f46cd41e4500f286ed12d30818989c95868ae26b83f51dd1",
+        "device": 97,
+        "inode": 1500198,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264883944305,
+        "ctime_ns": 1796040264884152117
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/delta-from-freeze-04.json",
+        "bytes": 464,
+        "sha256": "3a4b0d9e6aa09d89f46cd41e4500f286ed12d30818989c95868ae26b83f51dd1",
+        "device": 97,
+        "inode": 1500198,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264883944305,
+        "ctime_ns": 1796040264884152117
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500230,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302911525757,
+        "ctime_ns": 1796040302911593268
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500230,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302911525757,
+        "ctime_ns": 1796040302911593268
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/existing-skip-contracts.json",
+        "bytes": 15579,
+        "sha256": "946d9f9f380b9ee86f87c49fe542567e227447f67fa10e035a37cce9a5bf8fdc",
+        "device": 97,
+        "inode": 1500202,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265127713983,
+        "ctime_ns": 1796040265127860333
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/existing-skip-contracts.json",
+        "bytes": 15579,
+        "sha256": "946d9f9f380b9ee86f87c49fe542567e227447f67fa10e035a37cce9a5bf8fdc",
+        "device": 97,
+        "inode": 1500202,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265127713983,
+        "ctime_ns": 1796040265127860333
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/external-tools.json",
+        "bytes": 1298,
+        "sha256": "35efd715e9055982a859244af2723107354224d361f9daff872ea1c0120c647e",
+        "device": 97,
+        "inode": 1500218,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265976996115,
+        "ctime_ns": 1796040265977176475
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/external-tools.json",
+        "bytes": 1298,
+        "sha256": "35efd715e9055982a859244af2723107354224d361f9daff872ea1c0120c647e",
+        "device": 97,
+        "inode": 1500218,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265976996115,
+        "ctime_ns": 1796040265977176475
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/finalization-record.json",
+        "bytes": 16392,
+        "sha256": "d612cff5a3f84aa9f035108ce9b1108107906b7bbf80234b76079413fc130a80",
+        "device": 97,
+        "inode": 1500234,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040303693213438,
+        "ctime_ns": 1796040303693379608
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/finalization-record.json",
+        "bytes": 16392,
+        "sha256": "d612cff5a3f84aa9f035108ce9b1108107906b7bbf80234b76079413fc130a80",
+        "device": 97,
+        "inode": 1500234,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040303693213438,
+        "ctime_ns": 1796040303693379608
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/freeze-readback-01.json",
+        "bytes": 6945047,
+        "sha256": "1b1e212a2e1642c8bcb9e7030089d8106cfecaba0fa2207bdde86aa2d5e432a1",
+        "device": 97,
+        "inode": 1500235,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040353100772256,
+        "ctime_ns": 1796040353114591985
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/freeze-readback-01.json",
+        "bytes": 6945047,
+        "sha256": "1b1e212a2e1642c8bcb9e7030089d8106cfecaba0fa2207bdde86aa2d5e432a1",
+        "device": 97,
+        "inode": 1500235,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040353100772256,
+        "ctime_ns": 1796040353114591985
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/freeze-readback-02.json",
+        "bytes": 6945301,
+        "sha256": "a0b032e2d8ea728685fd0a272d9f262dd3b8062f3fc46655fb9fbfca13131185",
+        "device": 97,
+        "inode": 1500236,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040397640470286,
+        "ctime_ns": 1796040397653590846
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/freeze-readback-02.json",
+        "bytes": 6945301,
+        "sha256": "a0b032e2d8ea728685fd0a272d9f262dd3b8062f3fc46655fb9fbfca13131185",
+        "device": 97,
+        "inode": 1500236,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040397640470286,
+        "ctime_ns": 1796040397653590846
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/freeze-stability-summary.json",
+        "bytes": 5090,
+        "sha256": "81711f16340b316a01bc2e675699fadc5b865cf5ad85b6a8b612fd6af76be373",
+        "device": 97,
+        "inode": 1500238,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040409308590549,
+        "ctime_ns": 1796040409309342537
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/freeze-stability-summary.json",
+        "bytes": 5090,
+        "sha256": "81711f16340b316a01bc2e675699fadc5b865cf5ad85b6a8b612fd6af76be373",
+        "device": 97,
+        "inode": 1500238,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040409308590549,
+        "ctime_ns": 1796040409309342537
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/frozen-inputs.json",
+        "bytes": 6929718,
+        "sha256": "46756756040a36f7694fc0fd9a7bd118de8d1b8f81cc956b82ca8d368a6b43fc",
+        "device": 97,
+        "inode": 1500229,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302815675143,
+        "ctime_ns": 1796040302828593270
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/frozen-inputs.json",
+        "bytes": 6929718,
+        "sha256": "46756756040a36f7694fc0fd9a7bd118de8d1b8f81cc956b82ca8d368a6b43fc",
+        "device": 97,
+        "inode": 1500229,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302815675143,
+        "ctime_ns": 1796040302828593270
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/initial-baseline-comparison.json",
+        "bytes": 1473,
+        "sha256": "39799dfac0e45133c59d9242dbb54e978f749ddfe1a3ab74f8b13f1a78351a89",
+        "device": 97,
+        "inode": 1500195,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264856331406,
+        "ctime_ns": 1796040264856519368
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/initial-baseline-comparison.json",
+        "bytes": 1473,
+        "sha256": "39799dfac0e45133c59d9242dbb54e978f749ddfe1a3ab74f8b13f1a78351a89",
+        "device": 97,
+        "inode": 1500195,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264856331406,
+        "ctime_ns": 1796040264856519368
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/legacy-review-scan-final.json",
+        "bytes": 21036,
+        "sha256": "6febdb2afdf9215336dac8e34426bf54497097b0b373bb3b5c0f8e77595ce10f",
+        "device": 97,
+        "inode": 1500239,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040410395675518,
+        "ctime_ns": 1796040410395867837
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/legacy-review-scan-final.json",
+        "bytes": 21036,
+        "sha256": "6febdb2afdf9215336dac8e34426bf54497097b0b373bb3b5c0f8e77595ce10f",
+        "device": 97,
+        "inode": 1500239,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040410395675518,
+        "ctime_ns": 1796040410395867837
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/legacy-review-scan.json",
+        "bytes": 15220,
+        "sha256": "c7aca5cf0d3b694ebeff2c6adccf67dc84140dd67a634a1a35a140a76911bff0",
+        "device": 97,
+        "inode": 1500233,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040303639593249,
+        "ctime_ns": 1796040303640286049
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/legacy-review-scan.json",
+        "bytes": 15220,
+        "sha256": "c7aca5cf0d3b694ebeff2c6adccf67dc84140dd67a634a1a35a140a76911bff0",
+        "device": 97,
+        "inode": 1500233,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040303639593249,
+        "ctime_ns": 1796040303640286049
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/package-inventory.json",
+        "bytes": 216375,
+        "sha256": "5d7ec2e47872cce7ec1be8595220c388d76574631cf71b45363f8b69dbe29f17",
+        "device": 97,
+        "inode": 1500203,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265145542365,
+        "ctime_ns": 1796040265145594233
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/package-inventory.json",
+        "bytes": 216375,
+        "sha256": "5d7ec2e47872cce7ec1be8595220c388d76574631cf71b45363f8b69dbe29f17",
+        "device": 97,
+        "inode": 1500203,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265145542365,
+        "ctime_ns": 1796040265145594233
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/platform-exclusions.json",
+        "bytes": 3288,
+        "sha256": "9c5c6a909bc3480154ca09f13b248a5c0675ce47c1bcdecd58dbabc53d228f5b",
+        "device": 97,
+        "inode": 1500204,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265162998089,
+        "ctime_ns": 1796040265163135114
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/platform-exclusions.json",
+        "bytes": 3288,
+        "sha256": "9c5c6a909bc3480154ca09f13b248a5c0675ce47c1bcdecd58dbabc53d228f5b",
+        "device": 97,
+        "inode": 1500204,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265162998089,
+        "ctime_ns": 1796040265163135114
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/predecessor-preservation-after.json",
+        "bytes": 659,
+        "sha256": "4133c09ee69e315c2fee70b349776c8fe670594004375103b2d08032731ae75e",
+        "device": 97,
+        "inode": 1500237,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040409220395038,
+        "ctime_ns": 1796040409220539915
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/predecessor-preservation-after.json",
+        "bytes": 659,
+        "sha256": "4133c09ee69e315c2fee70b349776c8fe670594004375103b2d08032731ae75e",
+        "device": 97,
+        "inode": 1500237,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040409220395038,
+        "ctime_ns": 1796040409220539915
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/predecessor-preservation-before.json",
+        "bytes": 570510,
+        "sha256": "aa838a525c091007864f22de9746fcd208a88091eb5fdb36dabb321f72e61532",
+        "device": 97,
+        "inode": 1500194,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264836487371,
+        "ctime_ns": 1796040264836594241
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/predecessor-preservation-before.json",
+        "bytes": 570510,
+        "sha256": "aa838a525c091007864f22de9746fcd208a88091eb5fdb36dabb321f72e61532",
+        "device": 97,
+        "inode": 1500194,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264836487371,
+        "ctime_ns": 1796040264836594241
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/preparation-inputs.json",
+        "bytes": 18527,
+        "sha256": "b6ed07ca9904f98f63a62bc1b66f01a1627932843b2bdb73180292c3c15dfc27",
+        "device": 97,
+        "inode": 1500228,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302383462135,
+        "ctime_ns": 1796040302383595244
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preparation-inputs.json",
+        "bytes": 18527,
+        "sha256": "b6ed07ca9904f98f63a62bc1b66f01a1627932843b2bdb73180292c3c15dfc27",
+        "device": 97,
+        "inode": 1500228,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302383462135,
+        "ctime_ns": 1796040302383595244
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/preparation-tool-checks.json",
+        "bytes": 16300,
+        "sha256": "3ab81ef3fffb40684c657ec707369950ed00647537b7fd27b19d2203a2a039a8",
+        "device": 97,
+        "inode": 1500227,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302073891356,
+        "ctime_ns": 1796040302073999789
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preparation-tool-checks.json",
+        "bytes": 16300,
+        "sha256": "3ab81ef3fffb40684c657ec707369950ed00647537b7fd27b19d2203a2a039a8",
+        "device": 97,
+        "inode": 1500227,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302073891356,
+        "ctime_ns": 1796040302073999789
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/prepare-freeze.py",
+        "bytes": 46578,
+        "sha256": "3517db4b6ca27889d6623e72a842759fa2261745a6eadfdfd2e1e6c57764688c",
+        "device": 97,
+        "inode": 1500193,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264790245699,
+        "ctime_ns": 1796040264808594242
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/prepare-freeze.py",
+        "bytes": 46578,
+        "sha256": "3517db4b6ca27889d6623e72a842759fa2261745a6eadfdfd2e1e6c57764688c",
+        "device": 97,
+        "inode": 1500193,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264790245699,
+        "ctime_ns": 1796040264808594242
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runner-binding-contract.json",
+        "bytes": 1903,
+        "sha256": "49755af07da54d5bd31ef7bb81781fff4d82c21b99757a5d5577f88339823520",
+        "device": 97,
+        "inode": 1500220,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040266001831728,
+        "ctime_ns": 1796040266001960461
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runner-binding-contract.json",
+        "bytes": 1903,
+        "sha256": "49755af07da54d5bd31ef7bb81781fff4d82c21b99757a5d5577f88339823520",
+        "device": 97,
+        "inode": 1500220,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040266001831728,
+        "ctime_ns": 1796040266001960461
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/audit-jsonl.py",
+        "bytes": 12371,
+        "sha256": "c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4",
+        "device": 97,
+        "inode": 1500206,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265205747482,
+        "ctime_ns": 1796040265205926330
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/audit-jsonl.py",
+        "bytes": 12371,
+        "sha256": "c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4",
+        "device": 97,
+        "inode": 1500206,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265205747482,
+        "ctime_ns": 1796040265205926330
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/benchmark-callsites-not-selected.json",
+        "bytes": 5056,
+        "sha256": "3816046171dec348dbed567b53f9fff65edbe902db0903b00b09715fe1715b3b",
+        "device": 97,
+        "inode": 1500207,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265220594231,
+        "ctime_ns": 1796040265221230946
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/benchmark-callsites-not-selected.json",
+        "bytes": 5056,
+        "sha256": "3816046171dec348dbed567b53f9fff65edbe902db0903b00b09715fe1715b3b",
+        "device": 97,
+        "inode": 1500207,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265220594231,
+        "ctime_ns": 1796040265221230946
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalog-static.py",
+        "bytes": 32507,
+        "sha256": "0ec64b024f7f4bbcac5a1a81bd79750fe931a0363145b7a53f83ad723bf2420e",
+        "device": 97,
+        "inode": 1500208,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265235258968,
+        "ctime_ns": 1796040265235373269
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalog-static.py",
+        "bytes": 32507,
+        "sha256": "0ec64b024f7f4bbcac5a1a81bd79750fe931a0363145b7a53f83ad723bf2420e",
+        "device": 97,
+        "inode": 1500208,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265235258968,
+        "ctime_ns": 1796040265235373269
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalogue-expansion-current.json",
+        "bytes": 2673483,
+        "sha256": "0b7a862a15f00cd265a359cef475846d53e7cbf3e7ac66856b3fb24f15ac74b4",
+        "device": 97,
+        "inode": 1500209,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265250413850,
+        "ctime_ns": 1796040265256594230
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalogue-expansion-current.json",
+        "bytes": 2673483,
+        "sha256": "0b7a862a15f00cd265a359cef475846d53e7cbf3e7ac66856b3fb24f15ac74b4",
+        "device": 97,
+        "inode": 1500209,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265250413850,
+        "ctime_ns": 1796040265256594230
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalogue-expansion-s445.json",
+        "bytes": 2673483,
+        "sha256": "12fb594071ea054917985383d961b484200b4a77fbf20b85b0c346a8d38d7476",
+        "device": 97,
+        "inode": 1500221,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301743936753,
+        "ctime_ns": 1796040301748593298
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalogue-expansion-s445.json",
+        "bytes": 2673483,
+        "sha256": "12fb594071ea054917985383d961b484200b4a77fbf20b85b0c346a8d38d7476",
+        "device": 97,
+        "inode": 1500221,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301743936753,
+        "ctime_ns": 1796040301748593298
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+        "bytes": 12914,
+        "sha256": "80fe2d1b10bddbdbc65c3e6853f589507e829b8e2d2a90dd1116e3a5672b6937",
+        "device": 97,
+        "inode": 1500232,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040303042964692,
+        "ctime_ns": 1796040303043196620
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+        "bytes": 12914,
+        "sha256": "80fe2d1b10bddbdbc65c3e6853f589507e829b8e2d2a90dd1116e3a5672b6937",
+        "device": 97,
+        "inode": 1500232,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040303042964692,
+        "ctime_ns": 1796040303043196620
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500231,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302939885466,
+        "ctime_ns": 1796040302940593267
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500231,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302939885466,
+        "ctime_ns": 1796040302940593267
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/existing-descendant-callsites.json",
+        "bytes": 643991,
+        "sha256": "21b612267075835b19804ce4f0ccda0c9e96bdc0bd318beff1831bbd1ede9720",
+        "device": 97,
+        "inode": 1500210,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265298500749,
+        "ctime_ns": 1796040265298594229
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/existing-descendant-callsites.json",
+        "bytes": 643991,
+        "sha256": "21b612267075835b19804ce4f0ccda0c9e96bdc0bd318beff1831bbd1ede9720",
+        "device": 97,
+        "inode": 1500210,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265298500749,
+        "ctime_ns": 1796040265298594229
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/expected-descendants.json",
+        "bytes": 1988463,
+        "sha256": "f104b51d686cc4458dc8d4e7d8c25a493d207b827df28d883830a3eaf10d71fe",
+        "device": 97,
+        "inode": 1500211,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265323632396,
+        "ctime_ns": 1796040265330594228
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/expected-descendants.json",
+        "bytes": 1988463,
+        "sha256": "f104b51d686cc4458dc8d4e7d8c25a493d207b827df28d883830a3eaf10d71fe",
+        "device": 97,
+        "inode": 1500211,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265323632396,
+        "ctime_ns": 1796040265330594228
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/name-expansion-recipes.json",
+        "bytes": 1243405,
+        "sha256": "ca9fcfa561560a6cd3077d0e78cda58d27770339993e47e7868b1531041c4f44",
+        "device": 97,
+        "inode": 1500212,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265358212395,
+        "ctime_ns": 1796040265359594228
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/name-expansion-recipes.json",
+        "bytes": 1243405,
+        "sha256": "ca9fcfa561560a6cd3077d0e78cda58d27770339993e47e7868b1531041c4f44",
+        "device": 97,
+        "inode": 1500212,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265358212395,
+        "ctime_ns": 1796040265359594228
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/name-helper-models.json",
+        "bytes": 2225,
+        "sha256": "ac404b95540660af9a76fd91f01bc7554730f295a41f9e0359a782e7d557d839",
+        "device": 97,
+        "inode": 1500213,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265382594227,
+        "ctime_ns": 1796040265383230391
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/name-helper-models.json",
+        "bytes": 2225,
+        "sha256": "ac404b95540660af9a76fd91f01bc7554730f295a41f9e0359a782e7d557d839",
+        "device": 97,
+        "inode": 1500213,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265382594227,
+        "ctime_ns": 1796040265383230391
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/original-evidence-pins.json",
+        "bytes": 14251,
+        "sha256": "384c65efb62938379e10ebf094866493e9dbf5c00c4922e42687c7a574dfd165",
+        "device": 97,
+        "inode": 1500214,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265395937952,
+        "ctime_ns": 1796040265396089159
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/original-evidence-pins.json",
+        "bytes": 14251,
+        "sha256": "384c65efb62938379e10ebf094866493e9dbf5c00c4922e42687c7a574dfd165",
+        "device": 97,
+        "inode": 1500214,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265395937952,
+        "ctime_ns": 1796040265396089159
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/platform-callsite-coverage.json",
+        "bytes": 17735,
+        "sha256": "9bd94597856a01e0b9160d8422ebed3211d21d3c31229c29f15f6239b535f8be",
+        "device": 97,
+        "inode": 1500215,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265418764401,
+        "ctime_ns": 1796040265418902238
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/platform-callsite-coverage.json",
+        "bytes": 17735,
+        "sha256": "9bd94597856a01e0b9160d8422ebed3211d21d3c31229c29f15f6239b535f8be",
+        "device": 97,
+        "inode": 1500215,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265418764401,
+        "ctime_ns": 1796040265418902238
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/verify-inputs.py",
+        "bytes": 3423,
+        "sha256": "396fd915a041d752be0efa0c3781c1aae7f4088178b1de07d2855f306e6398cb",
+        "device": 97,
+        "inode": 1500216,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265435960145,
+        "ctime_ns": 1796040265436594226
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/verify-inputs.py",
+        "bytes": 3423,
+        "sha256": "396fd915a041d752be0efa0c3781c1aae7f4088178b1de07d2855f306e6398cb",
+        "device": 97,
+        "inode": 1500216,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265435960145,
+        "ctime_ns": 1796040265436594226
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s436-runner-fix/s437-supervisor-source.py",
+        "bytes": 48265,
+        "sha256": "a0eca5375a578cb2d7c677544ea06566d212a6b32c51a8e5f3b9e1d2e988f541",
+        "device": 97,
+        "inode": 1500217,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265448628046,
+        "ctime_ns": 1796040265448795598
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s436-runner-fix/s437-supervisor-source.py",
+        "bytes": 48265,
+        "sha256": "a0eca5375a578cb2d7c677544ea06566d212a6b32c51a8e5f3b9e1d2e988f541",
+        "device": 97,
+        "inode": 1500217,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265448628046,
+        "ctime_ns": 1796040265448795598
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s445-launch-test.py",
+        "bytes": 5143,
+        "sha256": "7aebb52bdf562332126031d78b63e2a47375f93f692e375010281c655ad062e0",
+        "device": 97,
+        "inode": 1500219,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265987825489,
+        "ctime_ns": 1796040265987926009
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s445-launch-test.py",
+        "bytes": 5143,
+        "sha256": "7aebb52bdf562332126031d78b63e2a47375f93f692e375010281c655ad062e0",
+        "device": 97,
+        "inode": 1500219,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265987825489,
+        "ctime_ns": 1796040265987926009
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/stage-status.json",
+        "bytes": 275,
+        "sha256": "4bff90901deb136060a9434e5587d846e69675ca796c7a6511917ae29236f5ae",
+        "device": 97,
+        "inode": 1500226,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302062173490,
+        "ctime_ns": 1796040302062302624
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/stage-status.json",
+        "bytes": 275,
+        "sha256": "4bff90901deb136060a9434e5587d846e69675ca796c7a6511917ae29236f5ae",
+        "device": 97,
+        "inode": 1500226,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302062173490,
+        "ctime_ns": 1796040302062302624
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/static-plan-checks.json",
+        "bytes": 529,
+        "sha256": "a036f78dae4af3d767732c06dac9b9297b0a5b89831ca3072bc82576c70d8081",
+        "device": 97,
+        "inode": 1500223,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302020407993,
+        "ctime_ns": 1796040302020603336
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/static-plan-checks.json",
+        "bytes": 529,
+        "sha256": "a036f78dae4af3d767732c06dac9b9297b0a5b89831ca3072bc82576c70d8081",
+        "device": 97,
+        "inode": 1500223,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302020407993,
+        "ctime_ns": 1796040302020603336
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/top-level-catalog.json",
+        "bytes": 964621,
+        "sha256": "8e804bcca98f3e84372cd8b61a2ecbe9182bd1a4107bdada9c3961777ba131cf",
+        "device": 97,
+        "inode": 1500205,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265179268614,
+        "ctime_ns": 1796040265182594232
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/top-level-catalog.json",
+        "bytes": 964621,
+        "sha256": "8e804bcca98f3e84372cd8b61a2ecbe9182bd1a4107bdada9c3961777ba131cf",
+        "device": 97,
+        "inode": 1500205,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265179268614,
+        "ctime_ns": 1796040265182594232
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/delivery-pins.json",
+      "expected": {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/artifact-manifest.json",
+        "bytes": 18574,
+        "sha256": "87917654ca2dbb67c13273d82dcb99ec65e3371c8b1fa38d55acd0365cb6bc1d",
+        "device": 97,
+        "inode": 1500240,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040410469856027,
+        "ctime_ns": 1796040410469964229
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/artifact-manifest.json",
+        "bytes": 18574,
+        "sha256": "87917654ca2dbb67c13273d82dcb99ec65e3371c8b1fa38d55acd0365cb6bc1d",
+        "device": 97,
+        "inode": 1500240,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040410469856027,
+        "ctime_ns": 1796040410469964229
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../a8-forbidden-identities.json",
+        "bytes": 2640,
+        "sha256": "9160559e50329168244a8713b42b8b567518c04ac951bc7e6294dec5f5cb2006",
+        "device": 97,
+        "inode": 1500200,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265103594234,
+        "ctime_ns": 1796040265104229557
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../a8-forbidden-identities.json",
+        "bytes": 2640,
+        "sha256": "9160559e50329168244a8713b42b8b567518c04ac951bc7e6294dec5f5cb2006",
+        "device": 97,
+        "inode": 1500200,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265103594234,
+        "ctime_ns": 1796040265104229557
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../a8-nine-NOT_RUN.jsonl",
+        "bytes": 2138,
+        "sha256": "62f4b9b06445860512fbb427da3ac00ede1edc8e1d52adfbc18df98d25e7b9ce",
+        "device": 97,
+        "inode": 1500225,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302051623976,
+        "ctime_ns": 1796040302051814632
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../a8-nine-NOT_RUN.jsonl",
+        "bytes": 2138,
+        "sha256": "62f4b9b06445860512fbb427da3ac00ede1edc8e1d52adfbc18df98d25e7b9ce",
+        "device": 97,
+        "inode": 1500225,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302051623976,
+        "ctime_ns": 1796040302051814632
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../a9-required-identities.json",
+        "bytes": 13033,
+        "sha256": "35b84850529270e77db2177a0afb3c0e8418b24b3efb8f6365dac1fb705848f5",
+        "device": 97,
+        "inode": 1500201,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265113594234,
+        "ctime_ns": 1796040265114434905
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../a9-required-identities.json",
+        "bytes": 13033,
+        "sha256": "35b84850529270e77db2177a0afb3c0e8418b24b3efb8f6365dac1fb705848f5",
+        "device": 97,
+        "inode": 1500201,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265113594234,
+        "ctime_ns": 1796040265114434905
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../a9-status.jsonl",
+        "bytes": 7837,
+        "sha256": "5b8882f6d59f9606efc41787dd34d20314e00d604c1b3fa88b3620279401655e",
+        "device": 97,
+        "inode": 1500224,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302031854272,
+        "ctime_ns": 1796040302032016856
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../a9-status.jsonl",
+        "bytes": 7837,
+        "sha256": "5b8882f6d59f9606efc41787dd34d20314e00d604c1b3fa88b3620279401655e",
+        "device": 97,
+        "inode": 1500224,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302031854272,
+        "ctime_ns": 1796040302032016856
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../catalogue-revalidation.json",
+        "bytes": 794,
+        "sha256": "e6b01b409a8eeca71fdc6a0882f6ee0c27de095951eb74aabe264c8cd20dc5bb",
+        "device": 97,
+        "inode": 1500222,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301775546717,
+        "ctime_ns": 1796040301775721980
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../catalogue-revalidation.json",
+        "bytes": 794,
+        "sha256": "e6b01b409a8eeca71fdc6a0882f6ee0c27de095951eb74aabe264c8cd20dc5bb",
+        "device": 97,
+        "inode": 1500222,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301775546717,
+        "ctime_ns": 1796040301775721980
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../consumed-inputs.json",
+        "bytes": 9033,
+        "sha256": "62c10cb2804510f46473963275c832bb9872562dc76fd2cf5d2081ec4cde92ff",
+        "device": 97,
+        "inode": 1500199,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265087577950,
+        "ctime_ns": 1796040265087813534
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../consumed-inputs.json",
+        "bytes": 9033,
+        "sha256": "62c10cb2804510f46473963275c832bb9872562dc76fd2cf5d2081ec4cde92ff",
+        "device": 97,
+        "inode": 1500199,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265087577950,
+        "ctime_ns": 1796040265087813534
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../delta-from-freeze-02.json",
+        "bytes": 1317,
+        "sha256": "a416b9b7421a0e75be5262ba930d9eb92afcaee8ef103a7bac7c70d2aa7dbf27",
+        "device": 97,
+        "inode": 1500196,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264865729583,
+        "ctime_ns": 1796040264865845377
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../delta-from-freeze-02.json",
+        "bytes": 1317,
+        "sha256": "a416b9b7421a0e75be5262ba930d9eb92afcaee8ef103a7bac7c70d2aa7dbf27",
+        "device": 97,
+        "inode": 1500196,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264865729583,
+        "ctime_ns": 1796040264865845377
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../delta-from-freeze-03.json",
+        "bytes": 464,
+        "sha256": "758cb808cda6e1eca50ee4d66eea2ad8ead4c0b303d7a68a83f9dc38fe5eccf2",
+        "device": 97,
+        "inode": 1500197,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264874527170,
+        "ctime_ns": 1796040264874726068
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../delta-from-freeze-03.json",
+        "bytes": 464,
+        "sha256": "758cb808cda6e1eca50ee4d66eea2ad8ead4c0b303d7a68a83f9dc38fe5eccf2",
+        "device": 97,
+        "inode": 1500197,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264874527170,
+        "ctime_ns": 1796040264874726068
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../delta-from-freeze-04.json",
+        "bytes": 464,
+        "sha256": "3a4b0d9e6aa09d89f46cd41e4500f286ed12d30818989c95868ae26b83f51dd1",
+        "device": 97,
+        "inode": 1500198,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264883944305,
+        "ctime_ns": 1796040264884152117
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../delta-from-freeze-04.json",
+        "bytes": 464,
+        "sha256": "3a4b0d9e6aa09d89f46cd41e4500f286ed12d30818989c95868ae26b83f51dd1",
+        "device": 97,
+        "inode": 1500198,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264883944305,
+        "ctime_ns": 1796040264884152117
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500230,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302911525757,
+        "ctime_ns": 1796040302911593268
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500230,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302911525757,
+        "ctime_ns": 1796040302911593268
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../existing-skip-contracts.json",
+        "bytes": 15579,
+        "sha256": "946d9f9f380b9ee86f87c49fe542567e227447f67fa10e035a37cce9a5bf8fdc",
+        "device": 97,
+        "inode": 1500202,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265127713983,
+        "ctime_ns": 1796040265127860333
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../existing-skip-contracts.json",
+        "bytes": 15579,
+        "sha256": "946d9f9f380b9ee86f87c49fe542567e227447f67fa10e035a37cce9a5bf8fdc",
+        "device": 97,
+        "inode": 1500202,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265127713983,
+        "ctime_ns": 1796040265127860333
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../external-tools.json",
+        "bytes": 1298,
+        "sha256": "35efd715e9055982a859244af2723107354224d361f9daff872ea1c0120c647e",
+        "device": 97,
+        "inode": 1500218,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265976996115,
+        "ctime_ns": 1796040265977176475
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../external-tools.json",
+        "bytes": 1298,
+        "sha256": "35efd715e9055982a859244af2723107354224d361f9daff872ea1c0120c647e",
+        "device": 97,
+        "inode": 1500218,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265976996115,
+        "ctime_ns": 1796040265977176475
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../frozen-inputs.json",
+        "bytes": 6929718,
+        "sha256": "46756756040a36f7694fc0fd9a7bd118de8d1b8f81cc956b82ca8d368a6b43fc",
+        "device": 97,
+        "inode": 1500229,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302815675143,
+        "ctime_ns": 1796040302828593270
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../frozen-inputs.json",
+        "bytes": 6929718,
+        "sha256": "46756756040a36f7694fc0fd9a7bd118de8d1b8f81cc956b82ca8d368a6b43fc",
+        "device": 97,
+        "inode": 1500229,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302815675143,
+        "ctime_ns": 1796040302828593270
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../initial-baseline-comparison.json",
+        "bytes": 1473,
+        "sha256": "39799dfac0e45133c59d9242dbb54e978f749ddfe1a3ab74f8b13f1a78351a89",
+        "device": 97,
+        "inode": 1500195,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264856331406,
+        "ctime_ns": 1796040264856519368
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../initial-baseline-comparison.json",
+        "bytes": 1473,
+        "sha256": "39799dfac0e45133c59d9242dbb54e978f749ddfe1a3ab74f8b13f1a78351a89",
+        "device": 97,
+        "inode": 1500195,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264856331406,
+        "ctime_ns": 1796040264856519368
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../package-inventory.json",
+        "bytes": 216375,
+        "sha256": "5d7ec2e47872cce7ec1be8595220c388d76574631cf71b45363f8b69dbe29f17",
+        "device": 97,
+        "inode": 1500203,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265145542365,
+        "ctime_ns": 1796040265145594233
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../package-inventory.json",
+        "bytes": 216375,
+        "sha256": "5d7ec2e47872cce7ec1be8595220c388d76574631cf71b45363f8b69dbe29f17",
+        "device": 97,
+        "inode": 1500203,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265145542365,
+        "ctime_ns": 1796040265145594233
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../platform-exclusions.json",
+        "bytes": 3288,
+        "sha256": "9c5c6a909bc3480154ca09f13b248a5c0675ce47c1bcdecd58dbabc53d228f5b",
+        "device": 97,
+        "inode": 1500204,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265162998089,
+        "ctime_ns": 1796040265163135114
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../platform-exclusions.json",
+        "bytes": 3288,
+        "sha256": "9c5c6a909bc3480154ca09f13b248a5c0675ce47c1bcdecd58dbabc53d228f5b",
+        "device": 97,
+        "inode": 1500204,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265162998089,
+        "ctime_ns": 1796040265163135114
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../predecessor-preservation-before.json",
+        "bytes": 570510,
+        "sha256": "aa838a525c091007864f22de9746fcd208a88091eb5fdb36dabb321f72e61532",
+        "device": 97,
+        "inode": 1500194,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264836487371,
+        "ctime_ns": 1796040264836594241
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../predecessor-preservation-before.json",
+        "bytes": 570510,
+        "sha256": "aa838a525c091007864f22de9746fcd208a88091eb5fdb36dabb321f72e61532",
+        "device": 97,
+        "inode": 1500194,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264836487371,
+        "ctime_ns": 1796040264836594241
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../preparation-inputs.json",
+        "bytes": 18527,
+        "sha256": "b6ed07ca9904f98f63a62bc1b66f01a1627932843b2bdb73180292c3c15dfc27",
+        "device": 97,
+        "inode": 1500228,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302383462135,
+        "ctime_ns": 1796040302383595244
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../preparation-inputs.json",
+        "bytes": 18527,
+        "sha256": "b6ed07ca9904f98f63a62bc1b66f01a1627932843b2bdb73180292c3c15dfc27",
+        "device": 97,
+        "inode": 1500228,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302383462135,
+        "ctime_ns": 1796040302383595244
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../preparation-tool-checks.json",
+        "bytes": 16300,
+        "sha256": "3ab81ef3fffb40684c657ec707369950ed00647537b7fd27b19d2203a2a039a8",
+        "device": 97,
+        "inode": 1500227,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302073891356,
+        "ctime_ns": 1796040302073999789
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../preparation-tool-checks.json",
+        "bytes": 16300,
+        "sha256": "3ab81ef3fffb40684c657ec707369950ed00647537b7fd27b19d2203a2a039a8",
+        "device": 97,
+        "inode": 1500227,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302073891356,
+        "ctime_ns": 1796040302073999789
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../prepare-freeze.py",
+        "bytes": 46578,
+        "sha256": "3517db4b6ca27889d6623e72a842759fa2261745a6eadfdfd2e1e6c57764688c",
+        "device": 97,
+        "inode": 1500193,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264790245699,
+        "ctime_ns": 1796040264808594242
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../prepare-freeze.py",
+        "bytes": 46578,
+        "sha256": "3517db4b6ca27889d6623e72a842759fa2261745a6eadfdfd2e1e6c57764688c",
+        "device": 97,
+        "inode": 1500193,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040264790245699,
+        "ctime_ns": 1796040264808594242
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../runner-binding-contract.json",
+        "bytes": 1903,
+        "sha256": "49755af07da54d5bd31ef7bb81781fff4d82c21b99757a5d5577f88339823520",
+        "device": 97,
+        "inode": 1500220,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040266001831728,
+        "ctime_ns": 1796040266001960461
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../runner-binding-contract.json",
+        "bytes": 1903,
+        "sha256": "49755af07da54d5bd31ef7bb81781fff4d82c21b99757a5d5577f88339823520",
+        "device": 97,
+        "inode": 1500220,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040266001831728,
+        "ctime_ns": 1796040266001960461
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "audit-jsonl.py",
+        "bytes": 12371,
+        "sha256": "c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4",
+        "device": 97,
+        "inode": 1500206,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265205747482,
+        "ctime_ns": 1796040265205926330
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/audit-jsonl.py",
+        "bytes": 12371,
+        "sha256": "c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4",
+        "device": 97,
+        "inode": 1500206,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265205747482,
+        "ctime_ns": 1796040265205926330
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "benchmark-callsites-not-selected.json",
+        "bytes": 5056,
+        "sha256": "3816046171dec348dbed567b53f9fff65edbe902db0903b00b09715fe1715b3b",
+        "device": 97,
+        "inode": 1500207,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265220594231,
+        "ctime_ns": 1796040265221230946
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/benchmark-callsites-not-selected.json",
+        "bytes": 5056,
+        "sha256": "3816046171dec348dbed567b53f9fff65edbe902db0903b00b09715fe1715b3b",
+        "device": 97,
+        "inode": 1500207,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265220594231,
+        "ctime_ns": 1796040265221230946
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "catalog-static.py",
+        "bytes": 32507,
+        "sha256": "0ec64b024f7f4bbcac5a1a81bd79750fe931a0363145b7a53f83ad723bf2420e",
+        "device": 97,
+        "inode": 1500208,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265235258968,
+        "ctime_ns": 1796040265235373269
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalog-static.py",
+        "bytes": 32507,
+        "sha256": "0ec64b024f7f4bbcac5a1a81bd79750fe931a0363145b7a53f83ad723bf2420e",
+        "device": 97,
+        "inode": 1500208,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265235258968,
+        "ctime_ns": 1796040265235373269
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "catalogue-expansion-current.json",
+        "bytes": 2673483,
+        "sha256": "0b7a862a15f00cd265a359cef475846d53e7cbf3e7ac66856b3fb24f15ac74b4",
+        "device": 97,
+        "inode": 1500209,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265250413850,
+        "ctime_ns": 1796040265256594230
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalogue-expansion-current.json",
+        "bytes": 2673483,
+        "sha256": "0b7a862a15f00cd265a359cef475846d53e7cbf3e7ac66856b3fb24f15ac74b4",
+        "device": 97,
+        "inode": 1500209,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265250413850,
+        "ctime_ns": 1796040265256594230
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "catalogue-expansion-s445.json",
+        "bytes": 2673483,
+        "sha256": "12fb594071ea054917985383d961b484200b4a77fbf20b85b0c346a8d38d7476",
+        "device": 97,
+        "inode": 1500221,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301743936753,
+        "ctime_ns": 1796040301748593298
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/catalogue-expansion-s445.json",
+        "bytes": 2673483,
+        "sha256": "12fb594071ea054917985383d961b484200b4a77fbf20b85b0c346a8d38d7476",
+        "device": 97,
+        "inode": 1500221,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040301743936753,
+        "ctime_ns": 1796040301748593298
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500231,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302939885466,
+        "ctime_ns": 1796040302940593267
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/execution-plan-frozen.json",
+        "bytes": 555845,
+        "sha256": "399889cc4b763db8a8ea1b3e30b26bbb0311dea0e0319af0a81650b6f0daea24",
+        "device": 97,
+        "inode": 1500231,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302939885466,
+        "ctime_ns": 1796040302940593267
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "existing-descendant-callsites.json",
+        "bytes": 643991,
+        "sha256": "21b612267075835b19804ce4f0ccda0c9e96bdc0bd318beff1831bbd1ede9720",
+        "device": 97,
+        "inode": 1500210,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265298500749,
+        "ctime_ns": 1796040265298594229
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/existing-descendant-callsites.json",
+        "bytes": 643991,
+        "sha256": "21b612267075835b19804ce4f0ccda0c9e96bdc0bd318beff1831bbd1ede9720",
+        "device": 97,
+        "inode": 1500210,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265298500749,
+        "ctime_ns": 1796040265298594229
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "expected-descendants.json",
+        "bytes": 1988463,
+        "sha256": "f104b51d686cc4458dc8d4e7d8c25a493d207b827df28d883830a3eaf10d71fe",
+        "device": 97,
+        "inode": 1500211,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265323632396,
+        "ctime_ns": 1796040265330594228
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/expected-descendants.json",
+        "bytes": 1988463,
+        "sha256": "f104b51d686cc4458dc8d4e7d8c25a493d207b827df28d883830a3eaf10d71fe",
+        "device": 97,
+        "inode": 1500211,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265323632396,
+        "ctime_ns": 1796040265330594228
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "name-expansion-recipes.json",
+        "bytes": 1243405,
+        "sha256": "ca9fcfa561560a6cd3077d0e78cda58d27770339993e47e7868b1531041c4f44",
+        "device": 97,
+        "inode": 1500212,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265358212395,
+        "ctime_ns": 1796040265359594228
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/name-expansion-recipes.json",
+        "bytes": 1243405,
+        "sha256": "ca9fcfa561560a6cd3077d0e78cda58d27770339993e47e7868b1531041c4f44",
+        "device": 97,
+        "inode": 1500212,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265358212395,
+        "ctime_ns": 1796040265359594228
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "name-helper-models.json",
+        "bytes": 2225,
+        "sha256": "ac404b95540660af9a76fd91f01bc7554730f295a41f9e0359a782e7d557d839",
+        "device": 97,
+        "inode": 1500213,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265382594227,
+        "ctime_ns": 1796040265383230391
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/name-helper-models.json",
+        "bytes": 2225,
+        "sha256": "ac404b95540660af9a76fd91f01bc7554730f295a41f9e0359a782e7d557d839",
+        "device": 97,
+        "inode": 1500213,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265382594227,
+        "ctime_ns": 1796040265383230391
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "original-evidence-pins.json",
+        "bytes": 14251,
+        "sha256": "384c65efb62938379e10ebf094866493e9dbf5c00c4922e42687c7a574dfd165",
+        "device": 97,
+        "inode": 1500214,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265395937952,
+        "ctime_ns": 1796040265396089159
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/original-evidence-pins.json",
+        "bytes": 14251,
+        "sha256": "384c65efb62938379e10ebf094866493e9dbf5c00c4922e42687c7a574dfd165",
+        "device": 97,
+        "inode": 1500214,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265395937952,
+        "ctime_ns": 1796040265396089159
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "platform-callsite-coverage.json",
+        "bytes": 17735,
+        "sha256": "9bd94597856a01e0b9160d8422ebed3211d21d3c31229c29f15f6239b535f8be",
+        "device": 97,
+        "inode": 1500215,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265418764401,
+        "ctime_ns": 1796040265418902238
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/platform-callsite-coverage.json",
+        "bytes": 17735,
+        "sha256": "9bd94597856a01e0b9160d8422ebed3211d21d3c31229c29f15f6239b535f8be",
+        "device": 97,
+        "inode": 1500215,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265418764401,
+        "ctime_ns": 1796040265418902238
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "verify-inputs.py",
+        "bytes": 3423,
+        "sha256": "396fd915a041d752be0efa0c3781c1aae7f4088178b1de07d2855f306e6398cb",
+        "device": 97,
+        "inode": 1500216,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265435960145,
+        "ctime_ns": 1796040265436594226
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/verify-inputs.py",
+        "bytes": 3423,
+        "sha256": "396fd915a041d752be0efa0c3781c1aae7f4088178b1de07d2855f306e6398cb",
+        "device": 97,
+        "inode": 1500216,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265435960145,
+        "ctime_ns": 1796040265436594226
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../s436-runner-fix/s437-supervisor-source.py",
+        "bytes": 48265,
+        "sha256": "a0eca5375a578cb2d7c677544ea06566d212a6b32c51a8e5f3b9e1d2e988f541",
+        "device": 97,
+        "inode": 1500217,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265448628046,
+        "ctime_ns": 1796040265448795598
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../s436-runner-fix/s437-supervisor-source.py",
+        "bytes": 48265,
+        "sha256": "a0eca5375a578cb2d7c677544ea06566d212a6b32c51a8e5f3b9e1d2e988f541",
+        "device": 97,
+        "inode": 1500217,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265448628046,
+        "ctime_ns": 1796040265448795598
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../s445-launch-test.py",
+        "bytes": 5143,
+        "sha256": "7aebb52bdf562332126031d78b63e2a47375f93f692e375010281c655ad062e0",
+        "device": 97,
+        "inode": 1500219,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265987825489,
+        "ctime_ns": 1796040265987926009
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../s445-launch-test.py",
+        "bytes": 5143,
+        "sha256": "7aebb52bdf562332126031d78b63e2a47375f93f692e375010281c655ad062e0",
+        "device": 97,
+        "inode": 1500219,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265987825489,
+        "ctime_ns": 1796040265987926009
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../stage-status.json",
+        "bytes": 275,
+        "sha256": "4bff90901deb136060a9434e5587d846e69675ca796c7a6511917ae29236f5ae",
+        "device": 97,
+        "inode": 1500226,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302062173490,
+        "ctime_ns": 1796040302062302624
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../stage-status.json",
+        "bytes": 275,
+        "sha256": "4bff90901deb136060a9434e5587d846e69675ca796c7a6511917ae29236f5ae",
+        "device": 97,
+        "inode": 1500226,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302062173490,
+        "ctime_ns": 1796040302062302624
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../static-plan-checks.json",
+        "bytes": 529,
+        "sha256": "a036f78dae4af3d767732c06dac9b9297b0a5b89831ca3072bc82576c70d8081",
+        "device": 97,
+        "inode": 1500223,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302020407993,
+        "ctime_ns": 1796040302020603336
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../static-plan-checks.json",
+        "bytes": 529,
+        "sha256": "a036f78dae4af3d767732c06dac9b9297b0a5b89831ca3072bc82576c70d8081",
+        "device": 97,
+        "inode": 1500223,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040302020407993,
+        "ctime_ns": 1796040302020603336
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/contract-pins.json",
+      "expected": {
+        "path": "../top-level-catalog.json",
+        "bytes": 964621,
+        "sha256": "8e804bcca98f3e84372cd8b61a2ecbe9182bd1a4107bdada9c3961777ba131cf",
+        "device": 97,
+        "inode": 1500205,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265179268614,
+        "ctime_ns": 1796040265182594232
+      },
+      "actual": {
+        "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/../top-level-catalog.json",
+        "bytes": 964621,
+        "sha256": "8e804bcca98f3e84372cd8b61a2ecbe9182bd1a4107bdada9c3961777ba131cf",
+        "device": 97,
+        "inode": 1500205,
+        "mode": 33200,
+        "nlink": 1,
+        "mtime_ns": 1796040265179268614,
+        "ctime_ns": 1796040265182594232
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/external-tools.json",
+      "expected": {
+        "path": "/usr/bin/bash",
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+        "device": 42,
+        "inode": 9223372036854780293,
+        "mode": 33261,
+        "nlink": 1,
+        "mtime_ns": 0,
+        "ctime_ns": 0
+      },
+      "actual": {
+        "path": "/usr/bin/bash",
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+        "device": 42,
+        "inode": 9223372036854780293,
+        "mode": 33261,
+        "nlink": 1,
+        "mtime_ns": 0,
+        "ctime_ns": 0
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/external-tools.json",
+      "expected": {
+        "path": "/usr/bin/node",
+        "bytes": 126879696,
+        "sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+        "device": 42,
+        "inode": 9223372036854780722,
+        "mode": 33261,
+        "nlink": 1,
+        "mtime_ns": 0,
+        "ctime_ns": 0
+      },
+      "actual": {
+        "path": "/usr/bin/node",
+        "bytes": 126879696,
+        "sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+        "device": 42,
+        "inode": 9223372036854780722,
+        "mode": 33261,
+        "nlink": 1,
+        "mtime_ns": 0,
+        "ctime_ns": 0
+      },
+      "match": true
+    },
+    {
+      "pinfile": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/external-tools.json",
+      "expected": {
+        "path": "/usr/bin/python3.12",
+        "bytes": 8020928,
+        "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+        "device": 42,
+        "inode": 9223372036854780838,
+        "mode": 33261,
+        "nlink": 1,
+        "mtime_ns": 0,
+        "ctime_ns": 0
+      },
+      "actual": {
+        "path": "/usr/bin/python3.12",
+        "bytes": 8020928,
+        "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+        "device": 42,
+        "inode": 9223372036854780838,
+        "mode": 33261,
+        "nlink": 1,
+        "mtime_ns": 0,
+        "ctime_ns": 0
+      },
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+--- tasks/s454-evidence/before/assets.go	2026-11-30 21:07:37.658728339 +0800
++++ tasks/s454-evidence/after/assets.go	2026-11-30 21:14:28.080605070 +0800
+@@ -340,7 +340,16 @@
+ 	if cause == nil {
+ 		cause = errors.New("资源处理失败")
+ 	}
+-	detail := cause.Error()
++	var detailCause func(error) error
++	detailCause = func(value error) error {
++		var joined interface{ Unwrap() []error }
++		if errors.As(value, &joined) {
++			causes := joined.Unwrap()
++			if len(causes) > 0 && causes[0] != nil { return detailCause(causes[0]) }
++		}
++		return value
++	}
++	detail := detailCause(cause).Error()
+ 	raw := []byte(detail)
+ 	result := &editor.ResourceError{Schema: editor.ResourceDiagnosticSchema, Code: code, Stage: stage,
+ 		Policy: editor.ResourcePolicyID, Path: path, Detail: detail, Cause: cause}
+@@ -371,10 +380,7 @@
+ 	if !errors.As(err, &detail) { detail = assetError(editor.ResourceIOFailed, "asset", p.Path, err) } else {
+ 		copy := *detail
+ 		if err != detail {
+-			combined := assetError(copy.Code, copy.Stage, copy.Path, err)
+ 			copy.Cause = err
+-			copy.Detail, copy.DetailTruncated = combined.Detail, combined.DetailTruncated
+-			copy.DetailOriginalBytes, copy.DetailSHA256 = combined.DetailOriginalBytes, combined.DetailSHA256
+ 		}
+ 		detail = &copy
+ 	}
+@@ -719,6 +725,11 @@
+ 		if err := t.authority(); err != nil { return err }
+ 		if !t.identityCurrent() { return stale() }
+ 	}
++	readiness, ok := t.owner.(interface { SourceMutationReadinessError() error })
++	if !ok { return assetError(editor.ResourceDraftNotReady, "readiness-unavailable", t.path, nil) }
++	err := readiness.SourceMutationReadinessError()
++	if !t.identityCurrent() { return stale() }
++	if err != nil { return err }
+ 	// Preserve the mounted Editor's actual input error, without wrapping it.
+ 	if err := t.host.SourceMutationError(t.owner); err != nil { return err }
+ 	if !t.identityCurrent() { return stale() }
+@@ -728,11 +739,6 @@
+ 		if !t.identityCurrent() { return stale() }
+ 		if composing { return assetError(editor.ResourceInputNotReady, "admission", t.path, nil) }
+ 	}
+-	readiness, ok := t.owner.(interface { SourceMutationReadinessError() error })
+-	if !ok { return assetError(editor.ResourceDraftNotReady, "readiness-unavailable", t.path, nil) }
+-	err := readiness.SourceMutationReadinessError()
+-	if !t.identityCurrent() { return stale() }
+-	if err != nil { return err }
+ 	if t.docReadOnly || t.readOnly { return assetError(editor.ResourceReadOnly, "admission", t.path, nil) }
+ 	if t.isNew || t.path == "" { return assetError(editor.ResourceUnsavedDocument, "admission", t.path, nil) }
+ 	if t.mode != "preview" { return assetError(editor.ResourceModeUnsupported, "admission", t.path, nil) }

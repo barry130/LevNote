@@ -1,0 +1,98 @@
+[
+  {
+    "path": "tasks/s368-evidence/before.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/commands.txt",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/contrast-156.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/editor.go.before",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/editor.go.stopped",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-before-green.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-before-green02.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-before-red.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-conflict-green.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-conflict.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/go-slot-wait-01.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/green-01.exit",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/green-01.jsonl",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/green-01.stderr",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/readonly-dependency-drift.diff",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/red.exit",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/red.jsonl",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/red.stderr",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/results-22.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/source-after.json",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/source_language_rename.go.before",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/source_language_rename.go.stopped",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/source_language_rename_tab_a15_test.go.stopped",
+    "match": true
+  },
+  {
+    "path": "tasks/s368-evidence/tab_navigation_a15_test.go.stopped",
+    "match": true
+  }
+]

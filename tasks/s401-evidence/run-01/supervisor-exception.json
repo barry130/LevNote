@@ -1,0 +1,5 @@
+{
+  "time": "2026-11-29T07:50:06.926058+00:00",
+  "reason": "RuntimeError('same inherited flock descriptor is not proved')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/run-01/s403-supervisor.py\", line 431, in main\n    save('lock-acquired.json', lock_receipt('before-first-baseline'))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/run-01/s403-supervisor.py\", line 127, in lock_receipt\n    raise RuntimeError('same inherited flock descriptor is not proved')\nRuntimeError: same inherited flock descriptor is not proved\n"
+}

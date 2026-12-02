@@ -1,0 +1,122 @@
+{
+  "time": "2026-11-29T06:05:26.353160+00:00",
+  "stage": "01-gap-nine",
+  "exact_at_all_depths": true,
+  "expected": [
+    "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+    "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+    "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+    "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+    "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+    "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+    "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+    "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+    "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged"
+  ],
+  "actual_run_identities": [
+    "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+    "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+    "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+    "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+    "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+    "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+    "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+    "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+    "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged"
+  ],
+  "actual_all_identities": [
+    "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+    "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+    "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+    "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+    "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+    "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+    "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+    "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+    "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate"
+  ],
+  "missing": [],
+  "extra": [],
+  "excluded_executed": [],
+  "duplicate_runs": [],
+  "missing_or_duplicate_terminals": [],
+  "parse_errors": [],
+  "package_terminals": [
+    {
+      "Time": "2026-11-29T14:05:26.102723531+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Elapsed": 2.408
+    }
+  ],
+  "equal": true,
+  "results": [
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.36
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+      "terminal": {
+        "status": "FAIL",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.1
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.11
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.12
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+      "terminal": {
+        "status": "FAIL",
+        "elapsed": 1.34
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.2
+      }
+    }
+  ],
+  "counts": {
+    "FAIL": 2,
+    "PASS": 7
+  }
+}

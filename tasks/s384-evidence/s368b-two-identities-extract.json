@@ -1,0 +1,714 @@
+[
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 2,
+    "event": {
+      "Time": "2026-11-29T14:05:23.705941739+08:00",
+      "Action": "run",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 3,
+    "event": {
+      "Time": "2026-11-29T14:05:23.706067167+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "=== RUN   TestA15TabfixReadyButtonsAndListSequence\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 4,
+    "event": {
+      "Time": "2026-11-29T14:05:23.706590782+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:129: scenario ready\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 5,
+    "event": {
+      "Time": "2026-11-29T14:05:23.73667244+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 6,
+    "event": {
+      "Time": "2026-11-29T14:05:23.736769205+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 7,
+    "event": {
+      "Time": "2026-11-29T14:05:23.736788825+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 8,
+    "event": {
+      "Time": "2026-11-29T14:05:23.736806932+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 9,
+    "event": {
+      "Time": "2026-11-29T14:05:23.816978865+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 10,
+    "event": {
+      "Time": "2026-11-29T14:05:23.822180794+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 11,
+    "event": {
+      "Time": "2026-11-29T14:05:23.827849101+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 12,
+    "event": {
+      "Time": "2026-11-29T14:05:23.828446177+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 13,
+    "event": {
+      "Time": "2026-11-29T14:05:23.832325893+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 14,
+    "event": {
+      "Time": "2026-11-29T14:05:24.566202984+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "Fontconfig error: No writable cache directories\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 15,
+    "event": {
+      "Time": "2026-11-29T14:05:25.014687297+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:132: Tab mods=0 expected=\"生成重命名预览\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 16,
+    "event": {
+      "Time": "2026-11-29T14:05:25.016074477+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:132: focus expected=\"生成重命名预览\" actual={Role:4 Name:生成重命名预览 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:189 W:118 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 17,
+    "event": {
+      "Time": "2026-11-29T14:05:25.040807206+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:132: focus expected=\"生成重命名预览\" actual={Role:4 Name:生成重命名预览 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:189 W:118 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 18,
+    "event": {
+      "Time": "2026-11-29T14:05:25.040966425+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:139: Tab mods=0 expected=\"确认重命名\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 19,
+    "event": {
+      "Time": "2026-11-29T14:05:25.042781015+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:139: focus expected=\"确认重命名\" actual={Role:4 Name:确认重命名 Value: Description: Placeholder: RoleDescription: Bounds:{X:388 Y:189 W:90 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 20,
+    "event": {
+      "Time": "2026-11-29T14:05:25.042861516+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:140: Tab mods=0 expected=\"取消重命名\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 21,
+    "event": {
+      "Time": "2026-11-29T14:05:25.046608714+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:140: focus expected=\"取消重命名\" actual={Role:4 Name:取消重命名 Value: Description: Placeholder: RoleDescription: Bounds:{X:485 Y:189 W:90 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 22,
+    "event": {
+      "Time": "2026-11-29T14:05:25.046667822+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:141: Tab mods=0 expected=\"<preview-list>\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 23,
+    "event": {
+      "Time": "2026-11-29T14:05:25.046695023+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:141: preview List focus: {Role:13 Name: Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:255 W:486 H:32} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:true Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:2 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 24,
+    "event": {
+      "Time": "2026-11-29T14:05:25.046955233+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:141: List active descendant: {Role:29 Name:x → next · 1:19 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:255 W:486 H:16} Checked:false Mixed:false Expanded:false Expandable:false Selected:true Selectable:true Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:1 SetSize:2 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 25,
+    "event": {
+      "Time": "2026-11-29T14:05:25.047172219+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:142: Tab mods=0 expected=\"文档编辑区\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 26,
+    "event": {
+      "Time": "2026-11-29T14:05:25.049392848+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:142: focus expected=\"文档编辑区\" actual={Role:11 Name:文档编辑区 Value: Description: Placeholder: RoleDescription: Bounds:{X:252 Y:433 W:508 H:80} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 27,
+    "event": {
+      "Time": "2026-11-29T14:05:25.049567049+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:142: unexpected focus stop: want \"文档编辑区\", access={Role:11 Name:文档编辑区 Value: Description: Placeholder: RoleDescription: Bounds:{X:252 Y:433 W:508 H:80} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0}\n",
+      "OutputType": "error"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 28,
+    "event": {
+      "Time": "2026-11-29T14:05:25.050353007+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "--- FAIL: TestA15TabfixReadyButtonsAndListSequence (1.34s)\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 29,
+    "event": {
+      "Time": "2026-11-29T14:05:25.050524715+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Elapsed": 1.34
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 94,
+    "event": {
+      "Time": "2026-11-29T14:05:25.310338385+08:00",
+      "Action": "run",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 95,
+    "event": {
+      "Time": "2026-11-29T14:05:25.310386967+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "=== RUN   TestA15TabfixForeignInputsBlockTraversal\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 96,
+    "event": {
+      "Time": "2026-11-29T14:05:25.310756682+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:214: scenario source-preedit\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 97,
+    "event": {
+      "Time": "2026-11-29T14:05:25.359105225+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:233: focus expected=\"本文件符号新名称\" actual={Role:11 Name:本文件符号新名称 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:152 W:486 H:34} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 98,
+    "event": {
+      "Time": "2026-11-29T14:05:25.360222681+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:233: focus expected=\"本文件符号新名称\" actual={Role:11 Name:本文件符号新名称 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:152 W:486 H:34} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 99,
+    "event": {
+      "Time": "2026-11-29T14:05:25.362831322+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:238: focus expected=\"本文件符号新名称\" actual={Role:0 Name: Value: Description: Placeholder: RoleDescription: Bounds:{X:0 Y:0 W:0 H:0} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:false Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=false\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 100,
+    "event": {
+      "Time": "2026-11-29T14:05:25.362891372+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:238: unexpected focus stop: want \"本文件符号新名称\", access={Role:0 Name: Value: Description: Placeholder: RoleDescription: Bounds:{X:0 Y:0 W:0 H:0} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:false Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0}\n",
+      "OutputType": "error"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 101,
+    "event": {
+      "Time": "2026-11-29T14:05:25.363449148+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "--- FAIL: TestA15TabfixForeignInputsBlockTraversal (0.05s)\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/01-gap-nine.jsonl",
+    "line": 102,
+    "event": {
+      "Time": "2026-11-29T14:05:25.363492573+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Elapsed": 0.05
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 141,
+    "event": {
+      "Time": "2026-11-29T14:05:31.591668602+08:00",
+      "Action": "run",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 142,
+    "event": {
+      "Time": "2026-11-29T14:05:31.591694792+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "=== RUN   TestA15TabfixReadyButtonsAndListSequence\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 143,
+    "event": {
+      "Time": "2026-11-29T14:05:31.591858046+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:129: scenario ready\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 144,
+    "event": {
+      "Time": "2026-11-29T14:05:31.616778888+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:132: Tab mods=0 expected=\"生成重命名预览\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 145,
+    "event": {
+      "Time": "2026-11-29T14:05:31.640984827+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:132: focus expected=\"生成重命名预览\" actual={Role:4 Name:生成重命名预览 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:189 W:118 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 146,
+    "event": {
+      "Time": "2026-11-29T14:05:31.652163065+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:132: focus expected=\"生成重命名预览\" actual={Role:4 Name:生成重命名预览 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:189 W:118 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 147,
+    "event": {
+      "Time": "2026-11-29T14:05:31.652261312+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:139: Tab mods=0 expected=\"确认重命名\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 148,
+    "event": {
+      "Time": "2026-11-29T14:05:31.655196272+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:139: focus expected=\"确认重命名\" actual={Role:4 Name:确认重命名 Value: Description: Placeholder: RoleDescription: Bounds:{X:388 Y:189 W:90 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 149,
+    "event": {
+      "Time": "2026-11-29T14:05:31.655263323+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:140: Tab mods=0 expected=\"取消重命名\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 150,
+    "event": {
+      "Time": "2026-11-29T14:05:31.656572255+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:140: focus expected=\"取消重命名\" actual={Role:4 Name:取消重命名 Value: Description: Placeholder: RoleDescription: Bounds:{X:485 Y:189 W:90 H:25} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 151,
+    "event": {
+      "Time": "2026-11-29T14:05:31.656600988+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:141: Tab mods=0 expected=\"<preview-list>\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 152,
+    "event": {
+      "Time": "2026-11-29T14:05:31.658122469+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:141: preview List focus: {Role:13 Name: Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:255 W:486 H:32} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:true Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:2 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 153,
+    "event": {
+      "Time": "2026-11-29T14:05:31.65816955+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:141: List active descendant: {Role:29 Name:x → next · 1:19 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:255 W:486 H:16} Checked:false Mixed:false Expanded:false Expandable:false Selected:true Selectable:true Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:1 SetSize:2 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 154,
+    "event": {
+      "Time": "2026-11-29T14:05:31.658193065+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:142: Tab mods=0 expected=\"文档编辑区\"\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 155,
+    "event": {
+      "Time": "2026-11-29T14:05:31.659851882+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:142: focus expected=\"文档编辑区\" actual={Role:11 Name:文档编辑区 Value: Description: Placeholder: RoleDescription: Bounds:{X:252 Y:433 W:508 H:80} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 156,
+    "event": {
+      "Time": "2026-11-29T14:05:31.65988398+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "    source_language_rename_tab_a15_test.go:142: unexpected focus stop: want \"文档编辑区\", access={Role:11 Name:文档编辑区 Value: Description: Placeholder: RoleDescription: Bounds:{X:252 Y:433 W:508 H:80} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0}\n",
+      "OutputType": "error"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 157,
+    "event": {
+      "Time": "2026-11-29T14:05:31.660496909+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Output": "--- FAIL: TestA15TabfixReadyButtonsAndListSequence (0.07s)\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 158,
+    "event": {
+      "Time": "2026-11-29T14:05:31.660562037+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixReadyButtonsAndListSequence",
+      "Elapsed": 0.07
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 223,
+    "event": {
+      "Time": "2026-11-29T14:05:31.895434906+08:00",
+      "Action": "run",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 224,
+    "event": {
+      "Time": "2026-11-29T14:05:31.89545749+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "=== RUN   TestA15TabfixForeignInputsBlockTraversal\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 225,
+    "event": {
+      "Time": "2026-11-29T14:05:31.895581245+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:214: scenario source-preedit\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 226,
+    "event": {
+      "Time": "2026-11-29T14:05:31.952777714+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:233: focus expected=\"本文件符号新名称\" actual={Role:11 Name:本文件符号新名称 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:152 W:486 H:34} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 227,
+    "event": {
+      "Time": "2026-11-29T14:05:31.954232755+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:233: focus expected=\"本文件符号新名称\" actual={Role:11 Name:本文件符号新名称 Value: Description: Placeholder: RoleDescription: Bounds:{X:263 Y:152 W:486 H:34} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:true Focused:true ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=true\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 228,
+    "event": {
+      "Time": "2026-11-29T14:05:31.957145732+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:238: focus expected=\"本文件符号新名称\" actual={Role:0 Name: Value: Description: Placeholder: RoleDescription: Bounds:{X:0 Y:0 W:0 H:0} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:false Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0} found=false\n"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 229,
+    "event": {
+      "Time": "2026-11-29T14:05:31.957194916+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "    source_language_rename_tab_a15_test.go:238: unexpected focus stop: want \"本文件符号新名称\", access={Role:0 Name: Value: Description: Placeholder: RoleDescription: Bounds:{X:0 Y:0 W:0 H:0} Checked:false Mixed:false Expanded:false Expandable:false Selected:false Selectable:false Multiselectable:false Busy:false Disabled:false Invalid:false Focusable:false Focused:false ReadOnly:false Multiline:false Password:false Search:false Sort:0 HasPopup:0 Controls:[] DescribedBy:[] ErrorMessage:[] Vertical:false Horizontal:false Segment:false Offscreen:false Current:0 AutoComplete:0 KeyShortcuts: Level:0 PosInSet:0 SetSize:0 RowCount:0 ColumnCount:0 RowIndex:0 ColumnIndex:0 RowSpan:0 ColumnSpan:0 Min:0 Max:0 Now:0 Step:0}\n",
+      "OutputType": "error"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 230,
+    "event": {
+      "Time": "2026-11-29T14:05:31.957801986+08:00",
+      "Action": "output",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Output": "--- FAIL: TestA15TabfixForeignInputsBlockTraversal (0.06s)\n",
+      "OutputType": "frame"
+    }
+  },
+  {
+    "path": "tasks/s368b-evidence/run-03/02-full-twenty-two.jsonl",
+    "line": 231,
+    "event": {
+      "Time": "2026-11-29T14:05:31.957852331+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Test": "TestA15TabfixForeignInputsBlockTraversal",
+      "Elapsed": 0.06
+    }
+  }
+]

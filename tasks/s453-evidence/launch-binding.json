@@ -1,0 +1,30 @@
+{
+  "freeze": "S445-A9-Base-Freeze-05",
+  "executor": "星驰 / S453",
+  "reviewer": "X148 / X148q",
+  "run_dir": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01",
+  "report_receipt": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/report-pins.json",
+    "bytes": 1872,
+    "sha256": "8061d52c420697271899af83c5e1e9e3166e71f57c0f05cb8355022b40a99233",
+    "device": 97,
+    "inode": 1500898,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042689193738417,
+    "ctime_ns": 1796042689193878878
+  },
+  "authorization": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/s453-test-authorization.json",
+    "bytes": 1267,
+    "sha256": "68b00b32b34583c689d1a3da017b9506c80480d324bd47499d679123f95821c7",
+    "device": 97,
+    "inode": 1500900,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042689226388462,
+    "ctime_ns": 1796042689226591626
+  },
+  "source_controls_unchanged": true,
+  "legacy_S435b_X148d_labels": "Exact S437 source contains historical labels; current binding is this S453 receipt and S445 launcher. No original labels edited."
+}

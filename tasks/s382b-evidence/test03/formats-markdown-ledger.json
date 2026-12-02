@@ -1,0 +1,2609 @@
+{
+  "time": "2026-11-29T06:23:33.763910+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestCRLFLineContentExcludesCarriageReturn",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestClosedFenceConsumesClosingLineAndProseContinues",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestClosingFenceTrailingSpacesAreAcceptedAndPreserved",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockCRLFValidPayloadAndProseContinuation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockClosedWithMissingSeparatorConsumesFenceAndContinues",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockHeaderRangeExactLFAndCRLF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockIDWarningsDoNotDuplicate",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockIDWarningsDoNotDuplicate/invalid_id_uses_useful_syntax_code",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockIDWarningsDoNotDuplicate/missing_id_uses_parse_warning",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockMissingSeparatorAndEOFPreserveRawCode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockPreservedByteForByte",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemBounded",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemBoundedFromMalformedHeaders",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/duplicate_recognized_headers",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/empty_src",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/inline_with_explicitly_empty_src_is_not_reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/inline_with_src_is_not_reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/invalid_id",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/missing_id_and_kind",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/missing_mode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/missing_src",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/unknown_duplicate_does_not_block_reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/unknown_mode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/unterminated",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/valid_inline_without_src",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestDocBlockReferenceProblemMatrix/valid_reference",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyInlineScanDoesNotWarnForShortPlainParagraph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange/crlf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange/lower-empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange/no-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange/spaces-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange/tab-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestEmptyTaskLabelsUseBodyEndBoundedRange/upper-empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesBudgetOwnershipAndPartialPrecedence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/UnicodeLiteralBOMCRLF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/codeCRLF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/divider",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/docBlockRaw",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/headerOnlyTable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/headings",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/inlines",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/literalTable",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/orderedOne",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/orderedTasks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/quoteCRLF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesExactSupportedBlocksAndEscapes/unorderedAndEmptyTask",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/#00",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/#字&'<>\"",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/%zz",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder///example.com",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/C:\\file.md",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/_./file.md?a=1&b=\"x\"_",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/https://example.com",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/javascript:alert(1)",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportBytesSafeURLsAndWarningOrder/mailto:a@b.test?subject=<&>",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportEscapesHTMLAndBlocksNetworkLinks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportReportsParserWarningsAndUnsafeLinks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportSinkRefusesWithoutResultGrowthAndStops",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestExportUsesExactSourceRangesInLaterBlocks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestFootnoteAndImageOffsetsMakeProgress",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestHeadingAnchorBoundsAndCountDisclosure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestHeadingAnchorsShareParserRecognitionAndHTML",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditCodeDelimiterAndExplicitBoundaries",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyCaretAndExistingAlternateMarks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionDoesNotConsumeExistingMarks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionDoesNotConsumeExistingMarks/code-before-code",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionDoesNotConsumeExistingMarks/italic-before-bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionDoesNotConsumeExistingMarks/italic-before-separated-bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionKeepsCompatibleMarks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionKeepsCompatibleMarks/bold-before-bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionKeepsCompatibleMarks/code-before-bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionKeepsCompatibleMarks/code-before-separated-code",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditEmptyInsertionKeepsCompatibleMarks/italic-before-underscore-bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditWrapToggleAndByteFidelity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditWrapToggleAndByteFidelity/bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditWrapToggleAndByteFidelity/code",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineEditWrapToggleAndByteFidelity/italic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageBudgetsAndForwardProgress",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageDestinationBoundaryAndWarningRange",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageDestinationBoundaryAndWarningRange/1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageDestinationBoundaryAndWarningRange/4096",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageDestinationBoundaryAndWarningRange/4097",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/escaped-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/heading",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/list",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/literal-percent-and-url",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/nested-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/paragraph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/quote",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageExactFieldsRangesAndContexts/windows-path",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/angle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/control",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/escaped-close",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/escaped-open",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/invalid-utf8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/malformed-destination",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/malformed-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/multiline-destination",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/multiline-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/nested-unescaped",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/reference-style",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/tab",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/title",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageFallbackIsLiteralAndWarned/unicode-control",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageHTMLIsExactLiteral",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImagePreservesOwnershipAndOrdinaryLinks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImagePreservesOwnershipAndOrdinaryLinks/bold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImagePreservesOwnershipAndOrdinaryLinks/code-span",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImagePreservesOwnershipAndOrdinaryLinks/escaped-exclamation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImagePreservesOwnershipAndOrdinaryLinks/italic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImagePreservesOwnershipAndOrdinaryLinks/outer-link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeConsumesMultilineDestination",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeConsumesMultilineDestination/cr",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeConsumesMultilineDestination/crlf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeConsumesMultilineDestination/lf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments/complete-then-link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments/nested-destination",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments/reference-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments/unmatched-destination",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments/unmatched-label",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInlineImageRejectedEnvelopeOwnsNestedFragments/unmatched-then-next-line-link",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/escaped",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/escaped-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/inline-code",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/inner-space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/no-space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/no-space-x",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/quoted",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/space-before-close",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestInvalidTaskLookalikesRemainOrdinaryListItems/wrong-inner",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestListColumnsPreserveRealNestingReturnsTasksAndOrderedStarts",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestListRangesAndEmptyItemsDoNotLoop",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestNestedListDepthLimitPreservesRemainingSource",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestNestedListDescriptorsPreserveSourceAndTaskRanges",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestNestedListExportKeepsMixedListStructureAndInertTasks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestNestedSameDepthTypeSwitchStaysInsideParentListItem",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestNonTaskListExportRemainsExact",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestOrderedListStartAndMixedKindsStop",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParseInlineOffsetsAndText",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParserLimitsPreserveRawSourceAndRefusePartialExport",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParserLimitsPreserveRawSourceAndRefusePartialExport/block-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParserLimitsPreserveRawSourceAndRefusePartialExport/exact-line-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParserLimitsPreserveRawSourceAndRefusePartialExport/line-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParserLimitsPreserveRawSourceAndRefusePartialExport/newline-line-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestParserLimitsPreserveRawSourceAndRefusePartialExport/pipe-dense-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestRepeatedInlineScanExhaustionIsBoundedAndDisclosed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAggregateDescriptorBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/0-to-0",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/0-to-1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/0-to-2",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/0-to-3",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/1-to-0",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/1-to-1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/1-to-2",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/1-to-3",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/2-to-0",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/2-to-1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/2-to-2",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/2-to-3",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/3-to-0",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/3-to-1",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/3-to-2",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanEveryTransitionAndNoop/3-to-3",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactLimits/delimiter-cell",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactLimits/document-bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactLimits/table-bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactSyntaxAndContext",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactSyntaxAndContext/eight-columns",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactSyntaxAndContext/header-only-no-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactSyntaxAndContext/mixed-ending-padding",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanExactSyntaxAndContext/one-empty-column",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanPreservesGlobalDescriptorBoundary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/enum",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/fallback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/missing-column",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/negative-column",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/negative-range",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/nine-column",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/over-document",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/partial",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/range-end",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/truncated",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableAlignmentPlanRefusesInvalidIdentity/utf8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableBackslashParityAndBackticksAreLiteral",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableCapsInclusiveAndCapPlusOne",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableCapsInclusiveAndCapPlusOne/body-rows",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableCapsInclusiveAndCapPlusOne/cell-text",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableCapsInclusiveAndCapPlusOne/columns",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableCapsInclusiveAndCapPlusOne/raw-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnCandidateExactRawLimitRefusal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/escaped-pipe-and-unicode-delete-first",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/even-trailing-backslash-insert-after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/indented-no-leading-delete-first",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/leading-only-append-after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/leading-only-delete-last-empty-middle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/leading-only-delete-last-padding-middle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/leading-only-insert-last",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/no-outer-after-last",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/no-outer-before-first",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/no-outer-delete-middle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/outer-after-last",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/outer-before-middle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/outer-delete-middle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/seven-to-eight-insert-after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-degenerate-insert-after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-degenerate-insert-before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-leading-only-insert-after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-leading-only-insert-before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-normal-insert-before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-padding-insert-after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/single-column-padding-insert-before",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/trailing-only-insert-first",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/two-to-one-no-leading-delete-first",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanExactBytes/two-to-one-no-leading-delete-last",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanNewlineFormsAndNeighbors",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanNewlineFormsAndNeighbors/LF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanNewlineFormsAndNeighbors/_",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanNewlineFormsAndNeighbors/_LF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/candidate-over-document",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/column-bounds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/eight-column-maximum",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/invalid-utf8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/odd-trailing-backslash",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/one-column-minimum",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/over-document",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/over-table-bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/partial-document",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/ragged-and-unsupported",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/unknown-action",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/wrong-anchor",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanRefusesInvalidTargetsAndLimits/wrong-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanWarningAndDescriptorState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanWarningAndDescriptorState/neighbor-demotion-refused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanWarningAndDescriptorState/neighbor-promotion-refused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableColumnPlanWarningAndDescriptorState/neighbor-warning-remains",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableExactRangesMixedPipesCRLFAndUnicode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableFailedCandidatesRemainOneCompleteRawBlock",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableFailedCandidatesRemainOneCompleteRawBlock/body-column-mismatch",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableFailedCandidatesRemainOneCompleteRawBlock/nine-columns",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableFailedCandidatesRemainOneCompleteRawBlock/short-delimiter-dash",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableFailedCandidatesRemainOneCompleteRawBlock/too-indented-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableFailedCandidatesRemainOneCompleteRawBlock/too-indented-header",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableLiteralHTMLExportAndFallbacks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableMinimumLeadingOuterEOF",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableMinimumNoOuter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableMinimumOneColumnAndEmptyPipes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableMinimumOneColumnAndEmptyPipes/bare-leading-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableMinimumOneColumnAndEmptyPipes/three-pipes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableMinimumRejectsTrailingOnlyOneColumn",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableNoOuterParagraphInterruptionAndBlockBoundaries",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableOneColumnEmptyRowsAndEscapedOnlyProse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanEightColumnsAndBodyLimit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/CR",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/CRLF-unicode-escaped-padding",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/delete-final-preserve-previous-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/delete-only-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/header-indent-delimiter-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/header-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/middle-delete-own-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/one-column-single-pipe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/unterminated-body-nearest-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanExactBytes/unterminated-delimiter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanLocalAndDocumentLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanLocalAndDocumentLimits/already-partial",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanLocalAndDocumentLimits/candidate-line-limit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanLocalAndDocumentLimits/full-document-bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanLocalAndDocumentLimits/table-bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanProtectsLaterDescriptorBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/delimiter-not-row",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/fenced",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/header-delete",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/malformed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/negative",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/row-without-ending",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/truncated-table",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/unknown-action",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTableRowPlanRefusesForgedAndUnsupportedTargets/utf8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskContinuationKeepsRealTaskAndOrdinaryParagraph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskExportIsInertEscapedAndPartialRefused",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskLookalikesOutsideCurrentListItemRemainNonTasks",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskLookalikesOutsideCurrentListItemRemainNonTasks/fenced",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskLookalikesOutsideCurrentListItemRemainNonTasks/indented",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskLookalikesOutsideCurrentListItemRemainNonTasks/paragraph",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskLookalikesOutsideCurrentListItemRemainNonTasks/quote",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskLookalikesOutsideCurrentListItemRemainNonTasks/unterminated-fence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkerPreservesCRLFAndTrailingWhitespace",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/inline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/lower",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/ordered-paren",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/ordered-space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/ordered-start3",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/ordered-zero",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/tab-separator",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/unchecked",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/unicode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskMarkersHaveExactAbsoluteRanges/upper",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestTaskRangesUseExplicitUnicodeByteOffsets",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestUnsafeTaskLinkLabelIsEscapedWithoutHref",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestUnsupportedListContinuationAndInnerFenceWarnAndStayVisible",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestUnsupportedListContinuationAndInnerFenceWarnAndStayVisible/-_item/__```text/__-_visible_source/__```/",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestUnsupportedListContinuationAndInnerFenceWarnAndStayVisible/-_item/__continuation_text/",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestUnsupportedSyntaxRemainsVisibleAndWarns",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/markdown",
+      "test": "TestUnterminatedFenceConsumesRemainingBlockSyntax",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 323
+  },
+  "top": 86,
+  "nested": 237,
+  "expectedCount": 86,
+  "expectedKind": "top",
+  "actualFull": 323,
+  "actualTop": 86,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:23:32.941349652+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/markdown",
+      "Elapsed": 1.3439999999999999
+    }
+  ]
+}

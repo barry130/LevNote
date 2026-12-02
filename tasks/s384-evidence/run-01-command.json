@@ -1,0 +1,25 @@
+{
+  "time": "2026-11-29T06:16:20.444001+00:00",
+  "argv": [
+    "bash",
+    "/home/hatch/workspace/projects/LevNote/tasks/s384-evidence/tree/.localtools/native-go.sh",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-parallel",
+    "1",
+    "-count=1",
+    "-timeout=180s",
+    "-shuffle=off",
+    "-run",
+    "^TestA15TabfixReadyButtonsAndListSequence$",
+    "./app/"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote/tasks/s384-evidence/tree",
+  "expected": [
+    "TestA15TabfixReadyButtonsAndListSequence"
+  ],
+  "snapshot_dir": "/home/hatch/workspace/projects/LevNote/tasks/s384-evidence/run-01-snapshots",
+  "pre_proc": []
+}

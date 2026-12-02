@@ -1,0 +1,20 @@
+{
+  "attempt01": "124 PASS / 18 FAIL / 0 SKIP; all raw evidence preserved",
+  "test_correction": "Install queued uiDispatch after synchronous a13OpenDiagram; no oracle weakened",
+  "environment_correction": "Separate real GOTMPDIR/TMPDIR (not symlink); canonical document path equals fixture path",
+  "product_change": "none",
+  "rerun_basis": "New evidence justified by diagnosed test harness/environment failures; not retrying product code",
+  "live_drift_during_attempt01": [
+    "native/app/search_navigation.go",
+    "native/app/source_language_rename.go",
+    "native/formats/drawio/parse.go",
+    "native/formats/drawio/svg.go",
+    "native/modules/graphview/draw.go",
+    "native/ui/editor/editor.go"
+  ],
+  "new_run_source": "original frozen copy, no concurrent live changes imported",
+  "app_test": {
+    "sha256": "1b63a6cc9bcb3383d96c6682748e8ee7570b057a6c2e24c33613815009f1f9d3",
+    "bytes": 26173
+  }
+}

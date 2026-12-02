@@ -1,0 +1,111 @@
+{
+  "round": 1,
+  "label": "post-monitor-join-final",
+  "started_utc": "2026-11-29T12:53:27.886510+00:00",
+  "completed_utc": "2026-11-29T12:53:30.257994+00:00",
+  "started_monotonic_ns": 1329108667665,
+  "completed_monotonic_ns": 1331480140386,
+  "duration_seconds": 2.371472721,
+  "start_interval_seconds": null,
+  "gap_from_previous_completion_seconds": null,
+  "files_checked": 1541,
+  "directories_checked": 137,
+  "consumed_files_checked": 23,
+  "consumed_directories_checked": 0,
+  "sealed_artifacts_checked": 21,
+  "gate_files_checked": 2,
+  "drift": [],
+  "unreadable": [],
+  "membership_drift": [],
+  "pin_checks": [
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/frozen-inputs.json",
+      "matches": true,
+      "actual": {
+        "bytes": 531261,
+        "inode": 1490071,
+        "mode": 33200,
+        "mtime_ns": 1795952840023782958,
+        "ctime_ns": 1795952840023782958,
+        "sha256": "41bce6d8a9b659d2f1b6b4f2a35cac281d9f4ea11eef6f1c17ea1ba68270bd17"
+      },
+      "expected": {
+        "bytes": 531261,
+        "inode": 1490071,
+        "mode": 33200,
+        "mtime_ns": 1795952840023782958,
+        "ctime_ns": 1795952840023782958,
+        "sha256": "41bce6d8a9b659d2f1b6b4f2a35cac281d9f4ea11eef6f1c17ea1ba68270bd17"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/execution-plan-frozen.json",
+      "matches": true,
+      "actual": {
+        "bytes": 141804,
+        "inode": 1490076,
+        "mode": 33200,
+        "mtime_ns": 1795952845718827440,
+        "ctime_ns": 1795952845718827440,
+        "sha256": "36b73972511d6fe116af1c28af78ec5c5e819299e0068bf072dc06b7873a547f"
+      },
+      "expected": {
+        "bytes": 141804,
+        "inode": 1490076,
+        "mode": 33200,
+        "mtime_ns": 1795952845718827440,
+        "ctime_ns": 1795952845718827440,
+        "sha256": "36b73972511d6fe116af1c28af78ec5c5e819299e0068bf072dc06b7873a547f"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/execution-plan.md",
+      "matches": true,
+      "actual": {
+        "bytes": 42390,
+        "inode": 1490077,
+        "mode": 33200,
+        "mtime_ns": 1795953151259518362,
+        "ctime_ns": 1795953151259518362,
+        "sha256": "1b3ab577687a9fe92a539b241a42e4dd58dfbc8931c07d2caec7c7a6193c40c9"
+      },
+      "expected": {
+        "bytes": 42390,
+        "inode": 1490077,
+        "mode": 33200,
+        "mtime_ns": 1795953151259518362,
+        "ctime_ns": 1795953151259518362,
+        "sha256": "1b3ab577687a9fe92a539b241a42e4dd58dfbc8931c07d2caec7c7a6193c40c9"
+      }
+    },
+    {
+      "path": "/home/hatch/workspace/projects/LevNote/tasks/s423-evidence/artifact-manifest.json",
+      "matches": true,
+      "actual": {
+        "bytes": 6807,
+        "inode": 1490084,
+        "mode": 33200,
+        "mtime_ns": 1795953151286129744,
+        "ctime_ns": 1795953151286129744,
+        "sha256": "71f28ab1c920636a8f63a2306ec36969900ebb4895423e3be51a1b78dc5fe46c"
+      },
+      "expected": {
+        "bytes": 6807,
+        "inode": 1490084,
+        "mode": 33200,
+        "mtime_ns": 1795953151286129744,
+        "ctime_ns": 1795953151286129744,
+        "sha256": "71f28ab1c920636a8f63a2306ec36969900ebb4895423e3be51a1b78dc5fe46c"
+      }
+    }
+  ],
+  "errors": [],
+  "lock_identity": {
+    "fd_device": 88,
+    "fd_inode": 422,
+    "path_device": 88,
+    "path_inode": 422
+  },
+  "zero_drift": true,
+  "complete": true
+}

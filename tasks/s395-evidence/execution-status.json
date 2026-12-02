@@ -1,0 +1,138 @@
+{
+  "time": "2026-11-29T06:54:04.719255+00:00",
+  "basis": "No Go command was launched; these are NOT_RUN planning entries, not JSONL test terminal events",
+  "stage": "PRE_RUN_CONTRACT_GATE",
+  "executor": "S395",
+  "reviewer": "X134; design-only PASS; actual-image specific contract/results review pending",
+  "cases": [
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+      "status": "NOT_RUN",
+      "jsonl": null
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+      "status": "NOT_RUN",
+      "jsonl": null
+    }
+  ],
+  "regressions": [
+    {
+      "stage": "02-app-related-t02-color",
+      "top_level": 55,
+      "planned_all_depth": 168,
+      "executed": 0,
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "03-editor-existing",
+      "top_level": 166,
+      "planned_all_depth": 525,
+      "executed": 0,
+      "status": "NOT_RUN"
+    }
+  ],
+  "frozen_inputs": 1472,
+  "app_full_package": "DEFERRED",
+  "A15_K12_TAB_001": "OPEN"
+}

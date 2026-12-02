@@ -1,0 +1,1760 @@
+{
+  "schema": "s381-a9-four-batches-v1",
+  "status": "PREPARATION_REFRESHED_IMPLEMENTATION_HOLD",
+  "authority": "R35 + R2-09/10 + S328 a9_source_scope; exact original oracle source in inputs.json",
+  "source_oracle": ".localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/oracle.json",
+  "batches": [
+    {
+      "batch": 1,
+      "title": "合同与纯函数",
+      "files": [
+        {
+          "path": "native/ui/editor/contract.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 5877,
+          "sha256": "643fe9e379a99cc1e064acee1f6e7e7101d5f1bfed8d033270c30b803e1d0da6",
+          "mtime_ns": 1795141315000000000,
+          "operation": "modify",
+          "purpose": "neutral immutable request/result/error + sole SourceMutationError seam",
+          "live": {
+            "path": "native/ui/editor/contract.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 5877,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 31105,
+            "nlink": 1,
+            "mtime_ns": 1795141315000000000,
+            "sha256": "643fe9e379a99cc1e064acee1f6e7e7101d5f1bfed8d033270c30b803e1d0da6",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        },
+        {
+          "path": "native/formats/markdown/image.go",
+          "exists": false,
+          "type": "absent",
+          "mode": null,
+          "bytes": null,
+          "sha256": null,
+          "mtime_ns": null,
+          "operation": "create-only",
+          "purpose": "pure reference/path/range/admission and ledger arithmetic; no filesystem",
+          "live": {
+            "path": "native/formats/markdown/image.go",
+            "exists": false,
+            "type": "absent",
+            "bytes": null,
+            "sha256": null
+          },
+          "same_content_or_absence": true
+        },
+        {
+          "path": "native/formats/markdown/image_test.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 11686,
+          "sha256": "ce11258b0a1e71bb2b7ea15ebdea26d298558ed63a9ff43bd492578e8b6a90f5",
+          "mtime_ns": 1795087333000000000,
+          "operation": "modify",
+          "purpose": "append O01-O04; preserve existing tests",
+          "live": {
+            "path": "native/formats/markdown/image_test.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 11686,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 37347,
+            "nlink": 1,
+            "mtime_ns": 1795087333000000000,
+            "sha256": "ce11258b0a1e71bb2b7ea15ebdea26d298558ed63a9ff43bd492578e8b6a90f5",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        }
+      ],
+      "identities": [
+        {
+          "oracle_id": "O01",
+          "id": "formats/markdown::TestA9ImageReferenceRoundTripExactBytesAndRanges",
+          "package": "formats/markdown",
+          "name": "TestA9ImageReferenceRoundTripExactBytesAndRanges",
+          "source_file": "native/formats/markdown/image_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RANGE",
+            "F-PATH",
+            "F-COMMIT"
+          ],
+          "independent_expectations": [
+            "literal UTF8 [7,25), UTF16 [3,17), total30/20",
+            "source and unrelated CRLF/%20 byte-identical",
+            "mid-surrogate/mid-byte endpoints refuse",
+            "generated syntax reparses at after target; code/escape contexts and no-op refuse before IO"
+          ],
+          "evidence_layer": "pure literal/controlled arithmetic",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 1,
+          "key": "levnote.local/native/formats/markdown::TestA9ImageReferenceRoundTripExactBytesAndRanges"
+        },
+        {
+          "oracle_id": "O02",
+          "id": "formats/markdown::TestA9ImageReferencePathRepresentationRefusesAmbiguity",
+          "package": "formats/markdown",
+          "name": "TestA9ImageReferencePathRepresentationRefusesAmbiguity",
+          "source_file": "native/formats/markdown/image_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-PATH"
+          ],
+          "independent_expectations": [
+            "exact UTC filename/href89byte syntax",
+            "stem space/parentheses/devices incl con.notes rejected; parent-dir space accepted",
+            "percent literal and Windows slash-style independent",
+            "href/path 4096 conditional admission,4097 reject; no truncation"
+          ],
+          "evidence_layer": "pure literal/controlled arithmetic",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 1,
+          "key": "levnote.local/native/formats/markdown::TestA9ImageReferencePathRepresentationRefusesAmbiguity"
+        },
+        {
+          "oracle_id": "O03",
+          "id": "formats/markdown::TestA9ImageAdmissionFormatAndBudgetBoundaries",
+          "package": "formats/markdown",
+          "name": "TestA9ImageAdmissionFormatAndBudgetBoundaries",
+          "source_file": "native/formats/markdown/image_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-BUDGET"
+          ],
+          "independent_expectations": [
+            "real fixed PNG/JPEG admitted and fully decoded without changed bytes",
+            "MIME/magic/header mismatch and corrupt compressed stream reject before IO",
+            "PNG ancillary and JPEG APP/COM cumulative64KiB and64KiB+1; not EXIF-only",
+            "dimension/pixel/RGBA/MIP/decode/overflow boundaries, EXIF6 swaps dimensions and rechecks",
+            "8MiB parser lower guard and partial refuse; all rejection allocations/IO observed zero beyond admitted stages"
+          ],
+          "evidence_layer": "pure literal/controlled arithmetic",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 1,
+          "key": "levnote.local/native/formats/markdown::TestA9ImageAdmissionFormatAndBudgetBoundaries"
+        },
+        {
+          "oracle_id": "O04",
+          "id": "formats/markdown::TestA9ImageAdmissionAggregateReservations",
+          "package": "formats/markdown",
+          "name": "TestA9ImageAdmissionAggregateReservations",
+          "source_file": "native/formats/markdown/image_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RESERVE",
+            "F-BUDGET"
+          ],
+          "independent_expectations": [
+            "exact six-step ledger sequence",
+            "doc1/session2/decoder1/queue0 and parent-child balance enforced",
+            "actual copies and retained artifacts charged, no duplicate release; deterministic small ledger never production default"
+          ],
+          "evidence_layer": "pure literal/controlled arithmetic",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 1,
+          "key": "levnote.local/native/formats/markdown::TestA9ImageAdmissionAggregateReservations"
+        }
+      ],
+      "identity_count": 4,
+      "depends_on_batches": [],
+      "stop": "逐文件回读；批末停写内部检查；四批同片停写独审，不分别接受"
+    },
+    {
+      "batch": 2,
+      "title": "Markdown View 生命周期",
+      "files": [
+        {
+          "path": "native/modules/markdownview/image_reference.go",
+          "exists": false,
+          "type": "absent",
+          "mode": null,
+          "bytes": null,
+          "sha256": null,
+          "mtime_ns": null,
+          "operation": "create-only",
+          "purpose": "optional request helper/lifecycle/draft authority; no drawing hookup",
+          "live": {
+            "path": "native/modules/markdownview/image_reference.go",
+            "exists": false,
+            "type": "absent",
+            "bytes": null,
+            "sha256": null
+          },
+          "same_content_or_absence": true
+        },
+        {
+          "path": "native/modules/markdownview/image_reference_test.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 16963,
+          "sha256": "9ef851fa5a414e0f0f26512822cc4e63ad62f128c9cc9e271a1c6c44e57000bc",
+          "mtime_ns": 1795087334000000000,
+          "operation": "modify",
+          "purpose": "append O05-O10; controlled provider with real Buffer",
+          "live": {
+            "path": "native/modules/markdownview/image_reference_test.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 16963,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 31244,
+            "nlink": 1,
+            "mtime_ns": 1795087334000000000,
+            "sha256": "9ef851fa5a414e0f0f26512822cc4e63ad62f128c9cc9e271a1c6c44e57000bc",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        }
+      ],
+      "identities": [
+        {
+          "oracle_id": "O05",
+          "id": "modules/markdownview::TestA9ResourceRequestRequiresCurrentMountedOwner",
+          "package": "modules/markdownview",
+          "name": "TestA9ResourceRequestRequiresCurrentMountedOwner",
+          "source_file": "native/modules/markdownview/image_reference_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "nil provider/seam/dispatcher or missing lifecycle capability starts0",
+            "released/foreign owner refuses",
+            "real mounted owner alone insufficient without complete captured authority"
+          ],
+          "evidence_layer": "real Buffer/view + controlled lifecycle provider",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 2,
+          "key": "levnote.local/native/modules/markdownview::TestA9ResourceRequestRequiresCurrentMountedOwner"
+        },
+        {
+          "oracle_id": "O06",
+          "id": "modules/markdownview::TestA9ResourceRequestRejectsBufferStampAndSelectionABA",
+          "package": "modules/markdownview",
+          "name": "TestA9ResourceRequestRejectsBufferStampAndSelectionABA",
+          "source_file": "native/modules/markdownview/image_reference_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-ABA",
+            "F-RANGE"
+          ],
+          "independent_expectations": [
+            "real Buffer replacement same bytes, Restore and selectionABA reject old completion",
+            "full stamp and input/mount lease checked; final numerical version/text equality does not reauthorize"
+          ],
+          "evidence_layer": "real Buffer/view + controlled lifecycle provider",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 2,
+          "key": "levnote.local/native/modules/markdownview::TestA9ResourceRequestRejectsBufferStampAndSelectionABA"
+        },
+        {
+          "oracle_id": "O07",
+          "id": "modules/markdownview::TestA9ResourceCompletionRetirementAndDuplicateDelivery",
+          "package": "modules/markdownview",
+          "name": "TestA9ResourceCompletionRetirementAndDuplicateDelivery",
+          "source_file": "native/modules/markdownview/image_reference_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RESERVE",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "Refresh/Release retires operation generation",
+            "each transferred result released once even duplicate delivery",
+            "no Changed/Report/display revival on late callbacks; successor untouched"
+          ],
+          "evidence_layer": "real Buffer/view + controlled lifecycle provider",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 2,
+          "key": "levnote.local/native/modules/markdownview::TestA9ResourceCompletionRetirementAndDuplicateDelivery"
+        },
+        {
+          "oracle_id": "O08",
+          "id": "modules/markdownview::TestA9ResourceCancellationDoesNotCancelSuccessor",
+          "package": "modules/markdownview",
+          "name": "TestA9ResourceCancellationDoesNotCancelSuccessor",
+          "source_file": "native/modules/markdownview/image_reference_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RESERVE",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "cancelA idempotent; A cancel callback startsB; repeated old cancel never cancelsB",
+            "logical timeout retires authorization, still-running provider keeps charges; no auto retry"
+          ],
+          "evidence_layer": "real Buffer/view + controlled lifecycle provider",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 2,
+          "key": "levnote.local/native/modules/markdownview::TestA9ResourceCancellationDoesNotCancelSuccessor"
+        },
+        {
+          "oracle_id": "O09",
+          "id": "modules/markdownview::TestA9ResourceFailureDisclosurePreservesSourceAndHistory",
+          "package": "modules/markdownview",
+          "name": "TestA9ResourceFailureDisclosurePreservesSourceAndHistory",
+          "source_file": "native/modules/markdownview/image_reference_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-DISCLOSE",
+            "F-RANGE"
+          ],
+          "independent_expectations": [
+            "missing/permission/invalid/decode/budget/cancel stage/code/cause and source range preserved",
+            "authorized boundary reports once; original retained error object preserved",
+            "source/selections/history/redo/dirty/draft/IME/focus unchanged; retired callback report0"
+          ],
+          "evidence_layer": "real Buffer/view + controlled lifecycle provider",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 2,
+          "key": "levnote.local/native/modules/markdownview::TestA9ResourceFailureDisclosurePreservesSourceAndHistory"
+        },
+        {
+          "oracle_id": "O10",
+          "id": "modules/markdownview::TestA9ResourceReadSuccessIsNotDocumentEdit",
+          "package": "modules/markdownview",
+          "name": "TestA9ResourceReadSuccessIsNotDocumentEdit",
+          "source_file": "native/modules/markdownview/image_reference_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RANGE"
+          ],
+          "independent_expectations": [
+            "controlled read/decode result can be presented only to captured live request",
+            "Changed0, source/history/selections/dirty unchanged",
+            "no claim of production inline image renderer or Mermaid engine"
+          ],
+          "evidence_layer": "real Buffer/view + controlled lifecycle provider",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 2,
+          "key": "levnote.local/native/modules/markdownview::TestA9ResourceReadSuccessIsNotDocumentEdit"
+        }
+      ],
+      "identity_count": 6,
+      "depends_on_batches": [
+        1
+      ],
+      "stop": "逐文件回读；批末停写内部检查；四批同片停写独审，不分别接受"
+    },
+    {
+      "batch": 3,
+      "title": "App 资产事务",
+      "files": [
+        {
+          "path": "native/app/assets.go",
+          "exists": false,
+          "type": "absent",
+          "mode": null,
+          "bytes": null,
+          "sha256": null,
+          "mtime_ns": null,
+          "operation": "create-only",
+          "purpose": "injected IO/coordinator/ledger/retirement/commit receipts; no production provider",
+          "live": {
+            "path": "native/app/assets.go",
+            "exists": false,
+            "type": "absent",
+            "bytes": null,
+            "sha256": null
+          },
+          "same_content_or_absence": true
+        },
+        {
+          "path": "native/app/reference.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 11307,
+          "sha256": "4ff2a6907089623fd3efb65cb11fee780d74e87fdf2567222a7a0ca06572f8f5",
+          "mtime_ns": 1795503922683060131,
+          "operation": "modify",
+          "purpose": "minimal existing mount current(binding) seam hookup; preserve Changed chain",
+          "live": {
+            "path": "native/app/reference.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 11307,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 29985,
+            "nlink": 1,
+            "mtime_ns": 1795503922683060131,
+            "sha256": "4ff2a6907089623fd3efb65cb11fee780d74e87fdf2567222a7a0ca06572f8f5",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        },
+        {
+          "path": "native/app/markdown_image_reference_app_test.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 7929,
+          "sha256": "a5cba2e870aebbdfd3cd4f9f0c41e1d60962278bcc542de8c6973c944abbb0ac",
+          "mtime_ns": 1795087333000000000,
+          "operation": "modify",
+          "purpose": "append O11-O26; real App/Adapter/Buffer/temp-file tests",
+          "live": {
+            "path": "native/app/markdown_image_reference_app_test.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 7929,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 29971,
+            "nlink": 1,
+            "mtime_ns": 1795087333000000000,
+            "sha256": "a5cba2e870aebbdfd3cd4f9f0c41e1d60962278bcc542de8c6973c944abbb0ac",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        }
+      ],
+      "identities": [
+        {
+          "oracle_id": "O11",
+          "id": "app::TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+          "package": "app",
+          "name": "TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-IO",
+            "F-PATH"
+          ],
+          "independent_expectations": [
+            "real temp collision target retains bytes584558495354494e47",
+            "8 consecutive exists attempts exhaust with0text commits",
+            "clock/salt/read/shortwrite/close/sync/verification errors stop immediately; no next salt retry",
+            "no Stat-WriteFile safety claim; no same-stem directory deletion"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetPublishNeverOverwritesOrRetriesOtherErrors"
+        },
+        {
+          "oracle_id": "O12",
+          "id": "app::TestA9AssetStageShortWriteCloseAndVerificationFailures",
+          "package": "app",
+          "name": "TestA9AssetStageShortWriteCloseAndVerificationFailures",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-IO",
+            "F-DISCLOSE"
+          ],
+          "independent_expectations": [
+            "independent injected shortwrite,close,pre/postverify,directory-identity,sync failures each text_committed=false",
+            "postpublish failure cannot return publication=false; unknown acknowledged explicitly",
+            "primary failure survives secondary cleanup failure; no Changed"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetStageShortWriteCloseAndVerificationFailures"
+        },
+        {
+          "oracle_id": "O13",
+          "id": "app::TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+          "package": "app",
+          "name": "TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-IO",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "stale before Patch leaves source/history unchanged",
+            "same owned file and directory identity => exact asset removal allowed",
+            "replace target with samebytes/digest or replace parent directory => do not delete replacement",
+            "symlink/reparse authority is controlled seam evidence only, not Windows race validation"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetPublishedBeforeCommitFailureCleansOnlyOwnIdentity"
+        },
+        {
+          "oracle_id": "O14",
+          "id": "app::TestA9AssetCleanupFailureRecordsActualOrphan",
+          "package": "app",
+          "name": "TestA9AssetCleanupFailureRecordsActualOrphan",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-DISCLOSE",
+            "F-IO"
+          ],
+          "independent_expectations": [
+            "publication=true,uncommitted,cleanup=failed,exact full original path",
+            "reserve16records/64KiB beforeIO; full slots refuse next operation before write",
+            "handoff retains unresolved disk charge; long cause carries truncation flag+full-length+digest; path never cut"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetCleanupFailureRecordsActualOrphan"
+        },
+        {
+          "oracle_id": "O15",
+          "id": "app::TestA9AssetTransactionCommitsOneUndoableReference",
+          "package": "app",
+          "name": "TestA9AssetTransactionCommitsOneUndoableReference",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-COMMIT",
+            "F-PATH"
+          ],
+          "independent_expectations": [
+            "real App mount/Adapter/Buffer; exact101byte89unit after, caret86",
+            "Patch actual true and full after receipt fixed before Changed/Report; one complete undo item",
+            "Undo restores full before directed selections,Redo exact after; assets retained",
+            "current history insufficient => pure rejection; old-history trimming if admitted explicitly disclosed; no-op rejected preIO"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetTransactionCommitsOneUndoableReference"
+        },
+        {
+          "oracle_id": "O16",
+          "id": "app::TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+          "package": "app",
+          "name": "TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-COMMIT",
+            "F-DISCLOSE"
+          ],
+          "independent_expectations": [
+            "Undo/Redo touch only text not asset bytes",
+            "injected real document save failure retains dirty after text and asset",
+            "save success is independent from buffer commit and asset publication"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetUndoRedoAndSaveFailureKeepCommittedAsset"
+        },
+        {
+          "oracle_id": "O17",
+          "id": "app::TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+          "package": "app",
+          "name": "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-ABA",
+            "F-COMMIT"
+          ],
+          "independent_expectations": [
+            "real mounted main Editor markless retained first-refusal/IME/foreign error blocks and preserves same error object",
+            "pure SourceMutationError repeated checks do not change epochs/focus/source/IME/draft",
+            "readonly idle check passes but new write refuses; unsaved/source/split/multiselection/any draft refuse",
+            "error priority retained before readonly; no provider work/Flush/Unmark/Changed; exact old Host zero-value callers stay compatible"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft"
+        },
+        {
+          "oracle_id": "O18",
+          "id": "app::TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+          "package": "app",
+          "name": "TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-ABA",
+            "F-COMMIT"
+          ],
+          "independent_expectations": [
+            "each owner/Buffer/mount/baseline/selection/path/mode/readonly/policy axis independently invalidates target",
+            "pure-value ABA requires explicit lifecycle lease retirement; provider lacking coverage never admits",
+            "no current-caret substitution; no stale source or successor mutation"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetDeliveryRejectsOwnerPathPolicyAndBaselineChanges"
+        },
+        {
+          "oracle_id": "O19",
+          "id": "app::TestA9AssetCallbackReentryCannotWriteSuccessor",
+          "package": "app",
+          "name": "TestA9AssetCallbackReentryCannotWriteSuccessor",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-ABA",
+            "F-IO"
+          ],
+          "independent_expectations": [
+            "controlled IO/cancel/Report seams reenter to close tab,replace Buffer or start successor",
+            "recheck after each seam; old trailing code Changed0/Patch0 on successor; only own charges released",
+            "same path/digest successor asset not cleaned; resource result transfer once"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetCallbackReentryCannotWriteSuccessor"
+        },
+        {
+          "oracle_id": "O20",
+          "id": "app::TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+          "package": "app",
+          "name": "TestA9AssetCommittedBeforeChangedReentryKeepsAsset",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-COMMIT",
+            "F-DISCLOSE"
+          ],
+          "independent_expectations": [
+            "Changed callback replaces Buffer/route/owner after true Patch",
+            "original receipt text_committed=true and original after stamp retained",
+            "asset retained; never mislabeled not-inserted; successor complete snapshot unchanged"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetCommittedBeforeChangedReentryKeepsAsset"
+        },
+        {
+          "oracle_id": "O21",
+          "id": "app::TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+          "package": "app",
+          "name": "TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-COMMIT",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "real captured mount Host not direct Editor.OnChange; consumeSourceChange(binding,nil) event advances exactly1 then observer0 exactly1",
+            "main-input error check does not mint source InputDelivery",
+            "stale binding/attachment no alternate observer route",
+            "500ms language/900ms recovery independently scheduled and retain existing reentry ordering"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetChangedUsesMountedObserverAndConsumeSourceChange"
+        },
+        {
+          "oracle_id": "O22",
+          "id": "app::TestA9AssetNotificationAndCompletionAreExactlyOnce",
+          "package": "app",
+          "name": "TestA9AssetNotificationAndCompletionAreExactlyOnce",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-COMMIT",
+            "F-RESERVE"
+          ],
+          "independent_expectations": [
+            "repeat complete/same handledstamp => one Patch,one history item,one Changed,one observer business terminal",
+            "after cancellation or retirement duplicate callbacks only release own transferred result once",
+            "progress/cleanup update cannot create second business terminal or overwrite primary cause"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetNotificationAndCompletionAreExactlyOnce"
+        },
+        {
+          "oracle_id": "O23",
+          "id": "app::TestA9AssetCanceledRunningWorkRetainsReservation",
+          "package": "app",
+          "name": "TestA9AssetCanceledRunningWorkRetainsReservation",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RESERVE",
+            "F-BUDGET"
+          ],
+          "independent_expectations": [
+            "deadline/cancel at fake monotonic time revokes commit only",
+            "provider still running => payload/decode/session slots remain charged",
+            "actual stopped+last-result release barrier frees own token once; B never released by A",
+            "retained RGBA/artifact charge transfer atomic; cleanup timeout cannot pretend join"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetCanceledRunningWorkRetainsReservation"
+        },
+        {
+          "oracle_id": "O24",
+          "id": "app::TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+          "package": "app",
+          "name": "TestA9AssetCrashWindowMatchesDeclaredRecoveryContract",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-IO",
+            "F-DISCLOSE"
+          ],
+          "independent_expectations": [
+            "failpoint afterpublish/prePatch leaves disk asset and unchanged primary file; optional own cleanup only if safe",
+            "failpoint afterPatch/preprimarysave leaves primary disk before,asset retained; recovery copy if available uses reference bytes",
+            "new App never startup-GCs unknown assets; in-memory diagnostic may be lost by declared weak model",
+            "function failpoints/App reconstruction do not prove OS crash,power loss,fsync or process exit"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetCrashWindowMatchesDeclaredRecoveryContract"
+        },
+        {
+          "oracle_id": "O25",
+          "id": "app::TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+          "package": "app",
+          "name": "TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-COMMIT",
+            "F-PATH"
+          ],
+          "independent_expectations": [
+            "real temp Unicode literal%20 path with BOM UTF8 bytes EFBBBF + fixed before/after CRLF",
+            "iterate fixed PNG and baseline JPEG inputs via ordinary loop,not t.Run; save and reopen actual App",
+            "unrelated bytes/BOM/CRLF/asset bytes exact; correct format suffix and literal directory percent",
+            "reopened source clean,history initially0; no image recode or invisible file relocation"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetSaveReopenPreservesBOMCRLFAndPercent20"
+        },
+        {
+          "oracle_id": "O26",
+          "id": "app::TestA9AssetRetiredReportCannotReachSuccessor",
+          "package": "app",
+          "name": "TestA9AssetRetiredReportCannotReachSuccessor",
+          "source_file": "native/app/markdown_image_reference_app_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-DISCLOSE",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "authorized retire boundary records once",
+            "closed tab with live session sink appends original operation Issues only; successor Message unchanged",
+            "after shutdown no UI delivery; duplicate late completion Report0/Changed0",
+            "failure diagnostic retains bounded original cause/path; old host.Report not a session permission"
+          ],
+          "evidence_layer": "real App/Adapter/Buffer/ui.Tester/temp files + labeled failure seams",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 3,
+          "key": "levnote.local/native/app::TestA9AssetRetiredReportCannotReachSuccessor"
+        }
+      ],
+      "identity_count": 16,
+      "depends_on_batches": [
+        1,
+        2
+      ],
+      "stop": "逐文件回读；批末停写内部检查；四批同片停写独审，不分别接受"
+    },
+    {
+      "batch": 4,
+      "title": "opt-in HTML 导出",
+      "files": [
+        {
+          "path": "native/formats/markdown/export.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 14618,
+          "sha256": "a22641f39d99de7daaf67e3b9ba4a20fe145172d56ba400a9f47b0f77b4622eb",
+          "mtime_ns": 1795102396000000000,
+          "operation": "modify",
+          "purpose": "opt-in frozen pure HTML resources; legacy API unchanged",
+          "live": {
+            "path": "native/formats/markdown/export.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 14618,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 37366,
+            "nlink": 1,
+            "mtime_ns": 1795102396000000000,
+            "sha256": "a22641f39d99de7daaf67e3b9ba4a20fe145172d56ba400a9f47b0f77b4622eb",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        },
+        {
+          "path": "native/formats/markdown/export_bytes_test.go",
+          "exists": true,
+          "type": "regular",
+          "mode": "0o644",
+          "bytes": 10059,
+          "sha256": "f39f5dd0a3b6053b9ed048f532b273814e7988e764aa3c47e79bcbcb36d2cfa5",
+          "mtime_ns": 1795087333000000000,
+          "operation": "modify",
+          "purpose": "append O27-O33; no actual Mermaid or PNG routing",
+          "live": {
+            "path": "native/formats/markdown/export_bytes_test.go",
+            "exists": true,
+            "type": "regular",
+            "bytes": 10059,
+            "mode": "0o644",
+            "dev": 94,
+            "ino": 37349,
+            "nlink": 1,
+            "mtime_ns": 1795087333000000000,
+            "sha256": "f39f5dd0a3b6053b9ed048f532b273814e7988e764aa3c47e79bcbcb36d2cfa5",
+            "encoding": "UTF-8",
+            "bom": false,
+            "crlf_count": 0
+          },
+          "same_content_or_absence": true
+        }
+      ],
+      "identities": [
+        {
+          "oracle_id": "O27",
+          "id": "formats/markdown::TestA9ExportResourceOptInPreservesLegacyLiteralBytes",
+          "package": "formats/markdown",
+          "name": "TestA9ExportResourceOptInPreservesLegacyLiteralBytes",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-EXPORT"
+          ],
+          "independent_expectations": [
+            "old ExportHTML/Checked/Bytes exact full legacy bytes and producer warning unchanged",
+            "opt-in complete real PNG resource yields fixed full data-URI HTML; source still literal unchanged",
+            "no worker/app export route activated by new pure function"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9ExportResourceOptInPreservesLegacyLiteralBytes"
+        },
+        {
+          "oracle_id": "O28",
+          "id": "formats/markdown::TestA9ExportTwoPassUsesOneImmutableSnapshot",
+          "package": "formats/markdown",
+          "name": "TestA9ExportTwoPassUsesOneImmutableSnapshot",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-EXPORT",
+            "F-BUDGET"
+          ],
+          "independent_expectations": [
+            "snapshot owns source,AST/resources,warning,policy and producer identity; mutate caller originals after capture",
+            "count/fill exact same full HTML output and preserved warning; no IO/read/render during either pass",
+            "every retained copy charged; AST model 8*bytes+1MiB reserved before parse; no font dependency in this slice"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9ExportTwoPassUsesOneImmutableSnapshot"
+        },
+        {
+          "oracle_id": "O29",
+          "id": "formats/markdown::TestA9ExportRejectsStaleAndMismatchedResourceIdentity",
+          "package": "formats/markdown",
+          "name": "TestA9ExportRejectsStaleAndMismatchedResourceIdentity",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-EXPORT",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "vary source stamp/hash,request,owner,block/range,file token/digest,provider andpolicy separately => nil artifact",
+            "equal source bytes do not reauthorize stale owner; page_scope n/a not fake drawio page",
+            "invalid SVG/script/resource MIME cannot enter accepted PNG/JPEG data URI"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9ExportRejectsStaleAndMismatchedResourceIdentity"
+        },
+        {
+          "oracle_id": "O30",
+          "id": "formats/markdown::TestA9ExportResourceOutputAndWarningBudgetBoundaries",
+          "package": "formats/markdown",
+          "name": "TestA9ExportResourceOutputAndWarningBudgetBoundaries",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-EXPORT",
+            "F-BUDGET",
+            "F-RESERVE"
+          ],
+          "independent_expectations": [
+            "fixed full expected HTML length L atL succeeds cap==len; L-1 nil artifact, overflow rejects before allocation",
+            "warning fixed compactUTF8 literal bytes atL succeeds, L-1 nil;512 count accepts if completeness/caps hold,513 refuses",
+            "parser warning256 conservative refusal;partial and lower8MiB source guard retained",
+            "resource/source/AST/parent-child/surviving-output aggregate boundaries; no truncated warnings/partial HTML"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9ExportResourceOutputAndWarningBudgetBoundaries"
+        },
+        {
+          "oracle_id": "O31",
+          "id": "formats/markdown::TestA9ExportStrictRefusesResourceAndMermaidFailures",
+          "package": "formats/markdown",
+          "name": "TestA9ExportStrictRefusesResourceAndMermaidFailures",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-EXPORT"
+          ],
+          "independent_expectations": [
+            "default strict each missing/unsupported/corrupt/decode failure/cancel/timeout/stale/limit => payload nil and attributed cause",
+            "Mermaid production absent remains unsupported even if fake success bytes offered",
+            "no alternate-format save; ErrPNGUnsupported and old partial error precedence unchanged"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9ExportStrictRefusesResourceAndMermaidFailures"
+        },
+        {
+          "oracle_id": "O32",
+          "id": "formats/markdown::TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning",
+          "package": "formats/markdown",
+          "name": "TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-EXPORT"
+          ],
+          "independent_expectations": [
+            "explicit literal-with-warning and missing/unsupported only => full fixed escaped source + visible warning + original/new structural warnings",
+            "script/quotes/CRLF remain escaped exactly, source never cut",
+            "mode not selected => strict; canceled/timeout/stale/security/limits/invalid/partial always nil even compatible flag"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning"
+        },
+        {
+          "oracle_id": "O33",
+          "id": "formats/markdown::TestA9MermaidContractCancellationRejectsLateArtifact",
+          "package": "formats/markdown",
+          "name": "TestA9MermaidContractCancellationRejectsLateArtifact",
+          "source_file": "native/formats/markdown/export_bytes_test.go",
+          "level": "top-level",
+          "parent": null,
+          "nested": [],
+          "status": "REFRESHED_RESERVED_NOT_REGISTERED_NOT_IMPLEMENTED_NOT_RUN",
+          "registered": false,
+          "expected_terminal": "PASS",
+          "actual_terminal": "NOT_RUN",
+          "fixed_expectation_refs": [
+            "F-RESERVE",
+            "F-EXPORT",
+            "F-ABA"
+          ],
+          "independent_expectations": [
+            "controlled fake artifact late after cancel/timeout/owner retirement released once,never enters current output",
+            "cancel retains actual running charges; no fallback save and no new worker route",
+            "tests lifecycle contract only; no Mermaid syntax/layout/F1-F7/PNG behavior claim"
+          ],
+          "evidence_layer": "pure immutable export contract + controlled lifecycle",
+          "forbidden_claims": [
+            "actual binary paste",
+            "real Mermaid renderer",
+            "Windows acceptance",
+            "Root signature"
+          ],
+          "batch": 4,
+          "key": "levnote.local/native/formats/markdown::TestA9MermaidContractCancellationRejectsLateArtifact"
+        }
+      ],
+      "identity_count": 7,
+      "depends_on_batches": [
+        1,
+        2,
+        3
+      ],
+      "stop": "逐文件回读；批末停写内部检查；四批同片停写独审，不分别接受"
+    }
+  ],
+  "total_files": 10,
+  "modified": 7,
+  "create_only": 3,
+  "total_identities": 33,
+  "top_level": 33,
+  "nested": 0,
+  "registered": false,
+  "go_executed": false,
+  "optional_H9_10_included": false,
+  "implementation_writer": "UNASSIGNED_BY_BODHI",
+  "shared_host_writer": "UNASSIGNED_SINGLE_A9_SHARED_HOST",
+  "reviewer": "UNASSIGNED_DIFFERENT_PERSON",
+  "A11_gate": "X128 PASS observed; S382 stage closure/root sequencing and Bodhi assignment still required",
+  "a8_forbidden_identities": [
+    {
+      "package": "levnote.local/native/app",
+      "name": "TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+      "key": "levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+      "source_file": "native/app/find_keyboard_test.go"
+    },
+    {
+      "package": "levnote.local/native/app",
+      "name": "TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+      "key": "levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+      "source_file": "native/app/find_keyboard_lifecycle_test.go"
+    },
+    {
+      "package": "levnote.local/native/app",
+      "name": "TestHostFindFocusAdmissionOrderAndOwnedErrors",
+      "key": "levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors",
+      "source_file": "native/app/search_navigation_test.go"
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "name": "TestSceneHostFindFocusReadyLoadedLabel",
+      "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel",
+      "source_file": "native/modules/graphview/scene_find_focus_test.go"
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "name": "TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+      "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+      "source_file": "native/modules/graphview/scene_find_focus_test.go"
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "name": "TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+      "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+      "source_file": "native/modules/graphview/scene_find_focus_test.go"
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "name": "TestSceneHostFindFocusBufferIdentityAndVersion",
+      "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion",
+      "source_file": "native/modules/graphview/scene_find_focus_test.go"
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "name": "TestSceneHostFindFocusTruncationAndReadableDetail",
+      "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail",
+      "source_file": "native/modules/graphview/scene_find_focus_test.go"
+    },
+    {
+      "package": "levnote.local/native/modules/graphview",
+      "name": "TestSceneHostFindFocusRepeatedObservationPreservesState",
+      "key": "levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState",
+      "source_file": "native/modules/graphview/scene_find_focus_test.go"
+    }
+  ],
+  "fixture_pins": [
+    {
+      "path": "fixtures/pixel-rgba.png",
+      "bytes": 70,
+      "sha256": "c678d78510d9b438584f4cb6463e34f97b675f688cdd02b6d7f7624a0e9268b7",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mMQVDJuAAABlQDntMZUKAAAAABJRU5ErkJggg==",
+      "actual_format": "PNG",
+      "width": 1,
+      "height": 1,
+      "raw_rgba": [
+        17,
+        34,
+        51,
+        128
+      ],
+      "expected_premultiplied_rgba": [
+        8,
+        17,
+        25,
+        128
+      ],
+      "provenance": "stdlib chunk/CRC/zlib encoder from literal scanline, independent input generator"
+    },
+    {
+      "path": "fixtures/baseline-uniform.jpg",
+      "bytes": 632,
+      "sha256": "6d758a62b2d658827deedd7281f35abcc7743fbbdfcea1c4d6c7226a4526398e",
+      "actual_format": "JPEG",
+      "width": 8,
+      "height": 8,
+      "raw_rgb_before_lossy_encoding": [
+        64,
+        128,
+        192
+      ],
+      "exact_decoded_rgb_required": false,
+      "provenance": "Pillow 10.2.0 fixed RGB input,quality95,subsampling0,progressiveFalse; not product dependency"
+    }
+  ],
+  "fixed_expectations": {
+    "F-PATH": {
+      "document": "/fixture/字%20.md",
+      "utc": "2026-11-26T00:00:00.000Z",
+      "salt_hex": "000102030405060708090a0b0c0d0e0f",
+      "directory": "字%20.assets",
+      "filename": "image-20261126T000000000Z-000102030405060708090a0b0c0d0e0f.png",
+      "href": "./字%20.assets/image-20261126T000000000Z-000102030405060708090a0b0c0d0e0f.png",
+      "syntax": "![图片](./字%20.assets/image-20261126T000000000Z-000102030405060708090a0b0c0d0e0f.png)",
+      "syntax_utf8_bytes": 89,
+      "syntax_utf16_units": 83,
+      "physical_path": "/fixture/字%20.assets/image-20261126T000000000Z-000102030405060708090a0b0c0d0e0f.png",
+      "allow": [
+        "parent directory /fixture with space/字%20.md",
+        "字%20.md",
+        "nested.note.md"
+      ],
+      "reject_stems": [
+        "字 图",
+        "a(b)",
+        "a[b]",
+        "a<b",
+        "a:b",
+        "a?b",
+        "a*b",
+        "a\\b",
+        ".",
+        "..",
+        "",
+        "CON",
+        "con.notes",
+        "LPT1",
+        "a\t",
+        "a."
+      ]
+    },
+    "F-RANGE": {
+      "source": "甲🙂![图](字%20.png)尾\r\n",
+      "utf8_bytes": 30,
+      "utf16_units": 20,
+      "syntax": "![图](字%20.png)",
+      "syntax_utf8": [
+        7,
+        25
+      ],
+      "syntax_utf16": [
+        3,
+        17
+      ],
+      "invalid_surrogate_offset": 2,
+      "invalid_mid_utf8_offset": 4
+    },
+    "F-COMMIT": {
+      "before": "甲🙂旧\r\n尾",
+      "before_utf8_bytes": 15,
+      "before_utf16_units": 7,
+      "before_selection": {
+        "ranges": [
+          {
+            "anchor": 3,
+            "head": 4
+          }
+        ],
+        "primary": 0
+      },
+      "target_utf16": [
+        3,
+        4
+      ],
+      "old_text": "旧",
+      "insert": "![图片](./字%20.assets/image-20261126T000000000Z-000102030405060708090a0b0c0d0e0f.png)",
+      "after": "甲🙂![图片](./字%20.assets/image-20261126T000000000Z-000102030405060708090a0b0c0d0e0f.png)\r\n尾",
+      "after_utf8_bytes": 101,
+      "after_utf16_units": 89,
+      "after_range_utf16": [
+        3,
+        86
+      ],
+      "after_selection": {
+        "ranges": [
+          {
+            "anchor": 86,
+            "head": 86
+          }
+        ],
+        "primary": 0
+      },
+      "changed": 1,
+      "undo_delta": 1,
+      "undo": "exact before including directed selection",
+      "redo": "exact after"
+    },
+    "F-BUDGET": {
+      "square": {
+        "width": 2048,
+        "height": 2048,
+        "pixels": 4194304,
+        "rgba_bytes": 16777216,
+        "mip_bytes": 22369620,
+        "mip_levels": 12
+      },
+      "cases": [
+        {
+          "size": [
+            4096,
+            1024
+          ],
+          "pixels": 4194304,
+          "scalar_result": "admit if all other limits hold"
+        },
+        {
+          "size": [
+            4096,
+            1025
+          ],
+          "pixels": 4198400,
+          "result": "pixel-limit"
+        },
+        {
+          "size": [
+            4097,
+            1
+          ],
+          "pixels": 4097,
+          "result": "dimensions-limit"
+        },
+        {
+          "size": [
+            4096,
+            4096
+          ],
+          "pixels": 16777216,
+          "result": "pixel-limit"
+        }
+      ],
+      "checked_int64": {
+        "add": [
+          9223372036854775807,
+          1
+        ],
+        "mul": [
+          4611686018427387904,
+          4
+        ],
+        "result": "reject before allocation"
+      },
+      "boundary_rule": "each budget L and L+1 with all other constraints permissive; controlled small policy is not production policy"
+    },
+    "F-RESERVE": {
+      "limit": 10,
+      "events": [
+        {
+          "action": "A reserve 6",
+          "used": 6,
+          "available": 4,
+          "result": "admit"
+        },
+        {
+          "action": "cancel A; A still running",
+          "used": 6,
+          "available": 4,
+          "result": "qualification revoked, not released"
+        },
+        {
+          "action": "B reserve 5",
+          "used": 6,
+          "available": 4,
+          "result": "busy/aggregate-limit by tested dimension"
+        },
+        {
+          "action": "A actual stopped and result released",
+          "used": 0,
+          "available": 10,
+          "result": "A token released once"
+        },
+        {
+          "action": "B reserve 5",
+          "used": 5,
+          "available": 5,
+          "result": "admit"
+        },
+        {
+          "action": "A duplicate completion/cancel",
+          "used": 5,
+          "available": 5,
+          "result": "no release of B token"
+        }
+      ]
+    },
+    "F-IO": {
+      "owned_bytes": "fixture PNG/JPEG exact input bytes",
+      "colliding_bytes_hex": "584558495354494e47",
+      "candidates": 8,
+      "only_retry": "explicit exists",
+      "cleanup": "stable identity required, even equal digest is insufficient",
+      "postpublish_error": {
+        "publication": "true or unknown backed by actual receipt",
+        "text_committed": false,
+        "cleanup": "safe exact-owned cleanup or explicit retained orphan"
+      }
+    },
+    "F-ABA": {
+      "real": [
+        "different Buffer same bytes",
+        "Restore invalidates baseline",
+        "Selection A-B-A advances generation",
+        "mount replacement changes owner/host attachment"
+      ],
+      "lifecycle_model": [
+        "Path B-A-B",
+        "mode",
+        "readonly",
+        "policy"
+      ],
+      "lifecycle_model_requirement": "explicit nonreusable retirement lease; no observed lifecycle provider => refuse before work",
+      "late_effects": {
+        "buffer": 0,
+        "selection": 0,
+        "focus": 0,
+        "message": 0,
+        "successor_error": 0,
+        "changed": 0,
+        "report": 0
+      }
+    },
+    "F-DISCLOSE": {
+      "orphan": {
+        "publication": true,
+        "text_committed": false,
+        "cleanup": "failed",
+        "full_path_required": true
+      },
+      "committed_reentry": {
+        "publication": true,
+        "text_committed": true,
+        "cleanup": "retained-committed",
+        "notification": "notified or authority-lost, never uncommitted"
+      },
+      "retired": "original operation session Issues only; successor Message untouched"
+    },
+    "F-EXPORT": {
+      "prefix": "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n",
+      "suffix": "</body>\n",
+      "legacy_source": "![图](字%20.png)\r\n",
+      "legacy_html": "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n<p>![图](字%20.png)</p>\n</body>\n",
+      "new_png_html": "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n<p><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mMQVDJuAAABlQDntMZUKAAAAABJRU5ErkJggg==\" alt=\"图\"></p>\n</body>\n",
+      "fallback_source": "```mermaid\ngraph TD; A[\"<&'>\"]-->B\n```\r\n",
+      "fallback_html": "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n<pre class=\"levnote-resource-source\">```mermaid\ngraph TD; A[&#34;&lt;&amp;&#39;&gt;&#34;]--&gt;B\n```\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：unsupported-feature</p>\n</body>\n",
+      "warning_json": "[{\"code\":\"missing-resource\",\"message\":\"缺图<&\",\"range\":{\"start\":0,\"end\":18},\"block_id\":\"b1\",\"page_scope\":\"not-applicable\"}]",
+      "strict_errors": [
+        "missing-resource",
+        "unsupported-feature",
+        "invalid-input",
+        "timeout",
+        "canceled",
+        "stale-owner",
+        "all limits"
+      ],
+      "legacy_warning": {
+        "code": "image-reference",
+        "range": [
+          0,
+          18
+        ],
+        "preserve_message_from_pinned_source": true
+      }
+    }
+  },
+  "negative_state_snapshot": [
+    "source bytes",
+    "Buffer identity/version/full stamp",
+    "complete directed SelectionSet/generation",
+    "history incl redo",
+    "dirty",
+    "draft bytes/owner",
+    "retained input error identity/IME",
+    "focus",
+    "request/target token",
+    "Message/Issues",
+    "actual asset bytes"
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "time": "2026-11-29T05:26:25.245228+00:00",
+  "writer": "S374 星驰",
+  "execution": "HOLD / NOT_RUN",
+  "files": [
+    {
+      "path": "native/app/search_navigation.go",
+      "exists": true,
+      "bytes": 9963,
+      "sha256": "65fda195e3f532183c1bf980c29eac9e5e6fe30bb63ad7148b84797341b373fa",
+      "bom": false,
+      "crlf": 0,
+      "lf": 371,
+      "bare_cr": 0,
+      "inode": 29983,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465096,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/app/search_navigation_test.go",
+      "exists": true,
+      "bytes": 21407,
+      "sha256": "fa8ef3c1daf50b67aa03f7ade032f465eb0535202fab4328eb7c28dfc4e72a40",
+      "bom": false,
+      "crlf": 0,
+      "lf": 666,
+      "bare_cr": 0,
+      "inode": 29895,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465097,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/app/find_keyboard_test.go",
+      "exists": true,
+      "bytes": 21741,
+      "sha256": "1c9d0408dde6899e134351763e9373d61e7a0537e8b150a1eb2cb2aec64fad81",
+      "bom": false,
+      "crlf": 0,
+      "lf": 603,
+      "bare_cr": 0,
+      "inode": 29966,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465098,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/app/find_keyboard_lifecycle_test.go",
+      "exists": true,
+      "bytes": 18867,
+      "sha256": "04c55f900da46173ea1a757b808b1106c78f0196f295948e6cfd6b94a284d680",
+      "bom": false,
+      "crlf": 0,
+      "lf": 455,
+      "bare_cr": 0,
+      "inode": 29904,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465099,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/app/command_palette.go",
+      "exists": true,
+      "bytes": 16134,
+      "sha256": "d6d01e710afaf6b3d76be267de69412bb33f9c18f45b564b8c0ae55cde702c9a",
+      "bom": false,
+      "crlf": 0,
+      "lf": 375,
+      "bare_cr": 0,
+      "inode": 30002,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465100,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/app/workbench_chrome.go",
+      "exists": true,
+      "bytes": 8547,
+      "sha256": "a26dab5690c0768ca2c3e1237ffd41d665356c06ea3097beb4a29b32cf612258",
+      "bom": false,
+      "crlf": 0,
+      "lf": 227,
+      "bare_cr": 0,
+      "inode": 29918,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465101,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/modules/graphview/scene_preview.go",
+      "exists": true,
+      "bytes": 7997,
+      "sha256": "e3420fc1200b6454014674bbd135284329b7eaedc146c3efa17779c3ff8b597b",
+      "bom": false,
+      "crlf": 0,
+      "lf": 238,
+      "bare_cr": 0,
+      "inode": 31150,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465104,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/modules/graphview/scene_find_focus_test.go",
+      "exists": false
+    }
+  ],
+  "protected": [
+    {
+      "path": "native/app/view.go",
+      "exists": true,
+      "bytes": 34028,
+      "sha256": "6e491e16c8ea756a4f44dfe30faaf9be1e59f03c7f275a84c82af7250dfe07ab",
+      "bom": false,
+      "crlf": 0,
+      "lf": 904,
+      "bare_cr": 0,
+      "inode": 29902,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465105,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/ui/editor/contract.go",
+      "exists": true,
+      "bytes": 5877,
+      "sha256": "643fe9e379a99cc1e064acee1f6e7e7101d5f1bfed8d033270c30b803e1d0da6",
+      "bom": false,
+      "crlf": 0,
+      "lf": 144,
+      "bare_cr": 0,
+      "inode": 31105,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465108,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/app/reference.go",
+      "exists": true,
+      "bytes": 11307,
+      "sha256": "4ff2a6907089623fd3efb65cb11fee780d74e87fdf2567222a7a0ca06572f8f5",
+      "bom": false,
+      "crlf": 0,
+      "lf": 309,
+      "bare_cr": 0,
+      "inode": 29985,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465109,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    },
+    {
+      "path": "native/modules/graphview/draw.go",
+      "exists": true,
+      "bytes": 11945,
+      "sha256": "79fac34c621f309b755368bed700c432229c061f506babf0bd0dfbaae3cee0ee",
+      "bom": false,
+      "crlf": 0,
+      "lf": 413,
+      "bare_cr": 0,
+      "inode": 31206,
+      "device": 94,
+      "nlink": 1,
+      "snapshot_inode": 1465110,
+      "candidate_same_bytes": true,
+      "candidate_same_inode": false
+    }
+  ],
+  "view_protected_block": {
+    "bytes": 11997,
+    "sha256": "d7535657f45da7adfa1e4642736e462333ca4aa51eb422fe41bb84efc47fd8a8"
+  },
+  "preparation_18": [
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/MANIFEST.sha256",
+      "bytes": 1503,
+      "sha256": "57fd6e847a900635ec348ab38da4e107f8839340c87da8266ad25c6c033f97ba"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/PINS.md",
+      "bytes": 3570,
+      "sha256": "30d0f21a12a40ee62d8f1f048d3b8f66ab6fac5942ee6d4906b7cc61ad82da59"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/READINESS.md",
+      "bytes": 3763,
+      "sha256": "bde8b522cdae1fb795ffabe914c0c1facedb84635da6a2bb988e31a9eaf5c5f2"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/RECEIPT.md",
+      "bytes": 4605,
+      "sha256": "2db3557f2dac97861f96ebc6c0149be41b1e924fc3356ffc56c03802ecf4394d"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-baseline-map.json",
+      "bytes": 229440,
+      "sha256": "d9fa85ff48443bdf28b03c74e8dbdec9ebf5fb99c81284155a9a8d6ce7a7d45a"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-proposed-map.json",
+      "bytes": 230327,
+      "sha256": "a1166ceba2a7eb0babc02e0879231913326f72eddc2624eae424746dec03c368"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/affected-union.proposed.json",
+      "bytes": 1440,
+      "sha256": "1be1ce011fd490289e73d84200f133b8fa6371535d9aab6c458431e89c9fe029"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/app-contract.md",
+      "bytes": 4639,
+      "sha256": "7888b2e4466d18f61f66c29694a4dabca40aa7b77b655c16c37b2cf78fa1935d"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/audit-after.json",
+      "bytes": 3403,
+      "sha256": "a7a5de8dafc156fb8cb873a487d77fd9fa364f5831c33ec127042401f5322fa4"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/audit-before.json",
+      "bytes": 2831761,
+      "sha256": "cfba5841775a423e7a06588d900d547c88e5669b93be01b7a9ee1e424f273442"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/execution-plan.md",
+      "bytes": 3975,
+      "sha256": "c8d1ee7e8069614d16ebdd082213f638ff2d65e1da2a4965cad6f8ea3b35bab0"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/execution-plan.proposed.json",
+      "bytes": 2660,
+      "sha256": "44271ea2817b87d339ad61be2e52c1ebd19adfccf3de4c74f332f37ef67e1b63"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/graphview-contract.md",
+      "bytes": 4471,
+      "sha256": "b3fe421b05731b092e1854b002d904103677b074f4534a01ba784d38ddcf2b3b"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/identities.proposed.json",
+      "bytes": 9644,
+      "sha256": "028fcc39776af50c54ed365a1a5de6fd60e90fe1c3c897579b5fca6f66463781"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/source-pin-audit.json",
+      "bytes": 56349,
+      "sha256": "2804ccc464dc846ba0c7ae4a7b61b12abffc920daa5a2317c7b36adf067df299"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/stage-template/.localtools/env.sh",
+      "bytes": 1422,
+      "sha256": "73422b2fceb7e7b1873b313761a652ea961d68974c8c0bce088c3667ab77bee9"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/stage-template/.localtools/native-go.sh",
+      "bytes": 4723,
+      "sha256": "069c4662603cb1ae5b45a87a1bebf79c69abe98d9c89c0bde928f9e3879153b4"
+    },
+    {
+      "path": ".localtools/bodhi-continuation/a8s1-execution-prep-20261126-01/wrapper-env-checklist.md",
+      "bytes": 3304,
+      "sha256": "2dd3505709bc647428da475646d0884e4c449441213f7ed46af625c8f1744b08"
+    }
+  ]
+}

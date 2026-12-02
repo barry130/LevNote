@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s445-launch-test.py", line 93, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s445-launch-test.py", line 56, in main
+    raise ValueError('report must explicitly approve this generation')
+ValueError: report must explicitly approve this generation

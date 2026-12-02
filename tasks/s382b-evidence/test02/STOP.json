@@ -1,0 +1,51 @@
+{
+  "time": "2026-11-29T06:21:44.389161+00:00",
+  "reason": "GO_SLOT_OVERLAP",
+  "data": {
+    "reason": "GO_SLOT_OVERLAP",
+    "foreign": [
+      {
+        "pid": 46798,
+        "ppid": 46797,
+        "pgid": 46798,
+        "argv": [
+          "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+          "test",
+          "-json",
+          "-list",
+          ".",
+          "-run",
+          "^$",
+          "-vet=off",
+          "-p=1",
+          "./formats/...",
+          "./modules/..."
+        ]
+      }
+    ],
+    "scan": {
+      "time": "2026-11-29T06:21:43.646852+00:00",
+      "processes": [
+        {
+          "pid": 46798,
+          "ppid": 46797,
+          "pgid": 46798,
+          "argv": [
+            "/home/hatch/workspace/projects/LevNote/.localtools/go1.27.3/bin/go",
+            "test",
+            "-json",
+            "-list",
+            ".",
+            "-run",
+            "^$",
+            "-vet=off",
+            "-p=1",
+            "./formats/...",
+            "./modules/..."
+          ]
+        }
+      ],
+      "errors": []
+    }
+  }
+}

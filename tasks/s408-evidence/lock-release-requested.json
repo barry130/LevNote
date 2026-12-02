@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-11-29T08:21:49.988351+00:00",
+  "identity": {
+    "path": "/tmp/levnote-native-go.slot.lock",
+    "fd": 3,
+    "device": 88,
+    "inode": 1237
+  },
+  "build_wait_completed": true,
+  "pins_after_match": true
+}

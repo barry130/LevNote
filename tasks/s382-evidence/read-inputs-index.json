@@ -1,0 +1,46 @@
+{
+  "HANDOFF.md": {
+    "bytes": 8690,
+    "sha256": "9967369fd842f60842af23ff737f8c60b2183ee4c3708e91aa41c662da1da4cb"
+  },
+  "native/AGENTS.md": {
+    "bytes": 44025,
+    "sha256": "c4da04a4c0b035d7d9a378252e1dabcb853c2e3930314e4599a6584787627dac"
+  },
+  "tasks/s370-result.md": {
+    "bytes": 103160,
+    "sha256": "b1aa13b3f504a3883c898a93e080fccbdeaffee6a4f44b6767b2d3fda068981f"
+  },
+  "tasks/s376-result.md": {
+    "bytes": 9463,
+    "sha256": "c3d1d789befd04779ed324eb2a608685df8dbf12fb3b658629d12bc037701a4f"
+  },
+  "tasks/s378-result.md": {
+    "bytes": 11730,
+    "sha256": "4c0c2524866244950b6783d96fbdd7e59051f64320de84849a53ca3390747833"
+  },
+  "tasks/s374-result.md": {
+    "bytes": 13698,
+    "sha256": "2b6b2afbed3b1f76772219da870f1ab6719e2e083da0967198ecf3509d37d92b"
+  },
+  "tasks/s374-evidence/after.json": {
+    "bytes": 10096,
+    "sha256": "9cb0ed2cd534685790f75cea89d03cdbed5be620e077563cd7debf186d439faa"
+  },
+  ".localtools/bodhi-continuation/a7-candidate/root-ruling-r35-20261129.md": {
+    "bytes": 6973,
+    "sha256": "c7b0a68bc5eee8fa1866b197316fe26d6a92226bc79c75a369c7a4670d67254f"
+  },
+  ".localtools/bodhi-continuation/a7-candidate/root-ruling-r37-20261129.md": {
+    "bytes": 2774,
+    "sha256": "20e9d743b3e82644a4f38620daec86f23a19eb5c25cec88365e5c6eb352fd777"
+  },
+  "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x124-result.md": {
+    "bytes": 11161,
+    "sha256": "68a0efedaa9dedd17f73bee7194229517acc9a5b6b294cf43cf3a3d2a454374b"
+  },
+  "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x128-result.md": {
+    "bytes": 11454,
+    "sha256": "7fa9cab660fae97a3ffa84d1593cbf0469d6545cfba218084cba7201c3993006"
+  }
+}

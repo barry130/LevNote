@@ -1,0 +1,67 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "source_count": 1541,
+  "directory_count": 137,
+  "changed_files": 1,
+  "added_files": 0,
+  "removed_files": 0,
+  "changed_directory_memberships": 0,
+  "source_delta_target": "native/app/source_language_rename_tab_a15_test.go",
+  "source_delta_bytes": [
+    25304,
+    25529
+  ],
+  "source_delta_sha256": [
+    "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+    "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a"
+  ],
+  "dependent_pin_expectation_changes": [
+    {
+      "group": "caller-pins-check.json",
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "before_expected_bytes": 25304,
+      "before_expected_sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "after_expected_bytes": 25529,
+      "after_expected_sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+      "basis": "S422 source after-image; no other path expectation refreshed."
+    },
+    {
+      "group": "four-stopped-check.json",
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "before_expected_bytes": 25304,
+      "before_expected_sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d",
+      "after_expected_bytes": 25529,
+      "after_expected_sha256": "0587e46750f9e3698133c1d886c0c1b3698315fdb56b3a47f06388777514aa4a",
+      "basis": "S422 source after-image; no other path expectation refreshed."
+    }
+  ],
+  "unrelated_pin_refreshes": 0,
+  "stages": [
+    {
+      "name": "01-full-twenty-two",
+      "roots": 22,
+      "full_depth": 22,
+      "status": "NOT_RUN",
+      "allowed_skips": []
+    },
+    {
+      "name": "02-app-related-t02-color",
+      "roots": 55,
+      "full_depth": 168,
+      "status": "NOT_RUN",
+      "allowed_skips": []
+    },
+    {
+      "name": "03-editor-existing",
+      "roots": 166,
+      "full_depth": 525,
+      "status": "NOT_RUN",
+      "allowed_skips": [
+        "levnote.local/native/ui/editor::TestRenderAcceptance"
+      ]
+    }
+  ],
+  "S374_excluded_count": 9,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

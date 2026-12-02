@@ -1,0 +1,50 @@
+{
+  "time": "2026-11-29T06:52:26.478544+00:00",
+  "executor": "星驰 S396",
+  "independentReviewer": {
+    "name": "星驰",
+    "id": "X139",
+    "appointedBy": "Bodhi in S396 brief",
+    "status": "PENDING"
+  },
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "commands": [
+    {
+      "label": "01-formats",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "-p=1",
+        "./formats/..."
+      ]
+    },
+    {
+      "label": "02-modules",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "-p=1",
+        "./modules/..."
+      ]
+    }
+  ],
+  "inputManifest": "tasks/s382b-evidence/frozen-inputs.json",
+  "inputManifestPin": {
+    "bytes": 334695,
+    "sha256": "6552527ec8d11001c0264a843a5b80a35c9fc793050785cf5831c97109a3ec77",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "exceptionPin": {
+    "bytes": 21762,
+    "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1",
+    "mode": 33200,
+    "nlink": 1,
+    "symlink": false
+  },
+  "slot": "/tmp/levnote-native-go.slot.lock",
+  "policy": "Only these two builds; exclusive flock plus /proc scans; wait on conflicts; stop on input drift, overlap, scan error or nonzero exit; no source edits; no test/vet/A9; no self-acceptance"
+}

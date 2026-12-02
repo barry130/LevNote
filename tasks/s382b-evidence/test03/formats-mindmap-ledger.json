@@ -1,0 +1,497 @@
+{
+  "time": "2026-11-29T06:23:37.254575+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestBadShapesAndDuplicateIDsRejectWholeFile",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestCollapsedRootVisibleSetAcrossLayouts",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestCollapsedRootVisibleSetAcrossLayouts/logicalStructure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestCollapsedRootVisibleSetAcrossLayouts/logicalStructureLeft",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestCollapsedRootVisibleSetAcrossLayouts/logicalStructureRight",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestCollapsedRootVisibleSetAcrossLayouts/orgChart",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestDirectModelChangeIsDetected",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestDisplayLabelExactBoundaryAndPresence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestEmptyTagObjectMembersStayPresent",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldMutationRollsBackOnDocumentValidationFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldMutatorsRejectBeforePartialMutation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldReadsOptionalStateWithoutDirtying",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldRollbackKeepsAlreadyDirtyPointerAndValue",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldRollbackKeepsAlreadyDirtyPointerAndValue/clear_hyperlink",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldRollbackKeepsAlreadyDirtyPointerAndValue/clear_note",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldRollbackKeepsAlreadyDirtyPointerAndValue/set_hyperlink",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestFieldSemanticNoOpsPreserveOriginalBytesAndDirtyState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestHyperLinkPresenceAndLiteralValue",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestIconsReadsOptionalStateWithoutDirtying",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestLayoutModesAndCollapse",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestLegacyQingmoIsRejected",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestLiteralColorPurePolicy",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestLongSVGTextPreservesMultilineUnicode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestMetadataIsExposed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestNativeLayoutOptionsAreValues",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestParseLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestPresentationIssuesOrderCountsAndNil",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestRenamePreservesUnknownValuesAndNumberLexemes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGIndependentGeometryEscapingAndPaint",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGOutputBudgetAndNil",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGOutputLimitEveryEscapedBoundary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGPreExtractionFixtures",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGPreExtractionFixtures/blank-long",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGPreExtractionFixtures/left-plain",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGPreExtractionFixtures/negative-unsafe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSVGPreExtractionFixtures/right-rich",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetIconsAcceptsSixtyFiveValidIcons",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetIconsClonesInputAndPreservesArbitraryOrderDuplicatesAndMetadata",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetIconsRejectsInvalidInputAndMissingNode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetIconsRollsBackPointerValueAndDirtyStateOnValidationFailure",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetIconsSemanticNoOpPreservesPointerBytesAndDirtyState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetIconsStoresPresentEmptyAndPreservesOptionalState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetNoteOnAbsentFieldStoresPresentEmpty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestSetNotePreservesExactOptionalAndUnknownState",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestStructuralEditsAndRootException",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestStylePropertyEquivalentHexAndNamedNoops",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestStylePropertyNoopOriginalBytesAndPresence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestStylePropertyPreservesUnknownRawAndIndependentKeys",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestStylePropertyValidationRollbackAndUnsupportedValues",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestStyleTextFallbackOpaqueContrastAndExplicitInk",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsMutationsOwnSurvivorsAndDoNotImposeViewLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsNoOpAndLastRemovalPresence",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsOrdinalAddAndExactSurvivorMetadata",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsReadOwnershipPresenceAndOriginalBytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsRejectedActionsAndValidationRollback",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsRejectedActionsAndValidationRollback/add",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsRejectedActionsAndValidationRollback/clear",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestTagsRejectedActionsAndValidationRollback/remove",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/mindmap",
+      "test": "TestUntouchedRoundTripIsExact",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 59
+  },
+  "top": 45,
+  "nested": 14,
+  "expectedCount": 45,
+  "expectedKind": "top",
+  "actualFull": 59,
+  "actualTop": 45,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:23:36.363252595+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/mindmap",
+      "Elapsed": 0.199
+    }
+  ]
+}

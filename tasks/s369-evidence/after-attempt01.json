@@ -1,0 +1,17 @@
+{
+  "original_live_inputs": 1393,
+  "original_live_drift": [
+    "native/app/search_navigation.go",
+    "native/app/source_language_rename.go",
+    "native/formats/drawio/parse.go",
+    "native/formats/drawio/svg.go",
+    "native/modules/graphview/draw.go",
+    "native/ui/editor/editor.go"
+  ],
+  "unique_copy_inputs": 1393,
+  "copy_drift": [],
+  "new_test_digests": {
+    "native/core/plugins/fixture_test.go": "2c7ebbd7a0bc90810fa223d9a844983b746d49a92fa2465f694778cbc9446a78",
+    "native/app/plugin_fixture_test.go": "d7aeab4fffd913953ab56b288c08be911509b40713da88606f39d8a1c98a091e"
+  }
+}

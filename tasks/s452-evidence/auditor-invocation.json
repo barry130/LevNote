@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/s434-revision-01/audit-jsonl.py",
+    "--command-streams",
+    "/home/hatch/workspace/projects/LevNote/tasks/s452-evidence/command-streams.json",
+    "--out",
+    "/home/hatch/workspace/projects/LevNote/tasks/s452-evidence/audit-not-run"
+  ],
+  "scope": "Offline audit of empty actual execution set after launcher rejection. No synthetic test events. No Go.",
+  "auditor_sha256": "c68919fb6a2963b6fd7fb260d6fe840482574ee64e4ea8f714d41a9e29324eb4",
+  "started": "2026-11-30T12:25:17.295495+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "time": "2026-11-29T06:25:24.893973+00:00",
+  "result": "PASS",
+  "kind": "EXECUTOR_MECHANICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
+  "results": [
+    {
+      "command": "formats-code",
+      "package": "levnote.local/native/formats/code",
+      "ledger": "formats-code-ledger.json"
+    },
+    {
+      "command": "formats-drawio",
+      "package": "levnote.local/native/formats/drawio",
+      "ledger": "formats-drawio-ledger.json"
+    },
+    {
+      "command": "formats-markdown",
+      "package": "levnote.local/native/formats/markdown",
+      "ledger": "formats-markdown-ledger.json"
+    },
+    {
+      "command": "formats-mindmap",
+      "package": "levnote.local/native/formats/mindmap",
+      "ledger": "formats-mindmap-ledger.json"
+    },
+    {
+      "command": "formats-raster",
+      "package": "levnote.local/native/formats/raster",
+      "ledger": "formats-raster-ledger.json"
+    },
+    {
+      "command": "formats-sourceoutline",
+      "package": "levnote.local/native/formats/sourceoutline",
+      "ledger": "formats-sourceoutline-ledger.json"
+    },
+    {
+      "command": "graphview",
+      "package": "levnote.local/native/modules/graphview",
+      "ledger": "graphview-ledger.json"
+    },
+    {
+      "command": "modules-modules",
+      "package": "levnote.local/native/modules",
+      "ledger": "modules-modules-ledger.json"
+    },
+    {
+      "command": "modules-modules-imageview",
+      "package": "levnote.local/native/modules/imageview",
+      "ledger": "modules-modules-imageview-ledger.json"
+    },
+    {
+      "command": "modules-modules-markdownview",
+      "package": "levnote.local/native/modules/markdownview",
+      "ledger": "modules-modules-markdownview-ledger.json"
+    },
+    {
+      "command": "modules-modules-sourceview",
+      "package": "levnote.local/native/modules/sourceview",
+      "ledger": "modules-modules-sourceview-ledger.json"
+    }
+  ],
+  "graphWhitelistExact": true,
+  "graphviewTop": 206,
+  "graphviewFull": 592,
+  "A8Executed": 0
+}

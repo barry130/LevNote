@@ -1,0 +1,186 @@
+{
+  "generation": "S419-A15-Tab-Freeze-04",
+  "sealed_utc": "2026-11-29T10:58:20.347676+00:00",
+  "files": [
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.command.json",
+      "bytes": 2191,
+      "sha256": "b95e7ec4b10e058c4f4f1b86ac032897d20cec01e04d0fb204d9ce8a83e853c7",
+      "inode": 1489187,
+      "mode": 33200,
+      "mtime_ns": 1795949863182080120,
+      "ctime_ns": 1795949863182080120
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.descendant-waits.json",
+      "bytes": 123,
+      "sha256": "a01ec30b7f07ef8f05808cdc3d3f860faf8c8c5a12cab3cbbdc44c122a7cb455",
+      "inode": 1489700,
+      "mode": 33200,
+      "mtime_ns": 1795949899035824452,
+      "ctime_ns": 1795949899035874497
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.jsonl",
+      "bytes": 200469,
+      "sha256": "b440e467c463ee09c75aa95844581fd24ed8046574131470c0c53ea498519e39",
+      "inode": 1489190,
+      "mode": 33200,
+      "mtime_ns": 1795949899009816669,
+      "ctime_ns": 1795949899009816669
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.launch.json",
+      "bytes": 1286,
+      "sha256": "c551d1e7a30e6aeb46b5790e6727aa2cf9bd93810963fa6ca0ac6b7c7b77b158",
+      "inode": 1489189,
+      "mode": 33200,
+      "mtime_ns": 1795949863184352947,
+      "ctime_ns": 1795949863184352947
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.receipt.json",
+      "bytes": 6372,
+      "sha256": "542567beb917e550324b9807bd66d9ea4a2af0f52e538163c51eb2f81f32b12b",
+      "inode": 1489701,
+      "mode": 33200,
+      "mtime_ns": 1795949899050487346,
+      "ctime_ns": 1795949899050527977
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inode": 1489188,
+      "mode": 33200,
+      "mtime_ns": 1795949863182080120,
+      "ctime_ns": 1795949863182199109
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/01-01-full-twenty-two.stdout.raw",
+      "bytes": 200469,
+      "sha256": "b440e467c463ee09c75aa95844581fd24ed8046574131470c0c53ea498519e39",
+      "inode": 1489191,
+      "mode": 33200,
+      "mtime_ns": 1795949899009816669,
+      "ctime_ns": 1795949899009816669
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/execution-result.json",
+      "bytes": 12798,
+      "sha256": "b18196acdd83330f69abdaece237cdcecc249ee68c03e970ea1cfa1d90884d57",
+      "inode": 1489705,
+      "mode": 33200,
+      "mtime_ns": 1795949900316133704,
+      "ctime_ns": 1795949900316189718
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/final-full-guard.json",
+      "bytes": 4116,
+      "sha256": "3eec867a006c33e7f1b6144d60237350230cc82d3a3ce7a8fef239153d645a6c",
+      "inode": 1489704,
+      "mode": 33200,
+      "mtime_ns": 1795949900315562718,
+      "ctime_ns": 1795949900315662678
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/input-monitor.jsonl",
+      "bytes": 136558,
+      "sha256": "fbebd65742d7380a8e2149f66ae5c2e59a413b75eabf373a064b5de3456a8aa8",
+      "inode": 1489173,
+      "mode": 33200,
+      "mtime_ns": 1795949900313816654,
+      "ctime_ns": 1795949900313816654
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/lock-acquired.json",
+      "bytes": 426,
+      "sha256": "9237bb6ec898e33b6de656dea4327856f6123a6e5a849e70bc098001cae19164",
+      "inode": 1489170,
+      "mode": 33200,
+      "mtime_ns": 1795949857820215865,
+      "ctime_ns": 1795949857820306060
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/lock-probes.jsonl",
+      "bytes": 21828,
+      "sha256": "dab3ba8ad033bceed00a579d96ef5dc60e170fb4ffe3462ad3837e19d49d4481",
+      "inode": 1489172,
+      "mode": 33200,
+      "mtime_ns": 1795949900313816654,
+      "ctime_ns": 1795949900313816654
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/monitor-waits.json",
+      "bytes": 248,
+      "sha256": "69fe5be806198fd28fcc07c04afcf3edc02ee2149bde36030828c17d101b35dd",
+      "inode": 1489703,
+      "mode": 33200,
+      "mtime_ns": 1795949899864206691,
+      "ctime_ns": 1795949899864267853
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/proc-baseline.json",
+      "bytes": 149120,
+      "sha256": "9e4e8340fd91ce863402a636c4550a422d43056a4d70ac08be733b72a898c0dc",
+      "inode": 1489175,
+      "mode": 33200,
+      "mtime_ns": 1795949860447466618,
+      "ctime_ns": 1795949860447466618
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/proc-final.json",
+      "bytes": 155410,
+      "sha256": "05daf90b4864cf858354d16f99ab7e122e2aa695a0f072f1e2cd517e464741c3",
+      "inode": 1489706,
+      "mode": 33200,
+      "mtime_ns": 1795949900319610644,
+      "ctime_ns": 1795949900319610644
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/proc-monitor.jsonl",
+      "bytes": 1125758,
+      "sha256": "00e4f9988c4cb06aa8b0ef2378246dce17b95092fb6c601691b4167d1d45557d",
+      "inode": 1489174,
+      "mode": 33200,
+      "mtime_ns": 1795949899386816665,
+      "ctime_ns": 1795949899386816665
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/s420-supervisor.py",
+      "bytes": 21988,
+      "sha256": "5022ca8ea828878e09e5ad512af4569d288125d0418b570a08fc8466579eca61",
+      "inode": 1489115,
+      "mode": 33200,
+      "mtime_ns": 1795949835680817395,
+      "ctime_ns": 1795949835680817395
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/supervisor-error.json",
+      "bytes": 1023,
+      "sha256": "49f02f12fecf6a5a020b88752085facb5ddc68e86ed4fdcd169713e94a5b11dc",
+      "inode": 1489702,
+      "mode": 33200,
+      "mtime_ns": 1795949899507113451,
+      "ctime_ns": 1795949899507209796
+    },
+    {
+      "path": "tasks/s419-evidence/run-01/supervisor-launch.json",
+      "bytes": 1147,
+      "sha256": "71e7cefbaf3f43fd4ef065338ed518c9a86284819389aa730890487fe63ad3a0",
+      "inode": 1489171,
+      "mode": 33200,
+      "mtime_ns": 1795949857821970043,
+      "ctime_ns": 1795949857822041731
+    }
+  ],
+  "lock_held_at_seal": {
+    "fd_device": 88,
+    "fd_inode": 507,
+    "path_device": 88,
+    "path_inode": 507
+  },
+  "post_monitor_join_final_guard": true,
+  "final_guard_round": 44,
+  "report_path": "tasks/s420-result.md"
+}

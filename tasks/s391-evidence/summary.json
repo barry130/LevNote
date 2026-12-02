@@ -1,0 +1,158 @@
+{
+  "started": "2026-11-29T06:36:55.544236+00:00",
+  "ended": "2026-11-29T06:37:12.224471+00:00",
+  "build_execution_result": "PASS",
+  "opening_pins_match": true,
+  "completed_roots": 6,
+  "results": [
+    {
+      "scope": "./app/",
+      "command": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "./app/"
+      ],
+      "started": "2026-11-29T06:36:57.339041+00:00",
+      "ended": "2026-11-29T06:37:02.693815+00:00",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      }
+    },
+    {
+      "scope": "./cmd/...",
+      "command": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "./cmd/..."
+      ],
+      "started": "2026-11-29T06:37:03.248256+00:00",
+      "ended": "2026-11-29T06:37:07.502001+00:00",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      }
+    },
+    {
+      "scope": "./core/...",
+      "command": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "./core/..."
+      ],
+      "started": "2026-11-29T06:37:08.187216+00:00",
+      "ended": "2026-11-29T06:37:08.664890+00:00",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      }
+    },
+    {
+      "scope": "./formats/...",
+      "command": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "./formats/..."
+      ],
+      "started": "2026-11-29T06:37:09.220700+00:00",
+      "ended": "2026-11-29T06:37:09.567865+00:00",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      }
+    },
+    {
+      "scope": "./modules/...",
+      "command": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "./modules/..."
+      ],
+      "started": "2026-11-29T06:37:10.126254+00:00",
+      "ended": "2026-11-29T06:37:10.657060+00:00",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      }
+    },
+    {
+      "scope": "./ui/...",
+      "command": [
+        "bash",
+        ".localtools/native-go.sh",
+        "build",
+        "./ui/..."
+      ],
+      "started": "2026-11-29T06:37:11.223060+00:00",
+      "ended": "2026-11-29T06:37:11.662647+00:00",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "regular": true,
+        "nlink": 1
+      }
+    }
+  ],
+  "problem": null,
+  "reviewer": "X137（星驰）",
+  "review_status": "PENDING",
+  "slice_acceptance": "NOT_CLAIMED",
+  "goals_status": "NOT_WRITTEN_OUTSIDE_ALLOWED_ROOT"
+}

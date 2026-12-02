@@ -1,0 +1,170 @@
+{
+  "kind": "S369_DEVELOPMENT_EVIDENCE_INVENTORY_NOT_PRODUCTION_SIGNATURE",
+  "files": [
+    {
+      "path": "tasks/s369-evidence/after-attempt01.json",
+      "bytes": 594,
+      "sha256": "51126f26bc2bcabfa955c65ed0343b70282dc1e56bc10169b06c78993ad479d8"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/after.json",
+      "bytes": 4500,
+      "sha256": "ddaacd55fce28d53c9a1ce7c66bff5ef6ac40944d9fc42784ac05bf665a57107"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/app-test-draft-diff.patch",
+      "bytes": 823,
+      "sha256": "5d022dfe0c7e2f75adb5638223b2699d5057d2a500b0ed7071a2c702ef3b74c1"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/captures/routing-document-taskmd-760x480.png",
+      "bytes": 66657,
+      "sha256": "22cd0fd56366c9c3d8017c68f733c813e7ff80d853f25664de837b139abc5a03"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/captures/routing-plugins-dark-760x480.png",
+      "bytes": 83301,
+      "sha256": "0ee3578361264d04f52cd1904822792333aee7278d9ab19efc4ee2d066a19dfe"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/captures/routing-plugins-light-760x480.png",
+      "bytes": 79755,
+      "sha256": "89a0d310b493c149f361774b26f97873d4f2e2d21f2d77ce46bdce5293ece045"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/copy-freeze.json",
+      "bytes": 354127,
+      "sha256": "ce79e3329753403fe099d0515f0787bceba09223e73eb5242d3d99ac6dfd4bac"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/correction.json",
+      "bytes": 917,
+      "sha256": "59085d3da21c80462f069d9e59466237d1e9671024dd24aa2b47133eefc31f30"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/identity-registry.json",
+      "bytes": 59026,
+      "sha256": "c4135d1a26de8a0d1b2a01d51bcd192dc32580425dbd8bb15a8a8ca8717f0c86"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/launch.json",
+      "bytes": 3013,
+      "sha256": "1f2621cfed6ca5fed73d9f4d276e0a5825e14f427767be15681ac76e8f94bd9a"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/results.json",
+      "bytes": 78834,
+      "sha256": "27a576c1f5335b02dc20ba1912775eb2d33e0ce84fd985a550b35d6b7b20a342"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/run.py",
+      "bytes": 5718,
+      "sha256": "e14f2b2e6873a5bef962f419e2ddd477287bc8abbfd1204c69fba106dbd52611"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/slot-reconciliation.json",
+      "bytes": 3968,
+      "sha256": "e80147e07c2e7d02eb65d796ea3f647d4d6923d1d50dafbfc932becae2225bbb"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/stdout.jsonl",
+      "bytes": 149733,
+      "sha256": "29f9fa037ae4b119e1b0a9b78d197087c7d7b0d2d686ce8942771adbd71c6288"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/verification.json",
+      "bytes": 1100,
+      "sha256": "dd9e00f422c8c0c03323453a31fb8151cbcd7eae326cc156a2e679c5700b0cb8"
+    },
+    {
+      "path": "tasks/s369-evidence/attempt02/wait-and-cleanup.json",
+      "bytes": 1833719,
+      "sha256": "f6a0348f9beb21a97b17b62aa9eaa41f928e05c523fabd55da04fb06aa6269aa"
+    },
+    {
+      "path": "tasks/s369-evidence/before.json",
+      "bytes": 426944,
+      "sha256": "a81eb33645f56f43f56a92f23e2ed549ddb89aaef2dc96b6fa0ac3d29cd31b3c"
+    },
+    {
+      "path": "tasks/s369-evidence/captures/routing-document-taskmd-760x480.png",
+      "bytes": 66657,
+      "sha256": "22cd0fd56366c9c3d8017c68f733c813e7ff80d853f25664de837b139abc5a03"
+    },
+    {
+      "path": "tasks/s369-evidence/captures/routing-plugins-dark-760x480.png",
+      "bytes": 83301,
+      "sha256": "0ee3578361264d04f52cd1904822792333aee7278d9ab19efc4ee2d066a19dfe"
+    },
+    {
+      "path": "tasks/s369-evidence/captures/routing-plugins-light-760x480.png",
+      "bytes": 79755,
+      "sha256": "89a0d310b493c149f361774b26f97873d4f2e2d21f2d77ce46bdce5293ece045"
+    },
+    {
+      "path": "tasks/s369-evidence/copy-freeze.json",
+      "bytes": 355498,
+      "sha256": "c2ca795205d279da4452942c23b62fe293b6f9a38400be97c0c09bcfae79ede7"
+    },
+    {
+      "path": "tasks/s369-evidence/identity-registry.json",
+      "bytes": 59013,
+      "sha256": "801a4763dac11637f59c38b8604a45e459421d5ed2df082b855f30a6ab88485f"
+    },
+    {
+      "path": "tasks/s369-evidence/launch.json",
+      "bytes": 3000,
+      "sha256": "be98cb67a54785ccd17b4c083c8acecea1ccd6714107a0079e739df52a98fe3c"
+    },
+    {
+      "path": "tasks/s369-evidence/register.py",
+      "bytes": 7558,
+      "sha256": "c2aedcc85eb0706f413493433d3555f685944cb7bae05c28a0195ed43fd817b5"
+    },
+    {
+      "path": "tasks/s369-evidence/results.json",
+      "bytes": 78065,
+      "sha256": "d352cb915d557f92f802973c078cbd5f845f6ec88ee3ea3cf1ee883db82d507b"
+    },
+    {
+      "path": "tasks/s369-evidence/run.py",
+      "bytes": 5432,
+      "sha256": "c105ea8d0a5eb5211b491171b4eabe705384785c21609502e6a2dcc585aac84c"
+    },
+    {
+      "path": "tasks/s369-evidence/slot-reconciliation.json",
+      "bytes": 4201,
+      "sha256": "1f8274bbc3aa127765c9c0b0612c6e71ea8e886a84a736c57c0b761a1a45410a"
+    },
+    {
+      "path": "tasks/s369-evidence/source-map-readback.json",
+      "bytes": 400314,
+      "sha256": "263693e5ec47bf476d52ee26679e3e70d5cd9f869ae62636ee99817e6068bb5c"
+    },
+    {
+      "path": "tasks/s369-evidence/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s369-evidence/stdout.jsonl",
+      "bytes": 153775,
+      "sha256": "be91e907b2a7894e95f3361326f2bac655c69bc7b8633c1efd506b83ba3988b3"
+    },
+    {
+      "path": "tasks/s369-evidence/wait-and-cleanup.json",
+      "bytes": 2576317,
+      "sha256": "6d5de82b69548e370519041f09263da10b1da8ac12ac2cbe91c9c9818501ebaa"
+    },
+    {
+      "path": "tasks/s369-result.md",
+      "bytes": 22606,
+      "sha256": "3e1e370f9cc2fafa24bdd72e41607139f90717cbcc3061828be6a6eaab0c6adc"
+    }
+  ]
+}

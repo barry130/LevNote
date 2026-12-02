@@ -1,0 +1,16 @@
+# X150 独立复审报告：R59-Q2 / S465
+
+**总结论：PASS。** S465 的单点源码修复符合 R59-Q2 的六项独审要件；结论仅限静态源码审查，五个失败身份仍为 `OPEN`，运行未验。
+
+| 项目 | 结果 | 证据与判断 |
+|---|---|---|
+| 1. 写域 | **PASS** | [S465 报告](/home/hatch/workspace/projects/LevNote/tasks/s465-result.md:4) 声明范围仅为 `outline.go` 第 81 行；其展示的完整 diff 只有一处工厂调用替换（[报告 diff](/home/hatch/workspace/projects/LevNote/tasks/s465-result.md:26)）。本次 `git diff -- native/app/outline.go` 与之相符。工作树确有其他已修改和未跟踪文件；它们属于累积工作树状态，不能仅凭当前状态归因给 S465。另有 `reference.go` 相对 HEAD 的既有差异，也不在 S465 报告所列补丁中。 |
+| 2. 当前文档 Buffer | **PASS** | [outline.go:81](/home/hatch/workspace/projects/LevNote/native/app/outline.go:81) 将 `t.Doc.Buffer` 传给工厂。Markdown 和 Mindmap 工厂分别保存 `host.Buffer`（[Markdown outline.go:30](/home/hatch/workspace/projects/LevNote/native/modules/markdownview/outline.go:30)、[Mindmap outline.go:22](/home/hatch/workspace/projects/LevNote/native/modules/graphview/outline.go:22)）；已安装源码工厂也将 Host 传至以该 Buffer 建立数据源的 `NewOutline`（[modules.go:99](/home/hatch/workspace/projects/LevNote/native/modules/modules.go:99)、[sourceview/outline.go:38](/home/hatch/workspace/projects/LevNote/native/modules/sourceview/outline.go:38)）。 |
+| 3. 构造大纲无挂载副作用 | **PASS** | 新调用只构造含 `Buffer`、`ReadOnly`、`Path` 的普通 Host（[outline.go:81](/home/hatch/workspace/projects/LevNote/native/app/outline.go:81)）。原 `a.editorHost(t)` 会进入 `editorHostForMount`，并在 `t.View == nil` 时设置 `formatHostActive = true`（[reference.go:179](/home/hatch/workspace/projects/LevNote/native/app/reference.go:179)、[reference.go:186](/home/hatch/workspace/projects/LevNote/native/app/reference.go:186)）；新路径不调用它，也没有事后清标记。上述大纲工厂实现仅保留 Buffer/config，没有改动 Tab 的 View、active 标记或 epoch。 |
+| 4. 标准挂载与门禁 | **PASS** | 标准挂载仍先检查 `mountEntryCurrent(false)`，再通过 `mountAdapter.Create(host)`、`attachCreatedView(createdView)` 和 `bindSourceInput`（[view.go:755](/home/hatch/workspace/projects/LevNote/native/app/view.go:755)、[view.go:766](/home/hatch/workspace/projects/LevNote/native/app/view.go:766)、[view.go:772](/home/hatch/workspace/projects/LevNote/native/app/view.go:772)）。epoch、seal、挂载阶段门禁仍在 [view.go:647](/home/hatch/workspace/projects/LevNote/native/app/view.go:647) 与 [view.go:658](/home/hatch/workspace/projects/LevNote/native/app/view.go:658)；owner/attachment 检查仍在 [reference.go:194](/home/hatch/workspace/projects/LevNote/native/app/reference.go:194) 与 [reference.go:257](/home/hatch/workspace/projects/LevNote/native/app/reference.go:257)。S465 所示补丁没有改这些路径。 |
+| 5. 导航旁路 | **PASS** | `navigateOutlineItem` 中直接 `Create(a.editorHost(t))` 的旁路仍在 [outline.go:518](/home/hatch/workspace/projects/LevNote/native/app/outline.go:518)。它没有出现在本片单行 diff 中，符合“不顺修旁路”的范围要求。 |
+| 6. 五个失败身份状态 | **PASS** | [S465 报告](/home/hatch/workspace/projects/LevNote/tasks/s465-result.md:46) 将五个原失败身份逐项列为 `OPEN`；状态口径为“共同阻断已作源码修复，运行未验”（[报告验证边界](/home/hatch/workspace/projects/LevNote/tasks/s465-result.md:56)）。 |
+
+文件 pin 也吻合：当前 `native/app/outline.go` 为 17,803 字节，SHA-256 为 `0fffaead8ec0f806e0d969e5838e16df0dd8d790ba16ac589f49bd548869ece0`，与 S465 报告一致。未运行 Go 命令。
+
+我无法写入 `tasks/x150-result.md`：当前文件系统沙箱为只读。以上即完整复审报告。

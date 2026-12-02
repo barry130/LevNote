@@ -1,0 +1,6 @@
+{
+  "time": "2026-11-29T05:53:49.803378+00:00",
+  "runnerPID": 7,
+  "childPID": 8,
+  "fdinfo": "pos:\t0\nflags:\t0100001\nmnt_id:\t4422\nino:\t705\nlock:\t1: FLOCK  ADVISORY  WRITE 0 00:58:705 0 EOF\n"
+}

@@ -1,0 +1,45 @@
+--- inventory_test.go.before
++++ native/core/i18n/inventory_test.go
+@@ -72,6 +72,13 @@
+ 	return out.String()
+ }
+ 
++func unparenExpression(expr ast.Expr) ast.Expr {
++	if paren, ok := expr.(*ast.ParenExpr); ok {
++		return unparenExpression(paren.X)
++	}
++	return expr
++}
++
+ func callName(expr ast.Expr) string {
+ 	switch n := expr.(type) {
+ 	case *ast.Ident:
+@@ -331,7 +338,7 @@
+ 		for _, spec := range g.Specs {
+ 			v := spec.(*ast.ValueSpec)
+ 			if v.Type != nil {
+-				inheritedType = expression(v.Type)
++				inheritedType = expression(unparenExpression(v.Type))
+ 				inheritedValues = v.Values
+ 			} else if len(v.Values) != 0 {
+ 				inheritedType = ""
+@@ -375,7 +382,7 @@
+ 	operationExpression = func(expr ast.Expr) bool {
+ 		switch value := expr.(type) {
+ 		case *ast.CallExpr:
+-			return expression(value.Fun) == "ServiceOperation"
++			return expression(unparenExpression(value.Fun)) == "ServiceOperation"
+ 		case *ast.Ident:
+ 			return operationConstant(value.Name)
+ 		case *ast.ParenExpr:
+@@ -503,6 +510,10 @@
+ 				path := "../../formats/code/service.go"
+ 				for _, addition := range []string{
+ 					"\nconst ServiceNewA15 = ServiceOperation(\"new-a15\")\n",
++					"\nconst ServiceNewA15 = (ServiceOperation)(\"new-a15\")\n",
++					"\nconst ServiceNewA15 (ServiceOperation) = \"new-a15\"\n",
++					"\nconst ServiceNewA15 = (((ServiceOperation)))(\"new-a15\")\n",
++					"\nconst ServiceNewA15 (((ServiceOperation))) = \"new-a15\"\n",
+ 					"\nconst ServiceNewA15 = ServiceDiagnostics\n",
+ 					"\nconst ServiceNewA15 = (ServiceLaterA15)\nconst ServiceLaterA15 = ServiceDiagnostics + \"-new\"\n",
+ 					"\nconst (ServiceNewA15 = ServiceOperation(\"new-a15\"); ServiceNextA15)\n",

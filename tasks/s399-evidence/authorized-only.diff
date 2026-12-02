@@ -1,0 +1,60 @@
+--- S395/native/app/source_language_rename_tab_a15_test.go
++++ S399/native/app/source_language_rename_tab_a15_test.go
+@@ -266,9 +266,41 @@
+ 			}
+ 		case "source-retained":
+ 			b := tab.Doc.Buffer
++			original, changeStamp := languageState(tab), b.ChangeStamp()
++			target, field, nameBuffer := d.original.target, d.field, d.buffer
++			presentation := a.sourceLanguage.presentation
++			disk := string(mustReadFile(t, path))
++			nameState := []any{nameBuffer.String(), nameBuffer.Version(), nameBuffer.ChangeStamp(), nameBuffer.SelectionSet(), nameBuffer.SelectionGeneration(), nameBuffer.History(), nameBuffer.CanUndo(), nameBuffer.CanRedo(), nameBuffer.InGroup()}
++			if tab.Editor.CheckSourceTarget(target, true) != nil { t.Fatal("retained source fixture did not start with a valid original target") }
++			started, release := languageHold(t, a)
++			release() // Observe actual analyzer starts without holding a worker.
++			changes := 0
++			old := tab.Editor.OnChange
++			tab.Editor.OnChange = func() { changes++; if old != nil { old() } }
+ 			// Budget refusal on the original source, without replacing its owner.
+ 			tab.Editor.SetMarkedText(nil, strings.Repeat("x", b.MaxBytes()+1), ui.TextInputRange{})
+-			cleanup = func() { tab.Editor.HandleInput(ui.InputEvent{Kind:ui.InputKeyDown, Key:ui.KeyEscape}) }
++			cleanup = func() {
++				tab.Editor.HandleInput(ui.InputEvent{Kind:ui.InputKeyDown, Key:ui.KeyEscape})
++				if tab.Editor.InputActionError() != nil || a.sourceRenameInputError() != nil { t.Fatal("retained source cleanup did not clear the input barrier") }
++				// Check only after admission clears: a barrier error is not proof
++				// that the saved original target itself has become stale.
++				if tab.Editor.CheckSourceTarget(target, true) == nil { t.Fatal("retained source cleanup resurrected the old target") }
++			}
++			retired = func() {
++				if a.sourceLanguage.rename != nil || a.sourceLanguage.owner != nil || a.sourceLanguage.visible || a.sourceLanguagePresentationCurrent() || a.sourceLanguage.presentation != presentation+1 || d.original != nil || d.field != nil || d.buffer != nil || d.request != nil || d.patch != nil || d.previewRows != nil || field.TabNavigation != nil || field.OnChange != nil || field.OnError != nil {
++					t.Fatal("old rename target, field or presentation survived retained source cleanup")
++				}
++				if _, ok := tester.Access("本文件符号新名称"); ok { t.Fatal("retired name node remains accessible") }
++				if a.Message != "重命名原目标已变化；请重新打开重命名" { t.Fatal("missing exact reopen message", a.Message) }
++				// No provisional text was accepted, so no source revision or
++				// selection generation may change, and no rollback is allowed.
++				languageUnchanged(t, tab, original)
++				if b.ChangeStamp() != changeStamp || changes != 0 || string(mustReadFile(t, path)) != disk { t.Fatal("retained source cleanup changed source/disk or emitted a rollback/commit", changes) }
++				if !reflect.DeepEqual(nameState, []any{nameBuffer.String(), nameBuffer.Version(), nameBuffer.ChangeStamp(), nameBuffer.SelectionSet(), nameBuffer.SelectionGeneration(), nameBuffer.History(), nameBuffer.CanUndo(), nameBuffer.CanRedo(), nameBuffer.InGroup()}) || len(started) != 0 || q.maximum.Load() != 0 || q.outstanding.Load() != 0 || a.sourceLanguage.task != nil || a.sourceLanguage.pending != nil || a.sourceLanguage.action != nil {
++					t.Fatal("retained source cleanup edited the old name, started analysis or replayed an old action")
++				}
++				t.Log("source-retained retired: old target stale; panel/name absent; exact reopen message; source rollback=0, rename commits=0, analyzer starts=0, queued actions=0")
++			}
+ 		case "name-group": if err := d.buffer.BeginGroup(); err != nil { t.Fatal(err) }; cleanup = func() { d.buffer.CancelGroup() }
+ 		case "find": a.FindQueryComposing = true; cleanup = func() { a.FindQueryComposing = false }
+ 		case "goto": a.GoToLineComposing = true; cleanup = func() { a.GoToLineComposing = false }
+@@ -283,6 +315,14 @@
+ 			if d.buffer.String() != value || d.buffer.History() != history || d.buffer.ChangeStamp() != stamp || a.sourceRenameInputError() == nil || !strings.Contains(a.sourceLanguage.message, want.Error()) { t.Fatal("foreign input changed or original error not visible") }
+ 		}
+ 		cleanup(); tester.Frame()
++		if kind == "source-retained" {
++			retired()
++			request, activation := a.sourceLanguage.request, a.sourceLanguage.activation
++			tester.Frame() // A settled follow-up frame must not replay either old key.
++			retired()
++			if a.sourceLanguage.request != request || a.sourceLanguage.activation != activation { t.Fatal("old action replayed after retained source retirement") }
++			continue // Further navigation requires a separate explicit OPEN.
++		}
+ 		if kind == "source-preedit" {
+ 			retired()
+ 			request, activation := a.sourceLanguage.request, a.sourceLanguage.activation

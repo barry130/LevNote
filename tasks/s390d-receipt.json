@@ -1,0 +1,29 @@
+{
+  "task": "S390d",
+  "verdict": "STREAM_MEMBER_BINDING_COMPLETED / NOT_DETERMINED / GIT_HOLD",
+  "report": {
+    "path": "tasks/s390d-result.md",
+    "bytes": 16831,
+    "sha256": "ad4491e5d1a836bf052d4f9424cb3a59eab087b99029c5aba23d6ce26c5740bf"
+  },
+  "evidence_manifest": {
+    "path": ".localtools/bodhi-continuation/git-nc1-binding-20261129/verification-s390/run-04/evidence-manifest.json",
+    "bytes": 5386,
+    "sha256": "477ebffbb6f1f4547407d468058a62c642202b1c899784123fcf21b313e34229"
+  },
+  "file_count": 32,
+  "matrix": {
+    "bound_before": 0,
+    "bound_after": 3,
+    "unbound_after": 38,
+    "total": 41
+  },
+  "git_real_comparison": "MATCH",
+  "remote_http_comparison": "MATCH",
+  "selftest_gate": "4/4 PASS",
+  "keyring_independence": "OPEN",
+  "verifier_TCB": "OPEN",
+  "all_consumers": "HOLD",
+  "session_exception": "Initial unnecessary installed git status invocation; operational-exception.json",
+  "goals_delivery": "NOT_WRITTEN: absolute goals directory outside developer permitted writable roots; report at project tasks path"
+}

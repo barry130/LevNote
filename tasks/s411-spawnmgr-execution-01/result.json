@@ -1,0 +1,20 @@
+{
+  "child_exit": 1,
+  "child_pid": 6211,
+  "end_utc_ns": 1795942197508345620,
+  "final_samples_stable": true,
+  "forked": true,
+  "issues": [],
+  "parent_pid": 6210,
+  "release_possible": true,
+  "request_sha256": "b0d0e2115264783b28a0fba7ebc72ea932269103af11362000f7327c3056c115",
+  "sample_states": {
+    "PYTHON_THREE_EXACT": 16
+  },
+  "stable_three_samples_seen": true,
+  "start_utc_ns": 1795942197313162844,
+  "status": "FAILED_STOPPED_UNCONFIRMED",
+  "status_pipe_eof": true,
+  "status_pipe_nonempty": false,
+  "target_start": "POSSIBLE_OR_OCCURRED_NO_RETRY"
+}

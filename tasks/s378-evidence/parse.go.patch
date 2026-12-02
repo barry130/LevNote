@@ -1,0 +1,18 @@
+--- native/formats/drawio/parse.go.before
++++ native/formats/drawio/parse.go.after
+@@ -768,7 +768,14 @@
+ 			node.Shape = "image"
+ 		}
+ 	}
+-	if shape, reason, candidate := a11ShapeAdmission(style, vertex && !edgeCell); candidate && !node.Image && !node.Stencil {
++	shape, reason, candidate := a11ShapeAdmission(style, vertex && !edgeCell)
++	// Legacy TrimSpace can infer an A11 name from a selector that the ASCII-only
++	// admission parser does not recognize. Only successful admission may publish
++	// these names; disclose any legacy-only match through the same rejection path.
++	if _, _, complex := ComplexShapePolygon(node.Shape); complex && !candidate {
++		reason, candidate = "selector-conflict", true
++	}
++	if candidate && !node.Image && !node.Stencil {
+ 		if reason == "" {
+ 			switch {
+ 			case node.geometryStart < 0:

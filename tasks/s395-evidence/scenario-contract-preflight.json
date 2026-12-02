@@ -1,0 +1,32 @@
+{
+  "executor": "S395 static source check; not X134 independent review",
+  "source_retained": {
+    "current_oracle": "cleanup then Frame then original name field focus must remain",
+    "actual_static_contract": "retainCompositionError on MaxBytes+1 sets compositionBuffer and advances compositionGeneration; cancelInputAction clears composition and advances it again; strict CheckSourceTarget rejects old target after sourceReadAdmission clears; checkSourceRenameFrame retires old panel",
+    "mismatch": true,
+    "unchanged": true,
+    "needs": "X134 pre-run specific contract review/control ruling; cannot self-authorize retirement assertion"
+  },
+  "name_group": {
+    "expected": "source target remains valid; no source operations; name CancelGroup only; old focus oracle unchanged"
+  },
+  "find": {
+    "expected": "FindQueryComposing flag only; no source identity change; old focus oracle unchanged"
+  },
+  "goto": {
+    "expected": "GoToLineComposing flag only; no source identity change; old focus oracle unchanged"
+  },
+  "refs": [
+    "native/ui/editor/editor.go:460",
+    "native/ui/editor/native_input.go:438",
+    "native/ui/editor/language.go:158",
+    "native/app/source_language_rename.go:367"
+  ],
+  "X134_design_review": {
+    "source": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x134-result.md",
+    "bytes": 6782,
+    "sha256": "be94272df8f53747c02533b613474abaa2ea86df0b03a46d2c46f0b70effbede",
+    "verdict": "PASS",
+    "scope": "S387 three design documents only; no run qualification"
+  }
+}

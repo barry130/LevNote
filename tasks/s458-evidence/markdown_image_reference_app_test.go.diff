@@ -1,0 +1,30 @@
+--- a/native/app/markdown_image_reference_app_test.go
++++ b/native/app/markdown_image_reference_app_test.go
+@@ -1187,6 +1187,10 @@
+ 	cell := requireMarkdownCellAccess(t, draftTester, ui.RoleCell, markdownCellBodyName)
+ 	openMarkdownCellPointer(t, draftTester, cell, markdownCellBodyEditor)
+ 	replaceMarkdownCellDraft(t, draftTester, markdownCellBodyEditor, "新草稿")
++	var draftComposition ui.TesterTextInputCapture
++	if err := draftTester.TextInputNoFrame(func(input *ui.TesterTextInput) { draftComposition = input.Capture() }); err != nil {
++		t.Fatal(err)
++	}
+ 	draftSeal, draftSealOK := captureEditorTerminalSeal(draftTab.Editor)
+ 	draftHost, draftAttach := draftApp.editorHostForMount(draftTab, nil, draftSeal, draftSealOK)
+ 	if !draftSealOK || !draftAttach(draftTab.View) { t.Fatal("draft owner host did not attach") }
+@@ -1235,6 +1239,16 @@
+ 		draftTab.View != draftOwner || stackedCoordinator.ledger.used != (assetCharge{}) || stackedCoordinator.ledger.activeRecords != 0 {
+ 		t.Fatal("stacked draft refusal changed source/Patch/history/selection/Changed/reservations")
+ 	}
++	// AccessInfo.Value exposes confirmed text only. After every pure-check
++	// assertion, confirm the ORIGINAL native session without supplying text;
++	// a replaced editor/session must fail rather than recreate the expected draft.
++	if err := draftTester.TextInputNoFrame(func(input *ui.TesterTextInput) {
++		if input.Capture() != draftComposition { t.Fatal("pure stacked admission replaced the composing editor/session") }
++		if !input.EndFor(draftComposition) { t.Fatal("pure stacked admission did not retain the original composition") }
++	}); err != nil {
++		t.Fatal(err)
++	}
++	draftTester.Frame()
+ 	if info, ok := draftTester.AccessByRole(ui.RoleTextField, markdownCellBodyEditor); !ok || info.Value != "新草稿" {
+ 		t.Fatalf("pure stacked admission consumed the independent draft: %+v", info)
+ 	}

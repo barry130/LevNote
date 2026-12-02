@@ -1,0 +1,13 @@
+{
+  "kind": "EVIDENCE_PACKAGING_ONLY",
+  "checked_links": 18,
+  "before_after_pins": true,
+  "ten_protected_pins": true,
+  "parser_and_plan_frozen": true,
+  "diff_hashes_match_report": true,
+  "static_checks": 42,
+  "go_executed": false,
+  "registered": false,
+  "actual_terminal": "NOT_RUN",
+  "exit_code": 0
+}

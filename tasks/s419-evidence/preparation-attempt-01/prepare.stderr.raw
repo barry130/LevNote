@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/prepare-only.py", line 416, in <module>
+    md_pin = snapshot('tasks/s419-evidence/execution-plan.md')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/prepare-only.py", line 61, in snapshot
+    assert all(getattr(before, key) == getattr(after, key) for key in fields), str(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /home/hatch/workspace/projects/LevNote/tasks/s419-evidence/execution-plan.md

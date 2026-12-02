@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-29T07:03:09.476456+00:00",
+  "executor": "S399 星驰",
+  "bytes": 21762,
+  "sha256": "4fed602fbc823bb24ed85d54efb23042fa04ebb18e35f8e7acb5ad5211a9aeb1",
+  "S395_stopped_copy_equal": true,
+  "encoding": "UTF-8 without BOM",
+  "EOL": "LF",
+  "final_newline": true,
+  "readonly_files_captured": 8524,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

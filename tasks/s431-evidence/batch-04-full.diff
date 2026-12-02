@@ -1,0 +1,1354 @@
+--- a/native/formats/markdown/export.go
++++ b/native/formats/markdown/export.go
+@@ -1,10 +1,13 @@
+ package markdown
+ 
+ import (
++	"context"
++	"crypto/sha256"
+ 	"errors"
+ 	"net/url"
+ 	"strconv"
+ 	"strings"
++	"unicode/utf8"
+ )
+ 
+ var ErrPartialDocument = errors.New("Markdown parse was bounded; export would be incomplete")
+@@ -21,6 +24,20 @@
+ 	bytes   []byte
+ 	text    *strings.Builder
+ 	err     error
++	resources *HTMLSnapshot
++	collect *[]Warning
++}
++
++func (out *htmlSink) warning(warnings *[]Warning, code, message string, rng SourceRange) {
++	if out.collect == nil {
++		exportWarning(warnings, code, message, rng)
++		return
++	}
++	if len(*out.collect) >= HTMLMaxWarnings {
++		out.err = htmlFailure("warning-limit", "structural-warnings", "", rng, nil)
++		return
++	}
++	*out.collect = append(*out.collect, Warning{Code: code, Message: message, Range: rng})
+ }
+ 
+ func (out *htmlSink) WriteString(value string) {
+@@ -141,7 +158,7 @@
+ 		return
+ 	}
+ 	if !validateInlineRanges(spans, text, base) {
+-		exportWarning(warnings, "export-range",
++		out.warning(warnings, "export-range",
+ 			"inline span does not match source; text was exported without formatting",
+ 			rangeAt(base, base+len(text)))
+ 		out.escaped(text)
+@@ -180,12 +197,16 @@
+ 				out.escaped(span.Text)
+ 				out.WriteString("</a>")
+ 			} else {
+-				exportWarning(warnings, "unsafe-link",
++				out.warning(warnings, "unsafe-link",
+ 					"link was not emitted because its URL is unsafe; label text remains",
+ 					rangeAt(base+start, base+end))
+ 				out.escaped(span.Text)
+ 			}
+ 		case InlineImage:
++			if out.resources != nil {
++				out.resources.renderImage(out, span)
++				break
++			}
+ 			// Image references are explicitly reference-only in the native
+ 			// reader. HTML preserves the complete original syntax literally.
+ 			out.escaped(text[start:end])
+@@ -259,6 +280,9 @@
+ 	for _, block := range doc.Blocks {
+ 		if out.err != nil {
+ 			return
++		}
++		if out.resources != nil && out.resources.renderFallback(out, block) {
++			continue
+ 		}
+ 		switch block.Kind {
+ 		case BlockHeading:
+@@ -276,7 +300,13 @@
+ 		case BlockList:
+ 			renderList(out, block, warnings)
+ 		case BlockQuote:
+-			renderPre(out, block.Text)
++			if out.resources != nil {
++				out.WriteString("<pre>")
++				renderInline(out, block.Inline, block.Text, block.TextRange.Start, warnings)
++				out.WriteString("</pre>\n")
++			} else {
++				renderPre(out, block.Text)
++			}
+ 		case BlockCode:
+ 			out.WriteString("<pre><code>")
+ 			out.escaped(block.Text)
+@@ -323,7 +353,7 @@
+ 
+ func renderList(out *htmlSink, block Block, warnings *[]Warning) {
+ 	if len(block.Items) == 0 {
+-		exportWarning(warnings, "export-list", "empty or invalid list descriptor; source was exported as raw text", block.Range)
++		out.warning(warnings, "export-list", "empty or invalid list descriptor; source was exported as raw text", block.Range)
+ 		renderPre(out, block.Raw)
+ 		return
+ 	}
+@@ -334,7 +364,7 @@
+ 			item.Range.Start < block.Range.Start || item.Range.End < item.Range.Start || item.Range.End > block.Range.End ||
+ 			item.TextRange.Start < item.Range.Start || item.TextRange.End < item.TextRange.Start || item.TextRange.End > item.Range.End ||
+ 			item.Task != nil && (item.Task.Range.Start < item.Range.Start || item.Task.Range.End < item.Task.Range.Start || item.Task.Range.End > item.Range.End) {
+-			exportWarning(warnings, "export-list", "list item ranges or nesting are invalid; source was exported as raw text", block.Range)
++			out.warning(warnings, "export-list", "list item ranges or nesting are invalid; source was exported as raw text", block.Range)
+ 			renderPre(out, block.Raw)
+ 			return
+ 		}
+@@ -399,7 +429,7 @@
+ 		return
+ 	}
+ 	if !validExportTable(doc.Raw(), block, table) {
+-		exportWarning(warnings, "export-table",
++		out.warning(warnings, "export-table",
+ 			"table descriptor is invalid; complete table source was exported as raw text",
+ 			block.Range)
+ 		renderPre(out, block.Raw)
+@@ -521,3 +551,652 @@
+ 	}
+ 	return level
+ }
++
++// The opt-in resource API is UI-thread-owned pure format work. It neither
++// acquires files nor authorizes a host effect. A lifecycle owner must retire
++// leases on every relevant transition (including ABA); hashes alone do not
++// grant authority. No application/worker export route calls this API yet.
++const (
++	HTMLMaxOutput = 64 << 20
++	HTMLMaxResources = 1024
++	HTMLMaxResourceBytes = 32 << 20
++	HTMLMaxWarnings = 512
++	HTMLMaxWarningBytes = 64 << 10
++	HTMLMaxMemory = 128 << 20
++	HTMLLiteralWithWarning = "literal-with-warning"
++)
++
++type HTMLLease struct { retired bool; identity byte }
++
++func NewHTMLLease() *HTMLLease { return &HTMLLease{} }
++func (l *HTMLLease) Retire() { if l != nil { l.retired = true } }
++
++// All fields are compared, not just the source digest. FileToken and FileSHA256
++// identify the immutable producer input; BlockID is b<one-based block index>.
++// Page scope is always not-applicable, never a fabricated draw.io page.
++type HTMLIdentity struct {
++	Request, Owner, SourceStamp, Provider, PolicyLease *HTMLLease
++	SourceSHA256, SyntaxSHA256, FileSHA256 [32]byte
++	Version uint64
++	ByteRange, UTF16Range SourceRange
++	Policy, BlockID, FileToken string
++}
++
++func (id HTMLIdentity) live() bool {
++	for _, lease := range []*HTMLLease{id.Request, id.Owner, id.SourceStamp, id.Provider, id.PolicyLease} {
++		if lease == nil || lease.retired { return false }
++	}
++	return id.Policy == ImagePolicyID
++}
++
++func (id HTMLIdentity) stringBytes() int64 {
++	var total int64
++	for _, value := range []string{id.Policy, id.BlockID, id.FileToken} {
++		var ok bool
++		total, ok = imageAdd(total, int64(len(value)))
++		if !ok { return -1 }
++	}
++	return total
++}
++
++func (id HTMLIdentity) clone() HTMLIdentity {
++	id.Policy, id.BlockID, id.FileToken = strings.Clone(id.Policy), strings.Clone(id.BlockID), strings.Clone(id.FileToken)
++	return id
++}
++
++type HTMLExportError struct {
++	Code, Stage, BlockID string
++	Range SourceRange
++	Cause error
++}
++
++func (e *HTMLExportError) Error() string { return "HTML 资源：" + e.Code + "（" + e.Stage + "）" }
++func (e *HTMLExportError) Unwrap() error { return e.Cause }
++func htmlFailure(code, stage, block string, rng SourceRange, cause error) *HTMLExportError {
++	return &HTMLExportError{code, stage, block, rng, cause}
++}
++
++// Hash borrowed input with fixed workspace, without a proportional []byte
++// copy before source/resource admission.
++func htmlSHA256(value string) [32]byte {
++	hash := sha256.New()
++	var buffer [1024]byte
++	for len(value) > 0 {
++		n := copy(buffer[:], value)
++		hash.Write(buffer[:n])
++		value = value[n:]
++	}
++	var digest [32]byte
++	hash.Sum(digest[:0])
++	return digest
++}
++
++type HTMLWarning struct {
++	Code, Message string
++	Range SourceRange
++	BlockID, PageScope string
++}
++
++// Expected is issued by the caller's authorized producer binding; Result is
++// the returned identity. Copying Result into Expected is not authorization.
++// Strings/slices remain caller-owned until capture clones their contents.
++type HTMLResourceInput struct {
++	Expected, Result HTMLIdentity
++	MIME, Payload string
++	Failure *HTMLExportError
++	Warnings []HTMLWarning
++}
++
++type HTMLExportOptions struct {
++	Mode string // empty is strict; only literal-with-warning enables fallback
++	MaxOutputBytes, MaxWarningBytes int64
++}
++
++func DefaultHTMLExportOptions() HTMLExportOptions {
++	return HTMLExportOptions{MaxOutputBytes: HTMLMaxOutput, MaxWarningBytes: HTMLMaxWarningBytes}
++}
++
++type htmlResource struct {
++	identity HTMLIdentity
++	asset *ImageAsset
++	failure string
++}
++
++// HTMLSnapshot owns a newly parsed AST, source, validated compressed resources,
++// policy, producer identities and complete warnings. No mutable AST is accepted
++// from a caller. Count and fill never parse/read/decode or call a provider.
++// Borrowed warning/source values are valid only while this snapshot is held.
++type HTMLSnapshot struct {
++	ctx context.Context // cancellation control only, never a source/provider
++	identity HTMLIdentity
++	doc Document
++	options HTMLExportOptions
++	resources []htmlResource
++	warnings []HTMLWarning
++	warningJSON []byte
++	warningBytes int
++	holder *ImageReservation
++	retired bool
++	artifacts int
++}
++
++func (s *HTMLSnapshot) Source() string { return s.doc.Raw() }
++func (s *HTMLSnapshot) WarningCount() int { return len(s.warnings) }
++func (s *HTMLSnapshot) WarningAt(i int) HTMLWarning { return s.warnings[i] }
++
++func (s *HTMLSnapshot) current() error {
++	if s == nil || s.retired || !s.holder.Live() || !s.identity.live() {
++		return htmlFailure("stale-owner", "snapshot", "", SourceRange{}, nil)
++	}
++	if err := htmlContextError(s.ctx, "", SourceRange{}); err != nil { return err }
++	for _, r := range s.resources {
++		if !r.identity.live() {
++			return htmlFailure("stale-owner", "resource", r.identity.BlockID, r.identity.ByteRange, nil)
++		}
++	}
++	return nil
++}
++
++func (s *HTMLSnapshot) releaseStorage() error {
++	if !s.retired || s.artifacts != 0 { return nil }
++	for i := range s.resources {
++		if s.resources[i].asset != nil {
++			if err := s.resources[i].asset.Release(); err != nil { return err }
++			s.resources[i].asset = nil
++		}
++	}
++	if err := s.holder.ReleaseStopped(); err != nil { return err }
++	s.doc, s.resources, s.warnings, s.warningJSON = Document{}, nil, nil, nil
++	s.identity = HTMLIdentity{}
++	s.ctx = nil
++	return nil
++}
++
++// Release retires future exports, but storage shared with an ArtifactReady
++// result remains charged until that result's last explicit release.
++func (s *HTMLSnapshot) Release() error {
++	if s == nil { return nil }
++	s.retired = true
++	return s.releaseStorage()
++}
++
++func htmlContextError(ctx context.Context, block string, rng SourceRange) error {
++	if ctx == nil { return htmlFailure("invalid-request", "context", block, rng, nil) }
++	if err := ctx.Err(); err != nil {
++		code := "canceled"
++		if errors.Is(err, context.DeadlineExceeded) { code = "timeout" }
++		return htmlFailure(code, "capture", block, rng, err)
++	}
++	return nil
++}
++
++func htmlIdentityFor(doc Document, root HTMLIdentity, blockIndex int, rng SourceRange) (HTMLIdentity, error) {
++	start, err := ImageByteToUTF16(doc.Raw(), rng.Start)
++	if err != nil { return HTMLIdentity{}, err }
++	end, err := ImageByteToUTF16(doc.Raw(), rng.End)
++	if err != nil { return HTMLIdentity{}, err }
++	root.BlockID = "b" + strconv.Itoa(blockIndex+1)
++	root.ByteRange, root.UTF16Range = rng, rangeAt(start, end)
++	root.SyntaxSHA256 = htmlSHA256(doc.Raw()[rng.Start:rng.End])
++	return root, nil
++}
++
++func htmlResourceMatches(root, target, expected, result HTMLIdentity) bool {
++	if expected != result || !expected.live() { return false }
++	// The file identity is producer-owned; all remaining fields are independently
++	// derived from the frozen source and captured document owner.
++	target.FileToken, target.FileSHA256 = expected.FileToken, expected.FileSHA256
++	return expected == target && root.live()
++}
++
++// CaptureHTMLResources is the sole opt-in entry. Its reservation is a child of
++// the same ImageLedger session, with a 128MiB stage ceiling. The AST model is
++// reserved BEFORE Parse; source and every retained string/byte copy are extra.
++// The model includes bounded descriptor arrays and transient render workspace;
++// it is an accounting model, not an allocator/process RSS guarantee.
++func CaptureHTMLResources(ctx context.Context, source string, identity HTMLIdentity, inputs []HTMLResourceInput, producerWarnings []HTMLWarning, options HTMLExportOptions, request *ImageReservation) (*HTMLSnapshot, error) {
++	if len(source) > maxInputBytes || len(source) > ImageMaxSource {
++		return nil, imageLimit("source-limit", "html-source", "bytes", int64(len(source)), maxInputBytes)
++	}
++	if !utf8.ValidString(source) { return nil, htmlFailure("invalid-input", "html-source", "", SourceRange{}, nil) }
++	if !identity.live() || identity.SourceSHA256 != htmlSHA256(source) ||
++		identity.BlockID != "" || identity.ByteRange != (SourceRange{}) || identity.UTF16Range != (SourceRange{}) ||
++		identity.SyntaxSHA256 != ([32]byte{}) || identity.FileToken != "" || identity.FileSHA256 != ([32]byte{}) {
++		return nil, htmlFailure("stale-owner", "source-identity", "", SourceRange{}, nil)
++	}
++	if err := htmlContextError(ctx, "", SourceRange{}); err != nil { return nil, err }
++	if !request.Live() || options.Mode != "" && options.Mode != HTMLLiteralWithWarning ||
++		options.MaxOutputBytes < 0 || options.MaxOutputBytes > HTMLMaxOutput ||
++		options.MaxWarningBytes < 0 || options.MaxWarningBytes > HTMLMaxWarningBytes {
++		return nil, htmlFailure("invalid-request", "html-policy", "", SourceRange{}, nil)
++	}
++	if len(inputs) > HTMLMaxResources { return nil, imageFailure("source-limit", "html-resource-count") }
++	if len(producerWarnings) > HTMLMaxWarnings { return nil, htmlFailure("warning-limit", "html-input-count", "", SourceRange{}, nil) }
++	if options.Mode != "" { options.Mode = HTMLLiteralWithWarning }
++	model, ok := imageMul(int64(len(source)), 8)
++	if !ok { return nil, imageFailure("aggregate-limit", "html-parse-model") }
++	model, ok = imageAdd(model, 1<<20)
++	if !ok { return nil, imageFailure("aggregate-limit", "html-parse-model") }
++	memory, ok := imageAdd(model, int64(len(source))+identity.stringBytes())
++	if !ok { return nil, imageFailure("aggregate-limit", "html-source-model") }
++	holder, err := request.ReserveChild(ImageCharge{Memory: memory}, min(int64(HTMLMaxMemory), request.memoryLimit))
++	if err != nil { return nil, err }
++	s := &HTMLSnapshot{ctx: ctx, identity: identity.clone(), options: options, holder: holder, warningBytes: 2}
++	keep := false
++	defer func() { if !keep { s.Release() } }()
++	s.doc = Parse(strings.Clone(source))
++	if s.doc.Partial { return nil, ErrPartialDocument }
++	if len(s.doc.Warnings) >= warningLimit {
++		return nil, htmlFailure("warning-limit", "parser-completeness", "", SourceRange{}, nil)
++	}
++	for _, w := range s.doc.Warnings {
++		block := s.blockID(w.Range)
++		if w.Code == "unsupported-image" {
++			return nil, htmlFailure("invalid-input", "image-syntax", block, w.Range, nil)
++		}
++		if err := s.addWarning(HTMLWarning{w.Code, w.Message, w.Range, block, "not-applicable"}); err != nil { return nil, err }
++	}
++	for _, w := range producerWarnings {
++		if err := s.addWarning(w); err != nil { return nil, err }
++	}
++	matched := make([]bool, len(inputs)) // descriptor storage belongs to AST model
++	var resourceBytes int64
++	for bi, block := range s.doc.Blocks {
++		add := func(rng SourceRange, mermaid bool) error {
++			if len(s.resources) >= HTMLMaxResources { return imageFailure("source-limit", "html-resource-count") }
++			target, err := htmlIdentityFor(s.doc, s.identity, bi, rng)
++			if err != nil { return err }
++			var input *HTMLResourceInput
++			for i := range inputs {
++				if inputs[i].Expected.ByteRange == rng {
++					if input != nil || matched[i] { return htmlFailure("invalid-input", "duplicate-resource", target.BlockID, rng, nil) }
++					input, matched[i] = &inputs[i], true
++				}
++			}
++			code := "missing-resource"
++			var cause error
++			if input != nil {
++				if !htmlResourceMatches(s.identity, target, input.Expected, input.Result) {
++					return htmlFailure("stale-owner", "resource-identity", target.BlockID, rng, nil)
++				}
++				target = input.Expected
++				if input.Failure != nil {
++					if input.Failure.BlockID != target.BlockID || input.Failure.Range != rng || input.Failure.Code == "" {
++						return htmlFailure("invalid-input", "failure-attribution", target.BlockID, rng, nil)
++					}
++					code, cause = input.Failure.Code, input.Failure
++				} else { code = "" }
++			}
++			if mermaid && (code == "" || input == nil) { code = "unsupported-feature" }
++			identityBytes := target.stringBytes()
++			if err := s.growMemory(identityBytes); err != nil { return err }
++			r := htmlResource{identity: target.clone()}
++			s.resources = append(s.resources, r)
++			ri := len(s.resources)-1
++			if input != nil {
++				for _, w := range input.Warnings { if err := s.addWarning(w); err != nil { return err } }
++			}
++			if code == "" {
++				if input.MIME != "image/png" && input.MIME != "image/jpeg" || input.Expected.FileToken == "" {
++					return htmlFailure("invalid-input", "resource-payload", target.BlockID, rng, nil)
++				}
++				if len(input.Payload) == 0 || int64(len(input.Payload)) > ImageMaxCompressed {
++					return htmlFailure("compressed-limit", "resource-payload", target.BlockID, rng, nil)
++				}
++				resourceBytes, err = htmlResourceBudget(resourceBytes, int64(len(input.Payload)), HTMLMaxResourceBytes)
++				if err != nil { return err }
++				if input.Expected.FileSHA256 != htmlSHA256(input.Payload) {
++					return htmlFailure("invalid-input", "resource-digest", target.BlockID, rng, nil)
++				}
++				mime := "image/png"
++				if input.MIME == "image/jpeg" { mime = "image/jpeg" }
++				asset, err := ValidateImage(ctx, mime, input.Payload, holder)
++				if err != nil {
++					var failure *ImageError
++					if errors.As(err, &failure) {
++						code := failure.Code
++						if errors.Is(err, context.DeadlineExceeded) { code = "timeout" }
++						return htmlFailure(code, failure.Stage, target.BlockID, rng, err)
++					}
++					return htmlFailure("invalid-input", "resource-decode", target.BlockID, rng, err)
++				}
++				s.resources[ri].asset = asset
++				return nil
++			}
++			if options.Mode != HTMLLiteralWithWarning || code != "missing-resource" && code != "unsupported-feature" {
++				return htmlFailure(code, "resource", target.BlockID, rng, cause)
++			}
++			// Retain canonical literals, not a producer substring's backing store.
++			if code == "missing-resource" { code = "missing-resource" } else { code = "unsupported-feature" }
++			s.resources[ri].failure = code
++			return s.addWarning(HTMLWarning{code, "资源未渲染："+code, rng, target.BlockID, "not-applicable"})
++		}
++		if block.Kind == BlockCode && block.Language == "mermaid" {
++			if err := add(block.Range, true); err != nil { return nil, err }
++		}
++		collect := func(spans []InlineSpan) error {
++			for _, span := range spans { if span.Kind == InlineImage { if err := add(span.Range, false); err != nil { return err } } }
++			return nil
++		}
++		if err := collect(block.Inline); err != nil { return nil, err }
++		for _, item := range block.Items { if err := collect(item.Inline); err != nil { return nil, err } }
++	}
++	for _, match := range matched { if !match { return nil, htmlFailure("stale-owner", "unmatched-resource", "", SourceRange{}, nil) } }
++	// Structural warnings are collected once with a non-truncating collector.
++	// Count/fill below use the identical owned AST/resources without collection.
++	var structural []Warning
++	out := htmlSink{limit: int(options.MaxOutputBytes), resources: s, collect: &structural}
++	renderHTML(&out, s.doc, nil)
++	if out.err != nil { return nil, out.err }
++	for _, w := range structural {
++		if err := s.addWarning(HTMLWarning{w.Code, w.Message, w.Range, s.blockID(w.Range), "not-applicable"}); err != nil { return nil, err }
++	}
++	count := htmlSink{limit: int(options.MaxWarningBytes)}
++	s.renderWarningJSON(&count)
++	if count.err != nil { return nil, htmlFailure("warning-limit", "warning-json", "", SourceRange{}, count.err) }
++	if err := s.growMemory(int64(count.written)); err != nil { return nil, err }
++	jsonOut := htmlSink{limit: count.written, bytes: make([]byte, count.written)}
++	s.renderWarningJSON(&jsonOut)
++	if jsonOut.err != nil || jsonOut.written != count.written { return nil, imageFailure("invalid-input", "warning-fill") }
++	s.warningJSON = jsonOut.bytes
++	if err := htmlContextError(ctx, "", SourceRange{}); err != nil { return nil, err }
++	if err := s.current(); err != nil { return nil, err }
++	keep = true
++	return s, nil
++}
++
++func htmlResourceBudget(current, addition, limit int64) (int64, error) {
++	next, ok := imageAdd(current, addition)
++	if !ok || limit < 0 || next > limit { return 0, imageFailure("aggregate-limit", "html-resource-bytes") }
++	return next, nil
++}
++
++func (s *HTMLSnapshot) growMemory(n int64) error {
++	next, ok := imageAdd(s.holder.own.Memory, n)
++	if !ok { return imageFailure("aggregate-limit", "html-memory") }
++	charge := s.holder.own
++	charge.Memory = next
++	return s.holder.Replace(charge)
++}
++
++func (s *HTMLSnapshot) blockID(rng SourceRange) string {
++	for i, b := range s.doc.Blocks {
++		if rng.Start >= b.Range.Start && rng.End <= b.Range.End { return "b"+strconv.Itoa(i+1) }
++	}
++	return ""
++}
++
++func (s *HTMLSnapshot) addWarning(w HTMLWarning) error {
++	if len(s.warnings) >= HTMLMaxWarnings { return htmlFailure("warning-limit", "warning-count", w.BlockID, w.Range, nil) }
++	if len(w.Code) > HTMLMaxWarningBytes || len(w.Message) > HTMLMaxWarningBytes || len(w.BlockID) > HTMLMaxWarningBytes {
++		return htmlFailure("warning-limit", "warning-json", w.BlockID, w.Range, nil)
++	}
++	if !utf8.ValidString(w.Code) || !utf8.ValidString(w.Message) || !utf8.ValidString(w.BlockID) ||
++		w.Range.Start < 0 || w.Range.End < w.Range.Start || w.Range.End > len(s.doc.Raw()) || w.PageScope != "not-applicable" {
++		return htmlFailure("invalid-input", "warning", w.BlockID, w.Range, nil)
++	}
++	n := int64(len(w.Code))+int64(len(w.Message))+int64(len(w.BlockID))+int64(len(w.PageScope))
++	// No unbounded producer text is cloned before the serialized budget admits it.
++	count := htmlSink{limit: int(s.options.MaxWarningBytes)}
++	htmlWriteWarning(&count, w)
++	if count.err != nil { return htmlFailure("warning-limit", "warning-json", w.BlockID, w.Range, count.err) }
++	extra := count.written
++	if len(s.warnings) > 0 { extra++ }
++	if int64(s.warningBytes)+int64(extra) > s.options.MaxWarningBytes {
++		return htmlFailure("warning-limit", "warning-json", w.BlockID, w.Range, ErrOutputLimit)
++	}
++	if err := s.growMemory(n); err != nil { return err }
++	w.Code, w.Message, w.BlockID, w.PageScope = strings.Clone(w.Code), strings.Clone(w.Message), strings.Clone(w.BlockID), strings.Clone(w.PageScope)
++	s.warnings = append(s.warnings, w)
++	s.warningBytes += extra
++	return nil
++}
++
++func (s *HTMLSnapshot) renderImage(out *htmlSink, span InlineSpan) {
++	for _, r := range s.resources {
++		if r.identity.ByteRange != span.Range { continue }
++		if r.asset == nil || r.failure != "" { out.err = imageFailure("invalid-input", "image-fill"); return }
++		out.WriteString("<img src=\"data:"+r.asset.MIME()+";base64,")
++		htmlBase64(out, r.asset.Payload())
++		out.WriteString("\" alt=\"")
++		out.escaped(span.Text)
++		out.WriteString("\">")
++		return
++	}
++	out.err = imageFailure("invalid-input", "image-fill")
++}
++
++func (s *HTMLSnapshot) renderFallback(out *htmlSink, block Block) bool {
++	found := false
++	for _, r := range s.resources {
++		if r.failure != "" && r.identity.ByteRange.Start >= block.Range.Start && r.identity.ByteRange.End <= block.Range.End { found = true; break }
++	}
++	if !found { return false }
++	// Whole-block fallback keeps valid HTML even for images inside a heading or
++	// list, and retains every original byte (including fences and CRLF).
++	raw := s.doc.Raw()
++	end := block.Range.End
++	// Ordinary paragraph ranges end at lineContentEnd, before the final EOL.
++	// Include exactly that one original ending, never scan across blank lines
++	// or into the next block. Other blocks (and raw table paragraphs) already
++	// include their ending; preserve their existing source spans unchanged.
++	if block.Kind == BlockParagraph && end > block.Range.Start && raw[end-1] != '\r' && raw[end-1] != '\n' {
++		if end < len(raw) && raw[end] == '\r' {
++			end++
++			if end < len(raw) && raw[end] == '\n' { end++ }
++		} else if end < len(raw) && raw[end] == '\n' {
++			end++
++		}
++	}
++	out.WriteString("<pre class=\"levnote-resource-source\">")
++	out.escaped(raw[block.Range.Start:end])
++	out.WriteString("</pre>\n")
++	for _, r := range s.resources {
++		if r.failure != "" && r.identity.ByteRange.Start >= block.Range.Start && r.identity.ByteRange.End <= block.Range.End {
++			out.WriteString("<p class=\"levnote-resource-warning\">资源未渲染：")
++			out.escaped(r.failure)
++			out.WriteString("</p>\n")
++		}
++	}
++	return true
++}
++
++func htmlBase64(out *htmlSink, payload string) {
++	const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
++	var buffer [1024]byte
++	n := 0
++	for i := 0; i < len(payload) && out.err == nil; i += 3 {
++		a := payload[i]
++		var b, c byte
++		if i+1 < len(payload) { b = payload[i+1] }
++		if i+2 < len(payload) { c = payload[i+2] }
++		buffer[n], buffer[n+1] = alphabet[a>>2], alphabet[(a&3)<<4|b>>4]
++		buffer[n+2], buffer[n+3] = '=', '='
++		if i+1 < len(payload) { buffer[n+2] = alphabet[(b&15)<<2|c>>6] }
++		if i+2 < len(payload) { buffer[n+3] = alphabet[c&63] }
++		n += 4
++		if n == len(buffer) { out.WriteString(string(buffer[:])); n = 0 }
++	}
++	if n > 0 { out.WriteString(string(buffer[:n])) }
++}
++
++// Compact UTF-8 JSON deliberately does not apply ASCII/HTML escaping. The
++// same emitter counts and fills, including all punctuation and control escapes.
++func htmlJSONString(out *htmlSink, value string) {
++	if out.err != nil { return }
++	out.WriteString("\"")
++	start := 0
++	for i := 0; i < len(value); i++ {
++		if out.err != nil { return }
++		char := value[i]
++		if char >= 0x20 && char != '\\' && char != '"' { continue }
++		out.WriteString(value[start:i])
++		switch char {
++		case '\\': out.WriteString("\\\\")
++		case '"': out.WriteString("\\\"")
++		case '\n': out.WriteString("\\n")
++		case '\r': out.WriteString("\\r")
++		case '\t': out.WriteString("\\t")
++		case '\b': out.WriteString("\\b")
++		case '\f': out.WriteString("\\f")
++		default:
++			const hex = "0123456789abcdef"
++			out.WriteString("\\u00"+string([]byte{hex[char>>4], hex[char&15]}))
++		}
++		start = i+1
++	}
++	out.WriteString(value[start:])
++	out.WriteString("\"")
++}
++
++func htmlWriteWarning(out *htmlSink, w HTMLWarning) {
++	out.WriteString("{\"code\":"); htmlJSONString(out, w.Code)
++	out.WriteString(",\"message\":"); htmlJSONString(out, w.Message)
++	out.WriteString(",\"range\":{\"start\":"+strconv.Itoa(w.Range.Start)+",\"end\":"+strconv.Itoa(w.Range.End)+"},\"block_id\":")
++	htmlJSONString(out, w.BlockID)
++	out.WriteString(",\"page_scope\":"); htmlJSONString(out, w.PageScope)
++	out.WriteString("}")
++}
++
++func (s *HTMLSnapshot) renderWarningJSON(out *htmlSink) {
++	out.WriteString("[")
++	for i, w := range s.warnings {
++		if i > 0 { out.WriteString(",") }
++		htmlWriteWarning(out, w)
++		if out.err != nil { return }
++	}
++	out.WriteString("]")
++}
++
++// HTMLArtifact is ArtifactReady only, never publication. Bytes and WarningJSON
++// are read-only borrowed storage until Release; no accessor clones it. Callers
++// must reserve any copies they retain beyond that lifetime.
++type HTMLArtifact struct {
++	data []byte
++	digest, sourceSHA256 [32]byte
++	snapshot *HTMLSnapshot
++	holder *ImageReservation
++	released bool
++}
++
++func (a *HTMLArtifact) Bytes() []byte { return a.data }
++func (a *HTMLArtifact) State() string { if a.released { return "Released" }; return "ArtifactReady" }
++func (a *HTMLArtifact) SHA256() [32]byte { return a.digest }
++func (a *HTMLArtifact) SourceSHA256() [32]byte { return a.sourceSHA256 }
++func (a *HTMLArtifact) Policy() string { if a.released { return "" }; return a.snapshot.identity.Policy }
++func (a *HTMLArtifact) WarningJSON() []byte { if a.released { return nil }; return a.snapshot.warningJSON }
++
++func (a *HTMLArtifact) Release() error {
++	if a == nil || a.released { return nil }
++	if err := a.holder.ReleaseStopped(); err != nil { return err }
++	a.released, a.data = true, nil
++	a.snapshot.artifacts--
++	return a.snapshot.releaseStorage()
++}
++
++func (s *HTMLSnapshot) Count() (int, error) {
++	if err := s.current(); err != nil { return 0, err }
++	out := htmlSink{limit: int(s.options.MaxOutputBytes), resources: s}
++	renderHTML(&out, s.doc, nil)
++	if out.err != nil { return 0, out.err }
++	if err := s.current(); err != nil { return 0, err }
++	return out.written, nil
++}
++
++func (s *HTMLSnapshot) Export() (*HTMLArtifact, error) {
++	n, err := s.Count()
++	if err != nil { return nil, err }
++	holder, err := s.holder.Reserve(ImageCharge{Memory: int64(n)})
++	if err != nil { return nil, err }
++	out := htmlSink{limit: n, bytes: make([]byte, n), resources: s}
++	renderHTML(&out, s.doc, nil)
++	if out.err != nil || out.written != n {
++		holder.ReleaseStopped()
++		if out.err != nil { return nil, out.err }
++		return nil, imageFailure("invalid-input", "html-fill")
++	}
++	if err := s.current(); err != nil { holder.ReleaseStopped(); return nil, err }
++	s.artifacts++
++	return &HTMLArtifact{data: out.bytes, digest: sha256.Sum256(out.bytes), sourceSHA256: s.identity.SourceSHA256, snapshot: s, holder: holder}, nil
++}
++
++// HTMLResourceWork is a controlled asynchronous lifetime contract, not a
++// Mermaid implementation or scheduler. Cancellation/timeout revoke effects;
++// the running model and result holders remain charged until independently
++// stopped/released. Mermaid success is still unsupported in this foundation.
++type HTMLResourceWork struct {
++	identity HTMLIdentity
++	holder *ImageReservation
++	terminal *HTMLExportError
++	stopped bool
++	holders int
++}
++
++type HTMLWorkResult struct {
++	identity HTMLIdentity
++	payload string
++	work *HTMLResourceWork
++	holder *ImageReservation
++	released bool
++}
++
++func BeginHTMLResourceWork(identity HTMLIdentity, request *ImageReservation, runningBytes int64) (*HTMLResourceWork, error) {
++	if !identity.live() || !request.Live() || runningBytes < 0 { return nil, imageFailure("invalid-request", "html-work") }
++	memory, ok := imageAdd(runningBytes, identity.stringBytes())
++	if !ok { return nil, imageFailure("aggregate-limit", "html-work") }
++	holder, err := request.ReserveChild(ImageCharge{Memory: memory}, min(int64(HTMLMaxMemory), request.memoryLimit))
++	if err != nil { return nil, err }
++	return &HTMLResourceWork{identity: identity.clone(), holder: holder}, nil
++}
++
++func (w *HTMLResourceWork) Revoke(code string, cause error) {
++	if w == nil || w.terminal != nil { return }
++	if code != "canceled" && code != "timeout" && code != "stale-owner" { code = "invalid-request" }
++	w.terminal = htmlFailure(code, "html-work", w.identity.BlockID, w.identity.ByteRange, cause)
++}
++
++func (w *HTMLResourceWork) NewResult(identity HTMLIdentity, payload string) (*HTMLWorkResult, error) {
++	if w == nil || w.stopped || w.terminal != nil || !w.identity.live() { return nil, imageFailure("stale-owner", "html-work-result") }
++	n, ok := imageAdd(int64(len(payload)), identity.stringBytes())
++	if !ok { return nil, imageFailure("aggregate-limit", "html-work-result") }
++	holder, err := w.holder.Reserve(ImageCharge{Memory: n})
++	if err != nil { return nil, err }
++	w.holders++
++	return &HTMLWorkResult{identity: identity.clone(), payload: strings.Clone(payload), work: w, holder: holder}, nil
++}
++
++func (w *HTMLResourceWork) releaseStopped() error {
++	if w.stopped && w.holders == 0 {
++		if err := w.holder.ReleaseStopped(); err != nil { return err }
++		w.identity = HTMLIdentity{}
++	}
++	return nil
++}
++
++func (w *HTMLResourceWork) Stopped() error {
++	if w == nil { return nil }
++	w.stopped = true
++	return w.releaseStopped()
++}
++
++func (r *HTMLWorkResult) Release() error {
++	if r == nil || r.released { return nil }
++	if err := r.holder.ReleaseStopped(); err != nil { return err }
++	r.released, r.payload = true, ""
++	r.identity = HTMLIdentity{}
++	r.work.holders--
++	return r.work.releaseStopped()
++}
++
++func (w *HTMLResourceWork) Deliver(r *HTMLWorkResult) error {
++	if w == nil { if r != nil { r.Release() }; return imageFailure("invalid-request", "html-work-delivery") }
++	err := w.terminal
++	if err == nil {
++		code := "unsupported-feature"
++		if !w.identity.live() || r == nil || r.work != w || r.released || r.identity != w.identity { code = "stale-owner" }
++		err = htmlFailure(code, "html-work-delivery", w.identity.BlockID, w.identity.ByteRange, nil)
++		w.terminal = err // Claim terminal state before any holder release.
++	}
++	if r != nil { if releaseErr := r.Release(); releaseErr != nil { return releaseErr } }
++	return err
++}
+--- a/native/formats/markdown/export_bytes_test.go
++++ b/native/formats/markdown/export_bytes_test.go
+@@ -1,7 +1,10 @@
+ package markdown
+ 
+ import (
++	"context"
++	"crypto/sha256"
+ 	"errors"
++	"math"
+ 	"reflect"
+ 	"strings"
+ 	"testing"
+@@ -180,3 +183,571 @@
+ 		t.Fatal("failed byte export exposed partial result")
+ 	}
+ }
++
++// S430 / S381 batch 4: O27-O33 remain REFRESHED_RESERVED,
++// NOT_REGISTERED / NOT_RUN. Ordinary loops add no nested test identities.
++const a9HTMLSource = "![图](字%20.png)\r\n"
++const a9HTMLLegacy = "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n<p>![图](字%20.png)</p>\n</body>\n"
++const a9HTMLPNG = "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n<p><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mMQVDJuAAABlQDntMZUKAAAAABJRU5ErkJggg==\" alt=\"图\"></p>\n</body>\n"
++const a9HTMLMermaidSource = "```mermaid\ngraph TD; A[\"<&'>\"]-->B\n```\r\n"
++const a9HTMLFallback = "<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n<pre class=\"levnote-resource-source\">```mermaid\ngraph TD; A[&#34;&lt;&amp;&#39;&gt;&#34;]--&gt;B\n```\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：unsupported-feature</p>\n</body>\n"
++const a9HTMLImageWarningJSON = `[{"code":"image-reference","message":"image syntax is preserved as an explicit picture reference; inline images are not rendered","range":{"start":0,"end":18},"block_id":"b1","page_scope":"not-applicable"}]`
++const a9HTMLFixedWarningJSON = `[{"code":"missing-resource","message":"缺图<&","range":{"start":0,"end":18},"block_id":"b1","page_scope":"not-applicable"}]`
++
++func a9HTMLIdentity(source string) HTMLIdentity {
++	return HTMLIdentity{
++		Request: NewHTMLLease(), Owner: NewHTMLLease(), SourceStamp: NewHTMLLease(),
++		Provider: NewHTMLLease(), PolicyLease: NewHTMLLease(), Policy: "A9-S1-R1-P2",
++		SourceSHA256: sha256.Sum256([]byte(source)), Version: 7,
++	}
++}
++
++func a9HTMLInput(t *testing.T, root HTMLIdentity) HTMLResourceInput {
++	t.Helper()
++	payload := a9Payload(t, a9FixedPNG)
++	id := root
++	id.BlockID, id.ByteRange, id.UTF16Range = "b1", SourceRange{0, 18}, SourceRange{0, 14}
++	id.SyntaxSHA256 = sha256.Sum256([]byte("![图](字%20.png)"))
++	id.FileToken, id.FileSHA256 = "fixture-file-1", sha256.Sum256([]byte(payload))
++	return HTMLResourceInput{Expected: id, Result: id, MIME: "image/png", Payload: payload}
++}
++
++func a9HTMLRequireError(t *testing.T, err error, code string) {
++	t.Helper()
++	var exportError *HTMLExportError
++	var imageError *ImageError
++	if errors.As(err, &exportError) && exportError.Code == code { return }
++	if errors.As(err, &imageError) && imageError.Code == code { return }
++	if code == "output-limit" && errors.Is(err, ErrOutputLimit) { return }
++	t.Fatalf("error=%#v want code=%s", err, code)
++}
++
++func a9HTMLCapture(t *testing.T, source string, root HTMLIdentity, inputs []HTMLResourceInput, warnings []HTMLWarning, options HTMLExportOptions, request *ImageReservation) *HTMLSnapshot {
++	t.Helper()
++	s, err := CaptureHTMLResources(context.Background(), source, root, inputs, warnings, options, request)
++	if err != nil || s == nil { t.Fatalf("capture: snapshot=%v err=%v", s, err) }
++	t.Cleanup(func() { if err := s.Release(); err != nil { t.Error(err) } })
++	return s
++}
++
++func a9HTMLExport(t *testing.T, s *HTMLSnapshot, want string) *HTMLArtifact {
++	t.Helper()
++	n, err := s.Count()
++	if err != nil || n != len(want) { t.Fatalf("count=%d want=%d err=%v", n, len(want), err) }
++	a, err := s.Export()
++	if err != nil || a == nil { t.Fatalf("export: artifact=%v err=%v", a, err) }
++	t.Cleanup(func() { if err := a.Release(); err != nil { t.Error(err) } })
++	if string(a.Bytes()) != want || len(a.Bytes()) != cap(a.Bytes()) || a.SHA256() != sha256.Sum256([]byte(want)) || a.SourceSHA256() != s.identity.SourceSHA256 || a.Policy() != "A9-S1-R1-P2" || a.State() != "ArtifactReady" {
++		t.Fatalf("owned artifact mismatch: len/cap=%d/%d\ngot=%q\nwant=%q", len(a.Bytes()), cap(a.Bytes()), a.Bytes(), want)
++	}
++	return a
++}
++
++func TestA9ExportResourceOptInPreservesLegacyLiteralBytes(t *testing.T) {
++	doc := Parse(a9HTMLSource)
++	want := []Warning{{Code: "image-reference", Message: "image syntax is preserved as an explicit picture reference; inline images are not rendered", Range: SourceRange{0, 18}}}
++	html, warnings := ExportHTML(doc)
++	if html != a9HTMLLegacy || !reflect.DeepEqual(warnings, want) { t.Fatal("ExportHTML legacy bytes/warnings changed") }
++	html, warnings, err := ExportHTMLChecked(doc)
++	if err != nil || html != a9HTMLLegacy || !reflect.DeepEqual(warnings, want) { t.Fatal("ExportHTMLChecked legacy bytes/warnings changed") }
++	data, warnings, err := ExportHTMLBytes(doc, len(a9HTMLLegacy))
++	if err != nil || string(data) != a9HTMLLegacy || !reflect.DeepEqual(warnings, want) { t.Fatal("ExportHTMLBytes legacy bytes/warnings changed") }
++	_, request := a9Request(t)
++	root := a9HTMLIdentity(a9HTMLSource)
++	s := a9HTMLCapture(t, a9HTMLSource, root, []HTMLResourceInput{a9HTMLInput(t, root)}, nil, DefaultHTMLExportOptions(), request)
++	a := a9HTMLExport(t, s, a9HTMLPNG)
++	if string(a.WarningJSON()) != a9HTMLImageWarningJSON || s.Source() != a9HTMLSource || doc.Raw() != a9HTMLSource || !reflect.DeepEqual(doc.Warnings, want) {
++		t.Fatal("source or complete producer warnings changed")
++	}
++	// JPEG uses exact compressed input, not a re-encoding or PNG substitution.
++	jpeg := a9Payload(t, a9FixedJPEG)
++	in := a9HTMLInput(t, root)
++	in.MIME, in.Payload = "image/jpeg", jpeg
++	in.Expected.FileSHA256 = sha256.Sum256([]byte(jpeg)); in.Result = in.Expected
++	js := a9HTMLCapture(t, a9HTMLSource, root, []HTMLResourceInput{in}, nil, DefaultHTMLExportOptions(), request)
++	ja := a9HTMLExport(t, js, exportTestPrefix+"<p><img src=\"data:image/jpeg;base64,"+a9FixedJPEG+"\" alt=\"图\"></p>\n"+exportTestSuffix)
++	if ja.SourceSHA256() != root.SourceSHA256 { t.Fatal("JPEG lost source attribution") }
++}
++
++func TestA9ExportTwoPassUsesOneImmutableSnapshot(t *testing.T) {
++	ledger, request := a9Request(t)
++	source := a9HTMLSource
++	root := a9HTMLIdentity(source)
++	inputs := []HTMLResourceInput{a9HTMLInput(t, root)}
++	producer := []HTMLWarning{{"producer-note", "保留<&\"\r\n", SourceRange{0, 18}, "b1", "not-applicable"}}
++	inputs[0].Warnings = []HTMLWarning{{"resource-note", "原生产者", SourceRange{0, 18}, "b1", "not-applicable"}}
++	options := DefaultHTMLExportOptions()
++	s := a9HTMLCapture(t, source, root, inputs, producer, options, request)
++	// Alter all caller-owned descriptors, including a separately parsed AST.
++	callerDoc := Parse(source)
++	callerDoc.Blocks[0].Inline[0].Text = "caller changed AST"
++	callerDoc.Warnings[0].Message = "caller changed parser warning"
++	source, root.Policy, root.Version = "replacement", "other", 99
++	inputs[0].Payload, inputs[0].MIME = "bad", "image/svg+xml"
++	inputs[0].Expected.BlockID, inputs[0].Result.FileToken = "other", "other"
++	inputs[0].Warnings[0].Message, producer[0].Message = "changed resource", "changed producer"
++	options.Mode, options.MaxOutputBytes = HTMLLiteralWithWarning, 1
++	wantWarnings := []HTMLWarning{
++		{"image-reference", "image syntax is preserved as an explicit picture reference; inline images are not rendered", SourceRange{0, 18}, "b1", "not-applicable"},
++		{"producer-note", "保留<&\"\r\n", SourceRange{0, 18}, "b1", "not-applicable"},
++		{"resource-note", "原生产者", SourceRange{0, 18}, "b1", "not-applicable"},
++	}
++	if s.Source() != a9HTMLSource || !reflect.DeepEqual(s.warnings, wantWarnings) || s.identity.Version != 7 || s.options.Mode != "" {
++		t.Fatal("snapshot aliases mutable input or lost producer fields")
++	}
++	before := ledger.Used()
++	// Source copy + preparse AST model + cloned root/resource identity + PNG
++	// bytes + each warning's owned strings + exact compact JSON. No RGBA remains.
++	warningStrings := int64(0)
++	for _, w := range wantWarnings { warningStrings += int64(len(w.Code)+len(w.Message)+len(w.BlockID)+len(w.PageScope)) }
++	wantMemory := int64(9*20+(1<<20)+11+(11+2+14)+70) + warningStrings + int64(len(s.warningJSON))
++	if before.Memory != wantMemory || before.Compressed != 70 || before.Decoders != 0 {
++		t.Fatalf("retained copies/model not charged: used=%#v wantMemory=%d", before, wantMemory)
++	}
++	for i := 0; i < 2; i++ {
++		n, err := s.Count()
++		if err != nil || n != len(a9HTMLPNG) || ledger.Used() != before { t.Fatal("count mutated storage/charges") }
++		a := a9HTMLExport(t, s, a9HTMLPNG)
++		if ledger.Used().Memory != before.Memory+int64(len(a9HTMLPNG)) { t.Fatal("output copy not charged") }
++		if err := a.Release(); err != nil || ledger.Used() != before { t.Fatal("output charge not released exactly once") }
++	}
++	// No file/provider/renderer/font callback exists in Count or Export's input.
++	// Source reparse is confined to capture; both passes use the owned AST.
++}
++
++func TestA9ExportRejectsStaleAndMismatchedResourceIdentity(t *testing.T) {
++	_, request := a9Request(t)
++	for axis := 0; axis < 16; axis++ {
++		root := a9HTMLIdentity(a9HTMLSource)
++		in := a9HTMLInput(t, root)
++		switch axis {
++		case 0: in.Result.SourceStamp = NewHTMLLease()
++		case 1: in.Result.SourceSHA256[0] ^= 1
++		case 2: in.Result.Request = NewHTMLLease()
++		case 3: in.Result.Owner = NewHTMLLease()
++		case 4: in.Result.BlockID = "b2"
++		case 5: in.Result.ByteRange.End--
++		case 6: in.Result.UTF16Range.End--
++		case 7: in.Result.SyntaxSHA256[0] ^= 1
++		case 8: in.Result.FileToken = "other-file"
++		case 9: in.Result.FileSHA256[0] ^= 1
++		case 10: in.Result.Provider = NewHTMLLease()
++		case 11: in.Result.Policy = "other-policy"
++		case 12: in.Result.PolicyLease = NewHTMLLease()
++		case 13: in.Result.Version++
++		case 14: in.Expected.Owner = NewHTMLLease(); in.Result.Owner = in.Expected.Owner
++		case 15: root.SourceStamp.Retire()
++		}
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{in}, nil, DefaultHTMLExportOptions(), request)
++		if s != nil { s.Release(); t.Fatalf("axis %d returned snapshot", axis) }
++		a9HTMLRequireError(t, err, "stale-owner")
++		if request.used != (ImageCharge{}) { t.Fatalf("axis%d leaked charge %#v", axis, request.used) }
++	}
++	// Equal source bytes cannot authorize a retired owner, even after capture.
++	for axis := 0; axis < 5; axis++ {
++		root := a9HTMLIdentity(a9HTMLSource)
++		s := a9HTMLCapture(t, a9HTMLSource, root, []HTMLResourceInput{a9HTMLInput(t, root)}, nil, DefaultHTMLExportOptions(), request)
++		leases := []*HTMLLease{root.Owner, root.Request, root.SourceStamp, root.Provider, root.PolicyLease}
++		leases[axis].Retire()
++		root.Owner = NewHTMLLease() // scalar identity recreation is not revival
++		a, err := s.Export()
++		if a != nil { a.Release(); t.Fatalf("axis%d resurrected retired snapshot", axis) }
++		a9HTMLRequireError(t, err, "stale-owner")
++		if err := s.Release(); err != nil { t.Fatal(err) }
++	}
++	for _, mime := range []string{"image/svg+xml", "text/html", "application/javascript", "image/gif", "IMAGE/PNG"} {
++		root := a9HTMLIdentity(a9HTMLSource)
++		in := a9HTMLInput(t, root); in.MIME = mime
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{in}, nil, DefaultHTMLExportOptions(), request)
++		if s != nil { s.Release(); t.Fatal("unsafe MIME entered a data URI") }
++		a9HTMLRequireError(t, err, "invalid-input")
++	}
++	for _, payload := range []string{"<svg><script>alert(1)</script></svg>", "not a PNG"} {
++		root := a9HTMLIdentity(a9HTMLSource)
++		in := a9HTMLInput(t, root); in.Payload = payload
++		in.Expected.FileSHA256 = sha256.Sum256([]byte(payload)); in.Result = in.Expected
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{in}, nil, DefaultHTMLExportOptions(), request)
++		if s != nil { s.Release(); t.Fatal("invalid payload entered accepted image URI") }
++		if err == nil { t.Fatal("invalid input not diagnosed") }
++	}
++	root := a9HTMLIdentity(a9HTMLSource)
++	in := a9HTMLInput(t, root)
++	in.Payload = in.Payload[:33] + a9PNGChunk("IDAT", []byte{0, 1, 2}) + in.Payload[len(in.Payload)-12:]
++	in.Expected.FileSHA256 = sha256.Sum256([]byte(in.Payload)); in.Result = in.Expected
++	s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{in}, nil, DefaultHTMLExportOptions(), request)
++	if s != nil { s.Release(); t.Fatal("container-valid corrupt stream escaped full decode") }
++	a9HTMLRequireError(t, err, "decode-failed")
++	if request.used != (ImageCharge{}) { t.Fatal("decode rejection retained asset/model") }
++}
++
++func TestA9ExportResourceOutputAndWarningBudgetBoundaries(t *testing.T) {
++	ledger, request := a9Request(t)
++	for _, limit := range []int{len(a9HTMLPNG), len(a9HTMLPNG)-1} {
++		root := a9HTMLIdentity(a9HTMLSource)
++		options := DefaultHTMLExportOptions(); options.MaxOutputBytes = int64(limit)
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{a9HTMLInput(t, root)}, nil, options, request)
++		if limit == len(a9HTMLPNG) {
++			if err != nil { t.Fatal(err) }; a := a9HTMLExport(t, s, a9HTMLPNG)
++			if cap(a.Bytes()) != limit { t.Fatal("output capacity exceeds exact count") }
++			a.Release(); s.Release()
++		} else {
++			if s != nil { s.Release(); t.Fatal("short limit returned partial snapshot/output") }
++			a9HTMLRequireError(t, err, "output-limit")
++		}
++		if ledger.Used() != (ImageCharge{}) { t.Fatal("output boundary leaked reservation") }
++	}
++	w := HTMLWarning{"missing-resource", "缺图<&", SourceRange{0, 18}, "b1", "not-applicable"}
++	const warningSource = "plain source text!!"
++	for _, limit := range []int{len(a9HTMLFixedWarningJSON), len(a9HTMLFixedWarningJSON)-1} {
++		options := DefaultHTMLExportOptions(); options.MaxWarningBytes = int64(limit)
++		s, err := CaptureHTMLResources(context.Background(), warningSource, a9HTMLIdentity(warningSource), nil, []HTMLWarning{w}, options, request)
++		if limit == len(a9HTMLFixedWarningJSON) {
++			if err != nil { t.Fatal(err) }
++			a := a9HTMLExport(t, s, exportTestPrefix+"<p>plain source text!!</p>\n"+exportTestSuffix)
++			if string(a.WarningJSON()) != a9HTMLFixedWarningJSON { t.Fatalf("warning serialization=%q", a.WarningJSON()) }
++			a.Release(); s.Release()
++		} else {
++			if s != nil { s.Release(); t.Fatal("warning limit truncated array") }
++			a9HTMLRequireError(t, err, "warning-limit")
++		}
++	}
++	for _, count := range []int{512, 513} {
++		warnings := make([]HTMLWarning, count)
++		for i := range warnings { warnings[i] = HTMLWarning{"x", "", SourceRange{}, "", "not-applicable"} }
++		s, err := CaptureHTMLResources(context.Background(), "", a9HTMLIdentity(""), nil, warnings, DefaultHTMLExportOptions(), request)
++		if count == 512 {
++			if err != nil || s.WarningCount() != 512 { t.Fatal("512 complete warnings were rejected") }; s.Release()
++		} else {
++			if s != nil { s.Release(); t.Fatal("513 warnings accepted") }; a9HTMLRequireError(t, err, "warning-limit")
++		}
++	}
++	parserSaturated := strings.Repeat("![图](字%20.png)\n\n", 256)
++	s, err := CaptureHTMLResources(context.Background(), parserSaturated, a9HTMLIdentity(parserSaturated), nil, nil, DefaultHTMLExportOptions(), request)
++	if s != nil { s.Release(); t.Fatal("saturated parser warnings claimed completeness") }; a9HTMLRequireError(t, err, "warning-limit")
++	partial := strings.Repeat("# x\n", 8193)
++	s, err = CaptureHTMLResources(context.Background(), partial, a9HTMLIdentity(partial), nil, nil, DefaultHTMLExportOptions(), request)
++	if s != nil || !errors.Is(err, ErrPartialDocument) { t.Fatal("partial parse was exported") }
++	for _, n := range []int{(8<<20)-1, 8<<20, (8<<20)+1} {
++		source := strings.Repeat(" ", n) // blank source avoids unrelated inline limits
++		s, err := CaptureHTMLResources(context.Background(), source, a9HTMLIdentity(source), nil, nil, DefaultHTMLExportOptions(), request)
++		if n <= 8<<20 {
++			if err != nil { t.Fatalf("source boundary%d: %v", n, err) }; s.Release()
++		} else {
++			if s != nil { s.Release(); t.Fatal("lower parser guard widened") }; a9HTMLRequireError(t, err, "source-limit")
++		}
++	}
++	if _, err := htmlResourceBudget(0, 70, 70); err != nil { t.Fatal("controlled resource byte L rejected") }
++	for _, values := range [][3]int64{{0, 71, 70}, {math.MaxInt64, 1, math.MaxInt64}, {0, -1, 70}} {
++		if _, err := htmlResourceBudget(values[0], values[1], values[2]); err == nil { t.Fatal("resource overflow/limit accepted") }
++	}
++	if _, ok := imageMul(math.MaxInt64/4+1, 8); ok { t.Fatal("AST model multiplication overflow accepted") }
++	if _, ok := imageAdd(math.MaxInt64, 1<<20); ok { t.Fatal("AST model addition overflow accepted") }
++	options := DefaultHTMLExportOptions(); options.MaxOutputBytes = math.MaxInt64
++	s, err = CaptureHTMLResources(context.Background(), "", a9HTMLIdentity(""), nil, nil, options, request)
++	if s != nil || err == nil { t.Fatal("overflow-sized caller budget reached allocation") }
++	// Exact source+AST admission boundary before Parse, tested in a controlled
++	// small parent; this cannot replace production defaults.
++	for _, delta := range []int64{-1, 0} {
++		l := NewImageLedger(); l.limit.Memory = (1<<20)+11+delta
++		r, err := l.Begin("small"); if err != nil { t.Fatal(err) }
++		s, err := CaptureHTMLResources(context.Background(), "", a9HTMLIdentity(""), nil, nil, DefaultHTMLExportOptions(), r)
++		// At the parse boundary itself, two JSON bytes are still an independent
++		// later charge. Both budgets therefore refuse without leaking a snapshot.
++		if s != nil { s.Release(); t.Fatal("warning storage was not charged") }
++		a9HTMLRequireError(t, err, "aggregate-limit")
++		if l.Used() != (ImageCharge{}) { t.Fatal("failed child leaked into parent") }; r.ReleaseStopped()
++	}
++	for _, delta := range []int64{-1, 0} {
++		l := NewImageLedger(); l.limit.Memory = (1<<20)+11+2+int64(len(exportTestPrefix+exportTestSuffix))+delta
++		r, _ := l.Begin("surviving-output")
++		s, err := CaptureHTMLResources(context.Background(), "", a9HTMLIdentity(""), nil, nil, DefaultHTMLExportOptions(), r)
++		if err != nil { t.Fatal(err) }
++		a, err := s.Export()
++		if delta < 0 {
++			if a != nil { a.Release(); t.Fatal("uncharged output accepted") }; a9HTMLRequireError(t, err, "aggregate-limit"); s.Release()
++		} else {
++			if err != nil || a == nil { t.Fatal("exact parent output limit rejected") }
++			used := l.Used(); s.Release()
++			if l.Used() != used || string(a.Bytes()) != exportTestPrefix+exportTestSuffix || r.ReleaseStopped() == nil { t.Fatal("surviving output released parent/source too early") }
++			a.Release(); a.Release()
++		}
++		if l.Used() != (ImageCharge{}) { t.Fatal("output transfer leaked") }; r.ReleaseStopped()
++	}
++	if ledger.Used() != (ImageCharge{}) { t.Fatal("budget matrix leaked") }
++}
++
++func TestA9ExportStrictRefusesResourceAndMermaidFailures(t *testing.T) {
++	ledger, request := a9Request(t)
++	s, missingErr := CaptureHTMLResources(context.Background(), a9HTMLSource, a9HTMLIdentity(a9HTMLSource), nil, nil, DefaultHTMLExportOptions(), request)
++	if s != nil { s.Release(); t.Fatal("default mode silently fell back on absent resource") }
++	a9HTMLRequireError(t, missingErr, "missing-resource")
++	const invalidSyntax = "![图](space path.png)\r\n"
++	s, missingErr = CaptureHTMLResources(context.Background(), invalidSyntax, a9HTMLIdentity(invalidSyntax), nil, nil, DefaultHTMLExportOptions(), request)
++	if s != nil { s.Release(); t.Fatal("invalid image syntax became strict literal fallback") }
++	a9HTMLRequireError(t, missingErr, "invalid-input")
++	for _, code := range []string{"missing-resource", "unsupported-feature", "invalid-input", "decode-failed", "canceled", "timeout", "stale-owner", "source-limit", "output-limit", "warning-limit", "aggregate-limit", "compressed-limit", "dimensions-limit", "pixel-limit", "metadata-limit", "decode-limit"} {
++		root := a9HTMLIdentity(a9HTMLSource); in := a9HTMLInput(t, root)
++		cause := errors.New("producer cause "+code)
++		failure := &HTMLExportError{code, "original-provider", "b1", SourceRange{0, 18}, cause}
++		in.Failure = failure
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{in}, nil, DefaultHTMLExportOptions(), request)
++		if s != nil { s.Release(); t.Fatalf("strict %s returned payload", code) }
++		a9HTMLRequireError(t, err, code)
++		var attributed *HTMLExportError
++		if !errors.As(err, &attributed) || attributed.BlockID != "b1" || attributed.Range != (SourceRange{0, 18}) || !errors.Is(err, failure) || !errors.Is(err, cause) {
++			t.Fatalf("%s lost attribution/original cause: %#v", code, err)
++		}
++		if ledger.Used() != (ImageCharge{}) { t.Fatal("strict failure retained copies") }
++	}
++	for _, fake := range []bool{false, true} {
++		root := a9HTMLIdentity(a9HTMLMermaidSource)
++		var inputs []HTMLResourceInput
++		if fake {
++			id := root; id.BlockID, id.ByteRange, id.UTF16Range = "b1", SourceRange{0, 40}, SourceRange{0, 40}
++			id.SyntaxSHA256 = sha256.Sum256([]byte(a9HTMLMermaidSource))
++			inputs = []HTMLResourceInput{{Expected: id, Result: id, MIME: "image/png", Payload: a9Payload(t, a9FixedPNG)}}
++		}
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLMermaidSource, root, inputs, nil, DefaultHTMLExportOptions(), request)
++		if s != nil { s.Release(); t.Fatal("fake Mermaid bytes activated production renderer") }
++		a9HTMLRequireError(t, err, "unsupported-feature")
++	}
++	// The old partial precedence and absence of PNG/PDF routing are unchanged.
++	partialDoc := Document{Partial: true}
++	data, _, err := ExportHTMLBytes(partialDoc, -1)
++	if data != nil || !errors.Is(err, ErrPartialDocument) { t.Fatal("legacy partial precedence changed") }
++	for _, ctx := range []context.Context{nil, func() context.Context { c, cancel := context.WithCancel(context.Background()); cancel(); return c }()} {
++		s, err := CaptureHTMLResources(ctx, "", a9HTMLIdentity(""), nil, nil, DefaultHTMLExportOptions(), request)
++		if s != nil || err == nil { t.Fatal("invalid/canceled context produced output") }
++	}
++}
++
++type a9HTMLControlledContext struct {
++	context.Context
++	failure error
++}
++
++func (c *a9HTMLControlledContext) Err() error { return c.failure }
++
++func TestA9ExportApprovedFallbackPreservesFullSourceAndVisibleWarning(t *testing.T) {
++	ledger, request := a9Request(t)
++	options := DefaultHTMLExportOptions(); options.Mode = HTMLLiteralWithWarning
++	s := a9HTMLCapture(t, a9HTMLMermaidSource, a9HTMLIdentity(a9HTMLMermaidSource), nil, nil, options, request)
++	a := a9HTMLExport(t, s, a9HTMLFallback)
++	wantWarnings := []HTMLWarning{
++		{"unsupported-syntax", "diagram/math fence is left visible and is not rendered", SourceRange{0, 11}, "b1", "not-applicable"},
++		{"unsupported-feature", "资源未渲染：unsupported-feature", SourceRange{0, 40}, "b1", "not-applicable"},
++	}
++	if s.Source() != a9HTMLMermaidSource || !reflect.DeepEqual(s.warnings, wantWarnings) || len(a.WarningJSON()) == 0 { t.Fatal("fallback lost full source or original/new warnings") }
++	a.Release(); s.Release()
++	for _, code := range []string{"missing-resource", "unsupported-feature"} {
++		root := a9HTMLIdentity(a9HTMLSource); in := a9HTMLInput(t, root)
++		in.Failure = &HTMLExportError{Code: code, Stage: "provider", BlockID: "b1", Range: SourceRange{0, 18}}
++		s := a9HTMLCapture(t, a9HTMLSource, root, []HTMLResourceInput{in}, nil, options, request)
++		a := a9HTMLExport(t, s, exportTestPrefix+"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染："+code+"</p>\n"+exportTestSuffix)
++		if s.WarningCount() != 2 || s.WarningAt(0).Code != "image-reference" || s.WarningAt(1).Code != code { t.Fatal("image fallback lost warning") }
++		a.Release(); s.Release()
++	}
++	for _, code := range []string{"canceled", "timeout", "stale-owner", "path-unsafe", "invalid-input", "decode-failed", "aggregate-limit", "output-limit", "warning-limit", "io-failed", "permission-denied", "license-denied"} {
++		root := a9HTMLIdentity(a9HTMLSource); in := a9HTMLInput(t, root)
++		in.Failure = &HTMLExportError{Code: code, Stage: "provider", BlockID: "b1", Range: SourceRange{0, 18}}
++		s, err := CaptureHTMLResources(context.Background(), a9HTMLSource, root, []HTMLResourceInput{in}, nil, options, request)
++		if s != nil { s.Release(); t.Fatalf("fallback admitted forbidden %s", code) }; a9HTMLRequireError(t, err, code)
++	}
++	// HTML/script and all quote forms remain escaped; complete original line
++	// endings are present even in a block containing other unrendered syntax.
++	const source = "<script a=\"'\">&![图](字%20.png)</script>\r\n"
++	fs := a9HTMLCapture(t, source, a9HTMLIdentity(source), nil, nil, options, request)
++	fa := a9HTMLExport(t, fs, exportTestPrefix+"<pre class=\"levnote-resource-source\">&lt;script a=&#34;&#39;&#34;&gt;&amp;![图](字%20.png)&lt;/script&gt;\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n"+exportTestSuffix)
++	fa.Release(); fs.Release()
++	const mixedSource = "![图](字%20.png)\r\n\r\n[x](https://x)\r\n"
++	mixed := a9HTMLCapture(t, mixedSource, a9HTMLIdentity(mixedSource), nil, nil, options, request)
++	ma := a9HTMLExport(t, mixed, exportTestPrefix+"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>x</p>\n"+exportTestSuffix)
++	if mixed.WarningCount() != 3 || mixed.WarningAt(0).Code != "image-reference" || mixed.WarningAt(1).Code != "missing-resource" || mixed.WarningAt(2) != (HTMLWarning{"unsafe-link", "link was not emitted because its URL is unsafe; label text remains", SourceRange{22, 36}, "b2", "not-applicable"}) {
++		t.Fatalf("original/fallback/structural warnings not all retained: %#v", mixed.warnings)
++	}
++	ma.Release(); mixed.Release()
++	// Boundary cases stay inside O32. Full literal HTML expectations detect a
++	// missing ending, a duplicated ending, blank-line capture or a swallowed
++	// next block; the parser's original half-open ranges must stay unchanged.
++	for _, tc := range []struct {
++		name, source, wantBody string
++		rangeEnd, blocks int
++	}{
++		{
++			"LF at EOF", "![图](字%20.png)\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++		{
++			"no ending at EOF", "![图](字%20.png)",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++		{
++			"CRLF adjacent block", "![图](字%20.png)\r\n# next\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<h1 id=\"next\">next</h1>\n",
++			18, 2,
++		},
++		{
++			"LF adjacent block", "![图](字%20.png)\n# next\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<h1 id=\"next\">next</h1>\n",
++			18, 2,
++		},
++		{
++			"CRLF trailing blank line", "![图](字%20.png)\r\n\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++		{
++			"CRLF blank lines before next paragraph", "![图](字%20.png)\r\n\r\n\r\n尾\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>尾</p>\n",
++			18, 2,
++		},
++		{
++			"LF blank lines before next paragraph", "![图](字%20.png)\n\n\n尾\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>尾</p>\n",
++			18, 2,
++		},
++		{
++			"CRLF whitespace blank line", "![图](字%20.png)\r\n \t\r\n尾\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>尾</p>\n",
++			18, 2,
++		},
++		{
++			"multiline CRLF paragraph", "前\r\n![图](字%20.png)\r\n尾\r\n\r\n---\r\n",
++			"<pre class=\"levnote-resource-source\">前\r\n![图](字%20.png)\r\n尾\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<hr>\n",
++			28, 2,
++		},
++		{
++			"heading already includes CRLF", "# ![图](字%20.png)\r\n\r\n---\r\n",
++			"<pre class=\"levnote-resource-source\"># ![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<hr>\n",
++			22, 2,
++		},
++		{
++			"CR at EOF", "![图](字%20.png)\r",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++	} {
++		boundary := a9HTMLCapture(t, tc.source, a9HTMLIdentity(tc.source), nil, nil, options, request)
++		if boundary.Source() != tc.source || len(boundary.doc.Blocks) != tc.blocks || boundary.doc.Blocks[0].Range != (SourceRange{0, tc.rangeEnd}) {
++			t.Fatalf("%s: source or parser ranges changed: %#v", tc.name, boundary.doc.Blocks)
++		}
++		artifact := a9HTMLExport(t, boundary, exportTestPrefix+tc.wantBody+exportTestSuffix)
++		if boundary.WarningCount() != 2 || boundary.WarningAt(0).Code != "image-reference" || boundary.WarningAt(1).Code != "missing-resource" {
++			t.Fatalf("%s: fallback lost warnings: %#v", tc.name, boundary.warnings)
++		}
++		artifact.Release(); boundary.Release()
++	}
++	// A cancellation after successful capture still revokes Count/Export.
++	ctx, cancel := context.WithCancel(context.Background())
++	root := a9HTMLIdentity(a9HTMLSource)
++	captured, err := CaptureHTMLResources(ctx, a9HTMLSource, root, []HTMLResourceInput{a9HTMLInput(t, root)}, nil, options, request)
++	if err != nil { t.Fatal(err) }
++	beforeCancel := ledger.Used()
++	cancel()
++	ca, err := captured.Export()
++	if ca != nil { ca.Release(); t.Fatal("post-capture cancellation fell back") }
++	a9HTMLRequireError(t, err, "canceled")
++	if !errors.Is(err, context.Canceled) || ledger.Used() != beforeCancel { t.Fatal("logical cancel lost cause or freed snapshot storage") }
++	captured.Release()
++	deadline := &a9HTMLControlledContext{Context: context.Background()}
++	root = a9HTMLIdentity(a9HTMLSource)
++	captured, err = CaptureHTMLResources(deadline, a9HTMLSource, root, []HTMLResourceInput{a9HTMLInput(t, root)}, nil, options, request)
++	if err != nil { t.Fatal(err) }
++	beforeCancel = ledger.Used()
++	deadline.failure = context.DeadlineExceeded // controlled logical deadline
++	ca, err = captured.Export()
++	if ca != nil { ca.Release(); t.Fatal("post-capture timeout fell back") }
++	a9HTMLRequireError(t, err, "timeout")
++	if !errors.Is(err, context.DeadlineExceeded) || ledger.Used() != beforeCancel { t.Fatal("timeout lost cause or released surviving storage") }
++	captured.Release()
++	partial := strings.Repeat("# x\n", 8193)
++	s, err = CaptureHTMLResources(context.Background(), partial, a9HTMLIdentity(partial), nil, nil, options, request)
++	if s != nil || !errors.Is(err, ErrPartialDocument) { t.Fatal("compatibility exported partial parse") }
++	const invalidSyntax = "![图](space path.png)\r\n"
++	s, err = CaptureHTMLResources(context.Background(), invalidSyntax, a9HTMLIdentity(invalidSyntax), nil, nil, options, request)
++	if s != nil { s.Release(); t.Fatal("compatibility exported invalid image syntax") }
++	a9HTMLRequireError(t, err, "invalid-input")
++	if ledger.Used() != (ImageCharge{}) { t.Fatal("fallback failures leaked") }
++}
++
++func TestA9MermaidContractCancellationRejectsLateArtifact(t *testing.T) {
++	// Controlled lifetime contract only: no Mermaid parsing/layout/renderer,
++	// F1-F7 behavior, PNG routing, Windows or actual worker is exercised here.
++	for _, terminal := range []string{"canceled", "timeout", "stale-owner"} {
++		ledger, request := a9Request(t)
++		id := a9HTMLIdentity(a9HTMLMermaidSource)
++		id.BlockID, id.ByteRange = "b1", SourceRange{0, 40}
++		work, err := BeginHTMLResourceWork(id, request, 6)
++		if err != nil { t.Fatal(err) }
++		late, err := work.NewResult(id, "fake renderer output")
++		if err != nil { t.Fatal(err) }
++		second, err := work.NewResult(id, "second owned artifact")
++		if err != nil { t.Fatal(err) }
++		used := ledger.Used()
++		if used.Memory <= 6 || work.holders != 2 { t.Fatal("running/result copies not charged") }
++		var cause error = context.Canceled
++		if terminal == "timeout" { cause = context.DeadlineExceeded }
++		if terminal == "stale-owner" { id.Owner.Retire() } else { work.Revoke(terminal, cause) }
++		if ledger.Used() != used { t.Fatal("logical retirement prematurely released real work") }
++		err = work.Deliver(late)
++		a9HTMLRequireError(t, err, terminal)
++		if terminal != "stale-owner" && !errors.Is(err, cause) { t.Fatal("first cancellation cause lost") }
++		work.Revoke("timeout", context.DeadlineExceeded)
++		if err != work.terminal { t.Fatal("later terminal replaced first cause") }
++		afterFirst := ledger.Used()
++		if !late.released || late.payload != "" || work.holders != 1 || afterFirst.Memory <= 6 || afterFirst.Memory >= used.Memory { t.Fatal("late result not individually released") }
++		// A successor has its own owner and reservation. Repeated A callbacks
++		// must neither release B nor change its terminal state or live identity.
++		nextID := a9HTMLIdentity("successor")
++		next, err := BeginHTMLResourceWork(nextID, request, 5)
++		if err != nil { t.Fatal(err) }
++		beforeDuplicate := ledger.Used()
++		if work.Deliver(late) != work.terminal || late.Release() != nil || ledger.Used() != beforeDuplicate || next.terminal != nil || !next.identity.live() { t.Fatal("duplicate A delivery affected B") }
++		if err := work.Stopped(); err != nil { t.Fatal(err) }
++		if ledger.Used() != beforeDuplicate || work.holder.released { t.Fatal("worker stop released surviving result") }
++		if err := work.Deliver(second); err != work.terminal { t.Fatal("late second result lost first terminal") }
++		if !work.holder.released || ledger.Used().Memory != 16 || next.holder.released { t.Fatalf("A final release lost B/model: used=%#v", ledger.Used()) }
++		afterA := ledger.Used()
++		work.Deliver(second); work.Stopped(); work.Revoke("canceled", context.Canceled)
++		if ledger.Used() != afterA || next.terminal != nil { t.Fatal("duplicate completion released successor") }
++		if err := next.Stopped(); err != nil || ledger.Used() != (ImageCharge{}) { t.Fatal("successor release did not balance") }
++	}
++	// Releasing a result before actual stop leaves the running model charged.
++	ledger, request := a9Request(t)
++	id := a9HTMLIdentity(a9HTMLMermaidSource)
++	work, err := BeginHTMLResourceWork(id, request, 6); if err != nil { t.Fatal(err) }
++	result, err := work.NewResult(id, "fake success"); if err != nil { t.Fatal(err) }
++	a9HTMLRequireError(t, work.Deliver(result), "unsupported-feature")
++	if ledger.Used().Memory != 17 || work.holder.released { t.Fatal("fake success released running charge or became output") }
++	work.Stopped()
++	if ledger.Used() != (ImageCharge{}) { t.Fatal("actual stop did not release once") }
++	// A tight shared parent demonstrates that cancellation cannot manufacture
++	// room for B. The controlled cap includes identity and every retained copy.
++	small := NewImageLedger(); small.limit.Memory = 32
++	r, err := small.Begin("controlled-mermaid"); if err != nil { t.Fatal(err) }
++	aID := a9HTMLIdentity("A")
++	aWork, err := BeginHTMLResourceWork(aID, r, 6); if err != nil { t.Fatal(err) }
++	late, err := aWork.NewResult(aID, "f"); if err != nil { t.Fatal(err) }
++	if small.Used().Memory != 29 { t.Fatal("controlled A charges differ from independent 17+12") }
++	aWork.Revoke("canceled", context.Canceled)
++	bID := a9HTMLIdentity("B")
++	bWork, err := BeginHTMLResourceWork(bID, r, 5)
++	if bWork != nil { bWork.Stopped(); t.Fatal("cancel freed space for B while A still ran") }
++	a9HTMLRequireError(t, err, "aggregate-limit")
++	if small.Used().Memory != 29 { t.Fatal("failed B altered A's balance") }
++	aWork.Deliver(late)
++	if small.Used().Memory != 17 { t.Fatal("result release also released running model") }
++	bWork, err = BeginHTMLResourceWork(bID, r, 5)
++	if bWork != nil { bWork.Stopped(); t.Fatal("surviving A running model was uncharged") }
++	a9HTMLRequireError(t, err, "aggregate-limit")
++	aWork.Stopped()
++	bWork, err = BeginHTMLResourceWork(bID, r, 5)
++	if err != nil || small.Used().Memory != 16 { t.Fatal("B not admitted after actual A stop") }
++	aWork.Deliver(late); late.Release(); aWork.Stopped()
++	if small.Used().Memory != 16 || bWork.terminal != nil { t.Fatal("duplicate A released B") }
++	bWork.Stopped()
++	if small.Used() != (ImageCharge{}) { t.Fatal("controlled ledger did not balance") }
++	if err := r.ReleaseStopped(); err != nil { t.Fatal(err) }
++}

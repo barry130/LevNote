@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-29T06:14:11.253519+00:00",
+  "target": {
+    "path": "native/core/i18n/inventory_test.go",
+    "bytes": 17316,
+    "sha256": "3f35ac47a65e78af6dc16b02b3fccee0559dd8f8b75b6cf916423c20c08c9062"
+  },
+  "regular": true,
+  "nlink": 1,
+  "encoding": "UTF-8",
+  "bom": false,
+  "eol": "LF",
+  "final_lf": true,
+  "protected_inputs_unchanged": 12,
+  "protected_i18n_members_unchanged": 7,
+  "s379_old_evidence_members_reverified": 22,
+  "identity_delta": 0,
+  "external_report_status": "NOT_WRITTEN_OUTSIDE_ALLOWED_ROOT"
+}

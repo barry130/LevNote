@@ -1,0 +1,52 @@
+{
+  "task": "S458b",
+  "verified_utc": "2026-11-30T15:40:19.030944+00:00",
+  "report": {
+    "path": "tasks/s458b-result.md",
+    "bytes": 11374,
+    "sha256": "6d8ffcf9f027ee75b4a69c7f38f3ddf5be57951a5a4ad070811ba5902ac8de82"
+  },
+  "evidence_files": {
+    "markdown_image_reference_app_test.go.before": {
+      "bytes": 108033,
+      "sha256": "b2f3094cf9a432369135f7f0937225a4ea76e238a78af1de855700c05dd92b56"
+    },
+    "markdown_image_reference_app_test.go.after": {
+      "bytes": 108817,
+      "sha256": "9a38cbff3fe258bf71d942b408937cff880bda8568df5364a78f46d68f173002"
+    },
+    "markdown_image_reference_app_test.go.diff": {
+      "bytes": 1891,
+      "sha256": "705cefc8c4074e7a7471205097e64ec2d3222885d9180d63446d2adc8c67e058"
+    },
+    "open_documents.go.before": {
+      "bytes": 15112,
+      "sha256": "d207cb5ab11470aeb97224388837172873ab577a4806af0baf2fcab47ae4622d"
+    },
+    "open_documents.go.after": {
+      "bytes": 15372,
+      "sha256": "7227dbf69d213a2a5eb0a115d7a0447f20eb4614c66c8858bdb412559c691adf"
+    },
+    "open_documents.go.diff": {
+      "bytes": 547,
+      "sha256": "92016aa8a6eb52c6500eab20e34644016d9145b85852cee0f2e98790d09b6cb7"
+    },
+    "freeze06-to-current.diff": {
+      "bytes": 2438,
+      "sha256": "f73e5f70bbf8e1ed07fd5f449c54ef6c79dd48c8eac6ea2ca2f3472aae3e27cb"
+    },
+    "product-inputs-readback.json": {
+      "bytes": 91426,
+      "sha256": "45a4aca036d7b6940c766f34bccdd105a7f33c3cb167ad383ab83d4d9394585c"
+    },
+    "audit.json": {
+      "bytes": 7418,
+      "sha256": "1a2f9222b52dab36e34b8443305ef0c2dd90e7b9d06ab5253e5c1d94923e9374"
+    }
+  },
+  "created_files_read_back": true,
+  "all_original_s458_evidence_unchanged": true,
+  "all_568_product_inputs_unchanged_during_s458b": true,
+  "source_writes": 0,
+  "go_invocations": 0
+}

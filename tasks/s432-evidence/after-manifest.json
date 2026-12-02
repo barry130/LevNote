@@ -1,0 +1,110 @@
+[
+  {
+    "path": "native/app/assets.go",
+    "bytes": 56152,
+    "sha256": "dda619351ab73c832e38db978004d3e319677a7a98b89fde6a9bcfc0a8a0648c",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/app/reference.go",
+    "bytes": 11656,
+    "sha256": "369c3cbf8fbeeb66b260ab07e83705908f367e853fd3310622e20662a345c519",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/app/markdown_image_reference_app_test.go",
+    "bytes": 108070,
+    "sha256": "6eaf29eff095b3dd643a90f515c0ecaad8bb12e1c8fae031781909d8c0c52830",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": true
+  },
+  {
+    "path": "native/modules/markdownview/source_mutation_readiness.go",
+    "bytes": 596,
+    "sha256": "e58126e75211e9f78dbaff14c25cd6ae26009a8641fd825125014e164d61e586",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/modules/markdownview/image_reference_controlled.go",
+    "bytes": 444,
+    "sha256": "42fa855cc7a7737d38ed01d73f41aaa58c366fca16fa55065fff7ad7ff3fbaa5",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/ui/editor/contract.go",
+    "bytes": 13981,
+    "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/formats/markdown/image.go",
+    "bytes": 31147,
+    "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/formats/markdown/image_test.go",
+    "bytes": 34735,
+    "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/modules/markdownview/image_reference.go",
+    "bytes": 6112,
+    "sha256": "9f44f9169865a3ee8ca949d166444d7ea27c09120ad53229407fef5b1d585a33",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/modules/markdownview/image_reference_test.go",
+    "bytes": 42132,
+    "sha256": "5ff2cdcde65af95c8efdfa0da01a7846ef1f8f446bc739cae4279aff239a0f8b",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/formats/markdown/export.go",
+    "bytes": 42788,
+    "sha256": "4be0bce2147c525685e0bfc11a347e7347eda07238a7cd999d8f5244c946ba94",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  },
+  {
+    "path": "native/formats/markdown/export_bytes_test.go",
+    "bytes": 46008,
+    "sha256": "479a38345ada26236f917b0c24daae48b9dd6f5899aa294ebfd1c002ea4506b5",
+    "regular": true,
+    "symlink": false,
+    "nlink": 1,
+    "changed": false
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-29T07:08:02.868219+00:00",
+  "frozen_files": 1521,
+  "directories_checked": 136,
+  "drift": [],
+  "membership_drift": [],
+  "original_files_compared": 8524,
+  "changed": [
+    "native/app/source_language_rename_tab_a15_test.go"
+  ],
+  "stopped_source_equal": true,
+  "report_readback_and_links_ok": true,
+  "whitelists_and_NOT_RUN_equal": true,
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "goals_written": false,
+  "scope": "S399 static self-verification only; X134 preflight/result reviews and Root acceptance pending"
+}

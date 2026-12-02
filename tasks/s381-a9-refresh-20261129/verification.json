@@ -1,0 +1,1939 @@
+{
+  "schema": "s381-preparation-verification-history-v1",
+  "status": "STATIC_MATERIAL_CHECK_PASS",
+  "go_executed": false,
+  "product_source_writes": 0,
+  "old_material_writes": 0,
+  "draft_check": {
+    "schema": "s381-readonly-verification-v1",
+    "checked_at": "2026-11-29T06:17:39.653386+00:00",
+    "status": "NEEDS_REVIEW",
+    "checks_pass": 169,
+    "checks_fail": 1,
+    "go_executed": false,
+    "product_tests_run": 0,
+    "implementation_authorized": false,
+    "manifest_checked": false,
+    "product_drifts": [],
+    "checks": [
+      {
+        "check": "batch_file_distribution",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "batch_identity_distribution",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "10_unique_paths",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "scope_exact_s328_order_and_operations",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "7_modify_3_create_only",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "33_unique_full_keys",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "33_original_oracles_preserved",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "oracle_numbers_exact_and_sequential",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "zero_new_subtests",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "all_unregistered_not_run",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "identity_source_file_in_own_batch",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "no_h9_h10_inclusion",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/ui/editor/contract.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 5877,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 31105,
+          "sha256": "643fe9e379a99cc1e064acee1f6e7e7101d5f1bfed8d033270c30b803e1d0da6"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/ui/editor/contract.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/image.go",
+        "pass": true,
+        "detail": {
+          "exists": false,
+          "type": "absent",
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      {
+        "check": "lstat_absent:native/formats/markdown/image.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/image_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 11686,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 37347,
+          "sha256": "ce11258b0a1e71bb2b7ea15ebdea26d298558ed63a9ff43bd492578e8b6a90f5"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/formats/markdown/image_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/modules/markdownview/image_reference.go",
+        "pass": true,
+        "detail": {
+          "exists": false,
+          "type": "absent",
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      {
+        "check": "lstat_absent:native/modules/markdownview/image_reference.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/modules/markdownview/image_reference_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 16963,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 31244,
+          "sha256": "9ef851fa5a414e0f0f26512822cc4e63ad62f128c9cc9e271a1c6c44e57000bc"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/modules/markdownview/image_reference_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/app/assets.go",
+        "pass": true,
+        "detail": {
+          "exists": false,
+          "type": "absent",
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      {
+        "check": "lstat_absent:native/app/assets.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/app/reference.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 11307,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 29985,
+          "sha256": "4ff2a6907089623fd3efb65cb11fee780d74e87fdf2567222a7a0ca06572f8f5"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/app/reference.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/app/markdown_image_reference_app_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 7929,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 29971,
+          "sha256": "a5cba2e870aebbdfd3cd4f9f0c41e1d60962278bcc542de8c6973c944abbb0ac"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/app/markdown_image_reference_app_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/export.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 14618,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 37366,
+          "sha256": "a22641f39d99de7daaf67e3b9ba4a20fe145172d56ba400a9f47b0f77b4622eb"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/formats/markdown/export.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/export_bytes_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 10059,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 37349,
+          "sha256": "f39f5dd0a3b6053b9ed048f532b273814e7988e764aa3c47e79bcbcb36d2cfa5"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/formats/markdown/export_bytes_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "all_targets_freshly_equal_old_content_or_absence",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "only_direct_readonly_change_editor",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "readonly_dependency_count",
+        "pass": true,
+        "detail": 26
+      },
+      {
+        "check": "563_live_548_old",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "27_delta_12_changed_15_new_0_deleted",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:HANDOFF.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:AGENTS.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:native/AGENTS.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r35-20261129.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r2-20261126.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r36-20261129.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r37-20261129.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/IMPLEMENTATION-PLAN.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/INPUTS-AND-DOMAINS.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/IDENTITY-REGISTRATION.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/SHARED-HOST-HANDOFF.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/ACCEPTANCE-AND-REVIEW.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/RESUME.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/PREPARATION-SUPPLEMENT.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/policy.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/scope.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/oracle.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/shared-alignment.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/execution-plan.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/source-before.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/dependencies.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/A12-ALIGNMENT.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/fixtures/pixel-rgba.png",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-03/README.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-03/shared-host-alignment.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-03/contract-alignment.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/a9-prep-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/a9-prep-review-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/a10a11-rereview-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s314b-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s328-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/x127-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/x128-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/r15-draft-review-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s381-brief.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s382-brief.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s383-brief.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s368-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s369-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s370-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s375-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s376-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s377-result-supplement-01.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s378-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s368-evidence/source-after.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-evidence/before.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-evidence/after.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-evidence/source.diff",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s378-evidence/frozen-inputs02.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s378-evidence/final-verification.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "fixture:fixtures/pixel-rgba.png",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 70,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 899487,
+          "sha256": "c678d78510d9b438584f4cb6463e34f97b675f688cdd02b6d7f7624a0e9268b7"
+        }
+      },
+      {
+        "check": "fixture:fixtures/baseline-uniform.jpg",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 632,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 899488,
+          "sha256": "6d758a62b2d658827deedd7281f35abcc7743fbbdfcea1c4d6c7226a4526398e"
+        }
+      },
+      {
+        "check": "s378_exact_after:parse.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "s378_exact_after:complex_shapes_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "s378_exact_after:drawio_shapes_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_forbidden_9_unique",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_distribution_3_app_6_scene",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a9_no_static_declaration_collision",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O01",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O02",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O03",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O04",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O05",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O06",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O07",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O08",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O09",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O10",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O11",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O12",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O13",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O14",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O15",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O16",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O17",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O18",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O19",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O20",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O21",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O22",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O23",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O24",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O25",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O26",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O27",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O28",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O29",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O30",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O31",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O32",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O33",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "commands_exclude_named_a8_list",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:-vet=off",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:-p=1",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:-parallel=1",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:./app/ ./cmd/... ./core/... ./formats/... ./modules/... ./ui/...",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:/tmp/levnote-native-go.slot.lock",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:test→review→vet→review→build",
+        "pass": false,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:UNASSIGNED",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "first_paragraph_status_differences_missing",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:S382",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:S241",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:X85",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:X86",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:HOLD",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:宿主",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/batches.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/live-pins.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/inputs.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/shared-host.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/execution-and-review.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/conflicts.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/verify.py",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "six_root_membership_unchanged_since_observation",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "product_content_matches_observation",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:.localtools/native-go.sh",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:.localtools/env.sh",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/go.mod",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/go.sum",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/vendor/modules.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/dependency-patches/mygo-v0.8.3-patch-files.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/dependency-patches/mygo-v0.8.3-native-input-files.json",
+        "pass": true,
+        "detail": null
+      }
+    ]
+  },
+  "preseal_check": {
+    "schema": "s381-readonly-verification-v1",
+    "checked_at": "2026-11-29T06:18:48.926247+00:00",
+    "status": "STATIC_MATERIAL_CHECK_PASS",
+    "checks_pass": 170,
+    "checks_fail": 0,
+    "go_executed": false,
+    "product_tests_run": 0,
+    "implementation_authorized": false,
+    "manifest_checked": false,
+    "product_drifts": [],
+    "checks": [
+      {
+        "check": "batch_file_distribution",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "batch_identity_distribution",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "10_unique_paths",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "scope_exact_s328_order_and_operations",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "7_modify_3_create_only",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "33_unique_full_keys",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "33_original_oracles_preserved",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "oracle_numbers_exact_and_sequential",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "zero_new_subtests",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "all_unregistered_not_run",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "identity_source_file_in_own_batch",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "no_h9_h10_inclusion",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/ui/editor/contract.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 5877,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 31105,
+          "sha256": "643fe9e379a99cc1e064acee1f6e7e7101d5f1bfed8d033270c30b803e1d0da6"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/ui/editor/contract.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/image.go",
+        "pass": true,
+        "detail": {
+          "exists": false,
+          "type": "absent",
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      {
+        "check": "lstat_absent:native/formats/markdown/image.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/image_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 11686,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 37347,
+          "sha256": "ce11258b0a1e71bb2b7ea15ebdea26d298558ed63a9ff43bd492578e8b6a90f5"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/formats/markdown/image_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/modules/markdownview/image_reference.go",
+        "pass": true,
+        "detail": {
+          "exists": false,
+          "type": "absent",
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      {
+        "check": "lstat_absent:native/modules/markdownview/image_reference.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/modules/markdownview/image_reference_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 16963,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 31244,
+          "sha256": "9ef851fa5a414e0f0f26512822cc4e63ad62f128c9cc9e271a1c6c44e57000bc"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/modules/markdownview/image_reference_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/app/assets.go",
+        "pass": true,
+        "detail": {
+          "exists": false,
+          "type": "absent",
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      {
+        "check": "lstat_absent:native/app/assets.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/app/reference.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 11307,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 29985,
+          "sha256": "4ff2a6907089623fd3efb65cb11fee780d74e87fdf2567222a7a0ca06572f8f5"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/app/reference.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/app/markdown_image_reference_app_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 7929,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 29971,
+          "sha256": "a5cba2e870aebbdfd3cd4f9f0c41e1d60962278bcc542de8c6973c944abbb0ac"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/app/markdown_image_reference_app_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/export.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 14618,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 37366,
+          "sha256": "a22641f39d99de7daaf67e3b9ba4a20fe145172d56ba400a9f47b0f77b4622eb"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/formats/markdown/export.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "current_target:native/formats/markdown/export_bytes_test.go",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 10059,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 37349,
+          "sha256": "f39f5dd0a3b6053b9ed048f532b273814e7988e764aa3c47e79bcbcb36d2cfa5"
+        }
+      },
+      {
+        "check": "regular_nonhardlinked:native/formats/markdown/export_bytes_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "all_targets_freshly_equal_old_content_or_absence",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "only_direct_readonly_change_editor",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "readonly_dependency_count",
+        "pass": true,
+        "detail": 26
+      },
+      {
+        "check": "563_live_548_old",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "27_delta_12_changed_15_new_0_deleted",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:HANDOFF.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:AGENTS.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:native/AGENTS.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r35-20261129.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r2-20261126.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r36-20261129.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/root-ruling-r37-20261129.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/IMPLEMENTATION-PLAN.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/INPUTS-AND-DOMAINS.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/IDENTITY-REGISTRATION.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/SHARED-HOST-HANDOFF.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a10a11-firstbatch-20261128/ACCEPTANCE-AND-REVIEW.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/RESUME.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/PREPARATION-SUPPLEMENT.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/policy.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/scope.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/oracle.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/shared-alignment.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/execution-plan.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/source-before.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/dependencies.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/A12-ALIGNMENT.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a9-s1-execprep-r1-20261126-01/fixtures/pixel-rgba.png",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-03/README.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-03/shared-host-alignment.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:.localtools/bodhi-continuation/a7-candidate/agenda-prep-20261126/a10a11-r1-ready-03/contract-alignment.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/a9-prep-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/a9-prep-review-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/a10a11-rereview-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s314b-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s328-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/x127-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/x128-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/r15-draft-review-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s381-brief.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s382-brief.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:/home/hatch/workspace/goals/levnote/hidden_files/tasks/s383-brief.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s368-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s369-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s370-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s375-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s376-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s377-result-supplement-01.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s378-result.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s368-evidence/source-after.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-evidence/before.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-evidence/after.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s374-evidence/source.diff",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s378-evidence/frozen-inputs02.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "source_material_unchanged:tasks/s378-evidence/final-verification.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "fixture:fixtures/pixel-rgba.png",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 70,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 899487,
+          "sha256": "c678d78510d9b438584f4cb6463e34f97b675f688cdd02b6d7f7624a0e9268b7"
+        }
+      },
+      {
+        "check": "fixture:fixtures/baseline-uniform.jpg",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "type": "regular",
+          "bytes": 632,
+          "nlink": 1,
+          "dev": 94,
+          "ino": 899488,
+          "sha256": "6d758a62b2d658827deedd7281f35abcc7743fbbdfcea1c4d6c7226a4526398e"
+        }
+      },
+      {
+        "check": "s378_exact_after:parse.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "s378_exact_after:complex_shapes_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "s378_exact_after:drawio_shapes_test.go",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_forbidden_9_unique",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_distribution_3_app_6_scene",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/app::TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/app::TestHostFindFocusRequestDoesNotCrossCurrentOwner",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/app::TestHostFindFocusAdmissionOrderAndOwnedErrors",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusReadyLoadedLabel",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusLoadingFailureAndMissingProvider",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusRefreshReleaseAndLateCompletion",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusBufferIdentityAndVersion",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusTruncationAndReadableDetail",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a8_still_declared_once:levnote.local/native/modules/graphview::TestSceneHostFindFocusRepeatedObservationPreservesState",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "a9_no_static_declaration_collision",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O01",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O02",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O03",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O04",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O05",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O06",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O07",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O08",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O09",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O10",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O11",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O12",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O13",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O14",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O15",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O16",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O17",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O18",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O19",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O20",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O21",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O22",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O23",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O24",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O25",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O26",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O27",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O28",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O29",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O30",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O31",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O32",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "command_named:O33",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "commands_exclude_named_a8_list",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:-vet=off",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:-p=1",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:-parallel=1",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:./app/ ./cmd/... ./core/... ./formats/... ./modules/... ./ui/...",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:/tmp/levnote-native-go.slot.lock",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:test→review→vet→review→build",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "execution_discipline:UNASSIGNED",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "first_paragraph_status_differences_missing",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:S382",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:S241",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:X85",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:X86",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:HOLD",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "report_boundary:宿主",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/batches.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/live-pins.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/inputs.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/shared-host.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/execution-and-review.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/conflicts.md",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "local_link:/home/hatch/workspace/projects/LevNote/tasks/s381-a9-refresh-20261129/verify.py",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "six_root_membership_unchanged_since_observation",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "product_content_matches_observation",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:.localtools/native-go.sh",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:.localtools/env.sh",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/go.mod",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/go.sum",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/vendor/modules.txt",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/dependency-patches/mygo-v0.8.3-patch-files.json",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "check": "tool_pair_or_manifest_unchanged:native/dependency-patches/mygo-v0.8.3-native-input-files.json",
+        "pass": true,
+        "detail": null
+      }
+    ]
+  },
+  "draft_correction": "Append the exact continuous stage-order literal to this task new unsealed execution draft; no original/source input edited.",
+  "late_read_source_pins": [
+    {
+      "path": "tasks/s382-result.md",
+      "bytes": 9067,
+      "sha256": "11951fa92c250f35a3f69dbcc6680325bef109b87d32a4d79b17adbf8f44746f"
+    },
+    {
+      "path": "tasks/s382-result-supplement-01.md",
+      "bytes": 1656,
+      "sha256": "0b2ce516a7589285b8e76aaa02d6dfc27ba4b5aa3db4ba3c94dad1a3096766b2"
+    },
+    {
+      "path": "tasks/s383-result.md",
+      "bytes": 13852,
+      "sha256": "08b3dcc5c3d4fb0823ba0224d9416dcd0929408642b80dc05496f5bad6db5a7a"
+    },
+    {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s368b-result-full.md",
+      "bytes": 15744,
+      "sha256": "7db7e9f81393426af2b9afdd4dd866c04f5431d4a3bd79126aec16cd51c7a6fc"
+    },
+    {
+      "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x131-result.md",
+      "bytes": 5212,
+      "sha256": "4c2e498c628b8ca25537a46cf876d7797039588996a9b5907cb9e0dbd2292905"
+    }
+  ],
+  "external_goals_delivery": "NOT_WRITTEN_OUTSIDE_ALLOWED_ROOT",
+  "manifest_note": "Manifest is sealed after this verification file and independently checked read-only."
+}

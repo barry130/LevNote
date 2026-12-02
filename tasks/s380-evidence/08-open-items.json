@@ -1,0 +1,126 @@
+{
+  "schema": "LEVNOTE_S380_OBJECT_QUALIFICATION_V1",
+  "observed_utc": "2026-11-29T06:04:22.942354+00:00",
+  "selected_chain_id": "LEVNOTE-CHECKPOINT-GIT-S380-01",
+  "overall": "NOT_DETERMINED / GIT_HOLD / QUALIFICATION_OPEN",
+  "meaning": "成立 only applies to stated observed facts; no object is self-qualified for formal use.",
+  "objects": [
+    {
+      "id": "O1",
+      "object": "environment git / hatch-git",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "入口链接和9768B包装器字节登记成立",
+        "02保留完整包装器源文本、各父权限和ACL元数据",
+        "09规范路径包归属无hatch-git发行包owner"
+      ],
+      "remaining": [
+        "经认证的包装器交付来源、版本、许可/使用授权",
+        "可审查的源码到当前字节与维护者证明；不得用Git GPL自动覆盖包装器"
+      ]
+    },
+    {
+      "id": "O2",
+      "object": "two git.real paths",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "两路径4066232B及eb54b535完整SHA256与R2旧pin匹配成立",
+        "03本机diversion与Git包md5三项比较匹配",
+        "09两个real路径直接dpkg owner未找到，不伪装为包直接拥有"
+      ],
+      "remaining": [
+        "受认证离线Release/Packages/deb或等效来源到安装字节的完整绑定",
+        "dpkg自述1:2.43.0-1ubuntu7.4及本地版权/GPL文本不是认证发行接受"
+      ]
+    },
+    {
+      "id": "O3",
+      "object": "bash/sh/helper/transport/runtime",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "02登记23个链/辅助路径、36历史静态runtime候选且当前字节均匹配",
+        "09规范路径映射37个实际包名及各版本、版权全文pin",
+        "credential-store重入包装器，HTTPS候选git-remote-http已pin"
+      ],
+      "remaining": [
+        "实际exec/loader/子进程和完整运行依赖闭包",
+        "动态NSS/TLS/代理/CA/locale/late-load路径、完整权限链、获认证来源和适用许可闭合",
+        "当前36个候选不是所选命令全部实际加载集"
+      ]
+    },
+    {
+      "id": "O4",
+      "object": "credential helper and PAT storage",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "helper路径/静态配置登记成立",
+        "PAT文件regular、0600、uid0/gid65534且非symlink的lstat观察成立；没有读取或hash内容",
+        "历史Git credential-store明文文件合同有来源；文件内真实格式未检查"
+      ],
+      "remaining": [
+        "只用不含令牌值的获权保管/发行者证明确认凭据归属、目标和必要权限",
+        "helper实际get/store/erase行为与获签命令闭包；本包不得索取或记录秘密"
+      ]
+    },
+    {
+      "id": "O5",
+      "object": "effective config / env / attributes",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "12项默认、13项选定单helper及14项未选变体完整保留scope/origin/顺序",
+        "当前include/filter/core.autocrlf/core.eol等显式配置无命中；.gitattributes原件已pin",
+        "相关环境仅键名，04/09没有持久更改配置"
+      ],
+      "remaining": [
+        "实际使用前重新冻结argv、cwd、环境键及不泄密的敏感引用、全部生效配置与属性",
+        "逐片冻结索引/源字节，禁止将当前静态观察当未来配置不变或无默认行为",
+        "最终绝对路径祖先/依赖/证书权限及完整有效属性选择仍待审"
+      ]
+    },
+    {
+      "id": "O6",
+      "object": "argv and three consumers",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "05范围登记恰C1/C2/C3，均HOLD",
+        "T2/T3目标和单helper惯例有历史行号；T1 message/完整历史argv未知",
+        "全部模板未执行，未把config query当真实commit/push轨迹"
+      ],
+      "remaining": [
+        "逐片明确成员和commit说明/精确命令、当前基点及快进前提",
+        "离线独审按所选对象/平台/配置/三个消费者接受并Root另签",
+        "其它消费者不得自动继承资格"
+      ]
+    },
+    {
+      "id": "O7",
+      "object": "independent qualification and Root acceptance",
+      "qualification": "NOT_DETERMINED",
+      "established_facts": [
+        "X123 PASS只接收S372整理与失败保全",
+        "R37明确commit/push继续GIT_HOLD；本包不代签"
+      ],
+      "remaining": [
+        "本包独立离线审阅结论",
+        "Root对确切调用链的另签，未齐继续HOLD"
+      ]
+    }
+  ],
+  "separate_ledgers": [
+    "R2-22 final independent identity/structure oracle and 533=8+525 disposition",
+    "capture required+allowed full sets, full bounded decode, budgets, independent semantic oracle and filesystem negatives",
+    "A7/A17/L5 and Windows B1-B8/W1-W3/D1",
+    "A13 X121 and A16 X122 remain X_REVIEW_PASS / GIT_HOLD; no commit or push"
+  ],
+  "not_accepted": [
+    "No historic failure rewritten",
+    "No R2 INPUTS edits or alternate git.real entry authorization",
+    "No all-machine or all-A14 closure claim",
+    "No new remote readback or credential validation"
+  ],
+  "delivery_path_limitation": {
+    "requested": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/s380-result.md",
+    "actual": "/home/hatch/workspace/projects/LevNote/tasks/s380-result.md",
+    "reason": "Requested goals directory outside allowed writable roots; no privilege escalation available, no attempted bypass. Authorized collector must ingest report and evidence as unchanged bytes."
+  }
+}

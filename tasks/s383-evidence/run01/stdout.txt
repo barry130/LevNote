@@ -1,0 +1,172 @@
+=== RUN   TestA15S1CatalogExactResources
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.diagnostics
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.diagnostics
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.symbols
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.symbols
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.definition
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.definition
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.references
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.references
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.info
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.info
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.completion
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.completion
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.operation.rename
+=== RUN   TestA15S1CatalogExactResources/en__source.operation.rename
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.title
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.title
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.scope
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.scope
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.empty
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.empty
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.shown
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.shown
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.confirm
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.confirm
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.cancel
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.cancel
+=== RUN   TestA15S1CatalogExactResources/zh-CN__source.completion.row_label
+=== RUN   TestA15S1CatalogExactResources/en__source.completion.row_label
+--- PASS: TestA15S1CatalogExactResources (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.diagnostics (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.diagnostics (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.symbols (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.symbols (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.definition (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.definition (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.references (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.references (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.info (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.info (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.completion (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.completion (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.operation.rename (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.operation.rename (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.title (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.title (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.scope (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.scope (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.empty (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.empty (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.shown (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.shown (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.confirm (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.confirm (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.cancel (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.cancel (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/zh-CN__source.completion.row_label (0.00s)
+    --- PASS: TestA15S1CatalogExactResources/en__source.completion.row_label (0.00s)
+=== RUN   TestA15S1FallbackDisclosure
+=== RUN   TestA15S1FallbackDisclosure/missing-selected
+=== RUN   TestA15S1FallbackDisclosure/missing-default
+=== RUN   TestA15S1FallbackDisclosure/bad-template
+=== RUN   TestA15S1FallbackDisclosure/unsupported-and-missing
+--- PASS: TestA15S1FallbackDisclosure (0.00s)
+    --- PASS: TestA15S1FallbackDisclosure/missing-selected (0.00s)
+    --- PASS: TestA15S1FallbackDisclosure/missing-default (0.00s)
+    --- PASS: TestA15S1FallbackDisclosure/bad-template (0.00s)
+    --- PASS: TestA15S1FallbackDisclosure/unsupported-and-missing (0.00s)
+=== RUN   TestA15S1CatalogInvalidNegativeControls
+=== RUN   TestA15S1CatalogInvalidNegativeControls/missing
+=== RUN   TestA15S1CatalogInvalidNegativeControls/duplicate
+=== RUN   TestA15S1CatalogInvalidNegativeControls/placeholder-shape
+=== RUN   TestA15S1CatalogInvalidNegativeControls/empty
+=== RUN   TestA15S1CatalogInvalidNegativeControls/invalid-utf8
+--- PASS: TestA15S1CatalogInvalidNegativeControls (0.00s)
+    --- PASS: TestA15S1CatalogInvalidNegativeControls/missing (0.00s)
+    --- PASS: TestA15S1CatalogInvalidNegativeControls/duplicate (0.00s)
+    --- PASS: TestA15S1CatalogInvalidNegativeControls/placeholder-shape (0.00s)
+    --- PASS: TestA15S1CatalogInvalidNegativeControls/empty (0.00s)
+    --- PASS: TestA15S1CatalogInvalidNegativeControls/invalid-utf8 (0.00s)
+=== RUN   TestA15S1InventoryMatchesSource
+=== RUN   TestA15S1InventoryMatchesSource/operations
+=== RUN   TestA15S1InventoryMatchesSource/completion
+--- PASS: TestA15S1InventoryMatchesSource (0.01s)
+    --- PASS: TestA15S1InventoryMatchesSource/operations (0.01s)
+    --- PASS: TestA15S1InventoryMatchesSource/completion (0.00s)
+=== RUN   TestA15S1InventoryClassification
+=== RUN   TestA15S1InventoryClassification/planned-unwired
+=== RUN   TestA15S1InventoryClassification/raw-param
+=== RUN   TestA15S1InventoryClassification/technical-id
+--- PASS: TestA15S1InventoryClassification (0.02s)
+    --- PASS: TestA15S1InventoryClassification/planned-unwired (0.01s)
+    --- PASS: TestA15S1InventoryClassification/raw-param (0.00s)
+    --- PASS: TestA15S1InventoryClassification/technical-id (0.00s)
+=== RUN   TestA15S1InventoryDriftNegativeControls
+=== RUN   TestA15S1InventoryDriftNegativeControls/missing-source
+=== RUN   TestA15S1InventoryDriftNegativeControls/changed-literal
+=== RUN   TestA15S1InventoryDriftNegativeControls/new-ui-literal
+=== RUN   TestA15S1InventoryDriftNegativeControls/extra-enum
+=== RUN   TestA15S1InventoryDriftNegativeControls/unclassified-label
+=== RUN   TestA15S1InventoryDriftNegativeControls/missing-key
+=== RUN   TestA15S1InventoryDriftNegativeControls/implicit-extra-enum
+=== RUN   TestA15S1InventoryDriftNegativeControls/dynamic-workbench-label
+--- PASS: TestA15S1InventoryDriftNegativeControls (0.04s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/missing-source (0.00s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/changed-literal (0.00s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/new-ui-literal (0.00s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/extra-enum (0.00s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/unclassified-label (0.00s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/missing-key (0.00s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/implicit-extra-enum (0.03s)
+    --- PASS: TestA15S1InventoryDriftNegativeControls/dynamic-workbench-label (0.00s)
+=== RUN   TestA15S1MessageSnapshotsArgs
+--- PASS: TestA15S1MessageSnapshotsArgs (0.00s)
+=== RUN   TestA15S1LocaleResolution
+=== RUN   TestA15S1LocaleResolution/default
+=== RUN   TestA15S1LocaleResolution/zh-CN
+=== RUN   TestA15S1LocaleResolution/zh-alias
+=== RUN   TestA15S1LocaleResolution/en
+=== RUN   TestA15S1LocaleResolution/en-US
+=== RUN   TestA15S1LocaleResolution/unsupported
+=== RUN   TestA15S1LocaleResolution/malformed
+--- PASS: TestA15S1LocaleResolution (0.00s)
+    --- PASS: TestA15S1LocaleResolution/default (0.00s)
+    --- PASS: TestA15S1LocaleResolution/zh-CN (0.00s)
+    --- PASS: TestA15S1LocaleResolution/zh-alias (0.00s)
+    --- PASS: TestA15S1LocaleResolution/en (0.00s)
+    --- PASS: TestA15S1LocaleResolution/en-US (0.00s)
+    --- PASS: TestA15S1LocaleResolution/unsupported (0.00s)
+    --- PASS: TestA15S1LocaleResolution/malformed (0.00s)
+=== RUN   TestA15S1NamedInterpolation
+=== RUN   TestA15S1NamedInterpolation/counts
+=== RUN   TestA15S1NamedInterpolation/reordered
+=== RUN   TestA15S1NamedInterpolation/opaque
+=== RUN   TestA15S1NamedInterpolation/unicode
+=== RUN   TestA15S1NamedInterpolation/extreme-integers
+--- PASS: TestA15S1NamedInterpolation (0.00s)
+    --- PASS: TestA15S1NamedInterpolation/counts (0.00s)
+    --- PASS: TestA15S1NamedInterpolation/reordered (0.00s)
+    --- PASS: TestA15S1NamedInterpolation/opaque (0.00s)
+    --- PASS: TestA15S1NamedInterpolation/unicode (0.00s)
+    --- PASS: TestA15S1NamedInterpolation/extreme-integers (0.00s)
+=== RUN   TestA15S1MessageRejections
+=== RUN   TestA15S1MessageRejections/unknown-key
+=== RUN   TestA15S1MessageRejections/missing-arg
+=== RUN   TestA15S1MessageRejections/extra-arg
+=== RUN   TestA15S1MessageRejections/duplicate-arg
+=== RUN   TestA15S1MessageRejections/wrong-kind
+=== RUN   TestA15S1MessageRejections/invalid-utf8
+--- PASS: TestA15S1MessageRejections (0.00s)
+    --- PASS: TestA15S1MessageRejections/unknown-key (0.00s)
+    --- PASS: TestA15S1MessageRejections/missing-arg (0.00s)
+    --- PASS: TestA15S1MessageRejections/extra-arg (0.00s)
+    --- PASS: TestA15S1MessageRejections/duplicate-arg (0.00s)
+    --- PASS: TestA15S1MessageRejections/wrong-kind (0.00s)
+    --- PASS: TestA15S1MessageRejections/invalid-utf8 (0.00s)
+=== RUN   TestA15S1BudgetBoundaries
+=== RUN   TestA15S1BudgetBoundaries/locale
+=== RUN   TestA15S1BudgetBoundaries/key
+=== RUN   TestA15S1BudgetBoundaries/arg-count
+=== RUN   TestA15S1BudgetBoundaries/arg-text
+=== RUN   TestA15S1BudgetBoundaries/result
+--- PASS: TestA15S1BudgetBoundaries (0.00s)
+    --- PASS: TestA15S1BudgetBoundaries/locale (0.00s)
+    --- PASS: TestA15S1BudgetBoundaries/key (0.00s)
+    --- PASS: TestA15S1BudgetBoundaries/arg-count (0.00s)
+    --- PASS: TestA15S1BudgetBoundaries/arg-text (0.00s)
+    --- PASS: TestA15S1BudgetBoundaries/result (0.00s)
+=== RUN   TestA15S1NoAmbientState
+--- PASS: TestA15S1NoAmbientState (0.00s)
+PASS
+ok  	levnote.local/native/core/i18n	0.089s

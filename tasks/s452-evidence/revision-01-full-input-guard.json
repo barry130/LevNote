@@ -1,0 +1,32 @@
+{
+  "started": "2026-11-30T12:24:35.270261+00:00",
+  "completed": "2026-11-30T12:24:49.226888+00:00",
+  "match": true,
+  "original_pin": {
+    "bytes": 14251,
+    "sha256": "384c65efb62938379e10ebf094866493e9dbf5c00c4922e42687c7a574dfd165",
+    "device": 97,
+    "inode": 1500214,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796040265395937952,
+    "ctime_ns": 1796040265396089159
+  },
+  "original_count": 34,
+  "frozen_manifest_pin": {
+    "bytes": 6929718,
+    "sha256": "46756756040a36f7694fc0fd9a7bd118de8d1b8f81cc956b82ca8d368a6b43fc",
+    "device": 97,
+    "inode": 1500229,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796040302815675143,
+    "ctime_ns": 1796040302828593270
+  },
+  "frozen_file_count": 17291,
+  "frozen_directory_count": 1838,
+  "frozen_total_bytes": 368064824,
+  "errors": [],
+  "no_go_invocation": true,
+  "scope": "Read-only verification; no product or original evidence mutation."
+}

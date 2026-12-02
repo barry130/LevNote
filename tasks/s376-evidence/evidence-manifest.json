@@ -1,0 +1,75 @@
+{
+  "time": "2026-11-29T05:47:26.501Z",
+  "files": [
+    {
+      "path": "tasks/s376-evidence/run01/after.json",
+      "bytes": 8757,
+      "sha256": "e4a13b4de09d83a23d49495f2fd8080d39ac16eaf644399282739beb0d684085"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/before.json",
+      "bytes": 4719,
+      "sha256": "9d01a994292d746f66249a0f83efe55a167144847f512d14346278ec2d86d167"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/command.txt",
+      "bytes": 134,
+      "sha256": "aa2f0ec774ba4c24289eeb45d01443adb134d45d923dd3303e3a6e7d3a00f3b5"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/lock-acquired.txt",
+      "bytes": 31,
+      "sha256": "e2c99a25dd2e483ae10decd82b88e8f881183344e0e5f162389571512d9e0e3f"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/lock-mode.txt",
+      "bytes": 10,
+      "sha256": "a42afa99bc42afcfd0fdb4c75c1de1689ae26be1dee6240c00b97a1189ddca1f"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/lock-requested.txt",
+      "bytes": 31,
+      "sha256": "22d3c22b820a08f35f978617e55ba9349ce7df62483cb72887624e6f30f6ace3"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/proc-scans.json",
+      "bytes": 90,
+      "sha256": "3f790f682158caac2f828f91211387bfc1828a5fdbd594d4d731e373e25007bd"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks/s376-evidence/run01/stdout.jsonl",
+      "bytes": 22322,
+      "sha256": "535a252040741b9429cfffb4107d0cda1c0ea257577d5dfb9f363a42e18ceca7"
+    },
+    {
+      "path": "tasks/s376-evidence/pre-edit.json",
+      "bytes": 7835,
+      "sha256": "9c96f07d826292cb31663db84bfd3eddd77490c32d4532327deabbe8f334b246"
+    },
+    {
+      "path": "tasks/s376-evidence/frozen-inputs.json",
+      "bytes": 9731,
+      "sha256": "2bbb954604068f2db25b32a74d467c5997aba43198493253f7b6d2a22f774bc6"
+    },
+    {
+      "path": "tasks/s376-evidence/complex_shapes_test.go.before",
+      "bytes": 22540,
+      "sha256": "0f4efcc83016b80cf8a91faee2b876aa2631a0f72b35919d4b70f8f78d15e541"
+    },
+    {
+      "path": "tasks/s376-evidence/complex_shapes_test.go.after",
+      "bytes": 22493,
+      "sha256": "408d79529072420a227ee9743c506d0d520e4622798fdeed07d07726ef00fe27"
+    }
+  ]
+}

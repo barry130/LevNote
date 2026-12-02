@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-29T06:23:42.143065+00:00",
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "argv": [
+    "bash",
+    ".localtools/native-go.sh",
+    "test",
+    "-json",
+    "-vet=off",
+    "-p=1",
+    "-parallel=1",
+    "-count=1",
+    "-timeout=300s",
+    "./formats/sourceoutline/"
+  ],
+  "shellDisplay": "bash .localtools/native-go.sh test -json -vet=off -p=1 -parallel=1 -count=1 -timeout=300s ./formats/sourceoutline/",
+  "lockFD": 3
+}

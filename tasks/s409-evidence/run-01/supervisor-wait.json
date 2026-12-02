@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-u",
+    "tasks/s409-evidence/run-01/s412-supervisor.py"
+  ],
+  "pid": 4,
+  "exit_code": 1,
+  "wait_complete": true,
+  "completed_utc": "2026-11-29T08:59:03.620404+00:00",
+  "elapsed_seconds": 49.792566411
+}

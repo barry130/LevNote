@@ -1,0 +1,30 @@
+{
+  "source": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/x148o-result.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500441,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041188991570621,
+    "ctime_ns": 1796041188991570621
+  },
+  "goals_original": {
+    "path": "/home/hatch/workspace/goals/levnote/hidden_files/tasks/x148o-result.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500430,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041175658570962,
+    "ctime_ns": 1796041175659265854
+  },
+  "goals_bytes_equal": true,
+  "required_literal_checks": {
+    "X148o": false,
+    "PREFLIGHT_PASS": true,
+    "S445-A9-Base-Freeze-05": false
+  }
+}

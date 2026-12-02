@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-11-29T08:21:48.061992+00:00",
+  "all_expected_match": true,
+  "files": [
+    {
+      "path": "native/formats/markdown/image.go",
+      "bytes": 31147,
+      "sha256": "0e0e72ae7e26fad5202c4559eb1f3b1e354a9a88f48202a61a5560e158dc446c"
+    },
+    {
+      "path": "native/formats/markdown/image_test.go",
+      "bytes": 34735,
+      "sha256": "eed8c1a40dbd3969125f4f32da10e7137e94bb8bc19a3edd0d936e88552ead83"
+    },
+    {
+      "path": "native/ui/editor/contract.go",
+      "bytes": 13981,
+      "sha256": "ce07c3b63688f368cf4d002dbe1332b9ae6dcf10fc7fcec71db40a79c6166914"
+    }
+  ]
+}

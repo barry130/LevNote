@@ -1,0 +1,52 @@
+--- native/modules/graphview/drawio_shapes_test.go.before
++++ native/modules/graphview/drawio_shapes_test.go.after
+@@ -134,17 +134,38 @@
+ 				t.Fatal("real mounted export independent polygon/support want", spec.shape, box, err, string(out), v.Warnings())
+ 			}
+ 		}
+-		v, _ := a11NativeView(t, a11NativeModel("s", "shape="+spec.shape+";direction=west", a11NativeGeometry))
+-		tester := a11MountedTester(v)
+-		v.zoom, v.panX, v.panY, v.fitted = 1, 48, 48, true
+-		v.setDrawioSelection(nil, "")
+-		tester.Frame()
+-		x, y := int(v.canvasRect.X)+48, int(v.canvasRect.Y)+48
+-		a11CheckPixels(t, tester, x, y, [][2]int{{70, 60}}, color.RGBA{51, 102, 153, 255}, "fallback fill")
+-		a11CheckPixels(t, tester, x, y, [][2]int{{11, 21}}, color.RGBA{244, 244, 244, 255}, "fallback rounded corner")
+-		out, err := v.Export("svg")
+-		if err != nil || bytes.Contains(out, []byte("<polygon")) || !bytes.Contains(out, []byte(`rx="12" ry="12"`)) || len(v.Warnings()) < 2 || !strings.Contains(strings.Join(v.Warnings(), "\n"), "A11 page=1 cell=\"s\": unsupported-parameter;") {
+-			t.Fatal("native/SVG rejection lacks visible rounded fallback", spec.shape, err, v.Warnings(), string(out))
++		fallbacks := []struct{ style, reason string }{{"shape=" + spec.shape + ";direction=west", "unsupported-parameter"}}
++		for _, space := range []string{"\u00a0", "\u2003", "\u3000"} {
++			for _, key := range []string{space + "shape", "shape" + space, space + "shape" + space} {
++				for _, transform := range []string{"", ";rotation=90"} {
++					fallbacks = append(fallbacks, struct{ style, reason string }{key + "=" + spec.shape + transform, "selector-conflict"})
++				}
++			}
++		}
++		for _, fallback := range fallbacks {
++			source := a11NativeModel("s", fallback.style, a11NativeGeometry)
++			v, changed := a11NativeView(t, source)
++			tester := a11MountedTester(v)
++			v.zoom, v.panX, v.panY, v.fitted = 1, 48, 48, true
++			v.setDrawioSelection(nil, "")
++			tester.Frame()
++			if v.canvasRect.X != float32(int(v.canvasRect.X)) || v.canvasRect.Y != float32(int(v.canvasRect.Y)) || v.frameNodes != 1 || v.currentPage().Model.Nodes[0].Shape != "a11-unsupported" {
++				t.Fatal("mounted fallback not stable/admitted correctly", fallback.style, v.canvasRect, v.frameNodes, v.currentPage().Model.Nodes)
++			}
++			before := a11Observe(v, *changed)
++			tester.Frame()
++			x, y := int(v.canvasRect.X)+48, int(v.canvasRect.Y)+48
++			a11CheckPixels(t, tester, 0, 0, [][2]int{{10, 10}}, color.RGBA{224, 96, 32, 255}, "fallback mounted sentinel")
++			a11CheckPixels(t, tester, x, y, [][2]int{{70, 60}, {20, 25}, {120, 25}}, color.RGBA{51, 102, 153, 255}, "fallback fill instead of polygon")
++			a11CheckPixels(t, tester, x, y, [][2]int{{11, 21}}, color.RGBA{244, 244, 244, 255}, "fallback rounded corner")
++			out, err := v.Export("svg")
++			if err != nil || bytes.Contains(out, []byte("<polygon")) || !bytes.Contains(out, []byte(`rx="12" ry="12"`)) || len(v.Warnings()) < 2 || !strings.Contains(strings.Join(v.Warnings(), "\n"), "A11 page=1 cell=\"s\": "+fallback.reason+";") {
++				t.Fatal("native/SVG rejection lacks visible rounded fallback", fallback.style, err, v.Warnings(), string(out))
++			}
++			got, err := v.diagram.Serialize()
++			if err != nil || string(got) != source || !bytes.Equal(v.diagram.OriginalBytes(), []byte(source)) || !bytes.Equal(v.diagram.Source, []byte(source)) || v.diagram.Dirty() || *changed != 0 || !reflect.DeepEqual(a11Observe(v, *changed), before) {
++				t.Fatal("mounted fallback draw/export changed source/model/history/owner/Changed", fallback.style, err)
++			}
+ 		}
+ 	}
+ }

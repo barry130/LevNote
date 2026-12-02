@@ -1,0 +1,29 @@
+{
+  "generation": "S406-A15-Tab-Freeze-02",
+  "time": "2026-11-29T08:03:01.284711+00:00",
+  "basis": "S401 frozen pin check records are themselves in the inherited manifest; their source paths were included in both complete current readbacks.",
+  "caller_pins": {
+    "checked": 5,
+    "all_match": true
+  },
+  "R37_inputs": {
+    "checked": 28,
+    "all_match": true
+  },
+  "stopped_files": {
+    "checked": 4,
+    "all_match": true
+  },
+  "S374_after_image": {
+    "checked": 8,
+    "all_match": true
+  },
+  "S374_excluded": {
+    "count": 9,
+    "disjoint_from_all_stages": true
+  },
+  "full_readback_01_zero_drift": true,
+  "full_readback_02_zero_drift": true,
+  "Go_invoked": false,
+  "Go_slot_held": false
+}

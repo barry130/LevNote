@@ -1,0 +1,258 @@
+{
+  "time": "2026-11-29T06:05:33.028733+00:00",
+  "stage": "02-full-twenty-two",
+  "exact_at_all_depths": true,
+  "expected": [
+    "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+    "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+    "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+    "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+    "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+    "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+    "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+    "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+    "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+    "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+    "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+    "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+    "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+    "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+    "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+    "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+    "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+    "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged"
+  ],
+  "actual_run_identities": [
+    "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+    "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+    "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+    "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+    "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+    "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+    "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+    "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+    "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+    "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+    "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+    "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+    "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+    "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+    "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+    "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+    "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+    "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged"
+  ],
+  "actual_all_identities": [
+    "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+    "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+    "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+    "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+    "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+    "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+    "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+    "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+    "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+    "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+    "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+    "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+    "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+    "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+    "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+    "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+    "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+    "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+    "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent"
+  ],
+  "missing": [],
+  "extra": [],
+  "excluded_executed": [],
+  "duplicate_runs": [],
+  "missing_or_duplicate_terminals": [],
+  "parse_errors": [],
+  "package_terminals": [
+    {
+      "Time": "2026-11-29T14:05:29.45067782+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/ui/editor",
+      "Elapsed": 1.518
+    },
+    {
+      "Time": "2026-11-29T14:05:32.703982152+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Elapsed": 2.222
+    }
+  ],
+  "equal": true,
+  "results": [
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixEscapeOwnershipUnchanged",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixFocusVisibilityLightDark760",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.33
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixForeignInputsBlockTraversal",
+      "terminal": {
+        "status": "FAIL",
+        "elapsed": 0.06
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardCancelWithoutSourceEdits",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.12
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixKeyboardConfirmExactlyOnce",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.07
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixNameBudgetAndPreviewSealUnchanged",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.14
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPaletteToGenerateAndBack",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 1.1
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixPendingPreviewAndDisabledStops",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.04
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixReadyButtonsAndListSequence",
+      "terminal": {
+        "status": "FAIL",
+        "elapsed": 0.07
+      }
+    },
+    {
+      "identity": "levnote.local/native/app::TestA15TabfixStalePresentationCannotNavigate",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.21
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixDefaultEditorStillIndents",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixForeignGroupRetainsOwner",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixIdleForwardAndBackward",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 1.37
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarkedInputRetainsOwner",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixMarklessRefusalRetainsOwner",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixModifiedTabDoesNotNavigate",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNativeClientReplacementRejectsOldTab",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixNavigationGuardRejectsWithoutReplay",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixPendingMultiRetainsOwner",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.05
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixReadOnlyAndNoSuccessor",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixRepeatAndKeyUpDoNotEdit",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    },
+    {
+      "identity": "levnote.local/native/ui/editor::TestA15TabfixSelectionDoesNotIndent",
+      "terminal": {
+        "status": "PASS",
+        "elapsed": 0.01
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 20,
+    "FAIL": 2
+  }
+}

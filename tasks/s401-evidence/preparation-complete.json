@@ -1,0 +1,51 @@
+{
+  "generation": "S401-A15-Tab-Freeze-01",
+  "time": "2026-11-29T07:32:31.148069+00:00",
+  "source_pin": {
+    "bytes": 25304,
+    "sha256": "7811d1f91b12e1176c6768d4b4563611b285b66e6805b67a51d783d16711cb7d"
+  },
+  "frozen_count": 1540,
+  "directory_count": 137,
+  "composition": {
+    "rulings and sealed designs": 21,
+    "wrapper/env": 3,
+    "Go toolchain files (hashed only; never invoked)": 10,
+    "native/AGENTS.md": 1,
+    "native/app": 137,
+    "native/cmd": 13,
+    "native/core": 131,
+    "native/dependency-patches": 8,
+    "native/formats": 111,
+    "native/go.mod": 1,
+    "native/go.sum": 1,
+    "native/modules": 129,
+    "native/ui": 43,
+    "native/vendor": 824,
+    "prior reports/evidence (read-only)": 86,
+    "S399 fixed preparation artifacts": 21
+  },
+  "inputs28_equal": true,
+  "four_stopped_equal": true,
+  "s374_eight_equal": true,
+  "s374_nine_excluded": true,
+  "roots": [
+    22,
+    55,
+    166
+  ],
+  "expected_all_depth": [
+    22,
+    168,
+    525
+  ],
+  "current_regression_source_files": 33,
+  "X134_actual_image_preflight": "REVIEW_REQUIRED_AFTER_PRIOR_PREFLIGHT_FAIL",
+  "formal_run": "NOT_RUN",
+  "execution_seat": "S402 single seat; assignee pending control",
+  "X134_result_review": "PENDING",
+  "Root_slice_acceptance": "PENDING",
+  "Go_invoked": false,
+  "Go_slot_held": false,
+  "report": "tasks/s401-result.md"
+}

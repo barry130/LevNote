@@ -1,0 +1,91 @@
+[
+  {
+    "command_id": "test-01",
+    "files": [
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/command.json",
+        "bytes": 102830,
+        "sha256": "20c64a55fc54deb08f8e474f364b61f97e554da6468d66a7d031d79a736384e1"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/invocation.json",
+        "bytes": 39037,
+        "sha256": "43019d893b72aa7f799c6335339a42c5cfc3c50ac139d2175b13d580ec24b3d4"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/stdout.raw",
+        "bytes": 501569,
+        "sha256": "14c6e19be57067045bd1e4e908c835fa0ac4874e9412af5f54b818ad925d85d4"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/test.jsonl",
+        "bytes": 501569,
+        "sha256": "14c6e19be57067045bd1e4e908c835fa0ac4874e9412af5f54b818ad925d85d4"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/wait.json",
+        "bytes": 786,
+        "sha256": "2aaf327a10ac3f4d76161403caa8193d7990a54dd7a31fa7c13783e531a2a76a"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/exit.json",
+        "bytes": 90,
+        "sha256": "e019926bdcc2371d9166f74a2c43f4716e6c3ec9c8a0577e4509f88563c1925c"
+      },
+      {
+        "path": ".localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01/commands/test-01/command-result.json",
+        "bytes": 2426,
+        "sha256": "dd2415b50d882d8787a915e5b373ef59ac0452147ebca2ca2a1e5098cf1fd204"
+      }
+    ],
+    "test_failures": [
+      {
+        "key": "levnote.local/native/app::TestReadonlyMindmapAtMinimumSizeKeepsTabModeAndCanvasUsable",
+        "reference": {
+          "command_id": "test-01",
+          "line": 200
+        },
+        "event": {
+          "Time": "2026-11-30T12:45:56.82475732Z",
+          "Action": "fail",
+          "Package": "levnote.local/native/app",
+          "Test": "TestReadonlyMindmapAtMinimumSizeKeepsTabModeAndCanvasUsable",
+          "Elapsed": 5.01
+        }
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetCleanupFailureRecordsActualOrphan",
+        "reference": {
+          "command_id": "test-01",
+          "line": 2165
+        },
+        "event": {
+          "Time": "2026-11-30T12:46:20.232353807Z",
+          "Action": "fail",
+          "Package": "levnote.local/native/app",
+          "Test": "TestA9AssetCleanupFailureRecordsActualOrphan",
+          "Elapsed": 0.34
+        }
+      },
+      {
+        "key": "levnote.local/native/app::TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+        "reference": {
+          "command_id": "test-01",
+          "line": 2178
+        },
+        "event": {
+          "Time": "2026-11-30T12:46:20.594182751Z",
+          "Action": "fail",
+          "Package": "levnote.local/native/app",
+          "Test": "TestA9AssetTargetAdmissionRejectsReadonlyUnsavedIMEAndDraft",
+          "Elapsed": 0.12
+        }
+      }
+    ]
+  }
+]

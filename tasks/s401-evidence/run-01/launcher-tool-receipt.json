@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-29T07:51:06.626500+00:00",
+  "argv": [
+    "flock",
+    "-n",
+    "-E",
+    "75",
+    "-F",
+    "/tmp/levnote-native-go.slot.lock",
+    "python3",
+    "-u",
+    "tasks/s401-evidence/run-01/s403-supervisor.py"
+  ],
+  "cwd": "/home/hatch/workspace/projects/LevNote",
+  "transport_session_id": 97583,
+  "exit_code": 1,
+  "first_tool_output": "RuntimeError('same inherited flock descriptor is not proved')\n",
+  "final_tool_output": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/run-01/s403-supervisor.py\", line 533, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/run-01/s403-supervisor.py\", line 523, in main\n    save('lock-before-seal.json', lock_receipt('same-lock-before-evidence-seal'))\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s401-evidence/run-01/s403-supervisor.py\", line 127, in lock_receipt\n    raise RuntimeError('same inherited flock descriptor is not proved')\nRuntimeError: same inherited flock descriptor is not proved\n",
+  "provenance": "verbatim transcription of external exec_command/write_stdin tool outputs, not independently captured launcher stdout/stderr files",
+  "Go_commands_started": 0,
+  "supervisor_wait_completed": true,
+  "retry": false,
+  "under_lock_seal_completed": false
+}

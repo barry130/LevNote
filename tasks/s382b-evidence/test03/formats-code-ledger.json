@@ -1,0 +1,1577 @@
+{
+  "time": "2026-11-29T06:23:24.442605+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestDeclarativeSyntax",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestDeclarativeSyntaxForwardProgressOnNewlineMarker",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestHighlightSpansAndLanguages",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestLanguageForPath",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestLargeFileGuard",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/completion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/depth",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/diagnostics",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/folds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/lines",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/references",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/symbols",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/text-bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceBudgetsExactAndPlusOne/tokens",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceCancellationNeverReturnsPartialPayload",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceDiagnosticAndUnsupportedDistinction",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoAmbiguityDoesNotInventReferences",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoBindingsAndOriginalCoordinates",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/after",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/amount-use",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/case-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/case-rhs",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/comm-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/else",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/for-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/for-init",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/for-post",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/for-test",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/if-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/if-cond",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/if-rhs",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/other-case",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/range-body",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/recursive",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/result-use",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/select-default",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/switch-rhs",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/switch-test",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoControlScopes/var-type",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoGenericAndCompositeRoles",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoInformationAndVocabulary",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoInheritedConstantBinding",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoKnownImportNamesAndLocalShadowing",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoUnknownImportScopesAreConservative",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes/opaque-ancestry",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes/probe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes/rename-probe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes/return-site",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes/scope",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationInsideLookupAndProbes/target-probe",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationOverridesExistingLimit",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork/completion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork/definition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork/info",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork/references",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork/rename",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCancellationWinsAtLimitAndAfterPartialWork/symbols",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCountGrowthIsMeasuredNotTimed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCountsActualScopeAndProbeVisits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCountsActualScopeAndProbeVisits/matching",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCountsActualScopeAndProbeVisits/renamed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCountsActualScopeAndProbeVisits/scope-depth",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkCountsActualScopeAndProbeVisits/target",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess/completion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess/definition",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess/info",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess/references",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess/rename",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkExactAndOneLess/symbols",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkInheritedShadowCannotEvadeBudget",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkInheritedShadowCannotEvadeBudget/references",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkInheritedShadowCannotEvadeBudget/rename",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceGoWorkSameErrorPriority",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceHardLimits",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceJSONKeysAndCompletion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameBoundOccurrencesOnly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameChecksOldFieldBudgetBeforePlanning",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameExactBudgetAndCancellation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameNakedReturnsAndDisjointScopes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameNameAndTargetAdmission",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/captured_builtin",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/captured_outer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/captured_unresolved",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/embedded_field_name",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/inner_capture",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/possible_composite_key",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestServiceRenameRejectsConflictsAndCapture/same-scope_later",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetAdmissionAndNoPartialResults",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetAdmissionAndNoPartialResults/accepted-diagnostics-do-not-mask-later-exhaustion",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetAdmissionAndNoPartialResults/byte-precheck-precedes-source-inspection",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetAdmissionAndNoPartialResults/go-comments-and-semicolons-are-events",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetAdmissionAndNoPartialResults/go-grammar-validator-limit-is-not-a-syntax-diagnostic",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetAdmissionAndNoPartialResults/go-matches-depth-before-growing-the-stack",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/bytes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/bytes/hard-and-clamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/bytes/small",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/depth",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/depth/hard-and-clamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/depth/small",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/diagnostics",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/diagnostics/hard-and-clamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/diagnostics/small",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/folds",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/folds/hard-and-clamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/folds/small",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/lines",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/lines/hard-and-clamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/lines/small",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/tokens",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/tokens/hard-and-clamp",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureBudgetsExactLimitAndOneOver/tokens/small",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureDeterministicIndependentResults",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoCoordinatesAndLexicalStates",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoParenBracketAndPhysicalLines",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoParenBracketAndPhysicalLines/bare-cr-stays-in-line-comment",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoParenBracketAndPhysicalLines/line-directive-keeps-physical-coordinates",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoParenBracketAndPhysicalLines/paren-and-bracket",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/comment-eof",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/interpreted-eof",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/interpreted-newline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/invalid-escape",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/invalid-number",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/invalid-rune",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/mismatched-delimiter",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/missing-comma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/missing-operand",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/physical-diagnostic-line-overrides-directive",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/raw-eof",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/stray-close",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/trailing-garbage",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureGoRejectsLexicalStructuralAndGrammarErrors/unclosed-block",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureJSONCoordinatesAndEscapes",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureJSONGrammarAgainstSyntaxOracle",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureNoFoldWithoutFullMiddleLine",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureNonpositiveLimitsAlwaysRejected",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/array-missing-comma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/array-trailing-comma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/bare-minus",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/block-comment",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/bom",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/empty",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/eof-point-after-final-lf",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/escape",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/escape-eof",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/exponent",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/exponent-sign",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/form-feed",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/fraction",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/hex",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/infinity",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/leading-dot",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/leading-zero",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/line-comment",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/nan",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/negative-leading-zero",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/nonbreaking-space",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/object-missing-colon",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/object-missing-comma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/object-missing-value",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/object-trailing-comma",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/positive-sign",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/raw-control",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/raw-newline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/second-value",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/separator",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/single-quote",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/tail-garbage-after-completed-fold",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/truncated-literal",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unclosed-container",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unclosed-string",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unicode-diagnostic-coordinates",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unicode-eof",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unicode-nonhex",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unicode-short",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/unquoted-key",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/whitespace-only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureStrictJSONRejectsInvalidGrammar/wrong-closer",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestStructureUnsupportedAndInvalidUTF8",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestUnicodeIdentifiersAndMalformedByteForwardProgress",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestUnicodeIdentifiersAndMalformedByteForwardProgress/go-unicode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestUnicodeIdentifiersAndMalformedByteForwardProgress/malformed-leading-byte",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestUnicodeIdentifiersAndMalformedByteForwardProgress/typescript-unicode",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/formats/code",
+      "test": "TestUnsupportedLanguageDoesNotGuess",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 194
+  },
+  "top": 46,
+  "nested": 148,
+  "expectedCount": 46,
+  "expectedKind": "top",
+  "actualFull": 194,
+  "actualTop": 46,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:23:23.458749462+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/code",
+      "Elapsed": 0.686
+    }
+  ]
+}

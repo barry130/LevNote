@@ -1,0 +1,53 @@
+{
+  "freeze": "S445-A9-Base-Freeze-05",
+  "executor": "星驰 / S452",
+  "reviewer": "X148 / X148p",
+  "run_dir": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/runs/test-s445-01",
+  "report_source": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/x148o-result.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500441,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041188991570621,
+    "ctime_ns": 1796041188991570621
+  },
+  "archived_report": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/x148o-result.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500604,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489314459841,
+    "ctime_ns": 1796041489314581994
+  },
+  "report_receipt": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/report-pins.json",
+    "bytes": 636,
+    "sha256": "19476e173968439a12771db65c284f70cb3cd8d94698a0bfe6836ef8589a902a",
+    "device": 97,
+    "inode": 1500605,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489341279940,
+    "ctime_ns": 1796041489341562945
+  },
+  "authorization": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/s452-test-authorization.json",
+    "bytes": 1261,
+    "sha256": "299c89e961c9553303dfe25d49a0adf1099d9d723f705febe5b44a5543feac5b",
+    "device": 97,
+    "inode": 1500606,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489352961743,
+    "ctime_ns": 1796041489353097967
+  },
+  "no_product_writes_by_this_executor": true,
+  "other_sessions_scope": "User-declared read-only/ledger-only",
+  "no_test_start_declaration": "Product stage has not started. Slot scan and full input guards are observations only."
+}

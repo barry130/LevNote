@@ -1,0 +1,2632 @@
+{
+  "returncode": 0,
+  "counts": {
+    "PASS": 142
+  },
+  "new_counts": {
+    "PASS": 17
+  },
+  "registered_count": 142,
+  "unregistered_terminals": [],
+  "identities": [
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestRepositoryDiagramNotesFixtureInstallReloadLifecycle",
+      "file": "native/core/plugins/fixture_test.go",
+      "line": 63,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestRepositoryDiagramNotesFixtureRejectsInvalidManifest",
+      "file": "native/core/plugins/fixture_test.go",
+      "line": 124,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestRepositoryDiagramNotesFixtureRejectsInvalidManifest/malformed-json",
+      "file": "native/core/plugins/fixture_test.go",
+      "line": 124,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestRepositoryDiagramNotesFixtureRejectsInvalidManifest/unknown-native-route",
+      "file": "native/core/plugins/fixture_test.go",
+      "line": 124,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestRepositoryDiagramNotesFixtureRejectsInvalidManifest/executable-field",
+      "file": "native/core/plugins/fixture_test.go",
+      "line": 124,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestRepositoryDiagramNotesFixtureReloadFailureDisclosure",
+      "file": "native/core/plugins/fixture_test.go",
+      "line": 194,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureInstallNewOpenRender",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 195,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureNativeSVGAndHostExport",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 242,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureDisableEnablePreservesSource",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 352,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureDisableEnablePreservesSource/writable",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 352,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureDisableEnablePreservesSource/readonly",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 352,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureMissingAdapterDisclosure",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 437,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureMissingAdapterDisclosure/writable",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 437,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureMissingAdapterDisclosure/readonly",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 437,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureRefreshFailureDisclosure",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 467,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureInstallFailureDisclosure",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 512,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestRepositoryDiagramNotesFixtureInvalidDocumentDisclosure",
+      "file": "native/app/plugin_fixture_test.go",
+      "line": 557,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless development; not Windows qualification",
+      "capture": [],
+      "group": "A13 successor; not validation6 G1/G2",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/unknown-route",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/wrongcase-drawio",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/trailing-drawio",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/leading-drawio",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/empty-route",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/path-route",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/array-route",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/version-empty",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/version-whitespace",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/version-number",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/api-zero",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/api-unsupported",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/api-fraction",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/api-string",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/id-invalid",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/id-double-dash",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/name-empty",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extensions-empty",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extension-empty",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extension-path",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extension-null",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extension-number",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extensions-object",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/extensions-string",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/keyword-null",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/keyword-number",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/keyword-empty",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/keywords-string",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/comment-number",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/block-unpaired",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/outline-empty",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/outline-rule",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/command",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/script",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/path",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/url",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/dll",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/executable",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/future",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/wrongcase-route",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/wrongcase-extension",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-schema",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-id",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-name",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-version",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-apiVersion",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-extensions",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-nativeRoute",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-lineComment",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-blockStart",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-blockEnd",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/null-keywords",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/missing-\"schema\"",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/missing-\"id\"",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/missing-\"name\"",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/missing-\"extensions\"",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3StrictAdmission/missing-\"nativeRoute\"",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 33,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3DrawioRouteInstalledLifecycle",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 123,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/core/plugins",
+      "test": "TestSchema3InstalledLifecycleNormalizedMetadataAndCopies",
+      "file": "native/core/plugins/schema3_test.go",
+      "line": 281,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestNativeDrawioRouteCapabilitiesAndTemplate",
+      "file": "native/modules/native_route_test.go",
+      "line": 63,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioRouteNewOpenModesAndExactSaveAs",
+      "file": "native/app/drawio_route_test.go",
+      "line": 72,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioRouteReadonlySaveAsCreatesWritableExactCopy",
+      "file": "native/app/drawio_route_test.go",
+      "line": 132,
+      "expected_terminal": [
+        "PASS",
+        "SKIP"
+      ],
+      "platform": "Linux headless; existing filesystem-readonly skip retained",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioRouteSecondPageFlushesOneTransactionBeforePrepare",
+      "file": "native/app/drawio_route_test.go",
+      "line": 160,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioRouteLifecycleFallbackAndInstallDialog",
+      "file": "native/app/drawio_route_test.go",
+      "line": 248,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioRouteRealConflictRetainsDraftAndBlocksDisable",
+      "file": "native/app/drawio_route_test.go",
+      "line": 291,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioRouteSameIDRefreshRejectsLateExport",
+      "file": "native/app/drawio_route_test.go",
+      "line": 331,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNativeModesOutlineRoundTripAndSaveAs",
+      "file": "native/app/format_routing_test.go",
+      "line": 52,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNativeModesOutlineRoundTripAndSaveAs/markdown",
+      "file": "native/app/format_routing_test.go",
+      "line": 52,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNativeModesOutlineRoundTripAndSaveAs/mindmap",
+      "file": "native/app/format_routing_test.go",
+      "line": 52,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingCreationFallbackRecoveryAndReferences",
+      "file": "native/app/format_routing_test.go",
+      "line": 152,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingReadonlySceneSaveAsAndDisabledFallback",
+      "file": "native/app/format_routing_test.go",
+      "line": 224,
+      "expected_terminal": [
+        "PASS",
+        "SKIP"
+      ],
+      "platform": "Linux headless; existing filesystem-readonly skip retained",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck/conflict",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck/recovery",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck/replacement",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck/route-change",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck/success-edit",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingNewFlushReceiptAndInstallModalRecheck/post-modal-new-draft",
+      "file": "native/app/format_routing_test.go",
+      "line": 282,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingRealPendingDraftBlocksNewDisableAndInstall",
+      "file": "native/app/format_routing_test.go",
+      "line": 358,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner/native-note",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner/native-tag-refusal",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner/replacement",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner/closed",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner/recovery",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSaveAsPostDialogNativeDraftAndOwner/reconfigure",
+      "file": "native/app/format_routing_test.go",
+      "line": 381,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPostSaveLoadFailureReconcilesButPersistenceFailureRetains",
+      "file": "native/app/format_routing_test.go",
+      "line": 455,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPostSaveLoadFailureReconcilesButPersistenceFailureRetains/removed",
+      "file": "native/app/format_routing_test.go",
+      "line": 455,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPostSaveLoadFailureReconcilesButPersistenceFailureRetains/corrupt",
+      "file": "native/app/format_routing_test.go",
+      "line": 455,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPostSaveLoadFailureReconcilesButPersistenceFailureRetains/settings",
+      "file": "native/app/format_routing_test.go",
+      "line": 455,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSameIDRefreshRejectsLateSceneAndExport",
+      "file": "native/app/format_routing_test.go",
+      "line": 499,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSameIDRefreshRejectsLateSceneAndExport/scene",
+      "file": "native/app/format_routing_test.go",
+      "line": 499,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingSameIDRefreshRejectsLateSceneAndExport/export",
+      "file": "native/app/format_routing_test.go",
+      "line": 499,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPluginWorkflowCaptures",
+      "file": "native/app/format_routing_test.go",
+      "line": 603,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [
+        "routing-plugins-light-760x480.png",
+        "routing-plugins-dark-760x480.png",
+        "routing-document-taskmd-760x480.png"
+      ],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPluginWorkflowCaptures/light",
+      "file": "native/app/format_routing_test.go",
+      "line": 603,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [
+        "routing-plugins-light-760x480.png",
+        "routing-plugins-dark-760x480.png",
+        "routing-document-taskmd-760x480.png"
+      ],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestFormatRoutingPluginWorkflowCaptures/dark",
+      "file": "native/app/format_routing_test.go",
+      "line": 603,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [
+        "routing-plugins-light-760x480.png",
+        "routing-plugins-dark-760x480.png",
+        "routing-document-taskmd-760x480.png"
+      ],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestPluginPublicationResultReconfiguresPublishedTabs",
+      "file": "native/app/plugin_publication_test.go",
+      "line": 83,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestPluginPublicationResultReconfiguresPublishedTabs/enabled=false",
+      "file": "native/app/plugin_publication_test.go",
+      "line": 83,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestPluginPublicationResultReconfiguresPublishedTabs/enabled=true",
+      "file": "native/app/plugin_publication_test.go",
+      "line": 83,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestPluginPublicationNormalSetEnabledUsesResultBoundary",
+      "file": "native/app/plugin_publication_test.go",
+      "line": 149,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestPluginPublicationPrecommitRetainsTabAndExactSettings",
+      "file": "native/app/plugin_publication_test.go",
+      "line": 177,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestPluginPublicationCombinedLoadFailureKeepsBothWarnings",
+      "file": "native/app/plugin_publication_test.go",
+      "line": 204,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerSecondPageExactPublicationPreservesState",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 68,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerFlushesRealSecondPageDraftBeforePrepare",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 122,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesBeforePreparationWithoutRunner",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 212,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesBeforePreparationWithoutRunner/source",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 212,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesBeforePreparationWithoutRunner/nil-view",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 212,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesBeforePreparationWithoutRunner/group",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 212,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesBeforePreparationWithoutRunner/oversize",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 212,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesBeforePreparationWithoutRunner/flush",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 212,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesPreparationReentryWithoutRunner",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 250,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesPreparationReentryWithoutRunner/buffer",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 250,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesPreparationReentryWithoutRunner/version",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 250,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRefusesPreparationReentryWithoutRunner/view",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 250,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/B-A-B",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/same-index-reparse",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/release",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/post-dialog-page",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/post-dialog-view",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/post-dialog-version",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/post-dialog-editor",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestDrawioWorkerRejectsStalePageViewAndSourceBeforePublish/post-dialog-name",
+      "file": "native/app/export_drawio_worker_test.go",
+      "line": 280,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    },
+    {
+      "package": "levnote.local/native/app",
+      "test": "TestInvalidPluginManifestIsVisible",
+      "file": "native/app/app_test.go",
+      "line": 1442,
+      "expected_terminal": [
+        "PASS"
+      ],
+      "platform": "Linux headless",
+      "capture": [],
+      "group": "A13 development regression; no validation6 attribution",
+      "actual_terminals": [
+        "PASS"
+      ],
+      "result": "PASS",
+      "matches_registered_expectation": true
+    }
+  ],
+  "package_terminals": [
+    {
+      "Time": "2026-11-29T13:30:41.873427755+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/app",
+      "Elapsed": 5.333
+    },
+    {
+      "Time": "2026-11-29T13:30:42.826719971+08:00",
+      "Action": "skip",
+      "Package": "levnote.local/native/cmd/levnote",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-29T13:30:43.345839951+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/cmd/levnote-drawio-svg",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:43.817984996+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/cmd/levnote-markdown-export",
+      "Elapsed": 0.007
+    },
+    {
+      "Time": "2026-11-29T13:30:44.341452263+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/cmd/levnote-mindmap-preview",
+      "Elapsed": 0.005
+    },
+    {
+      "Time": "2026-11-29T13:30:44.83089462+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/cmd/levnote-mindmap-svg",
+      "Elapsed": 0.011
+    },
+    {
+      "Time": "2026-11-29T13:30:46.78590369+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/document",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:47.144066835+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/enginecatalog",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:47.828954852+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/engineipc",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:47.830886227+08:00",
+      "Action": "skip",
+      "Package": "levnote.local/native/core/engineruntime",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-29T13:30:48.434868492+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/enginescene",
+      "Elapsed": 0.007
+    },
+    {
+      "Time": "2026-11-29T13:30:49.858413256+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/plugins",
+      "Elapsed": 0.304
+    },
+    {
+      "Time": "2026-11-29T13:30:50.792372168+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/search",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:51.686435268+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/session",
+      "Elapsed": 0.007
+    },
+    {
+      "Time": "2026-11-29T13:30:54.183087895+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/core/text",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:55.491600704+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/code",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:30:57.321416947+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/drawio",
+      "Elapsed": 0.007
+    },
+    {
+      "Time": "2026-11-29T13:30:59.161021313+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/markdown",
+      "Elapsed": 0.007
+    },
+    {
+      "Time": "2026-11-29T13:31:00.805281832+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/mindmap",
+      "Elapsed": 0.007
+    },
+    {
+      "Time": "2026-11-29T13:31:02.032901237+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/raster",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:31:02.493244219+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/formats/sourceoutline",
+      "Elapsed": 0.006
+    },
+    {
+      "Time": "2026-11-29T13:31:03.197261925+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules",
+      "Elapsed": 0.009
+    },
+    {
+      "Time": "2026-11-29T13:31:09.381082547+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/graphview",
+      "Elapsed": 0.009
+    },
+    {
+      "Time": "2026-11-29T13:31:10.742050757+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/imageview",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-11-29T13:31:17.406923869+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/markdownview",
+      "Elapsed": 0.011
+    },
+    {
+      "Time": "2026-11-29T13:31:18.163141643+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules/sourceview",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-11-29T13:31:22.660639137+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/ui/editor",
+      "Elapsed": 0.01
+    }
+  ],
+  "segments": {
+    "REAL_VIEW_SVG": {
+      "result": "PASS",
+      "events": [
+        {
+          "Time": "2026-11-29T13:30:41.039817945+08:00",
+          "Action": "output",
+          "Package": "levnote.local/native/app",
+          "Test": "TestRepositoryDiagramNotesFixtureNativeSVGAndHostExport",
+          "Output": "    plugin_fixture_test.go:314: A13 ledger REAL_VIEW_SVG: native View.Export consumed; XML namespace, selected-page text and rectangle checked\n"
+        }
+      ]
+    },
+    "FAKE_HOST_PUBLICATION": {
+      "result": "PASS",
+      "events": [
+        {
+          "Time": "2026-11-29T13:30:41.061026571+08:00",
+          "Action": "output",
+          "Package": "levnote.local/native/app",
+          "Test": "TestRepositoryDiagramNotesFixtureNativeSVGAndHostExport",
+          "Output": "    plugin_fixture_test.go:349: A13 ledger FAKE_HOST_PUBLICATION: controlledExporter request/snapshot, exact fake bytes and warning checked; real worker NOT_RUN\n"
+        }
+      ]
+    }
+  },
+  "REAL_WORKER_WINDOWS": "OUT_OF_SCOPE_NOT_RUN"
+}

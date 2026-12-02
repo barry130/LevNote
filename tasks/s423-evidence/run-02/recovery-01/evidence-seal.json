@@ -1,0 +1,312 @@
+{
+  "generation": "S423-A15-Tab-Freeze-05",
+  "sealed_utc": "2026-11-29T12:59:31.891771+00:00",
+  "files": [
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.command.json",
+      "bytes": 2191,
+      "sha256": "94f0ad85bd46eabc2d06da859d32a3ad5c5d1f783950ed32046a2c15cc536df2",
+      "inode": 1490483,
+      "mode": 33200,
+      "mtime_ns": 1795957121241504635,
+      "ctime_ns": 1795957121241504635
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.descendant-waits.json",
+      "bytes": 123,
+      "sha256": "2e63e40c2333be03de30c571f13b34ba092dd1bddf4a246cca838f02dca8b360",
+      "inode": 1491257,
+      "mode": 33200,
+      "mtime_ns": 1795957154759587341,
+      "ctime_ns": 1795957154759587341
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.jsonl",
+      "bytes": 261600,
+      "sha256": "8b6409bd7238ea1b11a437de046218694ceeb846d1bdedcca838d4446c8f62f1",
+      "inode": 1490486,
+      "mode": 33200,
+      "mtime_ns": 1795957154709690506,
+      "ctime_ns": 1795957154709690506
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.launch.json",
+      "bytes": 1286,
+      "sha256": "bb7516e28f81b907c7193aebfeefdcc273bb7af21c9c87c1891d8a95ef75c946",
+      "inode": 1490485,
+      "mode": 33200,
+      "mtime_ns": 1795957121245808030,
+      "ctime_ns": 1795957121245841089
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.receipt.json",
+      "bytes": 6085,
+      "sha256": "b4f2e3affdf43fb9c9d60beb52364ca86238120fc52d778c3be1c22700f393c6",
+      "inode": 1491258,
+      "mode": 33200,
+      "mtime_ns": 1795957154777682213,
+      "ctime_ns": 1795957154777682213
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inode": 1490484,
+      "mode": 33200,
+      "mtime_ns": 1795957121241504635,
+      "ctime_ns": 1795957121241721670
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/01-01-full-twenty-two.stdout.raw",
+      "bytes": 261600,
+      "sha256": "8b6409bd7238ea1b11a437de046218694ceeb846d1bdedcca838d4446c8f62f1",
+      "inode": 1490487,
+      "mode": 33200,
+      "mtime_ns": 1795957154709690506,
+      "ctime_ns": 1795957154709690506
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.command.json",
+      "bytes": 6327,
+      "sha256": "ee7935b27e0c56e8d45538e3194932f109ad39c3c796ae43baf5869a7f665774",
+      "inode": 1491259,
+      "mode": 33200,
+      "mtime_ns": 1795957156287651625,
+      "ctime_ns": 1795957156287651625
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.descendant-waits.json",
+      "bytes": 125,
+      "sha256": "c29f012d35069bdcc9dd1daa6db4a99c7bdcb222416e9c57874f95daa49f8844",
+      "inode": 1492416,
+      "mode": 33200,
+      "mtime_ns": 1795957164437648458,
+      "ctime_ns": 1795957164437714427
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.jsonl",
+      "bytes": 153905,
+      "sha256": "7f70b8c9726d77a4fb7e50d5c9cf2f2c1caa33a3ed5661f361e62022abf4aab9",
+      "inode": 1491262,
+      "mode": 33200,
+      "mtime_ns": 1795957164402690431,
+      "ctime_ns": 1795957164402690431
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.launch.json",
+      "bytes": 3352,
+      "sha256": "c9838f2bb832faa928a7d6d65d8d9ac35491d38188766e9bffd5deaac76753c5",
+      "inode": 1491261,
+      "mode": 33200,
+      "mtime_ns": 1795957156299424435,
+      "ctime_ns": 1795957156299636012
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.receipt.json",
+      "bytes": 36896,
+      "sha256": "6bf9e8e2644d6cefc59005c63fe60eb6c98f7fe8178f2da596fd75f8bf77e477",
+      "inode": 1492417,
+      "mode": 33200,
+      "mtime_ns": 1795957164442773215,
+      "ctime_ns": 1795957164442773215
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inode": 1491260,
+      "mode": 33200,
+      "mtime_ns": 1795957156293690494,
+      "ctime_ns": 1795957156294596793
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/02-02-app-related-t02-color.stdout.raw",
+      "bytes": 153905,
+      "sha256": "7f70b8c9726d77a4fb7e50d5c9cf2f2c1caa33a3ed5661f361e62022abf4aab9",
+      "inode": 1491263,
+      "mode": 33200,
+      "mtime_ns": 1795957164402690431,
+      "ctime_ns": 1795957164402690431
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.command.json",
+      "bytes": 16951,
+      "sha256": "969a2ff2acccd42b4e6f9be304a1c33f9f254a7b92bf96afe8281fb0e1fa79b8",
+      "inode": 1492418,
+      "mode": 33200,
+      "mtime_ns": 1795957165105128994,
+      "ctime_ns": 1795957165105128994
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.descendant-waits.json",
+      "bytes": 125,
+      "sha256": "7441ad077290f898601f40ddcd90ec9d903e65f23c0b6544f3fe51f079fc667d",
+      "inode": 1492618,
+      "mode": 33200,
+      "mtime_ns": 1795957170987690381,
+      "ctime_ns": 1795957170987690381
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.jsonl",
+      "bytes": 495213,
+      "sha256": "742a75916634772e55848cf9dd4aa66b6e6f291bd5ec673ef4950e744a81a1d2",
+      "inode": 1492421,
+      "mode": 33200,
+      "mtime_ns": 1795957170944690381,
+      "ctime_ns": 1795957170944690381
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.launch.json",
+      "bytes": 8661,
+      "sha256": "8f038ffca69c3a292a488748901c85bfd20c2371fe05aab53b3fbbc30a29568f",
+      "inode": 1492420,
+      "mode": 33200,
+      "mtime_ns": 1795957165106166530,
+      "ctime_ns": 1795957165106211027
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.receipt.json",
+      "bytes": 114581,
+      "sha256": "c6068ea4d8a0e8c8503c34fbddffab43799cd402f335f3554f351bfb6b2bdaf1",
+      "inode": 1492619,
+      "mode": 33200,
+      "mtime_ns": 1795957171003274567,
+      "ctime_ns": 1795957171003274567
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inode": 1492419,
+      "mode": 33200,
+      "mtime_ns": 1795957165105128994,
+      "ctime_ns": 1795957165105328273
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/03-03-editor-existing.stdout.raw",
+      "bytes": 495213,
+      "sha256": "742a75916634772e55848cf9dd4aa66b6e6f291bd5ec673ef4950e744a81a1d2",
+      "inode": 1492422,
+      "mode": 33200,
+      "mtime_ns": 1795957170944690381,
+      "ctime_ns": 1795957170944690381
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/execution-result.json",
+      "bytes": 327435,
+      "sha256": "e46e712c26243687ae117f5f0a76fcc0facc16ff3a865103e4b516ee10d1ebeb",
+      "inode": 1492622,
+      "mode": 33200,
+      "mtime_ns": 1795957171839983774,
+      "ctime_ns": 1795957171839983774
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/final-full-guard.json",
+      "bytes": 3496,
+      "sha256": "e0020f1e9d602c34bf880e1fd80302d786d97593f24ddb59a722a16c6d3c0a6f",
+      "inode": 1492621,
+      "mode": 33200,
+      "mtime_ns": 1795957171831756373,
+      "ctime_ns": 1795957171831846929
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/input-monitor.jsonl",
+      "bytes": 315947,
+      "sha256": "8cd7f3e98e8f3d3d0a73bb150ae823261ac0de6c2682d28727789d99baa88860",
+      "inode": 1490480,
+      "mode": 33200,
+      "mtime_ns": 1795957171830690374,
+      "ctime_ns": 1795957171830690374
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/lock-acquired.json",
+      "bytes": 426,
+      "sha256": "0b5f48a9324e4f49b76a3085edb2d7660ca0cb6ae6d8a3ac3aa35f1e4847bc9a",
+      "inode": 1490476,
+      "mode": 33200,
+      "mtime_ns": 1795957116363690801,
+      "ctime_ns": 1795957116363690801
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/lock-probes.jsonl",
+      "bytes": 58214,
+      "sha256": "5b79f1c8b63a0973c522553445dd8aa1f44a5fbb218d6e3bb0ef92d7a23eb17a",
+      "inode": 1490479,
+      "mode": 33200,
+      "mtime_ns": 1795957171830690374,
+      "ctime_ns": 1795957171830690374
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/monitor-waits.json",
+      "bytes": 248,
+      "sha256": "77e0a355644f6dce9eb2d47b5ad428ad2130ff3bb0689b8a276ecbd394846985",
+      "inode": 1492620,
+      "mode": 33200,
+      "mtime_ns": 1795957171570609385,
+      "ctime_ns": 1795957171570681523
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/proc-baseline.json",
+      "bytes": 149205,
+      "sha256": "459bbb662dc146382af2522ce9d67078e70f2cd05fe4dda0d290591ef0e8ee0c",
+      "inode": 1490482,
+      "mode": 33200,
+      "mtime_ns": 1795957118676336232,
+      "ctime_ns": 1795957118676336232
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/proc-final.json",
+      "bytes": 149166,
+      "sha256": "92c093a0286010b8da446052ad681e06c44bc3a51773ed43f1c90580c2f8d2fa",
+      "inode": 1492623,
+      "mode": 33200,
+      "mtime_ns": 1795957171843794791,
+      "ctime_ns": 1795957171843794791
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/proc-monitor.jsonl",
+      "bytes": 1681250,
+      "sha256": "fc91435c0bf31dcf88213e108c451e80e97cdd70c26678d5b41a18f21d65bcaf",
+      "inode": 1490481,
+      "mode": 33200,
+      "mtime_ns": 1795957171134690379,
+      "ctime_ns": 1795957171134690379
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/s424-supervisor.py",
+      "bytes": 24368,
+      "sha256": "be0b12309b0a481771d361382b6d78d7bca480c6efa78fc027a53aee89fd2913",
+      "inode": 1490336,
+      "mode": 33200,
+      "mtime_ns": 1795957061433691225,
+      "ctime_ns": 1795957061433691225
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/seat-binding.json",
+      "bytes": 2495,
+      "sha256": "e72a8431ee52da31d249ccbc2753896a769a6bd8dbc431ce16702a48ce5a1009",
+      "inode": 1490477,
+      "mode": 33200,
+      "mtime_ns": 1795957116366374156,
+      "ctime_ns": 1795957116366474757
+    },
+    {
+      "path": "tasks/s423-evidence/run-02/recovery-01/supervisor-launch.json",
+      "bytes": 3077,
+      "sha256": "f1d2953e2d8096a4937e32b2c7e8879bef434e40648414535fe8e7185fd2eef7",
+      "inode": 1490478,
+      "mode": 33200,
+      "mtime_ns": 1795957116366756009,
+      "ctime_ns": 1795957116366801017
+    }
+  ],
+  "lock_held_at_seal": {
+    "fd_device": 88,
+    "fd_inode": 422,
+    "path_device": 88,
+    "path_inode": 422
+  },
+  "post_monitor_join_final_guard": true,
+  "final_guard_round": 119,
+  "report_path": "tasks/s424b-result.md"
+}

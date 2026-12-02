@@ -1,0 +1,1182 @@
+{
+  "time": "2026-11-29T08:59:03.090364+00:00",
+  "reason": "earlier failure/guard stop",
+  "cases": [
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteArrowPointerAndLiveAvailability",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteFilterSelectionAndReset",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteKeyboardFilterExecuteAndEscape",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=1180",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=false-width=760",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=1180",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteLayoutAndCapture/dark=true-width=760",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteQueryAndSourceComposition",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/growth",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteRichDraftGrowthAndReentrantOpening/reentry",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteStaleActionAndModalLifecycle",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestCommandPaletteWelcomeAndDocumentNavigation",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-false",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/bytes-busy-true",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-false",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/invalid-byte-budget-busy-true",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-false",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/new-name-busy-true",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-false",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostAdmissionBudgetRefusalsRetainFullState/prefix-busy-true",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/ambiguous",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/canceled",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/host-error",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-go",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-json",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/invalid-limits",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/limit",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/malformed",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/panic",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/service-canceled",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostCancellationAndFailureShape/unsupported-json-operation",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-composition",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/foreign-group",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/markless-pending",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostNativeInputAndForeignGroupsRemainOwned/native-compose",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOldPublicationCannotOverwriteLatest",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/activation-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/buffer-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/close-reopen",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/document",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/editor",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/journal-over-64",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/mode-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/profile-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/readonly-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/recover-draft",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reload",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/reopen-encoding",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/restore",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/selection-read",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostOwnerABAMatrix/text-undo",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-false",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingCapturesDispatcherAndRetiresStaleIntent/changed-true",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostPendingChangedTargetIsExplicitStale",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostRefusedCloseAndPersistenceStayRefused",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostShutdownUsesEngineCleanupBeforeLanguageJoin",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostSingleSlotCoalescesLatestIntent",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestLanguageHostUiOwnershipAndNoInlineFallback",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/A",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024FullPreviewAnd256SelectionsVersus1025AtomicLimit/B",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRename1024VirtualRowsDoNotNavigateSourceOrLoseListHandle",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameActualServiceGoBindingWorkBudgetRetainsNoPrefix",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameActualServiceTextBudgetRetainsNoPrefix",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameBusyLatestOnlyOneAnalyzerAndAdmittedDispatcher",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameBusySourceSelectionABARefusesOpenAndPendingDoesNotLaunch",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameCancelButtonsAndSavedActionsCannotConsumeReplacement",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameHostFailuresKeepNoUsablePrefix",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameInputErrorCannotPreserveNameTargetABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameInputErrorCannotPreserveSourceSelectionGenerationABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameLaterExplicitSaveBOMUTF16LEGBKAndUnrepresentableFailure",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameLocalBindingPreservesShadowCommentStringAndSelector",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameName512BytesAcceptedByBufferThenRejectedAt128UTF16Units",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameName513BytePasteIsAtomicAndRetainsSamePreview",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameCallbacksRetireOnlyPreviewAndSavedActionBeforeFrame",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/attachment-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/buffer-pointer",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/caret-only",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/commit-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/empty-preedit-end",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/field-replacement",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/mark-cancel",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/markless-refusal-cancel",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/readonly-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNameOpaqueIdentityWithoutCallbackOrFrameRejectsDelayedRealSuccess/view-release",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNamePasteDeleteUndoRedoAreRealGesturesAndNotABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-composition",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/field-foreign-group",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/marked-name",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/markless-name",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-composition",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameNativeNamePendingPointerAndForeignGroupsPreserveOwner/source-foreign-group",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePaletteNativeNameAndAccessibleControls760KeyboardPointer",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePendingNameNativeInputKeepsFieldAndOwnEscape",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/button",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewDoubleClickNeverConfirmsAndExplicitActionsApplyOnce/enter",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-composition-double",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/foreign-group-double",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/markless-double-escape",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-click-escape",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenamePreviewPendingAndForeignInputDoubleClickKeepsFieldOwner/pending-double-final",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameReadonlyAndOtherNativeFieldsGateEvenNoOp",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSameNameNoOpPreservesRedoAndNoApplyAction",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSavedConfirmAfterRealSaveAsNeverApplies",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/capture",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/captures-use",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/conflict",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/empty",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/import",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/keyword",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/newline",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/package",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/selector",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/space",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/syntax",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameServiceNameSyntaxConflictPackageAndSelectorOutcomes/underscore",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceActualNativeMarklessMultiRefusesWithoutLosingEscape",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceCoordinateSealAcrossPieceChunksAndUnicode",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/activation",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/bom",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/buffer-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/direction-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/document-readonly",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/editor",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/encoding",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/mode-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/name",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/new-tab",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/path",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/primary-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/readonly-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/route",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/secondary-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/selection-ABA",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/session",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameSourceIdentityABAAndMetadataNeverRepairOriginal/text-undo-journal",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameStandaloneHistoryAndGrowthRefusalsAreAtomic",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameTerminalOnChangeReplacementStateSurvives",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestRenameUnicodeExactNameLimitNoTrimAndSourceBudget",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestSyntaxPalettesMeetContrastAndFollowTheme",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeReadableColors",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeReadableColors/dark",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeReadableColors/light",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/empty_theme",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/new_config",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_preferences",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/no_theme",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_dark",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/saved_light",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/system_default",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeRestoreAndPersist/unknown_theme",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    },
+    {
+      "identity": "levnote.local/native/app::TestWorkbenchThemeSelectionPersists",
+      "run_count": 0,
+      "terminal_count": 0,
+      "status": "NOT_RUN",
+      "terminals": []
+    }
+  ]
+}

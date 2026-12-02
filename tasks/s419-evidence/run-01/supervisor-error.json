@@ -1,0 +1,6 @@
+{
+  "time_utc": "2026-11-29T10:58:19.499058+00:00",
+  "error": "Stop('stage failed/incomplete; later stages NOT_RUN')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/run-01/s420-supervisor.py\", line 313, in main\n    try:first,base=s.execute()\n                   ^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/run-01/s420-supervisor.py\", line 289, in execute\n    for i,s in enumerate(self.p['stages'],1):self.stage(i,s)\n                                             ^^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/projects/LevNote/tasks/s419-evidence/run-01/s420-supervisor.py\", line 258, in stage\n    if not res['stage_pass']:raise Stop('stage failed/incomplete; later stages NOT_RUN')\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStop: stage failed/incomplete; later stages NOT_RUN\n",
+  "stop_reason": "Stop('stage failed/incomplete; later stages NOT_RUN')"
+}

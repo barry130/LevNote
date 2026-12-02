@@ -1,0 +1,121 @@
+{
+  "time": "2026-11-29T06:24:34.709600+00:00",
+  "entries": [
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestDecodeImageComposesPNGAndJPEGWithoutPixelCopies",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestDecodeImageComposesPNGAndJPEGWithoutPixelCopies/jpeg",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestDecodeImageComposesPNGAndJPEGWithoutPixelCopies/png",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestDecodeImageTransfersRejectionAndCancellation",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestDecodeImageUsesDeclaredSizeWithoutReadingFile",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestImageBuiltinAdapterIsNeutralAndReadOnly",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestInstalledSourceOutlineFactoryRemainsSchema2Only",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestNativeDrawioRouteCapabilitiesAndTemplate",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestNativeRouteAdapterCapabilitiesTemplateAndSemanticOutline",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestNativeRouteAdapterCapabilitiesTemplateAndSemanticOutline/markdown",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestNativeRouteAdapterCapabilitiesTemplateAndSemanticOutline/mindmap",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    },
+    {
+      "package": "levnote.local/native/modules",
+      "test": "TestNativeRouteAdaptersOwnMutableCapabilities",
+      "runs": 1,
+      "terminals": 1,
+      "result": "PASS",
+      "ordered": true
+    }
+  ],
+  "counts": {
+    "PASS": 12
+  },
+  "top": 8,
+  "nested": 4,
+  "expectedCount": 8,
+  "expectedKind": "top",
+  "actualFull": 12,
+  "actualTop": 8,
+  "setEqual": true,
+  "missing": [],
+  "extra": [],
+  "packageTerminals": [
+    {
+      "Time": "2026-11-29T14:24:33.998753555+08:00",
+      "Action": "pass",
+      "Package": "levnote.local/native/modules",
+      "Elapsed": 0.081
+    }
+  ]
+}

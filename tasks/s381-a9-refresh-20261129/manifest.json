@@ -1,0 +1,55 @@
+{
+  "schema": "s381-material-manifest-v1",
+  "sealed_at": "2026-11-29T06:19:42.473905+00:00",
+  "meaning": "Preparation artifacts only; not source/Go approval, not A9 implementation or release.",
+  "excludes_self": true,
+  "file_count": 9,
+  "files": [
+    {
+      "path": "tasks/s381-a9-refresh-20261129/batches.json",
+      "bytes": 71006,
+      "sha256": "ff4f0bde85a03dc9fa6a3011d2bdc47e7a3c49dc71528e72c55836b210ccf711"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/conflicts.md",
+      "bytes": 14921,
+      "sha256": "47ff8419d68c389e63709c2d97f20acaf34a93037a76add1ae0d7ba52d18be1e"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/execution-and-review.md",
+      "bytes": 12834,
+      "sha256": "7f7077f41aee1e605262d8b13f4f176112494bd62fa4bd374daf348bee467fee"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/inputs.json",
+      "bytes": 23431,
+      "sha256": "5d49692017dcd65755612a14ac271fdbc2fe228b5aa393f036b469de3a2a7a3e"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/live-pins.json",
+      "bytes": 282047,
+      "sha256": "b368aa01d2dfea5d3e6662ed7364f4649eacd836c1807d9ed4377080cc60ade4"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/shared-host.md",
+      "bytes": 7308,
+      "sha256": "c44829ccf695f1f04059ec27167d8b3051d9545f3afa7dcf20a522efba6edb6a"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/verification.json",
+      "bytes": 55087,
+      "sha256": "00cf4608f28c6d93a1ddcd6157f2dce0d090bf95cffc844c88de2017e98fe7c5"
+    },
+    {
+      "path": "tasks/s381-a9-refresh-20261129/verify.py",
+      "bytes": 8432,
+      "sha256": "ae8fc19b8bcc841002317fc1e956473741732997bbb630e35948911818401a27"
+    },
+    {
+      "path": "tasks/s381-result.md",
+      "bytes": 15169,
+      "sha256": "6781edbc0a9c4a4da3b76e86180e61fd38d8bdc2607c00d01137231af0db5596"
+    }
+  ],
+  "report_goals_archive": "NOT_WRITTEN_OUTSIDE_ALLOWED_ROOT"
+}

@@ -1,0 +1,82 @@
+{
+  "time": "2026-11-29T07:52:03.992713+00:00",
+  "scope": "post-stop preservation only; not an under-lock evidence seal",
+  "flock_currently_held_by_this_process": false,
+  "generation": "S401-A15-Tab-Freeze-01",
+  "Go_commands_started": 0,
+  "stages_repeated": false,
+  "files": [
+    {
+      "path": "01-full-twenty-two.not-run.json",
+      "bytes": 3061,
+      "sha256": "75255133ee57f141f8f0d8e922dd97318bfb7997538dde5d1c12c8f0cd6e3090"
+    },
+    {
+      "path": "02-app-related-t02-color.not-run.json",
+      "bytes": 25080,
+      "sha256": "6f0c2700d50f97d1acd21362eaf9cc2d3bab7e4bd88bec669aa7aceca5a9a8b5"
+    },
+    {
+      "path": "03-editor-existing.not-run.json",
+      "bytes": 81064,
+      "sha256": "3eaa53ffe2d4970627b328d9203de5d9d78ed696c4197b8ab937b80695bc9c1d"
+    },
+    {
+      "path": "execution-result.json",
+      "bytes": 255611,
+      "sha256": "6298a7a2679c113f24bf5e805e001ab9d274fe9ba3efb608e8f9bcf097ed6b58"
+    },
+    {
+      "path": "final-full-guard.json",
+      "bytes": 525,
+      "sha256": "2dfae629d7dc88343f7f458a94efaae12bf5597e3a7c64a6753909db68d35d05"
+    },
+    {
+      "path": "launcher-tool-receipt.json",
+      "bytes": 1471,
+      "sha256": "65a1a834391edfd24ae1b79dc90869e6fc20c7a849b8c4fb4ba6754788a1cdf5"
+    },
+    {
+      "path": "post-monitor-final-guard.json",
+      "bytes": 536,
+      "sha256": "3373c262f2ba38075c3e29e570ff03024bd0291152b4b39f7da0c499ffeaa327"
+    },
+    {
+      "path": "post-monitor-final-proc.json",
+      "bytes": 101061,
+      "sha256": "01badbe8bc0623c454cd6e273ed6e2b457babbae8927cf29bf897ca0acfbcc03"
+    },
+    {
+      "path": "post-stop-environment-diagnostic.json",
+      "bytes": 25417,
+      "sha256": "0e2e92648d7f246e4bf6a2ca58d8644b2baea34a548cd1a6aff012e892e625c1"
+    },
+    {
+      "path": "post-stop-pins-and-selection.json",
+      "bytes": 10940,
+      "sha256": "aea21c3fb340a1af1cc42fc76e198c60ccd30566b65ba417cc5b09581d2f7acb"
+    },
+    {
+      "path": "proc-final.json",
+      "bytes": 101371,
+      "sha256": "5b1b3185a779502fe66f31d5d7a43d0a5818582dc344ab1d9d74fbc8222f00f3"
+    },
+    {
+      "path": "s403-supervisor.py",
+      "bytes": 25814,
+      "sha256": "b3a97e790cdf7ffd39fb061e108d6e5a62681db33a2e62902574fcb55a6a81f1"
+    },
+    {
+      "path": "supervisor-exception.json",
+      "bytes": 696,
+      "sha256": "6215bbbe460713fa7b1b84ecef8de5a3d4f6a66e86a1e585551e99e1898aced3"
+    }
+  ],
+  "project_report": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/s403-result.md",
+    "bytes": 8421,
+    "sha256": "4f9f43c65e1d9336deede452b2750a0b7a9de6f50e7fdaebb32c5aeac8e8d8ca"
+  },
+  "goals_report_written": false,
+  "under_lock_seal_completed": false
+}

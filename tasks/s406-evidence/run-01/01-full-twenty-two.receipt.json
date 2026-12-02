@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-29T08:17:02.840546+00:00",
+  "exit_code": -15,
+  "wait_complete": true,
+  "streams_joined": true,
+  "parent_timeout": false,
+  "owned_group_terminated": true,
+  "elapsed_seconds": 17.411217713000042,
+  "reader_errors": [],
+  "raw_fail_events": [
+    {
+      "Time": "2026-11-29T16:17:02.797795677+08:00",
+      "Action": "fail",
+      "Package": "levnote.local/native/app",
+      "Elapsed": 0,
+      "FailedBuild": "levnote.local/native/formats/markdown"
+    }
+  ],
+  "jsonl_result_ok": false
+}

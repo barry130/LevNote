@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-29T06:54:42.144951+00:00",
+  "kind": "EXECUTOR_MECHANICAL_CHECK_NOT_INDEPENDENT_REVIEW",
+  "verdict": "PASS",
+  "checks": {
+    "reviewerPreappointedAndPending": true,
+    "twoBuildCommandsExitsAndOriginalOutputs": true,
+    "exclusiveFlockCoversBothCommandsAndFinalGuard": true,
+    "sevenGuardsHonestOneExceptionZeroRelevantDrift": true,
+    "s395SourceScopeAndDependencyRecord": true,
+    "fivePinsAndConsumedBaselinesUnchanged": true,
+    "procScansNoOverlapNoErrorsNoConflictWait": true
+  },
+  "guards": 7,
+  "outsideScans": 4,
+  "monitorRows": 9,
+  "independentReview": "X139 PENDING"
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "name": "LF at EOF",
+    "source_bytes": 19,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      19
+    ],
+    "blocks": 1,
+    "go_executed": false
+  },
+  {
+    "name": "no ending at EOF",
+    "source_bytes": 18,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      18
+    ],
+    "blocks": 1,
+    "go_executed": false
+  },
+  {
+    "name": "CRLF adjacent block",
+    "source_bytes": 28,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      20
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "LF adjacent block",
+    "source_bytes": 26,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      19
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "CRLF trailing blank line",
+    "source_bytes": 22,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      20
+    ],
+    "blocks": 1,
+    "go_executed": false
+  },
+  {
+    "name": "CRLF blank lines before next paragraph",
+    "source_bytes": 29,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      20
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "LF blank lines before next paragraph",
+    "source_bytes": 25,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      19
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "CRLF whitespace blank line",
+    "source_bytes": 29,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      20
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "multiline CRLF paragraph",
+    "source_bytes": 37,
+    "parser_range": [
+      0,
+      28
+    ],
+    "fallback_range": [
+      0,
+      30
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "heading already includes CRLF",
+    "source_bytes": 29,
+    "parser_range": [
+      0,
+      22
+    ],
+    "fallback_range": [
+      0,
+      22
+    ],
+    "blocks": 2,
+    "go_executed": false
+  },
+  {
+    "name": "CR at EOF",
+    "source_bytes": 19,
+    "parser_range": [
+      0,
+      18
+    ],
+    "fallback_range": [
+      0,
+      19
+    ],
+    "blocks": 1,
+    "go_executed": false
+  }
+]

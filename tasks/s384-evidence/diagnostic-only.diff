@@ -1,0 +1,103 @@
+--- original/native/app/source_language_rename_tab_a15_test.go
++++ evidence-copy/native/app/source_language_rename_tab_a15_test.go
+@@ -2,6 +2,8 @@
+ 
+ import (
+ 	"errors"
++ "encoding/json"
++ "fmt"
+ 	"image"
+ 	"image/png"
+ 	"os"
+@@ -12,6 +14,7 @@
+ 
+ 	"github.com/egoist/mygo/ui"
+ 	"levnote.local/native/core/text"
++ "levnote.local/native/ui/editor"
+ 	"levnote.local/native/formats/code"
+ )
+ 
+@@ -105,7 +108,9 @@
+ 	b := d.buffer
+ 	state := []any{b.String(), b.Version(), b.ChangeStamp(), b.SelectionSet(), b.SelectionGeneration(), b.History(), b.CanUndo(), b.CanRedo(), b.InGroup(), d.field, d.request, d.epoch, a.sourceLanguage.request, a.sourceLanguage.presentation, a.sourceLanguage.task, a.sourceLanguage.action, a.sourceLanguage.auto}
+ 	t.Logf("Tab mods=%v expected=%q", mods, label)
++	s384Snapshot(t, a, tab, tester, "tab-before-"+label)
+ 	tester.Key(mods, ui.KeyTab)
++	s384Snapshot(t, a, tab, tester, "tab-after-"+label)
+ 	if label == "<preview-list>" { a15ListFocus(t, tester) } else { a15Focus(t, tester, label) }
+ 	languageUnchanged(t, tab, before)
+ 	if a.sourceLanguage.rename != d || !reflect.DeepEqual(state, []any{b.String(), b.Version(), b.ChangeStamp(), b.SelectionSet(), b.SelectionGeneration(), b.History(), b.CanUndo(), b.CanRedo(), b.InGroup(), d.field, d.request, d.epoch, a.sourceLanguage.request, a.sourceLanguage.presentation, a.sourceLanguage.task, a.sourceLanguage.action, a.sourceLanguage.auto}) {
+@@ -213,6 +218,7 @@
+ 	for _, kind := range []string{"source-preedit", "source-retained", "name-group", "find", "goto"} {
+ 		t.Log("scenario", kind)
+ 		a, tab, _, _, tester := a15RenameFixture(t); d := a.sourceLanguage.rename
++		s384Snapshot(t, a, tab, tester, "foreign-before-setup")
+ 		var cleanup func()
+ 		switch kind {
+ 		case "source-preedit": tab.Editor.SetMarkedText(nil, "拼", ui.TextInputRange{}); cleanup = func() { tab.Editor.HandleInput(ui.InputEvent{Kind:ui.InputKeyDown, Key:ui.KeyEscape}) }
+@@ -225,16 +231,23 @@
+ 		case "find": a.FindQueryComposing = true; cleanup = func() { a.FindQueryComposing = false }
+ 		case "goto": a.GoToLineComposing = true; cleanup = func() { a.GoToLineComposing = false }
+ 		}
++		s384Snapshot(t, a, tab, tester, "foreign-after-setup")
+ 		want := a.sourceRenameInputError()
+ 		if want == nil { t.Fatal("foreign input fixture has no gate error") }
+ 		before := languageState(tab); value, history, stamp := d.buffer.String(), d.buffer.History(), d.buffer.ChangeStamp()
+ 		for _, mods := range []ui.Modifiers{0, ui.Shift} {
++			s384Snapshot(t, a, tab, tester, fmt.Sprintf("foreign-before-tab-%d", mods))
+ 			tester.Key(mods, ui.KeyTab)
++			s384Snapshot(t, a, tab, tester, fmt.Sprintf("foreign-after-tab-%d", mods))
+ 			a15Focus(t, tester, "本文件符号新名称")
+ 			languageUnchanged(t, tab, before)
+ 			if d.buffer.String() != value || d.buffer.History() != history || d.buffer.ChangeStamp() != stamp || a.sourceRenameInputError() == nil || !strings.Contains(a.sourceLanguage.message, want.Error()) { t.Fatal("foreign input changed or original error not visible") }
+ 		}
+-		cleanup(); tester.Frame()
++		s384Snapshot(t, a, tab, tester, "foreign-before-cleanup")
++		cleanup()
++		s384Snapshot(t, a, tab, tester, "foreign-after-cleanup-before-frame")
++		tester.Frame()
++		s384Snapshot(t, a, tab, tester, "foreign-after-cleanup-frame")
+ 		a15Focus(t, tester, "本文件符号新名称") // no replay after recovery
+ 	}
+ }
+@@ -322,3 +335,40 @@
+ 		if size==128 { a15Generate(t,a,tab,q,tester);if len(d.patch)!=2{t.Fatal("128-unit identifier failed real service")} }
+ 	}
+ }
++
++// S384 diagnostics: isolated copy only. No focus, input, or assertion changes.
++var s384Sequence int
++func s384Snapshot(t *testing.T, a *App, tab *Tab, tester *ui.Tester, phase string) {
++ s384Sequence++
++ s := &a.sourceLanguage
++ ed := reflect.ValueOf(tab.Editor).Elem()
++ state := map[string]any{
++  "test":t.Name(), "phase":phase, "visible":s.visible,
++  "presentation":s.presentation, "presentation_current":a.sourceLanguagePresentationCurrent(),
++  "session":s.session, "activation":s.activation, "request":s.request,
++  "status":s.status, "reason":s.reason, "message":s.message, "app_message":a.Message,
++  "owner":fmt.Sprintf("%p",s.owner), "rename":fmt.Sprintf("%p",s.rename),
++  "source_input_error":fmt.Sprint(tab.Editor.InputActionError()),
++  "rename_input_error":fmt.Sprint(a.sourceRenameInputError()),
++  "source_text":tab.Doc.Buffer.String(), "source_version":tab.Doc.Buffer.Version(),
++  "source_selection_generation":tab.Doc.Buffer.SelectionGeneration(),
++  "source_selection":tab.Doc.Buffer.SelectionSet(), "source_history":tab.Doc.Buffer.History(),
++  "composition_generation":ed.FieldByName("compositionGeneration").Uint(),
++  "source_composing":ed.FieldByName("composing").Bool(),
++ }
++ if d := s.rename; d != nil {
++  state["original_target"] = fmt.Sprintf("%+v",d.original.target)
++  state["original_valid_error"] = fmt.Sprint(a.sourceRenameOriginalValid(d))
++  state["name_text"] = d.buffer.String()
++  state["field"] = fmt.Sprintf("%p",d.field)
++ }
++ state["toolkit"] = json.RawMessage(tester.S384DiagnosticSnapshot())
++ state["name_access"], state["name_found"] = tester.Access("本文件符号新名称")
++ state["source_access"], state["source_found"] = tester.Access("文档编辑区")
++ // Capture editor type in the compile-time diagnostic helper without touching its implementation.
++ var _ *editor.Editor = tab.Editor
++ b, err := json.MarshalIndent(state,"","  "); if err != nil { t.Fatal(err) }
++ path := filepath.Join(os.Getenv("S384_SNAPSHOT_DIR"),fmt.Sprintf("%02d.json",s384Sequence))
++ if err := os.WriteFile(path,append(b,'\n'),0600); err != nil { t.Fatal(err) }
++ t.Logf("S384 snapshot %s phase=%s",path,phase)
++}

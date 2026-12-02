@@ -1,0 +1,18 @@
+{
+  "path": "/tmp/levnote-native-go.slot.lock",
+  "fd": 3,
+  "device": 88,
+  "inode": 422,
+  "mode": 33152,
+  "flock": "LOCK_EX|LOCK_NB own supervisor fd",
+  "pid": 4668,
+  "namespace_pid": 2,
+  "starttime": "163747",
+  "namespace": {
+    "pid": "pid:[4026532749]",
+    "mnt": "mnt:[4026532925]",
+    "user": "user:[4026532748]"
+  },
+  "proc_locks_pid_matching": "DISABLED",
+  "time_utc": "2026-11-29T12:58:36.363394+00:00"
+}

@@ -1,0 +1,108 @@
+--- a/native/formats/markdown/export.go
++++ b/native/formats/markdown/export.go
+@@ -974,8 +974,22 @@
+ 	if !found { return false }
+ 	// Whole-block fallback keeps valid HTML even for images inside a heading or
+ 	// list, and retains every original byte (including fences and CRLF).
++	raw := s.doc.Raw()
++	end := block.Range.End
++	// Ordinary paragraph ranges end at lineContentEnd, before the final EOL.
++	// Include exactly that one original ending, never scan across blank lines
++	// or into the next block. Other blocks (and raw table paragraphs) already
++	// include their ending; preserve their existing source spans unchanged.
++	if block.Kind == BlockParagraph && end > block.Range.Start && raw[end-1] != '\r' && raw[end-1] != '\n' {
++		if end < len(raw) && raw[end] == '\r' {
++			end++
++			if end < len(raw) && raw[end] == '\n' { end++ }
++		} else if end < len(raw) && raw[end] == '\n' {
++			end++
++		}
++	}
+ 	out.WriteString("<pre class=\"levnote-resource-source\">")
+-	out.escaped(s.doc.Raw()[block.Range.Start:block.Range.End])
++	out.escaped(raw[block.Range.Start:end])
+ 	out.WriteString("</pre>\n")
+ 	for _, r := range s.resources {
+ 		if r.failure != "" && r.identity.ByteRange.Start >= block.Range.Start && r.identity.ByteRange.End <= block.Range.End {
+--- a/native/formats/markdown/export_bytes_test.go
++++ b/native/formats/markdown/export_bytes_test.go
+@@ -566,6 +566,79 @@
+ 		t.Fatalf("original/fallback/structural warnings not all retained: %#v", mixed.warnings)
+ 	}
+ 	ma.Release(); mixed.Release()
++	// Boundary cases stay inside O32. Full literal HTML expectations detect a
++	// missing ending, a duplicated ending, blank-line capture or a swallowed
++	// next block; the parser's original half-open ranges must stay unchanged.
++	for _, tc := range []struct {
++		name, source, wantBody string
++		rangeEnd, blocks int
++	}{
++		{
++			"LF at EOF", "![图](字%20.png)\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++		{
++			"no ending at EOF", "![图](字%20.png)",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++		{
++			"CRLF adjacent block", "![图](字%20.png)\r\n# next\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<h1 id=\"next\">next</h1>\n",
++			18, 2,
++		},
++		{
++			"LF adjacent block", "![图](字%20.png)\n# next\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<h1 id=\"next\">next</h1>\n",
++			18, 2,
++		},
++		{
++			"CRLF trailing blank line", "![图](字%20.png)\r\n\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++		{
++			"CRLF blank lines before next paragraph", "![图](字%20.png)\r\n\r\n\r\n尾\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>尾</p>\n",
++			18, 2,
++		},
++		{
++			"LF blank lines before next paragraph", "![图](字%20.png)\n\n\n尾\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>尾</p>\n",
++			18, 2,
++		},
++		{
++			"CRLF whitespace blank line", "![图](字%20.png)\r\n \t\r\n尾\r\n",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<p>尾</p>\n",
++			18, 2,
++		},
++		{
++			"multiline CRLF paragraph", "前\r\n![图](字%20.png)\r\n尾\r\n\r\n---\r\n",
++			"<pre class=\"levnote-resource-source\">前\r\n![图](字%20.png)\r\n尾\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<hr>\n",
++			28, 2,
++		},
++		{
++			"heading already includes CRLF", "# ![图](字%20.png)\r\n\r\n---\r\n",
++			"<pre class=\"levnote-resource-source\"># ![图](字%20.png)\r\n</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n<hr>\n",
++			22, 2,
++		},
++		{
++			"CR at EOF", "![图](字%20.png)\r",
++			"<pre class=\"levnote-resource-source\">![图](字%20.png)\r</pre>\n<p class=\"levnote-resource-warning\">资源未渲染：missing-resource</p>\n",
++			18, 1,
++		},
++	} {
++		boundary := a9HTMLCapture(t, tc.source, a9HTMLIdentity(tc.source), nil, nil, options, request)
++		if boundary.Source() != tc.source || len(boundary.doc.Blocks) != tc.blocks || boundary.doc.Blocks[0].Range != (SourceRange{0, tc.rangeEnd}) {
++			t.Fatalf("%s: source or parser ranges changed: %#v", tc.name, boundary.doc.Blocks)
++		}
++		artifact := a9HTMLExport(t, boundary, exportTestPrefix+tc.wantBody+exportTestSuffix)
++		if boundary.WarningCount() != 2 || boundary.WarningAt(0).Code != "image-reference" || boundary.WarningAt(1).Code != "missing-resource" {
++			t.Fatalf("%s: fallback lost warnings: %#v", tc.name, boundary.warnings)
++		}
++		artifact.Release(); boundary.Release()
++	}
+ 	// A cancellation after successful capture still revokes Count/Export.
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	root := a9HTMLIdentity(a9HTMLSource)

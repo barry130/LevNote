@@ -1,0 +1,3 @@
+013ed2422548b196673f6f3185dee3737b608f50c9f6123348d16de8e47aaa52  native/app/assets.go
+54998cde573bb474a8b64c9fba29bab67ee52b83fabc1a74822dafe05d13f762  native/app/app_test.go
+b2f3094cf9a432369135f7f0937225a4ea76e238a78af1de855700c05dd92b56  native/app/markdown_image_reference_app_test.go

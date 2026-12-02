@@ -1,0 +1,5608 @@
+{
+  "original_checks": [
+    {
+      "path": ".localtools/env.sh",
+      "match": true
+    },
+    {
+      "path": ".localtools/native-go.sh",
+      "match": true
+    },
+    {
+      "path": "native/app/acceptance_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/app.go",
+      "match": true
+    },
+    {
+      "path": "native/app/app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/autonomous_reliability_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/autosave.go",
+      "match": true
+    },
+    {
+      "path": "native/app/autosave_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/binary.go",
+      "match": true
+    },
+    {
+      "path": "native/app/binary_actions.go",
+      "match": true
+    },
+    {
+      "path": "native/app/binary_keyboard_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/binary_lane.go",
+      "match": true
+    },
+    {
+      "path": "native/app/binary_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/close_plan.go",
+      "match": true
+    },
+    {
+      "path": "native/app/close_plan_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/close_poison_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/command_palette.go",
+      "match": true
+    },
+    {
+      "path": "native/app/command_palette_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/declarative_outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/docblock_reference_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/document_growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/draft_recovery.go",
+      "match": true
+    },
+    {
+      "path": "native/app/draft_recovery_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/drawio_alignment_app_guards_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/drawio_alignment_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/drawio_clone_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/drawio_multi_delete_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/drawio_route_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/drawio_worker_stage2_capture_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_lane.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_packages.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_packages_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_packages_capture_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_packages_lifecycle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_packages_store_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/engine_packages_ui.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export_drawio_worker_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export_mindmap_worker_bundle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export_mindmap_worker_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export_worker.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export_worker_bundle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/export_worker_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/find_keyboard_lifecycle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/find_keyboard_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/find_whole_word_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/findbar_layout_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/format_routing_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/history_notice_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/issues_export.go",
+      "match": true
+    },
+    {
+      "path": "native/app/issues_export_budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/issues_export_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/layout_recovery_20261121_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/list_handle_lifetime_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/list_lifetime.go",
+      "match": true
+    },
+    {
+      "path": "native/app/list_lifetime_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/live_tab_admission_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_alignment_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_cells_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_columns_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_image_reference_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_inline_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_links_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_rows_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_tables_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/markdown_tasks_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/mindmap_fields_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/mindmap_markers_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/mindmap_tags_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/modern_workbench_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/open_documents.go",
+      "match": true
+    },
+    {
+      "path": "native/app/open_documents_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/app/outline_builtin_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/oversize_preview_app_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/plugin_fixture_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/plugin_publication_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/plugins.go",
+      "match": true
+    },
+    {
+      "path": "native/app/preview_worker.go",
+      "match": true
+    },
+    {
+      "path": "native/app/preview_worker_bundle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/preview_worker_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/real_view_integration_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/reference.go",
+      "match": true
+    },
+    {
+      "path": "native/app/reference_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/reload_recovery_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/reopen_closed.go",
+      "match": true
+    },
+    {
+      "path": "native/app/reopen_closed_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/replace_readonly_flush_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/save_publication_notice_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/search_navigation.go",
+      "match": true
+    },
+    {
+      "path": "native/app/search_navigation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_cut_composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_folding.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_folding_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_auto_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_completion.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_completion_controls_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_completion_find_focus_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_completion_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_controls_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_intent_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_lifecycle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_navigation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_rename.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_rename_controls_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_rename_lifecycle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_rename_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_route_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_save_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_shortcut_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_ui.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_language_worker.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_multi_pending_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_navigation.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_navigation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_outline_navigation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_paste_composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_paste_identity_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/source_plugin_outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/state.go",
+      "match": true
+    },
+    {
+      "path": "native/app/tab_retention_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/tab_workflow_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/view.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workbench_capture_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workbench_chrome.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workbench_icons.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workbench_layout_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workbench_theme.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workbench_theme_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workers.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workers_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workspace.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workspace_result_stale_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workspace_snapshot_controls_test.go",
+      "match": true
+    },
+    {
+      "path": "native/app/workspace_snapshot_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote/main.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-drawio-svg/main.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-drawio-svg/main_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-markdown-export/image_reference_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-markdown-export/main.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-markdown-export/main_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-preview/main.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-preview/main_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-preview/scene.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-preview/scene_style_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-preview/scene_test.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-svg/main.go",
+      "match": true
+    },
+    {
+      "path": "native/cmd/levnote-mindmap-svg/main_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/atomic.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/atomic_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/atomic_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/atomic_windows_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/binary.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/binary_copy.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/binary_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/disk.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/disk_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/document.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/document_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/encoding.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/fingerprint_boundary_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/fingerprint_conflict_public_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/fingerprint_directory_sync_public_linux_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/fingerprint_encoding_public_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/fingerprint_public_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/legacy_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/prepared_state.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/prepared_state_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/prepared_state_windows_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/private_state_retry_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/private_state_retry_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/publication_error_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/state.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/state_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/utf8_save_benchmark_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/utf8_save_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/document/windows_retry_conflict_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginecatalog/catalog.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginecatalog/catalog_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineipc/decode.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineipc/drawio_request_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineipc/json.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineipc/protocol.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineipc/protocol_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/bundle.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/bundle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/bundle_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/drawio_managed_bundle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/drawio_runtime_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/drawio_worker_resources_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/engines_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/managed.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/managed_bundle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/managed_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_files.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_guard_windows_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_inventory.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_inventory_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_other.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_state.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_store.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_store_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_types.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_verify.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/package_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/platform_other.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/process_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/run.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/runner.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/runner_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/types.go",
+      "match": true
+    },
+    {
+      "path": "native/core/engineruntime/worker_resources_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginescene/admission_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginescene/decode.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginescene/encode.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginescene/numeric_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginescene/scene.go",
+      "match": true
+    },
+    {
+      "path": "native/core/enginescene/scene_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/catalog.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/catalog_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/inventory_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/message.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/message_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/resources_en.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/resources_zh_cn.go",
+      "match": true
+    },
+    {
+      "path": "native/core/i18n/testdata/a15s1-strings.json",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/declarative.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/fixture_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/native_route.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/plugins_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/registry.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/schema2_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/schema3_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/plugins/settings_publication_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/field_plan.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/field_plan_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/find.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/find_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/workspace.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/workspace_snapshot.go",
+      "match": true
+    },
+    {
+      "path": "native/core/search/workspace_snapshot_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/binary.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/binary_structural_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/binary_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/budget.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/builder.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/load.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/load_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/output.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/output_benchmark_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/output_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/prepared.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/prepared_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/session.go",
+      "match": true
+    },
+    {
+      "path": "native/core/session/session_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/buffer.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/buffer_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/composition_net_change.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/composition_net_change_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/grapheme.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/line_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/line_edit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/lookup_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/multi_composition.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/multi_composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/multi_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/multi_edit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/patch.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/patch_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/range_map.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/range_map_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/retention_test.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/selection_set.go",
+      "match": true
+    },
+    {
+      "path": "native/core/text/selection_set_test.go",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/README.md",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/mygo-v0.8.3-bitmap-dispose.patch",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/mygo-v0.8.3-native-input-files.json",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/mygo-v0.8.3-native-input.patch",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/mygo-v0.8.3-no-startup-cleanup.patch",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/mygo-v0.8.3-patch-files.json",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/refresh.ps1",
+      "match": true
+    },
+    {
+      "path": "native/dependency-patches/verify_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/API.md",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/lexer.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/lexer_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_binding.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_binding_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_go.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_json.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_rename.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_rename_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/service_work_budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/structure.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/structure_budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/structure_go_json.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/structure_scan.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/structure_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/code/types.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/canonical_container_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/clone_cells.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/clone_cells_correction20261117_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/clone_cells_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/complex_shapes_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/delete.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/delete_cells_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/delete_refusal_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/delete_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/drawio_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/edit.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/issue_scope.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/issue_scope_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/parse.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/positions.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/positions_parse_points_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/positions_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/source_retention_benchmark_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/source_retention_fixture_identity_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/source_retention_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/svg.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/svg_budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/testdata/svg-prechange-oracle.json",
+      "match": true
+    },
+    {
+      "path": "native/formats/drawio/types.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/docblock.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/docblock_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/export.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/export_bytes_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/image_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/inline.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/inline_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/inline_edit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/markdown_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/nested_list_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/parser.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_alignment.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_alignment_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_column_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_column_edit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_edit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_minimum_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/table_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/tasks_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/types.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/markdown/warnings.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/edit.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/fields.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/fields_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/json.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/layout.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/layout_outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/mindmap_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/parse.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/presentation.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/presentation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/serialize.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/style.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/style_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/svg.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/svg_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/tags.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/tags_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/README.md",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/blank-long.json",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/blank-long.mindmap",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/blank-long.svg",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/left-plain.json",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/left-plain.mindmap",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/left-plain.svg",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/negative-unsafe.json",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/negative-unsafe.mindmap",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/negative-unsafe.svg",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/right-rich.json",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/right-rich.mindmap",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/testdata/presentation/right-rich.svg",
+      "match": true
+    },
+    {
+      "path": "native/formats/mindmap/types.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/admission.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/admission_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/budget.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/decode.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/decode_test.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/exif.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/jpeg.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/raster/png.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/sourceoutline/line.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/sourceoutline/scan.go",
+      "match": true
+    },
+    {
+      "path": "native/formats/sourceoutline/scan_test.go",
+      "match": true
+    },
+    {
+      "path": "native/go.mod",
+      "match": true
+    },
+    {
+      "path": "native/go.sum",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/adapter.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/color.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/draft.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/draw.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_alignment.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_alignment_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_clone.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_clone_correction20261117_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_clone_history_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_delete.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_delete_field_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_delete_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_gesture.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_gesture_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_multi_clone_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_multi_delete_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_redo_release_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_selection.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/drawio_shapes_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/edit.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/export_request.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/export_request_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/export_safety_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/field_link.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/field_search.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/field_search_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/field_search_ui.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/field_search_ui_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/fields.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/fields_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/geometry.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/graphview_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/images/mindmap-markers-dark-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/images/mindmap-markers-light-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/images/mindmap-markers-recovery-dark-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/images/mindmap-markers-recovery-light-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/input.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/markers.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/markers_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/mindmap_presentation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/mindmap_svg.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/preview_limit.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/preview_limit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/recovery_button_controls_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/recovery_button_owner_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/recovery_identity_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/render_cache.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/resources_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/safety_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_colors_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_find_focus_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_preview.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_preview_draw.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_preview_input.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_preview_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/scene_refresh_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/styles.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/styles_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/sync.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/tags.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/tags_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/tags_ui.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/view_ui.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/graphview/warning_input_20261121_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/image_composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/imageview/adapter.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/imageview/geometry.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/imageview/imageview_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/imageview/input.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/imageview/ui.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/imageview/view.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/artifacts/acceptance/markdown-cell-view-20261108-final/table-cell-invalid-dark-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/artifacts/acceptance/markdown-cell-view-20261108-final/table-cell-invalid-light-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/artifacts/acceptance/markdown-cell-view-20261108-final/table-cell-staged-dark-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/artifacts/acceptance/markdown-cell-view-20261108-final/table-cell-staged-light-760x480.png",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/blocks.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft_action_reentry_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft_commit_receipt_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft_owner_reentry_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft_recovery.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft_recovery_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/draft_ui_reporting_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/fenced_draft_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/history.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/history_guard_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/history_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/image_reference_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/inline_actions.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/inline_actions_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/links.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/links_probe_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/links_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/nested_list_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/partial_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/preview_limit.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/preview_limit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/recovery_identity_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/reference.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/reference_release_reentry_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/reference_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/reference_ui_reporting_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/resources_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/rows.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_actions.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_alignment.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_alignment_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_cell.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_cell_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_columns.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_columns_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_rows.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/table_rows_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/tables.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/tables_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/tasks.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/tasks_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/view.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/markdownview/view_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/modules.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/native_route_test.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/sourceview/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/modules/sourceview/outline_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/benchmark_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/confirmed_change.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/confirmed_change_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/contract.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/draft_recovery.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/editor.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/editor_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/export_request.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/field_limit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/field_search.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/folding.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/folding_geometry_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/folding_line_commands_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/folding_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/geometry_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/growth_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/image.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/input_acceptance_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/input_admission.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/input_admission_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_budget_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_edit_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_host_guard_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_navigation_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_reentry_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_shortcut_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/language_snapshot_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/layout.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/line_commands.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/line_commands_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/multi_clipboard_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/multi_composition_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/multi_folding_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/multi_lifecycle_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/native_cancel_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/native_input.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/scene.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/tab_navigation_a15_test.go",
+      "match": true
+    },
+    {
+      "path": "native/ui/editor/word_selection_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/.gitignore",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/LICENSE",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/README.md",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/abi_amd64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/abi_arm64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/abi_loong64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/cdecl.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/cgo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlerror.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_android.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_freebsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_netbsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_nocgo_freebsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_nocgo_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_nocgo_netbsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_playground.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/dlfcn_stubs.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/func.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/gen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/go_runtime.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/cgo/dlfcn_cgo_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/cgo/empty.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/cgo/syscall_cgo_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/abi_amd64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/abi_arm64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/abi_loong64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/abi_ppc64x.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/abi_riscv64.h",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_386.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_arm.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_loong64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_ppc64le.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_riscv64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/asm_s390x.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/callbacks.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/doc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/fakecgo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/freebsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_freebsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_libinit.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_netbsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_setenv.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/go_util.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/iscgo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/libcgo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/libcgo_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/libcgo_freebsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/libcgo_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/libcgo_netbsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/netbsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/setenv.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/threadentry_amd64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/threadentry_noasm.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_386.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_arm.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_386.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_arm.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_loong64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_ppc64le.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_riscv64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_linux_s390x.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_loong64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_ppc64le.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_riscv64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/trampolines_s390x.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/zsymbols.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/zsymbols_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/zsymbols_freebsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/zsymbols_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/zsymbols_netbsd.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/ztrampolines_darwin.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/ztrampolines_freebsd.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/ztrampolines_linux.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/ztrampolines_netbsd.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/fakecgo/ztrampolines_stubs.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/internal/strings/strings.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/is_ios.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/nocgo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/objc/objc_block_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/objc/objc_runtime_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_amd64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_arm.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_arm64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_loong64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_ppc64le.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_riscv64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/struct_s390x.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_386.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_arm.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_loong64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_ppc64le.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_riscv64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_s390x.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_386.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_arm.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_loong64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_ppc64le.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_riscv64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/sys_unix_s390x.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_32bit.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_cgo_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_notstackargs.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_ppc64le.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_stackargs_ppc64le.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_stackargs_s390x.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/syscall_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_386.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_arm.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_loong64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_ppc64le.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_riscv64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/ebitengine/purego/zcallback_s390x.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/.gitattributes",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/.gitignore",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/AGENTS.md",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/LICENSE",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/README.md",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/active.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/app.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/appfile.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/auth.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/backend_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/backend_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/backend_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/backend_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/backend_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/bridge.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/bridge_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/bun.lock",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/channel.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/channel_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/clipboard.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/color.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/content.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/content_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/content_rules_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/context_menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/context_menu_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/cookies.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/deeplink.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/dev.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/dialog.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/dmabuf_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_file.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_flow.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_recovery.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_service.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/document_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/downloads.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/events.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/find.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/fit_content.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/flyout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/frontend.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/catalog.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/cldr.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/compact.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/currency.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/date.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/dtpg.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/format.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/format_tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/gen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/i18n.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/interval.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/languages.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/message.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/number.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/parent.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/plural.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/pseudo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/region.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/relative.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/relative_tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/i18n/tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/accelerator/accelerator.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/accelerator/keysym.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/bridge/bridge.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/bridge/bridge.js",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/contentrules/contentrules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/contentrules/cosmetic.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/access.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/access_text.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/app.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/apps.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/auth.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/cf.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/child_window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/clipboard.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/content_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/context_menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/cookies.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/deeplink.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/dialog.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/dock.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/hotkey.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/icon.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/ideographs.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/locale.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/login.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/network.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/notify.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/notify_communication.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/notify_image.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/nowplaying.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/objc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/popover.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/power.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/replace.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/scheme.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/secrets.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/session.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/surface_drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/surface_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/system.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/testhooks.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/webview.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/darwin/window_drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gamut/gamut.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/bands.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/corners.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/cull.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/classes.hlsl",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/d3d11.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/device/device.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/effect.hlsl",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/effectcache.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/latency.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/offscreen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/shader.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/shader.hlsl",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/d3d11/shaders.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/damage.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/effect.glsl",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/gl.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/load_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/load_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/offscreen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/present.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/read.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gl/shader.glsl",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/gpu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/compile.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/effect.metal",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/metal.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/offscreen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/pipelines.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/precompile.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/present.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/shader.metal",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/shadereffect.metal",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/metal/shaderlib.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/retirement.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/stats.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/sum.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/gpu/transform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/i18nlink/i18nlink.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/l10n/catalog_gen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/l10n/en.json",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/l10n/l10n.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/l10n/languages_gen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/l10n/messages/en.json",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/app.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/apps.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/auth.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/clipboard.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/content_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/context_menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/cookies.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/deeplink.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/dialog.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/dmabuf.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/download.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/ffi.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/flyout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/glprobe.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/hotkey.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/hotkey_portal.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/icon.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/keyrepeat.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/layer.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/locale.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/login.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/menuicon.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/network.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/notify_image.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/nowplaying.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/panel.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/portal.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/power.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/replace.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/scheme.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/secrets.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/session.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/session_state.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/style.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/surface_access.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/surface_drop.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/surface_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/system.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/testhooks.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/testhooks_gl.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/testhooks_surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/titlebar.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/touch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/webview.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/linux/window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/menuicon/menuicon.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/access.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/auth.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/clicks.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/clipboard.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/content_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/context_menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/cookies.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/flyout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/heldkeys.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/keycode.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/pip.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/platform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/text_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/texts.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/platform/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/blur.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/canvas.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/clipmask.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/corner.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/damage.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/effect.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/pixels_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/pixels_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/pixels_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/raster.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/team.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/raster/transform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/rope/rope.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/rope/text.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/atlas.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/damage.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/effect.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/fold.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/image_retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/oklab.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/retirement.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/scene.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/scene/transform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/schemehost/schemehost.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/surface/automation.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/surface/surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/colors.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/compile.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/dom.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/geom.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/render.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/stroke.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/style.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/svg/svg.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/canvas_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/caret.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/coretext_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/decoration.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/dwrite_objects_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/dwrite_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/edit.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/engine.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/engine_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/join.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/lang.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/layout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/numbers_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/pango_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/paragraph.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/raster.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/rundelegate_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/rundelegate_darwin_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/rundelegate_darwin_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/shadow.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/stroke.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/stub.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/word.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/text/wrap_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/tsgen/generate.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/tsgen/names.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/tsgen/source.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/tsgen/types.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/unsupported/unsupported.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/unsupported/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/bsdiff.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/delta.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/desktop.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/files.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/github.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/suffix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/update/update.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/vec/vec.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/watchdriver/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/cookies.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/files.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/network.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/nowplaying.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/recent_docs.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/secrets.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/web.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/web/window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/webview2/registry_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/webview2/registry_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/webview2/webview2.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/abi_amd64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/abi_arm64.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/app.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/apps.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/auth.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/clipboard.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/com.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/compositor.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/content_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/context_menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/cookies.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/cursor.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/darkmenu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/deeplink.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/dialog.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/dips.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/flyout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/icon.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/jumplist.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/keys.js",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/locale.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/login.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/menudraw.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/menuicon.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/mimetypes.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/network.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/notify_image.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/nowplaying.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/pointer.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/power.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/registry.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/replace.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/secrets.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/session.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/surface_access.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/surface_drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/surface_drop.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/surface_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/system.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/taskbar.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/testhooks.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/testhooks_surface.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/titlebar.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/topedge.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/trash.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/tray.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/uia_amd64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/uia_arm64.s",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/uia_grid.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/uia_text.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/webview.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/webview2.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/webview2_options.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/webview_embed.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/webview_keys.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/win32.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/internal/windows/window_state.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ipc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ipc_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/jumplist.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/locale.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/locale_file.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/locale_file_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/login.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/loop.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/menu_icon_svg.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/menu_text.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/menuicon_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/mise.toml",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/modules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/mygo.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/netproxy/netproxy.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/netproxy/parse.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/netproxy/system_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/netproxy/system_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/netproxy/system_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/netproxy/system_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/network.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/notification_image_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/notification_sender_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/nowplaying.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/nowplaying_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/package.json",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/page.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/paths.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/pdf.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/pdf_text.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/pdf_text_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/pdf_text_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/permissions.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/plugin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/power.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/protocol.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/protocol_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/random.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/random_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/recent_docs.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/secrets.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/session.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/session_state.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/signal_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/signal_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/single_instance.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/single_instance_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/stat_identity.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/stat_identity_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/stat_identity_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/transfer/data.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/transfer/drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/tsconfig.json",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/typescript.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/typescript_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/access.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/access_live.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/actions.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/api_gen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/automation.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/automation_off.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/base.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/bitmap.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/bitmap_retirement_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/cache.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/canvas.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/cellselect.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/collapsible.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/color.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/colorpicker.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/combobox.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/content.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/context.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/data_drag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/date.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/decimal.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/diagnostics.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/direction.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/doc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/dragdrop.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/draggable.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/dragselect.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/drop.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editable.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editor.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editor_history.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editor_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editor_layout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editor_navigation.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/editor_selection.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/effect.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/element.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/feedback.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/fit.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/focus_binding.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/focus_events.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/focusgroup.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/form.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/frame.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/framestats.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gif.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/glyphs.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gpu_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gpu_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gpu_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gpu_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gpu_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/grid.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/gridview.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/group.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/handler.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/handles_debug.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/handles_release.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/headless.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/indicators.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inline.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_details.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_edit.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_editor.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_editor_exec.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_editor_none.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_editor_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_editor_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_gocode.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_layout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_off.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_overlay.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/inspector_panel.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/keys.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/layout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/layoutcache.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/list.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/list_builder.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/local_close.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/locale.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/mask.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/masklayers.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/match.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/material.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/menu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/menupresentation.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/morph.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/motion.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/nativeglass.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/number.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/outline.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/paint.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/path.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/polyline.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/popovermenu.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/pose.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/preferences.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/ref.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/repaint.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/richtext.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/router.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/router_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/rowclick.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/runtime.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/scope.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/scroll.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/scrollbar.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/selection.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/services.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/sidebar.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/snap.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/split.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/sticky.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/svg.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/table.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/tabs.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/tester_access.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/text_buffer.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/text_input_cancel_test.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/text_input_client.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/text_layout.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/textarea.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/textbuffer.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/textbuffer_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/textinput.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/textlines.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/textselection.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/theme.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/timeinput.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/timeline.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/toast.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/toggle.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/toolbar.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/tooltip.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/transform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/transition.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/tree.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/value_input.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/video.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/visibility.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/webview.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/wheel.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/widecolor.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/widgets.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/zindex.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/ui/zoom.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/updater.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/updater_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/vibrancy.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_entries_darwin.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_entries_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_hints.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_hints_linux.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_hints_other.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_identity_plan9.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_identity_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_identity_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_path_unix.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_path_windows.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/watch_scan.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/webview.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/window.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/window_state.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/egoist/mygo/window_state_js.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/LICENSE",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/bidi/bidi.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/bidi/bracket.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/bidi/core.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/bidi_class.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/combining_classes.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/decomposition.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/east_asian_width.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/emojis.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/general_category.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/grapheme_break.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/indic_conjunct_break.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/line_break.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/mirroring.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/unicode.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/vertical_orientation.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/internal/unicodedata/word_break.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/language/language.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/language/language_table_gen.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/language/scripts.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/language/scripts_table.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/segmenter/segmenter.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/segmenter/unicode14_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/github.com/go-text/typesetting/segmenter/unicode29_rules.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/LICENSE",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/PATENTS",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/bmp/reader.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/bmp/writer.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/colornames/colornames.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/colornames/table.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/internal/safemath/safemath.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/riff/riff.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/decode.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/filter.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/idct.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/partition.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/pred.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/predfunc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/quant.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/reconstruct.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8/token.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8l/decode.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8l/huffman.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/vp8l/transform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/webp/decode.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/image/webp/doc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/LICENSE",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/PATENTS",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/publicsuffix/data/children",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/publicsuffix/data/nodes",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/publicsuffix/data/text",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/publicsuffix/list.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/net/publicsuffix/table.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/LICENSE",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/PATENTS",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/encoding.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/internal/identifier/identifier.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/internal/identifier/mib.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/internal/internal.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/simplifiedchinese/all.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/simplifiedchinese/gbk.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/simplifiedchinese/hzgb2312.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/encoding/simplifiedchinese/tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/common.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compact/compact.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compact/language.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compact/parents.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compact/tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compact/tags.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compact.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/compose.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/coverage.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/language.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/lookup.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/match.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/parse.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/language/tags.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/internal/tag/tag.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/coverage.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/doc.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/language.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/match.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/parse.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/tables.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/language/tags.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/golang.org/x/text/transform/transform.go",
+      "match": true
+    },
+    {
+      "path": "native/vendor/modules.txt",
+      "match": true
+    }
+  ],
+  "copy_changes": [
+    {
+      "path": "native/app/source_language_rename_tab_a15_test.go",
+      "original_sha256": "ebb6b1f384cdc2bb0faf0d4f182cf865f40ce264c84900d45051ae5bc20e87a6",
+      "diagnostic_sha256": "49cd3ab521d5b4d4eaf12f369c7f58953edc199cc182750fb712cc0ebbca3bd8"
+    }
+  ],
+  "new_copy_file": "native/vendor/github.com/egoist/mygo/ui/s384_diagnostic.go"
+}

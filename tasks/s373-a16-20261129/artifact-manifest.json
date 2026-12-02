@@ -1,0 +1,98 @@
+{
+  "schema": "s373-a16-document-artifact-manifest-v1",
+  "recorded_at_utc": "2026-11-29T05:37:08.368231+00:00",
+  "writer": "S373 星驰",
+  "scope": "S373 documentation/provenance deliverables only; not a product release manifest, signature, source checkpoint, license sufficiency or acceptance.",
+  "members": [
+    {
+      "path": "tasks/s373-a16-20261129/CAPABILITY-CROSSWALK.md",
+      "bytes": 11932,
+      "sha256": "4e0519afd1f031d2c7af05b0e0a7ec0c24cc9854afaf82322167b6a6d76cc39a",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/HANDOFF.md",
+      "bytes": 5531,
+      "sha256": "81b8eeabb967b99f06779bcd5a7f5d7b0c2421a0f811fb0a92da7c9dbcf97686",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/LICENSES-AND-SOURCES.md",
+      "bytes": 11391,
+      "sha256": "b4dfe62287925bb9fc110d2ca8e93bda79e8101c110243dae1087a05051fb391",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/PACKAGE-SOURCES.md",
+      "bytes": 9557,
+      "sha256": "084b1c152affa75958e07039255a8ce594de67672cfd1f77d6efcca670cd3298",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/inputs.json",
+      "bytes": 680484,
+      "sha256": "937db9b9cb54c1273651ea5f05d12a26e5d9af33dd3c3531d466ddbd742e5d9a",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/open-items.json",
+      "bytes": 11842,
+      "sha256": "9068159cb3ac72c790392c1eaa4d9c25e16e5d0c78b55160f3400ea82bb32be3",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/package-register.json",
+      "bytes": 341259,
+      "sha256": "0e7b2f27654da8db99952e89a09b769c8904a8e03838b6d296aa5f234fa30fb2",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/source-register.json",
+      "bytes": 2973933,
+      "sha256": "c6774b86d45f7b3607d2cf9e7b3cd94dd37ebd356e0f4b457b236edb5af62fd7",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/verification.json",
+      "bytes": 42763,
+      "sha256": "4634bdb5a42640118a412845f9c8b51b4e3f300f7623d7a6be471b40bb6926a9",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-a16-20261129/verify.py",
+      "bytes": 19939,
+      "sha256": "8e44cd1d43cb5cb3c3cddab7bac78b67abca15b57a2c5a199103d845a5c2e03f",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    },
+    {
+      "path": "tasks/s373-result.md",
+      "bytes": 8963,
+      "sha256": "e3cd914dcafa993a6c8fae26874d56b5ba0e8d6a4130bdfc468642488cf8aea7",
+      "nlink": 1,
+      "source": "S373 new documentation/provenance artifact; see inputs.json authorization and source-register.json individual upstream references"
+    }
+  ],
+  "excludes": [
+    "tasks/s373-a16-20261129/artifact-manifest.json"
+  ],
+  "expected_final_files": 12,
+  "batches": {
+    "B01": 4,
+    "B02": 5,
+    "B03": 3
+  },
+  "independent_review": "PENDING_NOT_ASSIGNED_BY_BODHI",
+  "goals_archive": "HOST_COPY_REQUIRED",
+  "final_product_package": null,
+  "license_sufficiency": "NOT_DETERMINED"
+}

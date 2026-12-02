@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-11-29T08:21:48.060684+00:00",
+  "exit_code": 0,
+  "stdout": {
+    "pid": 4,
+    "device": 88,
+    "inode": 1237,
+    "acquired": false,
+    "errno": 11
+  },
+  "stderr": "",
+  "inherited_lock_fd": false
+}

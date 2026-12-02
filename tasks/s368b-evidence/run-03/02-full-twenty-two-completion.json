@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-29T06:05:33.029411+00:00",
+  "exit": 1,
+  "seconds": 6.508544725999855,
+  "input_bytes_unchanged": true,
+  "proc_scans": 42,
+  "actual_set_equal": true,
+  "counts": {
+    "PASS": 20,
+    "FAIL": 2
+  }
+}

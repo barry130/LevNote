@@ -1,0 +1,57 @@
+{
+  "report": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/x148o-result.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500604,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489314459841,
+    "ctime_ns": 1796041489314581994
+  },
+  "binding": {
+    "path": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a9-smallchain-20261130-05/preflight/report-pins.json",
+    "bytes": 636,
+    "sha256": "19476e173968439a12771db65c284f70cb3cd8d94698a0bfe6836ef8589a902a",
+    "device": 97,
+    "inode": 1500605,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041489341279940,
+    "ctime_ns": 1796041489341562945
+  },
+  "original": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/x148o-result.md",
+    "bytes": 3075,
+    "sha256": "2de64454be0fd2d08ee485d1bc45d6303f924a17fd7e704ab90620e5d1011e3b",
+    "device": 97,
+    "inode": 1500441,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796041188991570621,
+    "ctime_ns": 1796041188991570621
+  },
+  "supplement": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/x148p-supplement.txt",
+    "bytes": 1909,
+    "sha256": "9fcdba3e07c5d24e2ce98ba409779a3f58d6a8a9455ff6745a68fa205e54fb77",
+    "device": 97,
+    "inode": 1500843,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042434222211404,
+    "ctime_ns": 1796042434222298224
+  },
+  "x148p_delivery": {
+    "path": "/home/hatch/workspace/projects/LevNote/tasks/x148p-result.md",
+    "bytes": 3099,
+    "sha256": "94abc3ee88023a33223d74d031468e25b0c216ca8715aa7a512ed0cfe7b29f66",
+    "device": 97,
+    "inode": 1500842,
+    "mode": 33200,
+    "nlink": 1,
+    "mtime_ns": 1796042434217538795,
+    "ctime_ns": 1796042434218852165
+  }
+}

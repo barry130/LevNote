@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-29T07:04:12.109960+00:00",
+  "files_checked": 8524,
+  "changed": [
+    "native/app/source_language_rename_tab_a15_test.go"
+  ],
+  "missing": [],
+  "other_original_bytes_equal": true,
+  "scope": "content comparison, not independent review or runtime guard"
+}

@@ -1,0 +1,2 @@
+{"counts":{"NOT_RUN":10,"PASS":12},"exit_code":-15,"identity_contract_ok":false,"stage":"01-full-twenty-two"}
+{"sealed":true,"stage_counts":[{"NOT_RUN":10,"PASS":12},{"NOT_RUN":168},{"NOT_RUN":525}],"stopped":true}

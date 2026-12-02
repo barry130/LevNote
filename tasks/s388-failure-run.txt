@@ -1,0 +1,27 @@
+S388 initial preparer invocation: python3 /tmp/levnote-s388-seal.py
+Tool exit_code: 1
+The following stderr is preserved from the tool response; no retry was made.
+
+Traceback (most recent call last):
+  File "/tmp/levnote-s388-seal.py", line 493, in <module>
+    build()
+  File "/tmp/levnote-s388-seal.py", line 381, in build
+    write_json('static-observation.json', {
+  File "/tmp/levnote-s388-seal.py", line 64, in write_json
+    write_new(SEAL / rel, encoded(value))
+  File "/tmp/levnote-s388-seal.py", line 55, in write_new
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/static-observation.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/levnote-s388-seal.py", line 497, in <module>
+    write_json('failure.json', {'status': 'FAILED_STOPPED', 'error_type': type(error).__name__, 'error': str(error), 'git_execution': 'NOT_RUN', 'next': 'Preserve this generation; no fallback or automatic retry/expansion.'})
+  File "/tmp/levnote-s388-seal.py", line 64, in write_json
+    write_new(SEAL / rel, encoded(value))
+  File "/tmp/levnote-s388-seal.py", line 55, in write_new
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/git-nc1-seal-20261129/failure.json'

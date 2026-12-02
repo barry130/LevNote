@@ -1,0 +1,41 @@
+{
+  "scope": "S431 non-Go static checks only",
+  "commands": [
+    {
+      "command": "python3 tasks/s431-evidence/verify-static.py",
+      "exit_code": 0,
+      "result": "static_pass=42, static_fail=0; detailed checks in static-checks.json"
+    },
+    {
+      "command": "git diff --check -- native/formats/markdown/export.go native/formats/markdown/export_bytes_test.go",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git apply --reverse --check tasks/s431-evidence/full.diff",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git apply --reverse --check tasks/s431-evidence/batch-04-full.diff",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python3 - (initial report packaging/link check)",
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nAssertionError: 字%20.png\n",
+      "reason": "Report link checker treated Markdown image syntax inside an inline code literal as a file link.",
+      "side_effects": "Saved the two matching after-image copies before reaching the report-link assertion; no product changes or Go execution."
+    }
+  ],
+  "go_executed": false,
+  "gofmt_executed": false,
+  "product_executed": false,
+  "worker_started": false,
+  "registered": false,
+  "O27_O33_actual_terminal": "NOT_RUN",
+  "reviewer": "X141",
+  "next_review": "X141h",
+  "review_outcome": "PENDING"
+}

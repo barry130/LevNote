@@ -1,0 +1,195 @@
+{
+  "time": "2026-11-29T08:59:03.569593+00:00",
+  "generation": "S409-A15-Tab-Freeze-03",
+  "lock_held": true,
+  "lock_identity": {
+    "fd": 5,
+    "device": 88,
+    "inode": 1078,
+    "mode": 33152,
+    "path_device": 88,
+    "path_inode": 1078
+  },
+  "files": [
+    {
+      "path": "01-full-twenty-two-descendant-waits.json",
+      "bytes": 104,
+      "sha256": "b599b4df872fab757aa175024eaa8e1fde479219b3936ba6656230186ae614b8"
+    },
+    {
+      "path": "01-full-twenty-two.command.json",
+      "bytes": 2009,
+      "sha256": "9cad815d9bab1bc0a1ce5e223ea9b1f15c1aabb7506f94d157b8096cdb1f7292"
+    },
+    {
+      "path": "01-full-twenty-two.inputs-after.json",
+      "bytes": 1696,
+      "sha256": "4fcebf8a56980fd2f1aa64a459b470dd66a5f484618369185ef93e7272f6f094"
+    },
+    {
+      "path": "01-full-twenty-two.inputs-before.json",
+      "bytes": 1697,
+      "sha256": "2d3a0aa91d87159c544d0a45c563330c9ae7fda863ed68fb1510cdb14b06a6d8"
+    },
+    {
+      "path": "01-full-twenty-two.jsonl",
+      "bytes": 85242,
+      "sha256": "8619273998c98f2d116225ce3867a5a9252693f60cfe04a0d7c3cf4d9f6a31a3"
+    },
+    {
+      "path": "01-full-twenty-two.launch.json",
+      "bytes": 1289,
+      "sha256": "649a8b3c6ad6fcd338c421adad3493f04225e4851f9ef0881be7ba9cf02dc008"
+    },
+    {
+      "path": "01-full-twenty-two.receipt.json",
+      "bytes": 672,
+      "sha256": "fa25797be0ed189aba12d44117d53ed7e76128a0e7eee30adb2b0762f756a57c"
+    },
+    {
+      "path": "01-full-twenty-two.results.json",
+      "bytes": 10649,
+      "sha256": "e0301a0107a531257a98abafae51fee8ed18a28969ea1e2f4965b879b333e9aa"
+    },
+    {
+      "path": "01-full-twenty-two.selection-check.json",
+      "bytes": 5568,
+      "sha256": "5cd44eee24c83a247f062ccdc523ee4a2467eb0c4286acd132092c9857564f35"
+    },
+    {
+      "path": "01-full-twenty-two.stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01-full-twenty-two.stdout.raw",
+      "bytes": 85242,
+      "sha256": "8619273998c98f2d116225ce3867a5a9252693f60cfe04a0d7c3cf4d9f6a31a3"
+    },
+    {
+      "path": "02-app-related-t02-color.not-run.json",
+      "bytes": 37079,
+      "sha256": "7536b5d898bd40fdd154639dc2185a09ed0c343e23d841d2869fd42d1079d534"
+    },
+    {
+      "path": "03-editor-existing.not-run.json",
+      "bytes": 118773,
+      "sha256": "a8aeeac751a6fac229d3099222c278f69b0b73d524ec1599339a8620baa3bcf9"
+    },
+    {
+      "path": "execution-result.json",
+      "bytes": 260921,
+      "sha256": "802302e47a69a4b92eef947b04e8e575ba31dcfbcc2ff743af9bd2ac34754656"
+    },
+    {
+      "path": "final-descendant-waits.json",
+      "bytes": 104,
+      "sha256": "c411c60ccaad6e2f8444c34b8617f35a0c46ceb4341c37dc57a2e7a66953551d"
+    },
+    {
+      "path": "final-full-guard.json",
+      "bytes": 531242,
+      "sha256": "5259d3de8726f295ac3e072bb3e583cc3675a325207f22e94ee47c467ce798a4"
+    },
+    {
+      "path": "initial-full-recheck.json",
+      "bytes": 530110,
+      "sha256": "a659beaf991ba97d505d156b8d1c4307cbc87d60d32d3910cbc5094566a0113c"
+    },
+    {
+      "path": "input-monitor.jsonl",
+      "bytes": 81222,
+      "sha256": "f6f8496267b89ef585e9352ab29c1d9c9ec8e25bcc28859f0d38651cc1f18ca2"
+    },
+    {
+      "path": "lock-acquired.json",
+      "bytes": 365,
+      "sha256": "a79a0178c2cb820beee1dc61697000c0baa186701c55e631c50e8a5d5d9ac270"
+    },
+    {
+      "path": "lock-probes.jsonl",
+      "bytes": 98289,
+      "sha256": "15a23aa309b74d7fde2138cb3b9f4c02688695b399a5fe4e640d672a411ed3d4"
+    },
+    {
+      "path": "monitor-started.json",
+      "bytes": 197,
+      "sha256": "cca9d2ed47c2de37f3c1fc54de61683be410f61e04ac9b05924ebaa53267c706"
+    },
+    {
+      "path": "monitor-waits.json",
+      "bytes": 131,
+      "sha256": "5c9cc9a449775e2edc0935cb819800616a4026a2c7c7ec9f43967e004bb9485e"
+    },
+    {
+      "path": "post-monitor-final-guard.json",
+      "bytes": 1693,
+      "sha256": "86b85db30d1086de6af6c89be919ca0689c032b07bfb2e3cbdd5342e13aa0571"
+    },
+    {
+      "path": "post-monitor-final-proc.json",
+      "bytes": 328667,
+      "sha256": "b6d3932fae576363b7306289b72c7eee67a9318b4ba9b7c908c2862f31e39b5b"
+    },
+    {
+      "path": "proc-baseline.json",
+      "bytes": 328651,
+      "sha256": "aabd30e9e3bdb5e8feb94e3af4cab333f7b2e8d81290bc32734d3bef15970782"
+    },
+    {
+      "path": "proc-final.json",
+      "bytes": 335371,
+      "sha256": "21d4fc7111d966669c5c39ae1b062fce3dada392c665bedfc20543efa9853440"
+    },
+    {
+      "path": "proc-monitor.jsonl",
+      "bytes": 63903629,
+      "sha256": "ffb03a3357b809b339aeb9737122dc6acf2cb434268fd76c3bda3e2f71b40590"
+    },
+    {
+      "path": "s412-assignment.read-only-copy.txt",
+      "bytes": 2380,
+      "sha256": "5d01878b39774dd71566781b7fc46a9a53b7b0e6fd90e06611841e9854aa453f"
+    },
+    {
+      "path": "s412-supervisor.py",
+      "bytes": 28533,
+      "sha256": "0a463d89eb8110d60ac2de0c658dad2363b0f75ebc46493c3d461894045ccfb0"
+    },
+    {
+      "path": "startup-full-guard.json",
+      "bytes": 531235,
+      "sha256": "237e3965a2b862ff2def91195693b157c472ec7089b16ca7f8007e3e2117bf4b"
+    },
+    {
+      "path": "startup-pin-and-exclusion-check.json",
+      "bytes": 10656,
+      "sha256": "0ebf30b3ae0742943c0e27e05b43bb9b5f7de2c3866ebd71d36b116ad3bb4239"
+    },
+    {
+      "path": "supervisor-launch.json",
+      "bytes": 288,
+      "sha256": "a0d17472a9c085a1a7919b022acbbbd1c18a14e8963bd2fd98e86db86f91575d"
+    },
+    {
+      "path": "supervisor-prelaunch-contract.json",
+      "bytes": 958,
+      "sha256": "d05c4b05ce7b3a9aa1a977a522bce52fb859ea21f7eea32c9e021dd26e51c78d"
+    },
+    {
+      "path": "x134e-preflight.read-only-copy.md",
+      "bytes": 2202,
+      "sha256": "86a1b5499471a13b4638808eff3737bc8db892c212574757ecd609d353dd4926"
+    },
+    {
+      "path": "x141-review.read-only-copy.md",
+      "bytes": 7272,
+      "sha256": "7a4bc1bfe242e8999174eed466b1862cf51091b6ba646f94001119eda3f1ecff"
+    }
+  ],
+  "excluded_open_launcher_streams": [
+    "supervisor.stdout.raw",
+    "supervisor.stderr.raw"
+  ],
+  "scope": "seal files listed here while exact supervisor fd remains locked; launcher streams and later report separately inventoried"
+}

@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-29T06:02:19.171317+00:00",
+  "stage": "01-gap-nine",
+  "foreign": [
+    {
+      "pid": 35239,
+      "ppid": 35219,
+      "pgrp": 35239,
+      "comm": "bash",
+      "argv": [
+        "bash",
+        ".localtools/native-go.sh",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-timeout=300s",
+        "-shuffle=off",
+        "./app/",
+        "-run",
+        "^(TestA15TabfixReadyButtonsAndListSequence|TestA15TabfixKeyboardConfirmExactlyOnce|TestA15TabfixKeyboardCancelWithoutSourceEdits|TestA15TabfixEscapeOwnershipUnchanged|TestA15TabfixForeignInputsBlockTraversal|TestA15TabfixStalePresentationCannotNavigate|TestA15TabfixPendingPreviewAndDisabledStops|TestA15TabfixFocusVisibilityLightDark760|TestA15TabfixNameBudgetAndPreviewSealUnchanged)$"
+      ]
+    }
+  ]
+}

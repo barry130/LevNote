@@ -1,0 +1,56 @@
+--- native/formats/drawio/complex_shapes_test.go.before
++++ native/formats/drawio/complex_shapes_test.go.after
+@@ -73,6 +73,7 @@
+ 	for _, old := range []struct{ style, shape string }{
+ 		{"rounded=1", ShapeRounded}, {"ellipse", ShapeEllipse}, {"shape=rectangle", ShapeRectangle},
+ 		{"shape=rhombus", ShapeDiamond}, {"shape=future-thing", "future-thing"},
++		{"\u00a0shape=ellipse", ShapeEllipse}, {"shape\u2003=future-thing", "future-thing"},
+ 	} {
+ 		d, issues := a11Parse(t, a11Model(a11Cell("old", old.style, a11Geometry, `vertex="1"`)))
+ 		if d.Pages[0].Model.Nodes[0].Shape != old.shape || len(issues) != 0 {
+@@ -83,6 +84,36 @@
+ 
+ func TestA11ComplexShapeSelectorAndTransformDisclosure(t *testing.T) {
+ 	for _, shape := range []string{"triangle", "hexagon", "parallelogram"} {
++		for _, space := range []string{"\u00a0", "\u2003", "\u3000"} {
++			for _, key := range []string{space + "shape", "shape" + space, space + "shape" + space} {
++				for _, transform := range []string{"", ";rotation=90"} {
++					style := key + "=" + shape + transform
++					// Keep the review's numeric-entity reproduction as well as literal
++					// Unicode bytes: neither spelling may be normalized on round trip.
++					for _, entity := range []bool{false, true} {
++						source := a11Model(a11Cell("s", style, a11Geometry, `vertex="1"`))
++						if entity {
++							source = strings.ReplaceAll(source, space, fmt.Sprintf("&#x%X;", []rune(space)[0]))
++						}
++						d, issues := a11Parse(t, source)
++						before := a11State(d)
++						n := d.Pages[0].Model.Nodes[0]
++						if n.Shape != "a11-unsupported" || n.Style != style || !reflect.DeepEqual(n.Unsupported, []string{"a11-unsupported"}) || len(issues) != 1 || issues[0].Code != IssueUnsupportedElement || issues[0].Page != 0 || issues[0].CellID != "s" || issues[0].Message != `A11 page=1 cell="s": selector-conflict; native/SVG use a placeholder` {
++							t.Fatalf("Unicode selector %q entity=%t silently admitted/lost locator: %+v %+v", style, entity, n, issues)
++						}
++						out, warnings, err := d.ExportSVG(0, SVGOptions{})
++						if err != nil || len(warnings) != 1 || bytes.Contains(out, []byte("<polygon")) || !bytes.Contains(out, []byte(`rx="12" ry="12"`)) {
++							t.Fatalf("Unicode selector %q entity=%t acquired SVG polygon/silent fallback: %v %+v %s", style, entity, err, warnings, out)
++						}
++						got, err := d.Serialize()
++						if err != nil || string(got) != source || !bytes.Equal(d.OriginalBytes(), []byte(source)) || !bytes.Equal(d.Source, []byte(source)) || d.Dirty() {
++							t.Fatalf("Unicode selector %q entity=%t changed source: %v", style, entity, err)
++						}
++						a11Unchanged(t, d, before)
++					}
++				}
++			}
++		}
+ 		for _, style := range []string{
+ 			"shape=" + strings.ToUpper(shape), "Shape=" + shape, "shape=" + shape + "-near",
+ 			shape, "shape=" + shape + ";shape=" + shape, "shape=" + shape + ";shape=rectangle",
+@@ -128,7 +159,7 @@
+ 			}
+ 		}
+ 	}
+-	for _, style := range []string{"shape=triangle;image=https://invalid/a", "shape=hexagon;shape=image", "shape=mxgraph.triangle", "shape=parallelogram;shape=custom"} {
++	for _, style := range []string{"shape=triangle;image=https://invalid/a", "shape=hexagon;shape=image", "shape=mxgraph.triangle", "shape=parallelogram;shape=custom", "\u00a0shape=triangle;image=local.png", "shape\u2003=hexagon;shape=custom"} {
+ 		d, issues := a11Parse(t, a11Model(a11Cell("s", style, a11Geometry, `vertex="1"`)))
+ 		n := d.Pages[0].Model.Nodes[0]
+ 		if _, _, ok := ComplexShapePolygon(n.Shape); ok || (!n.Image && !n.Stencil) || len(issues) == 0 {
