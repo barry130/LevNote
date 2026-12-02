@@ -201,27 +201,42 @@ func (v *view) drawNodeBox(
 ) {
 	v.frameNodes++
 	strokeWidth := max32(1, 1.25*zoom)
-	switch shape {
-	case drawio.ShapeEllipse:
-		path := ellipsePath(box)
-		p.FillPath(path, fill)
-		p.StrokePath(path, strokeWidth, stroke)
-	case drawio.ShapeDiamond:
+	if points, count, ok := drawio.ComplexShapePolygon(shape); ok {
 		path := &ui.Path{}
-		path.MoveTo(box.X+box.W/2, box.Y).
-			LineTo(box.X+box.W, box.Y+box.H/2).
-			LineTo(box.X+box.W/2, box.Y+box.H).
-			LineTo(box.X, box.Y+box.H/2).
-			Close()
+		for index, point := range points[:count] {
+			x, y := box.X+float32(point.X)*box.W, box.Y+float32(point.Y)*box.H
+			if index == 0 {
+				path.MoveTo(x, y)
+			} else {
+				path.LineTo(x, y)
+			}
+		}
+		path.Close()
 		p.FillPath(path, fill)
 		p.StrokePath(path, strokeWidth, stroke)
-	case drawio.ShapeRounded:
-		radius := max32(4, min32(box.W, box.H)*0.16)
-		p.Fill(box, fill, radius)
-		p.Stroke(box, stroke, radius, strokeWidth)
-	default:
-		p.Fill(box, fill, 0)
-		p.Stroke(box, stroke, 0, strokeWidth)
+	} else {
+		switch shape {
+		case drawio.ShapeEllipse:
+			path := ellipsePath(box)
+			p.FillPath(path, fill)
+			p.StrokePath(path, strokeWidth, stroke)
+		case drawio.ShapeDiamond:
+			path := &ui.Path{}
+			path.MoveTo(box.X+box.W/2, box.Y).
+				LineTo(box.X+box.W, box.Y+box.H/2).
+				LineTo(box.X+box.W/2, box.Y+box.H).
+				LineTo(box.X, box.Y+box.H/2).
+				Close()
+			p.FillPath(path, fill)
+			p.StrokePath(path, strokeWidth, stroke)
+		case drawio.ShapeRounded, "a11-unsupported":
+			radius := max32(4, min32(box.W, box.H)*0.16)
+			p.Fill(box, fill, radius)
+			p.Stroke(box, stroke, radius, strokeWidth)
+		default:
+			p.Fill(box, fill, 0)
+			p.Stroke(box, stroke, 0, strokeWidth)
+		}
 	}
 	fontSize := max32(10, min32(18, 14*zoom))
 	layout := v.labelLayout(id, fontFamily, fontSize, max32(box.W-16, 24), text)

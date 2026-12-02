@@ -1382,6 +1382,7 @@ func TestReadonlyMindmapAtMinimumSizeKeepsTabModeAndCanvasUsable(t *testing.T) {
 	runner := newControlledExporter()
 	a.exporter = runner
 	tester := ui.NewTester(a.View, 760, 480)
+	tester.Frame()
 	call, job := awaitExportCall(t, runner), a.previewJob
 	call.response <- previewSuccess()
 	awaitPreviewDone(t, job)

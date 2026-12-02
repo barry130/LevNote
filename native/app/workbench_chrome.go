@@ -138,7 +138,6 @@ func (a *App) workbenchActivityBar(c *ui.Context) {
 		}
 		if workbenchActivity(c, "activity-search", "查找", workbenchSearchIcon, a.ShowFind && !a.ShowPlugins, !a.Current().textCapable()) {
 			if a.ShowPlugins {
-				a.ShowPlugins = false
 				a.openFind()
 			} else {
 				a.toggleFind()

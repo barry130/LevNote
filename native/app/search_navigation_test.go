@@ -618,6 +618,147 @@ func TestFindReadonlySourceReveal(t *testing.T) {
 
 var benchmarkFindSink []findMatchOffset
 
+type hostFindGuardFixture struct {
+	err error
+	calls, flushes, warnings, releases, compositions int
+	epoch uint64
+	sceneBuffer *text.Buffer
+	composing bool
+	draw func()
+}
+
+func (v *hostFindGuardFixture) Draw(*ui.Context) {
+	if v.draw != nil { v.draw() }
+}
+func (v *hostFindGuardFixture) Release() { v.releases++ }
+func (v *hostFindGuardFixture) Warnings() []string { v.warnings++; return nil }
+func (*hostFindGuardFixture) Export(string) ([]byte, error) { return nil, nil }
+func (v *hostFindGuardFixture) Flush() error { v.flushes++; return nil }
+func (v *hostFindGuardFixture) CompositionActive() bool { v.compositions++; return v.composing }
+func (v *hostFindGuardFixture) HostFindFocusError() error { v.calls++; return v.err }
+func (v *hostFindGuardFixture) HostFindFocusIdentity() (uint64, *text.Buffer, uint64) {
+	if v.sceneBuffer == nil { return v.epoch, nil, 0 }
+	return v.epoch, v.sceneBuffer, v.sceneBuffer.Version()
+}
+
+type hostFindComposerFixture struct {
+	hostFindGuardFixture
+}
+
+// Hide the promoted guard by giving its name an incompatible method signature.
+func (*hostFindComposerFixture) HostFindFocusError(bool) error { return nil }
+
+type hostFindIssueFixture struct { state, detail string }
+func (e *hostFindIssueFixture) Error() string { return e.detail }
+func (e *hostFindIssueFixture) HostFindFocusIssue() (string, string) { return e.state, e.detail }
+
+func hostFindRetainedRefusal(t *testing.T, tab *Tab) error {
+	t.Helper()
+	buffer := text.NewWithLimit("a", 1)
+	tab.Doc.Buffer = buffer
+	tab.Editor.SetBuffer(buffer)
+	if err := buffer.ReplaceUTF16(0, 1, "b"); err != nil || !buffer.Undo() {
+		t.Fatal("cannot prepare redo branch", err)
+	}
+	if err := buffer.SetSelection(1, 0); err != nil { t.Fatal(err) }
+	tab.Editor.SetMarkedText(nil, "🙂", ui.TextInputRange{})
+	err := tab.Editor.InputActionError()
+	_, marked := tab.Editor.MarkedRange()
+	if !errors.Is(err, text.ErrSizeLimit) || tab.Editor.CompositionActive() || marked || buffer.InGroup() || !buffer.CanRedo() {
+		t.Fatal("fixture requires the actual first, retained, markless native refusal", err)
+	}
+	return err
+}
+
+func TestHostFindFocusAdmissionOrderAndOwnedErrors(t *testing.T) {
+	a, tab := newSearchTextApp(t, "needle")
+	viewError := errors.New("owned rich draft error")
+	v := &hostFindGuardFixture{err: viewError, composing: true}
+	tab.View = v
+	retained := hostFindRetainedRefusal(t, tab)
+	before := tab.Doc.Buffer.Snapshot()
+	stamp, version, history := tab.Doc.Buffer.ChangeStamp(), tab.Doc.Buffer.Version(), tab.Doc.Buffer.History()
+	selection := tab.Doc.Buffer.SelectionSet()
+	for i := 0; i < 3; i++ {
+		if got := a.hostFindFocusError(tab); got != retained || v.calls != 0 || v.compositions != 0 {
+			t.Fatalf("Editor-first short circuit lost original error: %v; guard=%d composer=%d", got, v.calls, v.compositions)
+		}
+	}
+	for _, flag := range []*bool{&a.FindQueryComposing, &a.FindReplacementComposing, &a.GoToLineComposing, &a.commandPalette.composing, &a.openDocuments.composing} {
+		*flag = true
+		if got := a.hostFindFocusError(tab); got == nil || got == retained || v.calls != 0 {
+			t.Fatal("utility barrier must precede either input owner", got)
+		}
+		*flag = false
+	}
+	if !tab.Doc.Buffer.EqualSnapshot(before) || tab.Doc.Buffer.Version() != version || tab.Doc.Buffer.ChangeStamp() != stamp ||
+		tab.Doc.Buffer.History() != history || !reflect.DeepEqual(tab.Doc.Buffer.SelectionSet(), selection) || tab.Editor.InputActionError() != retained {
+		t.Fatal("admission settled native input or changed full source state")
+	}
+	tab.Editor.HandleInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
+	if got := a.hostFindFocusError(tab); got != viewError || v.calls != 1 || v.compositions != 0 {
+		t.Fatal("View-owned error not preserved after native owner explicitly settles", got)
+	}
+	v.err, v.composing = nil, false
+	if got := a.hostFindFocusError(tab); got != nil { t.Fatal(got) }
+	composer := &hostFindComposerFixture{}
+	composer.composing = true
+	tab.View = composer
+	if got := a.hostFindFocusError(tab); got != errFindComposition || composer.compositions != 1 {
+		t.Fatal("Composer fallback did not refuse", got)
+	}
+	tab.View = &failingView{}
+	tab.Doc.ReadOnly, tab.Editor.ReadOnly = true, true
+	if got := a.hostFindFocusError(tab); got != nil { t.Fatal("idle readonly/no guard", got) }
+	tab.View = v
+	calls := v.calls
+	oldDoc, oldInput, oldBuffer := tab.Doc, tab.Editor, tab.Doc.Buffer
+	for _, missing := range []string{"tab", "doc", "editor", "buffer", "different-buffer", "closed"} {
+		candidate := tab
+		switch missing {
+		case "tab": candidate = nil
+		case "doc": tab.Doc = nil
+		case "editor": tab.Editor = nil
+		case "buffer": oldDoc.Buffer = nil
+		case "different-buffer": oldInput.Buffer = text.New("other")
+		case "closed": candidate = &Tab{Doc: oldDoc, Editor: oldInput, View: v}
+		}
+		if got := a.hostFindFocusError(candidate); got == nil || v.calls != calls {
+			t.Fatal("invalid owner observed a View or passed", missing, got)
+		}
+		tab.Doc, tab.Editor, oldDoc.Buffer, oldInput.Buffer = oldDoc, oldInput, oldBuffer, oldBuffer
+	}
+	if v.flushes != 0 || v.warnings != 0 || v.releases != 0 { t.Fatal("guard crossed lifecycle boundary", v) }
+
+	// Issues use owner + failure state + original detail, surviving a cold
+	// cache invalidation. Transient errors never enter the persistent ledger.
+	v.err = &hostFindIssueFixture{state: "completion", detail: "raw EACCES: fixture detail"}
+	count := len(a.Issues)
+	for i := 0; i < 3; i++ { a.admitHostFind(tab); a.invalidateFindCache() }
+	if len(a.Issues) != count+1 || !strings.Contains(a.Issues[count], "raw EACCES") { t.Fatal("Issues lost detail or repeated observation was counted", a.Issues) }
+	v.err = viewError
+	a.admitHostFind(tab)
+	if len(a.Issues) != count+1 { t.Fatal("transient draft refusal entered Issues") }
+	v.err = &hostFindIssueFixture{state: "request", detail: "raw EACCES: fixture detail"}
+	a.admitHostFind(tab)
+	v.err = &hostFindIssueFixture{state: "request", detail: "different original reason"}
+	a.admitHostFind(tab)
+	tab.View = &hostFindGuardFixture{err: v.err}
+	a.admitHostFind(tab)
+	if len(a.Issues) != count+4 { t.Fatal("state/detail/new owner did not get distinct Issues records", a.Issues) }
+	current := tab.View.(*hostFindGuardFixture)
+	current.err = &hostFindIssueFixture{state: "provider", detail: "missing provider: original detail"}
+	for i := 0; i < 3; i++ { a.admitHostFind(tab) }
+	if len(a.Issues) != count+5 || !strings.Contains(a.Message, "original detail") { t.Fatal("provider route lost detail or failed dedup", a.Issues) }
+	current.epoch++
+	a.admitHostFind(tab)
+	// A new Scene epoch is a distinct owner even with unchanged pointers.
+	if len(a.Issues) != count+6 { t.Fatal("new Scene owner reused old Issues key", a.Issues) }
+	if err := oldBuffer.ReplaceUTF16(0, 1, "b"); err != nil || !oldBuffer.Undo() { t.Fatal("Issues version fixture", err) }
+	a.admitHostFind(tab)
+	if len(a.Issues) != count+7 { t.Fatal("new Buffer version reused old Issues key", a.Issues) }
+}
+
 func BenchmarkSearchNavigationCacheWarmCold(b *testing.B) {
 	b.Run("warm", func(b *testing.B) {
 		a := New(b.TempDir())

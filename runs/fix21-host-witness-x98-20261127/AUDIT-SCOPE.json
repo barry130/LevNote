@@ -1,0 +1,26 @@
+{
+  "auditor": "星驰 X98",
+  "utc": "2026-11-27T01:48:47.046713+00:00",
+  "batch": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-validation6-fix6-20261125-02/receipts/controller-evidence/witness-batches-20261127/FIX21-W02-20261127T002349Z-f71b04bdaec0",
+  "baseline": "/home/hatch/workspace/projects/LevNote/.localtools/bodhi-continuation/a7-validation6-fix6-20261125-02/receipts/corrections/FIX21-ENTRY-WIRING-02/HOST-EXECUTION-PLAN-FINAL.json",
+  "counts": {
+    "FAIL": 2,
+    "PASS": 16,
+    "FALSE_HIT": 17
+  },
+  "gate": "NOT_SATISFIED",
+  "input_snapshots_equal": true,
+  "readable_input_file_count": 1451,
+  "unreadable_directory_count": 35,
+  "candidate_imported_or_executed": false,
+  "witness_cells_run": false,
+  "go_run": false,
+  "formal_chain_run": false,
+  "originals_chmod_chown_or_content_writes": false,
+  "notes": [
+    "atime 不作为不可变比较字段",
+    "m-evidence 读取 EACCES 已明确披露，不伪报直接验证不存在",
+    "仅新建 X98 审计目录；不把归档 inode/mode 冒充运行时 pin",
+    "FALSE_HIT 指只看 exit 会误判；不指控 CONTROL-RESULTS 自称语义验收通过"
+  ]
+}

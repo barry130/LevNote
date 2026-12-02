@@ -40,6 +40,11 @@ type Editor struct {
 	ScrollX, ScrollY float32
 	OnChange         func()
 	OnError          func(error)
+	// TabNavigation opts a bounded host field into toolkit Tab/Shift+Tab
+	// traversal. Nil preserves document indentation. The UI-thread callback
+	// must only check current host ownership: no input settlement, focus,
+	// source snapshot, asynchronous work or reentry. Input admission runs first.
+	TabNavigation    func() error
 	Copy             func(string) error
 	// CopyThen, when supplied by a host, must call done on the UI goroutine.
 	// The default native path also waits for confirmed clipboard success.
@@ -1232,6 +1237,19 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 	case ui.InputKeyDown:
 		if ev.Key == ui.KeyEscape && ev.Mods == 0 && e.cancelInputAction(a) {
 			return true
+		}
+		if navigate := e.TabNavigation; navigate != nil && ev.Key == ui.KeyTab && (ev.Mods == 0 || ev.Mods == ui.Shift) {
+			if err := e.InputActionError(); err != nil {
+				a.fail(err)
+				return true
+			}
+			if err := navigate(); err != nil {
+				a.fail(err)
+				return true
+			}
+			// HandleInput finishes this action once; MyGo owns the next stop,
+			// disabled/group rules, focus visibility and reveal.
+			return false
 		}
 		if a.rejectedMulti() {
 			return true

@@ -1,0 +1,8 @@
+{
+  "operation": "Read-only audit reader, not a witness or candidate execution",
+  "exit": 1,
+  "failure": "AssertionError in all-mutations verification; report output files had not been created",
+  "cause": "Auditor incorrectly required the expired-authority mutation to decrease expiry by more than 100 seconds. M-expired-authority decreased it by approximately 99.3 seconds because mutation occurs after H validation.",
+  "correction": "Compare before/after expiry decrease without inventing a minimum delta; retain exact mutation diffs and actual rejection-stage evidence. This does not promote an M negative to PASS.",
+  "original_evidence_written_or_executed": false
+}

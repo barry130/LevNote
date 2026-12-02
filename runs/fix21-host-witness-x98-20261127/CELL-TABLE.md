@@ -1,0 +1,37 @@
+| 格 | 判定 | 预期 H/M | 实际 H/M | token 的实际执行收据层 |
+|---|---|---|---|---|
+| M-positive | FAIL | 0/0 | 2/未取得 | 未取得 |
+| H-missing-authority | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-missing-authority | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-expired-authority | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-expired-authority | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-call-authority | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-call-authority | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-contract-authority | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-contract-authority | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-static-authority | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-static-authority | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-D-authority | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-D-authority | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-signer | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-signer | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-launch-day | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-launch-day | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-launcher | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-launcher | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-dependency | FAIL | 120/— | 2/未取得 | 未取得 |
+| M-wrong-dependency | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-D | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-D | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-fixture-D | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-fixture-D | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-consumed-output | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-consumed-output | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-symlink-output | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-symlink-output | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-purpose | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-purpose | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-argv | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-argv | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |
+| H-wrong-probe-pin | PASS | 120/— | 120/— | controller.stderr.raw |
+| M-wrong-probe-pin | FALSE_HIT | 2/120 | 2/未取得 | 未取得 |

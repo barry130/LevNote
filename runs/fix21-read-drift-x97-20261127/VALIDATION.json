@@ -1,0 +1,88 @@
+{
+  "Go_run": false,
+  "acceptance_or_release_claimed": false,
+  "artifact_consistency_verified": true,
+  "checks": [
+    {
+      "detail": "12b9086cc94ca6289fbf76a9cbe76627ec136cc50757f4a4ce0da57935877711",
+      "name": "AST inspect_evidence.py",
+      "ok": true
+    },
+    {
+      "detail": "662a6bb81c9acd0367632b16f95a0adf774d74b7d0c5b025c8779f35b39b8fb9",
+      "name": "AST minimal_read_probe.py",
+      "ok": true
+    },
+    {
+      "detail": 6,
+      "name": "Selected adapter raw sources unchanged",
+      "ok": true
+    },
+    {
+      "detail": 6,
+      "name": "PA six match approved bytes and SHA",
+      "ok": true
+    },
+    {
+      "detail": {
+        "exceptions": 0,
+        "operations": 24,
+        "read_atime_changes": 72,
+        "read_drift": 0,
+        "reads": 72
+      },
+      "name": "tmpfs bounded primitive run",
+      "ok": true
+    },
+    {
+      "detail": 24,
+      "name": "tmpfs no pin mismatch",
+      "ok": true
+    },
+    {
+      "detail": {
+        "exceptions": 0,
+        "operations": 24,
+        "read_atime_changes": 0,
+        "read_drift": 0,
+        "reads": 72
+      },
+      "name": "btrfs bounded primitive run",
+      "ok": true
+    },
+    {
+      "detail": 24,
+      "name": "btrfs no pin mismatch",
+      "ok": true
+    },
+    {
+      "detail": 72,
+      "name": "atime changes allowed by unchanged guard",
+      "ok": true
+    },
+    {
+      "detail": 37,
+      "name": "Common original files unchanged across readbacks",
+      "ok": true
+    },
+    {
+      "detail": {
+        "raw_equal": true,
+        "zero_sha_persisted": false
+      },
+      "name": "H wrong-contract backup precedes actual mutation",
+      "ok": true
+    },
+    {
+      "detail": 24,
+      "name": "Permission failures explicitly enumerated",
+      "ok": true
+    }
+  ],
+  "generated_utc": "2026-11-27T00:22:35.799245+00:00",
+  "incident_exact_field_diagnosed": false,
+  "outstanding": "Incident-time before/after/path stat and outer controller logs; writable same-overlay diagnostic domain unavailable in this sandbox.",
+  "overlay_reproduction_executed": false,
+  "repair_implemented": false,
+  "witness_cells_run": false
+}

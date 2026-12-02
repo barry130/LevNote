@@ -2,6 +2,9 @@ package editor
 
 import (
 	"errors"
+	"image"
+	"strings"
+	"sync"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
@@ -109,6 +112,20 @@ type Host struct {
 	// current live owner. Call on the UI thread when a confirmed independent
 	// draft changes or is cleared. The callback does not commit the draft.
 	DraftRecoveryChanged func(owner View)
+	// SourceMutationError is the sole optional pure source-input check. On the
+	// UI thread it verifies the current mount/owner/attachment/binding/lease,
+	// returns the mounted Editor.InputActionError object unchanged, then checks
+	// ownership again. It never flushes/unmarks, changes focus/drafts, creates a
+	// snapshot or grants write authority. Idle readonly input may pass; writers
+	// must separately reject readonly and independent drafts. A nil seam refuses
+	// new source mutations. HostFindFocusGuard is not a substitute.
+	SourceMutationError func(owner View) error
+	// BeginResource is deliberately nil in production until a separately
+	// approved provider supplies lifecycle invalidation, bounded IO/decode and a
+	// UI dispatcher. It is UI-only/nonblocking; every callback transfers an owned
+	// result, including late callbacks. Cancel retires authorization, not running
+	// work or reservations. The consumer must Release each transferred result.
+	BeginResource func(owner View, request ResourceRequest, complete func(*ResourceResult, error)) (cancel func(), err error)
 	// SceneEngine is copied from the enabled adapter. BeginScene and its
 	// idempotent cancel handle are UI-only and nonblocking. Completion transfers
 	// result ownership asynchronously, at most once, unless canceled first.
@@ -142,3 +159,165 @@ type ExportEngine struct {
 	// exporting. Existing file-only engines leave this false.
 	RequiresView bool
 }
+
+// ResourcePolicyID identifies the fixed A9 foundation contract, not renderer,
+// platform-IO, clipboard, export-publication or Windows acceptance.
+const ResourcePolicyID = "A9-S1-R1-P2"
+const ResourceDiagnosticSchema = 1
+
+type ResourceCode string
+
+const (
+	ResourceInvalidRequest     ResourceCode = "invalid-request"
+	ResourceStaleOwner         ResourceCode = "stale-owner"
+	ResourceInputNotReady      ResourceCode = "input-not-ready"
+	ResourceDraftNotReady      ResourceCode = "draft-not-ready"
+	ResourceReadOnly           ResourceCode = "read-only"
+	ResourceModeUnsupported    ResourceCode = "mode-unsupported"
+	ResourceUnsavedDocument    ResourceCode = "unsaved-document"
+	ResourcePathUnrepresentable ResourceCode = "path-unrepresentable"
+	ResourcePathUnsafe         ResourceCode = "path-unsafe"
+	ResourceUnsupportedFeature ResourceCode = "unsupported-feature"
+	ResourceMissing            ResourceCode = "missing-resource"
+	ResourceInvalidInput       ResourceCode = "invalid-input"
+	ResourceMetadataLimit      ResourceCode = "metadata-limit"
+	ResourceCompressedLimit    ResourceCode = "compressed-limit"
+	ResourceDimensionsLimit    ResourceCode = "dimensions-limit"
+	ResourcePixelLimit         ResourceCode = "pixel-limit"
+	ResourceDecodeLimit        ResourceCode = "decode-limit"
+	ResourceAggregateLimit     ResourceCode = "aggregate-limit"
+	ResourceBusy               ResourceCode = "busy"
+	ResourceSourceLimit        ResourceCode = "source-limit"
+	ResourceOutputLimit        ResourceCode = "output-limit"
+	ResourceWarningLimit       ResourceCode = "warning-limit"
+	ResourceDecodeFailed       ResourceCode = "decode-failed"
+	ResourceIOFailed           ResourceCode = "io-failed"
+	ResourcePublishFailed      ResourceCode = "publish-failed"
+	ResourceVerificationFailed ResourceCode = "verification-failed"
+	ResourceDurabilityFailed   ResourceCode = "durability-failed"
+	ResourceCanceled           ResourceCode = "canceled"
+	ResourceTimeout            ResourceCode = "timeout"
+	ResourceCleanupFailed      ResourceCode = "cleanup-failed"
+)
+
+// ResourceRange is half-open; ByteRange and UTF16Range are never interchangeable.
+type ResourceRange struct{ Start, End int }
+
+// ResourceLease has identity even before any scalar fields change. Only the
+// owning lifecycle provider may issue/retire it; possession is not permission.
+// Missing reliable invalidation for any captured transition refuses work.
+type ResourceLease struct{ identity byte }
+
+func NewResourceLease() *ResourceLease { return &ResourceLease{} }
+
+// ResourceIdentity is a value snapshot. Hashes/version identify data only;
+// host-side live owner, attachment and lease checks remain mandatory at each
+// effect boundary. A path/mode/policy ABA must retire TargetLease.
+type ResourceIdentity struct {
+	Operation, TargetLease, InputLease, MountLease *ResourceLease
+	// Buffer is compared by identity on the UI thread, never read by workers.
+	Buffer *text.Buffer
+	Policy, Path, Name, Encoding, Mode, Adapter, Baseline, BlockID string
+	BOM, ReadOnly bool
+	MountEpoch, AdapterGeneration, Version, SelectionGeneration uint64
+	Stamp text.ChangeStamp
+	ByteRange, UTF16Range ResourceRange
+	SourceSHA256, SyntaxSHA256 [32]byte
+}
+
+// ResourceRequest owns immutable strings and its complete directed selection
+// snapshot. The caller reserves every actual copy before construction. It must
+// capture authority from the real mounted host, never infer it from this value.
+type ResourceRequest struct {
+	identity ResourceIdentity
+	source, payload, mime string
+	selections text.SelectionSet
+}
+
+func NewResourceRequest(identity ResourceIdentity, source, payload, mime string, selections text.SelectionSet) ResourceRequest {
+	identity.Policy = strings.Clone(identity.Policy)
+	identity.Path = strings.Clone(identity.Path)
+	identity.Name = strings.Clone(identity.Name)
+	identity.Encoding = strings.Clone(identity.Encoding)
+	identity.Mode = strings.Clone(identity.Mode)
+	identity.Adapter = strings.Clone(identity.Adapter)
+	identity.Baseline = strings.Clone(identity.Baseline)
+	identity.BlockID = strings.Clone(identity.BlockID)
+	selections.Ranges = append([]text.Range(nil), selections.Ranges...)
+	return ResourceRequest{identity, strings.Clone(source), strings.Clone(payload), strings.Clone(mime), selections}
+}
+
+func (r ResourceRequest) Identity() ResourceIdentity { return r.identity }
+func (r ResourceRequest) Source() string { return r.source }
+func (r ResourceRequest) Payload() string { return r.payload }
+func (r ResourceRequest) MIME() string { return r.mime }
+func (r ResourceRequest) Selections() text.SelectionSet {
+	set := r.selections
+	set.Ranges = append([]text.Range(nil), set.Ranges...)
+	return set
+}
+
+// ResourceResult transfers one owned artifact, not an edit or publication
+// receipt. All aliases share one release barrier. Only its UI-thread owner may
+// inspect Pixels; it must not use data after Release. A failing provider returns
+// no artifact and retains charges until its real workers/holders have stopped.
+type ResourceResult struct {
+	identity ResourceIdentity
+	payload, mime string
+	pixels *image.RGBA
+	release func()
+	once sync.Once
+}
+
+// NewResourceResult takes ownership without cloning; the provider must have
+// charged the retained bytes/surface before transferring them here.
+func NewResourceResult(identity ResourceIdentity, payload, mime string, pixels *image.RGBA, release func()) *ResourceResult {
+	return &ResourceResult{identity: identity, payload: payload, mime: mime, pixels: pixels, release: release}
+}
+
+func (r *ResourceResult) Identity() ResourceIdentity { return r.identity }
+func (r *ResourceResult) Payload() string { return r.payload }
+func (r *ResourceResult) MIME() string { return r.mime }
+func (r *ResourceResult) Pixels() *image.RGBA { return r.pixels }
+func (r *ResourceResult) Release() {
+	if r != nil {
+		var release func()
+		r.once.Do(func() {
+			r.payload, r.mime, r.pixels = "", "", nil
+			release, r.release = r.release, nil
+		})
+		// Claim before invoking external code; a reentrant duplicate delivery
+		// must not deadlock sync.Once or release a successor's reservation.
+		if release != nil {
+			release()
+		}
+	}
+}
+
+// ResourceError preserves the original cause for errors.Is/As. Facts are
+// immutable scalar observations, not a shared CommitReceipt or write license.
+// Only Detail may be shortened, with its original length/digest recorded.
+type ResourceError struct {
+	Schema int
+	Code ResourceCode
+	Stage, Policy, Operation, Path, BlockID, PageScope string
+	ByteRange, UTF16Range ResourceRange
+	Observed, Limit int64
+	Unit, Publication, Verification, Durability, Cleanup, Notification string
+	TextCommitted bool
+	Detail string
+	DetailTruncated bool
+	DetailOriginalBytes int64
+	DetailSHA256 [32]byte
+	Cause error
+}
+
+func (e *ResourceError) Error() string {
+	message := "资源处理失败：" + string(e.Code) + "（" + e.Stage + "）"
+	if e.Detail != "" {
+		message += "：" + e.Detail
+	}
+	return message
+}
+
+func (e *ResourceError) Unwrap() error { return e.Cause }

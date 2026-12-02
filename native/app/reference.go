@@ -202,6 +202,19 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 	}
 	host := editor.Host{
 		Buffer: buffer, ReadOnly: doc.ReadOnly, Path: doc.Path,
+		SourceMutationError: func(requested editor.View) error {
+			binding := t.inputBinding
+			if requested == nil || owner != requested || !current(binding) {
+				return errAssetMutationStale
+			}
+			if err := input.InputActionError(); err != nil {
+				return err
+			}
+			if !current(binding) {
+				return errAssetMutationStale
+			}
+			return nil
+		},
 		Changed: func() {
 			binding := t.inputBinding
 			live := buffer.ChangeStamp()

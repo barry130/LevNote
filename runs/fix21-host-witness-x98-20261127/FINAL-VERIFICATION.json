@@ -1,0 +1,18 @@
+{
+  "report_cell_rows": 35,
+  "summary_counts": {
+    "FAIL": 2,
+    "PASS": 16,
+    "FALSE_HIT": 17
+  },
+  "exit_only_matches": 33,
+  "native_unknown_event_zero": 19,
+  "raw_stream_hashes_and_sizes_verified": 38,
+  "program_byte_comparisons": 455,
+  "input_snapshot_equal": true,
+  "readable_input_files": 1451,
+  "unreadable_directories_disclosed": 35,
+  "all_mutations_verified": true,
+  "report_and_machine_ledger_agree": true,
+  "witness_or_Go_or_formal_chain_executed_by_auditor": false
+}

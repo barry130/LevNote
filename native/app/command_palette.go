@@ -38,7 +38,7 @@ var workbenchCommands = []workbenchCommand{
 	{"file.close", "文件：关闭当前文档", "close tab", "Ctrl+W", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.CloseTab(a.Active) }},
 	{"navigation.documents", "导航：搜索已打开文档", "open documents tabs switch", "Ctrl+P", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.openDocumentPicker() }},
 	{"navigation.line", "导航：转到行号", "go to line column", "Ctrl+G", commandHasText, func(a *App) { a.ShowPlugins = false; a.openGoToLine() }},
-	{"navigation.find", "编辑：查找与替换", "find search replace", "Ctrl+F", commandHasText, func(a *App) { a.ShowPlugins = false; a.openFind() }},
+	{"navigation.find", "编辑：查找与替换", "find search replace", "Ctrl+F", commandHasText, func(a *App) { a.openFind() }},
 	{"fold.current", "编辑：折叠当前位置", "fold collapse current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(foldCurrentPosition) }},
 	{"fold.unfoldCurrent", "编辑：展开当前位置", "unfold expand current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldCurrentPosition) }},
 	{"fold.unfoldAll", "编辑：展开全部", "unfold expand all", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldEverything) }},
@@ -184,6 +184,23 @@ func (a *App) processCommandPalette() {
 		a.closeCommandPalette()
 		return
 	}
+	// Find has its own Editor-first, View-aware admission. Do not close the
+	// palette, flush input, or run the generic command guard ahead of it.
+	if p.pendingID == "navigation.find" {
+		generation, origin := p.generation, p.origin
+		allowed := a.openFind()
+		if !allowed && a.commandPaletteCurrent(generation) && p.origin == origin {
+			// Consume this owner's refused intent only. Settlement cannot replay
+			// it automatically, and no successor queue is touched.
+			p.pendingID, p.pendingClose = "", false
+		}
+		return
+	}
+	// An idle palette has no action to admit. In particular it must not write
+	// its own message while a refused Ctrl+F leaves this panel untouched.
+	if p.pendingID == "" && !p.pendingClose {
+		return
+	}
 	// Do not consume close/execute intent until every input owner has passed
 	// its pure admission check. In particular a markless first-refusal must
 	// retain the original editor's Escape/final-text route and the palette's
@@ -259,6 +276,10 @@ func (a *App) commandPaletteKey(generation uint64, k ui.TextKey) bool {
 }
 
 func (a *App) commandPaletteDialog(c *ui.Context) {
+	// This is the last App builder, after document View/Scene work. The Find
+	// effect revalidates ownership here and uses a current-pass Element, never
+	// a deferred Handle focus request. Keep this before the early returns.
+	defer a.applyFindFocus(c)
 	p := &a.commandPalette
 	if !p.open {
 		return

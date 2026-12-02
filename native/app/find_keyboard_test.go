@@ -2,12 +2,139 @@ package app
 
 import (
 	"errors"
+	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
+	"levnote.local/native/core/text"
 )
+
+// Copy retained slices and Handle focus facts: an alias is not a before image.
+// Palette pendingID/pendingClose and App.Message are the only omitted fields.
+// These read-only facts follow the pinned MyGo Handle implementation; they
+// deliberately do not retain its mutable pending/requested pointers.
+func hostFindHandleState(handle ui.Handle) []any {
+	state := reflect.ValueOf(handle).FieldByName("state")
+	if state.IsNil() { return nil }
+	value := state.Elem()
+	facts := []any{state.Pointer(), value.FieldByName("pending").Bool()}
+	bindings := value.FieldByName("bindings")
+	for i := 0; i < bindings.Len(); i++ {
+		binding := bindings.Index(i).Elem()
+		facts = append(facts, binding.FieldByName("window").Pointer(), binding.FieldByName("id").Uint(),
+			binding.FieldByName("requested").Bool(), binding.FieldByName("closed").Bool())
+	}
+	return facts
+}
+
+func hostFindRouteState(a *App, tab *Tab) []any {
+	cache := a.findNavigation
+	cache.matches = append([]findMatchOffset(nil), cache.matches...)
+	p := &a.commandPalette
+	return []any{a.ShowFind, a.ShowPlugins, a.Query, a.Replacement, a.CaseSensitive, a.Regex, a.WholeWord,
+		a.FindIndex, cache, a.findGeneration, a.findFocusGeneration, a.findFocusIntentEpoch,
+		a.findFocus, a.findFocusTab, a.findFocusDoc, a.findFocusEditor, a.findFocusBuffer,
+		a.findPanel, a.findQueryHandle, a.findReplacementHandle,
+		p.open, p.generation, p.origin, p.query, p.filteredQuery, p.message, p.composing,
+		p.selected, p.selectedID, p.reveal, append([]int(nil), p.matches...), p.list.Handle, p.queryHandle,
+		hostFindHandleState(a.findQueryHandle), hostFindHandleState(a.findReplacementHandle),
+		hostFindHandleState(p.queryHandle), hostFindHandleState(p.list.Handle),
+		tab.View, tab.Editor, tab.Doc, tab.Doc.Buffer, tab.Doc.Buffer.String(), tab.Doc.Buffer.Version(),
+		tab.Doc.Buffer.ChangeStamp(), tab.Doc.Buffer.SelectionSet(), tab.Doc.Buffer.History(),
+		append([]string(nil), a.Issues...), a.IssuesDropped}
+}
+
+// This is also the future RED identity. Run against the saved product before
+// image only after registration/execution is released; it is not run by S374.
+func TestHostFindFocusRoutesRejectWithoutPanelOrFocusEffects(t *testing.T) {
+	for _, route := range []string{"ctrl-first", "ctrl-repeat", "button", "activity", "palette", "command"} {
+		for _, shown := range []bool{false, true} {
+			for _, plugins := range []bool{false, true} {
+				a, tab := newSearchTextApp(t, "a")
+				buffer := text.NewWithLimit("a", 1)
+				tab.Doc.Buffer = buffer
+				tab.Editor.SetBuffer(buffer)
+				a.Query, a.Replacement, a.CaseSensitive, a.WholeWord = "a", "replacement", true, true
+				a.find(true)
+				a.ShowFind, a.ShowPlugins = shown || route == "ctrl-repeat", plugins || route == "activity"
+				tester := ui.NewTester(a.View, 1180, 780)
+				tester.Frame()
+				if route == "palette" {
+					if !a.openCommandPalette() { t.Fatal("cannot prepare palette") }
+					tester.Frame()
+				}
+				// Preserve a directed selection and redo branch in the same mounted
+				// Buffer. No fake guard replaces the main Editor's retained error.
+				if err := buffer.ReplaceUTF16(0, 1, "b"); err != nil || !buffer.Undo() { t.Fatal("redo fixture", err) }
+				if err := buffer.SetSelection(1, 0); err != nil { t.Fatal(err) }
+				// Rewarm after the fixture edit, before any refusal or route action.
+				if _, err := a.searchMatchesCurrent(tab, a.findOptions()); err != nil { t.Fatal(err) }
+				tab.Editor.SetMarkedText(nil, "🙂", ui.TextInputRange{})
+				owned := tab.Editor.InputActionError()
+				if !errors.Is(owned, text.ErrSizeLimit) || tab.Editor.CompositionActive() || buffer.InGroup() { t.Fatal("missing real retained refusal", owned) }
+				before := hostFindRouteState(a, tab)
+				focusedSource, focusedQuery, focusedReplacement, focusedPalette := tester.Focused("文档编辑区"), tester.Focused("查找内容"), tester.Focused("替换内容"), tester.Focused(commandPaletteQueryLabel)
+				switch route {
+				case "ctrl-first", "ctrl-repeat": tester.Key(ui.Cmd, ui.KeyF)
+				case "button", "activity":
+					if err := tester.Click("查找"); err != nil { t.Fatal(err) }
+				case "palette":
+					a.commandPalette.pendingID, a.commandPalette.pendingClose = "navigation.find", true
+					a.processCommandPalette()
+				case "command":
+					found := false
+					for _, command := range workbenchCommands {
+						if command.id == "navigation.find" { command.run(a); found = true; break }
+					}
+					if !found { t.Fatal("real command missing") }
+				}
+				if !reflect.DeepEqual(before, hostFindRouteState(a, tab)) || a.Message == "" || tab.Editor.InputActionError() != owned ||
+					tester.Focused("文档编辑区") != focusedSource || tester.Focused("查找内容") != focusedQuery ||
+					tester.Focused("替换内容") != focusedReplacement || tester.Focused(commandPaletteQueryLabel) != focusedPalette {
+					t.Fatalf("route %s changed panel/query/cache/generation/selection/focus on rejection (shown=%v plugins=%v): %s", route, shown, plugins, a.Message)
+				}
+				if route == "palette" && (a.commandPalette.pendingID != "" || a.commandPalette.pendingClose) { t.Fatal("refused intent can replay") }
+				tab.Editor.HandleInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
+				tester.Frame()
+				if a.ShowFind != before[0].(bool) || a.ShowPlugins != before[1].(bool) || a.findFocus != findFocusNone { t.Fatal("settlement replayed a refused request", route) }
+				if !a.openFind() { t.Fatal("explicit retry refused", route, a.Message) }
+				tester.Frame()
+				if !a.ShowFind || a.ShowPlugins || a.commandPalette.open || !tester.Focused("查找内容") { t.Fatal("explicit retry did not focus once", route) }
+			}
+		}
+	}
+	// Ctrl+F and direct command invocation can occur while the palette is
+	// already open. Pointer-only activity controls are covered above, without
+	// pretending that a control behind the modal palette can be clicked.
+	for _, route := range []string{"ctrl-first", "ctrl-repeat", "command"} {
+		for _, plugins := range []bool{false, true} {
+			a, tab := newSearchTextApp(t, "a")
+			buffer := text.NewWithLimit("a", 1)
+			tab.Doc.Buffer = buffer
+			tab.Editor.SetBuffer(buffer)
+			a.ShowFind, a.ShowPlugins = route == "ctrl-repeat", plugins
+			tester := ui.NewTester(a.View, 1180, 780)
+			if !a.openCommandPalette() { t.Fatal(a.Message) }
+			tester.Frame()
+			tab.Editor.SetMarkedText(nil, "🙂", ui.TextInputRange{})
+			owned := tab.Editor.InputActionError()
+			if !errors.Is(owned, text.ErrSizeLimit) { t.Fatal("missing retained palette fixture", owned) }
+			before := hostFindRouteState(a, tab)
+			if route == "command" {
+				for _, command := range workbenchCommands { if command.id == "navigation.find" { command.run(a); break } }
+			} else { tester.Key(ui.Cmd, ui.KeyF) }
+			if !reflect.DeepEqual(before, hostFindRouteState(a, tab)) || !tester.Focused(commandPaletteQueryLabel) ||
+				tab.Editor.InputActionError() != owned || !strings.Contains(a.Message, owned.Error()) || !strings.Contains(a.Message, "重试") {
+				t.Fatal("refused Find changed already-open palette or lost native reason/retry", route, plugins, a.Message)
+			}
+			tab.Editor.HandleInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
+			tester.Frame()
+			if !a.commandPalette.open || a.findFocus != findFocusNone { t.Fatal("palette refusal replayed after settlement", route) }
+		}
+	}
+}
 
 func TestFindKeyboardCtrlFFocusesQueryOnceAndPreservesFieldState(t *testing.T) {
 	a, tab := newSearchTextApp(t, "needle needle")

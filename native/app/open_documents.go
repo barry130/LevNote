@@ -301,6 +301,11 @@ func (a *App) activateOpenDocument(generation uint64, id int) bool {
 		result := a.flushTabResult(origin, "选择已打开文档")
 		switch result.kind {
 		case flushSeamErrorReported:
+			if currentRequest() && a.claimFlushRefusal(flushRefusalOpenDocuments, scope) {
+				// The seam already reported the refusal. Close only this picker;
+				// MyGo restores its still-mounted opener without discarding the draft.
+				a.closeOpenDocuments()
+			}
 			return false
 		case flushAuthorityLost:
 			if !currentRequest() {

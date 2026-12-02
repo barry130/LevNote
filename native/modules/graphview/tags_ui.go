@@ -49,7 +49,7 @@ func (v *view) focusTagControl(c *ui.Context, input *editor.Editor, target *ui.H
 	target.Focus()
 }
 
-func tagActionLabel(action int) string {
+func tagActionLabel(action, ordinal int) string {
 	switch action {
 	case tagAdd:
 		return "添加标签"
@@ -59,17 +59,23 @@ func tagActionLabel(action int) string {
 		return "放弃标签输入"
 	case tagRecover:
 		return "恢复标签及节点草稿"
+	case tagMoveUp:
+		return fmt.Sprintf("上移第%d个标签", ordinal+1)
+	case tagMoveDown:
+		return fmt.Sprintf("下移第%d个标签", ordinal+1)
 	default:
-		return fmt.Sprintf("移除第%d个标签", action+1)
+		return fmt.Sprintf("移除第%d个标签", ordinal+1)
 	}
 }
 
-func (v *view) drawTagButton(c *ui.Context, info tagPresentation, action int, disabled, compactRecovery bool) {
-	label := tagActionLabel(action)
+func (v *view) drawTagButton(c *ui.Context, info tagPresentation, action, ordinal int, disabled, compactRecovery bool) {
+	label := tagActionLabel(action, ordinal)
 	face := label
 	if action >= 0 {
 		face = "移除"
 	}
+	if action == tagMoveUp { face = "↑" }
+	if action == tagMoveDown { face = "↓" }
 	if action == tagDiscard {
 		face = "放弃输入"
 	}
@@ -79,7 +85,7 @@ func (v *view) drawTagButton(c *ui.Context, info tagPresentation, action int, di
 			label, face = "恢复节点及标签草稿", "恢复草稿"
 		}
 	}
-	button := ui.Button(c.Key(action), face).Label(label).Height(28).FontSize(11).Disabled(disabled)
+	button := ui.Button(c.Key(action*100+ordinal), face).Label(label).Height(28).FontSize(11).Disabled(disabled)
 	if action == tagAdd {
 		button.Bind(&v.tagAddHandle).Grow(1)
 	}
@@ -98,13 +104,13 @@ func (v *view) drawTagButton(c *ui.Context, info tagPresentation, action int, di
 	}
 	capture := func() tagGesture {
 		if action == tagDiscard || action == tagRecover {
-			g := tagGesture{active: true, buffer: v.host.Buffer, nodeID: v.selectedID, epoch: v.tagEpoch, action: action, open: v.tagOpen, input: v.tagInputIdentity(), field: v.fieldIdentity()}
+			g := tagGesture{active: true, buffer: v.host.Buffer, nodeID: v.selectedID, epoch: v.tagEpoch, action: action, open: v.tagOpen, input: v.tagInputIdentity(), field: v.fieldIdentity(), releaseEpoch: v.releaseEpoch}
 			if g.buffer != nil {
 				g.version, g.selection = g.buffer.Version(), g.buffer.Selection()
 			}
 			return g
 		}
-		return v.captureTag(action, info)
+		return v.captureTag(action, info, ordinal)
 	}
 	// info contains only bounded presentation; no parsed node crosses input.
 	button.HandleInput(func(ev ui.InputEvent) bool {
@@ -209,17 +215,20 @@ func (v *view) drawTags(c *ui.Context) {
 		}
 		ui.Text(c, hint).Height(30).MaxLines(2).FontSize(11).TextColor(theme.TextMuted)
 		ui.Row(c).FillWidth().Shrink(0).Gap(4).Children(func() {
-			v.drawTagButton(c, info, tagAdd, reason != nil || !v.pendingTagDraft(), false)
-			v.drawTagButton(c, info, tagDiscard, !v.pendingTagDraft(), false)
+			v.drawTagButton(c, info, tagAdd, 0, reason != nil || !v.pendingTagDraft(), false)
+			v.drawTagButton(c, info, tagDiscard, 0, !v.pendingTagDraft(), false)
 		})
-		v.drawTagButton(c, info, tagClear, reason != nil || info.count == 0 || v.pendingTagDraft(), false)
+		v.drawTagButton(c, info, tagClear, 0, reason != nil || info.count == 0 || v.pendingTagDraft(), false)
 		if v.pendingTagDraft() {
-			v.drawTagButton(c, info, tagRecover, false, false)
+			v.drawTagButton(c, info, tagRecover, 0, false, false)
 		}
+		ui.Text(c, "调整顺序会重新序列化源码；未修改的未知元数据会保留。").FontSize(10).MaxLines(2).TextColor(theme.TextMuted)
 		for i, row := range info.rows {
 			ui.Row(c.Key(i)).FillWidth().Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, row).Label(fmt.Sprintf("第%d个标签", i+1)).Grow(1).MinWidth(0).MaxLines(2).Ellipsis("…").Tooltip(row).FontSize(11)
-				v.drawTagButton(c, info, i, reason != nil || v.pendingTagDraft(), false)
+				v.drawTagButton(c, info, tagMoveUp, i, reason != nil || v.pendingGraphDraft() || i == 0 || info.count < 2, false)
+				v.drawTagButton(c, info, tagMoveDown, i, reason != nil || v.pendingGraphDraft() || i+1 >= info.count, false)
+				v.drawTagButton(c, info, i, i, reason != nil || v.pendingTagDraft(), false)
 			})
 		}
 	})

@@ -78,7 +78,7 @@ func (a *App) outlineSourceFor(t *Tab) (editor.OutlineSource, error) {
 	if a.OutlineSource != nil || a.OutlineTabID != 0 || a.OutlineBuffer != nil {
 		a.releaseOutline()
 	}
-	source := factory(a.editorHost(t))
+	source := factory(editor.Host{Buffer: t.Doc.Buffer, ReadOnly: t.Doc.ReadOnly, Path: t.Doc.Path})
 	if source == nil {
 		return nil, editor.ErrOutlineUnsupported
 	}
@@ -512,11 +512,8 @@ func (a *App) navigateOutlineItem(t *Tab, item editor.OutlineItem) error {
 		}
 		return a.revealOutlineOffset(t, item.Offset)
 	case "preview", "split":
-		if t.Adapter == nil || t.Adapter.Create == nil {
-			return editor.ErrOutlineUnsupported
-		}
 		if t.View == nil {
-			t.View = t.Adapter.Create(a.editorHost(t))
+			return editor.ErrOutlineUnsupported
 		}
 		navigator, ok := t.View.(editor.OutlineNavigator)
 		if !ok {

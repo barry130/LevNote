@@ -5,7 +5,109 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
+	"levnote.local/native/core/text"
+	"levnote.local/native/ui/editor"
 )
+
+func TestHostFindFocusRequestDoesNotCrossCurrentOwner(t *testing.T) {
+	for _, change := range []string{"tab", "doc", "editor", "buffer", "closed", "generation", "plugins", "view", "scene", "host", "version-undo", "observed-view-aba", "observed-buffer-aba", "observed-scene-buffer-aba"} {
+		a, tab := newSearchTextApp(t, "needle")
+		v := &hostFindGuardFixture{epoch: 7}
+		tab.View = v
+		a.ShowFind = true
+		tester := ui.NewTester(a.View, 1180, 780)
+		tester.Frame()
+		if err := tester.Click("文档编辑区"); err != nil { t.Fatal(err) }
+		if !a.openFind() || a.findFocus != findFocusQuery { t.Fatal("request not queued") }
+		doc, input, buffer, tabs := tab.Doc, tab.Editor, tab.Doc.Buffer, append([]*Tab(nil), a.Tabs...)
+		sentinel := "successor must not receive old request or message"
+		a.Message = sentinel
+		switch change {
+		case "tab": a.Tabs = []*Tab{{ID: tab.ID + 1, Doc: doc, Editor: input, Mode: "source"}}
+		case "doc": tab.Doc = document.New("new document")
+		case "editor": tab.Editor = editor.New(buffer)
+		case "buffer": doc.Buffer = text.New("new buffer")
+		case "closed": a.Tabs = nil
+		case "generation": a.findGeneration++
+		case "plugins": a.ShowPlugins = true
+		case "view": tab.View = &hostFindGuardFixture{err: &hostFindIssueFixture{state: "completion", detail: "successor failure"}, epoch: 7}
+		case "scene": v.epoch++
+		case "host": tab.formatHostEpoch++
+		case "version-undo":
+			if err := buffer.ReplaceUTF16(0, 0, "x"); err != nil || !buffer.Undo() { t.Fatal("undo fixture", err) }
+		case "observed-view-aba":
+			tab.View = &hostFindGuardFixture{epoch: 7}
+			a.expireFindFocus() // existing frame observation boundary
+			tab.View = v
+		case "observed-buffer-aba":
+			doc.Buffer = text.New("B")
+			a.expireFindFocus()
+			doc.Buffer = buffer
+		case "observed-scene-buffer-aba":
+			v.sceneBuffer = text.New("B inside Scene")
+			a.expireFindFocus()
+			v.sceneBuffer = nil
+		}
+		// Exercise both observation and effect boundaries. The effect cannot
+		// rely only on expireFindFocus having happened earlier in the frame.
+		a.resolveFindFocus(a.findGeneration)
+		if a.findFocus != findFocusNone || a.findNavigation.host.focus != nil || a.Message != sentinel || len(a.findNavigation.host.issues) != 0 {
+			t.Fatal("stale request focused/messaged/recorded for a successor", change, a.Message)
+		}
+		// Restore fixture attachment before a real frame/cleanup; the consumed
+		// request must stay consumed even when the final pointers are A again.
+		a.Tabs, a.Active, tab.Doc, tab.Editor, doc.Buffer, input.Buffer, tab.View = tabs, 0, doc, input, buffer, buffer, v
+		a.ShowPlugins = false
+		tester.Frame()
+		tester.Frame()
+		if tester.Focused("查找内容") { t.Fatal("late request revived after restoration", change) }
+	}
+	// The actual document builder runs AFTER findbar has checked the request.
+	// These replacements prove that its check alone cannot authorize Focus.
+	for _, change := range []string{"view-during-draw", "scene-during-draw"} {
+		a, tab := newSearchTextApp(t, "needle")
+		v := &hostFindGuardFixture{epoch: 7}
+		tab.View, tab.Mode = v, "preview"
+		tab.Adapter = &editor.Adapter{ID: "host-find-lifecycle-fixture", Create: func(editor.Host) editor.View { return v }}
+		a.ShowFind = true
+		tester := ui.NewTester(a.View, 1180, 780)
+		tester.Frame()
+		if !a.openFind() { t.Fatal(a.Message) }
+		a.Message = "do not message successor"
+		v.draw = func() {
+			v.draw = nil
+			if change == "view-during-draw" {
+				tab.View = &hostFindGuardFixture{err: &hostFindIssueFixture{state: "completion", detail: "successor failure"}}
+			} else { v.epoch++ }
+		}
+		tester.Frame()
+		if tester.Focused("查找内容") || a.findFocus != findFocusNone || a.Message != "do not message successor" || len(a.findNavigation.host.issues) != 0 {
+			t.Fatal("post-findbar View/Scene replacement crossed actual Focus", change, a.Message)
+		}
+	}
+
+	// Same owner may become refused between queue and actual Focus. Consume
+	// that request, retain visible cause, and require an explicit retry.
+	a, tab := newSearchTextApp(t, "needle")
+	v := &hostFindGuardFixture{epoch: 2}
+	tab.View, a.ShowFind = v, true
+	tester := ui.NewTester(a.View, 1180, 780)
+	tester.Frame()
+	if err := tester.Click("文档编辑区"); err != nil { t.Fatal(err) }
+	if !a.openFind() { t.Fatal(a.Message) }
+	v.err = editor.ErrHostFindFocusDraft
+	tester.Frame()
+	if tester.Focused("查找内容") || a.findFocus != findFocusNone || a.Message != v.err.Error() { t.Fatal("late refusal not enforced at actual focus") }
+	v.err = nil
+	tester.Frame()
+	if tester.Focused("查找内容") { t.Fatal("settlement replayed consumed request") }
+	if !a.openFind() { t.Fatal(a.Message) }
+	tester.Frame()
+	if !tester.Focused("查找内容") { t.Fatal("explicit retry did not focus") }
+	if err := tester.Click("文档编辑区"); err != nil { t.Fatal(err) }
+	tester.Frame()
+	if tester.Focused("查找内容") { t.Fatal("one-shot success stole focus again") }
+}
 
 func TestFindKeyboardFocusLeaveReconcilesComposition(t *testing.T) {
 	t.Run("query to source", func(t *testing.T) {

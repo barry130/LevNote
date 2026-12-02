@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "scopes": [
+    {"File":"../../app/source_language_ui.go","Function":"sourceLanguageOperation","Receiver":""},
+    {"File":"../../app/source_language_completion.go","Function":"sourceCompletionPanel","Receiver":"*App"}
+  ],
+  "keys": [
+    {"Key":"source.operation.diagnostics","Params":{}},
+    {"Key":"source.operation.symbols","Params":{}},
+    {"Key":"source.operation.definition","Params":{}},
+    {"Key":"source.operation.references","Params":{}},
+    {"Key":"source.operation.info","Params":{}},
+    {"Key":"source.operation.completion","Params":{}},
+    {"Key":"source.operation.rename","Params":{}},
+    {"Key":"source.completion.title","Params":{}},
+    {"Key":"source.completion.scope","Params":{}},
+    {"Key":"source.completion.empty","Params":{}},
+    {"Key":"source.completion.shown","Params":{"shown":"int64","total":"int64"}},
+    {"Key":"source.completion.confirm","Params":{}},
+    {"Key":"source.completion.cancel","Params":{}},
+    {"Key":"source.completion.row_label","Params":{"label":"string"}}
+  ],
+  "uses": [
+    {"UseID":"operation.diagnostics","Anchor":"sourceLanguageOperation|case:code.ServiceDiagnostics:return|1","Original":"分析","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.diagnostics"},
+    {"UseID":"operation.symbols","Anchor":"sourceLanguageOperation|case:code.ServiceSymbols:return|1","Original":"符号","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.symbols"},
+    {"UseID":"operation.definition","Anchor":"sourceLanguageOperation|case:code.ServiceDefinition:return|1","Original":"定义","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.definition"},
+    {"UseID":"operation.references","Anchor":"sourceLanguageOperation|case:code.ServiceReferences:return|1","Original":"引用","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.references"},
+    {"UseID":"operation.info","Anchor":"sourceLanguageOperation|case:code.ServiceInfo:return|1","Original":"信息","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.info"},
+    {"UseID":"operation.completion","Anchor":"sourceLanguageOperation|case:code.ServiceCompletion:return|1","Original":"源码补全","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.completion"},
+    {"UseID":"operation.rename","Anchor":"sourceLanguageOperation|case:code.ServiceRename:return|1","Original":"本文件符号重命名","Purpose":"visible operation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.operation.rename"},
+    {"UseID":"completion.title.text","Anchor":"sourceCompletionPanel|call:ui.Text:arg:1|1","Original":"源码补全候选","Purpose":"visible title","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.title"},
+    {"UseID":"completion.title.label","Anchor":"sourceCompletionPanel|call:ui.Text.Label:arg:0|1","Original":"源码补全候选","Purpose":"accessible title name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.title"},
+    {"UseID":"completion.scope","Anchor":"sourceCompletionPanel|call:ui.Text:arg:1|2","Original":"仅提供 Go 关键字 / 本文件词，或 JSON 原始键；不做类型检查","Purpose":"scope description","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.scope"},
+    {"UseID":"completion.empty","Anchor":"sourceCompletionPanel|call:ui.Text:arg:1|3","Original":"当前请求没有可用的本文件词汇候选","Purpose":"empty result status","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.empty"},
+    {"UseID":"completion.shown","Anchor":"sourceCompletionPanel|call:fmt.Sprintf:arg:0|1","Original":"显示前 %d / %d 个候选","Purpose":"visible result count","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.shown"},
+    {"UseID":"completion.confirm.text","Anchor":"sourceCompletionPanel|call:workbenchButton:arg:1|1","Original":"确认补全","Purpose":"visible confirmation action","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.confirm"},
+    {"UseID":"completion.confirm.label","Anchor":"sourceCompletionPanel|call:workbenchButton.Label:arg:0|1","Original":"确认补全","Purpose":"accessible confirmation name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.confirm"},
+    {"UseID":"completion.cancel.text","Anchor":"sourceCompletionPanel|call:workbenchButton:arg:1|2","Original":"取消补全","Purpose":"visible cancel action","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.cancel"},
+    {"UseID":"completion.cancel.label","Anchor":"sourceCompletionPanel|call:workbenchButton.Label:arg:0|2","Original":"取消补全","Purpose":"accessible cancel name","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.cancel"},
+    {"UseID":"completion.row-label","Anchor":"sourceCompletionPanel|binary:+:rows[i].label|1","Original":"补全候选：","Purpose":"accessible candidate label prefix","Owner":"A15-UI-consumer","Status":"planned-unwired","NextGate":"A15-UI/B6","Key":"source.completion.row_label"}
+  ],
+  "classifications": [
+    {"Anchor":"sourceCompletionPanel|display:ui.Text|1","Original":"fmt.Sprintf(\"显示前 %d / %d 个候选\", len(rows), len(s.result.Completion))","Class":"raw-param","Purpose":"shown=len(rows), total=len(s.result.Completion); counts are raw integer parameters"},
+    {"Anchor":"sourceCompletionPanel|display:ui.Text|2","Original":"rows[i].label","Class":"raw-param","Purpose":"candidate text stays source-derived"},
+    {"Anchor":"sourceCompletionPanel|display:ui.Text.Label|1","Original":"\"补全候选：\" + rows[i].label","Class":"raw-param","Purpose":"raw candidate label parameter"},
+    {"Anchor":"sourceCompletionPanel|action-id:a.queueSourceLanguageAction|1","Original":"rows[selected].id","Class":"technical-id","Purpose":"selected source candidate identity"},
+    {"Anchor":"sourceCompletionPanel|action-id:a.queueSourceLanguageAction|2","Original":"rows[selected].id","Class":"technical-id","Purpose":"confirmation uses source candidate identity"},
+    {"Anchor":"sourceCompletionPanel|return-expression|3","Original":"rows[i].label","Class":"raw-param","Purpose":"source-derived list label"},
+    {"Anchor":"sourceCompletionPanel|return-expression|2","Original":"rows[i].id","Class":"technical-id","Purpose":"stable list identity"},
+    {"Anchor":"sourceCompletionPanel|return-expression|1","Original":"i","Class":"technical-id","Purpose":"out-of-range sentinel"},
+    {"Anchor":"sourceCompletionPanel|return|1","Original":"","Class":"technical-id","Purpose":"stale list label sentinel"},
+    {"Anchor":"sourceCompletionPanel|call:c.Key:arg:0|1","Original":"language-completion-actions","Class":"technical-id","Purpose":"stable UI identity"},
+    {"Anchor":"sourceCompletionPanel|call:c.Key:arg:0|2","Original":"language-completion-list","Class":"technical-id","Purpose":"stable UI identity"},
+    {"Anchor":"sourceCompletionPanel|call:a.queueSourceLanguageAction:arg:0|1","Original":"completion-cancel","Class":"technical-id","Purpose":"local Escape action identity"},
+    {"Anchor":"sourceCompletionPanel|call:a.queueSourceLanguageAction:arg:0|2","Original":"complete","Class":"technical-id","Purpose":"list submission action identity"},
+    {"Anchor":"sourceCompletionPanel|call:a.queueSourceLanguageAction:arg:0|3","Original":"complete","Class":"technical-id","Purpose":"confirmation action identity"},
+    {"Anchor":"sourceCompletionPanel|call:a.queueSourceLanguageAction:arg:0|4","Original":"completion-cancel","Class":"technical-id","Purpose":"cancel button action identity"},
+    {"Anchor":"sourceCompletionPanel|call:a.queueSourceLanguageAction:arg:1|1","Original":"","Class":"technical-id","Purpose":"empty Escape cancellation payload sentinel"},
+    {"Anchor":"sourceLanguageOperation|return-expression|1","Original":"string(operation)","Class":"technical-id","Purpose":"unknown operation fallback"},
+    {"Anchor":"sourceCompletionPanel|call:a.queueSourceLanguageAction:arg:1|2","Original":"","Class":"technical-id","Purpose":"empty button cancellation payload sentinel"}
+  ],
+  "operations": {
+    "ServiceDiagnostics":"\"diagnostics\"",
+    "ServiceSymbols":"\"symbols\"",
+    "ServiceCompletion":"\"completion\"",
+    "ServiceDefinition":"\"definition\"",
+    "ServiceReferences":"\"references\"",
+    "ServiceInfo":"\"info\"",
+    "ServiceRename":"\"rename\""
+  }
+}

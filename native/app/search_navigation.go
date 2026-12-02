@@ -24,6 +24,9 @@ const (
 )
 
 type findNavigationCache struct {
+	// Host focus/issue ownership outlives a cold search scan. Keep it across
+	// cache invalidation; it is not itself a search result or a new epoch.
+	host          findHostState
 	tab           *Tab
 	doc           *document.Document
 	editor        *editor.Editor
@@ -36,12 +39,128 @@ type findNavigationCache struct {
 	lastSelection text.Range
 }
 
+// These optional observations use existing View lifecycle state. In particular
+// a readonly Scene exposes its existing request epoch, never a host-made epoch.
+type findSceneEpoch interface {
+	HostFindFocusIdentity() (epoch uint64, buffer *text.Buffer, version uint64)
+}
+
+type findIssueReason interface{ HostFindFocusIssue() (state, detail string) }
+
+var errFindComposition = errors.New("输入法正在组合文本；请先完成组合后再查找")
+
+type findFocusOwner struct {
+	tab          *Tab
+	doc          *document.Document
+	input        *editor.Editor
+	buffer       *text.Buffer
+	view         editor.View
+	version      uint64
+	hostEpoch    uint64
+	sceneEpoch   uint64
+	sceneBuffer  *text.Buffer
+	sceneVersion uint64
+	mode         string
+}
+
+type findIssueKey struct {
+	owner         findFocusOwner
+	state, detail string
+}
+
+type findHostState struct {
+	focus  *findFocusOwner
+	issues []findIssueKey
+}
+
+func captureFindOwner(t *Tab) findFocusOwner {
+	owner := findFocusOwner{tab: t, doc: t.Doc, input: t.Editor, buffer: t.Doc.Buffer,
+		view: t.View, version: t.Doc.Buffer.Version(), hostEpoch: t.formatHostEpoch, mode: t.Mode}
+	if scene, ok := t.View.(findSceneEpoch); ok {
+		owner.sceneEpoch, owner.sceneBuffer, owner.sceneVersion = scene.HostFindFocusIdentity()
+	}
+	return owner
+}
+
+func (a *App) findOwnerCurrent(owner findFocusOwner) bool {
+	return a.findTargetCurrent(owner.tab, owner.doc, owner.input, owner.buffer) &&
+		captureFindOwner(owner.tab) == owner
+}
+
+// hostFindFocusError is observational. Attachment is checked before consulting
+// either owner; retained Editor errors win unchanged over any View refusal.
+func (a *App) hostFindFocusError(t *Tab) error {
+	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil ||
+		!a.findTargetCurrent(t, t.Doc, t.Editor, t.Doc.Buffer) {
+		return errors.New("没有可查找的当前文档；请重新选择文档")
+	}
+	if a.commandPalette.composing || a.openDocuments.composing || a.findCompositionActive() || a.GoToLineComposing {
+		return errFindComposition
+	}
+	if err := t.Editor.InputActionError(); err != nil {
+		return err
+	}
+	if t.Doc.ReadOnly && t.Adapter != nil && t.Adapter.SceneEngine != nil && t.View == nil && t.Mode != "source" {
+		return errors.New("请等待本图就绪后显式重试查找")
+	}
+	if guard, ok := t.View.(editor.HostFindFocusGuard); ok {
+		return guard.HostFindFocusError()
+	}
+	if composer, ok := t.View.(editor.Composer); ok && composer.CompositionActive() {
+		return errFindComposition
+	}
+	return nil
+}
+
+func (a *App) admitHostFind(t *Tab) bool {
+	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil ||
+		!a.findTargetCurrent(t, t.Doc, t.Editor, t.Doc.Buffer) {
+		// No successor View or input is observed on an unattached request.
+		a.Message = "没有可查找的当前文档；请重新选择文档"
+		return false
+	}
+	owner := captureFindOwner(t)
+	err := a.hostFindFocusError(t)
+	if !a.findOwnerCurrent(owner) {
+		return false
+	}
+	if err == nil {
+		return true
+	}
+	a.Message = err.Error()
+	if errors.Is(err, text.ErrComposition) || errors.Is(err, text.ErrCompositionPending) {
+		a.Message = errFindComposition.Error() + "：" + err.Error()
+	} else if owner.input.InputActionError() != nil {
+		// Keep the native error itself intact; only its visible explanation
+		// adds the explicit recovery step required for retained refusals.
+		a.Message += "；请先处理当前输入后显式重试查找"
+	}
+	// Only actual provider/request/completion failures have this capability.
+	// Input, loading, stale and Label refusals are transient Message-only cases.
+	if reason, ok := err.(findIssueReason); ok {
+		state, detail := reason.HostFindFocusIssue()
+		key := findIssueKey{owner: owner, state: state, detail: detail}
+		for _, previous := range a.findNavigation.host.issues {
+			if previous == key {
+				return false
+			}
+		}
+		a.report(err)
+		issues := append(a.findNavigation.host.issues, key)
+		if len(issues) > issueHistoryLimit {
+			issues = append([]findIssueKey(nil), issues[len(issues)-issueHistoryLimit:]...)
+		}
+		a.findNavigation.host.issues = issues
+	}
+	return false
+}
+
 // searchNavigationFind is a tiny test seam for counting cold scans. Production
 // always uses the shared search implementation.
 var searchNavigationFind = search.Find
 
 func (a *App) invalidateFindCache() {
-	a.findNavigation = findNavigationCache{lastIndex: -1}
+	a.findNavigation = findNavigationCache{lastIndex: -1, host: a.findNavigation.host}
 	a.FindIndex = -1
 }
 
@@ -74,6 +193,7 @@ func (a *App) clearFindTransient() {
 }
 
 func (a *App) clearFindFocusRequest() {
+	a.findNavigation.host.focus = nil
 	a.findFocus = findFocusNone
 	a.findFocusGeneration = 0
 	a.findFocusTab = nil
@@ -87,7 +207,7 @@ func (a *App) expireFindFocus() {
 		return
 	}
 	if !a.ShowFind || a.ShowPlugins || a.findGeneration != a.findFocusGeneration ||
-		!a.findTargetCurrent(a.findFocusTab, a.findFocusDoc, a.findFocusEditor, a.findFocusBuffer) {
+		a.findNavigation.host.focus == nil || !a.findOwnerCurrent(*a.findNavigation.host.focus) {
 		a.clearFindFocusRequest()
 	}
 }
@@ -100,7 +220,9 @@ func (a *App) reconcileFindFieldComposition(input ui.Element, composing *bool) {
 
 func (a *App) toggleFind() {
 	if a.ShowFind {
-		a.cancelFind()
+		if a.admitHostFind(a.Current()) {
+			a.cancelFind()
+		}
 		return
 	}
 	a.openFind()
@@ -111,19 +233,15 @@ func (a *App) findCompositionActive() bool {
 }
 
 func (a *App) openFind() bool {
-	if a.findCompositionActive() || a.GoToLineComposing {
-		a.Message = "输入法正在组合文本；请先完成组合后再查找"
-		return false
-	}
 	t := a.Current()
-	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil {
-		a.Message = "没有可查找的文档"
+	if !a.admitHostFind(t) {
 		return false
 	}
-	if a.sourceCompositionActive(t) {
-		a.Message = "输入法正在组合文本；请先完成组合后再查找"
-		return false
+	// Admission precedes all panel/focus effects for every caller.
+	if a.commandPalette.open {
+		a.closeCommandPalette()
 	}
+	a.ShowPlugins = false
 	if !a.ShowFind {
 		a.findGeneration++
 		a.ShowFind = true
@@ -209,6 +327,8 @@ func (a *App) requestFindFocusAt(generation uint64, target findFocusTarget, t *T
 	// A valid repeated request may keep the same Find generation; record the
 	// intent even when its one-shot target is consumed before completion builds.
 	a.findFocusIntentEpoch++
+	owner := captureFindOwner(t)
+	a.findNavigation.host.focus = &owner
 	input.CancelFocus()
 	a.findFocus = target
 	a.findFocusGeneration = generation
@@ -218,30 +338,54 @@ func (a *App) requestFindFocusAt(generation uint64, target findFocusTarget, t *T
 	a.findFocusBuffer = buffer
 }
 
-// resolveFindFocus applies a key/open request from the prior event after the
-// Find controls have been bound. requestFindFocusAt already cancels the source
-// reveal's pending focus, so this one-shot request owns the next focused target.
+// resolveFindFocus is called by the unchanged findbar after binding controls.
+// Retain a valid request until the frame's last App builder has finished; a
+// later document mount/Draw in this same frame can still replace its owner.
 func (a *App) resolveFindFocus(generation uint64) {
+	if a.findFocus == findFocusNone {
+		return
+	}
+	owner := a.findNavigation.host.focus
+	if !a.ShowFind || a.ShowPlugins || generation != a.findGeneration ||
+		generation != a.findFocusGeneration || owner == nil || !a.findOwnerCurrent(*owner) {
+		a.clearFindFocusRequest()
+	}
+}
+
+// applyFindFocus runs at the end of commandPaletteDialog, the existing final
+// App builder (also when no palette is open). Resolve the current-pass binding
+// and focus it synchronously: Handle.Focus would leave an unguarded request
+// for MyGo to execute after subsequent builders/input callbacks.
+func (a *App) applyFindFocus(c *ui.Context) {
 	target := a.findFocus
 	if target == findFocusNone {
 		return
 	}
-	t, doc, input, buffer := a.findFocusTab, a.findFocusDoc, a.findFocusEditor, a.findFocusBuffer
+	generation := a.findFocusGeneration
+	owner := a.findNavigation.host.focus
+	a.findNavigation.host.focus = nil
 	a.findFocus = findFocusNone
 	a.findFocusTab = nil
 	a.findFocusDoc = nil
 	a.findFocusEditor = nil
 	a.findFocusBuffer = nil
-	if !a.ShowFind || generation != a.findGeneration ||
-		generation != a.findFocusGeneration ||
-		!a.findTargetCurrent(t, doc, input, buffer) {
+	a.findFocusGeneration = 0
+	if !a.ShowFind || a.findGeneration != generation ||
+		a.ShowPlugins || owner == nil || !a.findOwnerCurrent(*owner) {
+		return
+	}
+	// The actual effect is delayed. Recheck the same owner and readiness now;
+	// an expired owner is consumed silently, without messaging its successor.
+	if !a.admitHostFind(owner.tab) || !a.findOwnerCurrent(*owner) {
 		return
 	}
 	switch target {
 	case findFocusQuery:
-		a.findQueryHandle.Focus()
+		a.findQueryHandle.CancelFocus()
+		c.Resolve(a.findQueryHandle).Focus()
 	case findFocusReplacement:
-		a.findReplacementHandle.Focus()
+		a.findReplacementHandle.CancelFocus()
+		c.Resolve(a.findReplacementHandle).Focus()
 	}
 }
 
@@ -269,6 +413,7 @@ func (a *App) searchMatchesCurrent(t *Tab, options search.Options) (*findNavigat
 		}
 	}
 	a.findNavigation = findNavigationCache{
+		host: a.findNavigation.host,
 		tab: t, doc: t.Doc, editor: t.Editor, buffer: buffer,
 		version: version, options: options, matches: offsets, err: searchErr,
 		lastIndex: -1,

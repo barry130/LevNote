@@ -3,7 +3,9 @@ package drawio
 import (
 	"bytes"
 	"compress/flate"
+	"crypto/sha256"
 	"encoding/base64"
+	"encoding/json"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -622,6 +624,7 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 	style := attrValue(start, "style")
 	vertex := isTruthy(attrValue(start, "vertex"))
 	edgeCell := isTruthy(attrValue(start, "edge"))
+	a11GeometryInvalid := false
 	node := Node{
 		ID:            id,
 		Text:          text,
@@ -712,6 +715,18 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 					if err := p.acceptStart(typed, depth+1); err != nil {
 						return Node{}, Edge{}, false, false, err
 					}
+					// Keep the legacy parser's recoverable numeric warnings, but
+					// never publish a new polygon from repaired/ambiguous bounds.
+					if node.geometryStart >= 0 || isTruthy(attrValue(typed, "relative")) {
+						a11GeometryInvalid = true
+					}
+					for _, name := range []string{"x", "y", "width", "height"} {
+						if value := attrValue(typed, name); value != "" {
+							if _, err := parseFinite(value); err != nil {
+								a11GeometryInvalid = true
+							}
+						}
+					}
 					geometry, err := p.parseGeometry(typed, tokenStart, tokenEnd, depth+1, id)
 					if err != nil {
 						return Node{}, Edge{}, false, false, err
@@ -744,7 +759,165 @@ cellDone:
 	if vertex && node.geometryStart < 0 {
 		p.addIssue(IssueMissingGeometry, "vertex has no mxGeometry; its bounds are zero", id, p.pageIndex)
 	}
+	// inferShape historically kept the first selector even when a later
+	// custom/image selector set the dedicated flags. That unknown name used
+	// to draw a placeholder; it must not acquire a polygon after A11.
+	if _, _, complex := ComplexShapePolygon(node.Shape); complex && (node.Image || node.Stencil) {
+		node.Shape = "stencil"
+		if node.Image {
+			node.Shape = "image"
+		}
+	}
+	shape, reason, candidate := a11ShapeAdmission(style, vertex && !edgeCell)
+	// Legacy TrimSpace can infer an A11 name from a selector that the ASCII-only
+	// admission parser does not recognize. Only successful admission may publish
+	// these names; disclose any legacy-only match through the same rejection path.
+	if _, _, complex := ComplexShapePolygon(node.Shape); complex && !candidate {
+		reason, candidate = "selector-conflict", true
+	}
+	if candidate && !node.Image && !node.Stencil {
+		if reason == "" {
+			switch {
+			case node.geometryStart < 0:
+				reason = "missing-geometry"
+			case a11GeometryInvalid || !finite(node.X+node.Width) || !finite(node.Y+node.Height):
+				reason = "unsupported-parameter"
+			case node.Width <= 0 || node.Height <= 0:
+				reason = "nonpositive-size"
+			}
+		}
+		if reason == "" {
+			node.Shape = shape
+		} else {
+			node.Shape = "a11-unsupported"
+			node.Unsupported = append(node.Unsupported, "a11-unsupported")
+			edge.Unsupported = append(edge.Unsupported, "a11-unsupported")
+			p.addIssue(IssueUnsupportedElement, a11IssueMessage(p.pageIndex, id, reason), id, p.pageIndex)
+		}
+	}
 	return node, edge, vertex, edgeCell, nil
+}
+
+// ComplexShapePolygon returns owned unit-box vertices for the A11 display-only
+// shapes. Both renderers map these values to their actual box and close the path.
+// This does not grant creation, position editing, or alignment capabilities.
+func ComplexShapePolygon(shape string) (points [6]Point, count int, ok bool) {
+	switch shape {
+	case "triangle":
+		return [6]Point{{0, 0}, {1, .5}, {0, 1}}, 3, true
+	case "hexagon":
+		return [6]Point{{.25, 0}, {.75, 0}, {1, .5}, {.75, 1}, {.25, 1}, {0, .5}}, 6, true
+	case "parallelogram":
+		return [6]Point{{.2, 0}, {1, 0}, {.8, 1}, {0, 1}}, 4, true
+	default:
+		return points, 0, false
+	}
+}
+
+// a11ShapeAdmission is deliberately local to the new shapes. inferShape and
+// styleValue retain their historical behavior for every other shape.
+func a11ShapeAdmission(style string, vertex bool) (shape, reason string, candidate bool) {
+	lowerStyle := strings.ToLower(style)
+	if !strings.Contains(lowerStyle, "triangle") && !strings.Contains(lowerStyle, "hexagon") && !strings.Contains(lowerStyle, "parallelogram") {
+		return "", "", false
+	}
+	type item struct {
+		key, value string
+		assigned   bool
+	}
+	var items []item
+	selectors, exact := 0, false
+	trim := func(value string) string { return strings.Trim(value, " \t\r\n\v\f") }
+	for _, part := range strings.Split(style, ";") {
+		part = trim(part)
+		if part == "" {
+			continue
+		}
+		key, value, assigned := strings.Cut(part, "=")
+		key, value = trim(key), trim(value)
+		items = append(items, item{key, value, assigned})
+		if strings.EqualFold(key, "shape") {
+			selectors++
+			if _, _, ok := ComplexShapePolygon(value); assigned && key == "shape" && ok {
+				shape, exact = value, true
+			}
+		}
+		if assigned && (strings.EqualFold(key, "ellipse") || strings.EqualFold(key, "rhombus")) {
+			selectors++
+		}
+		if strings.EqualFold(key, "shape") || !assigned {
+			selector := value
+			if !assigned {
+				selector = key
+				switch strings.ToLower(key) {
+				case "rectangle", "ellipse", "rhombus", "rounded", "label", "triangle", "hexagon", "parallelogram":
+					selectors++
+				}
+			}
+			lower := strings.ToLower(selector)
+			for _, name := range []string{"triangle", "hexagon", "parallelogram"} {
+				if strings.Contains(lower, name) {
+					candidate = true
+				}
+			}
+		}
+	}
+	if !candidate {
+		return "", "", false
+	}
+	if !vertex || selectors != 1 || !exact {
+		return "", "selector-conflict", true
+	}
+	seen := make(map[string]bool, len(items))
+	for _, entry := range items {
+		if entry.key == "shape" {
+			continue
+		}
+		if !entry.assigned || seen[entry.key] {
+			return "", "unsupported-parameter", true
+		}
+		seen[entry.key] = true
+		switch entry.key {
+		case "direction":
+			if entry.value != "east" {
+				return "", "unsupported-parameter", true
+			}
+		case "rotation", "flipH", "flipV", "rounded":
+			if entry.value != "0" {
+				return "", "unsupported-parameter", true
+			}
+		case "fillColor", "strokeColor", "fontColor", "fontSize", "fontFamily", "align", "verticalAlign", "whiteSpace", "html":
+		default:
+			return "", "unsupported-parameter", true
+		}
+	}
+	return shape, "", true
+}
+
+// Only the new A11 messages use this bounded, JSON-escaped locator. Existing
+// issue text/order remains unchanged; the structured CellID always stays whole.
+func a11IssueMessage(page int, id, reason string) string {
+	prefix := fmt.Sprintf("A11 page=%d cell=\"", page+1)
+	suffix := "\": " + reason + "; native/SVG use a placeholder"
+	budget := 256 - len(prefix) - len(suffix)
+	escapedPrefix := func(limit int) (string, bool) {
+		var escaped strings.Builder
+		for _, r := range id {
+			quoted, _ := json.Marshal(string(r))
+			part := quoted[1 : len(quoted)-1]
+			if escaped.Len()+len(part) > limit {
+				return escaped.String(), false
+			}
+			escaped.Write(part)
+		}
+		return escaped.String(), true
+	}
+	if escaped, complete := escapedPrefix(budget); complete {
+		return prefix + escaped + suffix
+	}
+	marker := fmt.Sprintf("…#%x", sha256.Sum256([]byte(id)))
+	escaped, _ := escapedPrefix(budget - len(marker))
+	return prefix + escaped + marker + suffix
 }
 
 func isCanonicalContainerStart(start xml.StartElement, first bool) bool {

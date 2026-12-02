@@ -1,0 +1,3980 @@
+{
+  "Go_run": false,
+  "diagnostic_only": true,
+  "filesystem": {
+    "applicable_mountinfo": [
+      "3947 3945 0:82 / /tmp rw,nosuid,nodev - tmpfs tmpfs rw,size=812492k,nr_inodes=409600,uid=131072,gid=131072,inode64",
+      "3948 3947 0:88 / /tmp ro,nosuid,nodev - tmpfs tmpfs rw,size=524288k,uid=131072,gid=131072,inode64",
+      "4358 3948 0:88 / /tmp rw,nosuid,nodev - tmpfs tmpfs rw,size=524288k,uid=131072,gid=131072,inode64"
+    ],
+    "dev": 88
+  },
+  "generated_utc": "2026-11-27T00:16:54.813160+00:00",
+  "iterations": 8,
+  "observation_hooks": "require observer delegates original require; Path.lstat returns original stat",
+  "outcomes": [
+    {
+      "exception": null,
+      "iteration": 0,
+      "observations": [
+        0,
+        3
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 1,
+      "observations": [
+        3,
+        6
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 2,
+      "observations": [
+        6,
+        9
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 3,
+      "observations": [
+        9,
+        12
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 4,
+      "observations": [
+        12,
+        15
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 5,
+      "observations": [
+        15,
+        18
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 6,
+      "observations": [
+        18,
+        21
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 7,
+      "observations": [
+        21,
+        24
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 851
+    },
+    {
+      "exception": null,
+      "iteration": 0,
+      "observations": [
+        24,
+        27
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 1,
+      "observations": [
+        27,
+        30
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 2,
+      "observations": [
+        30,
+        33
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 3,
+      "observations": [
+        33,
+        36
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 4,
+      "observations": [
+        36,
+        39
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 5,
+      "observations": [
+        39,
+        42
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 6,
+      "observations": [
+        42,
+        45
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 7,
+      "observations": [
+        45,
+        48
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 5208
+    },
+    {
+      "exception": null,
+      "iteration": 0,
+      "observations": [
+        48,
+        51
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 1,
+      "observations": [
+        51,
+        54
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 2,
+      "observations": [
+        54,
+        57
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 3,
+      "observations": [
+        57,
+        60
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 4,
+      "observations": [
+        60,
+        63
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 5,
+      "observations": [
+        63,
+        66
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 6,
+      "observations": [
+        66,
+        69
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    },
+    {
+      "exception": null,
+      "iteration": 7,
+      "observations": [
+        69,
+        72
+      ],
+      "operation": "unchanged_original_create_then_pin",
+      "pins_equal": true,
+      "size": 16824485
+    }
+  ],
+  "reads": [
+    {
+      "after": {
+        "atime_ns": 1795738613537222671,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613535630045,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613535630045,
+          1795738613537222671
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-0",
+      "path_after": {
+        "atime_ns": 1795738613537222671,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-0",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613537373798,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613537222671,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613537222671,
+          1795738613537373798
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-0",
+      "path_after": {
+        "atime_ns": 1795738613537373798,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-0",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613537467569,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613537373798,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613537373798,
+          1795738613537467569
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-0",
+      "path_after": {
+        "atime_ns": 1795738613537467569,
+        "ctime_ns": 1795738613537116222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16591,
+        "mode": 33188,
+        "mtime_ns": 1795738613537116222,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-0",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613537721510,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613537516262,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613537516262,
+          1795738613537721510
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-1",
+      "path_after": {
+        "atime_ns": 1795738613537721510,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-1",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613537796583,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613537721510,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613537721510,
+          1795738613537796583
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-1",
+      "path_after": {
+        "atime_ns": 1795738613537796583,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-1",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613537874900,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613537796583,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613537796583,
+          1795738613537874900
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-1",
+      "path_after": {
+        "atime_ns": 1795738613537874900,
+        "ctime_ns": 1795738613537656292,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16592,
+        "mode": 33188,
+        "mtime_ns": 1795738613537656292,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-1",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538040409,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613537909332,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613537909332,
+          1795738613538040409
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-2",
+      "path_after": {
+        "atime_ns": 1795738613538040409,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-2",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538224545,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538040409,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538040409,
+          1795738613538224545
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-2",
+      "path_after": {
+        "atime_ns": 1795738613538224545,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-2",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538304785,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538224545,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538224545,
+          1795738613538304785
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-2",
+      "path_after": {
+        "atime_ns": 1795738613538304785,
+        "ctime_ns": 1795738613537989222,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16593,
+        "mode": 33188,
+        "mtime_ns": 1795738613537989222,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-2",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538497284,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538337875,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538337875,
+          1795738613538497284
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-3",
+      "path_after": {
+        "atime_ns": 1795738613538497284,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-3",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538568731,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538497284,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538497284,
+          1795738613538568731
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-3",
+      "path_after": {
+        "atime_ns": 1795738613538568731,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-3",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538660099,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538568731,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538568731,
+          1795738613538660099
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-3",
+      "path_after": {
+        "atime_ns": 1795738613538660099,
+        "ctime_ns": 1795738613538420379,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16594,
+        "mode": 33188,
+        "mtime_ns": 1795738613538420379,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-3",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538819037,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538693098,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538693098,
+          1795738613538819037
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-4",
+      "path_after": {
+        "atime_ns": 1795738613538819037,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-4",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538901000,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538819037,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538819037,
+          1795738613538901000
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-4",
+      "path_after": {
+        "atime_ns": 1795738613538901000,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-4",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613538964575,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538901000,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538901000,
+          1795738613538964575
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-4",
+      "path_after": {
+        "atime_ns": 1795738613538964575,
+        "ctime_ns": 1795738613538769022,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16595,
+        "mode": 33188,
+        "mtime_ns": 1795738613538769022,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-4",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539153850,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613538995682,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613538995682,
+          1795738613539153850
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-5",
+      "path_after": {
+        "atime_ns": 1795738613539153850,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-5",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539218426,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539153850,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539153850,
+          1795738613539218426
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-5",
+      "path_after": {
+        "atime_ns": 1795738613539218426,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-5",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539286599,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539218426,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539218426,
+          1795738613539286599
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-5",
+      "path_after": {
+        "atime_ns": 1795738613539286599,
+        "ctime_ns": 1795738613539071696,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16596,
+        "mode": 33188,
+        "mtime_ns": 1795738613539071696,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-5",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539553369,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539318747,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539318747,
+          1795738613539553369
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-6",
+      "path_after": {
+        "atime_ns": 1795738613539553369,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-6",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539641401,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539553369,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539553369,
+          1795738613539641401
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-6",
+      "path_after": {
+        "atime_ns": 1795738613539641401,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-6",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539706178,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539641401,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539641401,
+          1795738613539706178
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-6",
+      "path_after": {
+        "atime_ns": 1795738613539706178,
+        "ctime_ns": 1795738613539389703,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16597,
+        "mode": 33188,
+        "mtime_ns": 1795738613539389703,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-6",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539929934,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539737696,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539737696,
+          1795738613539929934
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-7",
+      "path_after": {
+        "atime_ns": 1795738613539929934,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-7",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613539996184,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539929934,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539929934,
+          1795738613539996184
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-7",
+      "path_after": {
+        "atime_ns": 1795738613539996184,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-7",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540065458,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613539996184,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "bytes_read": 851,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613539996184,
+          1795738613540065458
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-851-7",
+      "path_after": {
+        "atime_ns": 1795738613540065458,
+        "ctime_ns": 1795738613539815873,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16598,
+        "mode": 33188,
+        "mtime_ns": 1795738613539815873,
+        "size": 851,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-851-7",
+      "sha256_read": "05f7f6567520eb6b7cd19abc45b71265826f77ef4745b774b7f36ef9913e242c"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540310425,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540111156,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540111156,
+          1795738613540310425
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-0",
+      "path_after": {
+        "atime_ns": 1795738613540310425,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-0",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540384206,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540310425,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540310425,
+          1795738613540384206
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-0",
+      "path_after": {
+        "atime_ns": 1795738613540384206,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-0",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540474952,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540384206,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540384206,
+          1795738613540474952
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-0",
+      "path_after": {
+        "atime_ns": 1795738613540474952,
+        "ctime_ns": 1795738613540191377,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16599,
+        "mode": 33188,
+        "mtime_ns": 1795738613540191377,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-0",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540656164,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540515843,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540515843,
+          1795738613540656164
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-1",
+      "path_after": {
+        "atime_ns": 1795738613540656164,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-1",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540728613,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540656164,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540656164,
+          1795738613540728613
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-1",
+      "path_after": {
+        "atime_ns": 1795738613540728613,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-1",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540803405,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540728613,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540728613,
+          1795738613540803405
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-1",
+      "path_after": {
+        "atime_ns": 1795738613540803405,
+        "ctime_ns": 1795738613540589925,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16600,
+        "mode": 33188,
+        "mtime_ns": 1795738613540589925,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-1",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613540949174,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540841132,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540841132,
+          1795738613540949174
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-2",
+      "path_after": {
+        "atime_ns": 1795738613540949174,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-2",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541012058,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613540949174,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613540949174,
+          1795738613541012058
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-2",
+      "path_after": {
+        "atime_ns": 1795738613541012058,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-2",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541080411,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541012058,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541012058,
+          1795738613541080411
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-2",
+      "path_after": {
+        "atime_ns": 1795738613541080411,
+        "ctime_ns": 1795738613540902654,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16601,
+        "mode": 33188,
+        "mtime_ns": 1795738613540902654,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-2",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541260761,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541147401,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541147401,
+          1795738613541260761
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-3",
+      "path_after": {
+        "atime_ns": 1795738613541260761,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-3",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541325559,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541260761,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541260761,
+          1795738613541325559
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-3",
+      "path_after": {
+        "atime_ns": 1795738613541325559,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-3",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541393350,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541325559,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541325559,
+          1795738613541393350
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-3",
+      "path_after": {
+        "atime_ns": 1795738613541393350,
+        "ctime_ns": 1795738613541213390,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16602,
+        "mode": 33188,
+        "mtime_ns": 1795738613541213390,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-3",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541539630,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541432549,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541432549,
+          1795738613541539630
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-4",
+      "path_after": {
+        "atime_ns": 1795738613541539630,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-4",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541619500,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541539630,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541539630,
+          1795738613541619500
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-4",
+      "path_after": {
+        "atime_ns": 1795738613541619500,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-4",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541689044,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541619500,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541619500,
+          1795738613541689044
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-4",
+      "path_after": {
+        "atime_ns": 1795738613541689044,
+        "ctime_ns": 1795738613541492469,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16603,
+        "mode": 33188,
+        "mtime_ns": 1795738613541492469,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-4",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541837817,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541729184,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541729184,
+          1795738613541837817
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-5",
+      "path_after": {
+        "atime_ns": 1795738613541837817,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-5",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541903446,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541837817,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541837817,
+          1795738613541903446
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-5",
+      "path_after": {
+        "atime_ns": 1795738613541903446,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-5",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613541972850,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613541903446,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613541903446,
+          1795738613541972850
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-5",
+      "path_after": {
+        "atime_ns": 1795738613541972850,
+        "ctime_ns": 1795738613541790286,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16604,
+        "mode": 33188,
+        "mtime_ns": 1795738613541790286,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-5",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613542892190,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613542009485,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613542009485,
+          1795738613542892190
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-6",
+      "path_after": {
+        "atime_ns": 1795738613542892190,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-6",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613543050067,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613542892190,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613542892190,
+          1795738613543050067
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-6",
+      "path_after": {
+        "atime_ns": 1795738613543050067,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-6",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613542630045,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613543050067,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613543050067,
+          1795738613542630045
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-6",
+      "path_after": {
+        "atime_ns": 1795738613542630045,
+        "ctime_ns": 1795738613542066040,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16605,
+        "mode": 33188,
+        "mtime_ns": 1795738613542066040,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-6",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613543413482,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613542630045,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613542630045,
+          1795738613543413482
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-7",
+      "path_after": {
+        "atime_ns": 1795738613543413482,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-7",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613543489256,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613543413482,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613543413482,
+          1795738613543489256
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-7",
+      "path_after": {
+        "atime_ns": 1795738613543489256,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-7",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613543560453,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613543489256,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "bytes_read": 5208,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613543489256,
+          1795738613543560453
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-5208-7",
+      "path_after": {
+        "atime_ns": 1795738613543560453,
+        "ctime_ns": 1795738613543305159,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16606,
+        "mode": 33188,
+        "mtime_ns": 1795738613543305159,
+        "size": 5208,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-5208-7",
+      "sha256_read": "715f0d3b95caff2e858ab11a4f90181b78829a471755ce4c327a0b5918b99320"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613612630048,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613569630046,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613569630046,
+          1795738613612630048
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-0",
+      "path_after": {
+        "atime_ns": 1795738613612630048,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-0",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613640254532,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613612630048,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613612630048,
+          1795738613640254532
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-0",
+      "path_after": {
+        "atime_ns": 1795738613640254532,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-0",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613704630051,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613640254532,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613640254532,
+          1795738613704630051
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-0",
+      "path_after": {
+        "atime_ns": 1795738613704630051,
+        "ctime_ns": 1795738613570262394,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16607,
+        "mode": 33188,
+        "mtime_ns": 1795738613570262394,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-0",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613768630054,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613757730739,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613757730739,
+          1795738613768630054
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-1",
+      "path_after": {
+        "atime_ns": 1795738613768630054,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-1",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613823630056,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613768630054,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613768630054,
+          1795738613823630056
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-1",
+      "path_after": {
+        "atime_ns": 1795738613823630056,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-1",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613864274971,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613823630056,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613823630056,
+          1795738613864274971
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-1",
+      "path_after": {
+        "atime_ns": 1795738613864274971,
+        "ctime_ns": 1795738613757825341,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16608,
+        "mode": 33188,
+        "mtime_ns": 1795738613757825341,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-1",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613946630061,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613936630060,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613936630060,
+          1795738613946630061
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-2",
+      "path_after": {
+        "atime_ns": 1795738613946630061,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-2",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738613968630061,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613946630061,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613946630061,
+          1795738613968630061
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-2",
+      "path_after": {
+        "atime_ns": 1795738613968630061,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-2",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614037630064,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738613968630061,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738613968630061,
+          1795738614037630064
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-2",
+      "path_after": {
+        "atime_ns": 1795738614037630064,
+        "ctime_ns": 1795738613937630060,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16609,
+        "mode": 33188,
+        "mtime_ns": 1795738613937630060,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-2",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614128630068,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614120668271,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614120668271,
+          1795738614128630068
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-3",
+      "path_after": {
+        "atime_ns": 1795738614128630068,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-3",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614151630069,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614128630068,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614128630068,
+          1795738614151630069
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-3",
+      "path_after": {
+        "atime_ns": 1795738614151630069,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-3",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614213630071,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614151630069,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614151630069,
+          1795738614213630071
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-3",
+      "path_after": {
+        "atime_ns": 1795738614213630071,
+        "ctime_ns": 1795738614121064636,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16610,
+        "mode": 33188,
+        "mtime_ns": 1795738614121064636,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-3",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614265630073,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614257630073,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614257630073,
+          1795738614265630073
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-4",
+      "path_after": {
+        "atime_ns": 1795738614265630073,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-4",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614316630075,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614265630073,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614265630073,
+          1795738614316630075
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-4",
+      "path_after": {
+        "atime_ns": 1795738614316630075,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-4",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614359630077,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614316630075,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614316630075,
+          1795738614359630077
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-4",
+      "path_after": {
+        "atime_ns": 1795738614359630077,
+        "ctime_ns": 1795738614258608309,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16611,
+        "mode": 33188,
+        "mtime_ns": 1795738614258608309,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-4",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614421630079,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614413630079,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614413630079,
+          1795738614421630079
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-5",
+      "path_after": {
+        "atime_ns": 1795738614421630079,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-5",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614443630080,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614421630079,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614421630079,
+          1795738614443630080
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-5",
+      "path_after": {
+        "atime_ns": 1795738614443630080,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-5",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614509630082,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614443630080,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614443630080,
+          1795738614509630082
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-5",
+      "path_after": {
+        "atime_ns": 1795738614509630082,
+        "ctime_ns": 1795738614414988900,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16612,
+        "mode": 33188,
+        "mtime_ns": 1795738614414988900,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-5",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614559630084,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614550630084,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614550630084,
+          1795738614559630084
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-6",
+      "path_after": {
+        "atime_ns": 1795738614559630084,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-6",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614581630085,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614559630084,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614559630084,
+          1795738614581630085
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-6",
+      "path_after": {
+        "atime_ns": 1795738614581630085,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-6",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614630630087,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614581630085,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614581630085,
+          1795738614630630087
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-6",
+      "path_after": {
+        "atime_ns": 1795738614630630087,
+        "ctime_ns": 1795738614551892892,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16613,
+        "mode": 33188,
+        "mtime_ns": 1795738614551892892,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-6",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614701630090,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614670630089,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614670630089,
+          1795738614701630090
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-7",
+      "path_after": {
+        "atime_ns": 1795738614701630090,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-7",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614722630091,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614701630090,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614701630090,
+          1795738614722630091
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-7",
+      "path_after": {
+        "atime_ns": 1795738614722630091,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-7",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    },
+    {
+      "after": {
+        "atime_ns": 1795738614763630092,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795738614722630091,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "bytes_read": 16824485,
+      "egid": 0,
+      "euid": 0,
+      "fd_diff": {
+        "atime_ns": [
+          1795738614722630091,
+          1795738614763630092
+        ]
+      },
+      "ok": true,
+      "path": "/tmp/x97-read-probe-hn781j58/sample-16824485-7",
+      "path_after": {
+        "atime_ns": 1795738614763630092,
+        "ctime_ns": 1795738614671372626,
+        "dev": 88,
+        "gid": 0,
+        "ino": 16614,
+        "mode": 33188,
+        "mtime_ns": 1795738614671372626,
+        "size": 16824485,
+        "uid": 0
+      },
+      "path_diff": {},
+      "path_lstat_evaluated": true,
+      "pid": 3,
+      "reason_if_false": "READ_DRIFT:/tmp/x97-read-probe-hn781j58/sample-16824485-7",
+      "sha256_read": "30d71c6bcd724b6d9aceaed590081925c60da50148f33666cab26046f9805f08"
+    }
+  ],
+  "scratch_parent": "/tmp",
+  "scratch_removed": true,
+  "sizes": [
+    851,
+    5208,
+    16824485
+  ],
+  "source_functions_AST_unmodified": [
+    "create",
+    "directory",
+    "encode",
+    "pin",
+    "read",
+    "require"
+  ],
+  "source_path": "/run/levnote-fix21-witness-02/entry_wiring.py",
+  "source_sha256": "b402f1b205665168899a15f9e9fa882073859180650b88858a42408bf09bc772",
+  "summary": {
+    "exceptions": 0,
+    "operations": 24,
+    "read_atime_changes": 72,
+    "read_drift": 0,
+    "reads": 72
+  },
+  "witness_cells_run": false
+}

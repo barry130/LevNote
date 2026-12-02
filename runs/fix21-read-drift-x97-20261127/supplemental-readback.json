@@ -1,0 +1,497 @@
+{
+  "H_wrong_contract_backup": {
+    "backup": {
+      "after": {
+        "atime_ns": 1795737637470396436,
+        "ctime_ns": 1795737637470396436,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5784,
+        "mode": 33188,
+        "mtime_ns": 1795737637470275565,
+        "size": 2768,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795737637470396436,
+        "ctime_ns": 1795737637470396436,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5784,
+        "mode": 33188,
+        "mtime_ns": 1795737637470275565,
+        "size": 2768,
+        "uid": 0
+      },
+      "bytes": 2768,
+      "json": {
+        "boot_id": "e89d459c-91dc-46a3-a290-7329b0527518",
+        "call_id": "WITNESS-H-wrong-contract-authority",
+        "contract_pin": {
+          "bytes": 13857388,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5758,
+          "mode": "0644",
+          "mtime_ns": 1795737636954911896,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/entry/pa-contract.json",
+          "sha256": "29f0cd911b392b3d52a9d1669996b3b0193d72e6796a3cc8aa837bcebe665b92",
+          "uid": 0
+        },
+        "controller_identity": {
+          "boot_id": "e89d459c-91dc-46a3-a290-7329b0527518",
+          "caps": {
+            "CapAmb": 0,
+            "CapBnd": 2199018524671,
+            "CapEff": 2199018524671,
+            "CapInh": 0,
+            "CapPrm": 2199018524671
+          },
+          "gid": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gid_map": "         0     131072      65536\n",
+          "groups": [],
+          "namespaces": {
+            "mnt": "mnt:[4026532749]",
+            "pid": "pid:[4026532870]",
+            "user": "user:[4026532494]"
+          },
+          "no_new_privs": 1,
+          "nspid": [
+            2478
+          ],
+          "pgid": 0,
+          "pid": 2478,
+          "ppid": 1,
+          "sid": 0,
+          "starttime": 508735,
+          "uid": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uid_map": "         0     131072      65536\n"
+        },
+        "deadline_source_pin": {
+          "bytes": 1777,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5756,
+          "mode": "0644",
+          "mtime_ns": 1795737618095071010,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/original-deadline.json",
+          "sha256": "b6654de6461a8597f57de1e1cd2045e15d1d237087316f0acc6c841ea44ee8bc",
+          "uid": 0
+        },
+        "expires_monotonic": 5207.65454385,
+        "gid_map": "         0     131072      65536\n",
+        "issued_monotonic": 5087.65454385,
+        "launch_date_utc": "2026-11-27",
+        "namespaces": {
+          "mnt": "mnt:[4026532749]",
+          "pid": "pid:[4026532870]",
+          "user": "user:[4026532494]"
+        },
+        "purpose": "WITNESS_ONLY",
+        "root_release_pin": {
+          "bytes": 1307,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5782,
+          "mode": "0644",
+          "mtime_ns": 1795737637294425646,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/root-release.json",
+          "sha256": "88fd11d5402d9124a9defd440cf35ca0198925d1c2a4c78a9de9c07d0bfc98f3",
+          "uid": 0
+        },
+        "signer": "WITNESS_ROLE_CONTROLLER",
+        "static_selection_pin": {
+          "bytes": 105211,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5751,
+          "mode": "0644",
+          "mtime_ns": 1795737618091920673,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/entry/static-selection.json",
+          "sha256": "f59c483d45a0affb73f6976cf6dbf0e9292af502894880076199b798a9de8991",
+          "uid": 0
+        },
+        "status": "FIX21_WITNESS_CURRENT_NOT_AUTHORITY",
+        "uid_map": "         0     131072      65536\n"
+      },
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/current-control.json.before-negative-control",
+      "path_after": {
+        "atime_ns": 1795737637470396436,
+        "ctime_ns": 1795737637470396436,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5784,
+        "mode": 33188,
+        "mtime_ns": 1795737637470275565,
+        "size": 2768,
+        "uid": 0
+      },
+      "pin": {
+        "bytes": 2768,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5784,
+        "mode": "0644",
+        "mtime_ns": 1795737637470275565,
+        "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/current-control.json.before-negative-control",
+        "sha256": "00c58d1e487dd64a874ceeda02d209c8eef56a26b6d3f29ce4e9f573af2a7825",
+        "uid": 0
+      },
+      "read_flags_include_O_NOATIME": true,
+      "sha256": "00c58d1e487dd64a874ceeda02d209c8eef56a26b6d3f29ce4e9f573af2a7825",
+      "stat_differences": {}
+    },
+    "current": {
+      "after": {
+        "atime_ns": 1795737637295341210,
+        "ctime_ns": 1795737637295237154,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5783,
+        "mode": 33188,
+        "mtime_ns": 1795737637295218676,
+        "size": 2768,
+        "uid": 0
+      },
+      "before": {
+        "atime_ns": 1795737637295341210,
+        "ctime_ns": 1795737637295237154,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5783,
+        "mode": 33188,
+        "mtime_ns": 1795737637295218676,
+        "size": 2768,
+        "uid": 0
+      },
+      "bytes": 2768,
+      "json": {
+        "boot_id": "e89d459c-91dc-46a3-a290-7329b0527518",
+        "call_id": "WITNESS-H-wrong-contract-authority",
+        "contract_pin": {
+          "bytes": 13857388,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5758,
+          "mode": "0644",
+          "mtime_ns": 1795737636954911896,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/entry/pa-contract.json",
+          "sha256": "29f0cd911b392b3d52a9d1669996b3b0193d72e6796a3cc8aa837bcebe665b92",
+          "uid": 0
+        },
+        "controller_identity": {
+          "boot_id": "e89d459c-91dc-46a3-a290-7329b0527518",
+          "caps": {
+            "CapAmb": 0,
+            "CapBnd": 2199018524671,
+            "CapEff": 2199018524671,
+            "CapInh": 0,
+            "CapPrm": 2199018524671
+          },
+          "gid": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "gid_map": "         0     131072      65536\n",
+          "groups": [],
+          "namespaces": {
+            "mnt": "mnt:[4026532749]",
+            "pid": "pid:[4026532870]",
+            "user": "user:[4026532494]"
+          },
+          "no_new_privs": 1,
+          "nspid": [
+            2478
+          ],
+          "pgid": 0,
+          "pid": 2478,
+          "ppid": 1,
+          "sid": 0,
+          "starttime": 508735,
+          "uid": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uid_map": "         0     131072      65536\n"
+        },
+        "deadline_source_pin": {
+          "bytes": 1777,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5756,
+          "mode": "0644",
+          "mtime_ns": 1795737618095071010,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/original-deadline.json",
+          "sha256": "b6654de6461a8597f57de1e1cd2045e15d1d237087316f0acc6c841ea44ee8bc",
+          "uid": 0
+        },
+        "expires_monotonic": 5207.65454385,
+        "gid_map": "         0     131072      65536\n",
+        "issued_monotonic": 5087.65454385,
+        "launch_date_utc": "2026-11-27",
+        "namespaces": {
+          "mnt": "mnt:[4026532749]",
+          "pid": "pid:[4026532870]",
+          "user": "user:[4026532494]"
+        },
+        "purpose": "WITNESS_ONLY",
+        "root_release_pin": {
+          "bytes": 1307,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5782,
+          "mode": "0644",
+          "mtime_ns": 1795737637294425646,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/root-release.json",
+          "sha256": "88fd11d5402d9124a9defd440cf35ca0198925d1c2a4c78a9de9c07d0bfc98f3",
+          "uid": 0
+        },
+        "signer": "WITNESS_ROLE_CONTROLLER",
+        "static_selection_pin": {
+          "bytes": 105211,
+          "dev": 42,
+          "gid": 0,
+          "ino": 5751,
+          "mode": "0644",
+          "mtime_ns": 1795737618091920673,
+          "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/entry/static-selection.json",
+          "sha256": "f59c483d45a0affb73f6976cf6dbf0e9292af502894880076199b798a9de8991",
+          "uid": 0
+        },
+        "status": "FIX21_WITNESS_CURRENT_NOT_AUTHORITY",
+        "uid_map": "         0     131072      65536\n"
+      },
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/current-control.json",
+      "path_after": {
+        "atime_ns": 1795737637295341210,
+        "ctime_ns": 1795737637295237154,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5783,
+        "mode": 33188,
+        "mtime_ns": 1795737637295218676,
+        "size": 2768,
+        "uid": 0
+      },
+      "pin": {
+        "bytes": 2768,
+        "dev": 42,
+        "gid": 0,
+        "ino": 5783,
+        "mode": "0644",
+        "mtime_ns": 1795737637295218676,
+        "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/authority/current-control.json",
+        "sha256": "00c58d1e487dd64a874ceeda02d209c8eef56a26b6d3f29ce4e9f573af2a7825",
+        "uid": 0
+      },
+      "read_flags_include_O_NOATIME": true,
+      "sha256": "00c58d1e487dd64a874ceeda02d209c8eef56a26b6d3f29ce4e9f573af2a7825",
+      "stat_differences": {}
+    },
+    "memory_mutation_sha_all_zero_was_persisted": false,
+    "raw_equal": true
+  },
+  "all_common_files_raw_and_metadata_unchanged": true,
+  "generated_utc": "2026-11-27T00:19:49.685457+00:00",
+  "snapshot_comparisons": [
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/H-accepted.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/entry/dependencies.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/entry/dependencies.json.before-host-setup",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/entry/pa-contract.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/entry/pa-contract.json.before-host-setup",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/layout.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/layout.json.before-host-setup",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/native-H-return.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/pa-output/janitor.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/pa-output/pre-janitor-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/pa-output/raw-stream-pins.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235208Z-f367b407adaf/M-positive/pa-output/roles.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-missing-authority/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-missing-authority/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-symlink-output/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-symlink-output/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-contract-authority/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-launch-day/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-launcher/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-purpose/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/H-wrong-signer/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-expired-authority/H-accepted.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-expired-authority/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-expired-authority/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-expired-authority/native-H-return.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-positive/entry/dependencies.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-positive/layout.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-launch-day/H-accepted.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-launch-day/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-launch-day/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-purpose/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-purpose/invocation-result.json",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-signer/controller.stderr.raw",
+      "raw_equal": true
+    },
+    {
+      "different_stat_fields": [],
+      "path": "/evidence/FIX21-W02-20261126T235548Z-bfb41cda8b82/M-wrong-signer/invocation-result.json",
+      "raw_equal": true
+    }
+  ]
+}

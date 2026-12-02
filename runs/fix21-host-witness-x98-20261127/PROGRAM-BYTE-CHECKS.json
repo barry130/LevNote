@@ -1,0 +1,2277 @@
+[
+  {
+    "cell": "M-positive",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-positive",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-missing-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-missing-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-expired-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-expired-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-call-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-call-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-contract-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-contract-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-static-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-static-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D-authority",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-signer",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-signer",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launch-day",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launch-day",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-launcher",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-launcher",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-dependency",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-dependency",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-D",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-D",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-fixture-D",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-fixture-D",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-consumed-output",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-consumed-output",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-symlink-output",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-symlink-output",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-purpose",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-purpose",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-argv",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-argv",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "H-wrong-probe-pin",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "host-witness.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "entry_wiring.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "launch-runtime.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "witness-run.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "witness-launcher.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "witness-f.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "entry-controller.py",
+    "matches_preparation": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "pa/e6-external-adopter.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "pa/e6-external-parent.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "pa/e6-host-controller.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "pa/external_wait_record.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "pa/pa_common.py",
+    "matches_static_bytes": true
+  },
+  {
+    "cell": "M-wrong-probe-pin",
+    "program": "pa/pa_harness.py",
+    "matches_static_bytes": true
+  }
+]

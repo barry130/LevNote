@@ -21,17 +21,18 @@ const (
 // original is the OPEN target, including every directed source selection. It
 // never follows a caret or a newer snapshot. Only explicit OPEN replaces it.
 type sourceRenameDialog struct {
-	original      *sourceLanguageOwner
-	utf16Offset   int
-	byteOffset    int
-	selectedRange bool
-	field         *editor.Editor
-	buffer        *text.Buffer
-	epoch         uint64
-	request       *sourceRenameRequest
-	patch         []text.PatchEdit
-	previewRows   []sourceLanguageRow
-	focus         bool
+	original           *sourceLanguageOwner
+	utf16Offset        int
+	byteOffset         int
+	selectedRange      bool
+	field              *editor.Editor
+	buffer             *text.Buffer
+	tabNavigationInput *editor.Editor
+	epoch              uint64
+	request            *sourceRenameRequest
+	patch              []text.PatchEdit
+	previewRows        []sourceLanguageRow
+	focus              bool
 }
 
 // Each explicit preview gets its own small name snapshot and operation seal.
@@ -227,8 +228,24 @@ func (a *App) openSourceRename() error {
 	if !a.closeSourceLanguagePresentation() {
 		return errSourceLanguageSuperseded
 	}
+	if original.input == nil || original.tab == nil || original.doc == nil || original.buffer == nil ||
+		original.tab != t || original.doc != t.Doc || original.input != t.Editor || original.buffer != t.Doc.Buffer ||
+		original.route != t.sourceLanguageRoute || original.mode != t.Mode {
+		return errors.New("重命名原目标编辑器已失效")
+	}
+	if original.input.TabNavigation != nil {
+		return errors.New("原目标编辑器已有 Tab 导航回调，无法打开重命名")
+	}
 	if err := a.openSourceLanguagePresentation(); err != nil {
 		return err
+	}
+	if !a.sourceLanguagePresentationCurrent() || s.presentationTab != original.tab || s.presentationDoc != original.doc ||
+		s.presentationInput != original.input || s.presentationBuffer != original.buffer ||
+		s.presentationRoute != original.route || s.presentationMode != original.mode {
+		return errSourceLanguageSuperseded
+	}
+	if original.input.TabNavigation != nil {
+		return errors.New("原目标编辑器已有 Tab 导航回调，无法打开重命名")
 	}
 	original.session, original.activation, original.request = s.session, s.activation, s.request
 	b := text.NewWithLimit(seed, sourceRenameNameBytes)
@@ -240,6 +257,59 @@ func (a *App) openSourceRename() error {
 	s.rename, s.owner = d, &original
 	s.intent = sourceLanguageIntent{operation: code.ServiceRename, limits: code.DefaultServiceLimits()}
 	s.status, s.reason, s.message = sourceLanguageIdle, "", message
+	presentation := s.presentation
+	if err := a.sourceRenameOriginalValid(d); err != nil {
+		a.releaseSourceRename()
+		return err
+	}
+	sourceInput := d.original.input
+	if sourceInput == nil || sourceInput != d.original.tab.Editor || sourceInput != s.presentationInput ||
+		s.presentationTab != d.original.tab || s.presentationDoc != d.original.doc || s.presentationBuffer != d.original.buffer ||
+		s.presentationRoute != d.original.route || s.presentationMode != d.original.mode || !a.sourceLanguagePresentationCurrent() {
+		a.releaseSourceRename()
+		return errSourceLanguageSuperseded
+	}
+	if sourceInput.TabNavigation != nil {
+		a.releaseSourceRename()
+		return errors.New("原目标编辑器已有 Tab 导航回调，无法打开重命名")
+	}
+	sourceInput.TabNavigation = func() error {
+		if s.rename != d || d.field != field || d.buffer != b || field.Buffer != b ||
+			d.tabNavigationInput != sourceInput || s.presentation != presentation ||
+			!a.sourceLanguagePresentationCurrent() || d.original == nil || d.original.input != sourceInput ||
+			d.original.tab == nil || d.original.tab.Editor != sourceInput || s.presentationTab != d.original.tab ||
+			s.presentationDoc != d.original.doc || s.presentationInput != sourceInput ||
+			s.presentationBuffer != d.original.buffer || s.presentationRoute != d.original.route ||
+			s.presentationMode != d.original.mode {
+			return errors.New("重命名文档 Tab 导航已失效")
+		}
+		if err := a.sourceRenameInputError(); err != nil {
+			return err
+		}
+		if err := a.sourceRenameOriginalValid(d); err != nil {
+			return err
+		}
+		if d.request != nil {
+			return a.sourceRenameRequestValid(d.request)
+		}
+		return nil
+	}
+	d.tabNavigationInput = sourceInput
+	field.TabNavigation = func() error {
+		if s.rename != d || d.field != field || d.buffer != b || field.Buffer != b || s.presentation != presentation || !a.sourceLanguagePresentationCurrent() {
+			return errors.New("重命名名称字段已失效")
+		}
+		if err := a.sourceRenameInputError(); err != nil {
+			return err
+		}
+		if err := a.sourceRenameOriginalValid(d); err != nil {
+			return err
+		}
+		if d.request != nil {
+			return a.sourceRenameRequestValid(d.request)
+		}
+		return nil
+	}
 	field.OnChange = func() { a.invalidateSourceRenamePreview(d, "名称已变化；请重新生成预览") }
 	field.OnError = func(err error) {
 		message := "名称输入未完成：" + sourceLanguageBoundText(err.Error())
@@ -338,9 +408,14 @@ func (a *App) releaseSourceRename() {
 	// Detach before releasing native geometry; field callbacks cannot retire a
 	// replacement dialog opened by another callback.
 	s.rename = nil
+	if d.tabNavigationInput != nil {
+		d.tabNavigationInput.TabNavigation = nil
+		d.tabNavigationInput = nil
+	}
 	d.request, d.patch, d.previewRows = nil, nil, nil
 	d.original = nil
 	if d.field != nil {
+		d.field.TabNavigation = nil
 		d.field.OnChange, d.field.OnError = nil, nil
 		d.field.ReleaseView()
 	}

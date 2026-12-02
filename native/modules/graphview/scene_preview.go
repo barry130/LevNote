@@ -3,6 +3,7 @@ package graphview
 import (
 	"errors"
 	"fmt"
+	"unicode"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/enginescene"
@@ -21,6 +22,8 @@ type sceneView struct {
 	scene                                                                  enginescene.Scene
 	warnings                                                               []string
 	err                                                                    error
+	findCompleted, findTruncated, findIndexed                               bool
+	findFailure                                                            string
 	selectedID                                                             string
 	pendingCenter                                                          string
 	index                                                                  map[string]int
@@ -45,6 +48,7 @@ func (v *sceneView) RefreshScene() {
 	v.cancel = nil
 	v.started, v.loading, v.stale = false, false, len(v.scene.Nodes) > 0
 	v.err, v.warnings = nil, nil
+	v.findCompleted, v.findTruncated, v.findIndexed, v.findFailure = false, false, false, ""
 	v.pendingCenter = ""
 	v.panning = false
 	v.panStartX, v.panStartY, v.panOriginX, v.panOriginY = 0, 0, 0, 0
@@ -76,9 +80,11 @@ func (v *sceneView) ensureScene() {
 	v.buffer, v.version, v.started = buffer, version, true
 	v.loading, v.stale, v.err = true, len(v.scene.Nodes) > 0, nil
 	v.warnings = nil
+	v.findCompleted, v.findTruncated, v.findIndexed, v.findFailure = false, false, false, ""
 	if v.host.SceneEngine == nil || v.host.BeginScene == nil {
 		v.loading = false
 		v.err = errors.New("此只读预览缺少场景引擎服务，请查看源码")
+		v.findFailure = "provider"
 		return
 	}
 	epoch := v.epoch
@@ -90,13 +96,19 @@ func (v *sceneView) ensureScene() {
 		v.cancel = nil
 		v.loading, v.err = false, err
 		if err != nil {
+			v.findFailure = "completion"
 			return
 		}
+		v.findCompleted, v.findIndexed = true, true
+		v.findTruncated, v.findFailure = false, ""
 		v.scene = result.Scene
 		v.stale = false
 		v.labels = labelCache{}
 		v.index = make(map[string]int, len(result.Scene.Nodes))
 		for i, node := range result.Scene.Nodes {
+			if _, duplicate := v.index[node.ID]; duplicate || node.ID == "" {
+				v.findIndexed = false
+			}
 			v.index[node.ID] = i
 		}
 		if _, exists := v.index[v.selectedID]; !exists {
@@ -105,10 +117,14 @@ func (v *sceneView) ensureScene() {
 		v.warnings = make([]string, len(result.Warnings))
 		for i, warning := range result.Warnings {
 			v.warnings[i] = warning.Message
+			if warning.Code == "LABEL_TRUNCATED" {
+				v.findTruncated = true
+			}
 		}
 	})
 	if err != nil {
 		v.loading, v.err = false, err
+		v.findFailure = "request"
 		return
 	}
 	v.cancel = cancel
@@ -124,11 +140,97 @@ func (v *sceneView) Release() {
 	v.buffer = nil
 	v.scene = enginescene.Scene{}
 	v.index, v.warnings, v.err = nil, nil, nil
+	v.findCompleted, v.findTruncated, v.findIndexed, v.findFailure = false, false, false, ""
 	v.labels = labelCache{}
 	v.panning = false
 	v.pendingCenter = ""
 	v.canvasRect = ui.Rect{}
 	v.canvasHandle.CancelFocus()
+}
+
+var (
+	errSceneFindWaiting   = errors.New("请等待本图就绪后显式重试查找")
+	errSceneFindEmpty     = errors.New("当前图没有已加载的可读文字；请切换源码视图查找")
+	errSceneFindTruncated = errors.New("图中文字已截断，不能完整查找；请切换源码视图查找")
+	errSceneFindUnknown   = errors.New("当前图的文字尚不能完整核对，请就绪后重试")
+	errSceneFindProvider  = errors.New("此只读预览缺少场景引擎服务")
+)
+
+// sceneFindFailure carries the original provider detail through the existing
+// HostFindFocusGuard error without changing Host or importing app. Only these
+// persistent failures request an Issues record; transient refusals do not.
+type sceneFindFailure struct {
+	state string
+	cause error
+}
+
+func (e *sceneFindFailure) Error() string {
+	return "当前图查找不可用：" + e.cause.Error() + "；请刷新后重试或切换源码视图查找"
+}
+
+func (e *sceneFindFailure) Unwrap() error { return e.cause }
+
+func (e *sceneFindFailure) HostFindFocusIssue() (string, string) {
+	return e.state, e.cause.Error()
+}
+
+// HostFindFocusIdentity observes the existing request epoch and live Buffer.
+// An App observation while Buffer is B consumes A's pending request, even if
+// no paint/ensureScene happens before the Buffer returns to A. No new epoch is
+// created here; unobserved ABA remains outside this contract.
+func (v *sceneView) HostFindFocusIdentity() (uint64, *text.Buffer, uint64) {
+	buffer := v.host.Buffer
+	if buffer == nil {
+		return v.epoch, nil, 0
+	}
+	return v.epoch, buffer, buffer.Version()
+}
+
+// HostFindFocusError never calls ensureScene/Warnings, parses source, requests
+// work, selects a node or touches layout/focus. A loaded readable Label is an
+// admission fact only: host Find continues to search source, not Scene labels.
+func (v *sceneView) HostFindFocusError() error {
+	buffer := v.host.Buffer
+	if buffer == nil {
+		return errSceneFindWaiting
+	}
+	if v.host.SceneEngine == nil || v.host.BeginScene == nil {
+		if v.findFailure == "provider" && v.err != nil && v.buffer == buffer && v.version == buffer.Version() {
+			return &sceneFindFailure{state: "provider", cause: v.err}
+		}
+		return &sceneFindFailure{state: "provider", cause: errSceneFindProvider}
+	}
+	if !v.started || v.buffer != buffer || v.version != buffer.Version() {
+		return errSceneFindWaiting
+	}
+	if v.err != nil {
+		return &sceneFindFailure{state: v.findFailure, cause: v.err}
+	}
+	if v.loading || v.stale {
+		return errSceneFindWaiting
+	}
+	if !v.findCompleted || !v.findIndexed || len(v.index) != len(v.scene.Nodes) {
+		return errSceneFindUnknown
+	}
+	if v.findTruncated {
+		return errSceneFindTruncated
+	}
+	readable := false
+	for i, node := range v.scene.Nodes {
+		if index, ok := v.index[node.ID]; !ok || index != i {
+			return errSceneFindUnknown
+		}
+		for _, r := range node.Label {
+			if !unicode.IsSpace(r) && !unicode.IsControl(r) && !unicode.Is(unicode.Cf, r) {
+				readable = true
+				break
+			}
+		}
+	}
+	if !readable {
+		return errSceneFindEmpty
+	}
+	return nil
 }
 
 func (v *sceneView) Warnings() []string {

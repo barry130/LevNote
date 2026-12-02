@@ -174,7 +174,8 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 				CellID:   node.ID,
 			})
 		}
-		if node.Stencil || (shape != ShapeRectangle && shape != ShapeEllipse && shape != ShapeDiamond && shape != ShapeRounded) {
+		_, _, complex := ComplexShapePolygon(shape)
+		if node.Stencil || (!complex && shape != ShapeRectangle && shape != ShapeEllipse && shape != ShapeDiamond && shape != ShapeRounded) {
 			shape = ShapeRounded
 			if node.Stencil {
 				addSVGWarning(warningSink, Issue{
@@ -356,6 +357,21 @@ func svgEscapeChunkLength(value string, maxChunk int) int {
 
 func writeShape(dst *svgWriter, node Node, shape, fill, stroke string, strokeWidth float64) {
 	if dst.err != nil {
+		return
+	}
+	if points, count, ok := ComplexShapePolygon(shape); ok {
+		dst.text("<polygon points=\"")
+		for index, point := range points[:count] {
+			if index > 0 {
+				dst.text(" ")
+			}
+			dst.printf("%s,%s", formatFloat(node.X+point.X*node.Width), formatFloat(node.Y+point.Y*node.Height))
+		}
+		dst.text("\" fill=\"")
+		writeEscapedXML(dst, fill)
+		dst.text("\" stroke=\"")
+		writeEscapedXML(dst, stroke)
+		dst.printf("\" stroke-width=\"%s\"/>", formatFloat(strokeWidth))
 		return
 	}
 	switch shape {
