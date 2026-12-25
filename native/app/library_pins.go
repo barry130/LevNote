@@ -20,22 +20,27 @@ import (
 )
 
 const libraryPinLimit = 4
-const libraryQueryLimit = 160
+const libraryQueryLimit = search.LibraryQueryLimit
 
-var libraryScopes = []string{"", search.Files, search.Heading, search.Task, search.Done, search.Topic, search.Shape, search.Body}
+var libraryScopes = []string{"", search.Files, search.Heading, search.Task, search.Done, search.Topic, search.Shape, search.Body, search.Tag, search.Relations}
 
 type libraryPin struct {
-	Scope string `json:"scope"`
-	Query string `json:"query"`
+	Scope     string `json:"scope"`
+	Query     string `json:"query"`
+	Direction string `json:"direction,omitempty"`
 }
 
 func (pin libraryPin) valid() bool {
 	return (pin.Query != "" || pin.Scope != "") && slices.Contains(libraryScopes, pin.Scope) &&
+		(pin.Direction == "" || pin.Scope == search.Relations && (pin.Direction == search.Incoming || pin.Direction == search.Outgoing)) &&
 		utf8.ValidString(pin.Query) && text.UTF16Len(pin.Query) <= libraryQueryLimit &&
 		strings.IndexFunc(pin.Query, unicode.IsControl) < 0
 }
 
 func (pin libraryPin) label() string {
+	if pin.Direction != "" {
+		pin.Scope = pin.Direction
+	}
 	if pin.Query == "" {
 		return "全部" + pin.Scope
 	}
@@ -46,7 +51,7 @@ func (pin libraryPin) label() string {
 }
 
 func (panel *libraryPanel) currentPin() libraryPin {
-	return libraryPin{Scope: panel.scope, Query: strings.Join(strings.Fields(panel.query), " ")}
+	return libraryPin{Scope: panel.scope, Query: strings.Join(strings.Fields(panel.query), " "), Direction: panel.relationDirection}
 }
 
 func (a *App) pinPath() string {
@@ -174,6 +179,7 @@ func (a *App) libraryPinnedSearches(c *ui.Context, style workbenchStyle) {
 			kitTooltip(c, button, label, style)
 			if button.Clicked() && !panel.composing {
 				panel.query, panel.scope, panel.submitAfterFilter = pin.Query, pin.Scope, false
+				panel.relationDirection, panel.followLink = pin.Direction, false
 				panel.input.Focus()
 				if panel.namesOnly && pin.Scope != search.Files {
 					a.indexLibrary(false)

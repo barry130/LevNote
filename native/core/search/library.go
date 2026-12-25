@@ -18,17 +18,18 @@ import (
 )
 
 const (
-	Files            = "文件"
-	Heading          = "标题"
-	Task             = "待办"
-	Done             = "已完成"
-	Topic            = "导图"
-	Shape            = "图纸"
-	Body             = "正文"
-	LibraryFileLimit = 4 << 20
-	indexBytes       = 64 << 20
-	indexRows        = 160000
-	resultLimit      = 500
+	Files             = "文件"
+	Heading           = "标题"
+	Task              = "待办"
+	Done              = "已完成"
+	Topic             = "导图"
+	Shape             = "图纸"
+	Body              = "正文"
+	LibraryFileLimit  = 4 << 20
+	LibraryQueryLimit = 160
+	indexBytes        = 64 << 20
+	indexRows         = 160000
+	resultLimit       = 500
 )
 
 type LiveFile struct {
@@ -41,6 +42,8 @@ type Clue struct {
 	FileMatch
 	Kind, Relative, NodeID string
 	Page, TabID            int
+	TagCount, TagFiles     int
+	LinkIssue              string
 }
 
 type libraryRow struct {
@@ -53,6 +56,7 @@ type indexedFile struct {
 	tabID                  int
 	info                   fs.FileInfo
 	rows                   []libraryRow
+	marks                  []noteMark
 	source                 *workspaceSnapshot
 	partial                bool
 	bytes                  int
@@ -78,10 +82,14 @@ func pathKey(path string) string {
 	return filepath.Clean(path)
 }
 
+func (file *indexedFile) rowCount() int {
+	return len(file.rows) + len(file.marks)
+}
+
 func (lib *Library) appendFile(file *indexedFile) {
 	lib.entries = append(lib.entries, file)
 	lib.Files++
-	lib.rows += len(file.rows)
+	lib.rows += file.rowCount()
 	lib.bytes += file.bytes
 	if file.partial {
 		lib.Partial++
@@ -99,7 +107,7 @@ func (lib *Library) extract(ctx context.Context, file *indexedFile, source strin
 		if label == "" {
 			return true
 		}
-		if lib.rows+len(file.rows) >= indexRows || lib.bytes+file.bytes+len(label)*2+len(nodeID) > indexBytes {
+		if lib.rows+file.rowCount() >= indexRows || lib.bytes+file.bytes+len(label)*2+len(nodeID) > indexBytes {
 			file.partial = true
 			return false
 		}
@@ -132,8 +140,9 @@ func (lib *Library) extract(ctx context.Context, file *indexedFile, source strin
 		}
 		return true
 	}
-	switch strings.ToLower(filepath.Ext(file.relative)) {
-	case ".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".mdwn", ".mdtxt", ".mdtext":
+	ext := strings.ToLower(filepath.Ext(file.relative))
+	switch {
+	case IsNotePath(file.relative):
 		doc := markdown.Parse(source)
 		file.partial = doc.Partial
 		for _, block := range doc.Blocks {
@@ -161,7 +170,8 @@ func (lib *Library) extract(ctx context.Context, file *indexedFile, source strin
 				}
 			}
 		}
-	case ".mindmap":
+		lib.indexNotes(ctx, file, doc)
+	case ext == ".mindmap":
 		doc, _, err := mindmap.Parse([]byte(source), mindmap.ParseOptions{})
 		if err != nil {
 			file.partial = true
@@ -194,7 +204,7 @@ func (lib *Library) extract(ctx context.Context, file *indexedFile, source strin
 			return true
 		}
 		visit(doc.Root)
-	case ".drawio":
+	case ext == ".drawio":
 		doc, _, err := drawio.Parse([]byte(source), drawio.ParseOptions{})
 		if err != nil {
 			file.partial = true
@@ -236,6 +246,9 @@ func (lib *Library) DiskCache() *Library {
 func buildLibrary(ctx context.Context, root string, live []LiveFile, previous *Library, namesOnly bool) (*Library, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
+	}
+	if networkPath(root) {
+		return nil, errors.New("仅支持本机工作区文件夹")
 	}
 	lib := &Library{Root: root, NamesOnly: namesOnly, cache: make(map[string]*indexedFile)}
 	overlay := make(map[string]bool)
@@ -297,7 +310,8 @@ func buildLibrary(ctx context.Context, root string, live []LiveFile, previous *L
 		}
 		if previous != nil && previous.Root == root {
 			old := previous.cache[path]
-			if old != nil && old.info != nil && old.info.Size() == info.Size() && old.info.ModTime().Equal(info.ModTime()) && !old.partial && lib.rows+len(old.rows) <= indexRows && lib.bytes+old.bytes <= indexBytes {
+			if old != nil && old.info != nil && old.info.Size() == info.Size() && old.info.ModTime().Equal(info.ModTime()) &&
+				!old.partial && lib.rows+old.rowCount() <= indexRows && lib.bytes+old.bytes <= indexBytes {
 				lib.appendFile(old)
 				lib.cache[path] = old
 				lib.Reused++
@@ -331,6 +345,9 @@ func buildLibrary(ctx context.Context, root string, live []LiveFile, previous *L
 }
 
 func (lib *Library) Find(ctx context.Context, query, scope string) ([]Clue, bool) {
+	if scope == Tag {
+		return lib.findTags(ctx, strings.TrimSpace(query))
+	}
 	terms := strings.Fields(strings.ToLower(query))
 	contains := func(value string) bool {
 		for _, term := range terms {
