@@ -82,10 +82,10 @@ func TestMarkdownReportPreview(t *testing.T) {
 }
 
 func TestMarkdownReportRepeatedUnsupportedMath(t *testing.T) {
-	const source = "# 还款试算\r\n\r\n本金为 $x$。\r\n\r\n利息为 $x$。\r\n\r\n费用为 $x$。\r\n"
+	const source = "# 还款试算\r\n\r\n本金为 $\\unknown{x}$。\r\n\r\n利息为 $\\unknown{x}$。\r\n\r\n费用为 $\\unknown{x}$。\r\n"
 	application, tab, tester, path := openMarkdownAlignmentApp(t, source, 1180, 780, false, false)
 	checkMarkdownReportSource(t, tab, path, source)
-	for _, line := range []string{"本金为 $x$。", "利息为 $x$。", "费用为 $x$。"} {
+	for _, line := range []string{"本金为 $\\unknown{x}$。", "利息为 $\\unknown{x}$。", "费用为 $\\unknown{x}$。"} {
 		if !tester.HasText(line) {
 			t.Errorf("unsupported formula lost its literal text in %q", line)
 		}

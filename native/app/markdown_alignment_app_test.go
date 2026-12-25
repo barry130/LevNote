@@ -283,11 +283,10 @@ func TestMarkdownAlignmentRealAdapterRefusalRecoveryReadonly(t *testing.T) {
 
 func TestMarkdownAlignmentAppNarrowCaptures(t *testing.T) {
 	out := os.Getenv("LEVNOTE_MARKDOWN_ALIGNMENT_SCREENSHOT_DIR")
-	if out == "" {
-		t.Skip("set LEVNOTE_MARKDOWN_ALIGNMENT_SCREENSHOT_DIR for integrated alignment captures")
-	}
-	if err := os.MkdirAll(out, 0755); err != nil {
-		t.Fatal(err)
+	if out != "" {
+		if err := os.MkdirAll(out, 0755); err != nil {
+			t.Fatal(err)
+		}
 	}
 	for _, dark := range []bool{false, true} {
 		name := "light-column"
@@ -343,19 +342,23 @@ func TestMarkdownAlignmentAppNarrowCaptures(t *testing.T) {
 				}
 			}
 			tester.Frame()
-			imagePath := filepath.Join(out, "markdown-alignment-"+name+"-760x480.png")
-			captureAcceptanceTester(t, imagePath, tester) // preserve failing geometry too
+			if out != "" {
+				captureAcceptanceTester(t, filepath.Join(out, "markdown-alignment-"+name+"-760x480.png"), tester)
+			}
 			// Resolve the real status text and preview column from this frame.
 			// app.View centers this text in a 29-DIP status row. Use the real
 			// text center and declared row height, not text Y minus padding.
 			status, statusOK := tester.Find(a.Message)
-			preview, previewOK := tester.Find("双击内容编辑 · Ctrl+Enter 完成")
+			// The help text becomes an info icon when the taller editing bar fits.
+			// Both toolbars span the preview and sit directly above the field.
+			toolbar, previewOK := tester.AccessByRole(ui.RoleToolbar, "Markdown 预览工具栏")
+			preview := toolbar.Bounds
 			field := requireMarkdownCellEditor(t, tester, markdownCellBodyEditor)
 			if a.Message == "" || !statusOK || status.Y < 430 || status.H <= 0 || status.Y+status.H > 480 ||
-				!previewOK || preview.W < 240 || preview.W > 280 || preview.X+preview.W > 760 {
+				!previewOK || toolbar.Offscreen || preview.H <= 0 || preview.W < 240 || preview.W > 280 || preview.X+preview.W > 760 {
 				t.Fatalf("actual status/preview geometry unavailable: status=%+v preview=%+v", status, preview)
 			}
-			statusTop := status.Y + status.H/2 - 29.0/2
+			statusTop := status.Y + status.H/2 - workbenchStatusHeight/2
 			if r := field.Bounds; r.X < preview.X || r.X+r.W > preview.X+preview.W || r.Y < preview.Y+preview.H ||
 				r.W < 190 || r.H < 48 || r.Y+r.H > statusTop {
 				t.Fatalf("cell input is clipped or outside actual split preview: field=%+v preview=%+v status=%+v", r, preview, status)
@@ -370,7 +373,7 @@ func TestMarkdownAlignmentAppNarrowCaptures(t *testing.T) {
 				r := button.Bounds
 				t.Logf("actual integrated control %q bounds=%+v", label, r)
 				if r.X < preview.X || r.Y < field.Bounds.Y+field.Bounds.H || r.X+r.W > preview.X+preview.W || r.Y+r.H > statusTop {
-					t.Fatalf("alignment control overlaps real status/chrome: %q %+v image=%s", label, r, imagePath)
+					t.Fatalf("alignment control overlaps real status/chrome: %q %+v", label, r)
 				}
 			}
 			if !tester.HasText("第1列 · 当前：左") || tab.Doc.Buffer.String() != markdownAlignmentNarrowBody || tab.Doc.Dirty() ||

@@ -450,9 +450,11 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	v.editSpan = text.Range{Anchor: text.UTF16Len(raw[:field.Start]), Head: text.UTF16Len(raw[:field.End])}
 	v.editGuard = text.Range{Anchor: text.UTF16Len(raw[:block.Range.Start]), Head: text.UTF16Len(raw[:block.Range.End])}
 	v.editBase = strings.Clone(raw[field.Start:field.End])
-	if block.Kind == markdown.BlockCode && field == block.TextRange && field.End < block.Range.End {
-		// TextRange ends at the closing fence, including its preceding line
-		// ending. An empty body borrows the opening fence's line ending.
+	// Only a closing delimiter on its own line needs a separator. In
+	// $$x$$ even the line ending after the closing $$ is outside the field.
+	if block.Kind == markdown.BlockCode && field == block.TextRange && field.End < block.Range.End &&
+		field.End > 0 && (raw[field.End-1] == '\n' || raw[field.End-1] == '\r') {
+		// An empty body borrows the opening fence's line ending.
 		ending := "\n"
 		if strings.HasSuffix(raw[:field.End], "\r\n") {
 			ending = "\r\n"

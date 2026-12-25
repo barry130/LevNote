@@ -30,6 +30,8 @@ var slashTemplates = []slashTemplate{
 	{"table", "表格", "table grid 表格", markdown.BlockTable, "| 项目 | 说明 |\n| --- | --- |\n| 内容 | 备注 |", "内容"},
 	{"mermaid", "Mermaid 流程图", "mermaid flowchart diagram 流程图 图表", markdown.BlockCode,
 		"```mermaid\nflowchart TD\n  A[提交申请] --> B{校验通过}\n  B -->|是| C[写入账本]\n  B -->|否| D[退回修改]\n```", "提交申请"},
+	{"math", "数学公式", "math formula latex 公式 数学", markdown.BlockCode,
+		"```math\n\\frac{a}{b}\n```", "a"},
 }
 
 var errSlashStale = errors.New("快速插入位置已变化，请重新打开菜单")
@@ -247,10 +249,23 @@ func (v *View) insertSlash(target slashTarget, option slashTemplate) error {
 }
 
 func (v *View) revealSlashPlaceholder(offset int, value string, option slashTemplate) {
-	if at := strings.Index(value, option.placeholder); at >= 0 {
+	if at := slashPlaceholderIndex(value, option); at >= 0 {
 		start := offset + text.UTF16Len(value[:at])
 		v.draft.Reveal(start, start+text.UTF16Len(option.placeholder))
 	}
+}
+
+func slashPlaceholderIndex(value string, option slashTemplate) int {
+	if option.id == "math" {
+		// The numerator sits after the unique fraction opener. Searching for
+		// the bare "a" would land in the language name or \frac command.
+		const fraction = `\frac{`
+		if at := strings.Index(value, fraction); at >= 0 {
+			return at + len(fraction)
+		}
+		return -1
+	}
+	return strings.Index(value, option.placeholder)
 }
 
 // Group the local replacement and selection before publishing one ordinary

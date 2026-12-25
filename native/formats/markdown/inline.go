@@ -203,24 +203,7 @@ func (p *inlineParser) parse() []Warning {
 			}
 			i++
 		case '$':
-			if i+1 == len(p.source) || p.source[i+1] == ' ' || p.source[i+1] == '\t' || p.source[i+1] == '{' {
-				i++
-				continue
-			}
-			if strings.HasPrefix(p.source[i:], "$$") {
-				if closing := p.findMarker(i+2, "$$"); closing >= 0 {
-					p.warn("unsupported-math", i, closing+2)
-					i = closing + 2
-					continue
-				}
-			}
-			if closing := p.indexByte(i+1, '$'); closing > i+1 && !strings.ContainsAny(p.source[i+1:closing], "\r\n") &&
-				p.source[closing-1] != ' ' && (closing+1 == len(p.source) || p.source[closing+1] < '0' || p.source[closing+1] > '9') {
-				p.warn("unsupported-math", i, closing+1)
-				i = closing + 1
-				continue
-			}
-			i++
+			i = p.inlineMath(i)
 		default:
 			i += width
 		}
@@ -296,22 +279,6 @@ func (p *inlineParser) findLinkEnd(start int) int {
 		return -1
 	}
 	if !p.spendScan(relative + 1) {
-		return -1
-	}
-	return start + relative
-}
-
-func (p *inlineParser) findMarker(start int, marker string) int {
-	suffix := p.suffix(start)
-	if suffix == "" {
-		return -1
-	}
-	relative := strings.Index(suffix, marker)
-	if relative < 0 {
-		p.spendScan(len(suffix))
-		return -1
-	}
-	if !p.spendScan(relative + len(marker)) {
 		return -1
 	}
 	return start + relative
@@ -395,6 +362,16 @@ func (p *inlineParser) emphasis(start int) int {
 	suffix := p.suffix(content)
 	for offset := 0; offset < len(suffix); {
 		switch suffix[offset] {
+		case '$':
+			end, scanned := inlineFormulaEnd(suffix[offset:])
+			if end > 0 {
+				offset += end
+				continue
+			}
+			// Failed lookahead will be scanned again while seeking the mark.
+			if !p.spendScan(scanned) {
+				return content
+			}
 		case '\\':
 			offset = min(len(suffix), offset+2)
 			continue

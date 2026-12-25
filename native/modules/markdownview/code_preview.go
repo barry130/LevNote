@@ -41,6 +41,9 @@ type codeBlockPreviewState struct {
 	flowErr   error
 	zoom      flowZoom
 
+	formula    *markdown.FormulaLayout
+	formulaErr error
+
 	tokensReady bool
 	plain       bool
 	tokens      []code.Span
@@ -64,16 +67,36 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 		if state.diagram != nil {
 			card.MaxWidth(max(560, state.diagram.Width+2)).AlignSelf(ui.Center)
 		}
+	} else if block.HasFormula() {
+		if state.formula == nil && state.formulaErr == nil {
+			state.formula, state.formulaErr = markdown.LayoutFormula(block.Text)
+		}
+		if state.formula != nil && !state.showSource {
+			card.MaxWidth(min(formulaMaxCard, max(440, state.formula.Width+64))).AlignSelf(ui.Center)
+		}
 	}
 	card.Children(func() {
 		ui.Row(c).FillWidth().Padding(2, 8).Gap(3).AlignItems(ui.Center).
 			Background(theme.SurfaceHover.Alpha(0.40)).Children(func() {
-			label := boundedReferenceCopy(block.Language, 96)
-			if label == "" {
-				label = "纯文本"
+			if state.formula != nil {
+				ui.Icon(c, slashIcons["math"]).Size(16, 16).TextColor(theme.TextMuted).Tooltip("LaTeX 公式")
+				ui.Box(c).Grow(1)
+				label, icon := "查看公式源码", codeTextIcon
+				if state.showSource {
+					label, icon = "查看公式", slashIcons["math"]
+				}
+				if codePreviewButton(c, "toggle-formula-preview", label, icon, label).Clicked() {
+					state.showSource = !state.showSource
+					c.Invalidate()
+				}
+			} else {
+				label := boundedReferenceCopy(block.Language, 96)
+				if label == "" {
+					label = "纯文本"
+				}
+				ui.Text(c, label).Grow(1).Shrink(1).MinWidth(0).SingleLine().Ellipsis("…").
+					FontSize(11).FontWeight(500).TextColor(theme.TextMuted)
 			}
-			ui.Text(c, label).Grow(1).Shrink(1).MinWidth(0).SingleLine().Ellipsis("…").
-				FontSize(11).FontWeight(500).TextColor(theme.TextMuted)
 			if state.diagram != nil {
 				if codePreviewButton(c, "open-flow-zoom", "放大查看流程图", flowZoomIcon, "放大查看流程图").Clicked() {
 					var inputErr error
@@ -115,6 +138,14 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 		if state.diagram != nil && !state.showSource {
 			drawFlowPreview(c, state.diagram)
 			return
+		}
+		if state.formula != nil && !state.showSource {
+			v.drawFormulaPreview(c, state.formula)
+			return
+		}
+		if block.Language == "math" && state.formula == nil {
+			ui.Text(c, "此公式无法预览，源码已保留").Padding(6, 10, 0, 10).
+				FontSize(11).TextColor(theme.Warning)
 		}
 		if mermaid && (!block.HasFlowchart() || state.flowErr != nil) {
 			ui.Text(c, "此 Mermaid 图表无法预览，源码已保留").Padding(6, 10, 0, 10).

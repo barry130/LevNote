@@ -38,6 +38,7 @@ const (
 	InlineBreak      InlineKind = "break"
 	InlineLiteral    InlineKind = "literal"
 	InlineCode       InlineKind = "code"
+	InlineMath       InlineKind = "math"
 	InlineLink       InlineKind = "link"
 	InlineImage      InlineKind = "image"
 )
@@ -138,6 +139,12 @@ type Block struct {
 	Table     TableRef
 	Raw       string
 	flowchart bool // A closed Mermaid fence accepted by the ordinary parser.
+	formula   bool // A closed display formula accepted by the ordinary parser.
+}
+
+// HasFormula reports whether the original body in Text can be laid out as math.
+func (b Block) HasFormula() bool {
+	return b.Kind == BlockCode && b.Language == "math" && b.formula
 }
 
 // HasFlowchart reports whether Parse accepted a complete Mermaid fence.

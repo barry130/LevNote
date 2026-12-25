@@ -195,10 +195,94 @@ func TestSlashAllTemplatesAtUnterminatedEOF(t *testing.T) {
 				t.Fatalf("wrong template or final ending: %q %v", b.String(), v.slash.err)
 			}
 			tester.Type("新内容")
-			if b.String() != strings.Replace(template.source, template.placeholder, "新内容", 1) {
+			want := strings.Replace(template.source, template.placeholder, "新内容", 1)
+			if template.id == "math" {
+				want = "```math\n\\frac{新内容}{b}\n```"
+			}
+			if b.String() != want {
 				t.Fatalf("broken selection: %q", b.String())
 			}
 		})
+	}
+}
+
+func TestSlashAllOptionsReachable(t *testing.T) {
+	ids := strings.Fields("h1 h2 h3 task bullet ordered quote code table mermaid math")
+	if len(slashTemplates) != len(ids) {
+		t.Fatalf("template count: %d", len(slashTemplates))
+	}
+	for _, width := range []int{265, 500} {
+		b := text.New("")
+		v, tester, changes := slashTester(b, width, 350)
+		t.Cleanup(v.Release)
+		clickSlash(t, tester, "快速插入")
+		for i, id := range ids {
+			option := slashTemplates[i]
+			button, ok := tester.AccessByRole(ui.RoleButton, option.label)
+			if v.slash.selected != i || option.id != id || !ok || button.Offscreen || button.Disabled || slashIcons[id] == nil {
+				t.Fatalf("width %d, expected %s at %d, selection=%d, button=%+v", width, id, i, v.slash.selected, button)
+			}
+			tester.Key(0, ui.KeyDown)
+			tester.Advance(time.Second)
+		}
+		if v.slash.selected != 0 || b.String() != "" || *changes != 0 || b.History().UndoDepth != 0 {
+			t.Fatal("navigation changed the document or did not wrap")
+		}
+		tester.Key(0, ui.KeyUp)
+		tester.Key(0, ui.KeyEnter)
+		if b.String() != "```math\n\\frac{a}{b}\n```\n" || *changes != 1 || v.draft == nil {
+			t.Fatalf("last template unreachable: %q %v", b.String(), v.slash.err)
+		}
+	}
+}
+
+func TestSlashMathFooterAndParagraph(t *testing.T) {
+	for _, footer := range []bool{true, false} {
+		initial := "前文🙂\r\n\r\n段落"
+		b := text.New(initial)
+		v, tester, changes := slashTester(b, 400, 340)
+		t.Cleanup(v.Release)
+		if footer {
+			clickSlash(t, tester, "快速插入")
+		} else {
+			beginDraft(t, v, tester, "段落")
+			tester.Command("selectAll")
+			tester.Type("/公式")
+			if tester.HasText("Mermaid 流程图") {
+				t.Fatal("Chinese formula filter matched flowchart")
+			}
+		}
+		clickSlash(t, tester, "数学公式")
+		const formula = "```math\r\n\\frac{a}{b}\r\n```"
+		want := initial + "\r\n\r\n" + formula + "\r\n"
+		if !footer {
+			want = strings.Replace(initial, "段落", formula, 1)
+		}
+		if b.String() != want || v.draft == nil || *changes != b.History().UndoDepth {
+			t.Fatalf("insertion: %q, changes=%d, error=%v", b.String(), *changes, v.slash.err)
+		}
+		sel := v.draft.Buffer.Selection()
+		start := 6
+		if !footer {
+			start += len("```math\r\n")
+		}
+		if sel.Start() != start || sel.End() != start+1 {
+			t.Fatalf("wrong numerator selection: %+v", sel)
+		}
+		tester.Type("x")
+		if b.String() != strings.Replace(want, "{a}", "{x}", 1) {
+			t.Fatalf("editing numerator: %q", b.String())
+		}
+		tester.Key(ui.Cmd, ui.KeyZ)
+		if b.String() != want {
+			t.Fatalf("numerator undo: %q", b.String())
+		}
+		if !footer {
+			tester.Key(ui.Cmd, ui.KeyZ)
+			if b.String() != strings.Replace(initial, "段落", "/公式", 1) {
+				t.Fatalf("template undo: %q", b.String())
+			}
+		}
 	}
 }
 

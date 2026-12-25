@@ -125,6 +125,12 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 		case markdown.InlineLink:
 			span.Color = linkForeground(theme)
 			span.Underline = true
+		case markdown.InlineMath:
+			// The format layer supplies a readable approximation in Text. Keep
+			// the raw TeX only as the fallback identity when no plain form exists.
+			if span.Text == "" {
+				span.Text = value[left:right]
+			}
 		case markdown.InlineImage:
 			// Dense/fallback rows must retain the complete reference syntax.
 			span.Text = value[left:right]

@@ -75,7 +75,7 @@ func TestTechnicalReportLeadingUnderscoreBeforeEmphasis(t *testing.T) {
 }
 
 func TestTechnicalReportGenuineSyntaxWarnings(t *testing.T) {
-	source := "编号 [1]，$x$、[^1]、[链接][ref]、[未完成](target。"
+	source := "编号 [1]，$\\unknown{x}$、[^1]、[链接][ref]、[未完成](target。"
 	doc := Parse(source)
 	for _, code := range []string{"unsupported-math", "footnote", "unsupported-reference-link", "unmatched-link-url"} {
 		if !warningCodePresent(doc.Warnings, code) {

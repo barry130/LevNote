@@ -428,7 +428,7 @@ func (v *View) Draw(c *ui.Context) {
 				ui.Text(c, linkHint).Shrink(0).Padding(0, 12).FontSize(11).TextColor(c.Theme().TextMuted).
 					SingleLine().Description(linkHint).Tooltip(linkHint)
 			}
-			ui.Row(c.Key("compact-table-toolbar")).Padding(0, 6).Gap(4).AlignItems(ui.Center).Shrink(0).Children(func() {
+			ui.Row(c.Key("compact-table-toolbar")).Role(ui.RoleToolbar).Label("Markdown 预览工具栏").Padding(0, 6).Gap(4).AlignItems(ui.Center).Shrink(0).Children(func() {
 				v.drawHistoryControls(c, history)
 				c.Resolve(v.historyControls).Padding(0).MinWidth(0).Grow(1)
 				if !v.host.ReadOnly && !v.doc.Partial {
@@ -437,7 +437,7 @@ func (v *View) Draw(c *ui.Context) {
 			})
 		} else {
 			insertLocalImageClicked := false
-			ui.Row(c.Key("markdown-microbar")).Padding(6, padX, 2, padX).Gap(8).AlignItems(ui.Center).Shrink(0).Children(func() {
+			ui.Row(c.Key("markdown-microbar")).Role(ui.RoleToolbar).Label("Markdown 预览工具栏").Padding(6, padX, 2, padX).Gap(8).AlignItems(ui.Center).Shrink(0).Children(func() {
 				if v.host.ReadOnly {
 					ui.Text(c, hint).FontSize(11.5).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1)
 				} else {

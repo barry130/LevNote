@@ -137,7 +137,7 @@ func isBlockStart(s string) bool {
 		return true
 	}
 	list, _, _ := startsList(s)
-	return list || openFenceRe.MatchString(s) || strings.HasPrefix(s, ">")
+	return list || openFenceRe.MatchString(s) || strings.HasPrefix(s, ">") || isDisplayFormulaStart(s)
 }
 
 func Parse(source string) Document {
@@ -200,7 +200,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 				textEnd = textStart
 			}
 			text := source[textStart:textEnd]
-			inline, inlineWarnings := parseInline(text, textStart, inlineBudget)
+			inline, inlineWarnings := parseDocumentInline(text, textStart, inlineBudget)
 			doc.Warnings = appendWarningsCapped(doc.Warnings, inlineWarnings)
 			doc.Blocks = append(doc.Blocks, Block{
 				Kind: BlockHeading, Range: lineRange(line), TextRange: rangeAt(textStart, textEnd),
@@ -212,6 +212,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 
 		if block, next, warnings, cells, handled := parseTable(source, lines, i, tableCellsUsed); handled {
 			doc.Warnings = appendWarningsCapped(doc.Warnings, warnings)
+			doc.Warnings = appendTableFormulaWarnings(doc.Warnings, source, block)
 			doc.Blocks = append(doc.Blocks, block)
 			tableCellsUsed = cells
 			i = next
@@ -256,13 +257,22 @@ func parseMarkdown(source string, flowcharts bool) Document {
 				_, err := parseMermaid(block.Text)
 				block.flowchart = err == nil
 			}
-			if language == "math" || mermaid && (block == nil || !block.flowchart) {
+			if language == "math" && block != nil && len(blockWarnings) == 0 {
+				blockWarnings = validateFormulaBlock(block)
+			} else if mermaid && (block == nil || !block.flowchart) {
 				doc.Warnings = appendSyntaxWarning(doc.Warnings, "unsupported-syntax", "diagram/math fence is left visible and is not rendered", lineRange(line))
 			}
 			doc.Warnings = appendWarningsCapped(doc.Warnings, blockWarnings)
 			if block != nil {
 				doc.Blocks = append(doc.Blocks, *block)
 			}
+			i = next
+			continue
+		}
+
+		if block, next, warnings, handled := parseDisplayFormula(source, lines, i); handled {
+			doc.Warnings = appendWarningsCapped(doc.Warnings, warnings)
+			doc.Blocks = append(doc.Blocks, block)
 			i = next
 			continue
 		}
@@ -286,7 +296,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 				end++
 			}
 			quoteText := source[lines[i].start:lines[end-1].end]
-			quoteInline, quoteWarnings := parseInline(quoteText, lines[i].start, inlineBudget)
+			quoteInline, quoteWarnings := parseDocumentInline(quoteText, lines[i].start, inlineBudget)
 			doc.Warnings = appendWarningsCapped(doc.Warnings, quoteWarnings)
 			doc.Blocks = append(doc.Blocks, Block{
 				Kind: BlockQuote, Range: rangeAt(lines[i].start, lines[end-1].end),
@@ -319,7 +329,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 		textStart := lines[i].start
 		textEnd := lineContentEnd(lines[end-1])
 		text := source[textStart:textEnd]
-		inline, paragraphWarnings := parseInline(text, textStart, inlineBudget)
+		inline, paragraphWarnings := parseDocumentInline(text, textStart, inlineBudget)
 		doc.Warnings = appendWarningsCapped(doc.Warnings, paragraphWarnings)
 		doc.Blocks = append(doc.Blocks, Block{
 			Kind: BlockParagraph, Range: rangeAt(textStart, textEnd), TextRange: rangeAt(textStart, textEnd),
@@ -494,7 +504,7 @@ func parseList(source string, lines []line, index int, ordered bool, inlineBudge
 			textStart = labelStart
 		}
 		visible := source[textStart:textEnd]
-		itemInline, inlineWarnings := parseInline(visible, textStart, inlineBudget)
+		itemInline, inlineWarnings := parseDocumentInline(visible, textStart, inlineBudget)
 		warnings = appendWarningsCapped(warnings, inlineWarnings)
 		depth := -1
 		// A marker exactly on an already-seen list column returns to that

@@ -518,11 +518,10 @@ func TestMarkdownTablesProseLayoutAndNarrowScreenshots(t *testing.T) {
 	}
 
 	out := os.Getenv("LEVNOTE_MARKDOWN_TABLES_SCREENSHOT_DIR")
-	if out == "" {
-		t.Skip("set LEVNOTE_MARKDOWN_TABLES_SCREENSHOT_DIR for integrated table screenshots")
-	}
-	if err := os.MkdirAll(out, 0755); err != nil {
-		t.Fatal(err)
+	if out != "" {
+		if err := os.MkdirAll(out, 0755); err != nil {
+			t.Fatal(err)
+		}
 	}
 	for _, dark := range []bool{false, true} {
 		a := newTestApp(t, filepath.Join(root, fmt.Sprintf("config-%t", dark)))
@@ -544,15 +543,26 @@ func TestMarkdownTablesProseLayoutAndNarrowScreenshots(t *testing.T) {
 			t.Fatalf("theme=%v integrated table fixture lacks sidebar or narrow table: %#v", dark, tester.Texts())
 		}
 		button := requireMarkdownTableButton(t, tester)
-		const statusTop = float32(480 - 29)
+		const statusTop = 480 - workbenchStatusHeight
 		if button.Bounds.X < 0 || button.Bounds.Y < 0 ||
 			button.Bounds.X+button.Bounds.W > 760 || button.Bounds.Y+button.Bounds.H > statusTop {
 			t.Fatalf("theme=%v table action overlaps app chrome/status: %#v", dark, button.Bounds)
 		}
-		bodyCell, ok := tester.Find("**字面**")
-		if !ok || bodyCell.W <= 0 || bodyCell.H <= 0 || bodyCell.X < 0 || bodyCell.Y < 0 ||
+		// The editor exposes the exact Markdown in the cell name, while the
+		// visible rich text omits the emphasis markers. Check both in the preview.
+		cell, ok := tester.AccessByRole(ui.RoleCell, "数据，第 2 行，第 2 列：**字面**")
+		bodyCell := cell.Bounds
+		if !ok || cell.Offscreen || bodyCell.W <= 0 || bodyCell.H <= 0 || bodyCell.X < 0 || bodyCell.Y < 0 ||
 			bodyCell.X+bodyCell.W > 760 || bodyCell.Y+bodyCell.H > statusTop {
 			t.Fatalf("theme=%v representative table body cell is clipped: %#v", dark, bodyCell)
+		}
+		label, found := tester.Find("字面")
+		if !found || label.W <= 0 || label.H <= 0 || label.X < bodyCell.X || label.Y < bodyCell.Y ||
+			label.X+label.W > bodyCell.X+bodyCell.W || label.Y+label.H > bodyCell.Y+bodyCell.H {
+			t.Fatalf("theme=%v formatted text %+v outside cell %+v", dark, label, bodyCell)
+		}
+		if out == "" {
+			continue
 		}
 		name := "markdown-tables-app-split-light-760x480.png"
 		if dark {

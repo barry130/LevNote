@@ -90,7 +90,7 @@ func warningCodePresent(warnings []Warning, code string) bool {
 }
 
 func TestUnsupportedSyntaxRemainsVisibleAndWarns(t *testing.T) {
-	source := "![image](a.png)\n\n| a | b |\n| - | --- |\n\n$$math$$\n\n```mermaid\ngraph TD\n```"
+	source := "![image](a.png)\n\n| a | b |\n| - | --- |\n\n$$\\unknown{x}$$\n\n```mermaid\ngraph TD\n```"
 	doc := Parse(source)
 	if doc.Raw() != source {
 		t.Fatal("source changed")

@@ -198,6 +198,8 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 			out.WriteString("<code>")
 			out.escaped(span.Text)
 			out.WriteString("</code>")
+		case InlineMath:
+			renderInlineFormulaHTML(out, text[start:end], warnings, rangeAt(base+start, base+end))
 		case InlineLink:
 			if href, ok := safeURL(span.Href); ok {
 				out.WriteString("<a href=\"")
@@ -309,14 +311,22 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 		case BlockList:
 			renderList(out, block, warnings)
 		case BlockQuote:
-			if out.resources != nil {
-				out.WriteString("<pre>")
-				renderInline(out, block.Inline, block.Text, block.TextRange.Start, warnings)
-				out.WriteString("</pre>\n")
-			} else {
-				renderPre(out, block.Text)
+			inline := block.Inline
+			if out.resources == nil {
+				inline = quoteFormulaSpans(inline)
 			}
+			out.WriteString("<pre>")
+			renderInline(out, inline, block.Text, block.TextRange.Start, warnings)
+			out.WriteString("</pre>\n")
 		case BlockCode:
+			if block.HasFormula() {
+				renderFormulaBlockHTML(out, block, warnings)
+				break
+			}
+			if block.Language == "math" {
+				renderFormulaBlockFallback(out, block)
+				break
+			}
 			if out.resources == nil && strings.EqualFold(block.Language, "mermaid") {
 				renderMermaidFence(out, block, warnings)
 				break

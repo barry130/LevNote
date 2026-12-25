@@ -202,7 +202,7 @@ func TestMermaidUnsupportedAndBounded(t *testing.T) {
 }
 
 func TestMermaidFenceCompleteness(t *testing.T) {
-	source := "```mermaid\n" + flowExample + "```\n```math\nabc\n```\n```mermaid\n" + flowExample
+	source := "```mermaid\n" + flowExample + "```\n```math\n\\unknown{x}\n```\n```mermaid\n" + flowExample
 	doc := Parse(source)
 	if len(doc.Blocks) != 3 || !doc.Blocks[0].HasFlowchart() || doc.Blocks[1].HasFlowchart() || doc.Blocks[2].HasFlowchart() ||
 		len(doc.Warnings) != 3 || doc.Warnings[0].Range.Start != doc.Blocks[1].Range.Start ||
