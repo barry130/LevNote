@@ -86,6 +86,9 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 	minY := bounds.Y - options.Padding
 	width := bounds.Width + 2*options.Padding
 	height := bounds.Height + 2*options.Padding
+	if !finite(minX) || !finite(minY) || !finite(width) || !finite(height) || !finite(options.StrokeWidth) || !finite(options.FontSize) {
+		return nil, fmt.Errorf("%w: SVG dimensions exceed the numeric range", ErrInvalidGeometry)
+	}
 	if width <= 0 {
 		width = 320
 	}
@@ -135,13 +138,18 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 		}
 		svg.text("\" fill=\"none\" stroke=\"")
 		writeEscapedXML(svg, stroke)
-		svg.printf("\" stroke-width=\"%s\" marker-end=\"url(#levnote-arrow)\"/>", formatFloat(options.StrokeWidth))
+		svg.printf("\" stroke-width=\"%s\"", formatFloat(options.StrokeWidth))
+		if styleValue(edge.Style, "endArrow") != "none" {
+			svg.text(" marker-end=\"url(#levnote-arrow)\"")
+		}
+		svg.text("/>")
 		if svg.err != nil {
 			return nil, svg.err
 		}
 		if edge.PlainText != "" || edge.Text != "" {
 			mid := pathMidpoint(edge, render.byID)
-			writeSVGText(svg, mid.X, mid.Y-3, edge.PlainText, options.FontSize, "#111111", true)
+			ink := svgLabelInk(edge.Style, "none", options.Background)
+			writeSVGText(svg, mid.X, mid.Y-3, edge.PlainText, options.FontSize, ink, true)
 			if svg.err != nil {
 				return nil, svg.err
 			}
@@ -161,7 +169,19 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 		if svg.err != nil {
 			return nil, svg.err
 		}
+		// Rejected A11 geometry already has a disclosed rectangle fallback.
+		// Its x/y and width/height are emitted separately, with no polygon sums.
+		if !finite(node.X) || !finite(node.Y) || !finite(node.Width) || !finite(node.Height) || node.Width < 0 || node.Height < 0 ||
+			node.Shape != "a11-unsupported" && !validPositionBounds(node.X, node.Y, node.Width, node.Height) {
+			return nil, fmt.Errorf("%w: invalid SVG bounds for %q", ErrInvalidGeometry, node.ID)
+		}
 		fill := safeColor(styleValue(node.Style, "fillColor"), options.DefaultFill)
+		if fill == "" {
+			fill = "#dae8fc"
+			if ground, ok := FillForLabel(node.Style); ok {
+				fill = ground
+			}
+		}
 		stroke := safeColor(styleValue(node.Style, "strokeColor"), options.DefaultStroke)
 		shape := node.Shape
 		if node.Image {
@@ -200,7 +220,8 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 			return nil, svg.err
 		}
 		if node.Text != "" {
-			writeSVGText(svg, node.X+node.Width/2, node.Y+node.Height/2, node.PlainText, options.FontSize, "#111111", true)
+			ink := svgLabelInk(node.Style, fill, options.Background)
+			writeSVGText(svg, node.X+node.Width/2, node.Y+node.Height/2, node.PlainText, options.FontSize, ink, true)
 			if svg.err != nil {
 				return nil, svg.err
 			}
@@ -237,9 +258,6 @@ func normalizeSVGOptions(options SVGOptions) SVGOptions {
 	}
 	if options.Background == "" {
 		options.Background = "#ffffff"
-	}
-	if options.DefaultFill == "" {
-		options.DefaultFill = "#dae8fc"
 	}
 	if options.DefaultStroke == "" {
 		options.DefaultStroke = "#6c8ebf"
@@ -420,6 +438,10 @@ func writeSVGText(dst *svgWriter, x, y float64, value string, fontSize float64, 
 	lineCount := 1 + strings.Count(value, "\n")
 	lineHeight := fontSize * 1.25
 	startY := y - float64(lineCount-1)*lineHeight/2 + fontSize*0.35
+	if !finite(x) || !finite(startY) || !finite(lineHeight) {
+		dst.err = fmt.Errorf("%w: invalid SVG text position", ErrInvalidGeometry)
+		return
+	}
 	anchor := "start"
 	if centered {
 		anchor = "middle"
@@ -451,6 +473,10 @@ func writeSVGPath(dst *svgWriter, points []Point) {
 		if dst.err != nil {
 			return
 		}
+		if !finite(point.X) || !finite(point.Y) {
+			dst.err = fmt.Errorf("%w: invalid connector position", ErrInvalidGeometry)
+			return
+		}
 		if index == 0 {
 			dst.text("M")
 		} else {
@@ -472,11 +498,11 @@ func edgePathPoints(edge Edge, byID map[string]Node) ([]Point, bool) {
 	}
 	sourceNode, hasSource := byID[edge.SourceID]
 	targetNode, hasTarget := byID[edge.TargetID]
-	if start == nil && hasSource {
+	if hasSource {
 		value := Point{X: sourceNode.X + sourceNode.Width/2, Y: sourceNode.Y + sourceNode.Height/2}
 		start = &value
 	}
-	if end == nil && hasTarget {
+	if hasTarget {
 		value := Point{X: targetNode.X + targetNode.Width/2, Y: targetNode.Y + targetNode.Height/2}
 		end = &value
 	}
@@ -490,23 +516,27 @@ func edgePathPoints(edge Edge, byID map[string]Node) ([]Point, bool) {
 	}
 	startValue := *start
 	if hasSource {
-		startValue = boxBoundary(sourceNode, next)
+		startValue = ConnectorBoundary(sourceNode.Shape, sourceNode.Bounds(), next, len(edge.Points) > 0)
 	}
 	points = append(points, startValue)
 	points = append(points, edge.Points...)
-	previous := startValue
+	previous := *start
 	if len(edge.Points) > 0 {
 		previous = edge.Points[len(edge.Points)-1]
 	}
 	endValue := *end
 	if hasTarget {
-		endValue = boxBoundary(targetNode, previous)
+		endValue = ConnectorBoundary(targetNode.Shape, targetNode.Bounds(), previous, len(edge.Points) > 0)
 	}
 	points = append(points, endValue)
 	return points, true
 }
 
-func boxBoundary(node Node, toward Point) Point {
+func (node Node) Bounds() Rect {
+	return Rect{X: node.X, Y: node.Y, Width: node.Width, Height: node.Height}
+}
+
+func boxBoundary(node Rect, toward Point) Point {
 	cx := node.X + node.Width/2
 	cy := node.Y + node.Height/2
 	dx := toward.X - cx
@@ -528,45 +558,25 @@ func boxBoundary(node Node, toward Point) Point {
 
 func pathMidpoint(edge Edge, byID map[string]Node) Point {
 	start, end := Point{}, Point{}
-	if edge.SourcePoint != nil {
-		start = *edge.SourcePoint
-	} else if node, ok := byID[edge.SourceID]; ok {
+	if node, ok := byID[edge.SourceID]; ok {
 		start = Point{X: node.X + node.Width/2, Y: node.Y + node.Height/2}
+	} else if edge.SourcePoint != nil {
+		start = *edge.SourcePoint
 	}
-	if edge.TargetPoint != nil {
-		end = *edge.TargetPoint
-	} else if node, ok := byID[edge.TargetID]; ok {
+	if node, ok := byID[edge.TargetID]; ok {
 		end = Point{X: node.X + node.Width/2, Y: node.Y + node.Height/2}
+	} else if edge.TargetPoint != nil {
+		end = *edge.TargetPoint
 	}
-	return Point{X: (start.X + end.X) / 2, Y: (start.Y + end.Y) / 2}
+	return Point{X: start.X/2 + end.X/2, Y: start.Y/2 + end.Y/2}
 }
 
 func safeColor(value, fallback string) string {
 	value = strings.TrimSpace(value)
-	if value == "" || value == "default" {
+	if _, ok := paintRGBA(value); !ok {
 		return fallback
-	}
-	if strings.HasPrefix(value, "#") {
-		if len(value) == 4 || len(value) == 5 || len(value) == 7 || len(value) == 9 {
-			for _, char := range value[1:] {
-				if !isHex(char) {
-					return fallback
-				}
-			}
-			return value
-		}
-		return fallback
-	}
-	for _, char := range value {
-		if (char < 'a' || char > 'z') && (char < 'A' || char > 'Z') && char != '-' {
-			return fallback
-		}
 	}
 	return value
-}
-
-func isHex(value rune) bool {
-	return value >= '0' && value <= '9' || value >= 'a' && value <= 'f' || value >= 'A' && value <= 'F'
 }
 
 func plainLabel(value string) string {

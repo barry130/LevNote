@@ -482,8 +482,10 @@ func (v *view) drawMarkers(c *ui.Context) {
 			v.markerPress = markerGesture{}
 			c.Invalidate()
 		}
-		ui.Text(c, info.summary).Label("当前节点标记摘要").MaxLines(2).Ellipsis("…").
-			Tooltip(info.summary).FontSize(11).TextColor(theme.TextMuted)
+		if v.markerOpen || info.count > 0 {
+			ui.Text(c, info.summary).Label("当前节点标记摘要").MaxLines(2).Ellipsis("…").
+				Tooltip(info.summary).FontSize(11).TextColor(theme.TextMuted)
+		}
 		reason := info.err
 		if reason == nil && v.host.ReadOnly {
 			reason = errMarkerReadOnly

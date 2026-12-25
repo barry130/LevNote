@@ -15,10 +15,27 @@ const (
 )
 
 var (
-	errFlowSyntax = errors.New("unsupported Mermaid flowchart syntax")
-	errFlowLimit  = errors.New("Mermaid flowchart exceeds input or graph limits")
-	errFlowCycle  = errors.New("cyclic Mermaid flowcharts are unsupported")
+	errFlowSyntax = errors.New("流程图语法有误或暂不支持，请检查方向、连线和节点")
+	errFlowLimit  = errors.New("流程图超限，最多 48 个节点、96 条连线，节点文字最多 128 字，连线标签最多 28 字")
 )
+
+type mermaidGraph interface {
+	layout(maxWidth float32) *FlowDiagram
+}
+
+func (b *Block) validateMermaid(closed bool) {
+	if !closed {
+		b.mermaidIssue = "代码围栏尚未闭合"
+		return
+	}
+	graph, err := parseMermaid(b.Text)
+	if err != nil {
+		b.mermaidIssue = err.Error()
+		return
+	}
+	_, b.flowchart = graph.(*flowGraph)
+	_, b.sequence = graph.(*sequenceDiagram)
+}
 
 type flowVertex struct {
 	label, shape string
@@ -42,9 +59,9 @@ type flowParser struct {
 	g    flowGraph
 }
 
-func parseMermaid(source string) (*flowGraph, error) {
+func parseMermaid(source string) (mermaidGraph, error) {
 	if len(source) > flowMaxSource {
-		return nil, errFlowLimit
+		return nil, errors.New("图表源码超过 16 KiB 上限")
 	}
 	if !utf8.ValidString(source) {
 		return nil, errFlowSyntax
@@ -54,7 +71,13 @@ func parseMermaid(source string) (*flowGraph, error) {
 		return nil, errFlowSyntax
 	}
 	kind := p.identifier()
-	if (kind != "flowchart" && kind != "graph") || !p.spaces() {
+	if kind == "sequenceDiagram" {
+		return parseSequence(source, p.rest)
+	}
+	if kind != "flowchart" && kind != "graph" {
+		return nil, errors.New("仅支持 flowchart、graph 流程图和 sequenceDiagram 时序图")
+	}
+	if !p.spaces() {
 		return nil, errFlowSyntax
 	}
 	switch p.identifier() {
@@ -62,7 +85,7 @@ func parseMermaid(source string) (*flowGraph, error) {
 	case "LR":
 		p.g.horizontal = true
 	default:
-		return nil, errFlowSyntax
+		return nil, errors.New("流程图仅支持 TD、TB 或 LR 方向")
 	}
 	p.spaces()
 	for len(p.rest) != 0 {
@@ -96,9 +119,7 @@ func parseMermaid(source string) (*flowGraph, error) {
 	if len(p.g.nodes) == 0 {
 		return nil, errFlowSyntax
 	}
-	if !p.g.assignRanks() {
-		return nil, errFlowCycle
-	}
+	p.g.assignRanks()
 	return &p.g, nil
 }
 
@@ -183,13 +204,14 @@ func (p *flowParser) identifier() string {
 func (p *flowParser) node() (int, error) {
 	id := p.identifier()
 	switch id {
-	case "", "end", "subgraph", "direction", "style", "class", "classDef",
-		"click", "linkStyle", "accTitle", "accDescr", "flowchart", "graph",
+	case "subgraph", "direction", "style", "class", "classDef", "click", "linkStyle", "accTitle", "accDescr":
+		return 0, errors.New("暂不支持流程图指令 " + id)
+	case "", "end", "flowchart", "graph",
 		"sequenceDiagram", "stateDiagram", "classDiagram", "gantt", "pie":
 		return 0, errFlowSyntax
 	}
 	if utf8.RuneCountInString(id) > 48 {
-		return 0, errFlowLimit
+		return 0, errors.New("流程图节点标识最多 48 字")
 	}
 	p.spaces()
 	var close byte
@@ -256,12 +278,8 @@ func (p *flowParser) label(close byte, maxRunes int) (string, error) {
 	if utf8.RuneCountInString(label) > maxRunes {
 		return "", errFlowLimit
 	}
-	for _, char := range label {
-		if unicode.IsControl(char) || unicode.Is(unicode.Cf, char) ||
-			char == '`' || char == '#' || char == '\u2028' || char == '\u2029' ||
-			char == '\ufffe' || char == '\uffff' {
-			return "", errFlowSyntax
-		}
+	if !validMermaidText(label) || strings.ContainsAny(label, "`#") || strings.TrimSpace(flowBreaks.Replace(label)) == "" {
+		return "", errFlowSyntax
 	}
 	p.rest = p.rest[end+1:]
 	if quoted {
@@ -274,31 +292,56 @@ func (p *flowParser) label(close byte, maxRunes int) (string, error) {
 	return label, nil
 }
 
-// Longest-path ranks leave an entire layer gap between every pair of connected
-// nodes. Kahn's traversal rejects cycles before exposing any partial diagram.
-func (g *flowGraph) assignRanks() bool {
-	indegree := make([]int, len(g.nodes))
-	outgoing := make([][]int, len(g.nodes))
-	for _, link := range g.edges {
-		indegree[link.to]++
-		outgoing[link.from] = append(outgoing[link.from], link.to)
-	}
-	queue := make([]int, 0, len(g.nodes))
-	for i, degree := range indegree {
-		if degree == 0 {
-			queue = append(queue, i)
+func validMermaidText(text string) bool {
+	for _, char := range text {
+		if unicode.IsControl(char) || unicode.Is(unicode.Cf, char) ||
+			char == '\u2028' || char == '\u2029' || char == '\ufffe' || char == '\uffff' {
+			return false
 		}
 	}
+	return true
+}
+
+// Visit entry points first, then disconnected cycles in declaration order.
+// Reversed DFS finish order puts every non-return edge before its target.
+// Rank only those edges, retaining every original link for routing.
+func (g *flowGraph) assignRanks() {
+	incoming := make([]bool, len(g.nodes))
+	outgoing := make([][]int, len(g.nodes))
+	for _, link := range g.edges {
+		incoming[link.to] = true
+		outgoing[link.from] = append(outgoing[link.from], link.to)
+	}
+	seen := make([]bool, len(g.nodes))
+	order := make([]int, 0, len(g.nodes))
+	var visit func(int)
+	visit = func(i int) {
+		if seen[i] {
+			return
+		}
+		seen[i] = true
+		for _, to := range outgoing[i] {
+			visit(to)
+		}
+		order = append(order, i)
+	}
+	for i, hasIncoming := range incoming {
+		if !hasIncoming {
+			visit(i)
+		}
+	}
+	for i := range g.nodes {
+		visit(i)
+	}
 	g.ranks = make([]int, len(g.nodes))
-	for i := 0; i < len(queue); i++ {
-		from := queue[i]
+	// From here on, seen marks vertices still awaiting their rank.
+	for i := len(order) - 1; i >= 0; i-- {
+		from := order[i]
+		seen[from] = false
 		for _, to := range outgoing[from] {
-			g.ranks[to] = max(g.ranks[to], g.ranks[from]+1)
-			indegree[to]--
-			if indegree[to] == 0 {
-				queue = append(queue, to)
+			if seen[to] {
+				g.ranks[to] = max(g.ranks[to], g.ranks[from]+1)
 			}
 		}
 	}
-	return len(queue) == len(g.nodes)
 }

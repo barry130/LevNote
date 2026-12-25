@@ -265,11 +265,12 @@ func TestMindmapTagsRealAdapterExactSaveUndoModesAndSVG(t *testing.T) {
 	if !bytes.Equal(mustReadFile(t, path), mindmapTagsDiskFixture()) {
 		t.Fatal("edit/export/mode wrote disk before Save")
 	}
-	if strings.Contains(edited, "\r\n") || !strings.Contains(edited, "\n") {
-		t.Fatal("real edit canonical line ending expectation changed")
+	if !strings.Contains(edited, "\r\n") || !strings.HasSuffix(edited, "}") ||
+		strings.ContainsAny(strings.ReplaceAll(edited, "\r\n", ""), "\r\n") {
+		t.Fatal("tag edits must preserve the source CRLF convention and absence of a final newline")
 	}
 	if !a.Save(tab, false) || tab.Doc.Dirty() || !tab.Doc.BOM || tab.Doc.Encoding != document.UTF8 || !bytes.Equal(mustReadFile(t, path), append([]byte{0xef, 0xbb, 0xbf}, []byte(edited)...)) {
-		t.Fatal("edited exact canonical+BOM save mismatch", a.Message)
+		t.Fatal("edited exact CRLF+BOM save mismatch", a.Message)
 	}
 	reopened := newTestApp(t, filepath.Join(t.TempDir(), "config"))
 	reopened.Open(path)

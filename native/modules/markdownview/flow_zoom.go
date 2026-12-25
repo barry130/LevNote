@@ -110,36 +110,37 @@ func (z *flowZoom) input(event ui.InputEvent) bool {
 }
 
 func (z *flowZoom) draw(c *ui.Context, diagram *markdown.FlowDiagram) {
+	title := diagram.Title()
 	w, h := c.Size()
 	w, h = max(1, w-24), max(1, h-24)
 	z.graphW, z.graphH = diagram.Width/diagram.Scale, diagram.Height/diagram.Scale
 	panel := ui.Modal(c.Key("flow-zoom"), &z.open, func() {
 		ui.Row(c).FillWidth().Height(28).Gap(3).AlignItems(ui.Center).Children(func() {
 			if w >= 320 {
-				ui.Text(c, "流程图").FontSize(13).FontWeight(600).Padding(0, 6, 0, 2)
+				ui.Text(c, title).FontSize(13).FontWeight(600).Padding(0, 6, 0, 2)
 			}
 			ui.Text(c, fmt.Sprintf("%.0f%%", z.scale*100)).FontSize(11).MinWidth(0).Grow(1).SingleLine().TextColor(c.Theme().TextMuted)
 			if w >= 440 {
 				ui.Text(c, "滚轮缩放 · 拖动平移").FontSize(11).Padding(0, 8).TextColor(c.Theme().TextMuted)
 			}
-			if mdGhostIconButton(c, "zoom-out", "缩小流程图", flowLessIcon, "缩小", false).KeepFocus().Clicked() {
+			if mdGhostIconButton(c, "zoom-out", "缩小"+title, flowLessIcon, "缩小", false).KeepFocus().Clicked() {
 				z.zoomAt(z.width/2, z.height/2, 0.8)
 				c.Invalidate()
 			}
-			if mdGhostIconButton(c, "zoom-in", "放大流程图", flowMoreIcon, "放大", false).KeepFocus().Clicked() {
+			if mdGhostIconButton(c, "zoom-in", "放大"+title, flowMoreIcon, "放大", false).KeepFocus().Clicked() {
 				z.zoomAt(z.width/2, z.height/2, 1.25)
 				c.Invalidate()
 			}
-			if mdGhostIconButton(c, "zoom-fit", "适配流程图", flowFitIcon, "适配窗口", false).KeepFocus().Clicked() {
+			if mdGhostIconButton(c, "zoom-fit", "适配"+title, flowFitIcon, "适配窗口", false).KeepFocus().Clicked() {
 				z.fit = true
 				c.Invalidate()
 			}
-			if mdGhostIconButton(c, "zoom-close", "关闭流程图", flowExitIcon, "关闭 (Esc)", false).Clicked() {
+			if mdGhostIconButton(c, "zoom-close", "关闭"+title, flowExitIcon, "关闭 (Esc)", false).Clicked() {
 				z.open = false
 			}
 		})
 		canvas := ui.Box(c).FillWidth().Grow(1).MinHeight(0).Clip().Radius(6).Background(c.Theme().Surface).
-			Label("流程图大图").Description("滚轮缩放，拖动平移，按 Esc 关闭").Focusable().AutoFocus().
+			Label(title + "大图").Description("滚轮缩放，拖动平移，按 Esc 关闭").Focusable().AutoFocus().
 			Cursor(ui.CursorGrab).HandleInput(z.input)
 		if z.dragging {
 			canvas.Cursor(ui.CursorGrabbing)
@@ -159,7 +160,7 @@ func (z *flowZoom) draw(c *ui.Context, diagram *markdown.FlowDiagram) {
 			})
 		})
 	})
-	panel.Label("查看流程图大图").Padding(8).Gap(5).MaxWidth(w).MaxHeight(h).Size(w, h)
+	panel.Label("查看"+title+"大图").Padding(8).Gap(5).MaxWidth(w).MaxHeight(h).Size(w, h)
 	if !z.open {
 		c.Invalidate()
 	}

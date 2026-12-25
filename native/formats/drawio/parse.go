@@ -496,6 +496,7 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 					return model, modelEnd, rootClose, err
 				}
 				rootClose = closeOffset
+				model.HasBaseLayer = cells.baseLayer && start.Name.Space == "" && typed.Name.Space == ""
 				model.Nodes = append(model.Nodes, cells.nodes...)
 				model.Edges = append(model.Edges, cells.edges...)
 				continue
@@ -517,8 +518,9 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 }
 
 type parsedCells struct {
-	nodes []Node
-	edges []Edge
+	nodes     []Node
+	edges     []Edge
+	baseLayer bool
 }
 
 type parsedCellState struct {
@@ -533,6 +535,7 @@ func (p *xmlParser) parseRootCells(start xml.StartElement, startTag, endTag, dep
 	rootClose := -1
 	lastCellID := ""
 	cellIndex := 0
+	baseRoot := false
 	firstContainerIssue := -1
 	selfClosing, err := p.selfClosing(startTag, endTag)
 	if err != nil {
@@ -594,6 +597,13 @@ func (p *xmlParser) parseRootCells(start xml.StartElement, startTag, endTag, dep
 			}
 			if secondContainer && state.empty && !state.processingInstructions && state.nonVertexIssueIndex >= 0 {
 				p.removeCanonicalContainerWarnings(firstContainerIssue, state.nonVertexIssueIndex)
+			}
+			if state.empty && !state.processingInstructions {
+				if id == "0" && isCanonicalContainerStart(typed, true) {
+					baseRoot = true
+				} else if id == "1" && baseRoot && isCanonicalContainerStart(typed, false) {
+					cells.baseLayer = true
+				}
 			}
 			firstContainerIssue = -1
 			if cellIndex == 0 && isCanonicalContainerStart(typed, true) &&

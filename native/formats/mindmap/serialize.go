@@ -10,16 +10,10 @@ func (d *Document) Serialize(options SerializeOptions) ([]byte, error) {
 	if d == nil {
 		return nil, ErrInvalidDocument
 	}
-	if options.Indent == 0 {
-		options.Indent = 2
-	}
 	if options.Indent < 0 || options.Indent > 16 {
 		return nil, fmt.Errorf("%w: indent must be between 0 and 16", ErrInvalidDocument)
 	}
-	if options.LineEnding == "" {
-		options.LineEnding = "\n"
-	}
-	if options.LineEnding != "\n" && options.LineEnding != "\r\n" {
+	if options.LineEnding != "" && options.LineEnding != "\n" && options.LineEnding != "\r\n" {
 		return nil, fmt.Errorf("%w: line ending must be LF or CRLF", ErrInvalidDocument)
 	}
 	canonical, err := d.canonicalBytes(options)
@@ -35,12 +29,31 @@ func (d *Document) Serialize(options SerializeOptions) ([]byte, error) {
 	return canonical, nil
 }
 
+func (d *Document) lineBreaks(options SerializeOptions) (ending string, finalBreak bool) {
+	if options.LineEnding != "" {
+		return options.LineEnding, true
+	}
+	// JSON strings escape line breaks, so a literal break indicates the
+	// source's formatting. Compact and new documents use canonical defaults.
+	i := bytes.IndexAny(d.original, "\r\n")
+	if options.ForceCanonical || i < 0 {
+		return "\n", true
+	}
+	ending = "\n"
+	if d.original[i] == '\r' {
+		ending = "\r"
+		if i+1 < len(d.original) && d.original[i+1] == '\n' {
+			ending = "\r\n"
+		}
+	}
+	trimmed := bytes.TrimRight(d.original, " \t")
+	last := trimmed[len(trimmed)-1]
+	return ending, last == '\n' || last == '\r'
+}
+
 func (d *Document) canonicalBytes(options SerializeOptions) ([]byte, error) {
 	if options.Indent == 0 {
 		options.Indent = 2
-	}
-	if options.LineEnding == "" {
-		options.LineEnding = "\n"
 	}
 	if err := d.validate(); err != nil {
 		return nil, err
@@ -63,8 +76,11 @@ func (d *Document) canonicalBytes(options SerializeOptions) ([]byte, error) {
 	top = append(top, encodeMember{key: "root", value: node})
 
 	var buffer bytes.Buffer
-	writeJSONObject(&buffer, top, options.Indent, 0, options.LineEnding)
-	buffer.WriteString(options.LineEnding)
+	ending, finalBreak := d.lineBreaks(options)
+	writeJSONObject(&buffer, top, options.Indent, 0, ending)
+	if finalBreak {
+		buffer.WriteString(ending)
+	}
 	return buffer.Bytes(), nil
 }
 

@@ -31,6 +31,137 @@ func linkForeground(theme *ui.Theme) ui.Color {
 	return ui.Hex("#24675d")
 }
 
+func tagForeground(theme *ui.Theme) ui.Color {
+	if theme.Dark {
+		return ui.Hex("#9ec5ff")
+	}
+	return ui.Hex("#1d4f91")
+}
+
+func tagBackground(theme *ui.Theme) ui.Color {
+	if theme.Dark {
+		return ui.Hex("#203a61")
+	}
+	return ui.Hex("#e8f1ff")
+}
+
+type quoteInlineKey struct {
+	start, end int
+	kind       markdown.InlineKind
+}
+
+func cleanQuoteText(value string) string {
+	var out strings.Builder
+	lineNumber := 0
+	for lineStart := 0; lineStart < len(value); {
+		lineEnd := lineStart
+		for lineEnd < len(value) && value[lineEnd] != '\r' && value[lineEnd] != '\n' {
+			lineEnd++
+		}
+		// InlineSpan.Text starts at the content position, after the quote
+		// prefix on its first source line. A leading `>` there is therefore
+		// document content. Prefixes on later lines are included in the
+		// multiline span text and can be projected away safely.
+		removeEnd := lineStart
+		if lineNumber > 0 && removeEnd < lineEnd && value[removeEnd] == '>' {
+			removeEnd++
+			if removeEnd < lineEnd && value[removeEnd] == ' ' {
+				removeEnd++
+			}
+		}
+		out.WriteString(value[removeEnd:lineEnd])
+		if lineEnd < len(value) {
+			out.WriteByte('\n')
+			lineEnd++
+			if value[lineEnd-1] == '\r' && lineEnd < len(value) && value[lineEnd] == '\n' {
+				lineEnd++
+			}
+		}
+		lineStart = lineEnd
+		lineNumber++
+	}
+	if value == "" {
+		return ""
+	}
+	return out.String()
+}
+
+// projectQuote is a display-only projection. The parser and draft editor keep
+// the original block, while the reader removes only quote prefixes and the
+// block's terminal line ending. The boundary table maps every displayed span
+// back to its original byte coordinates.
+func projectQuote(value string, base int, inline []markdown.InlineSpan) (string, []markdown.InlineSpan, map[quoteInlineKey]markdown.InlineSpan) {
+	boundaries := make([]int, len(value)+1)
+	var visible strings.Builder
+	for lineStart := 0; lineStart < len(value); {
+		eolStart := lineStart
+		for eolStart < len(value) && value[eolStart] != '\r' && value[eolStart] != '\n' {
+			eolStart++
+		}
+		eolEnd := eolStart
+		if eolStart < len(value) {
+			eolEnd++
+			if value[eolStart] == '\r' && eolEnd < len(value) && value[eolEnd] == '\n' {
+				eolEnd++
+			}
+		}
+		removeEnd := lineStart
+		if removeEnd < eolStart && value[removeEnd] == '>' {
+			removeEnd++
+			if removeEnd < eolStart && value[removeEnd] == ' ' {
+				removeEnd++
+			}
+		}
+		for pos := lineStart; pos < eolStart; pos++ {
+			boundaries[pos] = visible.Len()
+			if pos < removeEnd {
+				boundaries[pos+1] = visible.Len()
+				continue
+			}
+			visible.WriteByte(value[pos])
+			boundaries[pos+1] = visible.Len()
+		}
+		for pos := eolStart; pos < eolEnd; pos++ {
+			boundaries[pos] = visible.Len()
+			boundaries[pos+1] = visible.Len()
+		}
+		if eolEnd < len(value) {
+			visible.WriteByte('\n')
+			boundaries[eolEnd] = visible.Len()
+		}
+		if eolEnd == len(value) {
+			break
+		}
+		lineStart = eolEnd
+	}
+	if len(value) == 0 {
+		boundaries[0] = 0
+	}
+
+	projected := make([]markdown.InlineSpan, 0, len(inline))
+	original := make(map[quoteInlineKey]markdown.InlineSpan, len(inline))
+	for _, span := range inline {
+		left := max(base, span.Range.Start)
+		right := min(base+len(value), span.Range.End)
+		if left >= right {
+			continue
+		}
+		span.Range = markdown.SourceRange{Start: base + boundaries[left-base], End: base + boundaries[right-base]}
+		if span.Range.Start >= span.Range.End {
+			continue
+		}
+		span.Text = cleanQuoteText(span.Text)
+		projected = append(projected, span)
+		original[quoteInlineKey{span.Range.Start, span.Range.End, span.Kind}] = markdown.InlineSpan{
+			Kind:  span.Kind,
+			Range: markdown.SourceRange{Start: left, End: right},
+			Text:  span.Text,
+			Href:  span.Href,
+		}
+	}
+	return visible.String(), projected, original
+}
+
 // A retained gesture owns only numeric source identity and a bounded cloned
 // full destination. In particular no closure keeps a tiny slice of doc.Raw.
 type linkTarget struct {
@@ -42,10 +173,16 @@ type linkTarget struct {
 	inlineKind        markdown.InlineKind
 	item              bool
 	href              string
+	pressX, pressY    float32
 }
 
-func containsLink(inline []markdown.InlineSpan) bool {
-	return linkCount(inline) > 0
+func containsHostLink(inline []markdown.InlineSpan) bool {
+	for _, span := range inline {
+		if span.Kind == markdown.InlineImage || span.Kind == markdown.InlineLink {
+			return true
+		}
+	}
+	return false
 }
 
 func linkCount(inline []markdown.InlineSpan) int {
@@ -59,7 +196,11 @@ func linkCount(inline []markdown.InlineSpan) int {
 }
 
 func isInlineReference(kind markdown.InlineKind) bool {
-	return kind == markdown.InlineLink || kind == markdown.InlineImage
+	return kind == markdown.InlineLink || kind == markdown.InlineImage || isNote(kind) || isFootnote(kind)
+}
+
+func isFootnote(kind markdown.InlineKind) bool {
+	return kind == markdown.InlineFootnote || kind == markdown.InlineFootnoteDefinition
 }
 
 func linkFallbackReason(inline []markdown.InlineSpan) string {
@@ -103,6 +244,26 @@ func imageReferenceName(label string) string {
 // through each visible row, never rescanning the document prefix per link.
 func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value string, base int, inline []markdown.InlineSpan) ui.Element {
 	mono := v.monoFont()
+	block := p.doc.Blocks[row.block]
+	owner := block.Range
+	if row.item >= 0 {
+		owner = block.Items[row.item].Range
+	}
+	if notes := v.notes.rows[owner]; len(notes) > 0 {
+		merged := readingInline(p.doc.Raw(), inline, notes)
+		if reason := linkFallbackReason(merged); reason != "" && linkFallbackReason(inline) == "" {
+			display := value
+			if block.Kind == markdown.BlockQuote {
+				display, _, _ = projectQuote(value, base, nil)
+			}
+			return ui.RichText(c, ui.Span{Text: display}, ui.Span{Text: "\n" + reason, Color: c.Theme().TextMuted})
+		}
+		inline = merged
+	}
+	var sourceByDisplay map[quoteInlineKey]markdown.InlineSpan
+	if block.Kind == markdown.BlockQuote {
+		value, inline, sourceByDisplay = projectQuote(value, base, inline)
+	}
 	count := linkCount(inline)
 	if count == 0 {
 		return ui.RichText(c, spans(value, base, inline, c.Theme(), mono)...)
@@ -116,11 +277,7 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 	}
 	return ui.RichText(c).Children(func() {
 		cursor := 0
-		block := p.doc.Blocks[row.block]
-		byteCursor := block.Range.Start
-		if row.item >= 0 {
-			byteCursor = block.Items[row.item].Range.Start
-		}
+		byteCursor := owner.Start
 		unitCursor := row.span.Start()
 		for _, in := range inline {
 			left, right := in.Range.Start-base, in.Range.End-base
@@ -131,29 +288,13 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 				ui.Text(c, value[cursor:left])
 			}
 			if isInlineReference(in.Kind) {
-				unitCursor += text.UTF16Len(p.doc.Raw()[byteCursor:in.Range.Start])
-				start := unitCursor
-				unitCursor += text.UTF16Len(p.doc.Raw()[in.Range.Start:in.Range.End])
-				byteCursor = in.Range.End
-				target := linkTarget{buffer: p.buffer, version: p.version, rowID: row.id, enclosing: row.span,
-					syntax: text.Range{Anchor: start, Head: unitCursor}, kind: row.kind, inlineKind: in.Kind,
-					item: row.item >= 0, released: v.linkReleased}
-				reason := ""
-				if len(in.Href) > maxLinkTargetBytes {
-					reason = linkTooLong
-				} else if v.host.OpenReference == nil {
-					reason = linkNoHost
-					if in.Kind == markdown.InlineImage {
-						reason = imageReferenceNoHost
+				sourceSpan := in
+				if sourceByDisplay != nil {
+					if original, ok := sourceByDisplay[quoteInlineKey{in.Range.Start, in.Range.End, in.Kind}]; ok {
+						sourceSpan = original
 					}
-				} else {
-					target.href = strings.Clone(in.Href)
 				}
-				label := in.Text
-				if in.Kind == markdown.InlineImage {
-					label = value[left:right] // explicit reference, never inline pixels or alt-only text
-				}
-				v.inlineLink(c.Key(in.Range.Start-base), label, in.Text, target, reason)
+				v.referenceSpan(c.Key(in.Range.Start-base), p, row, sourceSpan, &byteCursor, &unitCursor)
 			} else {
 				// Reuse the existing non-link styles without introducing a
 				// second interpretation of nested/unsupported Markdown syntax.
@@ -169,9 +310,19 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 
 func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, unavailable string) {
 	image := target.inlineKind == markdown.InlineImage
+	note := isNote(target.inlineKind)
+	direct := note || isFootnote(target.inlineKind)
 	name := linkName(alt)
 	if image {
 		name = imageReferenceName(alt)
+	} else if target.inlineKind == markdown.InlineFootnote {
+		name = "查看脚注 " + label
+	} else if target.inlineKind == markdown.InlineFootnoteDefinition {
+		name = "返回脚注引用 " + strings.TrimSuffix(label, " ↩")
+	} else if target.inlineKind == markdown.InlineTag {
+		name = "搜索标签：" + boundedLinkText(label, 128)
+	} else if note {
+		name = "打开笔记：" + boundedLinkText(label, 128)
 	}
 	if label == "" {
 		label = "（空链接）"
@@ -181,6 +332,14 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 		tip = "Ctrl/Cmd+点击或 Tab 后 Enter 打开：" + boundedLinkText(target.href, 512)
 		if image {
 			tip = "图片引用（不内嵌显示）；Ctrl/Cmd+点击或 Tab 后 Enter 打开：" + boundedLinkText(target.href, 512)
+		} else if isFootnote(target.inlineKind) {
+			tip = alt
+		} else if note {
+			if target.inlineKind == markdown.InlineTag {
+				tip = "搜索标签 · 单击或 Tab 后 Enter · " + boundedLinkText(target.href, 512)
+			} else {
+				tip = "单击或 Tab 后 Enter · " + boundedLinkText(target.href, 512)
+			}
 		}
 	}
 	if v.linkActivation.buffer == target.buffer && v.linkActivation.rowID == target.rowID &&
@@ -190,37 +349,50 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 			v.linkActivation = linkTarget{}
 		}
 	}
-	link := ui.Text(c, label).TextColor(linkForeground(c.Theme())).Underline().Role(ui.RoleLink).
+	linkColor := linkForeground(c.Theme())
+	link := ui.Text(c, label).TextColor(linkColor).Underline().Role(ui.RoleLink).
 		Label(name).Tooltip(tip).Disabled(unavailable != "")
+	if target.inlineKind == markdown.InlineTag {
+		link = link.TextColor(tagForeground(c.Theme())).Background(tagBackground(c.Theme())).Radius(4).PaddingX(3)
+	} else if isFootnote(target.inlineKind) {
+		link = link.TextColor(tagForeground(c.Theme())).FontSize(12.5).FontWeight(600).PaddingX(2)
+	}
 	if unavailable == "" {
 		link.Focusable()
 	}
-	link.HitTest(func(x, y float32, bounds ui.Rect) bool { return unavailable == "" && v.linkModifiers&ui.Cmd != 0 })
+	accepts := func(mods ui.Modifiers) bool { return direct && mods == 0 || mods&ui.Cmd != 0 }
+	link.HitTest(func(x, y float32, bounds ui.Rect) bool { return unavailable == "" && accepts(v.linkModifiers) })
 	link.HandleInput(func(event ui.InputEvent) bool {
-		if image && event.Kind == ui.InputKeyDown && event.Key == ui.KeyEnter && event.Mods == 0 && event.Repeat {
-			return true // a held Enter never opens the same image repeatedly
+		if (image || direct) && event.Kind == ui.InputKeyDown && event.Key == ui.KeyEnter && event.Mods == 0 && event.Repeat {
+			return true
 		}
-		if image && event.Kind == ui.InputPointerDown && event.Button == 0 && event.Mods&ui.Cmd != 0 &&
+		if (image || direct) && event.Kind == ui.InputPointerDown && event.Button == 0 && accepts(event.Mods) &&
 			(event.Clicks > 1 || v.linkPointerContinuation) {
 			v.linkActivation = linkTarget{}
 			return true
 		}
-		if event.Kind == ui.InputPointerDown && event.Button == 0 && event.Mods&ui.Cmd != 0 ||
+		if event.Kind == ui.InputPointerDown && event.Button == 0 && accepts(event.Mods) ||
 			event.Kind == ui.InputKeyDown && event.Key == ui.KeyEnter && event.Mods == 0 {
 			v.linkActivation = target
+			v.linkActivation.pressX, v.linkActivation.pressY = event.X, event.Y
 			v.linkPointerUp = false
+		}
+		if direct && (event.Kind == ui.InputPointerMove || event.Kind == ui.InputPointerUp) && v.linkActivation.buffer != nil {
+			dx, dy := event.X-v.linkActivation.pressX, event.Y-v.linkActivation.pressY
+			if dx*dx+dy*dy > 25 {
+				v.linkActivation = linkTarget{}
+			}
 		}
 		if event.Kind == ui.InputScroll || event.Kind == ui.InputZoom {
 			v.linkActivation = linkTarget{}
 		}
 		if event.Kind == ui.InputPointerUp {
 			v.linkPointerUp = true
-			if event.Canceled || event.Mods&ui.Cmd == 0 {
+			if event.Canceled || !accepts(event.Mods) {
 				v.linkActivation = linkTarget{}
 			}
 		}
-		// Plain pointer misses the inline child; Cmd pointer is handled here
-		// so a rapid second click cannot begin the enclosing block's draft.
+		// Ordinary links still leave an unmodified pointer to the parent.
 		return false
 	})
 	if link.Clicked() {
@@ -237,6 +409,9 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 			var report draftActionReport
 			err := v.activateLinkAction(captured, &report)
 			report.finish(v, err)
+			if err == nil && isFootnote(captured.inlineKind) {
+				c.Invalidate()
+			}
 		}
 	}
 	if unavailable != "" {
@@ -290,16 +465,35 @@ func (v *View) activateLinkAction(target linkTarget, report *draftActionReport) 
 	if !outerOK || !syntaxOK {
 		return errLinkStale
 	}
-	doc := v.doc
+	doc, validate := v.doc, findLink
 	if v.docBuffer != buffer || v.version != buffer.Version() {
 		// Validation is independent of the immutable current List snapshot.
 		doc = markdown.Parse(buffer.String())
+	} else if v.notes.buffer == buffer && v.notes.version == v.version {
+		validate = v.notes.findLink
 	}
 	if doc.Partial {
 		return markdown.ErrPartialDocument
 	}
-	if !findLink(doc, enclosing, syntax, target) {
+	if !validate(doc, enclosing, syntax, target) {
 		return errLinkStale
+	}
+	if isFootnote(target.inlineKind) {
+		to, ok := doc.FootnoteTarget(target.inlineKind, target.href)
+		if !ok {
+			return errLinkStale
+		}
+		return v.RevealNote(text.UTF16Len(doc.Raw()[:to.Start]))
+	}
+	if isNote(target.inlineKind) {
+		if v.host.OpenNote == nil {
+			return errors.New("当前宿主未提供笔记导航")
+		}
+		tag := ""
+		if target.inlineKind == markdown.InlineTag {
+			tag = target.href
+		}
+		return v.host.OpenNote(v, syntax, tag)
 	}
 	if v.host.OpenReference == nil {
 		return errors.New(linkNoHost)
@@ -309,6 +503,14 @@ func (v *View) activateLinkAction(target linkTarget, report *draftActionReport) 
 }
 
 func findLink(doc markdown.Document, enclosing, syntax text.Range, target linkTarget) bool {
+	var notes readingNotes
+	if isNote(target.inlineKind) {
+		notes = collectReadingNotes(doc)
+	}
+	return notes.findLink(doc, enclosing, syntax, target)
+}
+
+func (notes readingNotes) findLink(doc markdown.Document, enclosing, syntax text.Range, target linkTarget) bool {
 	byteCursor, unitCursor := 0, 0
 	check := func(r markdown.SourceRange, inline []markdown.InlineSpan, kind markdown.BlockKind, item bool) bool {
 		unitCursor += text.UTF16Len(doc.Raw()[byteCursor:r.Start])
@@ -317,6 +519,9 @@ func findLink(doc markdown.Document, enclosing, syntax text.Range, target linkTa
 		byteCursor = r.End
 		if start != enclosing.Start() || unitCursor != enclosing.End() || kind != target.kind || item != target.item {
 			return false
+		}
+		if isNote(target.inlineKind) {
+			inline = notes.rows[r]
 		}
 		at, units := r.Start, start
 		for _, in := range inline {
@@ -337,6 +542,12 @@ func findLink(doc markdown.Document, enclosing, syntax text.Range, target linkTa
 		if block.Kind == markdown.BlockList {
 			for _, item := range block.Items {
 				if check(item.Range, item.Inline, block.Kind, true) {
+					return true
+				}
+			}
+		} else if block.Kind == markdown.BlockTable && target.kind == markdown.BlockTable {
+			for _, row := range block.Table.Rows {
+				if check(row.Range, nil, block.Kind, false) {
 					return true
 				}
 			}

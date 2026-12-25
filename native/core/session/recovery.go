@@ -9,9 +9,11 @@ import (
 	"fmt"
 	"hash"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	"levnote.local/native/core/document"
@@ -27,6 +29,67 @@ type draftRef struct {
 type draftSource struct {
 	snapshot text.Snapshot
 	size     int
+}
+
+// DeferredDrafts belongs to one startup restore. A second Load (for example
+// for diagnostics) cannot change which drafts the running app has seen.
+type DeferredDrafts struct {
+	manifest string
+	once     sync.Once
+	drafts   map[draftIdentity]int
+}
+
+type draftIdentity struct {
+	ref                       draftRef
+	path, originalPath, title string
+	inline                    [sha256.Size]byte
+}
+
+func identityOf(tab Tab) draftIdentity {
+	id := draftIdentity{path: tab.Path, originalPath: tab.OriginalPath, title: tab.Title}
+	if tab.ref != nil {
+		id.ref = *tab.ref
+	} else if tab.Draft != nil {
+		// Do not pin legacy inline bodies for the lifetime of the window.
+		id.inline = sha256.Sum256([]byte(*tab.Draft))
+	}
+	return id
+}
+
+// Carry forward only records still in the verified manifest. If the entire
+// manifest was locked, take the inventory once, before our first publication.
+// Rebuilding it on every save would resurrect drafts the user later discarded.
+func (d *DeferredDrafts) retain(path string, previous Snapshot, next *Snapshot) {
+	if d == nil || d.manifest != path {
+		return
+	}
+	d.once.Do(func() {
+		if d.drafts != nil {
+			return
+		}
+		d.drafts = make(map[draftIdentity]int)
+		for _, tab := range previous.Tabs {
+			if tab.ref != nil || tab.Draft != nil {
+				d.drafts[identityOf(tab)]++
+			}
+		}
+	})
+	remaining := maps.Clone(d.drafts)
+	for _, tab := range next.Tabs {
+		if tab.ref != nil || tab.Draft != nil {
+			remaining[identityOf(tab)]--
+		}
+	}
+	for _, tab := range previous.Tabs {
+		if tab.ref == nil && tab.Draft == nil {
+			continue
+		}
+		id := identityOf(tab)
+		if remaining[id] > 0 {
+			next.Tabs = append(next.Tabs, tab)
+			remaining[id]--
+		}
+	}
 }
 
 type recoveryTabWire struct {
@@ -396,19 +459,19 @@ func draftRefs(snapshot Snapshot) map[string]draftRef {
 	return keep
 }
 
-func previousDraftRefs(manifest string) (map[string]draftRef, error) {
+func previousRecovery(manifest string) (Snapshot, error) {
 	data, err := readManifest(manifest)
 	if errors.Is(err, os.ErrNotExist) {
-		return nil, nil
+		return Snapshot{}, nil
 	}
 	if err != nil {
-		return nil, err
+		return Snapshot{}, err
 	}
 	snapshot, issues := decodeManifest(manifest, data, false)
 	if len(issues) > 0 {
-		return nil, fmt.Errorf("cannot verify recovery draft references: %s", issues[0].Detail)
+		return Snapshot{}, fmt.Errorf("cannot verify recovery draft references: %s", issues[0].Detail)
 	}
-	return draftRefs(snapshot), nil
+	return snapshot, nil
 }
 
 func externalizeDrafts(path string, snapshot *Snapshot) ([]draftRef, error) {

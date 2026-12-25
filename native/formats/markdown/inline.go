@@ -26,6 +26,7 @@ const maxInlineImageDestinationBytes = 4096
 const inlineImageReferenceMessage = "image syntax is preserved as an explicit picture reference; inline images are not rendered"
 
 type inlineLimit struct {
+	footnotes bool
 	scanSpent int
 	spans     int
 	exhausted bool
@@ -112,7 +113,9 @@ func (p *inlineParser) parse() []Warning {
 		case '[':
 			if i+1 < len(p.source) && p.source[i+1] == '^' {
 				if closing := p.indexByte(i, ']'); closing > i {
-					p.warn("footnote", i, closing+1)
+					if !p.limit.footnotes || !p.addFootnote(i, closing+1) {
+						p.warn("footnote", i, closing+1)
+					}
 					i = closing + 1
 					continue
 				}

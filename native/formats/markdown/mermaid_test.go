@@ -172,8 +172,8 @@ func TestMermaidUnsupportedAndBounded(t *testing.T) {
 		many += fmt.Sprintf(";N%d", i)
 	}
 	for _, body := range []string{
-		"graph TD", "flowchart TD;%% only", "sequenceDiagram\nA->>B: 交互", "graph RL;A-->B",
-		"graph TD;A---oB", "graph TD;A---xB", "graph TD;A-->B-->A", "graph TB;A-->A",
+		"graph TD", "flowchart TD;%% only", "sequenceDiagram\nA->>B: 交互\nalt 失败\nend", "graph RL;A-->B",
+		"graph TD;A---oB", "graph TD;A---xB", "graph TD;A-->B-->A;style B fill:red", "graph TB;A-->A;click A callback",
 		"graph TD;A -- --> B", "graph TD;A -- 是 --- B", "graph TD;A -- 是 -->|重复| B",
 		"graph TD;A -- <script> --> B", "graph TD;A -- 是;C --> B", "graph TD;A -- 是\nC --> B",
 		"graph TD;开始 --> 结束。", "graph TD;开始 --> 😺", "graph TD;开始 -- " + strings.Repeat("字", 29) + " --> 结束",

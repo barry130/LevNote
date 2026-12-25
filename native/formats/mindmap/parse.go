@@ -137,6 +137,11 @@ func Parse(data []byte, options ParseOptions) (*Document, []Issue, error) {
 			continue
 		}
 		extra.Members = append(extra.Members, member)
+		if member.Key == themeKey {
+			if _, ok := decodeTheme(member.Raw); ok {
+				continue
+			}
+		}
 		unknownCount++
 	}
 	if unknownCount > 0 {
@@ -155,7 +160,7 @@ func Parse(data []byte, options ParseOptions) (*Document, []Issue, error) {
 		Issues:   append([]Issue(nil), issues...),
 		original: cloneRaw(data),
 	}
-	canonical, err := document.canonicalBytes(SerializeOptions{ForceCanonical: true})
+	canonical, err := document.canonicalBytes(SerializeOptions{})
 	if err != nil {
 		return nil, issues, fmt.Errorf("mindmap canonicalization failed after a successful parse: %w", err)
 	}
@@ -228,6 +233,11 @@ func parseNode(
 			continue
 		}
 		node.Extra.Members = append(node.Extra.Members, member)
+		if member.Key == offsetKey {
+			if _, ok := decodeOffset(member.Raw); ok {
+				continue
+			}
+		}
 		unknownCount++
 	}
 	if unknownCount > 0 {

@@ -31,37 +31,36 @@ func workbenchAppearanceWithFont(dark bool, fontFamily string) workbenchStyle {
 	if fontFamily == "" {
 		fontFamily = defaultUIFontStack
 	}
-	// Codex / Craft 分层材质设计令牌：雾面外壳承托悬浮圆角画布，
-	// 顶部 1px 镜面高光与柔和环境阴影区分层级；所有文本与语义色保持 AA(4.5+) 对比度。
+	// The document and the surrounding chrome share text and focus colors.
 	theme := ui.LightTheme()
 	theme.Background = ui.Hex("#ffffff")
 	theme.Surface = ui.Hex("#ffffff")
-	theme.SurfaceHover = ui.Hex("#eaebf0")
-	theme.SurfacePressed = ui.Hex("#dfe1e9")
-	theme.Border = ui.Hex("#e3e5ec")
-	theme.Text = ui.Hex("#111218")
-	theme.TextMuted = ui.Hex("#4f5364")
+	theme.SurfaceHover = ui.Hex("#eaecf0")
+	theme.SurfacePressed = ui.Hex("#e0e3e9")
+	theme.Border = ui.Hex("#dfe2e8")
+	theme.Text = ui.Hex("#191b20")
+	theme.TextMuted = ui.Hex("#505866")
 	theme.Danger = ui.Hex("#b91c1c")
 	theme.Warning = ui.Hex("#854d0e")
 	theme.Success = ui.Hex("#156534")
-	theme.Selection = ui.Hex("#e5e7f0")
-	theme.Focus = ui.Hex("#181920")
+	theme.Selection = ui.Hex("#e1e8fc")
+	theme.Focus = ui.Hex("#304faf")
 	theme.Scrollbar = ui.RGBA(79, 83, 100, 0.30)
-	theme.Accent = ui.Hex("#181920")
-	theme.AccentHover = ui.Hex("#262834")
-	theme.AccentPressed = ui.Hex("#0e0f14")
+	theme.Accent = ui.Hex("#385bd0")
+	theme.AccentHover = ui.Hex("#304fb9")
+	theme.AccentPressed = ui.Hex("#27439d")
 	theme.AccentText = ui.Hex("#ffffff")
-	theme.InactiveAccent = ui.Hex("#4f5364")
+	theme.InactiveAccent = theme.TextMuted
 
-	shell := ui.Hex("#f2f3f7")
-	canvas := ui.Hex("#ffffff")
+	shell := ui.Hex("#f3f4f6")
+	canvas := theme.Background
 	elevated := ui.Hex("#ffffff")
-	well := ui.Hex("#e8eaf0")
-	card := ui.Hex("#f8f9fc")
+	well := theme.SurfaceHover
+	card := ui.Hex("#f8f9fb")
 	softBorder := ui.RGBA(17, 18, 24, 0.07)
 	sheetBorder := ui.RGBA(17, 18, 24, 0.08)
 	specular := ui.RGBA(255, 255, 255, 0.88)
-	sheetShadow := ui.RGBA(15, 23, 42, 0.08)
+	sheetShadow := ui.RGBA(15, 23, 42, 0.045)
 	cardShadow := ui.RGBA(15, 23, 42, 0.06)
 	controlShadow := ui.RGBA(15, 23, 42, 0.08)
 	wellShadow := ui.RGBA(15, 23, 42, 0.06)
@@ -72,8 +71,8 @@ func workbenchAppearanceWithFont(dark bool, fontFamily string) workbenchStyle {
 	tooltipBorder := ui.RGBA(255, 255, 255, 0.12)
 	tooltipKeyBg := ui.RGBA(255, 255, 255, 0.12)
 
-	accentMd := ui.Hex("#3b5bdb")
-	accentMdBg := ui.RGBA(59, 91, 219, 0.10)
+	accentMd := theme.Accent
+	accentMdBg := theme.Accent.Alpha(0.09)
 	accentText := ui.Hex("#475569")
 	accentTextBg := ui.RGBA(71, 85, 105, 0.10)
 	accentMindmap := ui.Hex("#0f766e")
@@ -85,30 +84,30 @@ func workbenchAppearanceWithFont(dark bool, fontFamily string) workbenchStyle {
 
 	if dark {
 		theme.Dark = true
-		theme.Background = ui.Hex("#13141a")
-		theme.Surface = ui.Hex("#1b1d26")
-		theme.SurfaceHover = ui.Hex("#232632")
-		theme.SurfacePressed = ui.Hex("#2b2f3e")
-		theme.Border = ui.Hex("#282b37")
-		theme.Text = ui.Hex("#f2f3f7")
-		theme.TextMuted = ui.Hex("#9fa4b8")
+		theme.Background = ui.Hex("#141519")
+		theme.Surface = ui.Hex("#1e2026")
+		theme.SurfaceHover = ui.Hex("#262930")
+		theme.SurfacePressed = ui.Hex("#30343d")
+		theme.Border = ui.Hex("#30333c")
+		theme.Text = ui.Hex("#f3f4f6")
+		theme.TextMuted = ui.Hex("#abb2c0")
 		theme.Danger = ui.Hex("#ff8e88")
 		theme.Warning = ui.Hex("#f2c15a")
 		theme.Success = ui.Hex("#52d196")
-		theme.Selection = ui.Hex("#252938")
-		theme.Focus = ui.Hex("#f2f3f7")
+		theme.Selection = ui.Hex("#253250")
+		theme.Focus = ui.Hex("#aec3ff")
 		theme.Scrollbar = ui.RGBA(159, 164, 184, 0.34)
-		theme.Accent = ui.Hex("#f2f3f7")
-		theme.AccentHover = ui.Hex("#ffffff")
-		theme.AccentPressed = ui.Hex("#d8dbe6")
-		theme.AccentText = ui.Hex("#101116")
-		theme.InactiveAccent = ui.Hex("#9fa4b8")
+		theme.Accent = ui.Hex("#9cb6ff")
+		theme.AccentHover = ui.Hex("#b4c7ff")
+		theme.AccentPressed = ui.Hex("#89a4ef")
+		theme.AccentText = theme.Background
+		theme.InactiveAccent = theme.TextMuted
 
-		shell = ui.Hex("#0c0d11")
-		canvas = ui.Hex("#13141a")
-		elevated = ui.Hex("#1e202b")
-		well = ui.Hex("#161820")
-		card = ui.Hex("#181a23")
+		shell = ui.Hex("#0e0f12")
+		canvas = theme.Background
+		elevated = ui.Hex("#22242b")
+		well = ui.Hex("#1a1c21")
+		card = ui.Hex("#191b20")
 		softBorder = ui.RGBA(255, 255, 255, 0.065)
 		sheetBorder = ui.RGBA(255, 255, 255, 0.085)
 		specular = ui.RGBA(255, 255, 255, 0.075)
@@ -123,8 +122,8 @@ func workbenchAppearanceWithFont(dark bool, fontFamily string) workbenchStyle {
 		tooltipBorder = ui.RGBA(255, 255, 255, 0.14)
 		tooltipKeyBg = ui.RGBA(255, 255, 255, 0.10)
 
-		accentMd = ui.Hex("#8da8ff")
-		accentMdBg = ui.RGBA(141, 168, 255, 0.14)
+		accentMd = theme.Accent
+		accentMdBg = theme.Accent.Alpha(0.14)
 		accentText = ui.Hex("#c2c8da")
 		accentTextBg = ui.RGBA(194, 200, 218, 0.12)
 		accentMindmap = ui.Hex("#5eead4")
@@ -144,7 +143,7 @@ func workbenchAppearanceWithFont(dark bool, fontFamily string) workbenchStyle {
 	theme.Spacing = 4
 	theme.Font = fontFamily
 	theme.FontSize = 14
-	theme.TooltipDelay = 600 * time.Millisecond
+	theme.TooltipDelay = 400 * time.Millisecond
 	return workbenchStyle{
 		Theme: theme, Chrome: shell, Sidebar: shell, Activity: shell,
 		TabBar: shell, TabActive: elevated,

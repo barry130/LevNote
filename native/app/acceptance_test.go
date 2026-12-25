@@ -16,7 +16,7 @@ import (
 
 const acceptanceMarkdown = `# 原生写作
 
-轻笺把 Markdown、代码、思维导图和图纸放在同一个本地工作区。
+LevNote 把 Markdown、代码、思维导图和图纸放在同一个本地工作区。
 
 ## 今天的记录
 
@@ -43,7 +43,7 @@ const acceptanceMindmap = `{
   "layout": "logicalStructure",
   "root": {
     "id": "root",
-    "topic": "轻笺",
+    "topic": "LevNote",
     "children": [
       {"id": "write", "topic": "写作", "children": []},
       {"id": "code", "topic": "代码", "children": []},
@@ -207,6 +207,7 @@ func TestAcceptanceScreenshots(t *testing.T) {
 	captureAcceptanceApp(t, filepath.Join(out, "source-dark.png"), sourceDark, 1180, 780)
 
 	markdownPreview := newApp()
+	markdownPreview.Dark = false
 	markdownPreview.Open(markdownPath)
 	markdownPreview.Current().Mode = "preview"
 	captureAcceptanceApp(t, filepath.Join(out, "markdown-preview.png"), markdownPreview, 1180, 780)
@@ -316,6 +317,7 @@ func TestAcceptanceScreenshots(t *testing.T) {
 	captureAcceptanceTester(t, filepath.Join(out, "outline-partial-760x480.png"), partialTester)
 
 	mindmapOutline := newApp()
+	mindmapOutline.Dark = false
 	mindmapOutline.Open(collapsedMindmapPath)
 	mindmapOutline.ShowOutline = true
 	mindmapTester := ui.NewTester(mindmapOutline.View, 1180, 780)
@@ -353,6 +355,7 @@ func TestAcceptanceScreenshots(t *testing.T) {
 	captureAcceptanceTester(t, filepath.Join(out, "outline-drawio-unsupported-760x480.png"), drawioOutlineTester)
 
 	mindmap := newApp()
+	mindmap.Dark = false
 	mindmap.Open(mindmapPath)
 	captureAcceptanceApp(t, filepath.Join(out, "mindmap.png"), mindmap, 1180, 780)
 	mindmapDark := newApp()
@@ -363,6 +366,7 @@ func TestAcceptanceScreenshots(t *testing.T) {
 	mindmapNarrow.Open(mindmapPath)
 	captureAcceptanceApp(t, filepath.Join(out, "mindmap-760x480.png"), mindmapNarrow, 760, 480)
 	drawio := newApp()
+	drawio.Dark = false
 	drawio.Open(drawioPath)
 	captureAcceptanceApp(t, filepath.Join(out, "drawio.png"), drawio, 1180, 780)
 	drawioDark := newApp()

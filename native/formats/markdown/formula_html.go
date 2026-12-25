@@ -1,23 +1,23 @@
 package markdown
 
 // Ordinary HTML exports keep quote markers, links and other syntax literal
-// inside <pre>. Only replace the exact formula ranges, even under emphasis.
-func quoteFormulaSpans(spans []InlineSpan) []InlineSpan {
-	var formulas []InlineSpan
+// inside <pre>. Render local citations and exact formula ranges.
+func quoteExportSpans(spans []InlineSpan) []InlineSpan {
+	var result []InlineSpan
 	for _, span := range spans {
-		if span.Kind == InlineMath {
-			formulas = append(formulas, span)
+		if span.Kind == InlineMath || span.Kind == InlineFootnote {
+			result = append(result, span)
 			continue
 		}
 		for _, nested := range NestedInline(span) {
 			if nested.Kind == InlineMath {
 				base := emphasisTextStart(span)
 				nested.Range = rangeAt(base+nested.Range.Start, base+nested.Range.End)
-				formulas = append(formulas, nested)
+				result = append(result, nested)
 			}
 		}
 	}
-	return formulas
+	return result
 }
 
 func renderInlineFormulaHTML(out *htmlSink, raw string, warnings *[]Warning, rng SourceRange) {

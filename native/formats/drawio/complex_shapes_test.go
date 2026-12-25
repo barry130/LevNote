@@ -349,8 +349,9 @@ func TestA11ComplexShapeSVGStructureGeometryAndSafety(t *testing.T) {
 		xml, root, background, text string
 		polygons                   []string
 	}{
-		{a11Geometry, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -4 168 128" width="168" height="128">`, `<rect x="-14" y="-4" width="168" height="128" fill="#ffffff"/>`, `<text x="70" y="64.9" text-anchor="middle" fill="#111111"><tspan x="70" dy="0">A &amp; B &lt; sentinel</tspan></text>`, []string{"10,20 130,60 10,100", "40,20 100,20 130,60 100,100 40,100 10,60", "34,20 130,20 106,100 10,100"}},
-		{`<mxGeometry x="-7" y="5" width="60" height="40" as="geometry"/>`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-31 -19 108 88" width="108" height="88">`, `<rect x="-31" y="-19" width="108" height="88" fill="#ffffff"/>`, `<text x="23" y="29.9" text-anchor="middle" fill="#111111"><tspan x="23" dy="0">A &amp; B &lt; sentinel</tspan></text>`, []string{"-7,5 53,25 -7,45", "8,5 38,5 53,25 38,45 8,45 -7,25", "5,5 53,5 41,45 -7,45"}},
+		// The authored #336699 fill needs white default ink for AA contrast.
+		{a11Geometry, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -4 168 128" width="168" height="128">`, `<rect x="-14" y="-4" width="168" height="128" fill="#ffffff"/>`, `<text x="70" y="64.9" text-anchor="middle" fill="#ffffff"><tspan x="70" dy="0">A &amp; B &lt; sentinel</tspan></text>`, []string{"10,20 130,60 10,100", "40,20 100,20 130,60 100,100 40,100 10,60", "34,20 130,20 106,100 10,100"}},
+		{`<mxGeometry x="-7" y="5" width="60" height="40" as="geometry"/>`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-31 -19 108 88" width="108" height="88">`, `<rect x="-31" y="-19" width="108" height="88" fill="#ffffff"/>`, `<text x="23" y="29.9" text-anchor="middle" fill="#ffffff"><tspan x="23" dy="0">A &amp; B &lt; sentinel</tspan></text>`, []string{"-7,5 53,25 -7,45", "8,5 38,5 53,25 38,45 8,45 -7,25", "5,5 53,5 41,45 -7,45"}},
 	} {
 		for i, shape := range []string{"triangle", "hexagon", "parallelogram"} {
 			cell := `<mxCell id="s" value="A &amp; B &lt; sentinel" style="shape=` + shape + `;fillColor=#336699;strokeColor=#112233" vertex="1" parent="1">` + geometry.xml + `</mxCell>`

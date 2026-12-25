@@ -844,15 +844,8 @@ func (v *view) commitFieldSearchCandidateWithWork(r *graphFieldResults, after, a
 	}
 	probe := text.New(after)
 	selectionClamped := false
-	boundary := func(offset int) int {
-		offset = max(0, min(offset, probe.LenUTF16()))
-		if _, e := probe.SliceUTF16(offset, offset); errors.Is(e, text.ErrSurrogate) {
-			offset--
-		}
-		return offset
-	}
 	for i, span := range selection.Ranges {
-		selection.Ranges[i] = text.Range{Anchor: boundary(span.Anchor), Head: boundary(span.Head)}
+		selection.Ranges[i] = clampGraphSelection(probe, span)
 		selectionClamped = selectionClamped || selection.Ranges[i] != span
 	}
 	normalized, err := probe.NormalizeSelectionSet(selection)

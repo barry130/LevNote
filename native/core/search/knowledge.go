@@ -226,17 +226,32 @@ type RelationResult struct {
 	More               bool
 	Incoming, Outgoing int
 	AtCursor           *Clue
+	Graph              NoteGraph
 }
 
 // FindRelations reports counts before the direction filter and result cap.
 // A nonnegative cursor requests the outgoing link at that UTF-16 source offset.
 func (lib *Library) FindRelations(ctx context.Context, tabID int, query, direction string, cursor int) RelationResult {
+	return lib.relations(ctx, tabID, query, direction, cursor, false)
+}
+
+// FindRelationGraph shares link resolution and the direction/query filters
+// with the list. Group all occurrences before capping displayed neighbors.
+func (lib *Library) FindRelationGraph(ctx context.Context, tabID int, query, direction string) RelationResult {
+	return lib.relations(ctx, tabID, query, direction, -1, true)
+}
+
+func (lib *Library) relations(ctx context.Context, tabID int, query, direction string, cursor int, graph bool) RelationResult {
 	catalog, focus := lib.catalog(ctx, tabID)
 	if focus == nil {
 		return RelationResult{}
 	}
 	terms := strings.Fields(strings.ToLower(query))
 	var result RelationResult
+	var neighbors *neighborhood
+	if graph {
+		neighbors = newNeighborhood(focus)
+	}
 	for _, file := range lib.entries {
 		if ctx.Err() != nil {
 			return RelationResult{}
@@ -250,6 +265,9 @@ func (lib *Library) FindRelations(ctx context.Context, tabID int, query, directi
 				return RelationResult{}
 			}
 			if mark.target == "" {
+				if neighbors != nil && !outside && mark.tag != "" && !networkPath(file.path) {
+					neighbors.share(file, mark, terms)
+				}
 				continue
 			}
 			var target *indexedFile
@@ -276,13 +294,16 @@ func (lib *Library) FindRelations(ctx context.Context, tabID int, query, directi
 			atCursor := kind == Outgoing && cursor >= mark.start && cursor < mark.end
 			if len(result.Rows) == resultLimit {
 				result.More = true
-				if !atCursor {
+				if !atCursor && neighbors == nil {
 					continue
 				}
 			}
 			row := file.noteClue(Incoming, mark.preview, mark.line, mark.start, mark.end)
 			if kind == Outgoing {
 				row = catalog.outgoing(file, target, mark, issue)
+			}
+			if neighbors != nil {
+				neighbors.link(file, target, row)
 			}
 			if atCursor {
 				result.AtCursor = &row
@@ -291,6 +312,9 @@ func (lib *Library) FindRelations(ctx context.Context, tabID int, query, directi
 				result.Rows = append(result.Rows, row)
 			}
 		}
+	}
+	if neighbors != nil {
+		result.Graph = neighbors.finish(ctx, direction)
 	}
 	return result
 }

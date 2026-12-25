@@ -61,7 +61,7 @@ func (v *view) ensureSynced(c *ui.Context) {
 	}
 	ownership := v.captureSyncOwnership()
 	gestureWarning := ""
-	if v.drawGesture.kind != drawioNoGesture || v.draggingID != "" || v.connectSource != "" || v.reparentSource != "" {
+	if v.topicDrag != nil || v.drawGesture.kind != drawioNoGesture || v.draggingID != "" || v.connectSource != "" || v.reparentSource != "" {
 		v.cancelGraphGesture()
 		err := errors.New("图形源内容已改变，未完成的拖动或连接操作已取消；请重新操作")
 		v.report(err)

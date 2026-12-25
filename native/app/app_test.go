@@ -1747,7 +1747,7 @@ func TestScreenshot(t *testing.T) {
 	}
 	a := newTestApp(t, t.TempDir())
 	a.NewDocument("markdown")
-	a.Current().Editor.ReplaceText(nil, "轻笺 · 原生工作区\n\n在一个窗口里，阅读、记录和整理。\n\n这一页由自研编辑器绘制。\n文本缓冲、选区与撤销历史独立于界面。\n\n打开文件  Ctrl+O\n保存文档  Ctrl+S\n查找替换  Ctrl+F\n")
+	a.Current().Editor.ReplaceText(nil, "LevNote · 原生工作区\n\n在一个窗口里，阅读、记录和整理。\n\n这一页由自研编辑器绘制。\n文本缓冲、选区与撤销历史独立于界面。\n\n打开文件  Ctrl+O\n保存文档  Ctrl+S\n查找替换  Ctrl+F\n")
 	tt := ui.NewTester(a.View, 1180, 780)
 	path := os.Getenv("LEVNOTE_SCREENSHOT")
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {

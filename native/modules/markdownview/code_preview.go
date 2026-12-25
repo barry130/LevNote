@@ -58,7 +58,7 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 		Border(1, theme.Border.Alpha(0.65)).Background(theme.Surface)
 	state := ui.Local(card, "code-preview-state", func() codeBlockPreviewState { return codeBlockPreviewState{} })
 	mermaid := strings.EqualFold(block.Language, "mermaid")
-	if mermaid && block.HasFlowchart() {
+	if mermaid && block.HasMermaid() {
 		width := v.flowPreviewWidth(c)
 		if state.flowWidth != width {
 			state.flowWidth = width
@@ -98,7 +98,8 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 					FontSize(11).FontWeight(500).TextColor(theme.TextMuted)
 			}
 			if state.diagram != nil {
-				if codePreviewButton(c, "open-flow-zoom", "放大查看流程图", flowZoomIcon, "放大查看流程图").Clicked() {
+				zoomLabel := "放大查看" + state.diagram.Title()
+				if codePreviewButton(c, "open-flow-zoom", zoomLabel, flowZoomIcon, zoomLabel).Clicked() {
 					var inputErr error
 					if v.draft != nil {
 						inputErr = v.draft.InputActionError()
@@ -113,7 +114,10 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 				}
 				label, icon := "查看图表源码", codeTextIcon
 				if state.showSource {
-					label, icon = "查看流程图", codeChartIcon
+					label, icon = "查看"+state.diagram.Title(), codeChartIcon
+					if state.diagram.Sequence {
+						icon = slashIcons["sequence"]
+					}
 				}
 				if codePreviewButton(c, "toggle-flow-preview", label, icon, label).Clicked() {
 					state.showSource = !state.showSource
@@ -147,8 +151,16 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			ui.Text(c, "此公式无法预览，源码已保留").Padding(6, 10, 0, 10).
 				FontSize(11).TextColor(theme.Warning)
 		}
-		if mermaid && (!block.HasFlowchart() || state.flowErr != nil) {
-			ui.Text(c, "此 Mermaid 图表无法预览，源码已保留").Padding(6, 10, 0, 10).
+		if mermaid && state.diagram == nil {
+			problem := block.MermaidProblem()
+			if state.flowErr != nil {
+				problem = state.flowErr.Error()
+			}
+			message := "此 Mermaid 图表无法预览，源码已保留"
+			if problem != "" {
+				message += "。" + problem
+			}
+			ui.Text(c, message).Padding(6, 10, 0, 10).
 				FontSize(11).TextColor(theme.Warning)
 		}
 		v.codeBlockText(c, block, state)

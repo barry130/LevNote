@@ -42,15 +42,21 @@ func commandHasNoteCursor(a *App) bool {
 
 func (panel *libraryPanel) followCursorLink(row *search.Clue, cursor int) {
 	switch {
-	case !panel.focus.current(panel.origin) || cursor != panel.origin.Doc.Buffer.Selection().Start():
+	case panel.reading != nil && !panel.reading.current(panel.origin):
+		panel.notice = errNoteOwner.Error()
+	case !panel.focus.current(panel.origin) || panel.reading == nil && cursor != panel.origin.Doc.Buffer.Selection().Start():
 		panel.notice = "当前文档或光标已变化，请重新选择链接"
+	case row == nil && panel.reading != nil:
+		panel.notice = "无效或未收录的笔记链接，请使用本地名称或工作区内的相对路径"
 	case row == nil:
 		panel.notice = "光标处没有本地笔记链接，可从下方选择"
 	case row.LinkIssue != "":
 		panel.notice = row.LinkIssue + "，可选择去链定位原文"
 	default:
 		panel.pending = row
+		return
 	}
+	panel.cancelFollow()
 }
 
 func isKnowledgeClue(row search.Clue) bool {
@@ -91,20 +97,28 @@ func checkNotePath(ctx context.Context, root, path string) error {
 
 func (a *App) openNoteResult(clue search.Clue) {
 	panel := &a.library
-	root, rows := panel.root, panel.rows
-	panel.pending, panel.rows, panel.filtering = nil, nil, true
+	root, rows, reading := panel.root, panel.rows, panel.reading
+	// Keep the exact request until publication. IME can start and finish
+	// during the check without changing either the query or the generation.
+	panel.pending, panel.rows, panel.filtering = &clue, nil, true
 	a.libraryJob(func(ctx context.Context) func() {
 		err := checkNotePath(ctx, root, clue.Path)
 		return func() {
 			panel.filtering, panel.submitAfterFilter, panel.rows = false, false, rows
+			if panel.pending != &clue {
+				return
+			}
+			panel.pending = nil
 			if err != nil {
+				panel.cancelFollow()
 				panel.notice = "无法打开笔记：" + err.Error()
 				return
 			}
 			if panel.origin != a.Current() || panel.composing || a.restoring || a.shuttingDown.Load() {
 				return
 			}
-			if panel.scope == search.Relations && !panel.focus.current(panel.origin) {
+			if panel.scope == search.Relations && !panel.focus.current(panel.origin) || reading != nil && !reading.current(panel.origin) {
+				panel.cancelFollow()
 				panel.notice = "当前文档已变化，请重建线索"
 				return
 			}
@@ -120,6 +134,9 @@ func (panel *libraryPanel) searchHint() string {
 	case search.Tag:
 		return "输入标签名搜索，或用 #标签 精确匹配…"
 	case search.Relations:
+		if panel.showingMap() {
+			return "按文件名、链接、别名或共同标签筛选…"
+		}
 		return "按文件名、链接或别名筛选来链和去链…"
 	default:
 		return "搜文件、标题、正文、待办或图形文字…"
@@ -145,12 +162,17 @@ func (a *App) knowledgeControls(c *ui.Context, style workbenchStyle) {
 		return
 	}
 	chosen := panel.relationDirection
+	width, _ := c.Size()
+	sideWidth, arrowWidth, gap := float32(100), float32(26), float32(8)
+	if width < 560 {
+		sideWidth, arrowWidth, gap = 70, 12, 4
+	}
 	side := func(direction string, count int, accent, background ui.Color) {
 		title := fmt.Sprintf("%s  %d", direction, count)
 		if panel.loading || panel.filtering {
 			title = direction + "  …"
 		}
-		button := workbenchButton(c.Key(direction), title).Label("只看" + direction).Width(108).Height(32).
+		button := workbenchButton(c.Key(direction), title).Label("只看"+direction).Width(sideWidth).Height(32).Padding(0, 3).
 			FontSize(13).FontWeight(500).Radius(9).KeepFocus().Disabled(panel.composing)
 		if panel.relationDirection == direction {
 			button.Background(background).TextColor(accent).Border(1, accent)
@@ -162,13 +184,13 @@ func (a *App) knowledgeControls(c *ui.Context, style workbenchStyle) {
 		}
 	}
 	arrow := func() {
-		ui.Row(c).Width(32).Height(14).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		ui.Row(c).Width(arrowWidth).Height(14).DrawOver(func(p *ui.Painter, r ui.Rect) {
 			y, right := r.Y+r.H/2, r.X+r.W-1
 			p.Line(r.X, y, right, y, 1, style.Subtle)
 			p.StrokePolyline([][2]float32{{right - 5, y - 4}, {right, y}, {right - 5, y + 4}}, 1.25, style.Subtle)
 		})
 	}
-	ui.Row(c.Key("note-relations")).Height(36).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
+	ui.Row(c.Key("note-relations")).Height(36).FillWidth().Gap(gap).AlignItems(ui.Center).Children(func() {
 		side(search.Incoming, panel.relationIncoming, style.AccentMindmap, style.AccentMindmapBg)
 		arrow()
 		center := ui.ButtonBase(c.Key("focus-note")).Role(ui.RoleButton).Label("显示全部关系").Grow(1).MinWidth(0).
@@ -188,9 +210,22 @@ func (a *App) knowledgeControls(c *ui.Context, style workbenchStyle) {
 		}
 		arrow()
 		side(search.Outgoing, panel.relationOutgoing, style.AccentMarkdown, style.AccentMarkdownBg)
+		title, label := "图谱", "查看关系图谱"
+		if panel.mapView {
+			title, label = "列表", "查看关系列表"
+		}
+		if workbenchButton(c.Key("relation-display"), title).Label(label).Width(54).Height(32).FontSize(13).
+			TextColor(style.AccentCode).Border(1, style.SheetBorder).KeepFocus().Disabled(panel.composing).Clicked() {
+			panel.cancelFollow()
+			panel.mapView, panel.submitAfterFilter = !panel.mapView, false
+			panel.input.Focus()
+			a.filterLibrary()
+			c.Invalidate()
+		}
 	})
 	if chosen != panel.relationDirection {
-		panel.relationDirection, panel.submitAfterFilter, panel.followLink = chosen, false, false
+		panel.relationDirection, panel.submitAfterFilter = chosen, false
+		panel.cancelFollow()
 		panel.input.Focus()
 		a.filterLibrary()
 		c.Invalidate()

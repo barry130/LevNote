@@ -247,28 +247,33 @@ func (v *view) observeStyleInput(ev ui.InputEvent) {
 }
 
 func (v *view) drawStyleButton(c *ui.Context, info stylePresentation, property, choice int, disabled bool) {
-	name, color := styleChoice(property, choice)
+	_, color := styleChoice(property, choice)
 	label := styleActionLabel(property, choice)
 	current := info.values[property]
 	selected := !current.present && choice < 0 || choice >= 0 && current.color == color
-	face := name
-	if selected {
-		face = "✓ " + name
+	face := ""
+	if choice < 0 {
+		face = "默认"
 	}
-	button := ui.Button(c.Key(choice), face).Label(label).Grow(1).MinWidth(0).Height(28).
-		Padding(3, 3).FontSize(11).Disabled(disabled || choice < 0 && !current.present).Checked(selected)
+	button := ui.Button(c.Key(choice), face).Label(label).MinWidth(0).Height(28).Radius(6).
+		Padding(0).FontSize(11).Disabled(disabled || choice < 0 && !current.present).Checked(selected)
 	if choice >= 0 {
-		if property == 1 {
-			button.Background(ui.Hex(color)).TextColor(ui.Hex("#243247"))
-		} else {
-			button.Background(ui.Hex("#f8fafc")).TextColor(ui.Hex(color))
+		button.Grow(1).Background(c.Theme().Surface).Border(0, ui.Color{}).Tooltip(label + " " + color).
+			Description(label + " " + color).DrawOver(func(p *ui.Painter, r ui.Rect) {
+			side := min32(19, r.W-4)
+			chip := ui.Rect{X: r.X + (r.W-side)/2, Y: r.Y + (r.H-side)/2, W: side, H: side}
+			p.Fill(chip, ui.Hex(color), side/2)
+			p.Stroke(chip, p.Theme().TextMuted.Alpha(0.5), side/2, 1)
+			if selected {
+				ring := ui.Rect{X: chip.X - 3, Y: chip.Y - 3, W: side + 6, H: side + 6}
+				p.Stroke(ring, p.Theme().Focus, side/2+3, 2)
+			}
+		})
+		if button.Hovered() {
+			button.Background(c.Theme().SurfaceHover)
 		}
-		button.Border(1, ui.Hex(color)).Tooltip(label + " " + color)
 	} else {
-		button.Tooltip("只移除此项颜色，其他样式保持原样。")
-	}
-	if selected {
-		button.Border(2, c.Theme().Focus)
+		button.Width(40).Shrink(0).Tooltip("恢复此项默认颜色")
 	}
 	button.HandleInput(func(ev ui.InputEvent) bool {
 		if ev.Kind == ui.InputScroll || ev.Kind == ui.InputZoom {
@@ -349,17 +354,17 @@ func (v *view) drawStyles(c *ui.Context) {
 			ui.Text(c, message).Label("颜色操作问题").MaxLines(3).Ellipsis("…").Tooltip(message).FontSize(11).TextColor(theme.Warning)
 		}
 		for property, spec := range styleProperties {
-			ui.Column(c.Key(property)).FillWidth().Shrink(0).Gap(4).Children(func() {
+			ui.Column(c.Key(property)).FillWidth().Shrink(0).Gap(2).Children(func() {
 				summary := spec.label + "：" + info.values[property].summary
-				ui.Text(c, summary).Label("当前" + summary).MaxLines(2).Ellipsis("…").Tooltip(summary).FontSize(11).TextColor(theme.TextMuted)
-				for start := 0; start < len(styleInks); start += 3 {
-					ui.Row(c).FillWidth().Shrink(0).Gap(4).Children(func() {
-						for choice := start; choice < start+3; choice++ {
-							v.drawStyleButton(c, info, property, choice, reason != nil)
-						}
-					})
-				}
-				ui.Row(c).FillWidth().Shrink(0).Children(func() { v.drawStyleButton(c, info, property, -1, reason != nil) })
+				ui.Row(c).FillWidth().Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
+					ui.Text(c, summary).Label("当前" + summary).Grow(1).MinWidth(0).MaxLines(2).Ellipsis("…").Tooltip(summary).FontSize(11).TextColor(theme.TextMuted)
+					v.drawStyleButton(c, info, property, -1, reason != nil)
+				})
+				ui.Row(c).FillWidth().Shrink(0).Gap(1).Children(func() {
+					for choice := range styleInks {
+						v.drawStyleButton(c, info, property, choice, reason != nil)
+					}
+				})
 			})
 		}
 		ui.Text(c, "颜色随文档保存，SVG 同步生效").FontSize(11).TextColor(theme.TextMuted)

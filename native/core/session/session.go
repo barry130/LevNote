@@ -66,11 +66,12 @@ type RestoredBinary struct {
 	View     string
 }
 type Snapshot struct {
-	Version     int         `json:"version"`
-	Root        string      `json:"root,omitempty"`
-	Active      int         `json:"active"`
-	Tabs        []Tab       `json:"tabs"`
-	Preferences Preferences `json:"preferences"`
+	Version     int             `json:"version"`
+	Root        string          `json:"root,omitempty"`
+	Active      int             `json:"active"`
+	Tabs        []Tab           `json:"tabs"`
+	Preferences Preferences     `json:"preferences"`
+	Deferred    *DeferredDrafts `json:"-"`
 }
 
 var (
@@ -144,11 +145,12 @@ func Load(path string) (Snapshot, []Issue) {
 		reason := "read-failed"
 		if errors.Is(err, errManifestTooLarge) {
 			reason = "too-large"
+		} else {
+			result.Deferred = &DeferredDrafts{manifest: path}
 		}
 		return result, []Issue{{path, reason, err.Error()}}
 	}
-	snapshot, issues := decodeManifest(path, data, true)
-	return snapshot, issues
+	return decodeManifest(path, data, true)
 }
 
 var errManifestTooLarge = errors.New("recovery file exceeds size limit")
@@ -238,6 +240,13 @@ func decodeManifest(path string, data []byte, hydrate bool) (Snapshot, []Issue) 
 				}
 			}
 			if err != nil {
+				var ioError *os.PathError
+				if errors.As(err, &ioError) && !errors.Is(err, os.ErrNotExist) {
+					if result.Deferred == nil {
+						result.Deferred = &DeferredDrafts{manifest: path, drafts: make(map[draftIdentity]int)}
+					}
+					result.Deferred.drafts[identityOf(tab)]++
+				}
 				issues = append(issues, Issue{tab.Path, "draft-unavailable",
 					fmt.Sprintf("tab %d (%q), %s: %v", i+1, tab.Title, tab.ref.File, err)})
 				continue

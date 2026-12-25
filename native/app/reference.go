@@ -234,6 +234,19 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 		},
 		Report:        a.report,
 		OpenReference: func(path string) { a.openReference(t, path) },
+		OpenNote: func(requested editor.View, syntax text.Range, tag string) error {
+			binding := t.inputBinding
+			if requested == nil || owner != requested || t != a.Current() || !current(binding) {
+				return errNoteOwner
+			}
+			if err := input.InputActionError(); err != nil {
+				return err
+			}
+			if !current(binding) || t != a.Current() {
+				return errNoteOwner
+			}
+			return a.openReadingNote(t, syntax, tag)
+		},
 		RecoverDraft: func(title, content string) error {
 			return a.recoverDraft(title, content)
 		},

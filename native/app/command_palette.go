@@ -45,7 +45,9 @@ var workbenchCommands = []workbenchCommand{
 	{"library.tasks", "工作区：汇总待办", "task todo 任务 线索", "", nil, func(a *App) { a.openLibrary(search.Task) }},
 	{"library.tags", "工作区：浏览标签", "tags # 标签检索 线索", "", nil, func(a *App) { a.openLibrary(search.Tag) }},
 	{"library.relations", "导航：当前文档关系", "双链 反向引用 反向链接 来链 去链 线索 backlinks wikilinks", "", commandHasNote, func(a *App) { a.openLibrary(search.Relations) }},
+	{"library.graph", "导航：关系图谱", "笔记图谱 双链 同标签 graph", "", commandHasNote, func(a *App) { a.openNoteMap() }},
 	{"library.follow", "导航：打开光标处的笔记链接", "双链 打开链接 跳转 follow wiki link", "", commandHasNoteCursor, func(a *App) { a.showLibrary(search.Relations, true) }},
+	{"library.back", "导航：返回上一笔记", "双链 图谱 返回 上一篇 back", "", canReturnNote, func(a *App) { a.returnNote() }},
 	{"fold.current", "编辑：折叠当前位置", "fold collapse current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(foldCurrentPosition) }},
 	{"fold.unfoldCurrent", "编辑：展开当前位置", "unfold expand current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldCurrentPosition) }},
 	{"fold.unfoldAll", "编辑：展开全部", "unfold expand all", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldEverything) }},
@@ -338,16 +340,17 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 				p.queryHandle.Focus()
 			}
 		}
-		ui.Column(c).Fill().Padding(16).Gap(10).Children(func() {
-			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, "命令面板").FontSize(15).Bold().TextColor(s.Theme.Text).Grow(1)
-				ui.Text(c, fmt.Sprintf("%d 项", len(p.matches))).FontSize(11.5).TextColor(s.Subtle)
-				if workbenchButton(c, "关闭").Label("关闭命令面板").Height(28).Padding(0, 10).FontSize(12.5).TextColor(s.Subtle).KeepFocus().Clicked() {
+		ui.Column(c).Fill().Padding(12).Gap(8).Children(func() {
+			ui.Row(c).Height(28).Shrink(0).Padding(0, 0, 0, 8).Gap(9).AlignItems(ui.Center).Children(func() {
+				ui.Icon(c, workbenchCommandIcon).Size(16, 16).TextColor(s.Subtle)
+				ui.Text(c, "命令面板").FontSize(14).FontWeight(600).TextColor(s.Theme.Text).Grow(1)
+				if workbenchIconButton(c, "close", "关闭命令面板", workbenchCloseIcon, false, false, "关闭命令面板 · Esc").
+					Size(28, 28).KeepFocus().Clicked() {
 					cancel = true
 				}
 			})
 			input = ui.TextInput(c.Key("query"), &p.query).Label(commandPaletteQueryLabel).
-				Placeholder("输入命令，例如：分屏、主题、查找").FillWidth().Height(38).MaxLength(128).Bind(&p.queryHandle).
+				Placeholder("搜索命令、类别或快捷键").FillWidth().Height(38).MaxLength(128).Bind(&p.queryHandle).
 				OnTextKey(func(k ui.TextKey) bool { return a.commandPaletteKey(generation, k) })
 			if p.query != p.filteredQuery {
 				a.refreshCommandPalette(p.query)
@@ -365,33 +368,41 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 				list = ui.List(c.Key("commands"), &p.list, len(rows), func(i int) {
 					command := workbenchCommands[rows[i]]
 					enabled := command.enabled == nil || command.enabled(a)
-					selectedRow := i == p.selected
+					selected := i == p.selected
+					_, action, found := strings.Cut(command.title, "：")
+					if !found || action == "" {
+						action = command.title
+					}
 					button := ui.ButtonBase(c).Role(ui.RoleButton).Label("执行命令："+command.title).
-						FillWidth().Height(36).Padding(4, 10).Radius(6).KeepFocus().Disabled(!enabled)
-					if selectedRow {
-						button.DrawOver(func(p *ui.Painter, r ui.Rect) {
-							p.Fill(ui.Rect{X: r.X + 2, Y: r.Y + 8, W: 2, H: r.H - 16}, s.Theme.Text, 1)
-						})
+						FillWidth().Height(36).Padding(4, 12).Radius(7).Gap(10).AlignItems(ui.Center).
+						KeepFocus().Disabled(!enabled).DimDisabled(false)
+					iconColor, titleColor := s.Subtle, s.Theme.Text
+					if !enabled {
+						titleColor = s.Subtle
+						if selected {
+							button.Background(s.Theme.SurfacePressed)
+						}
+					} else if selected {
+						iconColor, titleColor = s.Theme.Focus, s.Theme.Focus
 					}
 					button.Children(func() {
-						ui.Row(c).FillWidth().Gap(10).AlignItems(ui.Center).Children(func() {
-							titleColor := s.Theme.Text
-							if !enabled {
-								titleColor = s.Subtle
-							}
-							ui.Text(c, command.title).SingleLine().Grow(1).MinWidth(0).FontSize(13.5).TextColor(titleColor)
-							badge := command.shortcut
-							if !enabled {
-								badge = "当前不可用"
-							}
-							if badge != "" {
-								chip := ui.Text(c, badge).FontSize(11).TextColor(s.Subtle).Shrink(0)
-								if enabled {
-									chip.Font("monospace").Padding(2, 6).Background(s.Chrome).Border(1, s.Theme.Border).Radius(4)
-								}
-							}
-						})
+						ui.Icon(c, workbenchCommandIconFor(command.id)).Size(16, 16).Shrink(0).TextColor(iconColor)
+						title := ui.Text(c, action).SingleLine().Grow(1).MinWidth(0).FontSize(13.5).TextColor(titleColor)
+						if selected {
+							title.FontWeight(600)
+						}
+						if !enabled {
+							ui.Icon(c, workbenchLockIcon).Size(13, 13).Shrink(0).TextColor(s.Subtle)
+						}
+						if command.shortcut != "" {
+							kitKeycap(c, command.shortcut, s).Background(s.Shell)
+						}
 					})
+					tip := command.title
+					if !enabled {
+						tip += " · 当前不可用"
+					}
+					kitTooltip(c, button, tip, s)
 					if button.Clicked() && a.commandPaletteCurrent(generation) {
 						if p.composing {
 							p.message = "请先完成或取消输入法组合"
@@ -410,16 +421,26 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 				}
 			}
 			if len(rows) == 0 {
-				ui.Text(c, "没有匹配的命令，请尝试其他关键词").FontSize(12)
+				ui.Text(c, "没有匹配的命令，请尝试其他关键词").FontSize(12).TextColor(s.Subtle)
 			}
-			hint := "↑↓ 选择   Enter 执行   Esc 返回"
-			if p.message != "" {
-				hint = p.message
-			}
-			ui.Row(c).FillWidth().Padding(8, 2, 0, 2).DrawOver(func(p *ui.Painter, r ui.Rect) {
-				p.Fill(ui.Rect{X: r.X, Y: r.Y, W: r.W, H: 1}, s.Theme.Border, 0)
+			ui.Row(c).FillWidth().AlignItems(ui.Center).Padding(8, 6, 0, 6).Gap(6).DrawOver(func(p *ui.Painter, r ui.Rect) {
+				p.Fill(ui.Rect{X: r.X, Y: r.Y, W: r.W, H: 1}, s.SoftBorder, 0)
 			}).Children(func() {
-				ui.Text(c, hint).FontSize(11.5).TextColor(s.Subtle).MaxLines(2)
+				if p.message != "" {
+					ui.Text(c, p.message).FontSize(11.5).TextColor(s.Theme.Warning).MaxLines(2)
+					return
+				}
+				if p.selected >= 0 && p.selected < len(rows) {
+					category, _, _ := strings.Cut(workbenchCommands[rows[p.selected]].title, "：")
+					ui.Text(c, category).FontSize(12).TextColor(s.Subtle).SingleLine()
+				}
+				ui.Spacer(c)
+				kitKeycap(c, "↑↓", s)
+				ui.Text(c, "选择").FontSize(11.5).TextColor(s.Subtle)
+				kitKeycap(c, "Enter", s).Margin(0, 0, 0, 6)
+				ui.Text(c, "执行").FontSize(11.5).TextColor(s.Subtle)
+				kitKeycap(c, "Esc", s).Margin(0, 0, 0, 6)
+				ui.Text(c, "关闭").FontSize(11.5).TextColor(s.Subtle)
 			})
 		})
 	})

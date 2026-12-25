@@ -274,9 +274,12 @@ func (a *App) welcomeRecentFiles(c *ui.Context, style workbenchStyle) {
 	}
 	disabled := a.reopening != nil || a.reopenBarrier() != nil
 	var selected uint64
-	ui.Column(c).FillWidth().Gap(4).Children(func() {
-		ui.Text(c, "最近关闭").FontSize(12).TextColor(style.Subtle)
-		for _, entry := range a.closedFiles[:min(4, len(a.closedFiles))] {
+	ui.Column(c).FillWidth().Gap(2).Children(func() {
+		ui.Row(c).FillWidth().Padding(2, 8).AlignItems(ui.Center).Children(func() {
+			ui.Text(c, "最近关闭").FontSize(12.5).FontWeight(600).TextColor(style.Subtle).Grow(1)
+			kitKeycap(c, "Ctrl+Shift+T", style).Tooltip("按当前磁盘内容重新打开上一个文件")
+		})
+		for i, entry := range a.closedFiles[:min(4, len(a.closedFiles))] {
 			name := boundedClosedLabel(filepath.Base(entry.path), 128)
 			directory := filepath.Dir(entry.path)
 			location := filepath.Base(directory)
@@ -290,12 +293,14 @@ func (a *App) welcomeRecentFiles(c *ui.Context, style workbenchStyle) {
 			}
 			button := workbenchButton(c.Key(fmt.Sprintf("recent-%d", entry.id)), "").Label("重新打开："+name).
 				FillWidth().Height(34).Disabled(disabled).Padding(0, 8)
+			if i == 0 {
+				button.KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyT)
+			}
 			button.Children(func() {
 				ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(10).Children(func() {
-					ui.Icon(c, workbenchFileIcon(name)).Size(15, 15).TextColor(kitFileAccent(name, style))
-					ui.Text(c, name).SingleLine().MaxWidth(210).MinWidth(0).FontSize(13)
-					ui.Text(c, boundedClosedLabel(location, 240)).SingleLine().Grow(1).MinWidth(0).FontSize(12).TextColor(style.Subtle)
-					ui.Icon(c, workbenchChevronIcon).Size(13, 13).TextColor(style.Subtle)
+					ui.Icon(c, workbenchFileIcon(entry.path)).Size(16, 16).Shrink(0).TextColor(kitFileAccent(entry.path, style))
+					ui.Text(c, name).SingleLine().Ellipsis("…").Grow(1).MinWidth(0).FontSize(13)
+					ui.Text(c, boundedClosedLabel(location, 240)).SingleLine().Ellipsis("…").MaxWidthPercent(42).MinWidth(0).FontSize(12).TextColor(style.Subtle)
 				})
 			})
 			kitTooltip(c, button, "按当前磁盘内容打开 · "+boundedClosedLabel(entry.path, 240), style)

@@ -17,12 +17,22 @@ func (v *view) handleCanvasInput(ev ui.InputEvent) bool {
 	if v.kind == kindDrawio && ev.Kind == ui.InputKeyDown && ev.Key == ui.KeyD && ev.Mods == ui.Cmd {
 		return v.cloneDrawioCells()
 	}
-	if v.kind == kindDrawio && ev.Kind == ui.InputPointerDown {
-		return v.drawioPointerDown(ev)
+	if v.kind == kindDrawio && (ev.Kind == ui.InputPointerDown || ev.Kind == ui.InputPointerMove || ev.Kind == ui.InputPointerUp) {
+		// MyGo delivers canvas-local pointer coordinates. Track gestures in
+		// window space so marquee clipping and the painted rectangle agree.
+		ev.X += v.canvasRect.X
+		ev.Y += v.canvasRect.Y
+		if ev.Kind == ui.InputPointerDown {
+			return v.drawioPointerDown(ev)
+		}
 	}
 	v.ensureSynced(nil)
 	switch ev.Kind {
 	case ui.InputPointerDown:
+		v.topicDrag = nil
+		if v.flushing || v.CompositionActive() {
+			return true
+		}
 		if err := v.Flush(); err != nil {
 			return true
 		}
@@ -33,7 +43,7 @@ func (v *view) handleCanvasInput(ev ui.InputEvent) bool {
 	case ui.InputPointerUp:
 		return v.pointerUp(ev)
 	case ui.InputScroll:
-		v.drawGesture = drawioPointerGesture{}
+		v.cancelGraphGesture()
 		v.markerPress = markerGesture{}
 		v.invalidateTagActions()
 		if ev.Mods&ui.Cmd != 0 {
@@ -50,7 +60,7 @@ func (v *view) handleCanvasInput(ev ui.InputEvent) bool {
 		}
 		return true
 	case ui.InputZoom:
-		v.drawGesture = drawioPointerGesture{}
+		v.cancelGraphGesture()
 		v.markerPress = markerGesture{}
 		v.invalidateTagActions()
 		if ev.Scale > 0 {
@@ -107,36 +117,17 @@ func (v *view) handleCanvasInput(ev ui.InputEvent) bool {
 }
 
 func (v *view) cancelGraphGesture() {
+	v.topicDrag = nil
 	v.drawGesture = drawioPointerGesture{}
 	v.draggingID, v.reparentSource, v.connectSource = "", "", ""
-	v.dragWorldX, v.dragWorldY = 0, 0
-	v.dragMoved = false
 }
 
 func (v *view) pointerDown(ev ui.InputEvent) bool {
-	if err := v.Flush(); err != nil {
-		return true
-	}
 	if ev.Button != 0 {
 		v.beginPan(ev)
 		return true
 	}
-	var id string
-	var hit bool
-	if v.kind == kindMindmap {
-		id, hit = v.mindmapNodeAt(ev.X, ev.Y)
-	} else {
-		id, hit = v.drawioNodeAt(ev.X, ev.Y)
-		if !hit {
-			if edgeID, edgeHit := v.drawioEdgeAt(ev.X, ev.Y); edgeHit {
-				// An edge is selectable, not a node drag, label or connector target.
-				v.panning = false
-				v.cancelGraphGesture()
-				v.selectNode(edgeID)
-				return true
-			}
-		}
-	}
+	id, hit := v.mindmapNodeAt(ev.X, ev.Y)
 	if !hit {
 		v.selectNode("")
 		v.beginPan(ev)
@@ -151,29 +142,13 @@ func (v *view) pointerDown(ev ui.InputEvent) bool {
 		v.selectNode(source)
 		return true
 	}
-	if v.connectSource != "" && v.kind == kindDrawio {
-		source := v.connectSource
-		v.connectSource = ""
-		if source != id {
-			v.addDiagramConnector(source, id)
-		}
-		return true
-	}
 	if !v.selectNode(id) {
 		return true
 	}
 	if ev.Clicks >= 2 {
 		v.focusTopic()
-	}
-	if v.kind == kindDrawio {
-		node := v.selectedDrawioNode()
-		if node != nil {
-			v.draggingID = node.ID
-			v.dragStartX, v.dragStartY = ev.X, ev.Y
-			v.dragWorldX, v.dragWorldY = 0, 0
-			v.dragBaseX, v.dragBaseY = node.X, node.Y
-			v.dragMoved = false
-		}
+	} else {
+		v.beginTopicDrag(ev)
 	}
 	return true
 }
@@ -185,6 +160,10 @@ func (v *view) beginPan(ev ui.InputEvent) {
 }
 
 func (v *view) pointerMove(ev ui.InputEvent) bool {
+	if v.topicDrag != nil {
+		v.moveTopicDrag(ev)
+		return true
+	}
 	if v.kind == kindDrawio && v.moveDrawioPointer(ev) {
 		return true
 	}
@@ -193,37 +172,19 @@ func (v *view) pointerMove(ev ui.InputEvent) bool {
 		v.panY = v.panOriginY + ev.Y - v.panStartY
 		return true
 	}
-	if v.draggingID != "" {
-		dx := (ev.X - v.dragStartX) / v.zoom
-		dy := (ev.Y - v.dragStartY) / v.zoom
-		v.dragWorldX, v.dragWorldY = dx, dy
-		v.dragMoved = v.dragMoved || abs32(dx)+abs32(dy) >= 1
-		return true
-	}
 	return false
 }
 
 func (v *view) pointerUp(ev ui.InputEvent) bool {
+	if v.topicDrag != nil {
+		v.finishTopicDrag(ev)
+		return true
+	}
 	if v.kind == kindDrawio && v.endDrawioPointer(ev) {
 		return true
 	}
 	if v.panning {
 		v.panning = false
-		return true
-	}
-	if v.draggingID != "" {
-		id := v.draggingID
-		v.draggingID = ""
-		if ev.Canceled || !v.dragMoved {
-			v.dragWorldX, v.dragWorldY = 0, 0
-			return true
-		}
-		x := v.dragBaseX + float64(v.dragWorldX)
-		y := v.dragBaseY + float64(v.dragWorldY)
-		x = float64(roundTo(float32(x), 4))
-		y = float64(roundTo(float32(y), 4))
-		v.moveDiagramNode(id, x, y)
-		v.dragWorldX, v.dragWorldY = 0, 0
 		return true
 	}
 	return false
@@ -347,8 +308,4 @@ func abs32(value float32) float32 {
 		return -value
 	}
 	return value
-}
-
-func roundTo(value float32, step float32) float32 {
-	return float32(int((value+step/2)/step)) * step
 }

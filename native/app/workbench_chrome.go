@@ -80,17 +80,20 @@ func workbenchSegmentButton(c *ui.Context, key, text, label string, active, disa
 }
 
 func workbenchSegmentIconButton(c *ui.Context, key, label string, icon *ui.SVG, active, disabled bool, tooltip string, s workbenchStyle) ui.Element {
-	b := workbenchButton(c.Key(key), "").Label(label).
-		Width(30).Height(24).Padding(0).Radius(6.5).Shrink(0).Disabled(disabled)
+	return workbenchLabeledSegment(c, key, "", label, icon, active, disabled, tooltip, s).Width(30).Height(24).Padding(0)
+}
+
+func workbenchLabeledSegment(c *ui.Context, key, face, label string, icon *ui.SVG, active, disabled bool, tooltip string, s workbenchStyle) ui.Element {
+	b := workbenchSegmentButton(c, key, "", label, active, disabled, s).
+		Padding(0, 8).Gap(5).Shrink(0).FontSize(12)
 	if active {
-		b.Background(s.Elevated).Border(1, s.SheetBorder).TextColor(s.Theme.Text).
-			InsetShadow(0, 1, 0, 0, s.Specular).
-			Shadow(0, 1, 4, -1, s.ControlShadow)
-	} else {
-		b.TextColor(s.Subtle)
+		b.TextColor(s.Theme.Focus)
 	}
 	b.Children(func() {
-		ui.Icon(c, icon).Size(14, 14)
+		ui.Icon(c, icon).Size(14, 14).Shrink(0)
+		if face != "" {
+			ui.Text(c, face).SingleLine()
+		}
 	})
 	kitTooltip(c, b, tooltip, s)
 	return b
@@ -99,13 +102,13 @@ func workbenchSegmentIconButton(c *ui.Context, key, label string, icon *ui.SVG, 
 // workbenchHeader merges tab navigation and top workspace actions into one
 // seamless 44px Codex-style header floating directly over the matte shell.
 func (a *App) workbenchHeader(c *ui.Context) {
-	s := workbenchAppearance(a.Dark)
+	s := a.appearance()
 	width, _ := c.Size()
 	compact := width < 960
 	ui.Row(c.Key("tab-navigation")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 10, 0, 0).Gap(6).
 		Background(s.Shell).AlignItems(ui.Center).Children(func() {
 		if a.SidebarCollapsed {
-			if workbenchIconButton(c, "header-expand-sidebar", "展开侧栏", workbenchSidebarIcon, false, false, "展开侧栏 · Ctrl+B").Margin(0, 0, 0, 8).Clicked() {
+			if workbenchIconButton(c, "header-expand-sidebar", "展开侧栏", workbenchSidebarIcon, false, false, "展开侧栏 · Ctrl+B").KeyShortcuts(ui.Cmd, ui.KeyB).Margin(0, 0, 0, 8).Clicked() {
 				a.SidebarCollapsed = false
 			}
 		}
@@ -119,7 +122,7 @@ func (a *App) workbenchHeader(c *ui.Context) {
 			a.revealedTabID = 0
 			if a.SidebarCollapsed {
 				ui.Row(c).Gap(8).Padding(0, 6).AlignItems(ui.Center).Children(func() {
-					kitBrandMark(c, 22, s)
+					kitBrandMark(c, 16, s)
 					ui.Text(c, "LevNote").FontSize(13).FontWeight(600).TextColor(s.Theme.Text)
 				})
 			}
@@ -129,15 +132,16 @@ func (a *App) workbenchHeader(c *ui.Context) {
 		if compact {
 			searchW = 144
 		}
-		searchLabel := "搜索已打开的文档"
+		searchLabel, face := "搜索已打开的文档", "切换文档"
 		if a.Root != "" {
-			searchLabel = "快速打开工作区文件"
+			searchLabel, face = "快速打开工作区文件", "快速打开"
+		} else if len(a.Tabs) == 0 {
+			face = "快速打开"
 		}
 		search := workbenchButton(c.Key("toolbar-document-search"), "").Label(searchLabel).
-			KeepFocus().Width(searchW).
-			MinWidth(144).Shrink(0).Height(30).Padding(0, 10).Gap(6).Radius(999).
-			Border(1, s.SoftBorder).Background(s.Well).TextColor(s.Subtle).
-			InsetShadow(0, 1, 2, 0, s.WellShadow)
+			KeepFocus().KeyShortcuts(ui.Cmd, ui.KeyP).Width(searchW).
+			MinWidth(144).Shrink(0).Height(30).Padding(0, 7, 0, 10).Gap(6).Radius(8).
+			Border(1, s.SoftBorder).Background(s.Well).TextColor(s.Subtle)
 		if search.Pressed() {
 			search.Background(s.Theme.SurfacePressed)
 		} else if search.Hovered() {
@@ -146,30 +150,25 @@ func (a *App) workbenchHeader(c *ui.Context) {
 				Shadow(0, 2, 8, -2, s.ControlShadow)
 		}
 		search.Children(func() {
-			ui.Icon(c, workbenchSearchIcon).Size(13, 13).TextColor(s.Subtle).Shrink(0)
-			label := "切换文档"
-			if a.Root != "" {
-				label = "快速打开"
-			}
-			if compact {
-				label = "搜索"
-			}
-			ui.Text(c, label).FontSize(12).SingleLine().MinWidth(0).Shrink(1)
+			ui.Icon(c, workbenchSearchIcon).Size(14, 14).TextColor(s.Subtle).Shrink(0)
+			ui.Text(c, face).FontSize(12).SingleLine().MinWidth(0).Grow(1)
+			kitKeycap(c, "Ctrl+P", s)
 		})
-		kitTooltip(c, search, searchLabel+" · Ctrl+P", s)
+		kitTooltip(c, search, face+" · Ctrl+P", s)
 		if search.Clicked() {
 			a.quickOpen()
 		}
-		if workbenchIconButton(c, "toolbar-new", "新建", workbenchPlusIcon, false, false, "新建 Markdown · Ctrl+N").Clicked() {
+		if workbenchIconButton(c, "toolbar-new", "新建", workbenchWriteIcon, false, false, "新建 Markdown · Ctrl+N").KeyShortcuts(ui.Cmd, ui.KeyN).Clicked() {
 			a.NewDocument("markdown")
 		}
 		current := a.Current()
 		dirty := current != nil && current.Doc != nil && !current.Doc.ReadOnly && current.Doc.Dirty()
-		saveBtn := workbenchIconButton(c, "toolbar-save", "保存", workbenchSaveIcon, dirty, current == nil, "保存 · Ctrl+S")
+		saveBtn := workbenchIconButton(c, "toolbar-save", "保存", workbenchSaveIcon, dirty, current == nil, "保存 · Ctrl+S").KeyShortcuts(ui.Cmd, ui.KeyS)
 		if saveBtn.Clicked() {
 			a.Save(a.Current(), false)
 		}
-		if workbenchIconButton(c, "toolbar-commands", "打开命令面板", workbenchCommandIcon, false, false, "命令面板 · Ctrl+Shift+P / F1").KeepFocus().Clicked() {
+		if workbenchIconButton(c, "toolbar-commands", "打开命令面板", workbenchCommandIcon, false, false, "命令面板 · Ctrl+Shift+P / F1").
+			KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyP).KeyShortcuts(0, ui.KeyF1).KeepFocus().Clicked() {
 			a.openCommandPalette()
 		}
 	})
@@ -179,8 +178,10 @@ func workbenchFileIcon(name string) *ui.SVG {
 	switch strings.ToLower(filepath.Ext(name)) {
 	case ".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".mdwn", ".mdtxt", ".mdtext":
 		return workbenchMarkdownIcon
-	case ".mindmap", ".drawio":
+	case ".mindmap":
 		return workbenchDiagramIcon
+	case ".drawio":
+		return workbenchShapesIcon
 	case ".go", ".js", ".ts", ".tsx", ".json", ".css", ".html", ".py":
 		return workbenchCodeIcon
 	default:
@@ -195,7 +196,14 @@ func (a *App) workbenchStatus(c *ui.Context) {
 		Background(s.Shell).TextColor(s.StatusText).AlignItems(ui.Center).Children(func() {
 		message := a.Message
 		if message == "" {
-			message = "本地文件 · 原生编辑"
+			switch {
+			case a.Root != "":
+				message = "Ctrl+Shift+F 搜索工作区 · F1 命令面板"
+			case a.Current() != nil:
+				message = "Ctrl+P 切换文档 · F1 命令面板"
+			default:
+				message = "Ctrl+O 打开文件 · F1 命令面板"
+			}
 		} else {
 			ui.Icon(c, workbenchNoticeIcon).Size(13, 13).TextColor(s.StatusText).Shrink(0)
 		}
@@ -208,8 +216,8 @@ func (a *App) workbenchStatus(c *ui.Context) {
 				if width >= 900 || a.Message == "" {
 					line, col, _ := t.Doc.Buffer.LineColumn(t.Doc.Buffer.Selection().Head)
 					position := fmt.Sprintf("第 %d 行，第 %d 列", line+1, col+1)
-					posBtn := workbenchStatusButton(c.Key("status-position"), position).Label("转到源码行；当前" + position).
-						TextColor(s.StatusText).KeepFocus().Height(22).Shrink(0)
+					posBtn := workbenchStatusButton(c.Key("status-position"), position).Label("转到源码行；当前"+position).
+						TextColor(s.StatusText).KeyShortcuts(ui.Cmd, ui.KeyG).KeepFocus().Height(22).Shrink(0)
 					kitTooltip(c, posBtn, "转到源码行 · Ctrl+G", s)
 					if posBtn.Clicked() {
 						a.openGoToLine()

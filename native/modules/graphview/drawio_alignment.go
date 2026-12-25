@@ -72,95 +72,87 @@ func (v *view) flushDrawioAction(g drawioAction) (drawioAction, error) {
 
 type drawioPositionPlanner func(*drawio.Document) ([]drawio.PositionUpdate, error)
 
-// The planner is rerun after a label commit. No-op/unsupported geometry exits
-// before Flush, so it retains both pending field text and the source redo branch.
 func (v *view) applyDrawioPositions(g drawioAction, plan drawioPositionPlanner) {
-	fail := func(err error) { v.reportDrawioAction(g, err) }
-	if !v.sameDrawioSource(g) {
-		fail(ErrDraftConflict)
-		return
+	_ = v.applyDrawioAction(g, func(document *drawio.Document) (string, error) {
+		updates, err := plan(document)
+		if err != nil || len(updates) == 0 {
+			return "", err
+		}
+		return "", document.UpdatePositions(g.page, updates)
+	})
+}
+
+// Plan against a private copy before flushing any ordinary label. A real
+// field commit requires a fresh plan. Invalid edits and no-ops retain redo.
+func (v *view) applyDrawioAction(g drawioAction, mutate func(*drawio.Document) (string, error)) error {
+	fail := func(err error) error {
+		v.reportDrawioAction(g, err)
+		return err
 	}
-	if v.flushing {
-		fail(ErrDraftConflict)
-		return
+	if !v.sameDrawioSource(g) || v.flushing {
+		return fail(ErrDraftConflict)
 	}
 	if v.host.ReadOnly {
-		fail(errors.New("文档当前只读"))
-		return
+		return fail(errors.New("文档当前只读"))
 	}
 	if g.buffer.InGroup() {
-		fail(text.ErrGroup)
-		return
+		return fail(text.ErrGroup)
 	}
 	if v.CompositionActive() {
-		fail(errors.New("请先确认正在输入的文字，再调整图形"))
-		return
+		return fail(errors.New("请先确认正在输入的文字，再调整图形"))
 	}
 	v.ensureSynced(nil)
-	if !v.sameDrawioSource(g) {
-		fail(ErrDraftConflict)
-		return
+	if v.syncFailed && v.syncError != nil {
+		return v.syncError
 	}
-	if v.syncFailed || v.syncedBuffer != g.buffer || v.lastSynced != g.version {
-		err := v.syncError
-		if err == nil {
-			err = ErrDraftConflict
-		}
-		fail(err)
-		return
+	if !v.sameDrawioSource(g) || v.syncFailed || v.syncedBuffer != g.buffer || v.lastSynced != g.version {
+		return fail(ErrDraftConflict)
 	}
-	prepare := func() (string, error) {
+	if err := v.writable(); err != nil {
+		return fail(err)
+	}
+	prepare := func() (string, string, error) {
 		document, _, err := drawio.Parse([]byte(g.buffer.String()), drawio.ParseOptions{})
 		if err != nil {
-			return "", err
+			return "", "", err
 		}
-		updates, err := plan(document)
-		if err != nil {
-			return "", err
-		}
-		if len(updates) == 0 {
-			return g.buffer.String(), nil
-		}
-		if err = document.UpdatePositions(g.page, updates); err != nil {
-			return "", err
+		selected, err := mutate(document)
+		if err != nil || !document.Dirty() {
+			return g.buffer.String(), "", err
 		}
 		out, err := document.Serialize()
-		return string(out), err
+		if err != nil {
+			return "", "", err
+		}
+		value := string(out)
+		return value, selected, g.buffer.CheckReplaceUTF16(0, g.buffer.LenUTF16(), value)
 	}
-	value, err := prepare()
+	value, selected, err := prepare()
 	if err != nil {
-		fail(err)
-		return
+		return fail(err)
 	}
 	if value == g.buffer.String() {
-		return
+		return nil
 	}
 	oldVersion := g.version
 	g, err = v.flushDrawioAction(g)
 	if err != nil {
-		return
+		return err
 	}
 	if !v.sameDrawioSource(g) || v.host.ReadOnly || g.buffer.InGroup() {
-		fail(ErrDraftConflict)
-		return
+		return fail(ErrDraftConflict)
 	}
 	if g.version != oldVersion {
-		value, err = prepare()
+		value, selected, err = prepare()
 		if err != nil {
-			fail(err)
-			return
+			return fail(err)
 		}
 	}
 	if value == g.buffer.String() {
-		return
-	}
-	if err = g.buffer.CheckReplaceUTF16(0, g.buffer.LenUTF16(), value); err != nil {
-		fail(err)
-		return
+		return nil
 	}
 	if !v.sameDrawioSource(g) {
-		fail(ErrDraftConflict)
-		return
+		return fail(ErrDraftConflict)
 	}
 	clamped, err := func() (bool, error) {
 		v.flushing = true
@@ -168,40 +160,39 @@ func (v *view) applyDrawioPositions(g drawioAction, plan drawioPositionPlanner) 
 		return v.commitBufferSelection(value, true)
 	}()
 	if err != nil {
-		fail(err)
-		return
+		return fail(err)
 	}
 	if !v.sameDrawioOwner(g) || v.host.ReadOnly || g.buffer.InGroup() || v.CompositionActive() ||
 		g.buffer.Version() != g.version+1 || g.buffer.String() != value {
-		return
+		return ErrDraftConflict
 	}
-	boundary := func(offset int) int {
-		offset = max(0, min(offset, g.buffer.LenUTF16()))
-		if _, err := g.buffer.SliceUTF16(offset, offset); errors.Is(err, text.ErrSurrogate) {
-			offset--
-		}
-		return offset
-	}
-	expected := text.Range{Anchor: boundary(g.selection.Anchor), Head: boundary(g.selection.Head)}
+	expected := clampGraphSelection(g.buffer, g.selection)
 	if g.buffer.Selection() != expected {
-		return
+		return ErrDraftConflict
 	}
 	g.version++
 	g.selection = expected
 	v.ensureSynced(nil)
-	if !v.sameDrawioSource(g) {
-		return
+	if !v.sameDrawioSource(g) || v.syncFailed {
+		return ErrDraftConflict
 	}
-	if clamped {
+	if selected != "" && selected != v.selectedID {
+		v.setDrawioSingle(selected)
+		v.refreshLabelDraft()
+	}
+	if !g.buffer.CanUndo() {
+		v.addWarning("图形已更新，当前撤销历史容量不足，无法撤销这次编辑。")
+	} else if clamped {
 		v.addWarning("源码选区已夹取到有效的 UTF-16 边界；撤销可恢复原选区。")
 	}
 	v.canvasHandle.Focus()
+	return nil
 }
 
-type drawioAlignmentPress struct {
-	action           drawioAction
-	alignment        drawio.Alignment
-	active, released bool
+type drawioButtonPress struct {
+	action   drawioAction
+	key      string
+	released bool
 }
 
 type drawioAlignmentInfo struct {
@@ -219,6 +210,9 @@ func (v *view) drawioAlignmentReason() string {
 	if v.syncFailed || v.diagram == nil || v.host.Buffer == nil {
 		return "当前图纸尚未就绪"
 	}
+	if page := v.currentPage(); page != nil && !page.Model.HasBaseLayer {
+		return diagramBaseLayerHint
+	}
 	if len(v.drawSelection.ids) < 2 {
 		return "按 Ctrl 点击图形可多选"
 	}
@@ -234,7 +228,7 @@ func (v *view) drawioAlignmentReason() string {
 		info = drawioAlignmentInfo{buffer: v.host.Buffer, version: v.host.Buffer.Version(), page: v.pageIndex,
 			pageEpoch: v.pageEpoch, selectionEpoch: v.drawSelection.epoch, ready: true}
 		if err := v.diagram.ValidatePositionTargets(v.pageIndex, v.drawSelection.ids); err != nil {
-			info.reason = err.Error()
+			info.reason = "请仅选择基础图层中可移动的独立图形。\n" + err.Error()
 		}
 		v.alignInfo = info
 	}
@@ -251,61 +245,78 @@ var drawioAlignmentButtons = []struct {
 	{"drawio.align.top", "顶对齐", drawio.AlignTop},
 	{"drawio.align.center-y", "垂直居中", drawio.AlignCenterY},
 	{"drawio.align.bottom", "底对齐", drawio.AlignBottom},
+	{"drawio.distribute.x", "水平等距", drawio.DistributeHorizontal},
+	{"drawio.distribute.y", "垂直等距", drawio.DistributeVertical},
 }
 
 func (v *view) observeDrawioInput(ev ui.InputEvent) {
 	if v.kind != kindDrawio {
 		return
 	}
-	if ev.Kind == ui.InputPointerDown && v.drawGesture.kind != drawioNoGesture {
-		v.drawGesture = drawioPointerGesture{}
+	if ev.Kind == ui.InputPointerDown && v.drawGesture.kind != drawioNoGesture && (!v.drawGesture.tool() || v.drawGesture.pressed) {
+		v.cancelGraphGesture()
 	}
 	if ev.Kind == ui.InputPointerDown || ev.Kind == ui.InputPointerUp && ev.Canceled ||
 		ev.Kind == ui.InputScroll || ev.Kind == ui.InputZoom || ev.Kind == ui.InputKeyDown &&
 		(ev.Mods != 0 || ev.Key != ui.KeyEnter && ev.Key != ui.KeySpace) {
-		v.alignPress = drawioAlignmentPress{}
+		v.drawPress = drawioButtonPress{}
 	}
+}
+
+// Capture the page, selection and source on press. A toolbar button can stay
+// mounted even while the split editor or another page takes over the buffer.
+func (v *view) diagramButtonClick(button ui.Element, key string) (drawioAction, bool) {
+	button.HandleInput(func(ev ui.InputEvent) bool {
+		switch ev.Kind {
+		case ui.InputPointerDown:
+			if ev.Button == 0 {
+				v.drawPress = drawioButtonPress{action: v.captureDrawioAction(), key: key}
+			}
+		case ui.InputPointerUp:
+			v.drawPress.released = !ev.Canceled && v.drawPress.key == key
+		case ui.InputKeyDown:
+			if ev.Mods == 0 && (ev.Key == ui.KeyEnter || ev.Key == ui.KeySpace) {
+				if ev.Repeat {
+					return true
+				}
+				v.drawPress = drawioButtonPress{action: v.captureDrawioAction(), key: key, released: true}
+			}
+		}
+		return false
+	})
+	if !button.Clicked() {
+		return drawioAction{}, false
+	}
+	press := v.drawPress
+	v.drawPress = drawioButtonPress{}
+	return press.action, press.released && press.key == key && v.sameDrawioSource(press.action)
 }
 
 func (v *view) drawDrawioAlignment(c *ui.Context) {
 	reason := v.drawioAlignmentReason()
 	ui.Text(c, fmt.Sprintf("已选择 %d 个图形", len(v.drawSelection.ids))).Bold().FontSize(13)
-	for row := 0; row < 2; row++ {
+	for row := 0; row*3 < len(drawioAlignmentButtons); row++ {
 		ui.Row(c.Key(row)).FillWidth().Shrink(0).Gap(4).Children(func() {
-			for _, spec := range drawioAlignmentButtons[row*3 : row*3+3] {
+			for _, spec := range drawioAlignmentButtons[row*3 : min(row*3+3, len(drawioAlignmentButtons))] {
+				distribute := spec.alignment == drawio.DistributeHorizontal || spec.alignment == drawio.DistributeVertical
+				hint := spec.label
+				if distribute {
+					hint += " · 至少选三个图形，固定两端并均分空隙"
+				}
+				disabled := reason != "" || distribute && len(v.drawSelection.ids) < 3
 				button := ui.Button(c.Key(spec.key), spec.label).Label(spec.label).Key(spec.key).KeepFocus().Grow(1).MinWidth(0).
-					Height(30).FontSize(11).Padding(3, 2).Disabled(reason != "").Tooltip(spec.label)
-				button.HandleInput(func(ev ui.InputEvent) bool {
-					if ev.Kind == ui.InputPointerDown && ev.Button == 0 {
-						v.alignPress = drawioAlignmentPress{action: v.captureDrawioAction(), alignment: spec.alignment, active: true}
-					} else if ev.Kind == ui.InputPointerUp {
-						if ev.Canceled {
-							v.alignPress = drawioAlignmentPress{}
-						} else {
-							v.alignPress.released = true
-						}
-					} else if ev.Kind == ui.InputKeyDown && ev.Mods == 0 && (ev.Key == ui.KeyEnter || ev.Key == ui.KeySpace) {
-						if ev.Repeat {
-							return true
-						}
-						v.alignPress = drawioAlignmentPress{action: v.captureDrawioAction(), alignment: spec.alignment, active: true, released: true}
-					}
-					return false
-				})
-				if button.Clicked() {
-					press := v.alignPress
-					v.alignPress = drawioAlignmentPress{}
-					if press.active && press.released && press.alignment == spec.alignment {
-						v.applyDrawioPositions(press.action, func(d *drawio.Document) ([]drawio.PositionUpdate, error) {
-							return d.PlanAlignment(press.action.page, press.action.ids, spec.alignment)
-						})
-					}
+					Height(30).FontSize(11).Padding(3, 2).Disabled(disabled).Tooltip(hint).Description(hint)
+				if action, clicked := v.diagramButtonClick(button, spec.key); clicked {
+					v.applyDrawioPositions(action, func(d *drawio.Document) ([]drawio.PositionUpdate, error) {
+						return d.PlanAlignment(action.page, action.ids, spec.alignment)
+					})
 				}
 			}
 		})
 	}
 	if reason != "" {
 		ui.Text(c, reason).FontSize(11).TextColor(c.Theme().Warning).MaxLines(4).Ellipsis("…").Tooltip(reason)
+		return
 	}
-	ui.Text(c, "Ctrl 点击切换选择；Shift 拖动空白框选。拖动已选图形可整组移动。").FontSize(11).TextColor(c.Theme().TextMuted)
+	ui.Text(c, "拖动选区可一起移动 · Esc 取消").FontSize(11).TextColor(c.Theme().TextMuted)
 }

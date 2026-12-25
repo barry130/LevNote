@@ -2,7 +2,7 @@ package graphview
 
 import (
 	"errors"
-	"math"
+	"fmt"
 	"slices"
 
 	"github.com/egoist/mygo/ui"
@@ -15,6 +15,8 @@ const (
 	drawioNoGesture drawioGestureKind = iota
 	drawioMarquee
 	drawioMove
+	drawioConnect
+	drawioPlace
 )
 
 type drawioPointerGesture struct {
@@ -27,24 +29,46 @@ type drawioPointerGesture struct {
 	candidates                         []string
 	origins                            map[string]drawio.PositionUpdate
 	dx, dy                             float64
+	snap                               drawioSnap
+	pressed, focused                   bool
+	shape                              drawio.ShapeSpec
+	target                             string
+	targetBlocked                      bool
+}
+
+func (g *drawioPointerGesture) tool() bool {
+	return g.kind == drawioConnect || g.kind == drawioPlace
 }
 
 func (v *view) drawioGestureCurrent(g drawioPointerGesture) bool {
 	return g.kind != drawioNoGesture && v.sameDrawioSource(g.action) && !v.flushing && !v.CompositionActive() &&
+		(g.kind == drawioMarquee || !v.host.ReadOnly && !g.action.buffer.InGroup() && v.currentPage() != nil && !v.currentPage().ReadOnly) &&
 		v.canvasRect == g.canvas && v.zoom == g.zoom && v.panX == g.panX && v.panY == g.panY && !v.syncFailed
 }
 
 func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 	g := v.captureDrawioAction()
+	tool := v.drawGesture.tool()
 	if v.flushing || v.CompositionActive() {
+		v.cancelGraphGesture()
 		return true
 	}
 	v.ensureSynced(nil)
-	if !v.sameDrawioSource(g) || v.syncFailed {
+	if !v.sameDrawioSource(g) || v.syncFailed || tool && !v.drawGesture.tool() {
 		return true
 	}
-	id, hit := v.drawioNodeAt(ev.X, ev.Y)
-	retains := hit && ev.Button == 0 && ev.Mods&ui.Cmd == 0 && ev.Clicks < 2 && v.drawSelection.members[id] && id == v.selectedID && v.connectSource == ""
+	if v.drawGesture.tool() {
+		if ev.Button != 0 || !v.drawioGestureCurrent(v.drawGesture) {
+			v.cancelGraphGesture()
+			return true
+		}
+		v.canvasHandle.Focus()
+		v.drawGesture.pressed = true
+		return v.moveDrawioPointer(ev)
+	}
+	localX, localY := ev.X-v.canvasRect.X, ev.Y-v.canvasRect.Y
+	id, hit := v.drawioNodeAt(localX, localY)
+	retains := hit && ev.Button == 0 && ev.Mods&ui.Cmd == 0 && ev.Clicks < 2 && v.drawSelection.members[id] && id == v.selectedID
 	if !retains {
 		var err error
 		g, err = v.flushDrawioAction(g)
@@ -63,7 +87,7 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 	}
 	v.panning = false
 	if !hit {
-		if edge, ok := v.drawioEdgeAt(ev.X, ev.Y); ok {
+		if edge, ok := v.drawioEdgeAt(localX, localY); ok {
 			v.cancelGraphGesture()
 			if ev.Mods&ui.Cmd != 0 {
 				v.addWarning("多选仅包含图形")
@@ -90,14 +114,6 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 		v.refreshLabelDraft()
 		return true
 	}
-	if v.connectSource != "" && !v.drawioMultiSelected() {
-		source := v.connectSource
-		v.connectSource = ""
-		if source != id {
-			v.addDiagramConnector(source, id)
-		}
-		return true
-	}
 	if ev.Clicks >= 2 {
 		v.cancelGraphGesture()
 		v.setDrawioSingle(id)
@@ -111,21 +127,11 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 		v.setDrawioSingle(id)
 	}
 	v.refreshLabelDraft()
-	if v.host.ReadOnly || v.host.Buffer.InGroup() {
+	if v.host.ReadOnly || v.currentPage().ReadOnly || v.host.Buffer.InGroup() {
 		return true
-	}
-	if err := v.diagram.ValidatePositionTargets(v.pageIndex, v.drawSelection.ids); err != nil {
-		v.reportDrawioAction(v.captureDrawioAction(), err)
-		return true
-	}
-	origins := make(map[string]drawio.PositionUpdate, len(v.drawSelection.ids))
-	for _, node := range v.currentPage().Model.Nodes {
-		if v.drawSelection.members[node.ID] {
-			origins[node.ID] = drawio.PositionUpdate{CellID: node.ID, X: node.X, Y: node.Y}
-		}
 	}
 	v.drawGesture = drawioPointerGesture{kind: drawioMove, action: v.captureDrawioAction(), canvas: v.canvasRect, zoom: v.zoom,
-		panX: v.panX, panY: v.panY, startX: ev.X, startY: ev.Y, currentX: ev.X, currentY: ev.Y, origins: origins}
+		panX: v.panX, panY: v.panY, startX: ev.X, startY: ev.Y, currentX: ev.X, currentY: ev.Y}
 	// Maintain legacy single-drag state for consumers and ensureSynced guard.
 	if len(v.drawSelection.ids) <= 1 {
 		v.draggingID = id
@@ -139,11 +145,14 @@ func (v *view) moveDrawioPointer(ev ui.InputEvent) bool {
 		return false
 	}
 	if !v.drawioGestureCurrent(*g) {
-		v.drawGesture = drawioPointerGesture{}
-		v.draggingID = ""
+		v.cancelGraphGesture()
 		return true
 	}
 	g.currentX, g.currentY = ev.X, ev.Y
+	if g.tool() {
+		v.previewDrawioTool(ev)
+		return true
+	}
 	distance := max(abs32(ev.X-g.startX), abs32(ev.Y-g.startY))
 	if g.kind == drawioMarquee {
 		g.moved = distance >= 4
@@ -172,16 +181,39 @@ func (v *view) moveDrawioPointer(ev ui.InputEvent) bool {
 	g.moved = distance >= 1
 	if !g.moved {
 		g.dx, g.dy = 0, 0
+		g.snap.x, g.snap.y = drawioGuide{}, drawioGuide{}
 		return true
+	}
+	// A click can select and edit a label even on an imported layer whose
+	// geometry is not editable. Scan the source only on an actual drag.
+	if g.origins == nil {
+		if err := v.diagram.ValidatePositionTargets(g.action.page, g.action.ids); err != nil {
+			action := g.action
+			v.cancelGraphGesture()
+			v.reportDrawioAction(action, fmt.Errorf("无法移动，请选用基础图层中的独立图形：%w", err))
+			return true
+		}
+		g.origins = make(map[string]drawio.PositionUpdate, len(g.action.ids))
+		for _, node := range v.currentPage().Model.Nodes {
+			if v.drawSelection.members[node.ID] {
+				g.origins[node.ID] = drawio.PositionUpdate{CellID: node.ID, X: node.X, Y: node.Y}
+			}
+		}
+		g.snap = v.drawioSnapTargets(g.origins)
 	}
 	primary, ok := g.origins[g.action.primary]
 	if !ok {
-		v.drawGesture = drawioPointerGesture{}
+		v.cancelGraphGesture()
 		return true
 	}
-	// Snap the primary once in float64. Every member receives this same delta.
-	g.dx = math.Round((primary.X+float64(ev.X-g.startX)/float64(g.zoom))/4)*4 - primary.X
-	g.dy = math.Round((primary.Y+float64(ev.Y-g.startY)/float64(g.zoom))/4)*4 - primary.Y
+	dx, dy := float64(ev.X-g.startX)/float64(g.zoom), float64(ev.Y-g.startY)/float64(g.zoom)
+	g.dx, g.dy = g.snap.delta(dx, dy, primary.X, primary.Y, g.zoom, ev.Mods&ui.Alt != 0)
+	if dx == 0 && g.dx != 0 {
+		g.dx, g.snap.x = 0, drawioGuide{}
+	}
+	if dy == 0 && g.dy != 0 {
+		g.dy, g.snap.y = 0, drawioGuide{}
+	}
 	return true
 }
 
@@ -193,9 +225,14 @@ func (v *view) endDrawioPointer(ev ui.InputEvent) bool {
 		v.moveDrawioPointer(ev)
 	}
 	g := v.drawGesture
-	v.drawGesture = drawioPointerGesture{}
-	v.draggingID = ""
+	v.cancelGraphGesture()
 	if ev.Canceled || !g.moved || !v.drawioGestureCurrent(g) {
+		return true
+	}
+	if g.tool() {
+		if g.pressed {
+			v.commitDrawioTool(g)
+		}
 		return true
 	}
 	if g.kind == drawioMarquee {
@@ -204,7 +241,7 @@ func (v *view) endDrawioPointer(ev ui.InputEvent) bool {
 		if g.extend {
 			ids = slices.Clone(g.action.ids)
 			for _, id := range g.candidates {
-				if !slices.Contains(ids, id) {
+				if !v.drawSelection.members[id] {
 					ids = append(ids, id)
 				}
 			}
@@ -220,10 +257,7 @@ func (v *view) endDrawioPointer(ev ui.InputEvent) bool {
 	if g.dx == 0 && g.dy == 0 {
 		return true
 	}
-	v.applyDrawioPositions(g.action, func(document *drawio.Document) ([]drawio.PositionUpdate, error) {
-		if err := document.ValidatePositionTargets(g.action.page, g.action.ids); err != nil {
-			return nil, err
-		}
+	v.applyDrawioPositions(g.action, func(*drawio.Document) ([]drawio.PositionUpdate, error) {
 		updates := make([]drawio.PositionUpdate, 0, len(g.action.ids))
 		for _, id := range g.action.ids {
 			original, ok := g.origins[id]
@@ -238,8 +272,9 @@ func (v *view) endDrawioPointer(ev ui.InputEvent) bool {
 }
 
 func drawioMarqueeBox(g drawioPointerGesture) ui.Rect {
-	x1, y1 := clamp32(g.startX, 0, g.canvas.W), clamp32(g.startY, 0, g.canvas.H)
-	x2, y2 := clamp32(g.currentX, 0, g.canvas.W), clamp32(g.currentY, 0, g.canvas.H)
+	c := g.canvas
+	x1, y1 := clamp32(g.startX, c.X, c.X+c.W), clamp32(g.startY, c.Y, c.Y+c.H)
+	x2, y2 := clamp32(g.currentX, c.X, c.X+c.W), clamp32(g.currentY, c.Y, c.Y+c.H)
 	return ui.Rect{X: min32(x1, x2), Y: min32(y1, y2), W: abs32(x2 - x1), H: abs32(y2 - y1)}
 }
 
@@ -255,17 +290,20 @@ func (v *view) drawioPreviewPosition(node drawio.Node) (float64, float64, bool) 
 
 func (v *view) drawDrawioGesture(p *ui.Painter, canvas ui.Rect, theme *ui.Theme) {
 	g := v.drawGesture
+	if g.tool() {
+		v.drawDrawioTool(p, canvas, theme)
+	}
 	if g.kind != drawioMarquee || !g.moved {
 		return
 	}
 	box := drawioMarqueeBox(g)
-	box.X += canvas.X
-	box.Y += canvas.Y
 	p.Fill(box, theme.Accent.Alpha(0.12), 0)
 	p.Stroke(box, theme.Accent, 0, 1)
-	for _, node := range v.currentPage().Model.Nodes {
-		if slices.Contains(g.candidates, node.ID) {
-			rect := v.diagramNodeBox(node, canvas)
+	page := v.currentPage()
+	v.ensureNodeIndex(page)
+	for _, id := range g.candidates {
+		if index, ok := v.nodeIndex[id]; ok {
+			rect := v.diagramNodeBox(page.Model.Nodes[index], canvas)
 			p.Stroke(rect, theme.Accent, 0, 2)
 		}
 	}

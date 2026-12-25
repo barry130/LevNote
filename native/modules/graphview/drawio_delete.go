@@ -126,14 +126,7 @@ func (v *view) deleteDrawioCell() bool {
 		buffer.Version() != version+1 || buffer.String() != value {
 		return true
 	}
-	boundary := func(offset int) int {
-		offset = max(0, min(offset, buffer.LenUTF16()))
-		if _, err := buffer.SliceUTF16(offset, offset); errors.Is(err, text.ErrSurrogate) {
-			offset--
-		}
-		return offset
-	}
-	selection = text.Range{Anchor: boundary(selection.Anchor), Head: boundary(selection.Head)}
+	selection = clampGraphSelection(buffer, selection)
 	version++
 	if buffer.Selection() != selection {
 		return true

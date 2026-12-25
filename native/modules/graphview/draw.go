@@ -2,6 +2,7 @@ package graphview
 
 import (
 	"encoding/json"
+	"fmt"
 	"math"
 	"strings"
 
@@ -13,7 +14,10 @@ import (
 func (v *view) drawCanvas(p *ui.Painter, r ui.Rect) {
 	v.frameNodes, v.frameLabels, v.frameLabelUses, v.frameHiddenLabels, v.frameEdges = 0, 0, 0, 0, 0
 	if v.drawGesture.kind != drawioNoGesture && (r != v.drawGesture.canvas || !v.drawioGestureCurrent(v.drawGesture)) {
-		v.drawGesture = drawioPointerGesture{}
+		v.cancelGraphGesture()
+	}
+	if v.topicDrag != nil && (r != v.topicDrag.canvas || !v.topicDragCurrent()) {
+		v.topicDrag = nil
 	}
 	v.canvasRect = r
 	theme := p.Theme()
@@ -23,7 +27,9 @@ func (v *view) drawCanvas(p *ui.Painter, r ui.Rect) {
 	}
 	v.centerPendingDiagramCell()
 	v.centerOutlineTarget()
-	v.drawGrid(p, r, theme)
+	if v.kind == kindDrawio {
+		v.drawGrid(p, r, theme)
+	}
 	p.Clip(r, 0, func() {
 		switch v.kind {
 		case kindMindmap:
@@ -33,7 +39,10 @@ func (v *view) drawCanvas(p *ui.Painter, r ui.Rect) {
 			v.drawDrawioGesture(p, r, theme)
 		}
 	})
-	if v.frameHiddenLabels > 0 {
+	if g := v.topicDrag; g != nil && g.delta != (mindmap.Point{}) {
+		hint := fmt.Sprintf("偏移 %+.0f, %+.0f   ·   Esc 取消", g.base.X+g.delta.X, g.base.Y+g.delta.Y)
+		p.Text(r.X+12, r.Y+r.H-24, hint, 12, theme.TextMuted)
+	} else if v.frameHiddenLabels > 0 && !v.drawGesture.tool() {
 		p.Text(r.X+8, r.Y+r.H-20, "概览中部分标签已隐藏；放大或选中节点查看", 11, theme.TextMuted)
 	}
 	if v.syncFailed || v.mind == nil && v.diagram == nil {
@@ -71,8 +80,14 @@ func (v *view) drawMindmap(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 	if v.mind == nil {
 		return
 	}
-	for _, edge := range v.layout.Edges {
-		color := theme.Border
+	for i, edge := range v.layout.Edges {
+		if v.topicDrag != nil {
+			edge = v.topicDrag.previewEdge(i, edge, v.layout.Kind)
+		}
+		color, ok := graphColor(edge.DefaultColor)
+		if !ok {
+			color = theme.Accent
+		}
 		if edge.Color != "" {
 			if parsed, ok := graphColor(edge.Color); ok {
 				color = parsed
@@ -81,18 +96,14 @@ func (v *view) drawMindmap(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 		fromX, fromY := v.worldToScreen(float32(edge.FromPoint.X), float32(edge.FromPoint.Y))
 		toX, toY := v.worldToScreen(float32(edge.ToPoint.X), float32(edge.ToPoint.Y))
 		from, to := [2]float32{r.X + fromX, r.Y + fromY}, [2]float32{r.X + toX, r.Y + toY}
-		clippedFrom, clippedTo, visible := clipSegment(from, to, r)
-		if !visible {
-			continue
-		}
-		v.frameEdges++
-		points := [2][2]float32{clippedFrom, clippedTo}
-		p.StrokePolyline(points[:], max32(1.2, 1.5*v.zoom), color)
-		if intersects(ui.Rect{X: to[0], Y: to[1]}, r) {
-			drawArrow(p, from, to, color, v.zoom)
+		if drawBranch(p, r, from, to, edge.Vertical, color, v.zoom) {
+			v.frameEdges++
 		}
 	}
 	for _, node := range v.layout.Nodes {
+		if v.topicDrag != nil && v.topicDrag.id == node.ID {
+			node = v.topicDrag.previewNode(node)
+		}
 		box := ui.Rect{
 			X: r.X + (float32(node.X)*v.zoom + v.panX),
 			Y: r.Y + (float32(node.Y)*v.zoom + v.panY),
@@ -102,33 +113,27 @@ func (v *view) drawMindmap(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 		if !intersects(box, r) {
 			continue
 		}
-		fill := theme.Surface
-		stroke := theme.Border
-		textColor := theme.Text
-		if node.ID == v.mind.RootID() {
-			fill = theme.Accent.Alpha(0.16)
-			stroke = theme.Accent
-		}
+		fill, stroke := ui.Hex(node.Paint.Fill), ui.Hex(node.Paint.Stroke)
+		textColor := ui.Hex(mindmap.CompositeInk(fill.R, fill.G, fill.B))
 		if source := node.Node; source != nil {
 			fill, stroke, textColor = mindmapNodeColors(source, fill, stroke, textColor)
-		}
-		styledSelection := false
-		if node.ID == v.selectedID {
-			if node.Node != nil && node.Node.Style != nil {
-				if value, exists := objectString(*node.Node.Style, "border"); exists {
-					_, styledSelection = graphColor(value)
+			if node.AutoFill && node.Depth > 0 && theme.Dark {
+				strength := float32(0.28)
+				if node.Depth > 1 {
+					strength = 0.12
 				}
-			}
-			if !styledSelection {
-				stroke = theme.Accent
+				fill = theme.Background.Mix(ui.Hex(node.Paint.Stroke), strength)
+				textColor = ui.Hex(mindmap.CompositeInk(fill.R, fill.G, fill.B))
+			} else if fill.A < 255 && source.Style != nil {
+				if _, hasInk := source.Style.Get("color"); !hasInk {
+					ground := fill.Over(theme.Background)
+					textColor = ui.Hex(mindmap.CompositeInk(ground.R, ground.G, ground.B))
+				}
 			}
 		}
 		v.drawNodeBox(p, node.ID, box, "rounded", fill, stroke, theme.Font, textColor, v.zoom, func() string { return boundedMindmapLabel(node.Node, node.Text) })
-		if styledSelection {
-			// The selection is an outer affordance, not a replacement for a
-			// document's real border. Nodes without border keep the old baseline.
-			ring := ui.Rect{X: box.X - 4, Y: box.Y - 4, W: box.W + 8, H: box.H + 8}
-			p.Stroke(ring, theme.Accent, max32(4, min32(box.W, box.H)*0.16)+4, 1.5)
+		if node.ID == v.selectedID {
+			drawSelectionRing(p, box, theme.Accent, max32(4, min32(box.W, box.H)*0.16))
 		}
 		if node.Collapsed {
 			badge := ui.Rect{X: box.X + box.W - 13, Y: box.Y + box.H/2 - 7, W: 14, H: 14}
@@ -164,36 +169,76 @@ func (v *view) drawDiagram(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 			stroke = max32(2.6, 2.4*v.zoom)
 		}
 		p.StrokePolyline(points, stroke, color)
-		drawArrow(p, points[len(points)-2], points[len(points)-1], color, v.zoom)
+		if graphStyleValue(edge.Style, "endArrow") != "none" {
+			drawArrow(p, points[len(points)-2], points[len(points)-1], color, v.zoom)
+		}
+		if edge.PlainText != "" {
+			v.drawEdgeLabel(p, edge, points, r, theme)
+		}
+	}
+	if g := &v.drawGesture; g.moved && (g.kind == drawioMove || g.kind == drawioPlace) {
+		v.drawSnapGuides(p, r, theme.Accent)
 	}
 	for _, node := range page.Model.Nodes {
 		box := v.diagramNodeBox(node, r)
 		if !intersects(box, r) {
 			continue
 		}
-		fill := theme.SurfaceHover
-		stroke := theme.Border
-		textColor := theme.Text
-		if value := graphStyleValue(node.Style, "fillColor"); value != "" {
-			if parsed, ok := graphColor(value); ok {
-				fill = parsed
-			}
-		}
-		if value := graphStyleValue(node.Style, "strokeColor"); value != "" {
-			if parsed, ok := graphColor(value); ok {
-				stroke = parsed
-			}
-		}
-		if value := graphStyleValue(node.Style, "fontColor"); value != "" {
-			if parsed, ok := graphColor(value); ok {
-				textColor = parsed
-			}
-		}
-		if v.drawioSelected(node.ID) {
-			stroke = theme.Accent
-		}
+		fill, stroke, textColor := diagramColors(node.Style, theme)
 		v.drawNodeBox(p, node.ID, box, node.Shape, fill, stroke, theme.Font, textColor, v.zoom, func() string { return boundedLabel(node.PlainText) })
+		if v.drawioSelected(node.ID) {
+			drawSelectionRing(p, box, theme.Accent, 2)
+		}
 	}
+}
+
+func diagramColors(style string, theme *ui.Theme) (ui.Color, ui.Color, ui.Color) {
+	fill, ok := graphColor(graphStyleValue(style, "fillColor"))
+	if !ok {
+		fill = theme.SurfaceHover
+		if ground, ok := drawio.FillForLabel(style); ok {
+			fill = ui.Hex(ground)
+		}
+	}
+	stroke, ok := graphColor(graphStyleValue(style, "strokeColor"))
+	if !ok {
+		stroke = theme.Border
+	}
+	return fill, stroke, diagramInk(style, fill.Over(theme.Background))
+}
+
+func diagramInk(style string, ground ui.Color) ui.Color {
+	if color, ok := graphColor(graphStyleValue(style, "fontColor")); ok {
+		return color
+	}
+	return ui.Hex(drawio.ReadableInk(ground.R, ground.G, ground.B))
+}
+
+func (v *view) drawEdgeLabel(p *ui.Painter, edge drawio.Edge, path [][2]float32, canvas ui.Rect, theme *ui.Theme) {
+	// Like the SVG exporter, use the two vertex centers for attached ends.
+	// The clipped perimeter points are asymmetric for different-sized nodes.
+	center := func(id string, fallback [2]float32) [2]float32 {
+		if index, ok := v.nodeIndex[id]; ok {
+			box := v.diagramNodeBox(v.currentPage().Model.Nodes[index], canvas)
+			return [2]float32{box.X + box.W/2, box.Y + box.H/2}
+		}
+		return fallback
+	}
+	start, end := center(edge.SourceID, path[0]), center(edge.TargetID, path[len(path)-1])
+	size := clamp32(14*v.zoom, 10, 18)
+	layout := v.labelLayout(edge.ID, theme.Font, size, 180, func() string { return boundedLabel(edge.PlainText) })
+	if layout == nil {
+		return
+	}
+	w, h := layout.Size()
+	x, y := (start[0]+end[0]-w)/2, (start[1]+end[1]-h)/2-3*v.zoom
+	p.Fill(ui.Rect{X: x - 3, Y: y - 1, W: w + 6, H: h + 2}, theme.Background, 3)
+	p.TextLayout(layout, x, y, diagramInk(edge.Style, theme.Background))
+}
+
+func drawSelectionRing(p *ui.Painter, box ui.Rect, accent ui.Color, radius float32) {
+	ring := ui.Rect{X: box.X - 4, Y: box.Y - 4, W: box.W + 8, H: box.H + 8}
+	p.Stroke(ring, accent, radius+4, 1.75)
 }
 
 func (v *view) drawNodeBox(
@@ -238,7 +283,7 @@ func (v *view) drawNodeBox(
 			p.FillPath(path, fill)
 			p.StrokePath(path, strokeWidth, stroke)
 		case drawio.ShapeRounded, "a11-unsupported":
-			radius := max32(4, min32(box.W, box.H)*0.16)
+			radius := min32(box.W, box.H) * 0.15
 			p.Fill(box, fill, radius)
 			p.Stroke(box, stroke, radius, strokeWidth)
 		default:
@@ -247,7 +292,8 @@ func (v *view) drawNodeBox(
 		}
 	}
 	fontSize := max32(10, min32(18, 14*zoom))
-	layout := v.labelLayout(id, fontFamily, fontSize, max32(box.W-16, 24), text)
+	padding := min32(16, 12*zoom)
+	layout := v.labelLayout(id, fontFamily, fontSize, max32(box.W-padding, 24), text)
 	if layout == nil {
 		return
 	}
@@ -333,16 +379,16 @@ func (v *view) diagramEdgePoints(edge drawio.Edge, canvas ui.Rect) ([][2]float32
 	if len(points) > 1 {
 		next = ui.Point{X: points[1][0], Y: points[1][1]}
 	}
-	if hasSource {
-		start = rectBoundary(source, next)
-	}
 	previous := start
+	if hasSource {
+		start = diagramBoundary(page.Model.Nodes[sourceIndex].Shape, source, next, len(edge.Points) > 0)
+	}
 	if len(points) > 1 {
 		last := points[len(points)-1]
 		previous = ui.Point{X: last[0], Y: last[1]}
 	}
 	if hasTarget {
-		end = rectBoundary(target, previous)
+		end = diagramBoundary(page.Model.Nodes[targetIndex].Shape, target, previous, len(edge.Points) > 0)
 	}
 	points[0] = [2]float32{start.X, start.Y}
 	points = append(points, [2]float32{end.X, end.Y})
@@ -350,21 +396,10 @@ func (v *view) diagramEdgePoints(edge drawio.Edge, canvas ui.Rect) ([][2]float32
 	return points, true
 }
 
-func rectBoundary(box ui.Rect, toward ui.Point) ui.Point {
-	cx, cy := box.X+box.W/2, box.Y+box.H/2
-	dx, dy := toward.X-cx, toward.Y-cy
-	if dx == 0 && dy == 0 {
-		return ui.Point{X: cx, Y: cy}
-	}
-	scaleX, scaleY := float32(math.Inf(1)), float32(math.Inf(1))
-	if dx != 0 {
-		scaleX = (box.W / 2) / abs32(dx)
-	}
-	if dy != 0 {
-		scaleY = (box.H / 2) / abs32(dy)
-	}
-	scale := min32(scaleX, scaleY)
-	return ui.Point{X: cx + dx*scale, Y: cy + dy*scale}
+func diagramBoundary(shape string, box ui.Rect, toward ui.Point, routed bool) ui.Point {
+	rect := drawio.Rect{X: float64(box.X), Y: float64(box.Y), Width: float64(box.W), Height: float64(box.H)}
+	point := drawio.ConnectorBoundary(shape, rect, drawio.Point{X: float64(toward.X), Y: float64(toward.Y)}, routed)
+	return ui.Point{X: float32(point.X), Y: float32(point.Y)}
 }
 
 func mindmapNodeColors(node *mindmap.Node, fill, stroke, text ui.Color) (ui.Color, ui.Color, ui.Color) {

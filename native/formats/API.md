@@ -287,15 +287,25 @@ if err != nil {
 // 由宿主处理 warnings，再以“不覆盖已有文件”的写入入口发布 html。
 ```
 
-实际常量是 `BlockHeading`、`BlockParagraph`、`BlockCode`、`BlockList`、
-`BlockQuote`、`BlockHTML`、`BlockDivider`、`BlockDocBlock`。块的 `Range`
+块类型有 `BlockHeading`、`BlockParagraph`、`BlockCode`、`BlockList`、
+`BlockQuote`、`BlockHTML`、`BlockDivider`、`BlockDocBlock`、`BlockTable`。块的 `Range`
 包含语法，`TextRange` 指向可编辑正文；`Level`、`Language`、`Ordered`、
 `Start`、`Items`、`DocBlock` 都是 `Block` 的直接字段，没有单独的
 包围这些字段的 `Heading` 或 `Code` 子对象。
 
-行内常量是 `InlineBold`、`InlineItalic`、`InlineCode`、`InlineLink`。
-`InlineSpan` 含 `Kind/Range/Text/Href`。解析器识别的是有限子集；不支持
-的语法保留在原文中并按可见文本和警告处理，不以重新序列化偷偷修正原文。
+`InlineSpan` 含 `Kind/Range/Text/Href`，可描述强调、行内代码、链接、图片、
+数学公式和脚注等。解析器对超出支持范围的语法保留原文，并提供警告。
+
+`InlineFootnote` 和 `InlineFootnoteDefinition` 的 `Href` 存储脚注标签。
+`Document.FootnoteTarget(kind, key)` 返回当前文档中定义或首次引用的字节范围。
+索引按首次引用顺序编号，HTML 的本地跳转锚点使用标记的源码字节位置。
+`WalkNoteReferences` 供索引和阅读视图识别双链与标签，回调收到的 `InlineNote`
+和 `InlineTag` 仍按原文导出。
+
+`Block.HasFormula()` 和 `Block.HasMermaid()` 标记可预览的代码块。
+`LayoutMermaid` 为预览与 SVG 输出提供相同的流程图和时序图布局，
+含回路连线及嵌套分组。语法或预算问题可通过 `Block.MermaidProblem()` 读取。
+
 `DocBlockRef` 保留属性、额外键、载荷和来源范围，不自行加载引用文件。
 缺少必需 `---` 分隔符时返回含完整原文的 `BlockCode` 并发出警告，
 缺失结束围栏也会警告；不会访问不存在的下一行或形成重叠块范围。
@@ -629,7 +639,9 @@ if err != nil {
 两者均返回模型、问题列表和 error。宿主不能忽略问题列表：未知构造保留
 不代表原生画布能完整显示。导图通过 `Document.Serialize(SerializeOptions)`
 序列化，未修改时保留原输入；修改后的 JSON 会重新组织格式并保留未知字段
-（零值选项默认为两空格缩进、LF）。
+（零值选项用两空格缩进，多行原文沿用第一个换行符和文末有无换行的约定）。
+新文档、无换行符的紧凑 JSON 和显式 `ForceCanonical` 默认使用 LF 并在文末换行，
+`LineEnding` 可指定 LF 或 CRLF。
 图纸的受支持编辑基于源 XML 范围修改；压缩页为只读，避免把没有可靠写回
 规则的预览变成编辑。具体方法以各包的导出类型为准。
 

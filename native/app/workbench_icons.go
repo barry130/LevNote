@@ -8,11 +8,18 @@ func workbenchSVG(body string) *ui.SVG {
 	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">` + body + `</svg>`))
 }
 
+// Two offset leaves share a 16-unit grid. The reverse contour cuts an L
+// through the front page so the paper shows through in either theme.
+var workbenchBrandIcon = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M2 3v10q0 1 1 1h10l-2 2H3q-3 0-3-3V5z"/>
+    <path d="M5.5 0H11v3.5Q11 5 12.5 5H16v5.5Q16 12 14.5 12h-9Q4 12 4 10.5v-9Q4 0 5.5 0z M7 3v7h6V8H9V3z"/>
+    <path d="M12 0l4 4h-3q-1 0-1-1z"/>
+</svg>`))
+
 var (
 	workbenchBookmarkIcon    = workbenchSVG(`<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>`)
 	workbenchBookmarkedIcon  = workbenchSVG(`<path fill="currentColor" d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>`)
 	workbenchCollectIcon     = workbenchSVG(`<rect x="7" y="3" width="14" height="16" rx="2"/><path d="M3 7v12a3 3 0 0 0 3 3h10M11 8h6M11 12h6M11 16h3"/>`)
-	workbenchBrandIcon       = workbenchSVG(`<path d="M6.5 5v11.5a2 2 0 0 0 2 2H17.5" stroke-width="2.3"/><path d="M12.5 5.5h5v5" stroke-width="2.1"/><path d="M11.5 11.5l6-6" stroke-width="2.1"/>`)
 	workbenchFilesIcon       = workbenchSVG(`<path d="M3 7a2 2 0 0 1 2-2h4.2l2 2.4H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>`)
 	workbenchOutlineIcon     = workbenchSVG(`<path d="M9 5h11M9 12h8M9 19h11"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/>`)
 	workbenchSearchIcon      = workbenchSVG(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>`)
@@ -26,6 +33,8 @@ var (
 	workbenchChevronIcon     = workbenchSVG(`<path d="m9 6 6 6-6 6"/>`)
 	workbenchNoticeIcon      = workbenchSVG(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5m0 4v.1"/>`)
 	workbenchPlusIcon        = workbenchSVG(`<path d="M12 5v14M5 12h14"/>`)
+	workbenchWriteIcon       = workbenchSVG(`<path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M17.5 3.5a2.12 2.12 0 0 1 3 3l-10 10-4 1 1-4zM16 5l3 3"/>`)
+	workbenchTasksIcon       = workbenchSVG(`<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m7.5 12 3 3 6-6"/>`)
 	workbenchSaveIcon        = workbenchSVG(`<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2M17 21v-8H7v8M7 3v5h8"/>`)
 	workbenchShapesIcon      = workbenchSVG(`<path d="m8 3 5 9H3L8 3M18.5 21a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 15h10v7H3z"/>`)
 	workbenchCommandIcon     = workbenchSVG(`<path d="M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9zm0 0v6m0-6h6m-6 6v2.5A2.5 2.5 0 1 1 6.5 15H9zm6-6h2.5A2.5 2.5 0 1 0 15 6.5V9zm0 6v2.5a2.5 2.5 0 1 0 2.5-2.5H15zm0-6v6"/>`)
@@ -50,4 +59,83 @@ var (
 	workbenchImageIcon       = workbenchSVG(`<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-8 8"/>`)
 	workbenchSaveCopyIcon    = workbenchSVG(`<path d="M17 21H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9l4 4v11a2 2 0 0 1-2 2zM14 4v4h4M8 15h6m-3-3v6"/>`)
 	workbenchTrashIcon       = workbenchSVG(`<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12zM10 11v6M14 11v6"/>`)
+	workbenchLockIcon        = workbenchSVG(`<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>`)
+	workbenchTagIcon         = workbenchSVG(`<path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1"/>`)
+	workbenchLinkIcon        = workbenchSVG(`<path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/>`)
+	workbenchWrapIcon        = workbenchSVG(`<path d="M3 5h18M3 11h14a4 4 0 0 1 0 8h-6m3-3-3 3 3 3M3 17h3"/>`)
+	workbenchFontIcon        = workbenchSVG(`<path d="M3 19 9 5l6 14M5 14h8M16 12h5m-2.5 0v7"/>`)
+	workbenchLineIcon        = workbenchSVG(`<path d="M3 6h18M3 18h18M11 12h10M3 9l3 3-3 3"/>`)
 )
+
+func workbenchCommandIconFor(id string) *ui.SVG {
+	switch id {
+	case "file.new.markdown":
+		return workbenchMarkdownIcon
+	case "file.new.text":
+		return workbenchDocumentIcon
+	case "file.new.mindmap", "library.graph":
+		return workbenchDiagramIcon
+	case "file.new.drawio":
+		return workbenchShapesIcon
+	case "file.open":
+		return workbenchOpenFileIcon
+	case "file.folder", "view.files":
+		return workbenchFolderIcon
+	case "file.save":
+		return workbenchSaveIcon
+	case "file.saveAs":
+		return workbenchSaveCopyIcon
+	case "file.close", "language.cancel":
+		return workbenchCloseIcon
+	case "navigation.documents":
+		return workbenchCollectIcon
+	case "navigation.line", "language.definition":
+		return workbenchLineIcon
+	case "navigation.find":
+		return workbenchReplaceIcon
+	case "library.files", "language.references":
+		return workbenchSearchIcon
+	case "library.search":
+		return workbenchFolderFindIcon
+	case "library.tasks":
+		return workbenchTasksIcon
+	case "library.tags":
+		return workbenchTagIcon
+	case "library.relations", "library.follow":
+		return workbenchLinkIcon
+	case "library.back":
+		return workbenchHistoryIcon
+	case "fold.current":
+		return workbenchChevronIcon
+	case "fold.unfoldCurrent", "fold.unfoldAll":
+		return workbenchChevronDownIcon
+	case "fold.refresh":
+		return workbenchRefreshIcon
+	case "language.analyze", "view.source":
+		return workbenchCodeIcon
+	case "language.symbols", "view.outline", "view.lineNumbers":
+		return workbenchOutlineIcon
+	case "language.info", "workbench.issues":
+		return workbenchNoticeIcon
+	case "language.complete", "language.rename":
+		return workbenchWriteIcon
+	case "view.preview":
+		return workbenchPreviewIcon
+	case "view.split":
+		return workbenchSplitIcon
+	case "view.sidebar":
+		return workbenchSidebarIcon
+	case "view.theme":
+		return workbenchMoonIcon
+	case "view.wrap":
+		return workbenchWrapIcon
+	case "view.font.increase", "view.font.decrease", "view.fonts":
+		return workbenchFontIcon
+	case "workbench.settings":
+		return workbenchSettingsIcon
+	case "workbench.plugins":
+		return workbenchPluginsIcon
+	default:
+		return workbenchCommandIcon
+	}
+}

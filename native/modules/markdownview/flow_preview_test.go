@@ -47,8 +47,8 @@ func TestFlowPreviewSourceToggleCopyAndEdit(t *testing.T) {
 
 func TestFlowPreviewUnsupportedAndIncompleteFences(t *testing.T) {
 	for _, tc := range []struct{ lang, body, close string }{
-		{"mermaid", "sequenceDiagram\nA->>B: hello\n", "```\n"},
-		{"MERMAID", "graph TD\nA-->A\n", "```\n"},
+		{"mermaid", "sequenceDiagram\nA->>B: hello\npar parallel\nend\n", "```\n"},
+		{"MERMAID", "graph TD\nA-->A\nclassDef custom fill:red\n", "```\n"},
 		{"mermaid", flowPreviewBody, ""},
 	} {
 		v := Adapter().Create(editor.Host{Buffer: text.New("```" + tc.lang + "\n" + tc.body + tc.close)}).(*View)

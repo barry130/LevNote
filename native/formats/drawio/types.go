@@ -120,6 +120,9 @@ type Model struct {
 	Edges          []Edge
 	Bounds         Rect
 	ReadOnlyReason string
+	// HasBaseLayer is a presentation hint from the parsed XML. Every edit
+	// revalidates the private source, including individual cell eligibility.
+	HasBaseLayer bool
 }
 
 // Scene aliases Model; callers that expect drawio's "scene" terminology can

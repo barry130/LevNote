@@ -86,8 +86,11 @@ func (d *Document) AddShape(pageIndex int, spec ShapeSpec) (string, error) {
 	default:
 		return "", fmt.Errorf("%w: %q", ErrInvalidShape, spec.Shape)
 	}
-	if !finite(spec.X) || !finite(spec.Y) || !finite(spec.Width) || !finite(spec.Height) ||
-		spec.Width <= 0 || spec.Height <= 0 {
+	return d.insertShape(page, spec, styleForShape(spec.Shape))
+}
+
+func (d *Document) insertShape(page *Page, spec ShapeSpec, style string) (string, error) {
+	if !validPositionBounds(spec.X, spec.Y, spec.Width, spec.Height) {
 		return "", ErrInvalidGeometry
 	}
 	if !validXMLCharacters(spec.Text) {
@@ -108,14 +111,21 @@ func (d *Document) AddShape(pageIndex int, spec ShapeSpec) (string, error) {
 		parent = "1"
 	}
 	cell := "<mxCell id=\"" + escapeAttr(id) + "\" value=\"" + escapeAttr(spec.Text) +
-		"\" style=\"" + escapeAttr(styleForShape(spec.Shape)) + "\" vertex=\"1\" parent=\"" +
+		"\" style=\"" + escapeAttr(style) + "\" vertex=\"1\" parent=\"" +
 		escapeAttr(parent) + "\"><mxGeometry x=\"" + formatFloat(spec.X) + "\" y=\"" +
 		formatFloat(spec.Y) + "\" width=\"" + formatFloat(spec.Width) + "\" height=\"" +
 		formatFloat(spec.Height) + "\" as=\"geometry\"/></mxCell>"
-	return id, d.insertAt(page.rootClose, cell)
+	if err := d.insertAt(page.rootClose, cell); err != nil {
+		return "", err
+	}
+	return id, nil
 }
 
 func (d *Document) AddConnector(pageIndex int, spec ConnectorSpec) (string, error) {
+	return d.insertConnector(pageIndex, spec, "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;")
+}
+
+func (d *Document) insertConnector(pageIndex int, spec ConnectorSpec, style string) (string, error) {
 	page, err := d.writablePage(pageIndex)
 	if err != nil {
 		return "", err
@@ -149,12 +159,14 @@ func (d *Document) AddConnector(pageIndex int, spec ConnectorSpec) (string, erro
 	if parent == "" {
 		parent = "1"
 	}
-	style := "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;"
 	cell := "<mxCell id=\"" + escapeAttr(id) + "\" value=\"" + escapeAttr(spec.Text) +
 		"\" style=\"" + escapeAttr(style) + "\" edge=\"1\" parent=\"" + escapeAttr(parent) +
 		"\" source=\"" + escapeAttr(spec.SourceID) + "\" target=\"" + escapeAttr(spec.TargetID) +
 		"\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell>"
-	return id, d.insertAt(page.rootClose, cell)
+	if err := d.insertAt(page.rootClose, cell); err != nil {
+		return "", err
+	}
+	return id, nil
 }
 
 func (d *Document) writablePage(index int) (*Page, error) {
@@ -226,9 +238,21 @@ func pageHasCell(page *Page, id string) bool {
 }
 
 func (d *Document) nextCellID(page *Page) string {
+	used := make(map[string]bool, len(page.Model.Nodes)+len(page.Model.Edges))
+	for _, node := range page.Model.Nodes {
+		used[node.ID] = true
+	}
+	for _, edge := range page.Model.Edges {
+		used[edge.ID] = true
+		used[edge.SourceID], used[edge.TargetID] = true, true
+	}
+	return nextUnusedCellID(used)
+}
+
+func nextUnusedCellID(used map[string]bool) string {
 	for index := 1; ; index++ {
 		candidate := "levnote-" + strconv.Itoa(index)
-		if !pageHasCell(page, candidate) {
+		if !used[candidate] {
 			return candidate
 		}
 	}

@@ -91,6 +91,13 @@ type OutlineSource interface {
 type OutlineNavigator interface{ NavigateOutlineItem(id string) error }
 type CurrentOutlineProvider interface{ CurrentOutlineItem() (id string, ok bool) }
 
+// NoteNavigator uses UTF-16 source offsets for local reader navigation.
+// The host must verify the buffer snapshot before restoring a viewport.
+type NoteNavigator interface {
+	NoteViewport() int
+	RevealNote(offset int) error
+}
+
 // OutlineProvider is the legacy mounted-view contract. New hosts should use
 // Adapter.Outline and OutlineNavigator for fallible, source-mode-safe access.
 type OutlineProvider interface {
@@ -106,6 +113,10 @@ type Host struct {
 	Report           func(error)
 	OpenReference    func(string)
 	InsertLocalImage func(owner View)
+	// OpenNote receives a revalidated UTF-16 range in the mounted buffer.
+	// An empty tag follows the indexed note at that range. This channel
+	// accepts no URL or filesystem path from the view.
+	OpenNote func(owner View, syntax text.Range, tag string) error
 	// RecoverDraft opens unsynchronized text as a new unsaved document. The
 	// originating view may clear its draft only after this succeeds.
 	RecoverDraft func(title, content string) error

@@ -179,7 +179,8 @@ func (a *App) libraryPinnedSearches(c *ui.Context, style workbenchStyle) {
 			kitTooltip(c, button, label, style)
 			if button.Clicked() && !panel.composing {
 				panel.query, panel.scope, panel.submitAfterFilter = pin.Query, pin.Scope, false
-				panel.relationDirection, panel.followLink = pin.Direction, false
+				panel.relationDirection = pin.Direction
+				panel.cancelFollow()
 				panel.input.Focus()
 				if panel.namesOnly && pin.Scope != search.Files {
 					a.indexLibrary(false)

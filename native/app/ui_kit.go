@@ -9,30 +9,31 @@ import (
 
 func splitTooltipSpec(spec string) (string, string) {
 	title, shortcut, ok := strings.Cut(spec, " · ")
-	if !ok {
+	if !ok || !(strings.HasPrefix(shortcut, "Ctrl+") || shortcut == "Esc") {
 		return spec, ""
 	}
 	return strings.TrimSpace(title), strings.TrimSpace(shortcut)
 }
 
-// kitTooltip renders a custom Codex-style floating tooltip pill with a crisp
-// title and optional monospace shortcut keycap after the theme TooltipDelay.
+// TooltipBase only paints a popover. Disabled controls also need the guidance
+// on their accessibility node, since they cannot receive keyboard focus.
 func kitTooltip(c *ui.Context, anchor ui.Element, spec string, s workbenchStyle) {
 	if spec == "" {
 		return
 	}
+	anchor.Description(spec)
 	title, shortcut := splitTooltipSpec(spec)
 	ui.TooltipBase(c, anchor, func(tip ui.Element) {
-		tip.Padding(5, 9).Radius(8).
+		tip.MaxWidth(400).Padding(6, 10).Radius(7).
 			Background(s.TooltipBg).
 			Border(1, s.TooltipBorder).
 			InsetShadow(0, 1, 0, 0, ui.RGBA(255, 255, 255, 0.08)).
 			Shadow(0, 8, 22, -4, ui.RGBA(0, 0, 0, 0.34)).
 			Children(func() {
 				ui.Row(c).Gap(7).AlignItems(ui.Center).Children(func() {
-					ui.Text(c, title).FontSize(11.5).FontWeight(500).TextColor(s.TooltipText).SingleLine()
+					ui.Text(c, title).MinWidth(0).FontSize(12).FontWeight(500).TextColor(s.TooltipText)
 					if shortcut != "" {
-						ui.Text(c, shortcut).Font("monospace").FontSize(10.5).TextColor(s.TooltipText.Alpha(0.88)).
+						ui.Text(c, shortcut).Shrink(0).FontSize(11.5).TextColor(s.TooltipText).
 							Padding(1, 5).Radius(4).Background(s.TooltipKeyBg).SingleLine()
 					}
 				})
@@ -40,29 +41,8 @@ func kitTooltip(c *ui.Context, anchor ui.Element, spec string, s workbenchStyle)
 	})
 }
 
-// kitBrandMark renders the elevated LevNote squircle emblem with subtle
-// vertical sheen and top specular highlight.
-func kitBrandMark(c *ui.Context, size float32, s workbenchStyle) ui.Element {
-	radius := size * 0.28
-	iconSize := size * 0.52
-	top := ui.Hex("#282c3a")
-	bottom := ui.Hex("#14161f")
-	fg := ui.Hex("#ffffff")
-	border := ui.RGBA(255, 255, 255, 0.14)
-	if s.Theme.Dark {
-		top = ui.Hex("#2c3144")
-		bottom = ui.Hex("#1a1d28")
-		fg = ui.Hex("#f4f6fc")
-		border = ui.RGBA(255, 255, 255, 0.14)
-	}
-	return ui.Row(c).Width(size).Height(size).Radius(radius).Shrink(0).
-		Gradient(top, bottom, 180).
-		Border(1, border).
-		InsetShadow(0, 1, 0, 0, ui.RGBA(255, 255, 255, 0.24)).
-		Shadow(0, 3, 10, -2, s.ControlShadow).
-		Justify(ui.Center).AlignItems(ui.Center).Children(func() {
-		ui.Icon(c, workbenchBrandIcon).Size(iconSize, iconSize).TextColor(fg)
-	})
+func kitBrandMark(c *ui.Context, size float32, s workbenchStyle) {
+	ui.Icon(c, workbenchBrandIcon).Size(size, size).Shrink(0).TextColor(s.Theme.Text)
 }
 
 // kitFileAccent returns a refined semantic tint for file type icons so tabs
@@ -90,40 +70,21 @@ func kitStatusDot(c *ui.Context, color ui.Color) ui.Element {
 	})
 }
 
-// kitKeycap renders a tactile physical keycap badge for keyboard shortcuts.
+// Use the current UI font for hints, including user-selected local fonts.
 func kitKeycap(c *ui.Context, keys string, s workbenchStyle) ui.Element {
-	return ui.Text(c, keys).Font("monospace").FontSize(10.5).FontWeight(500).TextColor(s.Theme.Text).
-		Padding(2, 6).Radius(5).Shrink(0).SingleLine().
-		Background(s.Elevated).Border(1, s.SheetBorder).
-		InsetShadow(0, 1, 0, 0, s.Specular).
-		Shadow(0, 1, 2, 0, s.ControlShadow)
+	return ui.Text(c, keys).FontSize(11).TextColor(s.Subtle).Shrink(0).SingleLine().
+		Padding(1, 5).Radius(4).Background(s.Elevated).Border(1, s.SoftBorder)
 }
 
-// kitPrimaryButton renders a high-contrast primary action with subtle vertical
-// sheen, top specular bevel, and soft elevation shadow.
 func kitPrimaryButton(c *ui.Context, label string, s workbenchStyle) ui.Element {
-	b := ui.PrimaryButton(c, label).Height(36).Padding(0, 16).Radius(9).FontSize(13).FontWeight(500)
-	if s.Theme.Dark {
-		top, bottom := ui.Hex("#ffffff"), ui.Hex("#e4e6ef")
-		if b.Pressed() {
-			top, bottom = ui.Hex("#dcdff0"), ui.Hex("#cfd3e2")
-		} else if b.Hovered() {
-			top, bottom = ui.Hex("#ffffff"), ui.Hex("#eef0f7")
-		}
-		b.Gradient(top, bottom, 180).TextColor(ui.Hex("#101116")).
-			Shadow(0, 2, 10, -2, ui.RGBA(0, 0, 0, 0.45))
-	} else {
-		top, bottom := ui.Hex("#262836"), ui.Hex("#14151c")
-		if b.Pressed() {
-			top, bottom = ui.Hex("#111218"), ui.Hex("#090a0e")
-		} else if b.Hovered() {
-			top, bottom = ui.Hex("#303344"), ui.Hex("#1b1d26")
-		}
-		b.Gradient(top, bottom, 180).TextColor(ui.Hex("#ffffff")).
-			InsetShadow(0, 1, 0, 0, ui.RGBA(255, 255, 255, 0.18)).
-			Shadow(0, 2, 10, -2, ui.RGBA(15, 23, 42, 0.24))
+	b := ui.PrimaryButton(c, label).Height(36).Padding(0, 16).Radius(8).FontSize(13).FontWeight(500)
+	fill := s.Theme.Accent
+	if b.Pressed() {
+		fill = s.Theme.AccentPressed
+	} else if b.Hovered() {
+		fill = s.Theme.AccentHover
 	}
-	return b
+	return b.Background(fill).TextColor(s.Theme.AccentText).Border(0, ui.Transparent)
 }
 
 // kitSecondaryButton renders a crisp elevated surface button with specular edge.
@@ -169,13 +130,8 @@ func kitSwitch(c *ui.Context, key, label string, on bool, tooltip string, s work
 		trackColor := s.Well
 		trackBorder := s.SheetBorder
 		if on {
-			if s.Theme.Dark {
-				trackColor = ui.Hex("#e8ebf5")
-				trackBorder = ui.RGBA(255, 255, 255, 0.25)
-			} else {
-				trackColor = ui.Hex("#181920")
-				trackBorder = ui.RGBA(0, 0, 0, 0.16)
-			}
+			trackColor = s.Theme.Accent
+			trackBorder = s.Theme.Accent
 		} else if b.Hovered() {
 			trackColor = s.Theme.SurfaceHover
 		}
@@ -185,61 +141,13 @@ func kitSwitch(c *ui.Context, key, label string, on bool, tooltip string, s work
 		travel := r.W - knobSize - 4
 		knobX := r.X + 2 + travel*progress
 		knobRect := ui.Rect{X: knobX, Y: r.Y + 2, W: knobSize, H: knobSize}
-		knobColor := ui.Hex("#ffffff")
-		if on && s.Theme.Dark {
-			knobColor = ui.Hex("#101116")
+		knobColor := s.Subtle
+		if on {
+			knobColor = s.Theme.AccentText
 		}
 		p.Shadow(knobRect, knobSize/2, 0, 1, 3, 0, ui.RGBA(0, 0, 0, 0.28))
 		p.Fill(knobRect, knobColor, knobSize/2)
 	})
 	kitTooltip(c, b, tooltip, s)
 	return b
-}
-
-// kitActionCard renders a custom Codex creation card with a softly tinted
-// rounded icon tile, subtle hover lift, ambient shadow, and right chevron.
-func kitActionCard(c *ui.Context, key, title, desc string, icon *ui.SVG, tintFg, tintBg ui.Color, compact bool, s workbenchStyle) ui.Element {
-	cardH := float32(72)
-	tileSize := float32(36)
-	padV, padH := float32(12), float32(14)
-	if compact {
-		cardH = 60
-		tileSize = 32
-		padV, padH = 9, 12
-	}
-	card := workbenchButton(c.Key(key), "").Label("新建 "+title).
-		Grow(1).MinWidth(176).Height(cardH).Padding(padV, padH).Radius(8).
-		Border(1, s.SheetBorder).Justify(ui.Start).AlignItems(ui.Center)
-	if card.Pressed() {
-		card.Background(s.Theme.SurfacePressed).AnimatePose(ui.Pose{Y: 0}, ui.Snappy)
-	} else if card.Hovered() {
-		card.Background(s.Elevated).
-			InsetShadow(0, 1, 0, 0, s.Specular).
-			Shadow(0, 8, 22, -6, s.CardShadow).
-			AnimatePose(ui.Pose{Y: -1.5}, ui.Snappy)
-	} else {
-		card.Background(s.Card).
-			InsetShadow(0, 1, 0, 0, s.Specular).
-			Shadow(0, 1, 3, -1, s.CardShadow).
-			AnimatePose(ui.Pose{Y: 0}, ui.Snappy)
-	}
-	card.Children(func() {
-		ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
-			ui.Row(c).Width(tileSize).Height(tileSize).Radius(9).Shrink(0).
-				Background(tintBg).Border(1, tintFg.Alpha(0.18)).
-				Justify(ui.Center).AlignItems(ui.Center).Children(func() {
-				ui.Icon(c, icon).Size(17, 17).TextColor(tintFg)
-			})
-			ui.Column(c).Grow(1).MinWidth(0).Gap(2).Children(func() {
-				ui.Text(c, title).FontSize(13.5).FontWeight(600).TextColor(s.Theme.Text).SingleLine()
-				ui.Text(c, desc).FontSize(11.5).TextColor(s.Subtle).SingleLine()
-			})
-			chevronColor := s.Subtle.Alpha(0.55)
-			if card.Hovered() {
-				chevronColor = s.Theme.Text
-			}
-			ui.Icon(c, workbenchChevronIcon).Size(13, 13).TextColor(chevronColor).Shrink(0)
-		})
-	})
-	return card
 }

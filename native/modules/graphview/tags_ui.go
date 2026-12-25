@@ -222,7 +222,9 @@ func (v *view) drawTags(c *ui.Context) {
 			v.refreshTagDraft()
 			c.Invalidate()
 		}
-		ui.Text(c, info.summary).Label("当前节点标签摘要").MaxLines(2).Ellipsis("…").Tooltip(info.summary).FontSize(11).TextColor(theme.TextMuted)
+		if v.tagOpen || info.count > 0 {
+			ui.Text(c, info.summary).Label("当前节点标签摘要").MaxLines(2).Ellipsis("…").Tooltip(info.summary).FontSize(11).TextColor(theme.TextMuted)
+		}
 		if v.pendingTagDraft() && !v.tagOpen {
 			ui.Text(c, "有尚未添加的输入；展开后添加、放弃或恢复。").FontSize(11).TextColor(theme.Warning)
 		}

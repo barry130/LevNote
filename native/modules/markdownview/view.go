@@ -98,6 +98,7 @@ type View struct {
 	tableWindowKnown               bool
 	tablePaneCompact               bool
 	hasLinks                       bool
+	notes                          readingNotes
 	hasTables                      bool
 	outline                        *outlineSource
 	outlineCurrent                 string
@@ -151,6 +152,7 @@ func (v *View) refresh() {
 	// A local field may stay open, but obsolete parsed source must not survive
 	// an oversized host buffer merely because that field has a pending draft.
 	if v.checkPreviewSize() != nil {
+		v.notes = readingNotes{}
 		return
 	}
 	if v.draft != nil && v.loaded {
@@ -213,6 +215,7 @@ func (v *View) Release() {
 		return
 	}
 	v.doc = markdown.Document{}
+	v.notes = readingNotes{}
 	v.previewError = nil
 	v.clearWarningCache()
 	v.docBuffer, v.loaded = nil, false
@@ -391,6 +394,7 @@ func (v *View) Draw(c *ui.Context) {
 	}
 	v.linkModifiers = c.Modifiers()
 	v.refresh()
+	v.refreshReadingNotes()
 	// Use the committed pane, which excludes the app toolbar, status row
 	// and any format warning. Keep the compact layout through warning changes.
 	compactCell := v.cellEdit != nil && v.tablePaneCompact
@@ -421,10 +425,19 @@ func (v *View) Draw(c *ui.Context) {
 			return
 		}
 		addParagraphClicked := false
+		linkHint := ""
+		if len(v.notes.rows) > 0 {
+			linkHint = "单击双链或标签"
+			if v.hasLinks {
+				linkHint += " · "
+			}
+		}
+		if v.hasLinks {
+			linkHint += "链接 / 图片引用：Ctrl/Cmd+点击 · Tab 后 Enter"
+		}
 		if compactCell {
 			ui.Text(c, hint).Shrink(0).Padding(0, 12).FontSize(11).TextColor(c.Theme().TextMuted)
-			if v.hasLinks {
-				linkHint := "链接 / 图片引用：Ctrl/Cmd+点击 · Tab 后 Enter"
+			if linkHint != "" {
 				ui.Text(c, linkHint).Shrink(0).Padding(0, 12).FontSize(11).TextColor(c.Theme().TextMuted).
 					SingleLine().Description(linkHint).Tooltip(linkHint)
 			}
@@ -444,8 +457,7 @@ func (v *View) Draw(c *ui.Context) {
 					ui.Text(c, "ⓘ").Label("预览操作提示").Description(hint).Tooltip(hint).
 						FontSize(14).TextColor(c.Theme().TextMuted).SingleLine().Shrink(0)
 				}
-				if v.hasLinks {
-					linkHint := "链接 / 图片引用：Ctrl/Cmd+点击 · Tab 后 Enter"
+				if linkHint != "" {
 					ui.Text(c, "· "+linkHint).FontSize(11).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1).Tooltip(linkHint)
 				}
 				ui.Spacer(c)
@@ -458,6 +470,9 @@ func (v *View) Draw(c *ui.Context) {
 			if insertLocalImageClicked {
 				v.host.InsertLocalImage(v)
 			}
+		}
+		if v.notes.limited {
+			ui.Text(c, "双链与标签数量超过预览上限，后续标记请在源码中查看").Padding(0, padX).FontSize(11).TextColor(c.Theme().Warning)
 		}
 		if v.historyError != nil {
 			ui.Text(c, v.historyError.Error()).Padding(0, padX).MaxLines(2).Ellipsis("…").
@@ -507,7 +522,7 @@ func (v *View) Draw(c *ui.Context) {
 		// flush a draft and invalidate the next preview, but this pass continues
 		// to use one immutable parser/row snapshot and its original identities.
 		preview := previewSnapshot{v.doc, v.rows, v.docBuffer, v.version}
-		list := ui.List(c.Key("preview-list"), v.list, len(preview.rows)).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Padding(10, padX, 14, padX).Gap(2).
+		list := ui.List(c.Key("preview-list"), v.list, len(preview.rows)).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Padding(9, padX, 13, padX).Gap(0).
 			ItemKey(func(i int) any { return preview.rows[i].id }).Rows(func(row ui.ListRow) { v.drawPreviewRow(row.Context, preview, row.Index) })
 		if compactCell {
 			// Give the draft its natural height first. The virtualized preview

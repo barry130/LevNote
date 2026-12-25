@@ -207,7 +207,7 @@ func TestSlashAllTemplatesAtUnterminatedEOF(t *testing.T) {
 }
 
 func TestSlashAllOptionsReachable(t *testing.T) {
-	ids := strings.Fields("h1 h2 h3 task bullet ordered quote code table mermaid math")
+	ids := strings.Fields("h1 h2 h3 task bullet ordered quote code table mermaid sequence math")
 	if len(slashTemplates) != len(ids) {
 		t.Fatalf("template count: %d", len(slashTemplates))
 	}

@@ -157,6 +157,10 @@ func (v *view) clearDraft() {
 
 func (v *view) focusLabel() {
 	if v.draft != nil {
+		if v.inspectorHidden {
+			v.inspectorHidden = false
+			v.fitted = false
+		}
 		v.draft.input.Focus()
 	}
 }

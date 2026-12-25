@@ -5,6 +5,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/enginescene"
+	"levnote.local/native/formats/mindmap"
 )
 
 func sceneFinitePan(value float64) float32 {
@@ -67,36 +68,20 @@ func (v *sceneView) drawScene(p *ui.Painter, r ui.Rect) {
 	}
 	theme := p.Theme()
 	p.Fill(r, theme.Background, 0)
-	spacing := 40 * v.zoom
-	if spacing >= 18 && finiteSceneInput(r.W, r.H) {
-		// Iteration is bounded by viewport dimensions, never scene coordinates.
-		for x, count := float32(math.Mod(float64(v.panX), float64(spacing))), 0; x < r.W && count < 4096; x, count = x+spacing, count+1 {
-			if x >= 0 {
-				p.Line(r.X+x, r.Y, r.X+x, r.Y+r.H, 1, theme.Border.Alpha(0.35))
-			}
-		}
-		for y, count := float32(math.Mod(float64(v.panY), float64(spacing))), 0; y < r.H && count < 4096; y, count = y+spacing, count+1 {
-			if y >= 0 {
-				p.Line(r.X, r.Y+y, r.X+r.W, r.Y+y, 1, theme.Border.Alpha(0.35))
-			}
-		}
-	}
 	p.Clip(r, 0, func() {
 		for _, edge := range v.scene.Edges {
-			color := theme.Border
+			color := theme.Accent.Mix(theme.Background, 0.35)
 			if edge.Stroke != "" {
 				color = ui.Hex(edge.Stroke)
 			}
 			from, to := v.point(edge.From, r), v.point(edge.To, r)
-			a, b, ok := clipSegment(from, to, r)
-			if !ok {
-				continue
+			vertical := v.scene.Layout == mindmap.LayoutOrg
+			if target, ok := v.index[edge.ToID]; ok {
+				n := v.scene.Nodes[target]
+				vertical = edge.To.Y == n.Y || edge.To.Y == n.Y+n.Height
 			}
-			v.frameEdges++
-			points := [2][2]float32{a, b}
-			p.StrokePolyline(points[:], max32(1.2, 1.5*v.zoom), color)
-			if intersects(ui.Rect{X: to[0], Y: to[1]}, r) {
-				drawArrow(p, from, to, color, v.zoom)
+			if drawBranch(p, r, from, to, vertical, color, v.zoom) {
+				v.frameEdges++
 			}
 		}
 		for _, node := range v.scene.Nodes {
@@ -112,9 +97,7 @@ func (v *sceneView) drawScene(p *ui.Painter, r ui.Rect) {
 			p.Stroke(box, stroke, radius, max32(1, 1.25*v.zoom))
 			v.drawSceneLabel(p, node, box, theme.Font, textColor)
 			if node.ID == v.selectedID && node.Stroke != "" {
-				// Explicit document borders remain visible inside the selection ring.
-				ring := ui.Rect{X: box.X - 4, Y: box.Y - 4, W: box.W + 8, H: box.H + 8}
-				p.Stroke(ring, theme.Accent, radius+4, 1.5)
+				drawSelectionRing(p, box, theme.Accent, radius)
 			}
 			if node.Collapsed {
 				badge := ui.Rect{X: box.X + box.W - 13, Y: box.Y + box.H/2 - 7, W: 14, H: 14}
@@ -132,6 +115,8 @@ func sceneNodeColors(node enginescene.Node, selected string, theme *ui.Theme) (u
 	}
 	if node.Fill != "" {
 		fill = ui.Hex(node.Fill)
+		ground := fill.Over(theme.Background)
+		textColor = ui.Hex(mindmap.CompositeInk(ground.R, ground.G, ground.B))
 	}
 	if node.Stroke != "" {
 		stroke = ui.Hex(node.Stroke)

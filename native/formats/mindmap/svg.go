@@ -105,7 +105,9 @@ func emitSVG(svg *svgWriter, document *Document, layout LayoutResult) error {
 	width, height := bounds.Width+2*margin, bounds.Height+2*margin
 	svg.printf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s %s %s %s" width="%s" height="%s">`,
 		svgNumber(minX), svgNumber(minY), svgNumber(width), svgNumber(height), svgNumber(width), svgNumber(height))
-	svg.text(`<defs><marker id="mm-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="context-stroke"/></marker></defs>`)
+	if !layout.Styled {
+		svg.text(`<defs><marker id="mm-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="context-stroke"/></marker></defs>`)
+	}
 	svg.printf(`<rect x="%s" y="%s" width="%s" height="%s" fill="#ffffff"/>`,
 		svgNumber(minX), svgNumber(minY), svgNumber(width), svgNumber(height))
 	for _, edge := range layout.Edges {
@@ -113,6 +115,13 @@ func emitSVG(svg *svgWriter, document *Document, layout LayoutResult) error {
 			return svg.err
 		}
 		stroke := svgColor(edge.Color, "#78909c")
+		if layout.Styled {
+			a, b := CurveControls(edge.FromPoint, edge.ToPoint, edge.Vertical)
+			svg.printf(`<path d="M%s %s C%s %s %s %s %s %s" fill="none" stroke="%s" stroke-width="2"/>`,
+				svgNumber(edge.FromPoint.X), svgNumber(edge.FromPoint.Y), svgNumber(a.X), svgNumber(a.Y),
+				svgNumber(b.X), svgNumber(b.Y), svgNumber(edge.ToPoint.X), svgNumber(edge.ToPoint.Y), stroke)
+			continue
+		}
 		svg.printf(`<path d="M%s %s L%s %s" fill="none" stroke="%s" stroke-width="2" marker-end="url(#mm-arrow)"/>`,
 			svgNumber(edge.FromPoint.X), svgNumber(edge.FromPoint.Y), svgNumber(edge.ToPoint.X), svgNumber(edge.ToPoint.Y), stroke)
 	}
@@ -123,6 +132,12 @@ func emitSVG(svg *svgWriter, document *Document, layout LayoutResult) error {
 		fill, stroke, text := "#eef5f3", "#5f8178", "#17211e"
 		if node.ID == document.RootID() {
 			fill, stroke = "#d7ebe5", "#33766c"
+		}
+		if layout.Styled {
+			fill, stroke = svgColor(node.Paint.Fill, fill), svgColor(node.Paint.Stroke, stroke)
+			if rgba, valid := literalStyleRGBA(fill); valid {
+				text = readableInk(rgba)
+			}
 		}
 		fill, stroke, text = svgColors(node.Node, fill, stroke, text)
 		radius := math.Min(node.Width, node.Height) * 0.16
@@ -168,6 +183,13 @@ func svgColors(node *Node, fill, stroke, text string) (string, string, string) {
 	}
 	if value, ok := presentationObjectString(*node.Style, "background-color"); ok {
 		fill = svgColor(value, fill)
+		if rgba, valid := literalStyleRGBA(fill); valid && rgba&255 < 255 {
+			alpha := rgba & 255
+			overWhite := func(channel uint32) uint8 {
+				return uint8(((channel&255)*alpha+127)/255 + 255 - alpha)
+			}
+			text = CompositeInk(overWhite(rgba>>24), overWhite(rgba>>16), overWhite(rgba>>8))
+		}
 	}
 	if value, ok := presentationObjectString(*node.Style, "color"); ok {
 		text = svgColor(value, text)

@@ -151,6 +151,12 @@ func TestWorkbenchWelcomeNewDocumentIsUsableAtMinimumSize(t *testing.T) {
 	a := newTestApp(t, t.TempDir())
 	tester := ui.NewTester(a.View, 760, 480)
 	tester.Frame()
+	if !tester.HasText("本地工作台") || !tester.HasText("Ctrl+O 打开文件 · F1 命令面板") {
+		t.Fatalf("welcome identity or command hint is missing: %#v", tester.Texts())
+	}
+	if _, ok := tester.AccessByRole(ui.RoleButton, "LevNote"); ok {
+		t.Fatal("the brand should not be announced as a sidebar control")
+	}
 	for _, label := range []string{"打开文件", "新建 Markdown"} {
 		r, ok := tester.Find(label)
 		if !ok || r.W <= 0 || r.H <= 0 || r.X < 48 || r.X+r.W > 760 || r.Y+r.H > 451 {

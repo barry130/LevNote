@@ -96,9 +96,12 @@ func (v *view) drawFieldSelector(c *ui.Context) {
 			{fieldHyperLink, "链接", "字段：本地链接"},
 		} {
 			button := ui.Button(c.Key(int(option.field)), option.text).Label(option.label).
-				Grow(1).Height(28).Padding(4, 6).FontSize(12)
+				Grow(1).Height(28).Padding(4, 6).FontSize(12).Radius(6).
+				Border(0, ui.Color{}).Background(c.Theme().Background).TextColor(c.Theme().TextMuted)
 			if v.field == option.field {
-				button.Bind(&v.fieldHandle).Border(1, c.Theme().TextMuted).Background(c.Theme().SurfaceHover).Tooltip("当前字段")
+				button.Bind(&v.fieldHandle).Background(c.Theme().Selection).TextColor(c.Theme().Text).Tooltip("当前字段")
+			} else if button.Hovered() {
+				button.Background(c.Theme().SurfaceHover).TextColor(c.Theme().Text)
 			}
 			if button.Clicked() {
 				v.selectField(option.field)

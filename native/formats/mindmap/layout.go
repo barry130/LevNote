@@ -34,20 +34,25 @@ type SceneNode struct {
 	ChildCount      int
 	VisibleChildren int
 	BranchColor     string
+	Paint           TopicPaint
+	AutoFill        bool
 	Node            *Node
 }
 
 type SceneEdge struct {
-	ID        string
-	From      string
-	To        string
-	FromPoint Point
-	ToPoint   Point
-	Color     string
+	ID           string
+	From         string
+	To           string
+	FromPoint    Point
+	ToPoint      Point
+	Color        string
+	DefaultColor string
+	Vertical     bool
 }
 
 type LayoutResult struct {
 	Kind   string
+	Styled bool
 	Nodes  []SceneNode
 	Edges  []SceneEdge
 	Bounds Rect
@@ -138,6 +143,7 @@ func Layout(document *Document, options LayoutOptions) LayoutResult {
 		}
 	}
 	state.finishBounds()
+	state.applyDesign(document)
 	return result
 }
 

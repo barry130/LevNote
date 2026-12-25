@@ -32,7 +32,8 @@ func (v *view) fitCanvas() {
 	if width <= 0 || height <= 0 {
 		width, height = 320, 200
 	}
-	scale := min32((v.canvasRect.W-64)/width, (v.canvasRect.H-64)/height)
+	margin := min32(64, min32(v.canvasRect.W, v.canvasRect.H)*0.09)
+	scale := min32((v.canvasRect.W-margin)/width, (v.canvasRect.H-margin)/height)
 	if scale <= 0 {
 		scale = 0.2
 	}
@@ -83,26 +84,33 @@ func (v *view) drawioNodeAt(localX, localY float32) (string, bool) {
 	if page == nil {
 		return "", false
 	}
-	worldX, worldY := v.screenToWorld(localX, localY)
 	for index := len(page.Model.Nodes) - 1; index >= 0; index-- {
 		node := page.Model.Nodes[index]
-		x, y := v.displayNodePosition(node)
-		width := max(node.Width, 8)
-		height := max(node.Height, 8)
-		if float64(worldX) >= x && float64(worldX) <= x+width &&
-			float64(worldY) >= y && float64(worldY) <= y+height {
+		box := v.diagramNodeBox(node, ui.Rect{})
+		if diagramContourDistance(node.Shape, box, localX, localY, 0) == 0 {
 			return node.ID, true
 		}
 	}
 	return "", false
 }
 
+// Use the painted contour for both picking and the connection halo. Empty
+// corners of a polygon or ellipse should pass through to shapes behind it.
+func diagramContourDistance(shape string, box ui.Rect, x, y, halo float32) float64 {
+	if x < box.X-halo || x > box.X+box.W+halo || y < box.Y-halo || y > box.Y+box.H+halo {
+		return math.Inf(1)
+	}
+	exit := diagramBoundary(shape, box, ui.Point{X: x, Y: y}, false)
+	dx, dy := float64(x-exit.X), float64(y-exit.Y)
+	if dx*float64(x-box.X-box.W/2)+dy*float64(y-box.Y-box.H/2) <= 0 {
+		return 0
+	}
+	return math.Hypot(dx, dy)
+}
+
 func (v *view) displayNodePosition(node drawio.Node) (float64, float64) {
 	if x, y, ok := v.drawioPreviewPosition(node); ok {
 		return x, y
-	}
-	if v.draggingID == node.ID {
-		return node.X + float64(v.dragWorldX), node.Y + float64(v.dragWorldY)
 	}
 	return node.X, node.Y
 }

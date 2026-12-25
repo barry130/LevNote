@@ -272,7 +272,7 @@ func markdownWarningDetail(code, message string) string {
 	case "unmatched-math":
 		return "公式定界符不完整，原文保留"
 	case "footnote":
-		return "脚注引用暂不支持预览，原文保留"
+		return "脚注缺少对应引用或唯一定义，或标记格式无法识别，已保留原文"
 	case "unmatched-link":
 		return "链接标签不完整，原文保留"
 	case "unmatched-link-url":

@@ -66,12 +66,16 @@ func (a *App) Restore() {
 	defer func() { a.restoring = false }()
 	sessionPath := filepath.Join(a.configDir, "session.json")
 	snapshot, issues := session.Load(sessionPath)
+	a.deferredDrafts = snapshot.Deferred
 	for _, issue := range issues {
 		if issue.Path != "" && issue.Path != sessionPath {
 			a.report(fmt.Errorf("恢复会话：%s · %s · %s", issue.Path, issue.Reason, issue.Detail))
 		} else {
 			a.report(fmt.Errorf("恢复会话：%s · %s", issue.Reason, issue.Detail))
 		}
+	}
+	if a.deferredDrafts != nil {
+		a.report(errors.New("部分恢复数据暂时无法读取。保存会话时会保留未打开的草稿，解除文件占用后请重新启动 LevNote。"))
 	}
 	a.Root = snapshot.Root
 	// Load normalizes an omitted theme to system; a missing file leaves it empty.
@@ -242,6 +246,7 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 	}
 	lineNumbers := a.LineNumbers
 	builder := session.NewRecoveryBuilder(a.Root)
+	builder.KeepDeferred(a.deferredDrafts)
 	if err := builder.SetPreferences(session.Preferences{
 		Theme: theme, FontSize: a.FontSize,
 		FontFamily: a.FontFamily, MonoFontFamily: a.MonoFontFamily,

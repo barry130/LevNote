@@ -19,6 +19,8 @@ var slashIcons = map[string]*ui.SVG{
 	"table":   mdHistorySVG(`<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M12 10v10"/>`),
 	"mermaid": mdHistorySVG(`<rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>`),
 	"math":    mdHistorySVG(`<path d="M18 5H6l6 7-6 7h12"/>`),
+
+	"sequence": mdHistorySVG(`<path d="M4 3v18M20 3v18M7 8h10l-3-3m3 11H7l3 3"/>`),
 }
 
 type slashState struct {

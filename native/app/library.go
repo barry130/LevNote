@@ -27,6 +27,11 @@ type libraryPanel struct {
 	namesOnly, submitAfterFilter                      bool
 	collect                                           bool
 	followLink                                        bool
+	reading                                           *noteRequest
+	position                                          *noteLocation
+	trail                                             []noteLocation
+	mapView, goBack                                   bool
+	neighbors                                         search.NoteGraph
 	focus                                             noteFocus
 	relationDirection                                 string
 	relationIncoming, relationOutgoing                int
@@ -49,6 +54,10 @@ func (a *App) openLibrary(scope string) {
 }
 
 func (a *App) showLibrary(scope string, followLink bool) {
+	a.startLibrary(scope, followLink, nil)
+}
+
+func (a *App) startLibrary(scope string, followLink bool, request *noteRequest) {
 	panel := &a.library
 	if panel.open || a.ShowSettings || a.openDocuments.open || a.commandPalette.open {
 		return
@@ -65,8 +74,18 @@ func (a *App) showLibrary(scope string, followLink bool) {
 		a.report(err)
 		return
 	}
+	if request != nil && !request.current(origin) {
+		a.report(errNoteOwner)
+		return
+	}
 	panel.open, panel.root, panel.scope, panel.origin = true, a.Root, scope, origin
 	panel.followLink = followLink
+	if request != nil {
+		panel.query = request.tag
+		if followLink {
+			panel.reading = request
+		}
+	}
 	a.loadLibraryPins()
 	panel.input.Focus()
 	a.indexLibrary(false)
@@ -85,6 +104,8 @@ func (a *App) closeLibrary() {
 	panel.submitAfterFilter, panel.index, panel.origin = false, nil, nil
 	panel.collect = false
 	panel.focus, panel.followLink = noteFocus{}, false
+	panel.reading = nil
+	panel.mapView, panel.goBack, panel.neighbors = false, false, search.NoteGraph{}
 	panel.relationDirection, panel.relationIncoming, panel.relationOutgoing = "", 0, 0
 	panel.pins, panel.pinError = nil, ""
 	panel.rows, panel.pending, panel.query, panel.notice = nil, nil, "", ""
@@ -130,9 +151,10 @@ func (a *App) indexLibrary(force bool) {
 		panel.cache = nil
 	}
 	if force {
-		panel.followLink = false
+		panel.cancelFollow()
 	}
 	panel.focus = captureNoteFocus(panel.origin)
+	panel.neighbors = search.NoteGraph{}
 	panel.relationIncoming, panel.relationOutgoing = 0, 0
 	panel.index, panel.namesOnly, panel.filtering, panel.submitAfterFilter = nil, namesOnly, false, false
 	panel.loading, panel.notice, panel.rows, panel.pending, panel.collect = true, "", nil, nil, false
@@ -157,6 +179,7 @@ func (a *App) indexLibrary(force bool) {
 		return func() {
 			panel.loading = false
 			if err != nil {
+				panel.cancelFollow()
 				panel.notice = "无法读取工作区：" + err.Error()
 				panel.index = nil
 				return
@@ -177,19 +200,25 @@ func (a *App) filterLibrary() {
 		return
 	}
 	panel.filtering, panel.pending, panel.rows, panel.more, panel.collect = true, nil, nil, false, false
+	panel.neighbors = search.NoteGraph{}
 	panel.relationIncoming, panel.relationOutgoing = 0, 0
 	panel.notice = ""
 	panel.list = ui.ListState{Handle: panel.list.Handle}
-	tabID, direction, cursor := panel.focus.id, panel.relationDirection, -1
+	tabID, direction, cursor, mapView := panel.focus.id, panel.relationDirection, -1, panel.showingMap()
 	if panel.followLink && tabID != 0 && panel.focus.current(panel.origin) {
 		cursor = panel.origin.Doc.Buffer.Selection().Start()
+		if panel.reading != nil {
+			cursor = panel.reading.syntax.Start()
+		}
 	}
 	a.libraryJob(func(ctx context.Context) func() {
 		var rows []search.Clue
 		var more bool
 		var relations search.RelationResult
 		if scope == search.Relations {
-			if tabID != 0 {
+			if mapView {
+				relations = index.FindRelationGraph(ctx, tabID, query, direction)
+			} else if tabID != 0 {
 				relations = index.FindRelations(ctx, tabID, query, direction, cursor)
 			}
 			rows, more = relations.Rows, relations.More
@@ -199,10 +228,11 @@ func (a *App) filterLibrary() {
 		return func() {
 			panel.rows, panel.more, panel.filtering, panel.selected, panel.reveal = rows, more, false, 0, true
 			panel.relationIncoming, panel.relationOutgoing = relations.Incoming, relations.Outgoing
+			panel.neighbors = relations.Graph
 			if panel.followLink && !panel.composing {
 				panel.followCursorLink(relations.AtCursor, cursor)
-			} else if panel.submitAfterFilter && len(rows) > 0 && !panel.composing {
-				panel.pending = &rows[0]
+			} else if panel.submitAfterFilter && !panel.composing {
+				panel.pending = panel.selectedResult()
 			}
 			panel.submitAfterFilter, panel.followLink = false, false
 		}
@@ -216,7 +246,9 @@ func (a *App) changeLibraryScope(scope string) {
 		return
 	}
 	panel.scope, panel.submitAfterFilter = scope, false
-	panel.relationDirection, panel.followLink = "", false
+	panel.mapView = false
+	panel.relationDirection = ""
+	panel.cancelFollow()
 	if panel.namesOnly && scope != search.Files {
 		a.indexLibrary(false)
 		return
@@ -226,6 +258,10 @@ func (a *App) changeLibraryScope(scope string) {
 
 func (a *App) processLibrary() {
 	panel := &a.library
+	if panel.position != nil && !panel.position.current(a.Current(), a.Root) {
+		panel.position = nil
+		a.report(errNoteOwner)
+	}
 	if panel.graph != nil && (a.Current() == nil || panel.graph.TabID != a.Current().ID || a.Current().Mode == "source") {
 		panel.graph = nil
 	}
@@ -242,8 +278,19 @@ func (a *App) processLibrary() {
 	if panel.composing || panel.loading || panel.filtering {
 		return
 	}
+	if panel.goBack {
+		panel.goBack = false
+		a.returnNote()
+		return
+	}
+	if panel.reading != nil && !panel.reading.current(panel.origin) {
+		panel.cancelFollow()
+		panel.notice = errNoteOwner.Error()
+		return
+	}
 	if panel.scope == search.Relations && panel.focus.id != 0 && !panel.focus.current(panel.origin) {
 		panel.rows, panel.pending, panel.collect = nil, nil, false
+		panel.neighbors = search.NoteGraph{}
 		panel.relationIncoming, panel.relationOutgoing = 0, 0
 		panel.notice = "当前文档已变化，请重建线索"
 		return
@@ -277,6 +324,15 @@ func (a *App) processLibrary() {
 
 func (a *App) navigateLibrary(clue search.Clue) {
 	panel := &a.library
+	reading := panel.reading
+	reveal := revealTarget{clue: &clue}
+	if isKnowledgeClue(clue) && clue.LinkIssue == "" && panel.focus.current(panel.origin) {
+		from := currentNoteLocation(panel.origin, panel.root)
+		if reading != nil {
+			from.offset = reading.syntax.Start()
+		}
+		reveal.note = &noteJump{from: from, read: reading != nil}
+	}
 	var focus noteFocus
 	if panel.scope == search.Relations {
 		focus = panel.focus
@@ -287,7 +343,7 @@ func (a *App) navigateLibrary(clue search.Clue) {
 		for index, tab := range a.Tabs {
 			if tab.ID == clue.TabID && sameNativeFilePath(tab.path(), clue.Path) {
 				if a.selectChecked(index, func() error {
-					if focus.id != 0 && !focus.current(a.Current()) {
+					if focus.id != 0 && !focus.current(a.Current()) || reading != nil && !reading.current(a.Current()) {
 						return errors.New("当前文档已变化，请重新搜索关系")
 					}
 					if index >= len(a.Tabs) || a.Tabs[index] != tab || !sameNativeFilePath(tab.path(), clue.Path) {
@@ -298,7 +354,7 @@ func (a *App) navigateLibrary(clue search.Clue) {
 					}
 					return nil
 				}) && clue.Kind != search.Files {
-					if a.revealTab(tab, revealTarget{clue: &clue}) && clue.LinkIssue != "" {
+					if a.revealTab(tab, reveal) && clue.LinkIssue != "" {
 						a.Message = clue.LinkIssue + "，已定位链接原文"
 					}
 				}
@@ -308,9 +364,9 @@ func (a *App) navigateLibrary(clue search.Clue) {
 		a.Message = "原标签已关闭或另存，请重新搜索"
 		return
 	}
-	request := openRequest{path: clue.Path, library: &libraryNavigation{root: a.Root, origin: a.Current(), generation: panel.generation, focus: focus}}
+	request := openRequest{path: clue.Path, library: &libraryNavigation{root: a.Root, origin: a.Current(), generation: panel.generation, focus: focus, reading: reading}}
 	if clue.Kind != search.Files {
-		request.reveal = &revealTarget{clue: &clue}
+		request.reveal = &reveal
 	}
 	a.openRequests([]openRequest{request})
 }
@@ -320,12 +376,13 @@ type libraryNavigation struct {
 	origin     *Tab
 	generation uint64
 	focus      noteFocus
+	reading    *noteRequest
 }
 
 func (a *App) checkLibraryNavigation(target *libraryNavigation) error {
 	if target != nil && (a.Root != target.root || a.Current() != target.origin ||
 		a.library.generation != target.generation || a.restoring || a.shuttingDown.Load() ||
-		target.focus.id != 0 && !target.focus.current(target.origin)) {
+		target.focus.id != 0 && !target.focus.current(target.origin) || target.reading != nil && !target.reading.current(target.origin)) {
 		return errors.New("工作区或当前文档已变化，已取消打开线索")
 	}
 	return nil
@@ -430,6 +487,7 @@ func (a *App) revealClue(tab *Tab, clue search.Clue) bool {
 }
 
 func (a *App) applyGraphClue(tab *Tab) {
+	a.applyNotePosition(tab)
 	clue := a.library.graph
 	if clue == nil || clue.TabID != tab.ID {
 		return
@@ -469,7 +527,7 @@ func (a *App) libraryKey(key ui.TextKey) bool {
 	case ui.KeyEscape:
 		a.closeLibrary()
 	case ui.KeyDown, ui.KeyUp, ui.KeyEnter:
-		panel.followLink = false
+		panel.cancelFollow()
 		if key.Text() != panel.query {
 			panel.query, panel.submitAfterFilter = key.Text(), false
 			a.filterLibrary()
@@ -478,16 +536,20 @@ func (a *App) libraryKey(key ui.TextKey) bool {
 			panel.submitAfterFilter = key.Key == ui.KeyEnter
 			return true
 		}
-		if panel.selected < 0 || panel.selected >= len(panel.rows) {
+		if panel.selectedResult() == nil {
 			return true
+		}
+		count := len(panel.rows)
+		if panel.showingMap() {
+			count = len(panel.neighbors.Neighbors)
 		}
 		switch key.Key {
 		case ui.KeyDown:
-			panel.selected = min(panel.selected+1, len(panel.rows)-1)
+			panel.selected = min(panel.selected+1, count-1)
 		case ui.KeyUp:
 			panel.selected = max(0, panel.selected-1)
 		case ui.KeyEnter:
-			panel.pending = &panel.rows[panel.selected]
+			panel.pending = panel.selectedResult()
 		}
 		panel.reveal = true
 	default:
@@ -511,8 +573,8 @@ func (a *App) libraryDialog(c *ui.Context) {
 			case ui.InputCompose:
 				panel.composing = event.Text != ""
 				if panel.composing {
-					panel.followLink = false
-					panel.submitAfterFilter, panel.pending, panel.collect = false, nil, false
+					panel.cancelFollow()
+					panel.submitAfterFilter, panel.collect, panel.goBack = false, false, false
 				}
 			case ui.InputText:
 				panel.composing = false
@@ -528,7 +590,7 @@ func (a *App) libraryDialog(c *ui.Context) {
 				}
 				ui.Text(c, name).FontSize(12).TextColor(style.Subtle).Grow(1).MinWidth(0).SingleLine()
 				a.libraryPinButton(c)
-				if workbenchIconButton(c, "collect", "将搜索结果整理为草稿", workbenchCollectIcon, false, panel.composing || len(panel.rows) == 0, "将当前结果整理为 Markdown 草稿").KeepFocus().Clicked() {
+				if !panel.showingMap() && workbenchIconButton(c, "collect", "将搜索结果整理为草稿", workbenchCollectIcon, false, panel.composing || len(panel.rows) == 0, "将当前结果整理为 Markdown 草稿").KeepFocus().Clicked() {
 					panel.collect = true
 					c.Invalidate()
 				}
@@ -545,8 +607,13 @@ func (a *App) libraryDialog(c *ui.Context) {
 				panel.composing = false
 			}
 			if before != panel.query {
-				panel.submitAfterFilter, panel.followLink = false, false
+				panel.submitAfterFilter = false
+				panel.cancelFollow()
 				a.filterLibrary()
+			}
+			scopePadding := float32(6)
+			if width < 570 {
+				scopePadding = 2
 			}
 			kitSegmentTrack(c, "library-scopes", 32, style).FillWidth().Children(func() {
 				for _, scope := range libraryScopes {
@@ -554,7 +621,7 @@ func (a *App) libraryDialog(c *ui.Context) {
 					if label == "" {
 						label = "全部"
 					}
-					if workbenchSegmentButton(c, "scope-"+label, label, "筛选"+label, panel.scope == scope, panel.composing, style).Padding(0, 6).Grow(1).KeepFocus().Clicked() {
+					if workbenchSegmentButton(c, "scope-"+label, label, "筛选"+label, panel.scope == scope, panel.composing, style).Padding(0, scopePadding).Grow(1).KeepFocus().Clicked() {
 						a.changeLibraryScope(scope)
 					}
 				}
@@ -572,6 +639,9 @@ func (a *App) libraryDialog(c *ui.Context) {
 					if panel.more {
 						status = fmt.Sprintf("%d 个文件 · 显示前 %d 项匹配", panel.index.Files, len(panel.rows))
 					}
+					if panel.showingMap() {
+						status = panel.mapSummary()
+					}
 					if panel.index.Partial+panel.index.Skipped > 0 {
 						status += fmt.Sprintf(" · %d 项未完整检索", panel.index.Partial+panel.index.Skipped)
 					}
@@ -581,6 +651,9 @@ func (a *App) libraryDialog(c *ui.Context) {
 				}
 				summary := ui.Text(c, status).FontSize(11.5).TextColor(style.Subtle).SingleLine().Grow(1).MinWidth(0)
 				kitTooltip(c, summary, status+" · ↑↓ 选择，Enter 打开，Esc 返回", style)
+				if panel.showingMap() {
+					panel.mapFooter(c, style)
+				}
 			})
 		})
 	})
@@ -595,6 +668,10 @@ func (a *App) libraryDialog(c *ui.Context) {
 
 func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 	panel := &a.library
+	if panel.showingMap() && !panel.loading && !panel.filtering && panel.index != nil {
+		a.noteMap(c, style)
+		return
+	}
 	rows, generation := panel.rows, panel.generation
 	if len(rows) == 0 {
 		hint := "没有匹配内容，试试其他关键词或分类"
@@ -628,6 +705,7 @@ func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 			row := rows[index]
 			if isKnowledgeClue(row) {
 				if knowledgeRow(c, row, style) && panel.open && panel.generation == generation && !panel.composing {
+					panel.cancelFollow()
 					panel.pending = &rows[index]
 					c.Invalidate()
 				}
@@ -654,11 +732,13 @@ func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 				})
 			})
 			if button.Clicked() && panel.open && panel.generation == generation && !panel.composing {
+				panel.cancelFollow()
 				panel.pending = &rows[index]
 				c.Invalidate()
 			}
 		}).Grow(1).MinHeight(0).KeepFocus()
-		if list.Submitted() && !panel.composing && panel.selected >= 0 && panel.selected < len(rows) {
+		if list.Submitted() && panel.open && panel.generation == generation && !panel.composing && panel.selected >= 0 && panel.selected < len(rows) {
+			panel.cancelFollow()
 			panel.pending = &rows[panel.selected]
 			c.Invalidate()
 		}

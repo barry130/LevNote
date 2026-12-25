@@ -82,7 +82,7 @@ func (v *View) setPreview(doc markdown.Document) {
 	if !doc.Partial {
 		for index, block := range doc.Blocks {
 			if block.Kind != markdown.BlockTable {
-				v.hasLinks = v.hasLinks || containsLink(block.Inline)
+				v.hasLinks = v.hasLinks || containsHostLink(block.Inline)
 			}
 			if block.Kind == markdown.BlockTable {
 				v.hasTables = true
@@ -122,7 +122,7 @@ func (v *View) setPreview(doc markdown.Document) {
 						// First child of this parent starts an independent run.
 						runs = append(runs, listRun{ordered, ordinal})
 					}
-					v.hasLinks = v.hasLinks || containsLink(entry.Inline)
+					v.hasLinks = v.hasLinks || containsHostLink(entry.Inline)
 					appendRow(index, item, -1, entry.Range, text.Range{}, 0)
 					rows[len(rows)-1].ordinal = ordinal
 				}
@@ -138,7 +138,9 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 	v.frameRows++
 	entry := preview.rows[index]
 	block := preview.doc.Blocks[entry.block]
-	paddingY := float32(5)
+	// Keep spacing on the individual blocks so grid rows can meet without
+	// a strip of document background between them.
+	paddingY := float32(6)
 	if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" &&
 		tableRowUsableForGrid(v, len(block.Table.Alignments)) {
 		paddingY = 0

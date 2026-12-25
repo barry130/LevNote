@@ -138,8 +138,11 @@ type Block struct {
 	DocBlock  DocBlockRef
 	Table     TableRef
 	Raw       string
-	flowchart bool // A closed Mermaid fence accepted by the ordinary parser.
+	flowchart bool
+	sequence  bool
 	formula   bool // A closed display formula accepted by the ordinary parser.
+
+	mermaidIssue string
 }
 
 // HasFormula reports whether the original body in Text can be laid out as math.
@@ -147,15 +150,24 @@ func (b Block) HasFormula() bool {
 	return b.Kind == BlockCode && b.Language == "math" && b.formula
 }
 
-// HasFlowchart reports whether Parse accepted a complete Mermaid fence.
+// HasFlowchart reports whether Parse accepted a complete Mermaid flowchart.
 func (b Block) HasFlowchart() bool {
 	return b.Kind == BlockCode && b.flowchart
 }
 
+// HasMermaid reports whether the closed fence has a native diagram preview.
+func (b Block) HasMermaid() bool {
+	return b.Kind == BlockCode && (b.flowchart || b.sequence)
+}
+
+// MermaidProblem explains a fallback without quoting untrusted diagram text.
+func (b Block) MermaidProblem() string { return b.mermaidIssue }
+
 type Document struct {
-	source   string
-	Blocks   []Block
-	Warnings []Warning
+	source    string
+	footnotes footnoteIndex
+	Blocks    []Block
+	Warnings  []Warning
 	// Partial is true when a deterministic parser limit stopped before the
 	// entire source was interpreted. Raw always retains the complete source.
 	Partial bool

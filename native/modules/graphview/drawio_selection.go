@@ -45,7 +45,7 @@ func (v *view) setDrawioSelection(ids []string, primary string) {
 	}
 	if !slices.Equal(s.ids, unique) || s.primary != primary || v.selectedID != primary {
 		s.epoch++
-		v.alignPress = drawioAlignmentPress{}
+		v.drawPress = drawioButtonPress{}
 		v.alignInfo = drawioAlignmentInfo{}
 		v.invalidateTagActions()
 	}
@@ -80,7 +80,7 @@ func (v *view) resetDrawioSelection() {
 	}
 	v.setDrawioSelection(nil, "")
 	v.drawSelection.epoch++
-	v.alignPress, v.alignInfo = drawioAlignmentPress{}, drawioAlignmentInfo{}
+	v.drawPress, v.alignInfo = drawioButtonPress{}, drawioAlignmentInfo{}
 }
 
 func (v *view) syncDrawioSelection() {

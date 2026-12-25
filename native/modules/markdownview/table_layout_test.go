@@ -77,7 +77,7 @@ func TestTableCellMaxLinesLeavesNormalTextUncapped(t *testing.T) {
 	}
 }
 
-func TestTableGridRowsKeepOnlyListGap(t *testing.T) {
+func TestTableGridRowsShareOneRule(t *testing.T) {
 	source := "| 序号 | 字段 | 类型 | 说明 |\n| --- | --- | --- | --- |\n| 1 | alpha | string | first |\n| 2 | beta | string | second |\n"
 	buffer := text.New(source)
 	v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
@@ -86,6 +86,10 @@ func TestTableGridRowsKeepOnlyListGap(t *testing.T) {
 	tester.Frame()
 	if !tableRowUsableForGrid(v, 4) {
 		t.Fatalf("four-column table did not settle to grid: known=%v viewport=%v", v.tableViewportKnown, v.tableViewport)
+	}
+	button := tableAccess(t, tester)
+	if !tester.HasText("2 行数据 · 4 列") || button.Bounds.W < 24 || button.Bounds.H < 24 || button.Description == "" {
+		t.Fatalf("missing grid size or unobtrusive source control: %+v, %q", button, tester.Texts())
 	}
 	first, ok := tester.AccessByRole(ui.RoleCell, "数据，第 2 行，第 1 列：1")
 	if !ok {
@@ -96,7 +100,7 @@ func TestTableGridRowsKeepOnlyListGap(t *testing.T) {
 		t.Fatal("second grid data row is missing")
 	}
 	gap := second.Bounds.Y - (first.Bounds.Y + first.Bounds.H)
-	if math.Abs(float64(gap-4)) > 0.1 {
+	if math.Abs(float64(gap-1)) > 0.1 {
 		t.Fatalf("grid rows have unexpected outer gap: first=%+v second=%+v gap=%v", first.Bounds, second.Bounds, gap)
 	}
 }

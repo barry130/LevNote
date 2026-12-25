@@ -3,6 +3,7 @@ package markdown
 import (
 	"math"
 	"sort"
+	"strings"
 )
 
 // FlowDiagram contains logical pixel geometry. Multiply drawing metrics
@@ -12,6 +13,15 @@ type FlowDiagram struct {
 	Nodes         []FlowNode
 	Edges         []FlowEdge
 	Scale         float32
+	Sequence      bool
+}
+
+// Title is also the accessible name used by the exported SVG.
+func (d *FlowDiagram) Title() string {
+	if d.Sequence {
+		return "时序图"
+	}
+	return "流程图"
 }
 
 type FlowNode struct {
@@ -25,10 +35,30 @@ type FlowPoint struct{ X, Y float32 }
 type FlowEdge struct {
 	Points         []FlowPoint
 	Label          string
+	Lines          []string
 	LabelX, LabelY float32
+	Dashed         bool
+	Arrow          string // empty for a filled arrowhead, "open" or "none"
 }
 
-// LayoutMermaid lays out the bounded, plain-text flowchart subset. Errors
+// Arrowhead returns the two wings and tip in diagram coordinates. Both
+// renderers use the last segment, including leftward replies and self calls.
+func (e FlowEdge) Arrowhead(scale float32) (left, tip, right FlowPoint) {
+	tip = e.Points[len(e.Points)-1]
+	prev := e.Points[len(e.Points)-2]
+	dx, dy := tip.X-prev.X, tip.Y-prev.Y
+	length := float32(math.Hypot(float64(dx), float64(dy)))
+	if length == 0 {
+		return tip, tip, tip
+	}
+	depth := min(7*scale, length)
+	dx, dy = dx*depth/length, dy*depth/length
+	left = FlowPoint{tip.X - dx - dy/2, tip.Y - dy + dx/2}
+	right = FlowPoint{tip.X - dx + dy/2, tip.Y - dy - dx/2}
+	return left, tip, right
+}
+
+// LayoutMermaid lays out the bounded, plain-text Mermaid subset. Errors
 // never carry a partial layout. A nonpositive width selects the default.
 func LayoutMermaid(source string, maxWidth float32) (*FlowDiagram, error) {
 	graph, err := parseMermaid(source)
@@ -62,6 +92,7 @@ type flowLayer struct {
 type flowRoute struct {
 	fromCross, toCross, outerCross float32
 	firstTrack, lastTrack          float32
+	labelOnReturn                  bool
 }
 
 type flowTrack struct {
@@ -119,37 +150,31 @@ func (g *flowGraph) layout(maxWidth float32) *FlowDiagram {
 	}
 
 	routes := g.routePorts(boxes, crossSize, incoming, outgoing)
-	gaps := make([][]flowTrack, len(layers)-1)
+	// Gap i lies immediately before layer i. The two exterior gaps let a
+	// return to the root or a self-loop leave and enter on different sides.
+	gaps := make([][]flowTrack, len(layers)+1)
 	for i, edge := range g.edges {
 		if routes[i].outerCross == 0 && routes[i].fromCross == routes[i].toCross && edge.label == "" {
 			continue // A straight, unlabelled edge needs no track.
 		}
 		length := float32(10)
 		if edge.label != "" {
-			length = 30
-			if g.horizontal {
-				length = flowTextWidth(edge.label) + 22
+			lines, widest := flowWrap(edge.label, 154)
+			diagram.Edges[i].Lines = lines
+			if !g.horizontal {
+				length = float32(len(lines))*flowLineSize + 12
+			} else if !routes[i].labelOnReturn {
+				length = widest + 22
 			}
 		}
 		fromRank, toRank := g.ranks[edge.from], g.ranks[edge.to]
-		gaps[fromRank] = append(gaps[fromRank], flowTrack{i, length, false})
-		if toRank > fromRank+1 {
-			gaps[toRank-1] = append(gaps[toRank-1], flowTrack{i, 10, true})
+		gaps[fromRank+1] = append(gaps[fromRank+1], flowTrack{i, length, false})
+		if toRank != fromRank+1 {
+			gaps[toRank] = append(gaps[toRank], flowTrack{i, 10, true})
 		}
 	}
 	along := float32(0)
-	for rank, layer := range layers {
-		for _, i := range layer.nodes {
-			box := &boxes[i]
-			box.along = along + (layer.alongSize-box.alongSize)/2
-			pos := g.point(box.along, box.cross)
-			diagram.Nodes[i].X, diagram.Nodes[i].Y = pos.X, pos.Y
-		}
-		along += layer.alongSize
-		if rank == len(gaps) {
-			break
-		}
-		row := gaps[rank]
+	for rank, row := range gaps {
 		used := float32(0)
 		for _, track := range row {
 			used += track.length
@@ -164,13 +189,26 @@ func (g *flowGraph) layout(maxWidth float32) *FlowDiagram {
 			}
 			lane += track.length
 		}
-		along = lane + 14 + extra
+		if rank == len(layers) {
+			break
+		}
+		if rank > 0 || len(row) > 0 {
+			along = lane + 14 + extra
+		}
+		layer := layers[rank]
+		for _, i := range layer.nodes {
+			box := &boxes[i]
+			box.along = along + (layer.alongSize-box.alongSize)/2
+			pos := g.point(box.along, box.cross)
+			diagram.Nodes[i].X, diagram.Nodes[i].Y = pos.X, pos.Y
+		}
+		along += layer.alongSize
 	}
 
 	for i, edge := range g.edges {
-		diagram.Edges[i] = g.routeEdge(edge, routes[i], boxes)
+		g.routeEdge(&diagram.Edges[i], edge, routes[i], boxes)
 	}
-	diagram.clearLabelPaths(g.horizontal)
+	diagram.clearLabelPaths(g.horizontal, routes)
 	diagram.normalize(maxWidth)
 	return diagram
 }
@@ -184,11 +222,32 @@ func (g *flowGraph) point(along, cross float32) FlowPoint {
 
 func (g *flowGraph) routePorts(boxes []flowBox, crossSize float32, incoming, outgoing [][]int) []flowRoute {
 	routes := make([]flowRoute, len(g.edges))
-	outer := crossSize + flowNodeGap
+	left, right := -flowNodeGap, crossSize+flowNodeGap
+	leftEdge, rightEdge := -1, -1
 	for i, edge := range g.edges {
-		if g.ranks[edge.to] > g.ranks[edge.from]+1 {
-			routes[i].outerCross = outer
-			outer += 12
+		if g.ranks[edge.to] == g.ranks[edge.from]+1 {
+			continue
+		}
+		// Prefer the nearer side and balance lanes for symmetric branches.
+		from, to := boxes[edge.from], boxes[edge.to]
+		centers := from.cross + from.crossSize/2 + to.cross + to.crossSize/2
+		if centers < left+right {
+			leftEdge = i
+			routes[i].outerCross = left
+			left -= 14
+		} else {
+			rightEdge = i
+			routes[i].outerCross = right
+			right += 14
+		}
+	}
+	// In LR graphs use the unobstructed outer horizontal runs for return
+	// captions instead of extending the rightmost column by a full label.
+	if g.horizontal {
+		for _, i := range []int{leftEdge, rightEdge} {
+			if i >= 0 && g.edges[i].label != "" && g.ranks[g.edges[i].to] <= g.ranks[g.edges[i].from] {
+				routes[i].labelOnReturn = true
+			}
 		}
 	}
 	for i, box := range boxes {
@@ -222,10 +281,10 @@ func (g *flowGraph) routePorts(boxes []flowBox, crossSize float32, incoming, out
 	return routes
 }
 
-func (g *flowGraph) routeEdge(link flowLink, route flowRoute, boxes []flowBox) FlowEdge {
+func (g *flowGraph) routeEdge(edge *FlowEdge, link flowLink, route flowRoute, boxes []flowBox) {
 	from := boxes[link.from].anchor(g.nodes[link.from].shape, route.fromCross, true)
 	to := boxes[link.to].anchor(g.nodes[link.to].shape, route.toCross, false)
-	edge := FlowEdge{Label: link.label}
+	edge.Label = link.label
 	add := func(along, cross float32) {
 		point := g.point(along, cross)
 		n := len(edge.Points)
@@ -255,16 +314,16 @@ func (g *flowGraph) routeEdge(link flowLink, route flowRoute, boxes []flowBox) F
 		add(route.lastTrack, route.toCross)
 	}
 	add(to, route.toCross)
-	if link.label != "" {
-		labelWidth := flowTextWidth(link.label)
+	if link.label != "" && !route.labelOnReturn {
+		labelWidth, labelHeight := edge.labelSize()
 		cross := (route.fromCross + targetCross) / 2
-		along := route.firstTrack + 13
+		along := route.firstTrack + 5 + labelHeight/2
 		if g.horizontal {
 			along = route.firstTrack + labelWidth/2 + 9
 		}
 		if targetCross == route.fromCross {
 			if g.horizontal {
-				cross -= 13
+				cross -= labelHeight/2 + 5
 			} else {
 				cross += labelWidth/2 + 8
 			}
@@ -272,31 +331,31 @@ func (g *flowGraph) routeEdge(link flowLink, route flowRoute, boxes []flowBox) F
 		pos := g.point(along, cross)
 		edge.LabelX, edge.LabelY = pos.X, pos.Y
 	}
-	return edge
 }
 
 // Each label already has an exclusive strip between layers. Move it across
 // that strip only as far as needed to clear the stems running through it.
-func (d *FlowDiagram) clearLabelPaths(horizontal bool) {
+func (d *FlowDiagram) clearLabelPaths(horizontal bool, routes []flowRoute) {
 	var stems []float32
 	for i := range d.Edges {
 		edge := &d.Edges[i]
-		if edge.Label == "" {
+		if edge.Label == "" || routes[i].labelOnReturn {
 			continue
 		}
 		along, cross := edge.LabelY, &edge.LabelX
-		half := flowTextWidth(edge.Label)/2 + 5
+		w, h := edge.labelSize()
+		half := w/2 + 5
 		if horizontal {
-			along, cross, half = edge.LabelX, &edge.LabelY, 13
+			along, cross, half = edge.LabelX, &edge.LabelY, h/2+5
 		}
 		stems = stems[:0]
 		for _, other := range d.Edges {
 			for j := 1; j < len(other.Points); j++ {
 				p, q := other.Points[j-1], other.Points[j]
-				if horizontal && p.X < along && along < q.X {
+				if horizontal && min(p.X, q.X) < along && along < max(p.X, q.X) {
 					stems = append(stems, p.Y)
 				}
-				if !horizontal && p.Y < along && along < q.Y {
+				if !horizontal && min(p.Y, q.Y) < along && along < max(p.Y, q.Y) {
 					stems = append(stems, p.X)
 				}
 			}
@@ -318,6 +377,29 @@ func (d *FlowDiagram) clearLabelPaths(horizontal bool) {
 			*cross = right
 		}
 	}
+	for i, route := range routes {
+		if !route.labelOnReturn {
+			continue
+		}
+		edge := &d.Edges[i]
+		w, h := edge.labelSize()
+		edge.LabelX = (route.firstTrack + route.lastTrack) / 2
+		side := float32(1)
+		if route.outerCross < 0 {
+			side = -1
+		}
+		boundary := side * route.outerCross
+		for j, other := range d.Edges {
+			if other.Label == "" || routes[j].labelOnReturn {
+				continue
+			}
+			ow, oh := other.labelSize()
+			if edge.LabelX-w/2 < other.LabelX+ow/2 && edge.LabelX+w/2 > other.LabelX-ow/2 {
+				boundary = max(boundary, side*other.LabelY+oh/2)
+			}
+		}
+		edge.LabelY = side * (boundary + h/2 + 6)
+	}
 }
 
 func (box flowBox) anchor(shape string, cross float32, exit bool) float32 {
@@ -338,24 +420,49 @@ func flowMeasureNode(vertex flowVertex) FlowNode {
 	if node.Shape == "" {
 		node.Shape = "rect"
 	}
-	start, width, widest := 0, float32(0), float32(0)
-	for i, char := range vertex.label {
-		advance := flowCharWidth(char)
-		if width+advance > 140 {
-			node.Lines = append(node.Lines, vertex.label[start:i])
-			widest = max(widest, width)
-			start, width = i, 0
-		}
-		width += advance
-	}
-	node.Lines = append(node.Lines, vertex.label[start:])
-	widest = max(widest, width)
+	lines, widest := flowWrap(vertex.label, 140)
+	node.Lines = lines
 	textHeight := float32(len(node.Lines)) * flowLineSize
 	node.W, node.H = max(72, widest+24), max(36, textHeight+16)
 	if node.Shape == "diamond" {
 		node.W, node.H = max(96, 2*widest+28), max(58, 2*textHeight+14)
 	}
 	return node
+}
+
+var flowBreaks = strings.NewReplacer("<br/>", "\n", "<br />", "\n", "<br>", "\n")
+
+// The original label remains available for source inspection. Explicit
+// breaks and soft wraps have identical geometry in the native and SVG views.
+func flowWrap(text string, limit float32) ([]string, float32) {
+	if strings.Contains(text, "<") {
+		text = flowBreaks.Replace(text)
+	}
+	var lines []string
+	var width, widest float32
+	start := 0
+	for i, char := range text {
+		advance := flowCharWidth(char)
+		if char == '\n' || width+advance > limit && i > start {
+			lines = append(lines, text[start:i])
+			widest = max(widest, width)
+			start, width = i, 0
+			if char == '\n' {
+				start++
+				continue
+			}
+		}
+		width += advance
+	}
+	return append(lines, text[start:]), max(widest, width)
+}
+
+func (e FlowEdge) labelSize() (float32, float32) {
+	var widest float32
+	for _, line := range e.Lines {
+		widest = max(widest, flowTextWidth(line))
+	}
+	return widest, float32(len(e.Lines)) * flowLineSize
 }
 
 func flowCharWidth(char rune) float32 {
@@ -380,16 +487,18 @@ func flowTextWidth(text string) float32 {
 func (d *FlowDiagram) normalize(maxWidth float32) {
 	var minX, minY, maxX, maxY float32
 	for _, node := range d.Nodes {
+		minX, minY = min(minX, node.X), min(minY, node.Y)
 		maxX, maxY = max(maxX, node.X+node.W), max(maxY, node.Y+node.H)
 	}
 	for _, edge := range d.Edges {
 		for _, point := range edge.Points {
+			minX, minY = min(minX, point.X), min(minY, point.Y)
 			maxX, maxY = max(maxX, point.X), max(maxY, point.Y)
 		}
 		if edge.Label != "" {
-			half := flowTextWidth(edge.Label)/2 + 3
-			minX, maxX = min(minX, edge.LabelX-half), max(maxX, edge.LabelX+half)
-			minY, maxY = min(minY, edge.LabelY-10), max(maxY, edge.LabelY+10)
+			w, h := edge.labelSize()
+			minX, maxX = min(minX, edge.LabelX-w/2-3), max(maxX, edge.LabelX+w/2+3)
+			minY, maxY = min(minY, edge.LabelY-h/2-1), max(maxY, edge.LabelY+h/2+1)
 		}
 	}
 	d.Width, d.Height = maxX-minX+2*flowPadding, maxY-minY+2*flowPadding

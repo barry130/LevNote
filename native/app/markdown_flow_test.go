@@ -78,7 +78,7 @@ func TestMarkdownFlowWorkbench(t *testing.T) {
 }
 
 func TestMarkdownFlowUnsupportedSyntaxStaysVisible(t *testing.T) {
-	const source = "```mermaid\r\nsequenceDiagram\r\n    A->>B: 请求确认\r\n```\r\n"
+	const source = "```mermaid\r\nsequenceDiagram\r\n    critical 已受理\r\n    A->>B: 请求确认\r\n    end\r\n```\r\n"
 	_, tab, tester, path := openMarkdownAlignmentApp(t, source, 920, 640, false, false)
 	if !tester.HasText("sequenceDiagram") || len(tab.ViewWarnings) == 0 || !tester.HasText("查看详情") {
 		t.Fatalf("missing diagram source or visible warning: %q", tester.Texts())

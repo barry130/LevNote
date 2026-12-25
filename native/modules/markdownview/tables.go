@@ -18,8 +18,8 @@ const (
 	tableTooltipBytes             = 512
 	tableColumnLabelBytes         = 96
 	tableCellLines                = 3
-	tableLiteralHint              = "双击单元格或 Tab 后按 Enter 编辑原文；结构修改请编辑表格源码。"
-	tableReadonlyHint             = "只读表格；完整源码仍在文档中。单元格可聚焦，按 Enter 或双击会说明只读状态。"
+	tableLiteralHint              = "双击单元格，或按 Tab 选中后按 Enter 编辑。"
+	tableReadonlyHint             = tableReadonlyLabel + " · 切换到源码视图可查看完整源码"
 	tableEditButtonLabel          = "编辑表格源码"
 	tableReadonlyLabel            = "只读表格"
 	tableEmptyCell                = "（空单元格）"
@@ -174,29 +174,24 @@ func (v *View) tableRow(c *ui.Context, b markdown.Block, preview previewSnapshot
 }
 
 func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview previewSnapshot, row previewRow, compact bool) {
-	ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+	ui.Row(c).Gap(6).AlignItems(ui.Center).MinHeight(28).Children(func() {
+		muted := c.Theme().TextMuted
+		ui.Icon(c, slashIcons["table"]).Size(14, 14).Shrink(0).TextColor(muted)
 		if v.host.ReadOnly {
-			ui.Text(c, tableReadonlyLabel).FontSize(11).TextColor(c.Theme().TextMuted)
-		} else {
-			v.tableEditButton(c, preview, row, b, compact)
+			ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(muted).MaxLines(2).Ellipsis("…").Tooltip(tableReadonlyHint)
+			return
 		}
-		label := "表格"
+		summary := fmt.Sprintf("%d 行数据 · %d 列", len(b.Table.Rows)-1, len(b.Table.Alignments))
 		if compact {
-			label = "表格原文"
+			summary = "表格原文"
 		}
-		ui.Text(c, label).FontSize(11).TextColor(c.Theme().TextMuted).
+		ui.Text(c, summary).FontSize(11.5).TextColor(muted).SingleLine().Grow(1).MinWidth(0).
 			Description(tableLiteralHint).Tooltip(tableLiteralHint)
+		v.tableEditButton(c, preview, row, b)
 	})
-	if v.host.ReadOnly && !compact {
-		ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(c.Theme().TextMuted).
-			MaxLines(2).Ellipsis("…").Tooltip(boundedTableText(tableReadonlyHint, tableTooltipBytes))
-	} else if v.host.ReadOnly {
-		ui.Text(c, tableReadonlyHint).FontSize(11).SingleLine().Tooltip(tableReadonlyHint).
-			TextColor(c.Theme().TextMuted)
-	}
 }
 
-func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previewRow, b markdown.Block, compact bool) {
+func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previewRow, b markdown.Block) {
 	target, ok := tableEditTargetOf(preview, row, b, false)
 	ownsGesture := v.tableEditActivation.buffer == target.buffer &&
 		v.tableEditActivation.rowID == target.rowID
@@ -215,11 +210,8 @@ func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previ
 		v.tableEditActivation = tableEditTarget{}
 		v.tablePointerUpBuffer, v.tablePointerUpRowID = nil, 0
 	}
-	button := ui.Button(c, tableEditButtonLabel).Label(tableEditButtonLabel).
-		Tooltip("打开完整表格源码；保留原始字节。").Disabled(reason != "")
-	if compact {
-		button.Height(28).Tooltip("打开完整表格源码，保留原始字节。")
-	}
+	button := mdGhostIconButton(c, "table-source", tableEditButtonLabel, codeTextIcon, tableEditButtonLabel, reason != "").
+		Size(28, 28).Description("打开完整表格源码，保留原始字节。")
 	if reason == "" {
 		button.HandleInput(func(event ui.InputEvent) bool {
 			if (event.Kind == ui.InputPointerDown && event.Button == 0 && event.Mods == 0) ||
@@ -288,8 +280,24 @@ func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previ
 
 func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row previewRow, tableRow markdown.TableRowRef, columns int) {
 	header := row.tableRow == 0
+	theme := c.Theme()
 	tracks := v.tableColumnTracks(row.tableMetrics, columns)
-	ui.Grid(c).ColumnTracks(tracks...).Gap(0).Border(1, c.Theme().Border).Clip().Children(func() {
+	rows := preview.doc.Blocks[row.block].Table.Rows
+	// Adjacent virtual rows share one horizontal rule. A separate line of
+	// note links below a record interrupts the grid and starts a new edge.
+	grid := ui.Grid(c).ColumnTracks(tracks...).Gap(0).BorderColor(theme.Border).BorderWidth(0, 1, 1, 1).Clip()
+	if header || len(v.notes.rows[rows[row.tableRow-1].Range]) > 0 {
+		grid.BorderWidth(1)
+	}
+	var top, bottom float32
+	if header {
+		top = 7
+		grid.Background(theme.Surface.Mix(theme.SurfaceHover, 0.55))
+	}
+	if row.tableRow == len(rows)-1 {
+		bottom = 7
+	}
+	grid.Radius(top, top, bottom, bottom).Children(func() {
 		for index, cell := range tableRow.Cells {
 			index, cell := index, cell
 			value, ok := tableCellLiteral(preview, cell)
@@ -297,12 +305,9 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 			if ok && value != "" {
 				tip = boundedTableText(value, tableTooltipBytes)
 			}
-			box := ui.Box(c).Key(index).FillWidth().MinWidth(0).Clip().Padding(6, 8)
+			box := ui.Box(c).Key(index).FillWidth().MinWidth(0).Clip().Padding(7, 8)
 			if index+1 < len(tableRow.Cells) {
-				box = box.BorderEndWidth(1).BorderColor(c.Theme().Border)
-			}
-			if header {
-				box = box.Background(c.Theme().Surface)
+				box.BorderEndWidth(1).BorderColor(theme.Border)
 			}
 			role := ui.RoleCell
 			if header {
@@ -313,6 +318,11 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 				v.noteTableCellBuilt(target)
 				box = box.Focusable().TabStop(true).Label(tableCellName(row, index, value, ok)).
 					Description(tableCellActionHint).HandleInput(v.tableCellInput(preview, target))
+				if box.Focused() {
+					box.Background(theme.Accent.Alpha(0.12))
+				} else if box.Hovered() {
+					box.Background(theme.Accent.Alpha(0.06))
+				}
 			}
 			box.Children(func() {
 				text := v.tableCellText(c, value, ok).FontSize(13).

@@ -14,7 +14,7 @@ type PositionUpdate struct {
 	X, Y   float64
 }
 
-// Alignment uses the bounding box of all selected vertices, without grid snapping.
+// Alignment arranges selected vertices without grid snapping.
 type Alignment uint8
 
 const (
@@ -24,27 +24,38 @@ const (
 	AlignTop
 	AlignCenterY
 	AlignBottom
+	DistributeHorizontal
+	DistributeVertical
 )
 
 // ValidatePositionTargets accepts one or more unique, absolute layer-level leaves.
 // Qualification reads the private XML, not mutable exported model or Source views.
 func (d *Document) ValidatePositionTargets(pageIndex int, cellIDs []string) error {
-	_, err := d.positionTargets(pageIndex, cellIDs)
+	if len(cellIDs) == 0 {
+		if _, err := d.writablePage(pageIndex); err != nil {
+			return err
+		}
+		return fmt.Errorf("%w: select at least one vertex", ErrUnsupported)
+	}
+	_, err := d.positionTargets(pageIndex, cellIDs, nil)
 	return err
 }
 
 // PlanAlignment returns only changed positions, in request order. It never edits
 // the document. A valid, already aligned selection returns an empty plan.
 func (d *Document) PlanAlignment(pageIndex int, cellIDs []string, alignment Alignment) ([]PositionUpdate, error) {
-	if alignment > AlignBottom {
+	if alignment > DistributeVertical {
 		return nil, fmt.Errorf("%w: unknown alignment %d", ErrUnsupported, alignment)
 	}
 	if len(cellIDs) < 2 {
 		return nil, fmt.Errorf("%w: alignment needs at least two vertices", ErrUnsupported)
 	}
-	targets, err := d.positionTargets(pageIndex, cellIDs)
+	targets, err := d.positionTargets(pageIndex, cellIDs, nil)
 	if err != nil {
 		return nil, err
+	}
+	if alignment == DistributeHorizontal || alignment == DistributeVertical {
+		return distributePositions(targets, alignment == DistributeVertical)
 	}
 	left, top := targets[0].x, targets[0].y
 	right, bottom := left+targets[0].width, top+targets[0].height
@@ -85,6 +96,65 @@ func (d *Document) PlanAlignment(pageIndex int, cellIDs []string, alignment Alig
 	return updates, nil
 }
 
+// Pin both end shapes. Equal gaps are measured between facing edges, even
+// when the shapes have different sizes. XML order breaks coordinate ties.
+func distributePositions(targets []positionTarget, vertical bool) ([]PositionUpdate, error) {
+	if len(targets) < 3 {
+		return nil, fmt.Errorf("%w: 等距分布至少需要三个图形", ErrUnsupported)
+	}
+	type interval struct {
+		index       int
+		start, size float64
+	}
+	order := make([]interval, len(targets))
+	for i, t := range targets {
+		order[i] = interval{i, t.x, t.width}
+		if vertical {
+			order[i] = interval{i, t.y, t.height}
+		}
+	}
+	sort.Slice(order, func(i, j int) bool {
+		if order[i].start == order[j].start {
+			return targets[order[i].index].start < targets[order[j].index].start
+		}
+		return order[i].start < order[j].start
+	})
+	last := len(order) - 1
+	free := order[last].start - order[0].start
+	for _, item := range order[:last] {
+		free -= item.size
+	}
+	if !finite(free) || free < 0 {
+		return nil, fmt.Errorf("%w: 等距分布空间不足，请拉开两端图形", ErrInvalidGeometry)
+	}
+	gap := free / float64(last)
+	positions := make([]float64, len(order))
+	next := order[0].start
+	for i, item := range order {
+		if i == last {
+			next = item.start
+		}
+		positions[item.index] = next
+		next += item.size + gap
+	}
+	var updates []PositionUpdate
+	for i, target := range targets {
+		x, y := target.x, target.y
+		if vertical {
+			y = positions[i]
+		} else {
+			x = positions[i]
+		}
+		if !validPositionBounds(x, y, target.width, target.height) {
+			return nil, fmt.Errorf("%w: 图形 %q 的分布坐标超出范围", ErrInvalidGeometry, target.id)
+		}
+		if x != target.x || y != target.y {
+			updates = append(updates, PositionUpdate{CellID: target.id, X: x, Y: y})
+		}
+	}
+	return updates, nil
+}
+
 // UpdatePositions applies all positions or none. Each changed x/y value is
 // patched in place; untouched attributes, quoting and unknown XML keep their
 // original bytes. Empty updates on a writable page and numeric no-ops do not
@@ -103,7 +173,7 @@ func (d *Document) UpdatePositions(pageIndex int, updates []PositionUpdate) erro
 			return fmt.Errorf("%w: position of cell %q is not finite", ErrInvalidGeometry, update.CellID)
 		}
 	}
-	targets, err := d.positionTargets(pageIndex, ids)
+	targets, err := d.positionTargets(pageIndex, ids, nil)
 	if err != nil {
 		return err
 	}
@@ -174,13 +244,12 @@ func validPositionBounds(x, y, width, height float64) bool {
 // The scanner starts at the document root to retain namespace bindings inherited
 // from mxfile/diagram. Starting at a sliced model would lose default namespaces.
 // It stops at the selected model's end and never decompresses another page.
-func (d *Document) positionTargets(pageIndex int, ids []string) ([]positionTarget, error) {
+// An empty list checks only the insertion layer. For insertions, also reserve
+// IDs referenced by unrendered wrappers, layers and dangling old connectors.
+func (d *Document) positionTargets(pageIndex int, ids []string, reserved map[string]bool) ([]positionTarget, error) {
 	page, err := d.writablePage(pageIndex)
 	if err != nil {
 		return nil, err
-	}
-	if len(ids) == 0 {
-		return nil, fmt.Errorf("%w: select at least one vertex", ErrUnsupported)
 	}
 	requested := make(map[string]*positionTarget, len(ids))
 	for _, id := range ids {
@@ -228,6 +297,14 @@ func (d *Document) positionTargets(pageIndex int, ids []string) ([]positionTarge
 				modelDepth = depth
 			}
 			if modelDepth != 0 {
+				if reserved != nil {
+					for _, attr := range typed.Attr {
+						switch attr.Name.Local {
+						case "id", "parent", "source", "target":
+							reserved[attr.Value] = true
+						}
+					}
+				}
 				if containerDepth != 0 {
 					return nil, fmt.Errorf("%w: canonical container %q has children", ErrUnsupported, containerID)
 				}
@@ -456,6 +533,13 @@ func positionFalse(value string) bool {
 func validatePositionStyle(style string) error {
 	if isImageStyle(style) || isStencilStyle(style) {
 		return fmt.Errorf("%w: image or stencil geometry", ErrInvalidShape)
+	}
+	// A bare polygon selector still has no editable geometry contract. Only
+	// the library's explicit straight, east-facing variant can be moved.
+	if _, reason, polygon := a11ShapeAdmission(style, true); polygon && reason == "" &&
+		styleValue(style, "direction") == "east" && styleValue(style, "rounded") == "0" &&
+		styleValue(style, "whiteSpace") == "wrap" && styleValue(style, "html") == "0" {
+		return nil
 	}
 	seen := make(map[string]bool)
 	for _, part := range strings.Split(style, ";") {

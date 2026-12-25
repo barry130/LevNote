@@ -130,6 +130,59 @@ func TestKnowledgeTagsAndCodeExclusions(t *testing.T) {
 	}
 }
 
+func TestKnowledgeNestedListReferences(t *testing.T) {
+	ctx := context.Background()
+	root := t.TempDir()
+	source := strings.Join([]string{
+		"# 路线🌱", "", "- 准备",
+		"    - [ ] 🚲 [[西湖|骑行]] #出行/早晨 `[[代码]] #隐藏`",
+		"\t1. [x] 🚌 **[[西湖#乘车|公交]] #出行/晚上** $x+[[公式]]$",
+		"\t    续行 [[续行]] #隐藏", "",
+		"- 下一站", "  未支持的延续 [[续行]] #隐藏", "  - [[伪子项]] #隐藏", "",
+		"    - [[代码]] #隐藏", "\t- [[代码]] #隐藏", "",
+		"~~~md", "- 示例", "    - [[围栏]] #隐藏", "~~~", "",
+		"```md", "- 示例", "\t- [[围栏]] #隐藏", "```", "",
+		"- 返程", "    - [车票](西湖.md) #返程",
+	}, "\r\n")
+	origin := text.New(source).Snapshot()
+	destination := text.New("# 西湖\r\n\r\n## 乘车").Snapshot()
+	lib, err := BuildLibrary(ctx, root, []LiveFile{
+		{TabID: 1, Path: filepath.Join(root, "计划.md"), Snapshot: &origin},
+		{TabID: 2, Path: filepath.Join(root, "西湖.md"), Snapshot: &destination},
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	back := lib.FindRelations(ctx, 2, "", Incoming, -1)
+	if len(back.Rows) != 3 || back.More {
+		t.Fatalf("nested backlinks: %+v", back)
+	}
+	for i, want := range []struct {
+		line int
+		link string
+		tag  string
+	}{
+		{4, "[[西湖|骑行]]", "#出行/早晨"},
+		{5, "[[西湖#乘车|公交]]", "#出行/晚上"},
+		{26, "[车票](西湖.md)", "#返程"},
+	} {
+		noteSelection(t, back.Rows[i], source, want.link)
+		hits, more := lib.Find(ctx, want.tag, Tag)
+		if more || len(hits) != 1 || hits[0].Line != want.line || back.Rows[i].Line != want.line {
+			t.Fatalf("line %d: tags=%+v backlink=%+v", want.line, hits, back.Rows[i])
+		}
+		noteSelection(t, hits[0], source, want.tag)
+	}
+	offset := text.UTF16Len(source[:strings.Index(source, "公交")])
+	links := lib.FindRelations(ctx, 1, "", Outgoing, offset)
+	if links.Outgoing != 3 || links.AtCursor == nil || links.AtCursor.TabID != 2 || links.AtCursor.Line != 3 {
+		t.Fatalf("nested destination or leaked code link: %+v", links)
+	}
+	if hits, _ := lib.Find(ctx, "#隐藏", Tag); len(hits) != 0 {
+		t.Fatalf("code or unsupported continuation indexed: %+v", hits)
+	}
+}
+
 func TestKnowledgeRelativeBoundaryAndMissingAnchors(t *testing.T) {
 	ctx := context.Background()
 	parent := t.TempDir()

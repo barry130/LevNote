@@ -133,7 +133,7 @@ func startsList(s string) (bool, bool, string) {
 }
 
 func isBlockStart(s string) bool {
-	if isBlank(s) || headingRe.MatchString(s) {
+	if isBlank(s) || headingRe.MatchString(s) || startsFootnoteDefinition(s) {
 		return true
 	}
 	list, _, _ := startsList(s)
@@ -162,7 +162,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			Range: rangeAt(limitStart(lines), len(source)),
 		})
 	}
-	inlineBudget := &inlineLimit{}
+	inlineBudget := &inlineLimit{footnotes: strings.Contains(source, "[^")}
 	tableCellsUsed := 0
 	syncInlineExhaustion := func(warnings []Warning) []Warning {
 		if inlineBudget.exhausted && inlineBudget.warning != "" {
@@ -253,13 +253,14 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			language := strings.TrimSpace(match[2])
 			block, next, blockWarnings := parseFence(source, lines, i, match[1], language)
 			mermaid := language == "mermaid" || flowcharts && strings.EqualFold(language, "mermaid")
-			if flowcharts && mermaid && block != nil && len(blockWarnings) == 0 {
-				_, err := parseMermaid(block.Text)
-				block.flowchart = err == nil
-			}
 			if language == "math" && block != nil && len(blockWarnings) == 0 {
 				blockWarnings = validateFormulaBlock(block)
-			} else if mermaid && (block == nil || !block.flowchart) {
+			} else if mermaid && flowcharts && block != nil {
+				block.validateMermaid(len(blockWarnings) == 0)
+				if problem := block.MermaidProblem(); problem != "" {
+					doc.Warnings = appendSyntaxWarning(doc.Warnings, "unsupported-syntax", "Mermaid "+problem, lineRange(line))
+				}
+			} else if mermaid {
 				doc.Warnings = appendSyntaxWarning(doc.Warnings, "unsupported-syntax", "diagram/math fence is left visible and is not rendered", lineRange(line))
 			}
 			doc.Warnings = appendWarningsCapped(doc.Warnings, blockWarnings)
@@ -339,6 +340,9 @@ func parseMarkdown(source string, flowcharts bool) Document {
 	}
 	if inlineBudget.exhausted {
 		doc.Partial = true
+	}
+	if inlineBudget.footnotes && !doc.Partial {
+		doc.resolveFootnotes()
 	}
 
 	return doc

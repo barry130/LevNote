@@ -38,6 +38,12 @@ func NewRecoveryBuilder(root string) *SnapshotBuilder {
 	return &SnapshotBuilder{snapshot: Snapshot{Version: recoveryVersion, Root: root}}
 }
 
+// KeepDeferred protects unopened drafts on every save until the next restore.
+// The active index still refers to the caller's visible tabs.
+func (b *SnapshotBuilder) KeepDeferred(drafts *DeferredDrafts) {
+	b.snapshot.Deferred = drafts
+}
+
 func (b *SnapshotBuilder) Len() int {
 	if b == nil {
 		return 0

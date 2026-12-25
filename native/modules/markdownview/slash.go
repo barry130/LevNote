@@ -30,6 +30,9 @@ var slashTemplates = []slashTemplate{
 	{"table", "表格", "table grid 表格", markdown.BlockTable, "| 项目 | 说明 |\n| --- | --- |\n| 内容 | 备注 |", "内容"},
 	{"mermaid", "Mermaid 流程图", "mermaid flowchart diagram 流程图 图表", markdown.BlockCode,
 		"```mermaid\nflowchart TD\n  A[提交申请] --> B{校验通过}\n  B -->|是| C[写入账本]\n  B -->|否| D[退回修改]\n```", "提交申请"},
+	{"sequence", "Mermaid 时序图", "sequence sequencediagram 时序 时序图 图表", markdown.BlockCode,
+		"```mermaid\nsequenceDiagram\n  actor U as 客户\n  participant S as 服务端\n" +
+			"  U->>+S: 提交申请\n  Note right of S: 校验申请信息\n  S-->>-U: 返回结果\n```", "提交申请"},
 	{"math", "数学公式", "math formula latex 公式 数学", markdown.BlockCode,
 		"```math\n\\frac{a}{b}\n```", "a"},
 }

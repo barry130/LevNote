@@ -65,6 +65,7 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		v.docBlock(c, preview, row, b)
 	case markdown.BlockTable:
 		v.tableRow(c, b, preview, row)
+		v.tableNoteLinks(c, preview, row, b)
 	default:
 		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).FontSize(15.5).LineHeight(1.76).Selectable()
 	}
@@ -131,7 +132,7 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 			if span.Text == "" {
 				span.Text = value[left:right]
 			}
-		case markdown.InlineImage:
+		case markdown.InlineImage, markdown.InlineNote, markdown.InlineTag, markdown.InlineFootnote, markdown.InlineFootnoteDefinition:
 			// Dense/fallback rows must retain the complete reference syntax.
 			span.Text = value[left:right]
 		}

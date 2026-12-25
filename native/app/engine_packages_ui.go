@@ -9,15 +9,18 @@ import (
 )
 
 func (a *App) enginePackagePanel(c *ui.Context) {
-	s := workbenchAppearance(a.Dark)
+	s := a.appearance()
+	_, height := c.Size()
+	margin, gap, inset, rowGap := float32(20), float32(14), float32(16), float32(10)
+	if height < 600 {
+		// Keep the installed version and its action together on the first screen.
+		margin, gap, inset, rowGap = 12, 9, 10, 6
+	}
 	ui.Scroll(c.Key("package-scroll")).Grow(1).MinHeight(0).FillWidth().Children(func() {
 		ui.Row(c).FillWidth().Justify(ui.Center).Children(func() {
-			ui.Column(c).FillWidth().MaxWidth(820).Padding(20, 24, 32, 24).Gap(14).Children(func() {
-				ui.Column(c).Gap(4).Children(func() {
-					ui.Text(c, "本地引擎包").Bold().FontSize(16).TextColor(s.Theme.Text)
-					ui.Text(c, "导入会复制本地可执行程序；启用后，应用可运行它完成对应的预览或导出。请只导入你信任的发布文件夹。").FillWidth().FontSize(12).LineHeight(1.5).TextColor(s.Subtle)
-					ui.Text(c, "格式配置是另一类不执行代码的 JSON；导入引擎不会自动启用。").FillWidth().FontSize(11.5).TextColor(s.Subtle)
-				})
+			ui.Column(c).FillWidth().MaxWidth(820).Padding(margin, 20).Gap(gap).Children(func() {
+				ui.Text(c, "只导入可信的本地发布文件夹。导入会复制可执行程序，手动启用后才会用于预览或导出。格式配置仅含 JSON，不执行代码。").
+					FillWidth().FontSize(12).LineHeight(1.5).TextColor(s.Subtle)
 				ui.Row(c).Wrap().Padding(3).Gap(3).Radius(9).Background(s.Track).Border(1, s.Theme.Border).Children(func() {
 					for _, item := range []struct {
 						engine enginecatalog.EngineID
@@ -31,7 +34,7 @@ func (a *App) enginePackagePanel(c *ui.Context) {
 						}
 					}
 				})
-				ui.Column(c).FillWidth().Padding(16).Gap(10).Radius(10).Background(s.Card).Border(1, s.Theme.Border).Children(func() {
+				ui.Column(c).FillWidth().Padding(inset, 14).Gap(rowGap).Radius(10).Background(s.Card).Border(1, s.Theme.Border).Children(func() {
 					ui.Text(c, packageEngineLabel(a.packageEngine)).Bold().FontSize(14).TextColor(s.Theme.Text).FillWidth()
 					if a.packageInitErr != nil || a.packageManager == nil {
 						message := "引擎包仓库不可用"
@@ -113,7 +116,7 @@ func (a *App) enginePackagePanel(c *ui.Context) {
 				}
 				for _, receipt := range list.receipts {
 					receipt := receipt
-					ui.Row(c.Key(receipt.Digest)).FillWidth().Padding(12, 14).Gap(10).Radius(10).AlignItems(ui.Center).
+					ui.Row(c.Key(receipt.Digest)).FillWidth().Padding(inset, 14).Gap(10).Radius(10).AlignItems(ui.Center).
 						Background(s.Card).Border(1, s.Theme.Border).Children(func() {
 						ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
 							ui.Text(c, receipt.Version).Bold().FontSize(13).TextColor(s.Theme.Text)

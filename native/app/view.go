@@ -8,7 +8,6 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
-	"levnote.local/native/core/search"
 	"levnote.local/native/core/text"
 )
 
@@ -151,9 +150,15 @@ func (a *App) sidebar(c *ui.Context) {
 		Background(s.Shell).Children(func() {
 		// Borderless 44px brand header aligned cleanly with the right header.
 		ui.Row(c.Key("sidebar-header")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 10, 0, 14).Gap(8).AlignItems(ui.Center).Children(func() {
-			kitBrandMark(c, 22, s)
+			kitBrandMark(c, 16, s)
 			ui.Text(c, "LevNote").FontSize(13.5).FontWeight(600).TextColor(t.Text).Grow(1).MinWidth(0).SingleLine()
-			newMenu := workbenchIconButton(c, "sidebar-new-menu", "新建文档菜单", workbenchPlusIcon, false, false, "新建文档")
+			newMenu := workbenchButton(c.Key("sidebar-new-menu"), "").Label("新建文档菜单").
+				Height(28).Padding(0, 6).Gap(2).TextColor(t.Text).Border(1, s.SheetBorder)
+			newMenu.Children(func() {
+				ui.Icon(c, workbenchPlusIcon).Size(15, 15)
+				ui.Icon(c, workbenchChevronDownIcon).Size(11, 11)
+			})
+			kitTooltip(c, newMenu, "选择新建文档类型", s)
 			newMenu.PopoverMenuButton(func(m *ui.Menu) {
 				if m.Item("Markdown").Shortcut(ui.Cmd, ui.KeyN).Chosen() {
 					a.NewDocument("markdown")
@@ -168,56 +173,51 @@ func (a *App) sidebar(c *ui.Context) {
 					a.NewDocument("drawio")
 				}
 			})
-			if workbenchIconButton(c, "sidebar-collapse", "收起侧栏", workbenchSidebarIcon, false, false, "收起侧栏 · Ctrl+B").Clicked() {
+			if workbenchIconButton(c, "sidebar-collapse", "收起侧栏", workbenchSidebarIcon, false, false, "收起侧栏 · Ctrl+B").KeyShortcuts(ui.Cmd, ui.KeyB).Clicked() {
 				a.SidebarCollapsed = true
 			}
 		})
-		// Recessed capsule switcher between Files and Outline.
-		ui.Row(c.Key("sidebar-mode-wrap")).Shrink(0).Padding(2, 12, 8, 12).Children(func() {
+		ui.Row(c.Key("sidebar-mode-wrap")).Role(ui.RoleNavigation).Label("工作区导航").Shrink(0).Padding(2, 12, 8, 12).Children(func() {
 			kitSegmentTrack(c, "sidebar-mode-track", 32, s).FillWidth().Children(func() {
 				filesActive := !a.ShowOutline && !a.ShowPlugins
-				if workbenchSegmentIconButton(c, "activity-files", "文件树", workbenchFilesIcon, filesActive, false, "文件树", s).Height(26).Grow(1).Clicked() {
+				if workbenchLabeledSegment(c, "activity-files", "文件", "文件树", workbenchFilesIcon, filesActive, false, "文件树", s).Grow(1).Clicked() {
 					a.setOutlineVisible(false)
 					a.ShowPlugins = false
 				}
 				outlineActive := a.ShowOutline && !a.ShowPlugins
-				if workbenchSegmentIconButton(c, "activity-outline", "文档大纲", workbenchOutlineIcon, outlineActive, a.Current().isBinary() && !a.ShowOutline, "文档大纲", s).Height(26).Grow(1).Clicked() {
+				if workbenchLabeledSegment(c, "activity-outline", "大纲", "文档大纲", workbenchOutlineIcon, outlineActive, a.Current().isBinary() && !a.ShowOutline, "文档大纲", s).Grow(1).Clicked() {
 					a.setOutlineVisible(true)
 					a.ShowPlugins = false
 				}
-				if workbenchSegmentIconButton(c, "activity-library", "工作区线索", workbenchFolderFindIcon, a.library.open, false, "搜索工作区 · Ctrl+Shift+F", s).Height(26).Grow(1).KeepFocus().Clicked() {
+				if workbenchLabeledSegment(c, "activity-library", "搜索", "工作区线索", workbenchFolderFindIcon, a.library.open, false, "搜索工作区 · Ctrl+Shift+F", s).
+					KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyF).Grow(1).KeepFocus().Clicked() {
 					a.openLibrary("")
 				}
 			})
 		})
-		if !a.ShowOutline {
-			workspaceLabel := "工作区"
-			if a.Root != "" {
-				workspaceLabel = filepath.Base(a.Root)
-			}
-			ui.Row(c.Key("sidebar-workspace-bar")).Height(28).Shrink(0).Padding(0, 10, 0, 14).Gap(2).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, workspaceLabel).FontSize(11).FontWeight(600).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Tooltip(a.Root)
-				if workbenchIconButton(c, "toolbar-folder", "文件夹", workbenchFolderIcon, false, false, "打开工作区文件夹").Width(24).Height(24).Clicked() {
-					a.ChooseFolder()
-				}
-				if a.Root != "" && workbenchIconButton(c, "sidebar-refresh", "刷新文件树", workbenchRefreshIcon, false, false, "刷新文件树").Width(24).Height(24).Clicked() {
-					a.refreshTree()
-				}
-			})
-		}
 		if a.ShowOutline {
 			a.outlineSidebar(c)
 		} else if a.Root == "" {
-			ui.Column(c).Padding(10, 12).Gap(10).Children(func() {
-				kitSectionCard(c, s).Shadow(0, 2, 10, -4, s.CardShadow).Children(func() {
-					ui.Text(c, "本地工作区").FontSize(12.5).FontWeight(600).TextColor(t.Text)
-					ui.Text(c, "打开一个本地文件夹，在侧栏里浏览文档与结构。").FontSize(11.5).LineHeight(1.55).TextColor(t.TextMuted)
-					if kitPrimaryButton(c, "打开文件夹", s).Height(32).Radius(8).FontSize(12.5).FillWidth().Clicked() {
-						a.ChooseFolder()
-					}
-				})
+			folder := workbenchButton(c.Key("toolbar-folder"), "").Label("文件夹").Margin(0, 12).
+				Justify(ui.Start).Gap(8).TextColor(s.Subtle).Padding(0, 8)
+			folder.Children(func() {
+				ui.Icon(c, workbenchFolderIcon).Size(16, 16)
+				ui.Text(c, "选择工作区").FontSize(13).SingleLine()
 			})
+			kitTooltip(c, folder, "打开本地文件夹作为工作区", s)
+			if folder.Clicked() {
+				a.ChooseFolder()
+			}
 		} else {
+			ui.Row(c.Key("sidebar-workspace-bar")).Height(28).Shrink(0).Padding(0, 10, 0, 14).Gap(2).AlignItems(ui.Center).Children(func() {
+				ui.Text(c, filepath.Base(a.Root)).FontSize(12).FontWeight(600).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Ellipsis("…").Tooltip(a.Root)
+				if workbenchIconButton(c, "toolbar-folder", "文件夹", workbenchFolderIcon, false, false, "切换工作区文件夹").Width(24).Height(24).Clicked() {
+					a.ChooseFolder()
+				}
+				if workbenchIconButton(c, "sidebar-refresh", "刷新文件树", workbenchRefreshIcon, false, false, "刷新文件树").Width(24).Height(24).Clicked() {
+					a.refreshTree()
+				}
+			})
 			if a.TreeTruncated {
 				ui.Text(c, fmt.Sprintf("文件树按目录最多显示 %d 项，总计最多 %d 项；其余内容未载入。", treeDirectoryEntryLimit, treeEntryLimit)).FontSize(11).TextColor(t.Warning).Padding(8, 12)
 			}
@@ -250,8 +250,11 @@ func (a *App) sidebar(c *ui.Context) {
 					return entries[i].Name
 				}
 				a.treeListLifetime.built = true
+				fileStates := a.workbenchTreeFileStates()
+				treeTheme := workbenchListTheme(s)
+				treeTheme.Accent, treeTheme.InactiveAccent = t.SurfacePressed, t.SurfacePressed
 				var list ui.Element
-				ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Padding(4, 6).Children(func() {
+				ui.Themed(c, treeTheme).Background(ui.Transparent).Grow(1).MinHeight(0).Padding(4, 6).Children(func() {
 					list = ui.List(c, &a.TreeList, len(entries), func(i int) {
 						if !current() || i < 0 || i >= len(entries) {
 							return
@@ -263,33 +266,11 @@ func (a *App) sidebar(c *ui.Context) {
 							return
 						}
 						entry := entries[i]
-						iconColor := kitFileAccent(entry.Name, s)
-						if entry.Directory {
-							iconColor = s.Subtle
-							if i == selected {
-								iconColor = t.Text
-							}
+						var state workbenchTreeFileState
+						if !entry.Directory && len(fileStates) > 0 {
+							state = fileStates[workbenchTreePathKey(entry.Path)]
 						}
-						ui.Row(c).FillWidth().Height(30).Padding(4, 8, 4, 8+float32(entry.Depth)*14).Gap(7).AlignItems(ui.Center).Children(func() {
-							if entry.Directory {
-								chevron := ui.Icon(c, workbenchChevronIcon).Size(10, 10).TextColor(s.Subtle)
-								if a.Expanded[entry.Path] {
-									chevron.Rotate(90)
-								}
-								ui.Icon(c, workbenchFolderIcon).Size(14, 14).TextColor(iconColor)
-							} else {
-								ui.Box(c).Width(10).Shrink(0)
-								ui.Icon(c, workbenchFileIcon(entry.Name)).Size(14, 14).TextColor(iconColor)
-							}
-							name := ui.Text(c, entry.Name).FontSize(12.5).SingleLine().Grow(1).MinWidth(0).Tooltip(entry.Path)
-							if entry.Directory {
-								prefix := "› "
-								if a.Expanded[entry.Path] {
-									prefix = "⌄ "
-								}
-								name.Label(prefix + entry.Name)
-							}
-						})
+						a.treeRow(c, entry, state, i == selected && a.TreeList.Focused(c), s)
 					}).Grow(1)
 				})
 				if current() {
@@ -307,11 +288,12 @@ func (a *App) sidebar(c *ui.Context) {
 		// Subtle inset hairline + compact Codex utility dock at sidebar bottom.
 		ui.Row(c).Height(1).Shrink(0).Margin(0, 14).Background(s.SoftBorder)
 		ui.Row(c.Key("sidebar-dock")).Height(44).Shrink(0).Padding(0, 10).Gap(2).AlignItems(ui.Center).Children(func() {
-			if workbenchIconButton(c, "toolbar-open", "打开", workbenchOpenFileIcon, false, false, "打开文件 · Ctrl+O").Clicked() {
+			if workbenchIconButton(c, "toolbar-open", "打开", workbenchOpenFileIcon, false, false, "打开文件 · Ctrl+O").KeyShortcuts(ui.Cmd, ui.KeyO).Clicked() {
 				a.ChooseOpen()
 			}
 			a.closedFilesMenu(c)
-			if workbenchIconButton(c, "activity-search", "查找", workbenchSearchIcon, a.ShowFind && !a.ShowPlugins, !a.Current().textCapable(), "查找与替换 · Ctrl+F").KeepFocus().Clicked() {
+			if workbenchIconButton(c, "activity-search", "查找", workbenchSearchIcon, a.ShowFind && !a.ShowPlugins, !a.Current().textCapable(), "查找与替换 · Ctrl+F").
+				KeyShortcuts(ui.Cmd, ui.KeyF).KeepFocus().Clicked() {
 				if a.ShowPlugins {
 					a.openFind()
 				} else {
@@ -345,6 +327,92 @@ func (a *App) sidebar(c *ui.Context) {
 	})
 }
 
+type workbenchTreeFileState struct {
+	current bool
+	dirty   bool
+}
+
+// Both paths are supplied by the open or tree scan operation. Only normalize
+// spelling here, since resolving symlinks would do I/O on the render path.
+func workbenchTreePathKey(path string) string {
+	path = filepath.Clean(path)
+	if filepath.Separator == '\\' {
+		return strings.ToLower(path)
+	}
+	return path
+}
+
+func workbenchTabDirty(tab *Tab) bool {
+	return tab.textCapable() && !tab.ByteInspector && !tab.Doc.ReadOnly && tab.Doc.Dirty()
+}
+
+// Snapshot open tabs once for the virtual list, including its late builders.
+func (a *App) workbenchTreeFileStates() map[string]workbenchTreeFileState {
+	states := make(map[string]workbenchTreeFileState)
+	for i, tab := range a.Tabs {
+		path := tab.path()
+		if path == "" || (tab.textCapable() && tab.Doc.IsNew && !tab.ByteInspector) {
+			continue
+		}
+		dirty := workbenchTabDirty(tab)
+		if i != a.Active && !dirty {
+			continue
+		}
+		key := workbenchTreePathKey(path)
+		state := states[key]
+		state.current = state.current || i == a.Active
+		state.dirty = state.dirty || dirty
+		states[key] = state
+	}
+	return states
+}
+
+func workbenchFileEllipsis(name string) string {
+	ext := filepath.Ext(name)
+	if len(ext) > 1 && len(ext) <= 6 && ext != name {
+		return "…" + ext
+	}
+	return "…"
+}
+
+func (a *App) treeRow(c *ui.Context, entry Entry, state workbenchTreeFileState, focused bool, s workbenchStyle) {
+	// Keep the first three levels spacious and leave room for a name at depth 12.
+	indent := float32(min(entry.Depth, 3)*13 + max(0, entry.Depth-3)*6)
+	row := ui.Row(c).FillWidth().Height(30).Radius(7).Padding(4, 10, 4, 8+indent).Gap(6).AlignItems(ui.Center)
+	if focused {
+		row.Border(1, s.Theme.Focus)
+	}
+	if state.current {
+		row.Background(s.AccentMarkdownBg).DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X + 3, Y: r.Y + 7, W: 2, H: r.H - 14}, s.Theme.Accent, 1)
+		})
+	}
+	row.Children(func() {
+		if entry.Directory {
+			prefix := "› "
+			chevron := ui.Icon(c, workbenchChevronIcon).Size(10, 10).Shrink(0).TextColor(s.Subtle)
+			if a.Expanded[entry.Path] {
+				chevron.Rotate(90)
+				prefix = "⌄ "
+			}
+			ui.Icon(c, workbenchFolderIcon).Size(14, 14).Shrink(0).TextColor(s.Subtle)
+			ui.Text(c, entry.Name).Label(prefix + entry.Name).FontSize(12.5).SingleLine().Ellipsis("…").Grow(1).MinWidth(0)
+			return
+		}
+		ui.Box(c).Width(10).Shrink(0)
+		ui.Icon(c, workbenchFileIcon(entry.Name)).Size(14, 14).Shrink(0).TextColor(kitFileAccent(entry.Name, s))
+		name := ui.Text(c, entry.Name).FontSize(12.5).SingleLine().Ellipsis(workbenchFileEllipsis(entry.Name)).
+			Grow(1).MinWidth(0).Description(entry.Path)
+		if state.current {
+			name.Current(ui.CurrentItem).FontWeight(600).TextColor(s.Theme.Focus)
+		}
+		if state.dirty {
+			kitStatusDot(c, s.Theme.Warning).Role(ui.RoleText).Label("未保存：" + entry.Name)
+		}
+	})
+	kitTooltip(c, row, entry.Name, s)
+}
+
 func (a *App) activateTreeEntry(i int) {
 	if i < 0 || i >= len(a.Entries) {
 		return
@@ -358,15 +426,20 @@ func (a *App) activateTreeEntry(i int) {
 	}
 	a.Open(entry.Path)
 }
+
 func (a *App) tabs(c *ui.Context) {
-	s := workbenchAppearance(a.Dark)
-	var activeButton ui.Element
-	activeButtonID, closeIndex := 0, -1
+	s := a.appearance()
+	var activeTab ui.Element
+	activeTabID, closeIndex := 0, -1
+	maxTitleWidth := float32(210)
+	if width, _ := c.Size(); width < 840 {
+		maxTitleWidth = 180
+	}
 	ui.ScrollHorizontal(c.Key("tabs")).Height(workbenchTabsHeight).Shrink(0).Padding(7, 2).Background(ui.Transparent).Children(func() {
 		ui.Row(c).Gap(4).AlignItems(ui.Center).Children(func() {
 			for i, t := range a.Tabs {
 				i, t := i, t
-				dirty := t.Doc != nil && !t.Doc.ReadOnly && t.Doc.Dirty()
+				dirty := workbenchTabDirty(t)
 				accessLabel := t.Name
 				if dirty {
 					accessLabel = "• " + accessLabel
@@ -387,7 +460,7 @@ func (a *App) tabs(c *ui.Context) {
 					if dirty {
 						leftPad = 35
 					}
-					b := workbenchButton(c, t.Name).Label(accessLabel).Height(28).Radius(7).MaxWidth(210).
+					b := workbenchButton(c, "").Label(accessLabel).Height(28).Radius(7).MaxWidth(maxTitleWidth).
 						FontSize(12.5).Padding(3, 6, 3, leftPad).
 						Draw(func(p *ui.Painter, r ui.Rect) {
 							iconX := r.X + 7
@@ -397,17 +470,25 @@ func (a *App) tabs(c *ui.Context) {
 							}
 							p.Icon(workbenchFileIcon(t.Name), ui.Rect{X: iconX, Y: r.Y + (r.H-13)/2, W: 13, H: 13}, iconColor)
 						})
+					b.Children(func() {
+						ui.Text(c, t.Name).SingleLine().MinWidth(0).Ellipsis(workbenchFileEllipsis(t.Name))
+					})
 					if active {
-						b.FontWeight(500).TextColor(s.Theme.Text).Background(ui.Color{})
+						b.Current(ui.CurrentItem).FontWeight(500).TextColor(s.Theme.Text).Background(ui.Color{})
 					} else {
 						b.TextColor(s.Subtle)
 					}
-					kitTooltip(c, b, t.Name, s)
-					if b.Clicked() {
-						a.Select(i)
+					tip := t.path()
+					if tip == "" {
+						tip = t.Name
+					}
+					kitTooltip(c, b, tip, s)
+					if b.Clicked() && a.Select(i) && !active {
+						// The sidebar was built before the tab strip.
+						c.Invalidate()
 					}
 					if current := a.Current(); current != nil && current.ID == t.ID {
-						activeButton, activeButtonID = b, t.ID
+						activeTab, activeTabID = tab, t.ID
 					}
 					closeTab := workbenchButton(c, "").Label("关闭 " + t.Name).
 						Height(28).Width(26).Shrink(0).Padding(0).Radius(5).TextColor(s.Subtle)
@@ -423,97 +504,19 @@ func (a *App) tabs(c *ui.Context) {
 		})
 	})
 	// Closing compacts and clears the live backing slice. Finish building it
-	// first, then let the next pass choose the surviving active button.
+	// first, then let the next pass choose the surviving tab.
 	if closeIndex >= 0 && a.CloseTab(closeIndex) {
 		c.Invalidate()
 		return
 	}
-	// Resolve after every click has run: an earlier button may have become
-	// active. Keep only its ID across frames so manual scrolling stays free.
-	if current := a.Current(); current != nil && current.ID == activeButtonID && current.ID != a.revealedTabID {
-		activeButton.ScrollIntoView()
+	// Reveal the whole tab, including its close button, once per activation.
+	// Keep only its ID across frames so manual scrolling stays free.
+	if current := a.Current(); current != nil && current.ID == activeTabID && current.ID != a.revealedTabID {
+		activeTab.ScrollIntoView()
 		a.revealedTabID = current.ID
 	}
 }
-func (a *App) welcome(c *ui.Context) {
-	s := workbenchAppearance(a.Dark)
-	width, height := c.Size()
-	mainWidth := width - a.workbenchSidebarWidth(c)
-	spacious := mainWidth >= 700 && height >= 620
-	padX, padTop, sectionGap := float32(20), float32(18), float32(14)
-	if spacious {
-		padX, padTop, sectionGap = 48, 56, 22
-	}
-	ui.Scroll(c.Key("welcome")).Grow(1).MinHeight(0).Children(func() {
-		ui.Row(c).FillWidth().Justify(ui.Center).Children(func() {
-			ui.Column(c).FillWidth().MaxWidth(680).Padding(padTop, padX, 32, padX).Gap(sectionGap).Children(func() {
-				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
-					kitBrandMark(c, 40, s)
-					ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
-						if a.Root == "" {
-							ui.Text(c, "LevNote").FontSize(22).FontWeight(600).TextColor(s.Theme.Text)
-							ui.Text(c, "留一点空间给想法。").FontSize(13).TextColor(s.Subtle)
-						} else {
-							ui.Text(c, "工作区").FontSize(12).TextColor(s.Subtle)
-							ui.Text(c, filepath.Base(a.Root)).SingleLine().FillWidth().FontSize(21).FontWeight(600).TextColor(s.Theme.Text).Tooltip(a.Root)
-						}
-					})
-				})
-				// 2x2 elevated creation card grid with tinted icon tiles
-				type welcomeCard struct {
-					title, desc, kind string
-					icon              *ui.SVG
-					fg, bg            ui.Color
-				}
-				cardRows := [][]welcomeCard{
-					{
-						{"Markdown", ".md", "markdown", workbenchMarkdownIcon, s.AccentMarkdown, s.AccentMarkdownBg},
-						{"纯文本", ".txt", "text", workbenchDocumentIcon, s.AccentText, s.AccentTextBg},
-					},
-					{
-						{"思维导图", ".mindmap", "mindmap", workbenchDiagramIcon, s.AccentMindmap, s.AccentMindmapBg},
-						{"图纸", ".drawio", "drawio", workbenchShapesIcon, s.AccentDrawio, s.AccentDrawioBg},
-					},
-				}
-				ui.Column(c).FillWidth().Gap(10).Children(func() {
-					for rowIndex, row := range cardRows {
-						ui.Row(c.Key(fmt.Sprintf("welcome-card-row-%d", rowIndex))).FillWidth().Gap(10).Wrap().Children(func() {
-							for _, item := range row {
-								item := item
-								if kitActionCard(c, "welcome-new-"+item.kind, item.title, item.desc, item.icon, item.fg, item.bg, !spacious, s).Clicked() {
-									a.NewDocument(item.kind)
-								}
-							}
-						})
-					}
-				})
-				// Primary & secondary open actions
-				ui.Row(c).FillWidth().Gap(10).Wrap().AlignItems(ui.Center).Children(func() {
-					if a.Root != "" {
-						if kitPrimaryButton(c, "搜索线索", s).Clicked() {
-							a.openLibrary("")
-						}
-						if kitSecondaryButton(c, "汇总待办", s).Clicked() {
-							a.openLibrary(search.Task)
-						}
-					} else if kitPrimaryButton(c, "打开文件夹", s).Clicked() {
-						a.ChooseFolder()
-					}
-					if kitSecondaryButton(c, "打开文件", s).Clicked() {
-						a.ChooseOpen()
-					}
-					if a.Root != "" && workbenchIconButton(c, "welcome-folder", "打开文件夹", workbenchFolderIcon, false, false, "切换工作区文件夹").Clicked() {
-						a.ChooseFolder()
-					}
-					if a.Root == "" && workbenchIconButton(c, "welcome-library", "从工作区整理线索", workbenchFolderFindIcon, false, false, "搜索线索并整理为草稿 · Ctrl+Shift+F").Clicked() {
-						a.openLibrary("")
-					}
-				})
-				a.welcomeRecentFiles(c, s)
-			})
-		})
-	})
-}
+
 func (a *App) settingsDialog(c *ui.Context) {
 	s := a.appearance()
 	width, height := c.Size()
@@ -539,10 +542,7 @@ func (a *App) settingsDialog(c *ui.Context) {
 			Label("外观与编辑器设置")
 		ui.Column(c).FillWidth().MinHeight(0).Padding(20).Gap(16).Children(func() {
 			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-				ui.Column(c).Grow(1).Gap(2).Children(func() {
-					ui.Text(c, "设置").FontSize(16).FontWeight(600).TextColor(s.Theme.Text)
-					ui.Text(c, "外观主题与编辑器排版偏好").FontSize(12).TextColor(s.Subtle)
-				})
+				ui.Text(c, "设置").Grow(1).FontSize(18).FontWeight(600).TextColor(s.Theme.Text)
 				kitSegmentTrack(c, "settings-tab-track", 32, s).Children(func() {
 					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", !isFontsTab, false, s).Clicked() {
 						a.settingsTab = "general"
@@ -564,10 +564,7 @@ func (a *App) settingsDialog(c *ui.Context) {
 			kitSectionCard(c, s).Children(func() {
 				ui.Text(c, "外观").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
-					ui.Column(c).Grow(1).Gap(2).Children(func() {
-						ui.Text(c, "界面主题").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
-						ui.Text(c, "在浅色纸面与深色炭灰之间切换").FontSize(11.5).TextColor(s.Subtle)
-					})
+					ui.Text(c, "界面主题").Grow(1).FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
 					kitSegmentTrack(c, "settings-theme-track", 32, s).Children(func() {
 						lightLabel := "浅色主题"
 						darkLabel := "深色主题"
@@ -603,7 +600,7 @@ func (a *App) settingsDialog(c *ui.Context) {
 						if workbenchButton(c, "A−").Height(26).Padding(0, 10).Radius(6.5).FontSize(12.5).Clicked() {
 							a.font(-1)
 						}
-						ui.Text(c, fmt.Sprintf("%g px", a.FontSize)).Font("monospace").FontSize(12.5).FontWeight(500).TextColor(s.Theme.Text).Padding(0, 6)
+						ui.Text(c, fmt.Sprintf("%g px", a.FontSize)).Font(a.resolvedMonoFont()).FontSize(12.5).FontWeight(500).TextColor(s.Theme.Text).Padding(0, 6)
 						if workbenchButton(c, "A+").Height(26).Padding(0, 10).Radius(6.5).FontSize(12.5).Clicked() {
 							a.font(1)
 						}
@@ -1000,8 +997,8 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		t.Editor.View(c.Key(t.ID))
 		return
 	}
-	s := workbenchAppearance(a.Dark)
-	ui.Row(c.Key("document-toolbar")).Height(40).Shrink(0).Padding(0, 18).Gap(8).AlignItems(ui.Center).Background(s.Canvas).DrawOver(func(p *ui.Painter, r ui.Rect) {
+	s := a.appearance()
+	ui.Row(c.Key("document-toolbar")).Height(40).Shrink(0).Padding(0, 12).Gap(8).AlignItems(ui.Center).Background(s.Canvas).DrawOver(func(p *ui.Painter, r ui.Rect) {
 		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.SoftBorder, 0)
 	}).Children(func() {
 		name, detail := t.Adapter.Name, t.Adapter.Name
@@ -1014,16 +1011,16 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			ui.Text(c, name).FontSize(12).FontWeight(500).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Tooltip(detail)
 		})
 		currentModeClicked := false
-		kitSegmentTrack(c, "document-modes", 28, s).Shrink(0).Children(func() {
+		kitSegmentTrack(c, "document-modes", 30, s).Shrink(0).Children(func() {
 			for _, mode := range []struct {
-				id, label, tip string
-				icon           *ui.SVG
+				id, face, label, tip string
+				icon                 *ui.SVG
 			}{
-				{"preview", "阅读 / 编辑", "阅读 / 编辑视图", workbenchPreviewIcon},
-				{"source", "源码", "源码视图", workbenchCodeIcon},
-				{"split", "分屏", "分屏对照视图", workbenchSplitIcon},
+				{"preview", "阅读", "阅读 / 编辑", "阅读 / 编辑视图", workbenchPreviewIcon},
+				{"source", "源码", "源码", "源码视图", workbenchCodeIcon},
+				{"split", "分屏", "分屏", "分屏对照视图", workbenchSplitIcon},
 			} {
-				b := workbenchSegmentIconButton(c, "mode-"+mode.id, mode.label, mode.icon, mode.id == t.Mode, false, mode.tip, s).Height(22)
+				b := workbenchLabeledSegment(c, "mode-"+mode.id, mode.face, mode.label, mode.icon, mode.id == t.Mode, false, mode.tip, s).Height(24)
 				if b.Clicked() {
 					if mode.id == t.Mode {
 						currentModeClicked = true
@@ -1050,6 +1047,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 				if !exportViewModeValid(t.Mode) {
 					access = "选择页面后导出"
 					tooltip = "图纸导出需要阅读或分屏视图；请切换到阅读或分屏并选择页面"
+					ui.Text(c, "阅读或分屏选页后导出").FontSize(11.5).TextColor(s.Subtle).SingleLine().Tooltip(tooltip)
 					disabled = true
 				} else if t.View == nil {
 					tooltip = "图纸视图尚未准备好；请等待阅读或分屏视图显示后选择页面"

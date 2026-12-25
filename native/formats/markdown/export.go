@@ -19,13 +19,14 @@ var ErrOutputLimit = errors.New("Markdown HTML output exceeds limit")
 // htmlSink shares the emitter between a counting pass, exact-sized bytes and
 // the legacy one-pass string API. Only the byte API has a caller-supplied cap.
 type htmlSink struct {
-	limit   int
-	written int
-	bytes   []byte
-	text    *strings.Builder
-	err     error
+	limit     int
+	written   int
+	bytes     []byte
+	text      *strings.Builder
+	err       error
 	resources *HTMLSnapshot
-	collect *[]Warning
+	footnotes footnoteIndex
+	collect   *[]Warning
 }
 
 func (out *htmlSink) warning(warnings *[]Warning, code, message string, rng SourceRange) {
@@ -200,6 +201,22 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 			out.WriteString("</code>")
 		case InlineMath:
 			renderInlineFormulaHTML(out, text[start:end], warnings, rangeAt(base+start, base+end))
+		case InlineFootnote, InlineFootnoteDefinition:
+			target, ok := out.footnotes.target(span.Kind, span.Href)
+			if !ok {
+				out.escaped(text[start:end])
+				break
+			}
+			if span.Kind == InlineFootnote {
+				out.WriteString("<sup>")
+			}
+			// Numeric source offsets are unique even for repeated citations.
+			out.WriteString(`<a id="fn:` + strconv.Itoa(span.Range.Start) + `" href="#fn:` + strconv.Itoa(target.Start) + `">`)
+			out.escaped(span.Text)
+			out.WriteString("</a>")
+			if span.Kind == InlineFootnote {
+				out.WriteString("</sup>")
+			}
 		case InlineLink:
 			if href, ok := safeURL(span.Href); ok {
 				out.WriteString("<a href=\"")
@@ -286,6 +303,7 @@ func ExportHTMLBytes(doc Document, maxBytes int) ([]byte, []Warning, error) {
 }
 
 func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
+	out.footnotes = doc.footnotes
 	out.WriteString("<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n")
 	var anchors HeadingAnchors
 	for _, block := range doc.Blocks {
@@ -313,7 +331,7 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 		case BlockQuote:
 			inline := block.Inline
 			if out.resources == nil {
-				inline = quoteFormulaSpans(inline)
+				inline = quoteExportSpans(inline)
 			}
 			out.WriteString("<pre>")
 			renderInline(out, inline, block.Text, block.TextRange.Start, warnings)

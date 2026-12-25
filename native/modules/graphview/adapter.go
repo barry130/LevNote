@@ -30,6 +30,7 @@ const (
   "format": "levnote.mindmap",
   "version": 1,
   "layout": "logicalStructure",
+  "levnoteTheme": "breeze",
   "root": {
     "id": "root",
     "topic": "中心主题",
@@ -96,11 +97,17 @@ type view struct {
 	warningDetails   bool
 	selectedID       string
 	drawSelection    drawioSelection
-	alignPress       drawioAlignmentPress
+	drawPress        drawioButtonPress
 	alignInfo        drawioAlignmentInfo
 	drawCloneHistory []drawioCloneHistory
 
 	drawGesture            drawioPointerGesture
+	shapeLibrary           drawioShapeLibrary
+	snapGuides             bool
+	topicDrag              *topicDrag
+	freeTopics             bool
+	designMenu             designMenu
+	inspectorHidden        bool
 	field                  nodeField
 	pageIndex              int
 	draft                  *fieldDraft
@@ -151,13 +158,6 @@ type view struct {
 	panOriginX float32
 	panOriginY float32
 	draggingID string
-	dragStartX float32
-	dragStartY float32
-	dragWorldX float32
-	dragWorldY float32
-	dragBaseX  float64
-	dragBaseY  float64
-	dragMoved  bool
 
 	reparentSource       string
 	connectSource        string
@@ -178,6 +178,8 @@ type view struct {
 func newView(kind documentKind, host editor.Host) *view {
 	return &view{
 		kind:         kind,
+		freeTopics:   kind == kindMindmap,
+		snapGuides:   kind == kindDrawio,
 		host:         host,
 		lastSynced:   ^uint64(0),
 		zoom:         1,
@@ -205,8 +207,8 @@ func (v *view) CompositionActive() bool {
 
 func (v *view) Draw(c *ui.Context) {
 	defer func() {
-		if v.alignPress.released {
-			v.alignPress = drawioAlignmentPress{}
+		if v.drawPress.released {
+			v.drawPress = drawioButtonPress{}
 		}
 		if v.linkGesture.released {
 			v.linkGesture = fieldLinkTarget{}
@@ -254,10 +256,30 @@ func (v *view) Draw(c *ui.Context) {
 				Bind(&v.canvasHandle).
 				HandleInput(v.handleCanvasInput).
 				Draw(v.drawCanvas)
+			// The workspace also binds Escape. A focused canvas owns it while
+			// a gesture or diagram selection can actually be canceled.
+			if (v.panning || v.topicDrag != nil || v.reparentSource != "" || v.drawGesture.kind != drawioNoGesture ||
+				v.kind == kindDrawio && v.selectedID != "") && canvas.Shortcut(0, ui.KeyEscape) {
+				v.handleCanvasInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
+			}
 			if v.kind == kindDrawio {
 				canvas.KeepFocus()
+				if g := &v.drawGesture; g.kind != drawioNoGesture {
+					if canvas.Focused() {
+						g.focused = true
+					} else if g.focused {
+						v.cancelGraphGesture()
+					}
+				}
+			} else if v.topicDrag != nil && !canvas.Focused() {
+				v.topicDrag = nil
 			}
-			v.drawInspector(c)
+			if v.pendingGraphDraft() || v.draftError != nil {
+				v.inspectorHidden = false
+			}
+			if !v.inspectorHidden {
+				v.drawInspector(c)
+			}
 		})
 	})
 }
@@ -303,6 +325,9 @@ func (v *view) Release() {
 		}
 	}
 	v.panning = false
+	v.designMenu = designMenu{}
+	v.drawPress = drawioButtonPress{}
+	v.shapeLibrary = drawioShapeLibrary{}
 	v.cancelGraphGesture()
 	// Preserve selectedID navigation preference; only clear multi-selection internals.
 	v.drawSelection = drawioSelection{}

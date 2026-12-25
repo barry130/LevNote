@@ -114,6 +114,7 @@ type App struct {
 	exportJob                                       *exportJob
 	exportGeneration                                uint64
 	draftRecoveryGeneration                         uint64
+	deferredDrafts                                  *session.DeferredDrafts
 	prepareSessionState                             func(string, session.Snapshot) (preparedSessionState, error)
 	exportStatuses                                  map[string]exportEngineStatus
 	modalDepth                                      int
@@ -491,6 +492,7 @@ type searchRowKey struct {
 type revealTarget struct {
 	Start, End int
 	clue       *search.Clue
+	note       *noteJump
 }
 
 type openRequest struct {
@@ -1235,6 +1237,9 @@ func (a *App) revealTab(t *Tab, reveal revealTarget) bool {
 		return false
 	}
 	if reveal.clue != nil {
+		if reveal.note != nil {
+			return a.revealNote(t, *reveal.clue, *reveal.note)
+		}
 		return a.revealClue(t, *reveal.clue)
 	}
 	return a.revealSource(t, reveal)

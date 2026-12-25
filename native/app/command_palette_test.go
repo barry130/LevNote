@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
@@ -261,6 +262,72 @@ func TestCommandPaletteRichDraftGrowthAndReentrantOpening(t *testing.T) {
 			t.Fatal("palette retained old origin after Flush reentry")
 		}
 	})
+}
+
+func TestCommandPaletteActionLabelsAndHints(t *testing.T) {
+	out := os.Getenv("LEVNOTE_PALETTE_SCREENSHOT_DIR")
+	if out != "" {
+		if err := os.MkdirAll(out, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, theme := range []string{"light", "dark"} {
+		t.Run(theme, func(t *testing.T) {
+			a := newTestApp(t, t.TempDir())
+			a.Dark = theme == "dark"
+			tab := a.add(document.New("项目记录"), "项目记录.txt", "")
+			tab.Doc.ReadOnly = true
+			tester := ui.NewTester(a.View, 760, 480)
+			capture := func(state string) {
+				t.Helper()
+				if out != "" {
+					captureAcceptanceTester(t, filepath.Join(out, theme+"-"+state+"-760.png"), tester)
+				}
+			}
+			paletteOpen(t, a, tester)
+			action, ok := tester.Find("新建 Markdown")
+			button, hasButton := tester.AccessByRole(ui.RoleButton, "执行命令：文件：新建 Markdown")
+			if !ok || !hasButton || button.Description != "文件：新建 Markdown" || action.X < button.Bounds.X+24 {
+				t.Fatalf("action label or icon space missing: %+v %+v", action, button)
+			}
+			tester.Type("文件 save")
+			tester.Frame()
+			save, ok := tester.AccessByRole(ui.RoleButton, "执行命令：文件：保存")
+			copy, hasCopy := tester.AccessByRole(ui.RoleButton, "执行命令：文件：另存为")
+			if !ok || !save.Disabled || !strings.Contains(save.Description, "当前不可用") || !hasCopy || copy.Disabled ||
+				len(a.commandPalette.matches) != 2 || a.commandPalette.selectedID != "file.save" || !tester.Focused(commandPaletteQueryLabel) {
+				t.Fatalf("filtered choices: save=%+v saveAs=%+v", save, copy)
+			}
+			for _, shortcut := range []string{"Ctrl+S", "Ctrl+Shift+S"} {
+				if r, ok := tester.Find(shortcut); !ok || r.X < 500 || r.X+r.W > 670 {
+					t.Fatalf("shortcut %s outside the palette: %+v", shortcut, r)
+				}
+			}
+			capture("disabled")
+			tester.Key(0, ui.KeyDown)
+			tester.Frame()
+			if a.commandPalette.selectedID != "file.saveAs" || !tester.Focused(commandPaletteQueryLabel) {
+				t.Fatal("arrow navigation lost the focused search field or the enabled action")
+			}
+			closeButton, ok := tester.AccessByRole(ui.RoleButton, "关闭命令面板")
+			if !ok || closeButton.Description != "关闭命令面板 · Esc" || closeButton.Bounds.W < 26 || closeButton.Bounds.H < 26 {
+				t.Fatalf("close control missing hint or hit area: %+v", closeButton)
+			}
+			r := closeButton.Bounds
+			tester.Move(r.X+r.W/2, r.Y+r.H/2)
+			tester.Advance(time.Second)
+			tester.Frame()
+			capture("close-hint")
+			if tip, ok := tester.AccessByRole(ui.RoleTooltip, ""); !ok || tip.Offscreen || tip.Bounds.Y < 0 || tip.Bounds.X+tip.Bounds.W > 760 {
+				t.Fatalf("missing close tooltip: %+v", tip)
+			}
+			tester.ClickAt(r.X+r.W/2, r.Y+r.H/2)
+			tester.Frame()
+			if a.commandPalette.open || !tester.Focused("文档编辑区") || tab.Doc.Buffer.String() != "项目记录" {
+				t.Fatal("icon close failed to restore the original editor")
+			}
+		})
+	}
 }
 
 func TestCommandPaletteLayoutAndCapture(t *testing.T) {

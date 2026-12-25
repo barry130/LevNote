@@ -21,7 +21,7 @@ var (
 	graphExpandIcon     = graphSVG(`<path d="m7 9 5 5 5-5"/>`)
 	graphTrashIcon      = graphSVG(`<path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>`)
 	graphReparentIcon   = graphSVG(`<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8.5V15a3 3 0 0 0 3 3h6.5M18 8.5v7"/>`)
-	graphLayoutIcon     = graphSVG(`<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="2.5" y="16" width="6" height="5" rx="1.2"/><rect x="15.5" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M5.5 16v-4h13v4"/>`)
+	graphInspectorIcon  = graphSVG(`<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16M17 8h1m-1 4h1"/>`)
 	graphPrevPageIcon   = graphSVG(`<path d="m15 18-6-6 6-6"/>`)
 	graphNextPageIcon   = graphSVG(`<path d="m9 18 6-6-6-6"/>`)
 	graphRectIcon       = graphSVG(`<rect x="4" y="6" width="16" height="12" rx="1"/>`)
@@ -33,14 +33,19 @@ var (
 	graphPlusIcon       = graphSVG(`<path d="M12 5v14M5 12h14"/>`)
 	graphFitIcon        = graphSVG(`<path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>`)
 	graphSearchIcon     = graphSVG(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>`)
+
+	graphLayoutIcon          = graphSVG(`<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 12H12a4 4 0 0 0 4-4V6m-4 6a4 4 0 0 1 4 4v2"/>`)
+	graphThemeIcon           = graphSVG(`<path d="M12 3a9 9 0 1 0 8.7 11.3 2.2 2.2 0 0 0-2.1-2.8H16a2 2 0 0 1 0-4h1.1A4.9 4.9 0 0 0 12 3Z"/><circle cx="7.5" cy="9" r="1"/><circle cx="10.5" cy="6.5" r="1"/><circle cx="14.5" cy="6.5" r="1"/>`)
+	graphShapeLibraryIcon    = graphSVG(`<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><circle cx="17" cy="7" r="3.5"/><path d="m4 20 4-5 4 5z"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/>`)
+	graphCancelPlacementIcon = graphSVG(`<path d="m4 3 6.5 16 2-6.5L19 10z"/><path d="m15.5 16.5 5 5m0-5-5 5"/>`)
 )
 
 func graphIconButton(c *ui.Context, key, label string, icon *ui.SVG, active, disabled bool, tooltip string) ui.Element {
 	theme := c.Theme()
 	b := ui.Button(c.Key(key), "").Label(label).Tooltip(tooltip).
-		Width(28).Height(28).Padding(0).Radius(6).Shrink(0).Border(1, theme.Border).Disabled(disabled)
+		Width(28).Height(28).Padding(0).Radius(6).Shrink(0).Border(0, ui.Color{}).Disabled(disabled)
 	if active {
-		b.TextColor(theme.Text).Background(theme.Selection)
+		b.TextColor(theme.Accent).Background(theme.Selection)
 	} else {
 		b.TextColor(theme.TextMuted)
 		if b.Pressed() {
@@ -48,25 +53,38 @@ func graphIconButton(c *ui.Context, key, label string, icon *ui.SVG, active, dis
 		} else if b.Hovered() {
 			b.Background(theme.SurfaceHover).TextColor(theme.Text)
 		} else {
-			b.Background(theme.Surface)
+			b.Background(ui.Color{})
 		}
 	}
 	b.Children(func() {
-		ui.Icon(c, icon).Size(14, 14)
+		ui.Icon(c, icon).Size(16, 16)
 	})
 	return b
 }
 
+const graphMenuButtonWidth = 40
+
+func graphMenuIconButton(c *ui.Context, key, label string, icon *ui.SVG, open, disabled bool, tooltip string) ui.Element {
+	return graphIconButton(c, key, label, icon, open, disabled, tooltip).
+		Width(graphMenuButtonWidth).Gap(2).Children(func() {
+		ui.Icon(c, graphExpandIcon).Size(14, 14)
+	})
+}
+
 func (v *view) drawToolbar(c *ui.Context) {
 	theme := c.Theme()
+	gap := float32(4)
+	if width, _ := c.Size(); width <= 900 && v.kind == kindDrawio {
+		gap = 2
+	}
 	ui.Row(c).
 		Key("graph-toolbar").
 		Wrap().
 		MinHeight(42).
-		Padding(6, 14).
-		Gap(6).
+		Padding(6, 10).
+		Gap(gap).
 		AlignItems(ui.Center).
-		Background(theme.Background).
+		Background(theme.Surface).
 		DrawOver(func(p *ui.Painter, r ui.Rect) {
 			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, theme.Border, 0)
 		}).
@@ -81,17 +99,31 @@ func (v *view) drawToolbar(c *ui.Context) {
 			v.drawFieldSearchToggle(c)
 			ui.Spacer(c)
 			ui.Row(c).Shrink(0).Padding(2).Gap(4).Radius(8).Background(theme.Surface).Border(1, theme.Border).AlignItems(ui.Center).Children(func() {
-				if graphIconButton(c, "zoom-out", "缩小画布", graphMinusIcon, false, false, "缩小画布").Width(24).Height(24).Border(0, ui.Color{}).Background(ui.Color{}).Clicked() {
+				if graphIconButton(c, "zoom-out", "缩小画布", graphMinusIcon, false, false, "缩小画布").Width(24).Height(24).KeepFocus().Background(ui.Color{}).Clicked() {
 					v.zoomAroundCenter(0.85)
 				}
 				ui.Text(c, fmt.Sprintf("%d%%", int(v.zoom*100+0.5))).Font("monospace").FontSize(11.5).TextColor(theme.TextMuted).Width(42).NoWrap()
-				if graphIconButton(c, "zoom-in", "放大画布", graphPlusIcon, false, false, "放大画布").Width(24).Height(24).Border(0, ui.Color{}).Background(ui.Color{}).Clicked() {
+				if graphIconButton(c, "zoom-in", "放大画布", graphPlusIcon, false, false, "放大画布").Width(24).Height(24).KeepFocus().Background(ui.Color{}).Clicked() {
 					v.zoomAroundCenter(1.18)
 				}
-				if graphIconButton(c, "zoom-fit", "适应画布", graphFitIcon, false, false, "适应画布").Width(24).Height(24).Border(0, ui.Color{}).Background(ui.Color{}).Clicked() {
+				if graphIconButton(c, "zoom-fit", "适应画布", graphFitIcon, false, false, "适应画布").Width(24).Height(24).KeepFocus().Background(ui.Color{}).Clicked() {
 					v.fitCanvas()
 				}
 			})
+			label := "收起节点属性"
+			if v.inspectorHidden {
+				label = "展开节点属性"
+			}
+			if graphIconButton(c, "graph-inspector-toggle", label, graphInspectorIcon, !v.inspectorHidden, false, label).
+				Expanded(!v.inspectorHidden).KeepFocus().Clicked() {
+				if !v.inspectorHidden && (v.CompositionActive() || v.Flush() != nil) {
+					return
+				}
+				v.cancelGraphGesture()
+				v.inspectorHidden = !v.inspectorHidden
+				v.fitted = false
+				v.canvasHandle.Focus()
+			}
 		})
 }
 
@@ -103,10 +135,10 @@ func (v *view) drawMindmapToolbar(c *ui.Context, readOnly bool) {
 	node := v.selectedMindNode()
 	hasNode := node != nil
 	hasParent := hasNode && node.ID != v.mind.RootID()
-	if graphIconButton(c, "mm-add-child", "添加子节点", graphAddChildIcon, false, readOnly || !hasNode, "添加子主题 · Tab").Clicked() {
+	if graphIconButton(c, "mm-add-child", "添加子节点", graphAddChildIcon, false, readOnly || !hasNode, "添加子主题").Clicked() {
 		v.addMindmapChild()
 	}
-	if graphIconButton(c, "mm-add-sibling", "添加同级主题", graphAddSiblingIcon, false, readOnly || !hasParent, "添加同级主题 · Enter").Clicked() {
+	if graphIconButton(c, "mm-add-sibling", "添加同级主题", graphAddSiblingIcon, false, readOnly || !hasParent, "添加同级主题").Clicked() {
 		v.addMindmapSibling()
 	}
 	collapseLabel, collapseIcon := "折叠", graphCollapseIcon
@@ -136,69 +168,68 @@ func (v *view) drawMindmapToolbar(c *ui.Context, readOnly bool) {
 			v.reparentSource = ""
 		}
 	}
-	layoutLabel := "布局"
-	switch v.mind.Layout {
-	case mindmap.LayoutLeft:
-		layoutLabel = "向左"
-	case mindmap.LayoutRight:
-		layoutLabel = "向右"
-	case mindmap.LayoutOrg:
-		layoutLabel = "组织"
-	default:
-		layoutLabel = "双向"
-	}
-	if graphIconButton(c, "mm-layout", "切换导图布局", graphLayoutIcon, false, readOnly, "切换导图布局（当前："+layoutLabel+"）").Clicked() {
-		v.cycleMindmapLayout()
+	if v.mind != nil {
+		v.drawDesignMenus(c, readOnly)
 	}
 }
 
+const diagramBaseLayerHint = "图纸缺少标准基础图层，无法添加、移动或连接图形。"
+
 func (v *view) drawDrawioToolbar(c *ui.Context, readOnly bool) {
 	page := v.currentPage()
-	pageReadOnly := page == nil || page.ReadOnly
+	disabled := readOnly || page == nil || page.ReadOnly || !page.Model.HasBaseLayer
+	width, _ := c.Size()
+	multiPage := v.diagram != nil && len(v.diagram.Pages) > 1
+	pageWidth := float32(140)
+	if width <= 900 {
+		pageWidth = 58
+	}
 	ui.Row(c).Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
-		if graphIconButton(c, "dio-prev-page", "上一页", graphPrevPageIcon, false, v.diagram == nil || v.pageIndex <= 0, "上一页").Clicked() {
+		if multiPage && graphIconButton(c, "dio-prev-page", "上一页", graphPrevPageIcon, false, v.pageIndex <= 0, "上一页").Clicked() {
 			v.changePage(v.pageIndex - 1)
 		}
 		pageName := "无页面"
 		if page != nil && page.Name != "" {
 			pageName = page.Name
 		}
-		ui.Text(c, truncate(pageName, 80)).Label("图纸页面名称").FontSize(12).TextColor(c.Theme().TextMuted).Padding(0, 4).MaxWidth(140).MaxLines(1).Ellipsis("…")
-		if graphIconButton(c, "dio-next-page", "下一页", graphNextPageIcon, false, v.diagram == nil || v.pageIndex+1 >= len(v.diagram.Pages), "下一页").Clicked() {
+		ui.Text(c, truncate(pageName, 80)).Label("图纸页面名称").FontSize(12).TextColor(c.Theme().TextMuted).Padding(0, 4).MaxWidth(pageWidth).MaxLines(1).Ellipsis("…").Tooltip(truncate(pageName, 256))
+		if multiPage && graphIconButton(c, "dio-next-page", "下一页", graphNextPageIcon, false, v.pageIndex+1 >= len(v.diagram.Pages), "下一页").Clicked() {
 			v.changePage(v.pageIndex + 1)
 		}
 	})
-	for _, shape := range []struct {
-		access string
-		value  string
-		icon   *ui.SVG
-	}{
-		{"添加矩形", "rectangle", graphRectIcon},
-		{"添加椭圆", "ellipse", graphEllipseIcon},
-		{"添加菱形", "diamond", graphDiamondIcon},
-		{"添加圆角矩形", "rounded", graphRoundedIcon},
-	} {
-		if graphIconButton(c, "dio-shape-"+shape.value, shape.access, shape.icon, false, readOnly || pageReadOnly, shape.access).Clicked() {
-			v.addDiagramShape(shape.value)
+	if !multiPage || width > 900 {
+		for _, item := range diagramShapes[:4] {
+			label := "添加" + item.name
+			key := "dio-shape-" + item.shape
+			button := graphIconButton(c, key, label, item.icon, false, disabled, label).Width(24).KeepFocus()
+			if _, clicked := v.diagramButtonClick(button, key); clicked {
+				v.addDiagramShape(item.shape)
+			}
 		}
 	}
-	connectLabel, connectTip := "连接两个节点", "连接两个节点"
+	v.drawShapeLibrary(c, disabled)
+	connectLabel, connectTip := "连接两个节点", "选择起点后点击，再点击或拖至终点"
 	if v.connectSource != "" {
 		connectLabel = "连接两个节点（选终点…）"
-		connectTip = "点击目标节点完成连接（再次点击取消）"
+		connectTip = "松开连接至目标节点，Esc 取消"
 	}
-	if graphIconButton(c, "dio-connect", connectLabel, graphConnectIcon, v.connectSource != "", readOnly || pageReadOnly || len(page.Model.Nodes) < 2 || v.selectedDrawioNode() == nil, connectTip).Clicked() {
-		if err := v.Flush(); err != nil {
-			return
-		}
+	selected := v.selectedDrawioNode()
+	connectDisabled := disabled || len(page.Model.Nodes) < 2 || !selected.PositionCandidate()
+	connect := graphIconButton(c, "dio-connect", connectLabel, graphConnectIcon, v.connectSource != "", connectDisabled, connectTip).KeepFocus()
+	if action, clicked := v.diagramButtonClick(connect, "dio-connect"); clicked {
 		if v.connectSource == "" {
-			if node := v.selectedDrawioNode(); node != nil {
-				v.connectSource = node.ID
-				v.reparentSource = ""
-			}
+			v.beginDrawioTool(action, drawioConnect, "")
 		} else {
-			v.connectSource = ""
+			v.cancelGraphGesture()
 		}
+	}
+	guideTip := "开启边缘与中心吸附 · 当前仅吸附网格"
+	if v.snapGuides {
+		guideTip = "关闭边缘与中心吸附 · 按住 Alt 自由移动"
+	}
+	if graphIconButton(c, "dio-guides", "对齐辅助线和吸附", diagramGuideIcon, v.snapGuides, disabled, guideTip).Checked(v.snapGuides).KeepFocus().Clicked() {
+		v.cancelGraphGesture()
+		v.snapGuides = !v.snapGuides
 	}
 }
 
@@ -267,15 +298,20 @@ func (v *view) drawWarnings(c *ui.Context, warnings []string) {
 
 func (v *view) drawInspector(c *ui.Context) {
 	theme := c.Theme()
+	width, _ := c.Size()
+	panelWidth, pad := float32(222), float32(13)
+	if width <= 900 {
+		panelWidth, pad = 198, 10
+	}
 	ui.Scroll(c).
 		Key("graph-inspector").
 		Label("节点属性").
-		Width(236).
+		Width(panelWidth).
 		MinHeight(0).
 		Clip().
 		KeepScrollbars(true).
-		Padding(14).
-		Gap(10).
+		Padding(pad).
+		Gap(8).
 		Background(theme.Surface).
 		BorderWidth(0, 0, 0, 1).
 		BorderColor(theme.Border).
@@ -284,9 +320,26 @@ func (v *view) drawInspector(c *ui.Context) {
 				v.drawDrawioAlignment(c)
 				return
 			}
-			ui.Text(c, "节点属性").Bold().FontSize(13)
+			ui.Row(c).FillWidth().AlignItems(ui.Center).Children(func() {
+				ui.Text(c, "节点属性").Bold().FontSize(13).Tooltip("ID · " + truncate(v.selectedID, 80))
+				ui.Spacer(c)
+				if n := v.selectedMindNode(); n != nil && len(n.Children) > 0 {
+					ui.Text(c, fmt.Sprintf("%d 个子节点", len(n.Children))).FontSize(11).TextColor(theme.TextMuted)
+				} else if v.kind == kindDrawio && v.selectedID != "" {
+					ui.Text(c, truncate(v.selectedID, 80)).FontSize(11).TextColor(theme.TextMuted).
+						MaxWidth(panelWidth - 98).SingleLine().Ellipsis("…").Tooltip("ID · " + truncate(v.selectedID, 80))
+				}
+			})
 			if v.selectedID == "" && !v.pendingGraphDraft() {
-				ui.Text(c, "选择一个节点后可编辑文本与结构。").FontSize(12).TextColor(theme.TextMuted)
+				if page := v.currentPage(); page != nil && !page.ReadOnly && !v.host.ReadOnly && !page.Model.HasBaseLayer {
+					ui.Text(c, diagramBaseLayerHint).FontSize(12).TextColor(theme.TextMuted)
+				} else if page != nil && len(page.Model.Nodes) == 0 && !v.host.ReadOnly && !page.ReadOnly {
+					ui.Text(c, "从形状库选择图形，然后在画布上点击放置。").FontSize(12).TextColor(theme.TextMuted)
+				} else if v.host.ReadOnly || page != nil && page.ReadOnly {
+					ui.Text(c, "只读").FontSize(12).TextColor(theme.TextMuted)
+				} else {
+					ui.Text(c, "选择一个节点后可编辑文本与结构。").FontSize(12).TextColor(theme.TextMuted)
+				}
 				return
 			}
 			if v.host.ReadOnly {
@@ -319,14 +372,14 @@ func (v *view) drawInspector(c *ui.Context) {
 			}
 			if v.draft != nil {
 				v.draft.input.ReadOnly = readOnly && !v.pendingDraft()
-				height := float32(76)
+				height := float32(64)
 				_, windowHeight := c.Size()
 				if windowHeight <= 480 && v.draft.input.Buffer.LineCount() <= 2 && v.draft.input.Buffer.LenUTF16() <= 512 {
-					height = 52
+					height = 46
 				} else if v.draft.input.Buffer.LenUTF16() > 512 {
 					height = 150
 				}
-				fieldBox := ui.Column(c).Key("graph-label").Height(height).FillWidth().Border(1, theme.Border)
+				fieldBox := ui.Column(c).Key("graph-label").Height(height).FillWidth().Clip().Radius(6).Border(1, theme.Border)
 				if v.kind == kindMindmap {
 					if fieldBox.Shortcut(0, ui.KeyF6) {
 						v.focusTagControl(c, v.draft.input, &v.tagHandle)
@@ -345,8 +398,6 @@ func (v *view) drawInspector(c *ui.Context) {
 			if v.kind == kindMindmap {
 				v.drawMarkers(c)
 			}
-			ui.Text(c, "ID").FontSize(11).TextColor(theme.TextMuted)
-			ui.Text(c, truncate(v.selectedID, 80)).FontSize(11).MaxWidth(200).MaxLines(1).Ellipsis("…")
 			switch v.kind {
 			case kindMindmap:
 				v.drawMindmapInspector(c, readOnly)
@@ -357,7 +408,9 @@ func (v *view) drawInspector(c *ui.Context) {
 				v.drawTags(c)
 				v.drawStyles(c)
 			}
-			if v.connectSource != "" {
+			if v.drawGesture.targetBlocked {
+				ui.Text(c, blockedConnectorHint).FontSize(11).TextColor(theme.Warning)
+			} else if v.connectSource != "" {
 				ui.Text(c, "连接模式：点击目标节点").FontSize(11).TextColor(theme.Focus)
 			}
 			if v.reparentSource != "" {
@@ -382,8 +435,11 @@ func (v *view) drawMindmapInspector(c *ui.Context, readOnly bool) {
 		// Nothing below this point may dereference the released graph cache.
 		return
 	}
-	ui.Text(c, fmt.Sprintf("子节点 %d 个", len(node.Children))).FontSize(11).TextColor(theme.TextMuted)
-	if node.ID != v.mind.RootID() {
+	if offset, _ := node.Offset(); offset != (mindmap.Point{}) {
+		ui.Text(c, fmt.Sprintf("手动偏移  %+.0f, %+.0f", offset.X, offset.Y)).FontSize(11).TextColor(theme.TextMuted).
+			Tooltip("通过布局菜单可恢复所选节点的自动位置")
+	}
+	if parent, _, ok := v.mindmapParent(node.ID); ok && parent != nil && parent.ID != v.mind.RootID() {
 		if ui.Button(c, "提升到祖父级").Label("提升选中主题").FillWidth().Disabled(readOnly).Clicked() {
 			v.promoteMindmapNode()
 		}
@@ -396,7 +452,19 @@ func (v *view) drawDrawioInspector(c *ui.Context, readOnly bool) {
 		return
 	}
 	theme := c.Theme()
-	ui.Text(c, fmt.Sprintf("%s · %.0f, %.0f", node.Shape, node.X, node.Y)).FontSize(11).TextColor(theme.TextMuted)
+	name := node.Shape
+	for _, item := range diagramShapes {
+		if item.shape == node.Shape {
+			name = item.name
+			break
+		}
+	}
+	x, y := v.displayNodePosition(*node)
+	if v.drawGesture.kind == drawioMove && v.drawGesture.moved {
+		name = "移动预览"
+	}
+	ui.Text(c, fmt.Sprintf("%s  ·  %.7g, %.7g", name, x, y)).FontSize(11).TextColor(theme.TextMuted).
+		SingleLine().Ellipsis("…").Tooltip(fmt.Sprintf("%s  ·  %g, %g", name, x, y))
 	if len(node.Unsupported) > 0 {
 		ui.Text(c, "保留但未原生解释："+strings.Join(node.Unsupported, "、")).FontSize(11).TextColor(theme.Warning)
 	}
@@ -404,7 +472,16 @@ func (v *view) drawDrawioInspector(c *ui.Context, readOnly bool) {
 	if page != nil && page.ReadOnly {
 		ui.Text(c, page.ReadOnlyReason).FontSize(11).TextColor(theme.Warning)
 	}
-	ui.Text(c, "拖动画布节点可直接改坐标；每次释放是一步撤销。").FontSize(11).TextColor(theme.TextMuted)
+	if !readOnly && v.connectSource == "" {
+		if !page.Model.HasBaseLayer {
+			ui.Text(c, diagramBaseLayerHint).FontSize(11).TextColor(theme.TextMuted)
+		} else if !node.PositionCandidate() {
+			ui.Text(c, "移动和连接仅适用于基础图层中的独立图形。").FontSize(11).TextColor(theme.TextMuted)
+		} else {
+			ui.Text(c, "Ctrl 点击多选  ·  Shift 拖动框选").FontSize(11).TextColor(theme.TextMuted)
+			ui.Text(c, "Alt 拖动可临时关闭吸附").FontSize(11).TextColor(theme.TextMuted)
+		}
+	}
 	if ui.Button(c, "撤销").FillWidth().Disabled(readOnly || v.host.Buffer == nil || !v.host.Buffer.CanUndo()).Clicked() {
 		v.undo()
 	}

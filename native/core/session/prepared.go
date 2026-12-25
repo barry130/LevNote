@@ -47,6 +47,9 @@ func (p *preparedRecoveryState) Abort() error {
 // caller data. Commit/Abort ownership belongs to the UI coordinator.
 func PrepareSave(path string, snapshot Snapshot) (*preparedRecoveryState, error) {
 	snapshot = cloneSnapshot(snapshot)
+	if snapshot.Deferred != nil && snapshot.Deferred.manifest == path {
+		snapshot.Version = recoveryVersion
+	}
 	state := &preparedRecoveryState{path: path}
 	var expected int
 	var err error
@@ -59,7 +62,7 @@ func PrepareSave(path string, snapshot Snapshot) (*preparedRecoveryState, error)
 	}
 	state.prepared, err = document.PreparePrivateStateTo(path, func(writer io.Writer) error {
 		if snapshot.Version == recoveryVersion {
-			previous, readErr := previousDraftRefs(path)
+			previous, readErr := previousRecovery(path)
 			if readErr != nil {
 				return readErr
 			}
@@ -67,15 +70,18 @@ func PrepareSave(path string, snapshot Snapshot) (*preparedRecoveryState, error)
 			if err != nil {
 				return err
 			}
+			// Already published records can remain locked. Copy their original
+			// references, counting them in the same tab, byte and JSON budgets.
+			snapshot.Deferred.retain(path, previous, &snapshot)
 			expected, err = preflightSnapshot(snapshot)
 			if err != nil {
 				return err
 			}
-			for name := range draftRefs(snapshot) {
-				delete(previous, name)
-			}
-			for _, ref := range previous {
-				state.retired = append(state.retired, ref)
+			kept := draftRefs(snapshot)
+			for name, ref := range draftRefs(previous) {
+				if _, ok := kept[name]; !ok {
+					state.retired = append(state.retired, ref)
+				}
 			}
 		}
 		return writeSnapshotJSON(writer, snapshot, expected)

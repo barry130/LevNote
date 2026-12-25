@@ -36,6 +36,10 @@ func StyleTextFallback(node *Node) (string, bool) {
 	if !ok || rgba&255 != 255 {
 		return "", false
 	}
+	return readableInk(rgba), true
+}
+
+func readableInk(rgba uint32) string {
 	luminance := func(rgba uint32) float64 {
 		channel := func(value uint32) float64 {
 			c := float64(value&255) / 255
@@ -53,10 +57,21 @@ func StyleTextFallback(node *Node) (string, bool) {
 		return (a + 0.05) / (b + 0.05)
 	}
 	background := luminance(rgba)
-	if contrast(background, luminance(0x17211eff)) >= contrast(background, luminance(0xf8fafcff)) {
-		return "#17211e", true
+	if contrast(background, luminance(0x17211eff)) >= 4.5 {
+		return "#17211e"
 	}
-	return "#f8fafc", true
+	if contrast(background, luminance(0xf8fafcff)) >= 4.5 {
+		return "#f8fafc"
+	}
+	if contrast(background, 0) >= 4.5 {
+		return "#000000"
+	}
+	return "#ffffff"
+}
+
+// CompositeInk resolves a translucent style against the actual canvas.
+func CompositeInk(r, g, b uint8) string {
+	return readableInk(uint32(r)<<24 | uint32(g)<<16 | uint32(b)<<8 | 255)
 }
 
 func literalStyleRGBA(value string) (uint32, bool) {
