@@ -17,11 +17,30 @@ jobs:
       GOFLAGS: -mod=vendor
       GOTOOLCHAIN: local
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: '1.27.3'
           cache: false
       - run: go build ./cmd/...
       - run: go vet ./core/... ./formats/... ./modules/... ./ui/... ./app ./cmd/...
-      - run: go test -count=1 ./core/... ./formats/... ./modules/... ./ui/... ./app ./cmd/...
+      - name: Test native packages
+        # Windows can expose the profile temp directory through an 8.3 alias.
+        # The engine verifies each directory against its final handle path.
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+        run: |
+          go test -count=1 ./core/... ./formats/... ./modules/... ./ui/... ./app ./cmd/... |
+            Tee-Object -Variable testLog
+          $testExit = $LASTEXITCODE
+          if ($testExit -ne 0) {
+            $testLog | Select-String '^\s*--- FAIL: |^FAIL\s|^panic: |^\s+[\w.-]+_test\.go:\d+: ' |
+              Where-Object { $_.Line -notmatch '[a-z]:[\\/]' } |
+              Select-Object -First 10 | ForEach-Object {
+                $line = $_.Line.Trim()
+                $detail = $line.Substring(0, [Math]::Min(240, $line.Length)).Replace('%', '%25')
+                Write-Output "::error title=Go test::$detail"
+              }
+          }
+          exit $testExit

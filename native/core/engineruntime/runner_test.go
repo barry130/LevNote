@@ -458,25 +458,51 @@ func (p *heldDescendant) requireExited(t *testing.T) {
 	t.Logf("held owned descendant pid=%d signaled before Export return", p.pid)
 }
 
+type exportOutcome struct {
+	result Result
+	err    error
+}
+
+func startTestExport(ctx context.Context, r *Runner, source string) <-chan exportOutcome {
+	done := make(chan exportOutcome, 1)
+	go func() {
+		result, err := r.Export(ctx, engineipc.MarkdownHTML, sourceOf(source))
+		done <- exportOutcome{result, err}
+	}()
+	return done
+}
+
+func waitForExportStage(t *testing.T, stage string, ready <-chan struct{}, done <-chan exportOutcome) {
+	t.Helper()
+	select {
+	case <-ready:
+	case got := <-done:
+		t.Fatalf("Export returned before %s: %v", stage, got.err)
+	case <-time.After(5 * time.Second):
+		t.Fatalf("timed out waiting for %s", stage)
+	}
+}
+
+func holdAfterWait(t *testing.T, r *Runner) (<-chan struct{}, func()) {
+	joined := make(chan struct{})
+	release := make(chan struct{})
+	r.hooks.afterWait = func() {
+		close(joined)
+		<-release
+	}
+	resume := sync.OnceFunc(func() { close(release) })
+	// A failed assertion must release the worker before makeTestRunner calls Close.
+	t.Cleanup(resume)
+	return joined, resume
+}
+
 func TestRuntimeCancelWithInheritedDescendantPipesWaitsForHeldProcess(t *testing.T) {
 	r, _ := makeTestRunner(t, "descendant-cancel")
 	held := observeOwnedDescendant(t, r)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	type outcome struct {
-		result Result
-		err    error
-	}
-	done := make(chan outcome, 1)
-	go func() {
-		result, err := r.Export(ctx, engineipc.MarkdownHTML, sourceOf("x"))
-		done <- outcome{result, err}
-	}()
-	select {
-	case <-held.ready:
-	case <-time.After(5 * time.Second):
-		t.Fatal("helper did not expose held descendant")
-	}
+	done := startTestExport(ctx, r, "x")
+	waitForExportStage(t, "descendant registration", held.ready, done)
 	cancel()
 	got := <-done
 	requireFailure(t, got.result, got.err, FailureCanceled, true)
@@ -604,22 +630,20 @@ func TestRuntimeExactWriter(t *testing.T) {
 
 func TestRuntimeCloseJoinsAllCallersAndBlocksAdmission(t *testing.T) {
 	r, _ := makeTestRunner(t, "no-input")
-	started := make(chan int, 1)
-	joined := make(chan struct{})
-	releaseJoin := make(chan struct{})
-	r.hooks.afterStart = func(p *os.Process) { started <- p.Pid }
-	r.hooks.afterWait = func() { close(joined); <-releaseJoin }
-	exportDone := make(chan error, 1)
-	go func() {
-		_, err := r.Export(context.Background(), engineipc.MarkdownHTML, sourceOf(strings.Repeat("x", 1<<20)))
-		exportDone <- err
-	}()
-	pid := <-started
+	joined, resume := holdAfterWait(t, r)
+	started := make(chan struct{})
+	var pid int
+	r.hooks.afterStart = func(p *os.Process) {
+		pid = p.Pid
+		close(started)
+	}
+	exportDone := startTestExport(context.Background(), r, strings.Repeat("x", 1<<20))
+	waitForExportStage(t, "worker start", started, exportDone)
 	result, err := r.Export(context.Background(), engineipc.MarkdownHTML, sourceOf("x"))
 	requireFailure(t, result, err, FailureBusy, false)
 	closed := make(chan error, 2)
 	go func() { closed <- r.Close() }()
-	<-joined
+	waitForExportStage(t, "worker Wait", joined, exportDone)
 	go func() { closed <- r.Close() }()
 	select {
 	case err := <-closed:
@@ -628,14 +652,14 @@ func TestRuntimeCloseJoinsAllCallersAndBlocksAdmission(t *testing.T) {
 	}
 	result, err = r.Export(context.Background(), engineipc.MarkdownHTML, sourceOf("x"))
 	requireFailure(t, result, err, FailureClosed, false)
-	close(releaseJoin)
+	resume()
 	for range 2 {
 		if err := <-closed; err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err := <-exportDone; !errors.Is(err, context.Canceled) {
-		t.Fatalf("Export: %v", err)
+	if got := <-exportDone; !errors.Is(got.err, context.Canceled) {
+		t.Fatalf("Export: %v", got.err)
 	}
 	requirePIDGone(t, pid)
 	if err := r.Close(); err != nil {
@@ -670,20 +694,13 @@ func TestRuntimeTimeoutAndAttachFailureWaitExactlyOnce(t *testing.T) {
 
 func TestRuntimeCancelAfterWaitBeforeCompletionWins(t *testing.T) {
 	r, _ := makeTestRunner(t, "valid")
-	joined := make(chan struct{})
-	release := make(chan struct{})
-	r.hooks.afterWait = func() { close(joined); <-release }
-	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		result, err := r.Export(context.Background(), engineipc.MarkdownHTML, sourceOf("x"))
-		requireFailure(t, result, err, FailureCanceled, true)
-	}()
-	<-joined
+	joined, resume := holdAfterWait(t, r)
+	exportDone := startTestExport(context.Background(), r, "x")
+	waitForExportStage(t, "worker Wait", joined, exportDone)
 	closed := make(chan error, 1)
 	go func() { closed <- r.Close() }()
 	// Lock establishes that Close has marked the runner before releasing Wait.
+	deadline := time.After(5 * time.Second)
 	for {
 		r.mu.Lock()
 		done := r.closed
@@ -691,13 +708,20 @@ func TestRuntimeCancelAfterWaitBeforeCompletionWins(t *testing.T) {
 		if done {
 			break
 		}
-		time.Sleep(time.Millisecond)
+		select {
+		case err := <-closed:
+			t.Fatalf("Close returned before cleanup: %v", err)
+		case <-deadline:
+			t.Fatal("Close did not mark the runner closed")
+		case <-time.After(time.Millisecond):
+		}
 	}
-	close(release)
+	resume()
 	if err := <-closed; err != nil {
 		t.Fatal(err)
 	}
-	wg.Wait()
+	got := <-exportDone
+	requireFailure(t, got.result, got.err, FailureCanceled, true)
 }
 
 func TestRuntimeParentDeathAndUnrelatedSentinel(t *testing.T) {
