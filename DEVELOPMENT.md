@@ -80,3 +80,9 @@ native/
 ## 离线与工具链约定
 
 构建和测试前检查 vendor 补丁状态；使用仓库提供的脚本而不是绕过补丁校验。变更依赖时，先检查 `native/dependency-patches/` 中的维护说明和脚本，避免直接生成一份覆盖本地补丁的 vendor。
+
+### Go 缓存和临时目录
+
+`native/scripts/go.ps1` 在仓库根的 `.localtools/levnote-go/` 下使用 `build/`（`GOCACHE`）、`mod/`（`GOMODCACHE`）、`path/`（`GOPATH`）和 `telemetry/`（遥测关闭）。`GOTMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 共用短路径 `t/`，由 Go 为并发构建和测试分配各自的工作目录。构建命令的相对 `-o` 路径仍从 `native/` 解析。旧的 `native/build-cache/` 保留在原处。
+
+封装固定使用本地工具链、离线代理设置和仓库的 vendor 补丁检查，命令结束后恢复调用方的环境与工作目录。脚本不声明 PowerShell 的通用参数，直接写在脚本名后的 Go 参数会原样转发。显式缓存维护使用 `-GoArguments @('mod', ...) -RefreshModuleCache <path>`，仅在已审查的临时检出中运行 `native/dependency-patches/refresh.ps1` 时使用。模块预检和 `mod vendor` 使用指定的离线缓存，最后的补丁测试使用临时检出自己的仓库缓存。

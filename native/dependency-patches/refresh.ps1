@@ -12,7 +12,7 @@ if ($LASTEXITCODE -ne 0 -or -not $repoRoot) { throw 'Unable to resolve the revie
 $repoRoot = [IO.Path]::GetFullPath($repoRoot)
 if ($repoRoot -cne [IO.Path]::GetFullPath($ReviewedScratchRoot)) { throw 'Refresh is restricted to the explicitly reviewed scratch checkout.' }
 if (-not (Test-Path -LiteralPath $OfflineModuleCache -PathType Container)) { throw 'The complete reviewed offline module cache is required before refresh.' }
-$cache = [IO.Path]::GetFullPath($OfflineModuleCache)
+$cache = (Get-Item -LiteralPath $OfflineModuleCache).FullName
 $consumed = Join-Path $repoRoot '.native-input-refresh-consumed'
 if (Test-Path -LiteralPath $consumed) { throw 'This scratch refresh has already been consumed; use a new reviewed scratch checkout.' }
 
@@ -47,32 +47,34 @@ foreach ($patch in $patches) {
 $goMod = [IO.File]::ReadAllText((Join-Path $nativeRoot 'go.mod'))
 if ($goMod -notmatch '(?m)^\s*github\.com/egoist/mygo\s+v0\.8\.3(?:\s|$)') { throw 'Refresh requires exactly MyGo v0.8.3.' }
 
-# Preserve the caller environment. The wrapper sets GOPATH; explicitly supplying
-# GOMODCACHE is what isolates dependency input for the actual child Go process.
-$names = @('GOPROXY', 'GOSUMDB', 'GOVCS', 'GOTOOLCHAIN', 'GOMODCACHE', 'GOFLAGS', 'GOWORK', 'GOENV')
+# Only the offline module commands use the reviewed input. The final test
+# runs with the wrapper's ordinary checkout-local caches and patch checks.
+$names = @('GOPROXY', 'GOSUMDB', 'GOVCS', 'GOTOOLCHAIN', 'GOFLAGS', 'GOWORK', 'GOENV')
 $previous = @{}
-foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
+foreach ($name in $names) {
+    $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+    if ($null -eq $previous[$name]) { $previous[$name] = [NullString]::Value }
+}
 Push-Location $nativeRoot
 try {
     $env:GOPROXY = 'off'
     $env:GOSUMDB = 'off'
     $env:GOVCS = '*:off'
     $env:GOTOOLCHAIN = 'local'
-    $env:GOMODCACHE = $cache
     $env:GOFLAGS = ''
     $env:GOWORK = 'off'
     $env:GOENV = 'off'
     # Offline preflight occurs BEFORE vendoring. Missing pristine module input or
     # any transitive source fails closed; patched vendor is not a substitute.
-    $pristine = & $goWrapper mod download -json github.com/egoist/mygo@v0.8.3
+    $pristine = & $goWrapper -GoArguments @('mod', 'download', '-json', 'github.com/egoist/mygo@v0.8.3') -RefreshModuleCache $cache
     if ($LASTEXITCODE -ne 0) { throw 'Pristine MyGo v0.8.3 is unavailable offline; refresh did not start.' }
     $pristineRecord = ($pristine -join "`n") | ConvertFrom-Json
     if ($pristineRecord.Error -or $pristineRecord.Path -cne 'github.com/egoist/mygo' -or $pristineRecord.Version -cne 'v0.8.3' -or -not (Test-Path -LiteralPath $pristineRecord.Zip -PathType Leaf)) { throw 'The pristine module ZIP was not proved by the offline preflight.' }
-    & $goWrapper mod download -json all
+    & $goWrapper -GoArguments @('mod', 'download', '-json', 'all') -RefreshModuleCache $cache
     if ($LASTEXITCODE -ne 0) { throw 'The complete offline dependency closure is unavailable; refresh did not start.' }
     $marker = [IO.File]::Open($consumed, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
     $marker.Dispose()
-    & $goWrapper mod vendor
+    & $goWrapper -GoArguments @('mod', 'vendor') -RefreshModuleCache $cache
     if ($LASTEXITCODE -ne 0) { throw "go mod vendor failed with exit code $LASTEXITCODE" }
     foreach ($patch in $patches) {
         $patchPath = Join-Path $PSScriptRoot $patch

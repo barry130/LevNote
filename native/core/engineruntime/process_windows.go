@@ -103,19 +103,44 @@ func (j *processJob) terminate() error {
 	return j.captureErr
 }
 
-func (j *processJob) captureMembersLocked() error {
-	var ids jobProcessIDs
-	ok, _, queryErr := queryJobInformation.Call(uintptr(j.handle), 3, uintptr(unsafe.Pointer(&ids)), unsafe.Sizeof(ids), 0)
+func (j *processJob) queryMemberIDs(ids *jobProcessIDs) error {
+	ok, _, queryErr := queryJobInformation.Call(uintptr(j.handle), 3, uintptr(unsafe.Pointer(ids)), unsafe.Sizeof(*ids), 0)
 	if ok == 0 {
 		return errors.Join(errors.New("cannot enumerate bounded owned job members"), queryErr)
 	}
-	if ids.Assigned > maxOwnedJobProcesses || ids.Count > maxOwnedJobProcesses || ids.Count != ids.Assigned {
-		return errors.New("owned job member count exceeds cleanup limit or changed during enumeration")
+	return nil
+}
+
+func readJobMemberIDs(query func(*jobProcessIDs) error) ([]uintptr, error) {
+	// A process can exit between Windows counting job members and filling the
+	// list. Discard that snapshot entirely before opening any process handles.
+	for attempt := range 3 {
+		if attempt > 0 {
+			time.Sleep(time.Millisecond)
+		}
+		var ids jobProcessIDs
+		if err := query(&ids); err != nil {
+			return nil, err
+		}
+		if ids.Assigned > maxOwnedJobProcesses || ids.Count > maxOwnedJobProcesses {
+			break
+		}
+		if ids.Count == ids.Assigned {
+			return ids.IDs[:ids.Count], nil
+		}
+	}
+	return nil, errors.New("owned job member count exceeds cleanup limit or changed during enumeration")
+}
+
+func (j *processJob) captureMembersLocked() error {
+	ids, err := readJobMemberIDs(j.queryMemberIDs)
+	if err != nil {
+		return err
 	}
 	if j.members == nil {
 		j.members = make(map[uint32]syscall.Handle)
 	}
-	for _, rawPID := range ids.IDs[:ids.Count] {
+	for _, rawPID := range ids {
 		if rawPID == 0 || rawPID > uintptr(^uint32(0)) {
 			return errors.New("invalid owned job member identity")
 		}

@@ -1,5 +1,22 @@
-param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GoArguments)
 $ErrorActionPreference = 'Stop'
+# A PowerShell parameter block can bind Go flags as abbreviations (e.g. -v
+# for Verbose) or consume the package path as a second positional argument.
+# Recognize the wrapper's exact array form only at the start of the command.
+$GoArguments = $args
+$RefreshModuleCache = $null
+if ($args.Count -gt 0 -and $args[0] -is [string] -and $args[0] -ceq '-GoArguments') {
+    if ($args.Count -lt 2 -or $args[1] -isnot [array]) {
+        throw 'The explicit -GoArguments form requires an argument array.'
+    }
+    $GoArguments = [string[]]$args[1]
+    if ($args.Count -gt 2) {
+        if ($args.Count -ne 4 -or $args[2] -isnot [string] -or $args[2] -cne '-RefreshModuleCache' -or
+            $args[3] -isnot [string] -or [string]::IsNullOrWhiteSpace($args[3])) {
+            throw 'The explicit -GoArguments form only accepts -RefreshModuleCache <path> after the argument array.'
+        }
+        $RefreshModuleCache = $args[3]
+    }
+}
 $nativeRoot = Split-Path $PSScriptRoot -Parent
 $goBinary = Join-Path $nativeRoot 'tools\go\bin\go.exe'
 if (-not (Test-Path -LiteralPath $goBinary)) { throw 'Go toolchain missing. From the repository root, run `pwsh -NoProfile -File .\native\scripts\bootstrap.ps1`, then extract the verified ZIP into native\tools. For offline setup, see DEVELOPMENT.md.' }
@@ -84,33 +101,86 @@ if ($guardedCommand) {
         if ($flag -cmatch '^--?mod$' -and ($index + 1 -ge $argumentFlags.Count -or $argumentFlags[$index + 1] -cne 'vendor')) { throw $patchHelp }
     }
 }
-$env:GOROOT = Join-Path $nativeRoot 'tools\go'
-$env:GOPATH = Join-Path $nativeRoot 'build-cache\gopath'
-$env:GOCACHE = Join-Path $nativeRoot 'build-cache\build'
-$env:GOTOOLCHAIN = 'local'
-$cacheRoot = Join-Path $nativeRoot 'build-cache'
-New-Item -ItemType Directory -Path $cacheRoot -Force | Out-Null
-# Isolate Go telemetry under this repository and disable it before starting Go.
-# TEST_TELEMETRY_DIR is supported by the bundled toolchain; do not run the
-# global `go telemetry off` command or change the user's own telemetry mode.
-$env:TEST_TELEMETRY_DIR = Join-Path $cacheRoot 'telemetry'
-New-Item -ItemType Directory -Path $env:TEST_TELEMETRY_DIR -Force | Out-Null
-Set-Content -LiteralPath (Join-Path $env:TEST_TELEMETRY_DIR 'mode') -Value 'off' -Encoding ascii
-# Keep Go's ./... and tidy from walking downloaded dependency/toolchain sources.
-if (-not (Test-Path -LiteralPath (Join-Path $cacheRoot 'go.mod'))) {
-    Set-Content -LiteralPath (Join-Path $cacheRoot 'go.mod') -Value "module levnote.local/build-cache`n`ngo 1.27.3`n"
+$localTools = Join-Path (Split-Path $nativeRoot -Parent) '.localtools'
+$cacheRoot = Join-Path $localTools 'levnote-go'
+# Keep the temporary prefix short: testing.T adds the full test name, then
+# worker bundle tests create another tree below it. Go allocates unique subdirs.
+$tempRoot = Join-Path $cacheRoot 't'
+$telemetryRoot = Join-Path $cacheRoot 'telemetry'
+$goEnvironment = @{
+    GOROOT = Join-Path $nativeRoot 'tools\go'
+    GOPATH = Join-Path $cacheRoot 'path'
+    GOCACHE = Join-Path $cacheRoot 'build'
+    GOMODCACHE = Join-Path $cacheRoot 'mod'
+    GOCACHEPROG = [NullString]::Value
+    GOTMPDIR = $tempRoot
+    TEMP = $tempRoot
+    TMP = $tempRoot
+    TMPDIR = $tempRoot
+    TEST_TELEMETRY_DIR = $telemetryRoot
+    GOTELEMETRY = 'off'
+    GOTOOLCHAIN = 'local'
+    GOWORK = 'off'
+    GOENV = 'off'
+    GOPROXY = 'off'
+    GOSUMDB = 'off'
+    GOVCS = '*:off'
+    GONOPROXY = 'none'
 }
-$previousGoWork = [Environment]::GetEnvironmentVariable('GOWORK', 'Process')
-$previousGoEnv = [Environment]::GetEnvironmentVariable('GOENV', 'Process')
-Push-Location $nativeRoot
+foreach ($folder in @($localTools, $cacheRoot, $goEnvironment.GOPATH, $goEnvironment.GOCACHE, $goEnvironment.GOMODCACHE, $tempRoot, $telemetryRoot)) {
+    $directory = [IO.Directory]::CreateDirectory($folder)
+    if ($directory.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw "Go cache directory must be local to this checkout: $folder" }
+}
+# Only the two offline maintenance commands can opt into a reviewed cache.
+if ($null -ne $RefreshModuleCache) {
+    if ($GoArguments[0] -cne 'mod' -or $GoArguments[1] -cnotin @('download', 'vendor')) {
+        throw 'RefreshModuleCache requires mod download or mod vendor.'
+    }
+    $goEnvironment.GOMODCACHE = (Get-Item -LiteralPath $RefreshModuleCache -ErrorAction Stop).FullName
+    if (-not [IO.Directory]::Exists($goEnvironment.GOMODCACHE)) { throw 'Missing offline refresh module cache.' }
+}
+# Publish a complete mode file once. A concurrent build must never read an
+# empty file while another invocation is writing it.
+$modePath = Join-Path $telemetryRoot 'mode'
+if (-not [IO.File]::Exists($modePath)) {
+    $pendingMode = Join-Path $telemetryRoot ([IO.Path]::GetRandomFileName())
+    try {
+        [IO.File]::WriteAllText($pendingMode, 'off')
+        [IO.File]::Move($pendingMode, $modePath)
+    } catch [IO.IOException] {
+        if (-not [IO.File]::Exists($modePath)) { throw }
+    } finally {
+        [IO.File]::Delete($pendingMode)
+    }
+}
+if ([IO.File]::ReadAllText($modePath).Trim() -cne 'off') { throw "Go telemetry must be off in $modePath" }
+
+# Runspaces in one PowerShell process share its environment. Separate pwsh
+# processes can build concurrently using Go's shared disk cache.
+$environmentLock = [string]::Intern('LevNote.go.ps1.process-environment')
+$previous = @{}
+[Threading.Monitor]::Enter($environmentLock)
 try {
-    $env:GOWORK = 'off'
-    $env:GOENV = 'off'
-    & $goBinary @GoArguments
-    $taskExitCode = $LASTEXITCODE
+    foreach ($entry in $goEnvironment.GetEnumerator()) {
+        $previous[$entry.Key] = [Environment]::GetEnvironmentVariable($entry.Key, 'Process')
+        # PowerShell otherwise converts a missing value into an empty .NET string.
+        if ($null -eq $previous[$entry.Key]) { $previous[$entry.Key] = [NullString]::Value }
+        [Environment]::SetEnvironmentVariable($entry.Key, $entry.Value, 'Process')
+    }
+    Push-Location -LiteralPath $nativeRoot
+    try {
+        & $goBinary @GoArguments
+        $taskExitCode = $LASTEXITCODE
+    } finally {
+        Pop-Location
+    }
 } finally {
-    Pop-Location
-    [Environment]::SetEnvironmentVariable('GOWORK', $previousGoWork, 'Process')
-    [Environment]::SetEnvironmentVariable('GOENV', $previousGoEnv, 'Process')
+    try {
+        foreach ($entry in $previous.GetEnumerator()) {
+            [Environment]::SetEnvironmentVariable($entry.Key, $entry.Value, 'Process')
+        }
+    } finally {
+        [Threading.Monitor]::Exit($environmentLock)
+    }
 }
 exit $taskExitCode
