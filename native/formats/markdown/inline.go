@@ -62,57 +62,24 @@ func (p *inlineParser) parse() []Warning {
 		if width == 0 {
 			width = 1
 		}
-		p.detectUnsupportedAt(i)
 		switch p.source[i] {
 		case '\\':
-			i += 2
-			if i > len(p.source) {
-				i = len(p.source)
-			}
-		case '*':
-			if i+1 < len(p.source) && p.source[i+1] == '*' {
-				if end := p.findMarker(i+2, "**"); end >= 0 {
-					p.spans = append(p.spans, InlineSpan{
-						Kind: InlineBold, Range: rangeAt(p.offset+i, p.offset+end+2),
-						Text: p.source[i+2 : end],
-					})
-					i = end + 2
-				} else {
-					p.warn("unmatched-bold", i, i+2)
-					i++
-				}
-			} else if end := p.findMarker(i+1, "*"); end >= 0 {
-				p.spans = append(p.spans, InlineSpan{
-					Kind: InlineItalic, Range: rangeAt(p.offset+i, p.offset+end+1),
-					Text: p.source[i+1 : end],
-				})
-				i = end + 1
+			if i+1 < len(p.source) && strings.IndexByte("*_~$|`", p.source[i+1]) >= 0 {
+				p.addSpan(InlineLiteral, i, i+2, p.source[i+1:i+2])
+				i += 2
+			} else if i+1 < len(p.source) && p.source[i+1] < utf8.RuneSelf {
+				i += 2
 			} else {
-				p.warn("unmatched-italic", i, i+1)
 				i++
 			}
-		case '_':
-			if i+1 < len(p.source) && p.source[i+1] == '_' {
-				if end := p.findMarker(i+2, "__"); end >= 0 {
-					p.spans = append(p.spans, InlineSpan{
-						Kind: InlineBold, Range: rangeAt(p.offset+i, p.offset+end+2),
-						Text: p.source[i+2 : end],
-					})
-					i = end + 2
-				} else {
-					p.warn("unmatched-bold", i, i+2)
-					i++
-				}
-			} else if end := p.findMarker(i+1, "_"); end >= 0 {
-				p.spans = append(p.spans, InlineSpan{
-					Kind: InlineItalic, Range: rangeAt(p.offset+i, p.offset+end+1),
-					Text: p.source[i+1 : end],
-				})
-				i = end + 1
-			} else {
-				p.warn("unmatched-italic", i, i+1)
-				i++
+		case '*', '_', '~':
+			i = p.emphasis(i)
+		case '<':
+			length := breakTagLength(p.source[i:])
+			if length != 0 {
+				p.addSpan(InlineBreak, i, i+length, "\n")
 			}
+			i += max(1, length)
 		case '`':
 			marker := 1
 			for i+marker < len(p.source) && p.source[i+marker] == '`' {
@@ -124,12 +91,13 @@ func (p *inlineParser) parse() []Warning {
 			if !p.spendScan(min(marker, len(p.source)-i)) {
 				break
 			}
-			closing := p.findMarker(i+marker, strings.Repeat("`", marker))
-			if closing >= 0 {
+			suffix := p.suffix(i + marker)
+			end := codeClosingEnd(suffix, marker)
+			if end >= 0 && p.spendScan(end) {
+				closing := i + end
 				text := p.source[i+marker : closing]
-				trimmed := strings.Trim(text, " ")
-				if len(text) > 1 && text[0] == ' ' && text[len(text)-1] == ' ' {
-					text = trimmed
+				if len(text) > 1 && text[0] == ' ' && text[len(text)-1] == ' ' && strings.Trim(text, " ") != "" {
+					text = text[1 : len(text)-1]
 				}
 				p.spans = append(p.spans, InlineSpan{
 					Kind: InlineCode, Range: rangeAt(p.offset+i, p.offset+closing+marker),
@@ -137,6 +105,7 @@ func (p *inlineParser) parse() []Warning {
 				})
 				i = closing + marker
 			} else {
+				p.spendScan(len(suffix))
 				p.warn("unmatched-code", i, i+marker)
 				i += marker
 			}
@@ -153,7 +122,6 @@ func (p *inlineParser) parse() []Warning {
 				if p.limit.exhausted {
 					break
 				}
-				p.warn("unmatched-link", i, i+1)
 				i++
 				continue
 			}
@@ -173,8 +141,14 @@ func (p *inlineParser) parse() []Warning {
 				i = rest
 				continue
 			}
-			p.warn("unsupported-reference-link", i, closing+1)
-			i = closing + 1
+			if rest < len(p.source) && p.source[rest] == '[' {
+				if _, end, found := p.readBracketLabel(rest); found {
+					p.warn("unsupported-reference-link", i, end+1)
+					i = end + 1
+					continue
+				}
+			}
+			i = rest
 		case '!':
 			if strings.HasPrefix(p.source[i:], "![") {
 				label, closing, ok := p.readBracketLabel(i + 1)
@@ -229,6 +203,10 @@ func (p *inlineParser) parse() []Warning {
 			}
 			i++
 		case '$':
+			if i+1 == len(p.source) || p.source[i+1] == ' ' || p.source[i+1] == '\t' || p.source[i+1] == '{' {
+				i++
+				continue
+			}
 			if strings.HasPrefix(p.source[i:], "$$") {
 				if closing := p.findMarker(i+2, "$$"); closing >= 0 {
 					p.warn("unsupported-math", i, closing+2)
@@ -236,12 +214,12 @@ func (p *inlineParser) parse() []Warning {
 					continue
 				}
 			}
-			if closing := p.indexByte(i+1, '$'); closing > i {
+			if closing := p.indexByte(i+1, '$'); closing > i+1 && !strings.ContainsAny(p.source[i+1:closing], "\r\n") &&
+				p.source[closing-1] != ' ' && (closing+1 == len(p.source) || p.source[closing+1] < '0' || p.source[closing+1] > '9') {
 				p.warn("unsupported-math", i, closing+1)
 				i = closing + 1
 				continue
 			}
-			p.warn("unmatched-math", i, i+1)
 			i++
 		default:
 			i += width
@@ -250,17 +228,8 @@ func (p *inlineParser) parse() []Warning {
 	return p.warnings
 }
 
-func (p *inlineParser) detectUnsupportedAt(index int) {
-	if !isWordBoundary(p.source, index) {
-		return
-	}
-	for _, phrase := range unsupportedPhrases {
-		end := index + len(phrase)
-		if end <= len(p.source) && strings.EqualFold(p.source[index:end], phrase) {
-			p.warnings = appendSyntaxWarning(p.warnings, "unsupported-syntax", "syntax is not rendered; source text remains visible", rangeAt(p.offset+index, p.offset+end))
-			break
-		}
-	}
+func (p *inlineParser) addSpan(kind InlineKind, start, end int, text string) {
+	p.spans = append(p.spans, InlineSpan{Kind: kind, Range: rangeAt(p.offset+start, p.offset+end), Text: text})
 }
 
 func (p *inlineParser) spendScan(length int) bool {
@@ -390,16 +359,111 @@ func (p *inlineParser) suffix(start int) string {
 	return p.source[start : start+length]
 }
 
-var unsupportedPhrases = []string{
-	"```mermaid", "```math", "task:", "foo:",
+func breakTagLength(source string) int {
+	for _, tag := range []string{"<br>", "<br/>", "<br />"} {
+		if len(source) >= len(tag) && strings.EqualFold(source[:len(tag)], tag) {
+			return len(tag)
+		}
+	}
+	return 0
 }
 
-func isWordBoundary(source string, index int) bool {
-	if index == 0 {
-		return true
+func emphasisWord(value rune) bool {
+	return unicode.IsLetter(value) || unicode.IsDigit(value) || unicode.IsMark(value)
+}
+
+func (p *inlineParser) emphasis(start int) int {
+	source := p.source
+	marker := source[start]
+	content := start + 1
+	for content < len(source) && source[content] == marker {
+		content++
 	}
-	previous, _ := utf8.DecodeLastRuneInString(source[:index])
-	return !unicode.IsLetter(previous) && !unicode.IsDigit(previous)
+	length := content - start
+	if length > 3 {
+		return content - length%4
+	}
+	if content == len(source) || marker == '~' && length != 2 {
+		return content
+	}
+	previous, _ := utf8.DecodeLastRuneInString(source[:start])
+	first, _ := utf8.DecodeRuneInString(source[content:])
+	if unicode.IsSpace(first) || marker == '_' && emphasisWord(previous) ||
+		marker == '*' && length == 1 && unicode.IsDigit(previous) && unicode.IsDigit(first) {
+		return content
+	}
+	suffix := p.suffix(content)
+	for offset := 0; offset < len(suffix); {
+		switch suffix[offset] {
+		case '\\':
+			offset = min(len(suffix), offset+2)
+			continue
+		case '\r', '\n':
+			p.spendScan(offset + 1)
+			return content
+		case '`':
+			openEnd := offset + 1
+			for openEnd < len(suffix) && suffix[openEnd] == '`' {
+				openEnd++
+			}
+			end := codeClosingEnd(suffix[openEnd:], openEnd-offset)
+			if end == -1 {
+				p.spendScan(len(suffix))
+				return content
+			}
+			offset = openEnd + end
+			continue
+		}
+		if suffix[offset] != marker {
+			offset++
+			continue
+		}
+		end := offset + 1
+		for end < len(suffix) && suffix[end] == marker {
+			end++
+		}
+		last, _ := utf8.DecodeLastRuneInString(suffix[:offset])
+		if end-offset == length*2 && length == 2 {
+			end = offset + length
+		}
+		next, _ := utf8.DecodeRuneInString(source[content+end:])
+		if marker == '_' && end-offset == length && unicode.IsSpace(last) && emphasisWord(next) {
+			p.spendScan(end)
+			return content
+		}
+		if end-offset == length && offset > 0 && !unicode.IsSpace(last) && (marker != '_' || !emphasisWord(next)) {
+			if p.spendScan(end) {
+				kind := [...]InlineKind{"", InlineItalic, InlineBold, InlineBoldItalic}[length]
+				if marker == '~' {
+					kind = InlineStrike
+				}
+				p.addSpan(kind, start, content+end, suffix[:offset])
+			}
+			return content + end
+		}
+		offset = end
+	}
+	p.spendScan(len(suffix))
+	return content
+}
+
+func codeClosingEnd(source string, length int) int {
+	for position := 0; position < len(source); {
+		next := strings.IndexByte(source[position:], '`')
+		if next < 0 {
+			break
+		}
+		position += next
+		end := position + 1
+		for end < len(source) && source[end] == '`' {
+			end++
+		}
+		if end-position == length {
+			return end
+		}
+		position = end
+	}
+	return -1
 }
 
 func (p *inlineParser) warn(code string, start, end int) {

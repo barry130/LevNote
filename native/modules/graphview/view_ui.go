@@ -10,16 +10,66 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
+func graphSVG(body string) *ui.SVG {
+	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">` + body + `</svg>`))
+}
+
+var (
+	graphAddChildIcon   = graphSVG(`<rect x="3" y="4" width="6" height="5" rx="1.2"/><rect x="14" y="13" width="7" height="6" rx="1.2"/><path d="M6 9v7h8M17.5 4v6M14.5 7h6"/>`)
+	graphAddSiblingIcon = graphSVG(`<rect x="3" y="4" width="8" height="5.5" rx="1.2"/><rect x="3" y="14.5" width="8" height="5.5" rx="1.2"/><path d="M17.5 9v6M14.5 12h6"/>`)
+	graphCollapseIcon   = graphSVG(`<path d="m7 15 5-5 5 5"/>`)
+	graphExpandIcon     = graphSVG(`<path d="m7 9 5 5 5-5"/>`)
+	graphTrashIcon      = graphSVG(`<path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>`)
+	graphReparentIcon   = graphSVG(`<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8.5V15a3 3 0 0 0 3 3h6.5M18 8.5v7"/>`)
+	graphLayoutIcon     = graphSVG(`<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="2.5" y="16" width="6" height="5" rx="1.2"/><rect x="15.5" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M5.5 16v-4h13v4"/>`)
+	graphPrevPageIcon   = graphSVG(`<path d="m15 18-6-6 6-6"/>`)
+	graphNextPageIcon   = graphSVG(`<path d="m9 18 6-6-6-6"/>`)
+	graphRectIcon       = graphSVG(`<rect x="4" y="6" width="16" height="12" rx="1"/>`)
+	graphEllipseIcon    = graphSVG(`<ellipse cx="12" cy="12" rx="8.5" ry="6"/>`)
+	graphDiamondIcon    = graphSVG(`<path d="M12 4 20 12 12 20 4 12z"/>`)
+	graphRoundedIcon    = graphSVG(`<rect x="4" y="6" width="16" height="12" rx="4.5"/>`)
+	graphConnectIcon    = graphSVG(`<circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="m7.5 16.5 9-9m-4 0h4v4"/>`)
+	graphMinusIcon      = graphSVG(`<path d="M5 12h14"/>`)
+	graphPlusIcon       = graphSVG(`<path d="M12 5v14M5 12h14"/>`)
+	graphFitIcon        = graphSVG(`<path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>`)
+	graphSearchIcon     = graphSVG(`<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>`)
+)
+
+func graphIconButton(c *ui.Context, key, label string, icon *ui.SVG, active, disabled bool, tooltip string) ui.Element {
+	theme := c.Theme()
+	b := ui.Button(c.Key(key), "").Label(label).Tooltip(tooltip).
+		Width(28).Height(28).Padding(0).Radius(6).Shrink(0).Border(1, theme.Border).Disabled(disabled)
+	if active {
+		b.TextColor(theme.Text).Background(theme.Selection)
+	} else {
+		b.TextColor(theme.TextMuted)
+		if b.Pressed() {
+			b.Background(theme.SurfacePressed)
+		} else if b.Hovered() {
+			b.Background(theme.SurfaceHover).TextColor(theme.Text)
+		} else {
+			b.Background(theme.Surface)
+		}
+	}
+	b.Children(func() {
+		ui.Icon(c, icon).Size(14, 14)
+	})
+	return b
+}
+
 func (v *view) drawToolbar(c *ui.Context) {
 	theme := c.Theme()
 	ui.Row(c).
 		Key("graph-toolbar").
 		Wrap().
-		MinHeight(46).
-		Padding(6, 12).
+		MinHeight(42).
+		Padding(6, 14).
 		Gap(6).
-		Background(theme.Surface).
-		Border(1, theme.Border).
+		AlignItems(ui.Center).
+		Background(theme.Background).
+		DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, theme.Border, 0)
+		}).
 		Children(func() {
 			readOnly := v.host.ReadOnly || v.host.Buffer == nil || v.syncFailed
 			switch v.kind {
@@ -29,15 +79,16 @@ func (v *view) drawToolbar(c *ui.Context) {
 				v.drawDrawioToolbar(c, readOnly)
 			}
 			v.drawFieldSearchToggle(c)
-			ui.Row(c).Shrink(0).Gap(6).Children(func() {
-				if ui.Button(c, "−").Label("缩小画布").Width(30).Tooltip("缩小").Clicked() {
+			ui.Spacer(c)
+			ui.Row(c).Shrink(0).Padding(2).Gap(4).Radius(8).Background(theme.Surface).Border(1, theme.Border).AlignItems(ui.Center).Children(func() {
+				if graphIconButton(c, "zoom-out", "缩小画布", graphMinusIcon, false, false, "缩小画布").Width(24).Height(24).Border(0, ui.Color{}).Background(ui.Color{}).Clicked() {
 					v.zoomAroundCenter(0.85)
 				}
-				ui.Text(c, fmt.Sprintf("%d%%", int(v.zoom*100+0.5))).FontSize(12).Width(44).NoWrap()
-				if ui.Button(c, "+").Label("放大画布").Width(30).Tooltip("放大").Clicked() {
+				ui.Text(c, fmt.Sprintf("%d%%", int(v.zoom*100+0.5))).Font("monospace").FontSize(11.5).TextColor(theme.TextMuted).Width(42).NoWrap()
+				if graphIconButton(c, "zoom-in", "放大画布", graphPlusIcon, false, false, "放大画布").Width(24).Height(24).Border(0, ui.Color{}).Background(ui.Color{}).Clicked() {
 					v.zoomAroundCenter(1.18)
 				}
-				if ui.Button(c, "适应").Label("适应画布").Height(30).Clicked() {
+				if graphIconButton(c, "zoom-fit", "适应画布", graphFitIcon, false, false, "适应画布").Width(24).Height(24).Border(0, ui.Color{}).Background(ui.Color{}).Clicked() {
 					v.fitCanvas()
 				}
 			})
@@ -52,28 +103,29 @@ func (v *view) drawMindmapToolbar(c *ui.Context, readOnly bool) {
 	node := v.selectedMindNode()
 	hasNode := node != nil
 	hasParent := hasNode && node.ID != v.mind.RootID()
-	if ui.Button(c, "+ 子主题").Shrink(0).Label("添加子节点").Disabled(readOnly || !hasNode).Clicked() {
+	if graphIconButton(c, "mm-add-child", "添加子节点", graphAddChildIcon, false, readOnly || !hasNode, "添加子主题 · Tab").Clicked() {
 		v.addMindmapChild()
 	}
-	if ui.Button(c, "+ 同级").Shrink(0).Label("添加同级主题").Disabled(readOnly || !hasParent).Clicked() {
+	if graphIconButton(c, "mm-add-sibling", "添加同级主题", graphAddSiblingIcon, false, readOnly || !hasParent, "添加同级主题 · Enter").Clicked() {
 		v.addMindmapSibling()
 	}
-	collapseLabel := "折叠"
+	collapseLabel, collapseIcon := "折叠", graphCollapseIcon
 	if node != nil && node.Collapsed != nil && *node.Collapsed {
-		collapseLabel = "展开"
+		collapseLabel, collapseIcon = "展开", graphExpandIcon
 	}
-	if ui.Button(c, collapseLabel).Shrink(0).Label(collapseLabel + "选中主题").Disabled(readOnly || !hasNode).Clicked() {
+	if graphIconButton(c, "mm-collapse", collapseLabel+"选中主题", collapseIcon, false, readOnly || !hasNode, collapseLabel+"选中主题").Clicked() {
 		v.toggleMindmapCollapse()
 		v.focusLabel()
 	}
-	if ui.Button(c, "删除").Shrink(0).Label("删除选中主题").Disabled(readOnly || !hasParent).Clicked() {
+	if graphIconButton(c, "mm-delete", "删除选中主题", graphTrashIcon, false, readOnly || !hasParent, "删除选中主题 · Delete").Clicked() {
 		v.deleteMindmapNode()
 	}
-	reparentLabel := "改父级"
+	reparentLabel, reparentTip := "更改主题父级", "更改主题父级"
 	if v.reparentSource != "" {
-		reparentLabel = "选父级…"
+		reparentLabel = "更改主题父级（选父级…）"
+		reparentTip = "点击目标主题作为新父级（再次点击取消）"
 	}
-	if ui.Button(c, reparentLabel).Shrink(0).Label("更改主题父级").Disabled(readOnly || !hasParent).Clicked() {
+	if graphIconButton(c, "mm-reparent", reparentLabel, graphReparentIcon, v.reparentSource != "", readOnly || !hasParent, reparentTip).Clicked() {
 		if err := v.Flush(); err != nil {
 			return
 		}
@@ -95,7 +147,7 @@ func (v *view) drawMindmapToolbar(c *ui.Context, readOnly bool) {
 	default:
 		layoutLabel = "双向"
 	}
-	if ui.Button(c, layoutLabel).Shrink(0).Label("切换导图布局").Disabled(readOnly).Clicked() {
+	if graphIconButton(c, "mm-layout", "切换导图布局", graphLayoutIcon, false, readOnly, "切换导图布局（当前："+layoutLabel+"）").Clicked() {
 		v.cycleMindmapLayout()
 	}
 }
@@ -103,38 +155,39 @@ func (v *view) drawMindmapToolbar(c *ui.Context, readOnly bool) {
 func (v *view) drawDrawioToolbar(c *ui.Context, readOnly bool) {
 	page := v.currentPage()
 	pageReadOnly := page == nil || page.ReadOnly
-	ui.Row(c).Shrink(0).Gap(6).Children(func() {
-		if ui.Button(c, "‹").Label("上一页").Width(30).Disabled(v.diagram == nil || v.pageIndex <= 0).Clicked() {
+	ui.Row(c).Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
+		if graphIconButton(c, "dio-prev-page", "上一页", graphPrevPageIcon, false, v.diagram == nil || v.pageIndex <= 0, "上一页").Clicked() {
 			v.changePage(v.pageIndex - 1)
 		}
 		pageName := "无页面"
 		if page != nil && page.Name != "" {
 			pageName = page.Name
 		}
-		ui.Text(c, truncate(pageName, 80)).Label("图纸页面名称").FontSize(12).MaxWidth(140).MaxLines(1).Ellipsis("…")
-		if ui.Button(c, "›").Label("下一页").Width(30).Disabled(v.diagram == nil || v.pageIndex+1 >= len(v.diagram.Pages)).Clicked() {
+		ui.Text(c, truncate(pageName, 80)).Label("图纸页面名称").FontSize(12).TextColor(c.Theme().TextMuted).Padding(0, 4).MaxWidth(140).MaxLines(1).Ellipsis("…")
+		if graphIconButton(c, "dio-next-page", "下一页", graphNextPageIcon, false, v.diagram == nil || v.pageIndex+1 >= len(v.diagram.Pages), "下一页").Clicked() {
 			v.changePage(v.pageIndex + 1)
 		}
 	})
 	for _, shape := range []struct {
-		label  string
 		access string
 		value  string
+		icon   *ui.SVG
 	}{
-		{"矩形", "添加矩形", "rectangle"},
-		{"椭圆", "添加椭圆", "ellipse"},
-		{"菱形", "添加菱形", "diamond"},
-		{"圆角", "添加圆角矩形", "rounded"},
+		{"添加矩形", "rectangle", graphRectIcon},
+		{"添加椭圆", "ellipse", graphEllipseIcon},
+		{"添加菱形", "diamond", graphDiamondIcon},
+		{"添加圆角矩形", "rounded", graphRoundedIcon},
 	} {
-		if ui.Button(c, shape.label).Shrink(0).Label(shape.access).Disabled(readOnly || pageReadOnly).Clicked() {
+		if graphIconButton(c, "dio-shape-"+shape.value, shape.access, shape.icon, false, readOnly || pageReadOnly, shape.access).Clicked() {
 			v.addDiagramShape(shape.value)
 		}
 	}
-	connectLabel := "连接"
+	connectLabel, connectTip := "连接两个节点", "连接两个节点"
 	if v.connectSource != "" {
-		connectLabel = "选终点…"
+		connectLabel = "连接两个节点（选终点…）"
+		connectTip = "点击目标节点完成连接（再次点击取消）"
 	}
-	if ui.Button(c, connectLabel).Shrink(0).Label("连接两个节点").Disabled(readOnly || pageReadOnly || len(page.Model.Nodes) < 2 || v.selectedDrawioNode() == nil).Clicked() {
+	if graphIconButton(c, "dio-connect", connectLabel, graphConnectIcon, v.connectSource != "", readOnly || pageReadOnly || len(page.Model.Nodes) < 2 || v.selectedDrawioNode() == nil, connectTip).Clicked() {
 		if err := v.Flush(); err != nil {
 			return
 		}
@@ -216,13 +269,16 @@ func (v *view) drawInspector(c *ui.Context) {
 	theme := c.Theme()
 	ui.Scroll(c).
 		Key("graph-inspector").
-		Width(224).
+		Label("节点属性").
+		Width(236).
 		MinHeight(0).
 		Clip().
-		Padding(12).
-		Gap(9).
+		KeepScrollbars(true).
+		Padding(14).
+		Gap(10).
 		Background(theme.Surface).
-		Border(1, theme.Border).
+		BorderWidth(0, 0, 0, 1).
+		BorderColor(theme.Border).
 		Children(func() {
 			if v.drawioMultiSelected() {
 				v.drawDrawioAlignment(c)
@@ -255,7 +311,7 @@ func (v *view) drawInspector(c *ui.Context) {
 						v.setDraftError(v.Flush())
 					}
 					if v.pendingTagDraft() {
-						v.drawTagButton(c, v.tagPresentation(), tagRecover, false, true)
+						v.drawTagButton(c, v.tagPresentation(), tagRecover, 0, false, true)
 					} else if ui.Button(c, "恢复为新文档").Grow(1).Height(28).FontSize(11).Clicked() {
 						v.setDraftError(v.RecoverDraft())
 					}

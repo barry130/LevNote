@@ -185,7 +185,8 @@ func tabEncodedLength(tab Tab, draftSize int) int {
 }
 
 func preferencesEncodedLength(p Preferences) int {
-	total := len(`{"wordWrap":}`) + boolBytes(p.WordWrap) + optionalStringBytes("theme", p.Theme)
+	total := len(`{"wordWrap":}`) + boolBytes(p.WordWrap) + optionalStringBytes("theme", p.Theme) +
+		optionalStringBytes("fontFamily", p.FontFamily) + optionalStringBytes("monoFontFamily", p.MonoFontFamily)
 	if p.FontSize != 0 {
 		total += len(`,"fontSize":`) + floatBytes(p.FontSize)
 	}
@@ -231,25 +232,102 @@ func preflightSnapshot(snapshot Snapshot) (int, error) {
 	if _, err := snapshotEnvelopeLength(snapshot, len(snapshot.Tabs), 0, snapshot.Tabs == nil); err != nil {
 		return 0, err
 	}
-	total, raw := 0, 0
+	total, raw, external := 0, 0, 0
 	for _, tab := range snapshot.Tabs {
-		if err := validateTab(tab); err != nil {
+		var err error
+		if snapshot.Version == recoveryVersion {
+			if tab.source != nil || tab.ref != nil {
+				err = validateStoredTab(tab)
+			} else {
+				err = validateTab(tab)
+			}
+		} else {
+			err = validateTab(tab)
+		}
+		if err != nil {
 			return 0, err
 		}
 		encoded := -1
 		if tab.binary == nil && tab.Draft != nil {
-			raw += len(*tab.Draft)
-			if raw > MaxDraftAggregateBytes {
-				return 0, errRecoveryLimit
+			if snapshot.Version == recoveryVersion {
+				raw += len(*tab.Draft)
+				if raw > MaxDraftAggregateBytes {
+					return 0, errRecoveryLimit
+				}
+				encoded = draftEncodedBytes(*tab.Draft)
+			} else {
+				raw += len(*tab.Draft)
+				if raw > MaxDraftAggregateBytes {
+					return 0, errRecoveryLimit
+				}
+				encoded = draftEncodedBytes(*tab.Draft)
 			}
-			encoded = draftEncodedBytes(*tab.Draft)
 		}
-		total += tabEncodedLength(tab, encoded)
+		if snapshot.Version == recoveryVersion && tab.binary == nil && (tab.ref != nil || tab.source != nil) {
+			size, err := recoveryTabEncodedLength(tab)
+			if err != nil {
+				return 0, err
+			}
+			if tab.source != nil {
+				if tab.source.size > MaxDraftAggregateBytes-raw-external {
+					return 0, errRecoveryLimit
+				}
+				external += tab.source.size
+				size += draftRefEncodedLength(tab.source.size)
+			} else if tab.ref != nil {
+				if tab.ref.Bytes > MaxDraftAggregateBytes-raw-external {
+					return 0, errRecoveryLimit
+				}
+				external += tab.ref.Bytes
+			}
+			total += size
+		} else {
+			total += tabEncodedLength(tab, encoded)
+		}
 		if total > MaxBytes {
 			return 0, errRecoveryLimit
 		}
 	}
+	if external > MaxDraftAggregateBytes-raw {
+		return 0, errRecoveryLimit
+	}
 	return snapshotEnvelopeLength(snapshot, len(snapshot.Tabs), total, snapshot.Tabs == nil)
+}
+
+func validateStoredTab(tab Tab) error {
+	if tab.source != nil {
+		if tab.source.size < 0 || tab.source.size > MaxStoredDraftBytes {
+			return errors.New("draft source exceeds the independent recovery limit")
+		}
+		return validateTabMetadata(tab, true)
+	}
+	if tab.ref != nil {
+		if !validDraftName(tab.ref.File) || tab.ref.Bytes < 0 || tab.ref.Bytes > MaxStoredDraftBytes ||
+			len(tab.ref.SHA256) != 64 {
+			return errors.New("external draft metadata is invalid")
+		}
+		return validateTabMetadata(tab, true)
+	}
+	if err := validateTabMetadata(tab, tab.Draft != nil); err != nil {
+		return err
+	}
+	if tab.Draft != nil && !validStoredDraft(*tab.Draft) {
+		return errors.New("draft is invalid or exceeds the independent recovery limit")
+	}
+	return nil
+}
+
+func validateRestoredTab(tab Tab) error {
+	if tab.binary != nil {
+		return validateBinaryTabContainer(tab)
+	}
+	if err := validateTabMetadata(tab, tab.Draft != nil); err != nil {
+		return err
+	}
+	if tab.Draft != nil && !validStoredDraft(*tab.Draft) {
+		return errors.New("draft is invalid or exceeds the independent recovery limit")
+	}
+	return nil
 }
 
 func validMetadataString(value string) error {
@@ -278,6 +356,22 @@ func validatePreferences(p Preferences) error {
 	}
 	if !finite(p.SidebarWidth) || (p.SidebarWidth != 0 && (p.SidebarWidth < 160 || p.SidebarWidth > 640)) {
 		return errors.New("invalid session sidebar width")
+	}
+	for _, family := range []string{p.FontFamily, p.MonoFontFamily} {
+		if family == "" {
+			continue
+		}
+		if err := validMetadataString(family); err != nil {
+			return err
+		}
+		if len(family) > MaxFontFamilyBytes {
+			return errors.New("session font family exceeds length limit")
+		}
+		for _, r := range family {
+			if r < 0x20 || r == 0x7f {
+				return errors.New("invalid session font family")
+			}
+		}
 	}
 	return nil
 }

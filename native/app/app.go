@@ -92,6 +92,7 @@ type App struct {
 	closeDialog                                     func(*Tab) (closeDecision, error)
 	reloadDialog                                    func(mygo.MessageOptions) (mygo.MessageResult, error)
 	openDialog                                      func(mygo.OpenDialogOptions) ([]string, error)
+	markdownAssets                                  *assetCoordinator
 	exportDialog                                    func(mygo.SaveDialogOptions) (string, error)
 	exporter                                        exportRunner
 	engineLane                                      *engineLane
@@ -117,6 +118,7 @@ type App struct {
 	exportStatuses                                  map[string]exportEngineStatus
 	modalDepth                                      int
 	openDocuments                                   openDocumentPicker
+	library                                         libraryPanel
 	commandPalette                                  commandPaletteState
 	sourceLanguage                                  sourceLanguageState
 	sourceLanguageHooks                             *sourceLanguageHooks
@@ -132,8 +134,17 @@ type App struct {
 	IssuesDropped                                   int
 	Dark                                            bool
 	FontSize                                        float32
+	FontFamily, MonoFontFamily                      string
+	settingsTab, fontsSubTab                        string
+	uiFontFilter                                    string
+	customUIFontInput, customMonoFontInput          string
+	fontSearchQuery                                 string
+	showSystemFonts, systemFontsMonoOnly            bool
+	systemFontsCache                                []ui.FontFamily
+	importedFonts                                   []importedFont
 	SoftWrap, LineNumbers                           bool
 	SidebarWidth                                    float32
+	SidebarCollapsed                                bool
 	ShowFind, ShowSettings, ShowIssues, ShowPlugins bool
 	Query, Replacement                              string
 	FindQueryComposing, FindReplacementComposing    bool
@@ -479,13 +490,15 @@ type searchRowKey struct {
 
 type revealTarget struct {
 	Start, End int
+	clue       *search.Clue
 }
 
 type openRequest struct {
-	path   string
-	reveal *revealTarget
-	reopen *reopenReceipt
-	search *workspaceSearchTarget
+	path    string
+	reveal  *revealTarget
+	reopen  *reopenReceipt
+	search  *workspaceSearchTarget
+	library *libraryNavigation
 }
 
 type closeDecision uint8
@@ -548,6 +561,7 @@ func New(configDir string) *App {
 		}
 	}
 	a.initializeEnginePackages()
+	a.loadImportedFonts()
 	return a
 }
 func (a *App) Current() *Tab {
@@ -807,6 +821,7 @@ func (a *App) appendTab(d *document.Document, name, warning string, byteInspecto
 	ed := editor.New(d.Buffer)
 	ed.ReadOnly = d.ReadOnly
 	ed.FontSize = a.FontSize
+	ed.FontFamily = a.resolvedMonoFont()
 	ed.SoftWrap = a.SoftWrap
 	ed.LineNumbers = a.LineNumbers
 	if a.Window != nil {
@@ -1058,6 +1073,10 @@ func (a *App) openRequests(requests []openRequest) <-chan struct{} {
 					a.report(err)
 					return
 				}
+				if err := a.checkLibraryNavigation(request.library); err != nil {
+					a.report(err)
+					return
+				}
 				allowed = true
 				existing = a.selectRequestedDuplicate(path, request)
 				if !existing {
@@ -1078,8 +1097,8 @@ func (a *App) openRequests(requests []openRequest) <-chan struct{} {
 			if admissionErr != nil {
 				continue
 			}
-			if candidate, kind, notice := probeImage(path); candidate && request.search == nil {
-				if !a.openBinaryRequest(path, kind, notice, request.reopen) {
+			if candidate, kind, notice := probeImage(path); candidate && request.search == nil && (request.reveal == nil || request.reveal.clue == nil) {
+				if !a.openBinaryRequest(path, kind, notice, request) {
 					return
 				}
 				continue
@@ -1095,6 +1114,10 @@ func (a *App) openRequests(requests []openRequest) <-chan struct{} {
 					return
 				}
 				if err := a.checkWorkspaceSearch(request.search); err != nil {
+					a.report(err)
+					return
+				}
+				if err := a.checkLibraryNavigation(request.library); err != nil {
 					a.report(err)
 					return
 				}
@@ -1126,7 +1149,10 @@ func (a *App) openRequests(requests []openRequest) <-chan struct{} {
 					observation = &addRequestObservation{reopen: capturedReopen}
 				}
 				beforeAdd := a.workspaceSearchAdoptionCheck(request.search, d, inspector, a.reopenAdoptionCheck(request.reopen))
-				if request.search != nil && beforeAdd != nil {
+				if request.library != nil {
+					beforeAdd = func() error { return a.checkLibraryDocument(request, d, inspector) }
+				}
+				if (request.search != nil || request.library != nil) && beforeAdd != nil {
 					if err := beforeAdd(); err != nil {
 						a.report(err)
 						return
@@ -1207,6 +1233,9 @@ func (a *App) revealTab(t *Tab, reveal revealTarget) bool {
 	}
 	if !a.flushTab(t, "跳转搜索结果") {
 		return false
+	}
+	if reveal.clue != nil {
+		return a.revealClue(t, *reveal.clue)
 	}
 	return a.revealSource(t, reveal)
 }

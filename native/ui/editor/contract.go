@@ -99,12 +99,13 @@ type OutlineProvider interface {
 }
 
 type Host struct {
-	Buffer        *text.Buffer
-	ReadOnly      bool
-	Path          string
-	Changed       func()
-	Report        func(error)
-	OpenReference func(string)
+	Buffer           *text.Buffer
+	ReadOnly         bool
+	Path             string
+	Changed          func()
+	Report           func(error)
+	OpenReference    func(string)
+	InsertLocalImage func(owner View)
 	// RecoverDraft opens unsynchronized text as a new unsaved document. The
 	// originating view may clear its draft only after this succeeds.
 	RecoverDraft func(title, content string) error
@@ -139,6 +140,9 @@ type Host struct {
 	// is idempotent and UI-only. A stale completion drops only its pixels.
 	BeginImage func(owner View, request ImageRequest, complete func(ImageResult, error)) (cancel func(), err error)
 	ShowSource func(owner View) bool
+	// MonoFont optionally provides the user's configured monospace font stack
+	// for code blocks and inline code. Nil or empty falls back to "monospace".
+	MonoFont func() string
 }
 type Adapter struct {
 	ID, Name string
@@ -168,36 +172,36 @@ const ResourceDiagnosticSchema = 1
 type ResourceCode string
 
 const (
-	ResourceInvalidRequest     ResourceCode = "invalid-request"
-	ResourceStaleOwner         ResourceCode = "stale-owner"
-	ResourceInputNotReady      ResourceCode = "input-not-ready"
-	ResourceDraftNotReady      ResourceCode = "draft-not-ready"
-	ResourceReadOnly           ResourceCode = "read-only"
-	ResourceModeUnsupported    ResourceCode = "mode-unsupported"
-	ResourceUnsavedDocument    ResourceCode = "unsaved-document"
+	ResourceInvalidRequest      ResourceCode = "invalid-request"
+	ResourceStaleOwner          ResourceCode = "stale-owner"
+	ResourceInputNotReady       ResourceCode = "input-not-ready"
+	ResourceDraftNotReady       ResourceCode = "draft-not-ready"
+	ResourceReadOnly            ResourceCode = "read-only"
+	ResourceModeUnsupported     ResourceCode = "mode-unsupported"
+	ResourceUnsavedDocument     ResourceCode = "unsaved-document"
 	ResourcePathUnrepresentable ResourceCode = "path-unrepresentable"
-	ResourcePathUnsafe         ResourceCode = "path-unsafe"
-	ResourceUnsupportedFeature ResourceCode = "unsupported-feature"
-	ResourceMissing            ResourceCode = "missing-resource"
-	ResourceInvalidInput       ResourceCode = "invalid-input"
-	ResourceMetadataLimit      ResourceCode = "metadata-limit"
-	ResourceCompressedLimit    ResourceCode = "compressed-limit"
-	ResourceDimensionsLimit    ResourceCode = "dimensions-limit"
-	ResourcePixelLimit         ResourceCode = "pixel-limit"
-	ResourceDecodeLimit        ResourceCode = "decode-limit"
-	ResourceAggregateLimit     ResourceCode = "aggregate-limit"
-	ResourceBusy               ResourceCode = "busy"
-	ResourceSourceLimit        ResourceCode = "source-limit"
-	ResourceOutputLimit        ResourceCode = "output-limit"
-	ResourceWarningLimit       ResourceCode = "warning-limit"
-	ResourceDecodeFailed       ResourceCode = "decode-failed"
-	ResourceIOFailed           ResourceCode = "io-failed"
-	ResourcePublishFailed      ResourceCode = "publish-failed"
-	ResourceVerificationFailed ResourceCode = "verification-failed"
-	ResourceDurabilityFailed   ResourceCode = "durability-failed"
-	ResourceCanceled           ResourceCode = "canceled"
-	ResourceTimeout            ResourceCode = "timeout"
-	ResourceCleanupFailed      ResourceCode = "cleanup-failed"
+	ResourcePathUnsafe          ResourceCode = "path-unsafe"
+	ResourceUnsupportedFeature  ResourceCode = "unsupported-feature"
+	ResourceMissing             ResourceCode = "missing-resource"
+	ResourceInvalidInput        ResourceCode = "invalid-input"
+	ResourceMetadataLimit       ResourceCode = "metadata-limit"
+	ResourceCompressedLimit     ResourceCode = "compressed-limit"
+	ResourceDimensionsLimit     ResourceCode = "dimensions-limit"
+	ResourcePixelLimit          ResourceCode = "pixel-limit"
+	ResourceDecodeLimit         ResourceCode = "decode-limit"
+	ResourceAggregateLimit      ResourceCode = "aggregate-limit"
+	ResourceBusy                ResourceCode = "busy"
+	ResourceSourceLimit         ResourceCode = "source-limit"
+	ResourceOutputLimit         ResourceCode = "output-limit"
+	ResourceWarningLimit        ResourceCode = "warning-limit"
+	ResourceDecodeFailed        ResourceCode = "decode-failed"
+	ResourceIOFailed            ResourceCode = "io-failed"
+	ResourcePublishFailed       ResourceCode = "publish-failed"
+	ResourceVerificationFailed  ResourceCode = "verification-failed"
+	ResourceDurabilityFailed    ResourceCode = "durability-failed"
+	ResourceCanceled            ResourceCode = "canceled"
+	ResourceTimeout             ResourceCode = "timeout"
+	ResourceCleanupFailed       ResourceCode = "cleanup-failed"
 )
 
 // ResourceRange is half-open; ByteRange and UTF16Range are never interchangeable.
@@ -216,22 +220,22 @@ func NewResourceLease() *ResourceLease { return &ResourceLease{} }
 type ResourceIdentity struct {
 	Operation, TargetLease, InputLease, MountLease *ResourceLease
 	// Buffer is compared by identity on the UI thread, never read by workers.
-	Buffer *text.Buffer
+	Buffer                                                         *text.Buffer
 	Policy, Path, Name, Encoding, Mode, Adapter, Baseline, BlockID string
-	BOM, ReadOnly bool
-	MountEpoch, AdapterGeneration, Version, SelectionGeneration uint64
-	Stamp text.ChangeStamp
-	ByteRange, UTF16Range ResourceRange
-	SourceSHA256, SyntaxSHA256 [32]byte
+	BOM, ReadOnly                                                  bool
+	MountEpoch, AdapterGeneration, Version, SelectionGeneration    uint64
+	Stamp                                                          text.ChangeStamp
+	ByteRange, UTF16Range                                          ResourceRange
+	SourceSHA256, SyntaxSHA256                                     [32]byte
 }
 
 // ResourceRequest owns immutable strings and its complete directed selection
 // snapshot. The caller reserves every actual copy before construction. It must
 // capture authority from the real mounted host, never infer it from this value.
 type ResourceRequest struct {
-	identity ResourceIdentity
+	identity              ResourceIdentity
 	source, payload, mime string
-	selections text.SelectionSet
+	selections            text.SelectionSet
 }
 
 func NewResourceRequest(identity ResourceIdentity, source, payload, mime string, selections text.SelectionSet) ResourceRequest {
@@ -248,9 +252,9 @@ func NewResourceRequest(identity ResourceIdentity, source, payload, mime string,
 }
 
 func (r ResourceRequest) Identity() ResourceIdentity { return r.identity }
-func (r ResourceRequest) Source() string { return r.source }
-func (r ResourceRequest) Payload() string { return r.payload }
-func (r ResourceRequest) MIME() string { return r.mime }
+func (r ResourceRequest) Source() string             { return r.source }
+func (r ResourceRequest) Payload() string            { return r.payload }
+func (r ResourceRequest) MIME() string               { return r.mime }
 func (r ResourceRequest) Selections() text.SelectionSet {
 	set := r.selections
 	set.Ranges = append([]text.Range(nil), set.Ranges...)
@@ -262,11 +266,11 @@ func (r ResourceRequest) Selections() text.SelectionSet {
 // inspect Pixels; it must not use data after Release. A failing provider returns
 // no artifact and retains charges until its real workers/holders have stopped.
 type ResourceResult struct {
-	identity ResourceIdentity
+	identity      ResourceIdentity
 	payload, mime string
-	pixels *image.RGBA
-	release func()
-	once sync.Once
+	pixels        *image.RGBA
+	release       func()
+	once          sync.Once
 }
 
 // NewResourceResult takes ownership without cloning; the provider must have
@@ -276,9 +280,9 @@ func NewResourceResult(identity ResourceIdentity, payload, mime string, pixels *
 }
 
 func (r *ResourceResult) Identity() ResourceIdentity { return r.identity }
-func (r *ResourceResult) Payload() string { return r.payload }
-func (r *ResourceResult) MIME() string { return r.mime }
-func (r *ResourceResult) Pixels() *image.RGBA { return r.pixels }
+func (r *ResourceResult) Payload() string            { return r.payload }
+func (r *ResourceResult) MIME() string               { return r.mime }
+func (r *ResourceResult) Pixels() *image.RGBA        { return r.pixels }
 func (r *ResourceResult) Release() {
 	if r != nil {
 		var release func()
@@ -298,18 +302,18 @@ func (r *ResourceResult) Release() {
 // immutable scalar observations, not a shared CommitReceipt or write license.
 // Only Detail may be shortened, with its original length/digest recorded.
 type ResourceError struct {
-	Schema int
-	Code ResourceCode
-	Stage, Policy, Operation, Path, BlockID, PageScope string
-	ByteRange, UTF16Range ResourceRange
-	Observed, Limit int64
+	Schema                                                             int
+	Code                                                               ResourceCode
+	Stage, Policy, Operation, Path, BlockID, PageScope                 string
+	ByteRange, UTF16Range                                              ResourceRange
+	Observed, Limit                                                    int64
 	Unit, Publication, Verification, Durability, Cleanup, Notification string
-	TextCommitted bool
-	Detail string
-	DetailTruncated bool
-	DetailOriginalBytes int64
-	DetailSHA256 [32]byte
-	Cause error
+	TextCommitted                                                      bool
+	Detail                                                             string
+	DetailTruncated                                                    bool
+	DetailOriginalBytes                                                int64
+	DetailSHA256                                                       [32]byte
+	Cause                                                              error
 }
 
 func (e *ResourceError) Error() string {

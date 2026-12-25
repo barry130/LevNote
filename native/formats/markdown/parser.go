@@ -141,6 +141,10 @@ func isBlockStart(s string) bool {
 }
 
 func Parse(source string) Document {
+	return parseMarkdown(source, true)
+}
+
+func parseMarkdown(source string, flowcharts bool) Document {
 	if len(source) > maxInputBytes {
 		return Document{source: source, Partial: true, Warnings: []Warning{{
 			Code:    "too-large",
@@ -246,10 +250,15 @@ func Parse(source string) Document {
 
 		if match := openFenceRe.FindStringSubmatch(line.content); match != nil {
 			language := strings.TrimSpace(match[2])
-			if language == "mermaid" || language == "math" {
+			block, next, blockWarnings := parseFence(source, lines, i, match[1], language)
+			mermaid := language == "mermaid" || flowcharts && strings.EqualFold(language, "mermaid")
+			if flowcharts && mermaid && block != nil && len(blockWarnings) == 0 {
+				_, err := parseMermaid(block.Text)
+				block.flowchart = err == nil
+			}
+			if language == "math" || mermaid && (block == nil || !block.flowchart) {
 				doc.Warnings = appendSyntaxWarning(doc.Warnings, "unsupported-syntax", "diagram/math fence is left visible and is not rendered", lineRange(line))
 			}
-			block, next, blockWarnings := parseFence(source, lines, i, match[1], language)
 			doc.Warnings = appendWarningsCapped(doc.Warnings, blockWarnings)
 			if block != nil {
 				doc.Blocks = append(doc.Blocks, *block)
@@ -557,20 +566,6 @@ func parseList(source string, lines []line, index int, ordered bool, inlineBudge
 		Kind: BlockList, Range: rangeAt(lines[index].start, lines[i-1].end),
 		Ordered: ordered, Start: start, Items: items, Raw: raw,
 	}, i, warnings, true
-}
-
-func max(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
-}
-
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
 }
 
 func appendWarningsCapped(target, source []Warning) []Warning {

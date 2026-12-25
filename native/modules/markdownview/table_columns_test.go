@@ -391,7 +391,9 @@ func TestTableColumnsHeldKeyCannotRetargetReplacementPanel(t *testing.T) {
 }
 
 func TestTableColumnsRapidPointerCannotDeleteThroughNewPanel(t *testing.T) {
-	buffer := text.New(rowActionSource)
+	prefix := "快速点击前置说明🙂\r\n\r\n"
+	source := prefix + rowActionSource
+	buffer := text.New(source)
 	v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
 	tester := ui.NewTester(v.Draw, 760, 480)
 	tester.Frame()
@@ -407,7 +409,7 @@ func TestTableColumnsRapidPointerCannotDeleteThroughNewPanel(t *testing.T) {
 	button := rowButton(t, tester, columnDelete)
 	focusAlignment(t, tester, 0, markdown.TableAlignDefault)
 	tester.Key(0, ui.KeyEnter) // close the initial panel without a source change
-	if v.draft != nil || buffer.String() != rowActionSource || buffer.History().UndoDepth != 0 {
+	if v.draft != nil || buffer.String() != source || buffer.History().UndoDepth != 0 {
 		t.Fatal("clean no-op did not close the initial panel")
 	}
 	x, y := initialX, initialY
@@ -425,12 +427,12 @@ func TestTableColumnsRapidPointerCannotDeleteThroughNewPanel(t *testing.T) {
 	}
 	draft, version, history := v.draft, buffer.Version(), buffer.History()
 	tester.ClickAt(x, y)
-	if buffer.String() != rowActionSource || buffer.Version() != version || buffer.History() != history || v.draft != draft || v.tableActionPress.active {
+	if buffer.String() != source || buffer.Version() != version || buffer.History() != history || v.draft != draft || v.tableActionPress.active {
 		t.Fatal("rapid continuation deleted an entire column through the new panel")
 	}
 	tester.Advance(time.Second)
 	clickDraftControl(t, tester, columnDelete)
-	if buffer.String() != columnDeleteSource || buffer.History().UndoDepth != 1 || v.draft != nil {
+	if buffer.String() != prefix+columnDeleteSource || buffer.History().UndoDepth != 1 || v.draft != nil {
 		t.Fatal("fresh deliberate column click remained blocked")
 	}
 }

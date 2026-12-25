@@ -31,11 +31,15 @@ const (
 type InlineKind string
 
 const (
-	InlineBold   InlineKind = "bold"
-	InlineItalic InlineKind = "italic"
-	InlineCode   InlineKind = "code"
-	InlineLink   InlineKind = "link"
-	InlineImage  InlineKind = "image"
+	InlineBold       InlineKind = "bold"
+	InlineItalic     InlineKind = "italic"
+	InlineBoldItalic InlineKind = "bold-italic"
+	InlineStrike     InlineKind = "strike"
+	InlineBreak      InlineKind = "break"
+	InlineLiteral    InlineKind = "literal"
+	InlineCode       InlineKind = "code"
+	InlineLink       InlineKind = "link"
+	InlineImage      InlineKind = "image"
 )
 
 type InlineSpan struct {
@@ -133,6 +137,12 @@ type Block struct {
 	DocBlock  DocBlockRef
 	Table     TableRef
 	Raw       string
+	flowchart bool // A closed Mermaid fence accepted by the ordinary parser.
+}
+
+// HasFlowchart reports whether Parse accepted a complete Mermaid fence.
+func (b Block) HasFlowchart() bool {
+	return b.Kind == BlockCode && b.flowchart
 }
 
 type Document struct {

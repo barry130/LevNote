@@ -30,6 +30,10 @@ func TestWorkbenchVisualScenarios(t *testing.T) {
 		{"light-reading", false, 1180, 780, "preview"},
 		{"dark-narrow", true, 760, 480, "source"},
 		{"dark-welcome", true, 1180, 780, "welcome"},
+		{"light-welcome", false, 1180, 780, "welcome"},
+		{"light-workspace", false, 1180, 780, "workspace"},
+		{"dark-workspace-narrow", true, 760, 480, "workspace"},
+		{"dark-settings", true, 1180, 780, "settings"},
 		{"light-welcome-narrow", false, 760, 480, "welcome"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -39,7 +43,7 @@ func TestWorkbenchVisualScenarios(t *testing.T) {
 				t.Fatal(err)
 			}
 			files := map[string]string{
-				"README.md":      "# 让想法，有处安放。\n\n轻笺是你的本地工作台。阅读、记录和整理，都在这里。\n\n## 今天的计划\n\n- [x] 整理项目资料\n- [x] 写下新的想法\n- [ ] 把笔记变成下一步行动\n\n## 一个专注的工作空间\n\n文件留在本地，内容由你掌握。\n用标签页切换文档，用大纲找到重点。\n\n> 从一句话开始，慢慢写成一篇。\n\n## 常用快捷键\n\n- `Ctrl + N` 新建文档\n- `Ctrl + S` 保存文件\n- `Ctrl + P` 切换已打开文档\n- `Ctrl + F` 查找与替换\n",
+				"README.md":      "# 让想法，有处安放。\n\nLevNote 是你的本地工作台。阅读、记录和整理，都在这里。\n\n## 今天的计划\n\n- [x] 整理项目资料\n- [x] 写下新的想法\n- [ ] 把笔记变成下一步行动\n\n## 一个专注的工作空间\n\n文件留在本地，内容由你掌握。\n用标签页切换文档，用大纲找到重点。\n\n> 从一句话开始，慢慢写成一篇。\n\n## 常用快捷键\n\n- `Ctrl + N` 新建文档\n- `Ctrl + S` 保存文件\n- `Ctrl + P` 切换已打开文档\n- `Ctrl + F` 查找与替换\n",
 				"project.json":   "{\n  \"name\": \"LevNote\",\n  \"workspace\": \"local\",\n  \"formats\": [\"markdown\", \"text\", \"mindmap\", \"drawio\"]\n}\n",
 				"notes/ideas.md": "# 灵感收集\n\n把零散想法写下来，再逐步整理。\n",
 			}
@@ -50,7 +54,15 @@ func TestWorkbenchVisualScenarios(t *testing.T) {
 			}
 			a := newTestApp(t, filepath.Join(base, "config"))
 			a.Dark = tc.dark
-			if tc.mode != "welcome" {
+			if tc.mode == "settings" {
+				a.ShowSettings = true
+			} else if tc.mode == "workspace" {
+				a.Root = root
+				a.refreshTreeNow()
+				for _, name := range []string{"project.json", "notes/ideas.md", "README.md"} {
+					a.recordClosedFile(filepath.Join(root, name))
+				}
+			} else if tc.mode != "welcome" {
 				a.Root = root
 				a.refreshTreeNow()
 				a.Open(filepath.Join(root, "project.json"))
@@ -71,6 +83,13 @@ func TestWorkbenchVisualScenarios(t *testing.T) {
 			}
 			if out != "" {
 				captureAcceptanceTester(t, filepath.Join(out, tc.name+".png"), tester)
+			}
+			if tc.mode == "workspace" {
+				pickerClick(t, tester, "重新打开：README.md")
+				tester.Frame()
+				if a.Current() == nil || a.Current().Name != "README.md" || len(a.closedFiles) != 2 {
+					t.Fatalf("failed reopening from start page: %s", a.Message)
+				}
 			}
 			if tc.mode == "source" && tc.width >= 900 {
 				r, ok := tester.Find("转到源码行；当前第 1 行，第 1 列")

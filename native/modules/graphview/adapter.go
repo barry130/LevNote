@@ -133,14 +133,17 @@ type view struct {
 	tagError               error
 	tagHandle              ui.Handle
 	tagAddHandle           ui.Handle
+	tagClearHandle         ui.Handle
+	tagMoveDownHandle      ui.Handle
 	tagPointerContinuation bool
 	lastFieldReceipt       fieldFlushReceipt
 
-	canvasHandle ui.Handle
-	canvasRect   ui.Rect
-	zoom         float32
-	panX, panY   float32
-	fitted       bool
+	canvasHandle         ui.Handle
+	canvasRect           ui.Rect
+	zoom                 float32
+	panX, panY           float32
+	fitted               bool
+	pendingDiagramCenter diagramCellPosition
 
 	panning    bool
 	panStartX  float32
@@ -268,6 +271,8 @@ func (v *view) Release() {
 	v.tagPointerContinuation = false
 	v.tagHandle.CancelFocus()
 	v.tagAddHandle.CancelFocus()
+	v.tagClearHandle.CancelFocus()
+	v.tagMoveDownHandle.CancelFocus()
 	v.linkGesture = fieldLinkTarget{}
 	v.markerPress = markerGesture{}
 	v.markerInfo = markerPresentation{}
@@ -308,6 +313,7 @@ func (v *view) Release() {
 	}
 	v.drawCloneHistory = nil
 	v.canvasRect = ui.Rect{}
+	v.pendingDiagramCenter = diagramCellPosition{}
 	v.mind = nil
 	v.diagram = nil
 	v.layout = mindmap.LayoutResult{}

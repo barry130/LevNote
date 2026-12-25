@@ -49,7 +49,7 @@ func TestExportBytesExactSupportedBlocksAndEscapes(t *testing.T) {
 		{"quoteCRLF", "> 字&'<>\"\r\n", "<pre>&gt; 字&amp;&#39;&lt;&gt;&#34;\r\n</pre>\n"},
 		{"codeCRLF", "```go\r\n字&'<>\"\r\n```\r\n", "<pre><code>字&amp;&#39;&lt;&gt;&#34;\r\n</code></pre>\n"},
 		{"divider", "---\n", "<hr>\n"},
-		{"literalTable", "| <&> | \"' | plain |\n| :--- | :---: | ---: |\n| **literal** | 字 | [x](y) |\n", "<table>\n<thead>\n<tr><th style=\"text-align:left\">&lt;&amp;&gt;</th><th style=\"text-align:center\">&#34;&#39;</th><th style=\"text-align:right\">plain</th></tr>\n</thead>\n<tbody>\n<tr><td style=\"text-align:left\">**literal**</td><td style=\"text-align:center\">字</td><td style=\"text-align:right\">[x](y)</td></tr>\n</tbody>\n</table>\n"},
+		{"formattedTable", "| <&> | \"' | plain |\n| :--- | :---: | ---: |\n| **literal** | 字 | [x](y) |\n", "<table>\n<thead>\n<tr><th style=\"text-align:left\">&lt;&amp;&gt;</th><th style=\"text-align:center\">&#34;&#39;</th><th style=\"text-align:right\">plain</th></tr>\n</thead>\n<tbody>\n<tr><td style=\"text-align:left\"><strong>literal</strong></td><td style=\"text-align:center\">字</td><td style=\"text-align:right\">[x](y)</td></tr>\n</tbody>\n</table>\n"},
 		{"headerOnlyTable", "| A |\n| --- |\n", "<table>\n<thead>\n<tr><th>A</th></tr>\n</thead>\n</table>\n"},
 		{"docBlockRaw", "```doc-block\nid: a\nkind: markdown\nmode: inline\n---\n<&>\n```\n", "<pre>```doc-block\nid: a\nkind: markdown\nmode: inline\n---\n&lt;&amp;&gt;\n```\n</pre>\n"},
 	}

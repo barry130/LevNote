@@ -260,7 +260,7 @@ func TestCompletionJSONBothTokenEndpointsRejectStandaloneFragments(t *testing.T)
 		}
 		completionFinish(t, a, q)
 		if a.sourceLanguage.status != sourceLanguageHostError || a.sourceLanguage.failure == nil || !strings.Contains(a.sourceLanguage.failure.Error(), sourceCompletionJSONInstruction) || len(a.sourceLanguage.result.Completion) != 0 || a.sourceLanguage.intent.completion != nil {
-			t.Fatal("standalone fragment accepted as source token", a.sourceLanguage)
+			t.Fatal("standalone fragment accepted as source token", snapshotSourceLanguageState(&a.sourceLanguage))
 		}
 		languageUnchanged(t, tab, before)
 	}

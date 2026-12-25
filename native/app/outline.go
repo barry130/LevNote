@@ -150,22 +150,26 @@ func (a *App) outlineSidebar(c *ui.Context) {
 			return items[i].Text
 		}
 		a.outlineListLifetime.built = true
-		list := ui.List(c.Key("outline-list"), &a.OutlineList, len(items), func(i int) {
-			if !current() || i < 0 || i >= len(items) {
-				return
-			}
-			if a.outlineRowBuilt != nil {
-				a.outlineRowBuilt(i)
-			}
-			if !current() {
-				return
-			}
-			item := items[i]
-			indent := float32(min(max(item.Level-1, 0), 5) * 10)
-			ui.Row(c).FillWidth().Height(28).Padding(4, indent).Children(func() {
-				ui.Text(c, item.Text).SingleLine().Grow(1).MinWidth(0).Tooltip(item.Text)
-			})
-		}).Grow(1)
+		s := a.appearance()
+		var list ui.Element
+		ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Children(func() {
+			list = ui.List(c.Key("outline-list"), &a.OutlineList, len(items), func(i int) {
+				if !current() || i < 0 || i >= len(items) {
+					return
+				}
+				if a.outlineRowBuilt != nil {
+					a.outlineRowBuilt(i)
+				}
+				if !current() {
+					return
+				}
+				item := items[i]
+				indent := float32(min(max(item.Level-1, 0), 5) * 10)
+				ui.Row(c).FillWidth().Height(28).Padding(4, 8, 4, 8+indent).AlignItems(ui.Center).Children(func() {
+					ui.Text(c, item.Text).FontSize(13).SingleLine().Grow(1).MinWidth(0).Tooltip(item.Text)
+				})
+			}).Grow(1)
+		})
 		if current() {
 			a.OutlineSelected = selected
 			if list.Submitted() && selected >= 0 && selected < len(items) && selected < len(a.OutlineItems) &&

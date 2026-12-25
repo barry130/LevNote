@@ -79,6 +79,7 @@ func TestMindmapPreviewBundledHostPathAcceptance(t *testing.T) {
 		}
 	})
 	a := newTestApp(t, filepath.Join(root, "config"))
+	a.Dark = false
 	a.Open(path) // document.Open must detect the actual filesystem readonly bit.
 	tab := a.Current()
 	if tab == nil || !tab.Doc.ReadOnly || !tab.Editor.ReadOnly || tab.Mode != "preview" || tab.Adapter == nil || tab.Adapter.SceneEngine == nil ||
@@ -174,6 +175,9 @@ func TestMindmapPreviewBundledHostPathAcceptance(t *testing.T) {
 	tester.Frame()
 	assertReadonlySceneBounds(t, tester, a.Message)
 	images = append(images, savePreviewBundleCapture(t, captureDir, "preview-readonly-dark-760x480.png", tester))
+	if images[0].SHA256 == images[1].SHA256 {
+		t.Fatal("theme change did not update the readonly preview capture")
+	}
 	if observed.calls.Load() != 1 || a.previewJob != nil {
 		t.Fatal("theme/outline started another worker")
 	}

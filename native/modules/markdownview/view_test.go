@@ -324,6 +324,61 @@ func TestAddParagraphFollowsCRLFWithoutFinalNewline(t *testing.T) {
 	}
 }
 
+func TestNarrowPreviewToolbarIconActionsRemainAccessible(t *testing.T) {
+	buffer := text.New("# 标题\n")
+	imageInsertions := 0
+	v := Adapter().Create(editor.Host{
+		Buffer: buffer,
+		InsertLocalImage: func(editor.View) {
+			imageInsertions++
+		},
+	}).(*View)
+	tester := ui.NewTester(v.Draw, 265, 400)
+	tester.Frame()
+
+	for _, control := range []struct {
+		label     string
+		tip       string
+		focusable bool
+		disabled  bool
+	}{
+		{"撤销文档", "撤销文档 · Ctrl+Z", false, true},
+		{"重做文档", "重做文档 · Ctrl+Y / Ctrl+Shift+Z", false, true},
+		{"插入图片", "插入本地图片", true, false},
+		{"添加段落", "在文档末尾添加新段落", true, false},
+	} {
+		info, ok := tester.AccessByRole(ui.RoleButton, control.label)
+		if !ok || info.Focusable != control.focusable || info.Disabled != control.disabled || info.Offscreen || info.Bounds.X < 0 ||
+			info.Bounds.X+info.Bounds.W > 265 || info.Bounds.Y < 0 || info.Bounds.Y+info.Bounds.H > 400 ||
+			info.Description != control.tip {
+			t.Fatalf("narrow toolbar control %q inaccessible: %#v found=%v", control.label, info, ok)
+		}
+	}
+	hint, ok := tester.Access("预览操作提示")
+	if !ok || hint.Description != "双击内容编辑 · Ctrl+Enter 完成" ||
+		hint.Bounds.W <= 0 || hint.Bounds.W > 20 || tester.HasText("双击内容编辑 · Ctrl+Enter 完成") {
+		t.Fatalf("preview hint is not compact and accessible: %#v found=%v texts=%q", hint, ok, tester.Texts())
+	}
+	if err := tester.Click("插入图片"); err != nil || imageInsertions != 1 {
+		t.Fatal("image insertion control lost its action", err, imageInsertions)
+	}
+	if err := tester.Click("添加段落"); err != nil || !strings.Contains(buffer.String(), "新段落") {
+		t.Fatal("paragraph control lost its action", err, buffer.String())
+	}
+
+	readOnly := Adapter().Create(editor.Host{Buffer: text.New("# 只读\n"), ReadOnly: true}).(*View)
+	readOnlyTester := ui.NewTester(readOnly.Draw, 265, 400)
+	readOnlyTester.Frame()
+	if !readOnlyTester.HasText("只读预览") || readOnlyTester.HasText("双击内容编辑 · Ctrl+Enter 完成") {
+		t.Fatal("readonly preview advertised editing", readOnlyTester.Texts())
+	}
+	for _, label := range []string{"插入图片", "添加段落"} {
+		if _, ok := readOnlyTester.AccessByRole(ui.RoleButton, label); ok {
+			t.Fatal("readonly preview exposed an edit action", label)
+		}
+	}
+}
+
 func TestMarkdownExtensionsAndExportWarningsAreNotDuplicated(t *testing.T) {
 	for _, path := range []string{"a.md", "a.MARKDOWN", "a.mdown", "a.mkd", "a.mkdn", "a.mdwn", "a.mdtxt", "a.mdtext"} {
 		if !Adapter().Matches(path) {

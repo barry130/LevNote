@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"levnote.local/native/core/document"
+	"levnote.local/native/core/text"
 )
 
 // CaptureOptions carries view metadata into the same preflight as the draft.
@@ -25,10 +26,16 @@ type SnapshotBuilder struct {
 	snapshot      Snapshot
 	tabsBytes     int // sum of encoded tab objects, without commas/brackets
 	rawDraftBytes int
+	externalBytes int
 }
 
 func NewSnapshotBuilder(root string) *SnapshotBuilder {
 	return &SnapshotBuilder{snapshot: Snapshot{Version: Version, Root: root}}
+}
+
+// NewRecoveryBuilder stores document drafts independently from the manifest.
+func NewRecoveryBuilder(root string) *SnapshotBuilder {
+	return &SnapshotBuilder{snapshot: Snapshot{Version: recoveryVersion, Root: root}}
 }
 
 func (b *SnapshotBuilder) Len() int {
@@ -55,6 +62,9 @@ func (b *SnapshotBuilder) AddDocumentWithOptions(doc *document.Document, options
 	dirty := doc.Dirty()
 	if err := validateTabMetadata(tab, dirty); err != nil {
 		return err
+	}
+	if dirty && b.snapshot.Version == recoveryVersion {
+		return b.addExternalDocument(tab, doc.Buffer)
 	}
 	raw, encoded := 0, -1
 	if dirty {
@@ -87,6 +97,28 @@ func (b *SnapshotBuilder) AddDocumentWithOptions(doc *document.Document, options
 		tab.Draft = &value
 	}
 	b.append(tab, size, raw)
+	return nil
+}
+
+func (b *SnapshotBuilder) addExternalDocument(tab Tab, buffer *text.Buffer) error {
+	size := buffer.LenBytes()
+	if size > MaxStoredDraftBytes {
+		return fmt.Errorf("document draft is %d bytes; recovery permits %d bytes per document", size, MaxStoredDraftBytes)
+	}
+	if size > MaxDraftAggregateBytes-b.externalBytes-b.rawDraftBytes {
+		return fmt.Errorf("document drafts exceed the %d-byte recovery total", MaxDraftAggregateBytes)
+	}
+	encoded, err := b.preflightAddition(tab, -1, 0)
+	if err != nil {
+		return err
+	}
+	encoded += draftRefEncodedLength(size)
+	if _, err := snapshotEnvelopeLength(b.snapshot, b.Len()+1, b.tabsBytes+encoded, false); err != nil {
+		return err
+	}
+	tab.source = &draftSource{snapshot: buffer.Snapshot(), size: size}
+	b.append(tab, encoded, 0)
+	b.externalBytes += size
 	return nil
 }
 
@@ -136,7 +168,7 @@ func (b *SnapshotBuilder) preflightAddition(tab Tab, draftSize, raw int) (int, e
 	if len(b.snapshot.Tabs) >= MaxTabs {
 		return 0, fmt.Errorf("session has more than %d tabs; existing recovery file kept", MaxTabs)
 	}
-	if raw > MaxDraftAggregateBytes-b.rawDraftBytes {
+	if raw > MaxDraftAggregateBytes-b.rawDraftBytes-b.externalBytes {
 		return 0, errRecoveryLimit
 	}
 	size := tabEncodedLength(tab, draftSize)
@@ -214,6 +246,14 @@ func cloneTab(tab Tab) Tab {
 	if tab.Draft != nil {
 		value := *tab.Draft
 		tab.Draft = &value
+	}
+	if tab.ref != nil {
+		value := *tab.ref
+		tab.ref = &value
+	}
+	if tab.source != nil {
+		value := *tab.source
+		tab.source = &value
 	}
 	return tab
 }

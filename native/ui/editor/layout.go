@@ -27,6 +27,7 @@ func (e *Editor) resetGeometry() {
 	e.cachedBuffer = e.Buffer
 	e.cachedShapeLimit = e.shapingLimit()
 	e.cachedGutter = e.gutter()
+	e.cachedFontFamily = e.fontFamily()
 	e.indexedLines = e.Buffer.LineCount()
 	e.version = e.Buffer.Version()
 	e.syncFolds()
@@ -48,7 +49,7 @@ func (e *Editor) releaseGeometry() {
 
 func (e *Editor) invalidateCacheIfChanged() {
 	e.syncFolds()
-	if e.cachedBuffer != e.Buffer || e.cachedShapeLimit != e.shapingLimit() || (e.SoftWrap && e.cachedGutter != e.gutter()) {
+	if e.cachedBuffer != e.Buffer || e.cachedShapeLimit != e.shapingLimit() || e.cachedFontFamily != e.fontFamily() || (e.SoftWrap && e.cachedGutter != e.gutter()) {
 		e.resetGeometry()
 		return
 	}
@@ -179,7 +180,7 @@ func (e *Editor) lineAt(index, column int) lineLayout {
 	if rich {
 		spans = e.Highlight(value)
 	}
-	out := shapeEditorLine(value, fontSize, e.lineWidth(), spans, rich)
+	out := shapeEditorLine(value, e.fontFamily(), fontSize, e.lineWidth(), spans, rich)
 	out.start, out.windowStart, out.totalUnits = r.Start, r.Start-span.Start(), total
 	if len(e.cache) >= lineCacheLimit {
 		farthest, distance := index, -1
@@ -202,8 +203,11 @@ func (e *Editor) lineAt(index, column int) lineLayout {
 
 // shapeEditorLine has no Editor or host callbacks. Both ordinary drawing and
 // detached source navigation use the same rich/plain text and row metrics.
-func shapeEditorLine(value string, fontSize, width float32, spans []ui.Span, rich bool) lineLayout {
-	font := ui.Font{Family: "monospace", Size: fontSize, LineHeight: 1.65}
+func shapeEditorLine(value, fontFamily string, fontSize, width float32, spans []ui.Span, rich bool) lineLayout {
+	if fontFamily == "" {
+		fontFamily = "monospace"
+	}
+	font := ui.Font{Family: fontFamily, Size: fontSize, LineHeight: 1.65}
 	var layout *ui.TextLayout
 	if rich {
 		var content strings.Builder
@@ -260,6 +264,7 @@ type sourceRevealLayout struct {
 	indexed, limit, segment         int
 	version                         uint64
 	softWrap                        bool
+	fontFamily                      string
 	fontSize, width, height, gutter float32
 	scrollX, scrollY                float32
 	affinity                        ui.TextAffinity
@@ -270,7 +275,7 @@ func newSourceRevealLayout(e *Editor) *sourceRevealLayout {
 	p := &sourceRevealLayout{
 		buffer: e.Buffer, folds: cloneSourceFolds(e.folds), indexed: e.Buffer.LineCount(),
 		limit: e.shapingLimit(), segment: e.segmentSize(), version: e.Buffer.Version(),
-		softWrap: e.SoftWrap, fontSize: e.FontSize, width: e.width, height: e.height, gutter: e.gutter(),
+		softWrap: e.SoftWrap, fontFamily: e.fontFamily(), fontSize: e.FontSize, width: e.width, height: e.height, gutter: e.gutter(),
 		scrollX: e.ScrollX, scrollY: e.ScrollY, affinity: e.affinity, longWarned: e.longLineWarned,
 		countChanges: map[int]int{}, treeChanges: map[int]int{},
 	}
@@ -471,7 +476,7 @@ func (p *sourceRevealLayout) prepareLine(e *Editor, guard sourceNavigationGuard,
 	if p.softWrap && p.width > p.gutter+16 {
 		width = p.width - p.gutter - 16
 	}
-	out := shapeEditorLine(value, p.fontSize, width, spans, highlight != nil)
+	out := shapeEditorLine(value, p.fontFamily, p.fontSize, width, spans, highlight != nil)
 	out.start, out.windowStart, out.totalUnits = r.Start, r.Start-span.Start(), total
 	if len(p.cache) >= lineCacheLimit {
 		farthest, distance := index, -1
@@ -588,6 +593,12 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 	e.clampScroll()
 	first, _ := e.lineAndRowForVisual(max(0, int((e.ScrollY-12)/e.rowHeight())))
 	p.Clip(r, 0, func() {
+		if e.LineNumbers {
+			dividerX := r.X + e.gutter() - 10
+			if dividerX > r.X && dividerX < r.X+r.W {
+				p.Fill(ui.Rect{X: dividerX, Y: r.Y, W: 1, H: r.H}, theme.Border.Alpha(0.75), 0)
+			}
+		}
 		for line := first; line < e.Buffer.LineCount(); {
 			if e.hiddenLine(line) {
 				line = e.nextVisible(line, 1)
@@ -600,17 +611,25 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 			l := e.line(line)
 			if line == caretLine {
 				caret := l.layout.CaretAt(ui.TextCaretPosition{Index: caretColumn - l.windowStart, Affinity: e.affinity})
-				p.Fill(ui.Rect{X: r.X, Y: y + caret.Y, W: r.W, H: e.rowHeight()}, theme.SurfaceHover.Alpha(.35), 0)
+				p.Fill(ui.Rect{X: r.X, Y: y + caret.Y, W: r.W, H: e.rowHeight()}, theme.SurfaceHover.Alpha(.42), 0)
 			}
 			if e.LineNumbers {
-				p.Text(r.X+16, y+2, fmt.Sprint(line+1), e.FontSize-2, theme.TextMuted)
+				numColor := theme.TextMuted
+				if line == caretLine {
+					numColor = theme.Text
+				}
+				p.Text(r.X+16, y+2, fmt.Sprint(line+1), e.FontSize-2, numColor)
 			}
 			if candidate, ok := e.foldCandidateAtLine(line); ok {
 				glyph := "▾"
 				if candidate.Collapsed {
 					glyph = "▸"
 				}
-				p.Text(r.X+2, y+2, glyph, e.FontSize-2, theme.Accent)
+				foldColor := theme.TextMuted
+				if line == caretLine {
+					foldColor = theme.Text
+				}
+				p.Text(r.X+2, y+2, glyph, e.FontSize-2, foldColor)
 				if candidate.Collapsed {
 					count, _ := e.foldDeductions(candidate.Range.CloseLine)
 					before, _ := e.foldDeductions(candidate.Range.OpenLine + 1)

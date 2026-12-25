@@ -232,7 +232,7 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 				observer0()
 			}
 		},
-		Report: a.report,
+		Report:        a.report,
 		OpenReference: func(path string) { a.openReference(t, path) },
 		RecoverDraft: func(title, content string) error {
 			return a.recoverDraft(title, content)
@@ -249,6 +249,8 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 		ShowSource: func(owner editor.View) bool {
 			return t == a.Current() && a.tabIsOpen(t) && t.View == owner && a.setMode(t, "source")
 		},
+		InsertLocalImage: func(owner editor.View) { a.insertLocalMarkdownImage(t, owner) },
+		MonoFont:         a.resolvedMonoFont,
 	}
 	if adapter != nil && adapter.SceneEngine != nil {
 		capability := *adapter.SceneEngine
@@ -276,19 +278,19 @@ func (a *App) editorHost(t *Tab) editor.Host {
 			},
 		}
 	}
-		terminalSeal, sealValid := captureEditorTerminalSeal(t.Editor)
-		host, _ := a.editorHostForMount(t, t.Editor.OnChange, terminalSeal, sealValid)
-		return host
+	terminalSeal, sealValid := captureEditorTerminalSeal(t.Editor)
+	host, _ := a.editorHostForMount(t, t.Editor.OnChange, terminalSeal, sealValid)
+	return host
+}
+func (seal editorTerminalSeal) currentHostAttachment(input *editor.Editor) bool {
+	if input == nil || input != seal.editor {
+		return false
 	}
-	func (seal editorTerminalSeal) currentHostAttachment(input *editor.Editor) bool {
-		if input == nil || input != seal.editor {
-			return false
-		}
-		current, ok := editorTerminalSealFromValue(input, reflect.ValueOf(*input))
-		return ok && seal.buffer.Equal(current.buffer) && seal.readOnly.Equal(current.readOnly) &&
-			seal.observedBuffer.Equal(current.observedBuffer) && seal.observedReadonly.Equal(current.observedReadonly) &&
-			seal.bufferEpoch.Equal(current.bufferEpoch) && seal.readonlyEpoch.Equal(current.readonlyEpoch)
-	}
+	current, ok := editorTerminalSealFromValue(input, reflect.ValueOf(*input))
+	return ok && seal.buffer.Equal(current.buffer) && seal.readOnly.Equal(current.readOnly) &&
+		seal.observedBuffer.Equal(current.observedBuffer) && seal.observedReadonly.Equal(current.observedReadonly) &&
+		seal.bufferEpoch.Equal(current.bufferEpoch) && seal.readonlyEpoch.Equal(current.readonlyEpoch)
+}
 
 func (a *App) tabIsOpen(target *Tab) bool {
 	for _, tab := range a.Tabs {

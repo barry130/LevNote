@@ -24,13 +24,13 @@ type syntaxPalette struct {
 func syntaxColors(dark bool) syntaxPalette {
 	if dark {
 		return syntaxPalette{
-			keyword: ui.Hex("#93c5fd"), stringValue: ui.Hex("#86efac"),
-			number: ui.Hex("#fbbf24"), comment: ui.Hex("#cbd5e1"), tag: ui.Hex("#d8b4fe"),
+			keyword: ui.Hex("#9cb3ff"), stringValue: ui.Hex("#8bd8a8"),
+			number: ui.Hex("#f2c57c"), comment: ui.Hex("#9fa3ae"), tag: ui.Hex("#d8b4fe"),
 		}
 	}
 	return syntaxPalette{
-		keyword: ui.Hex("#1d4ed8"), stringValue: ui.Hex("#166534"),
-		number: ui.Hex("#92400e"), comment: ui.Hex("#475569"), tag: ui.Hex("#6d28d9"),
+		keyword: ui.Hex("#3746b5"), stringValue: ui.Hex("#166534"),
+		number: ui.Hex("#9a4a10"), comment: ui.Hex("#626670"), tag: ui.Hex("#6d28d9"),
 	}
 }
 
@@ -44,44 +44,44 @@ func (a *App) adapterByID(id string) (editor.Adapter, bool) {
 }
 
 type configureControlSnapshot struct {
-	tab                                     *Tab
-	id                                      int
-	doc                                     *document.Document
-	input                                   *editor.Editor
-	docBuffer, inputBuffer                  *text.Buffer
-	view                                    editor.View
-	adapter                                 *editor.Adapter
-	manager                                 *plugins.Manager
-	match                                   plugins.Match
-	activeIndex                             int
-	current                                 *Tab
-	configDir                               string
-	name, originalPath                      string
-	docPath                                 string
-	docEncoding                             document.Encoding
-	docBOM                                  bool
-	docReadOnly, inputReadOnly, inspector   bool
-	docIsNew                                bool
-	inputBinding                            *sourceInputBinding
-	inputEpoch, route                       uint64
-	profile                                 code.StructureProfile
-	outlineFactory                          func(editor.Host) editor.OutlineSource
-	outlineGeneration, hostEpoch            uint64
-	docStamp, inputStamp                    text.ChangeStamp
-	docVersion, inputVersion                uint64
-	docSelectionGen, inputSelectionGen      uint64
-	docSelection, inputSelection            text.Range
-	docHistory, inputHistory                text.HistoryStatus
-	docGrouped, inputGrouped                bool
-	terminalSeal                            editorTerminalSeal
-	sourceSession, sourceActivation         uint64
-	sourceRequest, sourcePresentation       uint64
-	sourceAutoSequence, sourceAutoCancel    uint64
-	sourceOwner                             *sourceLanguageOwner
-	sourcePending                           *sourceLanguagePending
-	sourcePresentationTab                   *Tab
-	sourceAutoDesired                      *sourceAutoDescriptor
-	sourceIntentAutomatic                   *sourceAutoDescriptor
+	tab                                   *Tab
+	id                                    int
+	doc                                   *document.Document
+	input                                 *editor.Editor
+	docBuffer, inputBuffer                *text.Buffer
+	view                                  editor.View
+	adapter                               *editor.Adapter
+	manager                               *plugins.Manager
+	match                                 plugins.Match
+	activeIndex                           int
+	current                               *Tab
+	configDir                             string
+	name, originalPath                    string
+	docPath                               string
+	docEncoding                           document.Encoding
+	docBOM                                bool
+	docReadOnly, inputReadOnly, inspector bool
+	docIsNew                              bool
+	inputBinding                          *sourceInputBinding
+	inputEpoch, route                     uint64
+	profile                               code.StructureProfile
+	outlineFactory                        func(editor.Host) editor.OutlineSource
+	outlineGeneration, hostEpoch          uint64
+	docStamp, inputStamp                  text.ChangeStamp
+	docVersion, inputVersion              uint64
+	docSelectionGen, inputSelectionGen    uint64
+	docSelection, inputSelection          text.Range
+	docHistory, inputHistory              text.HistoryStatus
+	docGrouped, inputGrouped              bool
+	terminalSeal                          editorTerminalSeal
+	sourceSession, sourceActivation       uint64
+	sourceRequest, sourcePresentation     uint64
+	sourceAutoSequence, sourceAutoCancel  uint64
+	sourceOwner                           *sourceLanguageOwner
+	sourcePending                         *sourceLanguagePending
+	sourcePresentationTab                 *Tab
+	sourceAutoDesired                     *sourceAutoDescriptor
+	sourceIntentAutomatic                 *sourceAutoDescriptor
 }
 
 func (a *App) configureControlSnapshot(t *Tab) (configureControlSnapshot, bool) {
@@ -132,7 +132,7 @@ func (a *App) configureControlSnapshot(t *Tab) (configureControlSnapshot, bool) 
 		docSelection: docBuffer.Selection(), inputSelection: inputBuffer.Selection(),
 		docHistory: docBuffer.History(), inputHistory: inputBuffer.History(),
 		docGrouped: docBuffer.InGroup(), inputGrouped: inputBuffer.InGroup(),
-		terminalSeal: terminalSeal,
+		terminalSeal:  terminalSeal,
 		sourceSession: s.session, sourceActivation: s.activation, sourceRequest: s.request,
 		sourcePresentation: s.presentation, sourceAutoSequence: s.auto.sequence, sourceAutoCancel: s.auto.cancel,
 		sourceOwner: s.owner, sourcePending: s.pending, sourcePresentationTab: s.presentationTab,

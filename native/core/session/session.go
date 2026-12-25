@@ -17,17 +17,22 @@ import (
 )
 
 const Version = 1
+const recoveryVersion = 2
 const MaxBytes = 16 << 20
 const MaxDraftBytes = 4 << 20
 const MaxDraftAggregateBytes = MaxBytes
+const MaxStoredDraftBytes = MaxDraftAggregateBytes
 const MaxTabs = 100
+const MaxFontFamilyBytes = 256
 
 type Preferences struct {
-	Theme        string  `json:"theme,omitempty"`
-	FontSize     float32 `json:"fontSize,omitempty"`
-	LineNumbers  *bool   `json:"lineNumbers,omitempty"`
-	WordWrap     bool    `json:"wordWrap"`
-	SidebarWidth float32 `json:"sidebarWidth,omitempty"`
+	Theme          string  `json:"theme,omitempty"`
+	FontSize       float32 `json:"fontSize,omitempty"`
+	FontFamily     string  `json:"fontFamily,omitempty"`
+	MonoFontFamily string  `json:"monoFontFamily,omitempty"`
+	LineNumbers    *bool   `json:"lineNumbers,omitempty"`
+	WordWrap       bool    `json:"wordWrap"`
+	SidebarWidth   float32 `json:"sidebarWidth,omitempty"`
 }
 type Tab struct {
 	Path         string            `json:"path,omitempty"`
@@ -41,6 +46,8 @@ type Tab struct {
 	PluginID     string            `json:"pluginId,omitempty"`
 	View         string            `json:"view,omitempty"`
 	binary       *BinaryTab
+	ref          *draftRef
+	source       *draftSource
 }
 
 type BinaryTab struct {
@@ -108,33 +115,62 @@ func Capture(doc *document.Document, title string, scroll float32) Tab {
 	return tab
 }
 func Save(path string, snapshot Snapshot) error {
-	snapshot.Version = Version
-	expected, err := preflightSnapshot(snapshot)
+	prepared, err := PrepareSave(path, snapshot)
 	if err != nil {
 		return err
 	}
-	return document.WritePrivateStateTo(path, func(w io.Writer) error {
-		return writeSnapshotJSON(w, snapshot, expected)
-	})
+	commitErr := prepared.Commit(nil)
+	cleanupErr := prepared.Abort()
+	if cleanupErr == nil {
+		return commitErr
+	}
+	var publication *document.StatePublicationError
+	committed := commitErr == nil
+	if errors.As(commitErr, &publication) {
+		committed = publication.Committed
+	}
+	return &document.StatePublicationError{
+		Path: path, Committed: committed, Err: commitErr, CleanupErr: cleanupErr,
+	}
 }
 
 func Load(path string) (Snapshot, []Issue) {
 	result := Snapshot{Version: Version}
-	f, err := os.Open(path)
+	data, err := readManifest(path)
 	if errors.Is(err, os.ErrNotExist) {
 		return result, nil
 	}
 	if err != nil {
-		return result, []Issue{{path, "read-failed", err.Error()}}
+		reason := "read-failed"
+		if errors.Is(err, errManifestTooLarge) {
+			reason = "too-large"
+		}
+		return result, []Issue{{path, reason, err.Error()}}
+	}
+	snapshot, issues := decodeManifest(path, data, true)
+	return snapshot, issues
+}
+
+var errManifestTooLarge = errors.New("recovery file exceeds size limit")
+
+func readManifest(path string) ([]byte, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
 	}
 	defer f.Close()
 	data, err := io.ReadAll(io.LimitReader(f, MaxBytes+1))
 	if err != nil {
-		return result, []Issue{{path, "read-failed", err.Error()}}
+		return nil, err
 	}
 	if len(data) > MaxBytes {
-		return result, []Issue{{path, "too-large", "recovery file exceeds size limit"}}
+		return nil, errManifestTooLarge
 	}
+	return data, nil
+}
+
+func decodeManifest(path string, data []byte, hydrate bool) (Snapshot, []Issue) {
+	result := Snapshot{Version: Version}
 	if !utf8.Valid(data) {
 		return result, []Issue{{path, "corrupt", "invalid UTF-8 in recovery file"}}
 	}
@@ -146,24 +182,66 @@ func Load(path string) (Snapshot, []Issue) {
 		Tabs        boundedTabs `json:"tabs"`
 		Preferences Preferences `json:"preferences"`
 	}
-	err = json.Unmarshal(data, &raw)
-	if err != nil {
+	if err := json.Unmarshal(data, &raw); err != nil {
 		return result, []Issue{{path, "corrupt", err.Error()}}
 	}
-	if raw.Version != Version {
+	if raw.Version != Version && raw.Version != recoveryVersion {
 		return result, []Issue{{path, "unsupported-version", fmt.Sprintf("version %d", raw.Version)}}
 	}
+	result.Version = raw.Version
 	result.Root, result.Preferences = raw.Root, raw.Preferences
 	issues := []Issue{}
 	if result.Root != "" && (!filepath.IsAbs(result.Root) || strings.IndexByte(result.Root, 0) >= 0) {
 		issues = append(issues, Issue{path, "invalid-root", result.Root})
 		result.Root = ""
 	}
+	var store *os.Root
+	var storeErr error
+	remaining := MaxDraftAggregateBytes
 	for i, entry := range raw.Tabs.entries {
 		tab := entry.tab
+		if entry.err == nil && raw.Version == Version && tab.Draft != nil &&
+			len(*tab.Draft) > MaxDraftBytes {
+			entry.err = errors.New("legacy draft exceeds 4 MiB")
+		}
+		if entry.err == nil && tab.ref != nil && raw.Version != recoveryVersion {
+			entry.err = errors.New("external draft requires a version 2 manifest")
+		}
 		if entry.err != nil {
 			issues = append(issues, Issue{tab.Path, "invalid-tab", fmt.Sprintf("tab %d: %v", i+1, entry.err)})
 			continue
+		}
+		if tab.Draft != nil {
+			if len(*tab.Draft) > MaxDraftBytes || len(*tab.Draft) > remaining {
+				issues = append(issues, Issue{tab.Path, "draft-unavailable",
+					fmt.Sprintf("tab %d (%q): inline draft exceeds the recovery budget", i+1, tab.Title)})
+				continue
+			}
+			remaining -= len(*tab.Draft)
+		}
+		if hydrate && tab.ref != nil {
+			if store == nil && storeErr == nil {
+				store, storeErr = openDraftStore(path, false)
+				if store != nil {
+					defer store.Close()
+				}
+			}
+			err := storeErr
+			if err == nil && tab.ref.Bytes > remaining {
+				err = errors.New("external drafts exceed recovery total")
+			} else if err == nil {
+				var value string
+				value, err = loadDraftBlob(store, *tab.ref)
+				if err == nil {
+					remaining -= tab.ref.Bytes
+					tab.Draft = &value
+				}
+			}
+			if err != nil {
+				issues = append(issues, Issue{tab.Path, "draft-unavailable",
+					fmt.Sprintf("tab %d (%q), %s: %v", i+1, tab.Title, tab.ref.File, err)})
+				continue
+			}
 		}
 		if i == raw.Active {
 			result.Active = len(result.Tabs)
@@ -182,11 +260,26 @@ func Load(path string) (Snapshot, []Issue) {
 	if result.Preferences.Theme != "dark" && result.Preferences.Theme != "light" && result.Preferences.Theme != "system" {
 		result.Preferences.Theme = "system"
 	}
+	result.Preferences.FontFamily = sanitizeFontFamily(result.Preferences.FontFamily)
+	result.Preferences.MonoFontFamily = sanitizeFontFamily(result.Preferences.MonoFontFamily)
 	return result, issues
 }
 
+func sanitizeFontFamily(value string) string {
+	value = strings.TrimSpace(value)
+	if value == "" || len(value) > MaxFontFamilyBytes || !utf8.ValidString(value) {
+		return ""
+	}
+	for _, r := range value {
+		if r < 0x20 || r == 0x7f {
+			return ""
+		}
+	}
+	return value
+}
+
 func RestoreTab(tab Tab) (Restored, error) {
-	if err := validateTab(tab); err != nil {
+	if err := validateRestoredTab(tab); err != nil {
 		return Restored{}, err
 	}
 	if tab.binary != nil {

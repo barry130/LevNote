@@ -463,7 +463,7 @@ func (a *inputAction) prepareLine(p *sourceRevealLayout, index, column int) (lin
 	if p.softWrap && p.width > p.gutter+16 {
 		width = p.width - p.gutter - 16
 	}
-	out := shapeEditorLine(value, p.fontSize, width, spans, highlight != nil)
+	out := shapeEditorLine(value, p.fontFamily, p.fontSize, width, spans, highlight != nil)
 	out.start, out.windowStart, out.totalUnits = r.Start, r.Start-span.Start(), total
 	if len(p.cache) < lineCacheLimit {
 		p.cache[index] = out

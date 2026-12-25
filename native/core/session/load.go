@@ -63,7 +63,17 @@ func (tabs *boundedTabs) UnmarshalJSON(data []byte) error {
 			var entry decodedTab
 			entry.err = decodeTab(data[start:i], &entry.tab)
 			if entry.err == nil {
-				entry.err = validateTab(entry.tab)
+				entry.err = validateTabMetadata(entry.tab,
+					entry.tab.Draft != nil || entry.tab.ref != nil)
+				if entry.err == nil && entry.tab.Draft != nil &&
+					(len(*entry.tab.Draft) > MaxDraftBytes || !validStoredDraft(*entry.tab.Draft)) {
+					entry.err = errors.New("draft is invalid or exceeds the independent recovery limit")
+				}
+				if entry.err == nil && entry.tab.ref != nil &&
+					(!validDraftName(entry.tab.ref.File) || entry.tab.ref.Bytes < 0 ||
+						entry.tab.ref.Bytes > MaxStoredDraftBytes || len(entry.tab.ref.SHA256) != 64) {
+					entry.err = errors.New("external draft metadata is invalid")
+				}
 			}
 			tabs.entries = append(tabs.entries, entry)
 		} else {
@@ -124,7 +134,20 @@ func decodeTab(data []byte, tab *Tab) error {
 		*tab = binaryTab
 		return nil
 	}
-	return json.Unmarshal(data, tab)
+	if err := json.Unmarshal(data, tab); err != nil {
+		return err
+	}
+	if field, exists := fields["draftRef"]; exists {
+		if _, inline := fields["draft"]; inline || tab.Draft != nil {
+			return errors.New("tab contains both inline and external draft")
+		}
+		ref, err := decodeDraftRef(field.value)
+		if err != nil {
+			return err
+		}
+		tab.ref = &ref
+	}
+	return nil
 }
 
 type wireField struct {

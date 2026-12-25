@@ -3,13 +3,127 @@ package app
 import (
 	"context"
 	"errors"
+	"maps"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
+	"levnote.local/native/core/document"
 	"levnote.local/native/core/text"
 	"levnote.local/native/formats/code"
+	"levnote.local/native/ui/editor"
 )
+
+type sourceAutoTimerTestSnapshot struct {
+	timer   autosaveTimer
+	request uint64
+	due     time.Time
+	armed   bool
+}
+
+type sourceAutoTestSnapshot struct {
+	desired                     *sourceAutoDescriptor
+	sequence, cancel            uint64
+	timer                       sourceAutoTimerTestSnapshot
+	queued, blocked             bool
+	manual, explicit            bool
+	explicitPresentation        uint64
+	cancelBinding, closeBinding *sourceInputBinding
+	cancelFloor, closeFloor     text.ChangeStamp
+}
+
+type sourceLanguageStateTestSnapshot struct {
+	auto                                        sourceAutoTestSnapshot
+	shortcutSequence                            uint64
+	shortcut                                    *sourceLanguageShortcut
+	session, activation, request, routeSequence uint64
+	owner                                       *sourceLanguageOwner
+	pending                                     *sourceLanguagePending
+	task                                        *sourceLanguageTask
+	status, reason                              string
+	message                                     string
+	intent                                      sourceLanguageIntent
+	analysisVersion                             uint64
+	result                                      code.ServiceResult
+	failure                                     error
+	visible                                     bool
+	presentation                                uint64
+	presentationTab                             *Tab
+	presentationDoc                             *document.Document
+	presentationInput                           *editor.Editor
+	presentationBuffer                          *text.Buffer
+	presentationRoute                           uint64
+	presentationMode                            string
+	selected                                    int
+	list                                        ui.ListState
+	listLifetime                                appListLifetime
+	rows                                        []sourceLanguageRow
+	rowsReady                                   bool
+	rowRequest                                  uint64
+	rowPresentation                             uint64
+	action                                      *sourceLanguageAction
+	completionFocus                             bool
+	rename                                      *sourceRenameDialog
+	cachedPositions                             map[string]sourceLanguagePosition
+}
+
+func snapshotSourceAutoState(state *sourceAutoState) sourceAutoTestSnapshot {
+	state.timer.mu.Lock()
+	timer := sourceAutoTimerTestSnapshot{
+		timer: state.timer.timer, request: state.timer.request,
+		due: state.timer.due, armed: state.timer.armed,
+	}
+	state.timer.mu.Unlock()
+
+	return sourceAutoTestSnapshot{
+		desired: state.desired, sequence: state.sequence, cancel: state.cancel,
+		timer: timer, queued: state.queued, blocked: state.blocked,
+		manual: state.manual, explicit: state.explicit,
+		explicitPresentation: state.explicitPresentation,
+		cancelBinding:        state.cancelBinding, closeBinding: state.closeBinding,
+		cancelFloor: state.cancelFloor, closeFloor: state.closeFloor,
+	}
+}
+
+func snapshotSourceLanguageResult(result code.ServiceResult) code.ServiceResult {
+	result.Diagnostics = slices.Clone(result.Diagnostics)
+	result.Symbols = slices.Clone(result.Symbols)
+	result.Completion = slices.Clone(result.Completion)
+	result.References = slices.Clone(result.References)
+	result.Edits = slices.Clone(result.Edits)
+	if result.Definition != nil {
+		definition := *result.Definition
+		result.Definition = &definition
+	}
+	if result.Info != nil {
+		info := *result.Info
+		result.Info = &info
+	}
+	return result
+}
+
+func snapshotSourceLanguageState(state *sourceLanguageState) sourceLanguageStateTestSnapshot {
+	return sourceLanguageStateTestSnapshot{
+		auto:             snapshotSourceAutoState(&state.auto),
+		shortcutSequence: state.shortcutSequence, shortcut: state.shortcut,
+		session: state.session, activation: state.activation, request: state.request,
+		routeSequence: state.routeSequence, owner: state.owner, pending: state.pending,
+		task: state.task, status: state.status, reason: state.reason, message: state.message,
+		intent: state.intent, analysisVersion: state.analysisVersion,
+		result: snapshotSourceLanguageResult(state.result), failure: state.failure,
+		visible: state.visible, presentation: state.presentation,
+		presentationTab: state.presentationTab, presentationDoc: state.presentationDoc,
+		presentationInput: state.presentationInput, presentationBuffer: state.presentationBuffer,
+		presentationRoute: state.presentationRoute, presentationMode: state.presentationMode,
+		selected: state.selected, list: state.list, listLifetime: state.listLifetime,
+		rows: slices.Clone(state.rows), rowsReady: state.rowsReady, rowRequest: state.rowRequest,
+		rowPresentation: state.rowPresentation, action: state.action,
+		completionFocus: state.completionFocus, rename: state.rename,
+		cachedPositions: maps.Clone(state.cachedPositions),
+	}
+}
 
 func TestLanguageCommandPaletteRunsRealAnalyzerAndRendersStatus(t *testing.T) {
 	a, tab, queue, _ := languageFixture(t, ".go", languageGoSource)

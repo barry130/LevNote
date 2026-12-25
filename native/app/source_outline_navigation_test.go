@@ -22,7 +22,7 @@ func newSourceOutlineNavigationTester(t *testing.T) (*Tab, *ui.Tester) {
 	}
 	tab.Doc.Buffer.ResetHistory()
 	tester := ui.NewTester(a.View, 1180, 780)
-	for _, label := range []string{"源码", "切换文件树与文档大纲", "文档编辑区"} {
+	for _, label := range []string{"源码", "文档大纲", "文档编辑区"} {
 		if err := tester.Click(label); err != nil {
 			t.Fatal(err)
 		}

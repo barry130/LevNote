@@ -727,7 +727,7 @@ func TestLanguageShortcutSavedBindingLifecycleWithoutRequestAndBetweenFrames(t *
 func TestLanguageShortcutRoutedF2DoesNotCrossSamePathSaveAs(t *testing.T) {
 	a, tab, q, path := languageFixture(t, ".go", renameLifecycleSource)
 	var tester *ui.Tester
-	var postSave sourceLanguageState
+	var postSave sourceLanguageStateTestSnapshot
 	var postSaveDoc languageDocumentState
 	var postSaveMessage string
 	var postSaveIssues []string
@@ -743,7 +743,7 @@ func TestLanguageShortcutRoutedF2DoesNotCrossSamePathSaveAs(t *testing.T) {
 			if !tester.Focused(tab.Editor.Label) || a.sourceLanguage.shortcut != nil {
 				t.Fatal("Save As must preserve actual source focus and retire the old binding before redraw")
 			}
-			postSave, postSaveDoc = a.sourceLanguage, languageState(tab)
+			postSave, postSaveDoc = snapshotSourceLanguageState(&a.sourceLanguage), languageState(tab)
 			postSaveMessage = a.Message
 			postSaveIssues = append([]string(nil), a.Issues...)
 		}
@@ -763,7 +763,7 @@ func TestLanguageShortcutRoutedF2DoesNotCrossSamePathSaveAs(t *testing.T) {
 
 	armed = true
 	tester.Key(0, ui.KeyF2)
-	after := a.sourceLanguage
+	after := snapshotSourceLanguageState(&a.sourceLanguage)
 	fresh := after.shortcut
 	if armed || saves != 1 || tab.Doc.Path != path || !tester.Focused(tab.Editor.Label) || fresh == nil || fresh == old ||
 		postSave.shortcutSequence != old.generation+1 || fresh.generation != postSave.shortcutSequence+1 ||

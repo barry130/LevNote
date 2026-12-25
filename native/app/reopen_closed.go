@@ -214,6 +214,14 @@ func (a *App) selectOpenDuplicate(path string, request openRequest) bool {
 			continue
 		}
 		var beforeSelect func() error
+		if request.library != nil {
+			beforeSelect = func() error {
+				if index >= len(a.Tabs) || a.Tabs[index] != tab || !sameNativeFilePath(canonical(tab.path()), path) {
+					return errors.New("线索对应的文件已经变化，请重新搜索")
+				}
+				return a.checkLibraryDocument(request, tab.Doc, tab.ByteInspector)
+			}
+		}
 		if request.reopen != nil {
 			check := a.reopenAdoptionCheck(request.reopen)
 			beforeSelect = func() error {
@@ -259,13 +267,58 @@ func boundedClosedLabel(value string, limit int) string {
 	return value[:end] + "…"
 }
 
+func (a *App) welcomeRecentFiles(c *ui.Context, style workbenchStyle) {
+	a.reapReopen()
+	if len(a.closedFiles) == 0 {
+		return
+	}
+	disabled := a.reopening != nil || a.reopenBarrier() != nil
+	var selected uint64
+	ui.Column(c).FillWidth().Gap(4).Children(func() {
+		ui.Text(c, "最近关闭").FontSize(12).TextColor(style.Subtle)
+		for _, entry := range a.closedFiles[:min(4, len(a.closedFiles))] {
+			name := boundedClosedLabel(filepath.Base(entry.path), 128)
+			directory := filepath.Dir(entry.path)
+			location := filepath.Base(directory)
+			if a.Root != "" {
+				if relative, err := filepath.Rel(a.Root, directory); err == nil && filepath.IsLocal(relative) {
+					location = filepath.ToSlash(relative)
+					if relative == "." {
+						location = "根目录"
+					}
+				}
+			}
+			button := workbenchButton(c.Key(fmt.Sprintf("recent-%d", entry.id)), "").Label("重新打开："+name).
+				FillWidth().Height(34).Disabled(disabled).Padding(0, 8)
+			button.Children(func() {
+				ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(10).Children(func() {
+					ui.Icon(c, workbenchFileIcon(name)).Size(15, 15).TextColor(kitFileAccent(name, style))
+					ui.Text(c, name).SingleLine().MaxWidth(210).MinWidth(0).FontSize(13)
+					ui.Text(c, boundedClosedLabel(location, 240)).SingleLine().Grow(1).MinWidth(0).FontSize(12).TextColor(style.Subtle)
+					ui.Icon(c, workbenchChevronIcon).Size(13, 13).TextColor(style.Subtle)
+				})
+			})
+			kitTooltip(c, button, "按当前磁盘内容打开 · "+boundedClosedLabel(entry.path, 240), style)
+			if button.Clicked() {
+				selected = entry.id
+			}
+		}
+	})
+	if selected != 0 {
+		a.reopenClosedFile(selected)
+		c.Invalidate()
+	}
+}
+
 func (a *App) closedFilesMenu(c *ui.Context) {
 	a.reapReopen()
 	blocked := a.reopenBarrier() != nil
-	button := workbenchButton(c.Key("closed-files-menu"), "").Label("最近关闭的文件").Width(28).Height(32).Radius(8).
+	s := workbenchAppearance(a.Dark)
+	button := workbenchButton(c.Key("closed-files-menu"), "").Label("最近关闭的文件").Width(30).Height(30).Padding(0).Radius(7).
+		TextColor(s.Subtle).
 		Tooltip("最近关闭的已保存文件 · Ctrl+Shift+T · 按当前磁盘内容打开，不恢复已放弃的修改").Disabled(blocked)
 	button.Children(func() {
-		ui.Icon(c, workbenchChevronDownIcon).Size(13, 13)
+		ui.Icon(c, workbenchHistoryIcon).Size(15, 15)
 	})
 	if blocked {
 		// Disabled prevents opening, but a pointer press otherwise clears the

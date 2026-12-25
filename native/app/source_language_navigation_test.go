@@ -23,7 +23,7 @@ func TestLanguageDefinitionCommandUsesPhysicalUTF16Navigation(t *testing.T) {
 	tester.Frame()
 	a.runSourceLanguageCommand("definition")
 	if !a.sourceLanguage.visible || a.sourceLanguage.task == nil || a.sourceLanguage.intent.operation != code.ServiceDefinition {
-		t.Fatalf("definition command did not admit the real request: %+v", a.sourceLanguage)
+		t.Fatalf("definition command did not admit the real request: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	task := a.sourceLanguage.task
 	languageWait(t, task.done)
@@ -140,7 +140,7 @@ func TestLanguageCheckedNavigationPreservesReentrantCancellation(t *testing.T) {
 		t.Fatal("navigation did not exercise the real Editor highlight callback")
 	}
 	if a.sourceLanguage.status != string(code.ServiceCanceled) || a.sourceLanguage.reason != "canceled-by-host" || a.sourceLanguage.owner != nil {
-		t.Fatalf("reentrant successor state was overwritten: %+v", a.sourceLanguage)
+		t.Fatalf("reentrant successor state was overwritten: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	if got := tab.Doc.Buffer.SelectionSet(); got.Primary != before.Primary || len(got.Ranges) != len(before.Ranges) || got.Ranges[0] != before.Ranges[0] {
 		t.Fatalf("stale navigation committed a selection after callback cancellation: before=%+v after=%+v", before, got)

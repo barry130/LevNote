@@ -16,6 +16,7 @@ type previewRow struct {
 	span             text.Range
 	tableSpan        text.Range // complete table span, for a physical table row
 	tableOffsetUnits int        // UTF-16 units from the table start to this row
+	tableMetrics     []tableColumnMetric
 	kind             markdown.BlockKind
 }
 
@@ -86,6 +87,7 @@ func (v *View) setPreview(doc markdown.Document) {
 			if block.Kind == markdown.BlockTable {
 				v.hasTables = true
 				if block.Table.Problem == "" && len(block.Table.Rows) > 0 {
+					metrics := tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments))
 					tableStart := unitCursor + text.UTF16Len(doc.Raw()[byteCursor:block.Range.Start])
 					tableSpan := text.Range{
 						Anchor: tableStart,
@@ -93,6 +95,7 @@ func (v *View) setPreview(doc markdown.Document) {
 					}
 					for tableRow, table := range block.Table.Rows {
 						appendRow(index, -1, tableRow, table.Range, tableSpan, 0)
+						rows[len(rows)-1].tableMetrics = metrics
 						rows[len(rows)-1].tableOffsetUnits = rows[len(rows)-1].span.Start() - tableSpan.Start()
 					}
 				} else {
@@ -135,7 +138,12 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 	v.frameRows++
 	entry := preview.rows[index]
 	block := preview.doc.Blocks[entry.block]
-	row := ui.Column(c).Padding(4, 8).Gap(8)
+	paddingY := float32(5)
+	if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" &&
+		tableRowUsableForGrid(v, len(block.Table.Alignments)) {
+		paddingY = 0
+	}
+	row := ui.Column(c).Padding(paddingY, 8).Gap(4)
 	row.ObserveInput(func(event ui.InputEvent) { v.linkModifiers = event.Mods })
 	row.HandleInput(func(event ui.InputEvent) bool {
 		if event.Kind == ui.InputPointerDown && event.Button == 0 && event.Clicks >= 2 && !v.host.ReadOnly {

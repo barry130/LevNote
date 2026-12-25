@@ -2,7 +2,7 @@ param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GoArguments)
 $ErrorActionPreference = 'Stop'
 $nativeRoot = Split-Path $PSScriptRoot -Parent
 $goBinary = Join-Path $nativeRoot 'tools\go\bin\go.exe'
-if (-not (Test-Path -LiteralPath $goBinary)) { throw 'Run node scripts/bootstrap.mjs, then extract the verified archive into tools first.' }
+if (-not (Test-Path -LiteralPath $goBinary)) { throw 'Go toolchain missing. From the repository root, run `pwsh -NoProfile -File .\native\scripts\bootstrap.ps1`, then extract the verified ZIP into native\tools. For offline setup, see DEVELOPMENT.md.' }
 # Ordinary builds use Go's automatic vendor mode. A plain `mod vendor` replaces
 # the local startup-safety and disposal patches, so verify them before commands that can run
 # project code. Refresh is allowed to vendor first and applies the patch before

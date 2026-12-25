@@ -82,7 +82,7 @@ func (f issuesExportFamily) summary(snapshot *strings.Builder, label string, tot
 func (a *App) issuesSnapshot() string {
 	var snapshot strings.Builder
 	snapshot.Grow(issuesExportMaxBytes)
-	snapshot.WriteString("应用：轻笺 · 原生版\n")
+	snapshot.WriteString("应用：LevNote\n")
 	fmt.Fprintf(&snapshot, "导出时刻：%s\n", time.Now().UTC().Format(time.RFC3339))
 	fmt.Fprintf(&snapshot, "复制预算：%d UTF-8 字节；正文每族 %d 字节；单条 %d 字节；搜索字段 %d 字节；标签 %d 字节（含截短标记）。\n",
 		issuesExportMaxBytes, issuesExportFamilyBytes, issuesExportRecordBytes, issuesExportFieldBytes, issuesExportTabBytes)

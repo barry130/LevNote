@@ -260,7 +260,22 @@ func (v *view) runFieldSearchAction(target fieldSearchPress) {
 func (v *view) drawFieldSearchButton(c *ui.Context, action int, face, label string, checked *bool) {
 	handle := &v.search.handles[action]
 	target := v.captureFieldSearchAction(action)
-	button := ui.Button(c.Key(action), face).Label(label).Shrink(0).Height(28).Padding(4, 7).FontSize(11).KeepFocus().Bind(handle)
+	var button ui.Element
+	if action == fieldSearchToggle {
+		theme := c.Theme()
+		button = ui.Button(c.Key(action), "").Label(label).Tooltip(face).Shrink(0).
+			Width(28).Height(28).Padding(0).Radius(6).Border(1, theme.Border).KeepFocus().Bind(handle)
+		if v.search.open {
+			button.Background(theme.Selection).TextColor(theme.Text)
+		} else {
+			button.Background(theme.Surface).TextColor(theme.TextMuted)
+		}
+		button.Children(func() {
+			ui.Icon(c, graphSearchIcon).Size(14, 14)
+		})
+	} else {
+		button = ui.Button(c.Key(action), face).Label(label).Shrink(0).Height(28).Padding(4, 7).FontSize(11).KeepFocus().Bind(handle)
+	}
 	if checked != nil {
 		button.Checked(*checked)
 		if *checked {

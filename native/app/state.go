@@ -67,7 +67,11 @@ func (a *App) Restore() {
 	sessionPath := filepath.Join(a.configDir, "session.json")
 	snapshot, issues := session.Load(sessionPath)
 	for _, issue := range issues {
-		a.report(fmt.Errorf("恢复会话：%s · %s", issue.Reason, issue.Detail))
+		if issue.Path != "" && issue.Path != sessionPath {
+			a.report(fmt.Errorf("恢复会话：%s · %s · %s", issue.Path, issue.Reason, issue.Detail))
+		} else {
+			a.report(fmt.Errorf("恢复会话：%s · %s", issue.Reason, issue.Detail))
+		}
 	}
 	a.Root = snapshot.Root
 	// Load normalizes an omitted theme to system; a missing file leaves it empty.
@@ -76,6 +80,10 @@ func (a *App) Restore() {
 	if snapshot.Preferences.FontSize >= 10 {
 		a.FontSize = snapshot.Preferences.FontSize
 	}
+	a.FontFamily = snapshot.Preferences.FontFamily
+	a.MonoFontFamily = snapshot.Preferences.MonoFontFamily
+	a.customUIFontInput = a.resolvedUIFont()
+	a.customMonoFontInput = a.resolvedMonoFont()
 	a.SoftWrap = snapshot.Preferences.WordWrap
 	if snapshot.Preferences.LineNumbers != nil {
 		a.LineNumbers = *snapshot.Preferences.LineNumbers
@@ -139,6 +147,8 @@ func (a *App) Restore() {
 		warning := ""
 		if restored.OriginalPath != "" {
 			warning = "已恢复未保存草稿；原文件保留在 " + restored.OriginalPath + "。保存时请选择副本位置。"
+		} else if saved.Draft != nil {
+			warning = "已恢复未保存草稿。保存时请选择副本位置。"
 		}
 		t := a.add(restored.Document, restored.Title, warning)
 		if t == nil {
@@ -231,10 +241,12 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		theme = "dark"
 	}
 	lineNumbers := a.LineNumbers
-	builder := session.NewSnapshotBuilder(a.Root)
+	builder := session.NewRecoveryBuilder(a.Root)
 	if err := builder.SetPreferences(session.Preferences{
-		Theme: theme, FontSize: a.FontSize, LineNumbers: &lineNumbers,
-		WordWrap: a.SoftWrap, SidebarWidth: a.SidebarWidth,
+		Theme: theme, FontSize: a.FontSize,
+		FontFamily: a.FontFamily, MonoFontFamily: a.MonoFontFamily,
+		LineNumbers: &lineNumbers,
+		WordWrap:    a.SoftWrap, SidebarWidth: a.SidebarWidth,
 	}); err != nil {
 		return nil, a.reportPersistFailure(fmt.Errorf(
 			"%s：%w；草稿未写入恢复快照，现有恢复快照保持不变", action, err,
@@ -494,12 +506,16 @@ func (a *App) findbar(c *ui.Context) {
 		}
 	}
 	var queryInput, replacementInput ui.Element
-	panel := ui.Column(c.Key("findbar")).Padding(8, 12).Gap(6).Background(c.Theme().Surface).
+	s := workbenchAppearance(a.Dark)
+	panel := ui.Column(c.Key("findbar")).Padding(10, 14).Gap(8).Background(s.Chrome).
+		DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+		}).
 		Bind(&a.findPanel)
 	panel.Children(func() {
-		ui.Row(c).Wrap().Gap(8).Children(func() {
+		ui.Row(c).Wrap().Gap(6).AlignItems(ui.Center).Children(func() {
 			queryInput = ui.TextInput(c.Key("find-query"), &a.Query).
-				Placeholder("查找文本或正则表达式").Label("查找内容").Width(260).
+				Placeholder("查找文本或正则表达式").Label("查找内容").Width(240).Height(30).
 				ObserveInput(func(ev ui.InputEvent) {
 					if !fieldCurrent() {
 						return
@@ -527,16 +543,24 @@ func (a *App) findbar(c *ui.Context) {
 					return false
 				})
 			queryInput.Bind(&a.findQueryHandle)
-			if ui.Button(c, "上一个").KeepFocus().
-				OnShortcut(0, ui.KeyEscape, cancel).
-				Clicked() {
+			prevBtn := workbenchIconButton(c, "find-prev", "上一个", workbenchArrowUpIcon, false, false, "上一个匹配 · Shift+Enter").
+				Border(1, s.Theme.Border).KeepFocus().
+				OnShortcut(0, ui.KeyEscape, cancel)
+			if !prevBtn.Hovered() && !prevBtn.Pressed() {
+				prevBtn.Background(s.Theme.Surface)
+			}
+			if prevBtn.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
 					a.find(false)
 				}
 			}
-			if ui.Button(c, "下一个").KeepFocus().
-				OnShortcut(0, ui.KeyEscape, cancel).
-				Clicked() {
+			nextBtn := workbenchIconButton(c, "find-next", "下一个", workbenchArrowDownIcon, false, false, "下一个匹配 · Enter").
+				Border(1, s.Theme.Border).KeepFocus().
+				OnShortcut(0, ui.KeyEscape, cancel)
+			if !nextBtn.Hovered() && !nextBtn.Pressed() {
+				nextBtn.Background(s.Theme.Surface)
+			}
+			if nextBtn.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
 					a.find(true)
 				}
@@ -548,15 +572,16 @@ func (a *App) findbar(c *ui.Context) {
 			ui.Checkbox(c, &a.WholeWord, "全词").KeepFocus().
 				OnShortcut(0, ui.KeyEscape, cancel)
 			ui.Spacer(c)
-			if ui.Button(c, "×").Label("关闭查找").KeepFocus().
+			if workbenchIconButton(c, "find-close", "关闭查找", workbenchCloseIcon, false, false, "关闭查找 · Esc").
+				Width(28).Height(28).KeepFocus().
 				OnShortcut(0, ui.KeyEscape, cancel).
 				Clicked() {
 				cancel()
 			}
 		})
-		ui.Row(c).Wrap().Gap(8).Children(func() {
+		ui.Row(c).Wrap().Gap(6).AlignItems(ui.Center).Children(func() {
 			replacementInput = ui.TextInput(c.Key("find-replacement"), &a.Replacement).
-				Placeholder("替换为").Label("替换内容").Width(260).
+				Placeholder("替换为").Label("替换内容").Width(240).Height(30).
 				ObserveInput(func(ev ui.InputEvent) {
 					if !fieldCurrent() {
 						return
@@ -589,24 +614,36 @@ func (a *App) findbar(c *ui.Context) {
 					return false
 				})
 			replacementInput.Bind(&a.findReplacementHandle)
-			if ui.Button(c, "替换当前").KeepFocus().
-				OnShortcut(0, ui.KeyEscape, cancel).
-				Clicked() {
+			repOne := workbenchIconButton(c, "find-replace-one", "替换当前", workbenchReplaceIcon, false, false, "替换当前匹配 · Enter").
+				Border(1, s.Theme.Border).KeepFocus().
+				OnShortcut(0, ui.KeyEscape, cancel)
+			if !repOne.Hovered() && !repOne.Pressed() {
+				repOne.Background(s.Theme.Surface)
+			}
+			if repOne.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
 					a.replace(false)
 				}
 			}
-			if ui.Button(c, "全部替换").KeepFocus().
-				OnShortcut(0, ui.KeyEscape, cancel).
-				Clicked() {
+			repAll := workbenchIconButton(c, "find-replace-all", "全部替换", workbenchReplaceAllIcon, false, false, "替换全部匹配").
+				Border(1, s.Theme.Border).KeepFocus().
+				OnShortcut(0, ui.KeyEscape, cancel)
+			if !repAll.Hovered() && !repAll.Pressed() {
+				repAll.Background(s.Theme.Surface)
+			}
+			if repAll.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
 					a.replace(true)
 				}
 			}
 			ui.Spacer(c)
-			if ui.Button(c, "搜索工作区").KeepFocus().
-				OnShortcut(0, ui.KeyEscape, cancel).
-				Clicked() {
+			wsBtn := workbenchIconButton(c, "find-workspace", "搜索工作区", workbenchFolderFindIcon, false, false, "在整个工作区搜索").
+				Border(1, s.Theme.Border).KeepFocus().
+				OnShortcut(0, ui.KeyEscape, cancel)
+			if !wsBtn.Hovered() && !wsBtn.Pressed() {
+				wsBtn.Background(s.Theme.Surface)
+			}
+			if wsBtn.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
 					a.searchWorkspace()
 				}

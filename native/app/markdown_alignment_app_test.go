@@ -161,12 +161,12 @@ func TestMarkdownAlignmentRealAdapterExactNoopSaveReopenModesAndHTML(t *testing.
 	// Registered reference View.Export, not the asynchronous worker route.
 	html, err := rtab.View.Export("html")
 	wantFirst := "<table>\n<thead>\n<tr><th style=\"text-align:center\">名称</th><th>说明</th></tr>\n</thead>\n<tbody>\n" +
-		"<tr><td style=\"text-align:center\">甲</td><td>**字面**&lt;&amp;🙂</td></tr>\n" +
-		"<tr><td style=\"text-align:center\">乙\\|丙</td><td>[本地](a.md)</td></tr>\n</tbody>\n</table>\n"
+		"<tr><td style=\"text-align:center\">甲</td><td><strong>字面</strong>&lt;&amp;🙂</td></tr>\n" +
+		"<tr><td style=\"text-align:center\">乙|丙</td><td>[本地](a.md)</td></tr>\n</tbody>\n</table>\n"
 	wantSecond := "<tr><th>另一</th><th style=\"text-align:center\">表</th></tr>"
 	if err != nil || !bytes.Contains(html, []byte(wantFirst)) || !bytes.Contains(html, []byte(wantSecond)) ||
 		bytes.Count(html, []byte("<table>")) != 2 || bytes.Contains(html, []byte("text-align:right")) ||
-		bytes.Contains(html, []byte("href=\"a.md\"")) || bytes.Contains(html, []byte("<strong>字面")) {
+		bytes.Contains(html, []byte("href=\"a.md\"")) || bytes.Contains(html, []byte("**字面**")) {
 		t.Fatalf("independent column/literal HTML oracle failed: %v\n%s", err, html)
 	}
 	if rtab.Doc.Buffer.Version() != version || rtab.Doc.Buffer.Selection() != selection || rtab.Doc.Buffer.History() != history ||

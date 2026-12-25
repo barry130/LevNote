@@ -191,7 +191,7 @@ func TestMissingCorruptAndFutureVersionsHaveDistinctOutcomes(t *testing.T) {
 	if _, issues := Load(path); len(issues) != 0 {
 		t.Fatal(issues)
 	}
-	for _, test := range []struct{ data, reason string }{{"{", "corrupt"}, {`{"version":1} null`, "corrupt"}, {`{"version":2}`, "unsupported-version"}} {
+	for _, test := range []struct{ data, reason string }{{"{", "corrupt"}, {`{"version":1} null`, "corrupt"}, {`{"version":3}`, "unsupported-version"}} {
 		_ = os.WriteFile(path, []byte(test.data), 0600)
 		_, issues := Load(path)
 		if len(issues) != 1 || issues[0].Reason != test.reason {

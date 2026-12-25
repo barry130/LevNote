@@ -65,6 +65,10 @@ func TestWorkbenchActivityNavigationRetainsOperations(t *testing.T) {
 	if _, ok := tester.Find("切换明暗"); !ok {
 		t.Fatal("theme preference is missing")
 	}
+	click("关闭设置")
+	if a.ShowSettings {
+		t.Fatal("close button did not dismiss settings modal")
+	}
 	click("插件")
 	click("设置")
 	if !a.ShowSettings || a.ShowPlugins {
@@ -102,8 +106,8 @@ func TestWorkbenchMinimumWindowKeepsEditorAndStatusMetadata(t *testing.T) {
 			}
 			for _, label := range []string{"文件树", "查找", "文档大纲", "插件", "设置"} {
 				r, ok := tester.Find(label)
-				if !ok || r.X != 8 || r.W != 40 || r.Y < 56 || r.Y+r.H > 451 {
-					t.Fatalf("activity %q is outside the activity rail: %+v", label, r)
+				if !ok || r.W <= 0 || r.H <= 0 || r.X < 0 || r.X+r.W > 240 || r.Y < workbenchTabsHeight || r.Y+r.H > 451 {
+					t.Fatalf("sidebar navigation %q is outside the unified sidebar: %+v", label, r)
 				}
 			}
 		})
@@ -160,7 +164,7 @@ func TestWorkbenchWelcomeNewDocumentIsUsableAtMinimumSize(t *testing.T) {
 	if a.Current() == nil || len(a.Tabs) != 1 {
 		t.Fatal("welcome new action did not create a document")
 	}
-	for _, label := range []string{"阅读 / 编辑", "源码", "分屏", "已打开文档"} {
+	for _, label := range []string{"阅读 / 编辑", "源码", "分屏", "搜索已打开的文档"} {
 		if _, ok := tester.Find(label); !ok {
 			t.Fatalf("document operation %q is missing", label)
 		}
@@ -173,15 +177,24 @@ func TestWorkbenchCompactToolbarAndCreationList(t *testing.T) {
 			a := newTestApp(t, t.TempDir())
 			tester := ui.NewTester(a.View, width, 780)
 			tester.Frame()
-			for _, label := range []string{"轻笺", "新建", "打开", "最近关闭的文件", "文件夹", "保存", "搜索已打开的文档", "打开命令面板"} {
+			for _, label := range []string{"LevNote", "新建", "保存", "搜索已打开的文档", "打开命令面板"} {
 				r, found := tester.Find(label)
-				if !found || r.W <= 0 || r.H <= 0 || r.X < 0 || r.X+r.W > float32(width) || r.Y < 0 || r.Y+r.H > workbenchToolbarHeight {
-					t.Fatalf("toolbar action %q is clipped: %+v", label, r)
+				if !found || r.W <= 0 || r.H <= 0 || r.X < 0 || r.X+r.W > float32(width) || r.Y < 0 || r.Y+r.H > workbenchTabsHeight {
+					t.Fatalf("header action %q is clipped: %+v", label, r)
 				}
 			}
-			for _, item := range []struct{ label, suffix string }{{"Markdown", ".md"}, {"纯文本", ".txt"}, {"思维导图", ".mindmap"}, {"图纸", ".drawio"}} {
+			for _, label := range []string{"打开", "最近关闭的文件", "文件夹", "查找", "插件", "设置"} {
+				r, found := tester.Find(label)
+				if !found || r.W <= 0 || r.H <= 0 || r.X < 0 || r.X+r.W > 270 || r.Y < 0 || r.Y+r.H > 780-workbenchStatusHeight {
+					t.Fatalf("sidebar action %q is clipped: %+v", label, r)
+				}
+			}
+			for _, item := range []struct{ label, suffix string }{{"新建 Markdown", ".md"}, {"新建 纯文本", ".txt"}, {"新建 思维导图", ".mindmap"}, {"新建 图纸", ".drawio"}} {
+				a := newTestApp(t, t.TempDir())
+				tester := ui.NewTester(a.View, width, 780)
+				tester.Frame()
 				r, found := tester.Find(item.label)
-				if !found || r.W <= 0 || r.H != 30 || r.Y+r.H > 780-workbenchStatusHeight {
+				if !found || r.W <= 0 || r.H <= 0 || r.Y+r.H > 780-workbenchStatusHeight {
 					t.Fatalf("creation entry %q is clipped: %+v", item.label, r)
 				}
 				if err := tester.Click(item.label); err != nil {

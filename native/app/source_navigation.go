@@ -226,8 +226,11 @@ func (a *App) goToLineBar(c *ui.Context) {
 	}
 	generation := a.goToLineGeneration
 	var input ui.Element
-	ui.Column(c.Key("gotolinebar")).Shrink(0).Padding(7, 16).Gap(5).
-		Background(c.Theme().Surface).Border(1, c.Theme().Border).
+	s := workbenchAppearance(a.Dark)
+	ui.Column(c.Key("gotolinebar")).Shrink(0).Padding(10, 16).Gap(6).
+		Background(s.Chrome).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+	}).
 		ObserveInput(func(ev ui.InputEvent) {
 			if !a.ShowGoToLine || a.goToLineGeneration != generation {
 				return
@@ -239,9 +242,9 @@ func (a *App) goToLineBar(c *ui.Context) {
 				a.GoToLineComposing = false
 			}
 		}).Children(func() {
-		ui.Row(c).Gap(8).Children(func() {
+		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
 			input = ui.TextInput(c.Key(fmt.Sprintf("gotoline-input-%d", generation)), &a.GoToLineQuery).
-				Width(180).
+				Width(180).Height(30).
 				MaxLength(maxGoToLineQuery).
 				AutoFocus().
 				Label("转到行号").
@@ -267,25 +270,23 @@ func (a *App) goToLineBar(c *ui.Context) {
 				})
 			if ui.PrimaryButton(c, "转到").
 				Label("转到源码行").
-				Height(30).
+				Height(30).Padding(0, 14).Radius(6).FontSize(12.5).
 				KeepFocus().
 				OnShortcut(0, ui.KeyEscape, func() { a.cancelGoToLineAt(generation) }).
 				Clicked() {
 				a.submitGoToLineAt(generation, a.GoToLineQuery)
 			}
-			if ui.Button(c, "取消").
-				Label("取消转到行号").
-				Height(30).
+			if workbenchIconButton(c, "gotoline-cancel", "取消转到行号", workbenchCloseIcon, false, false, "取消 · Esc").
 				KeepFocus().
 				OnShortcut(0, ui.KeyEscape, func() { a.cancelGoToLineAt(generation) }).
 				Clicked() {
 				a.cancelGoToLineAt(generation)
 			}
 		})
-		ui.Text(c, help).FontSize(11).MaxLines(2).TextColor(c.Theme().TextMuted)
+		ui.Text(c, help).FontSize(11.5).MaxLines(2).TextColor(s.Subtle)
 		if a.GoToLineError != "" {
 			ui.Text(c, a.GoToLineError).Label("转到行号错误").
-				FontSize(11).MaxLines(2).TextColor(c.Theme().Warning)
+				FontSize(11.5).MaxLines(2).TextColor(s.Theme.Warning)
 		}
 	})
 	// Pointer focus leave commits preedit without an InputText event. Read

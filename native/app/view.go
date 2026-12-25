@@ -8,6 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
+	"levnote.local/native/core/search"
 	"levnote.local/native/core/text"
 )
 
@@ -24,13 +25,14 @@ func (a *App) View(c *ui.Context) {
 		a.deliverEngineExport(a.exportJob)
 	}
 	a.deliverScene()
-	style := workbenchAppearance(a.Dark)
+	style := a.appearance()
 	theme := style.Theme
 	c.SetTheme(theme)
 	a.expireGoToLine()
 	a.expireFindFocus()
 	a.processOpenDocuments()
 	a.processCommandPalette()
+	a.processLibrary()
 	a.processSourceLanguageActions()
 	if a.ShowPlugins && a.ShowFind {
 		a.clearFindTransient()
@@ -42,122 +44,178 @@ func (a *App) View(c *ui.Context) {
 	a.cancelHiddenListFocus()
 	a.cancelHiddenSourceLanguageListFocus()
 	a.consumeHistoryNotices()
-	ui.Column(c).Fill().Background(theme.Background).Children(func() {
-		a.workbenchToolbar(c)
+	width, _ := c.Size()
+	sheetRadius := float32(14)
+	sheetMarginRight, sheetMarginBottom := float32(10), float32(4)
+	if width < 840 {
+		sheetRadius = 10
+		sheetMarginRight, sheetMarginBottom = 4, 3
+	}
+	sheetMarginLeft := float32(0)
+	if a.SidebarCollapsed {
+		sheetMarginLeft = sheetMarginRight
+	}
+	ui.Column(c).Fill().Background(style.Shell).Children(func() {
 		ui.Row(c).Grow(1).MinHeight(0).AlignItems(ui.Stretch).Children(func() {
-			a.workbenchActivityBar(c)
 			a.sidebar(c)
 			// The fixed status row remains visually authoritative when a rich
 			// editor is squeezed below its preferred content height.
 			ui.Column(c.Key("main")).Grow(1).MinWidth(0).MinHeight(0).ClipY().Children(func() {
-				if len(a.Tabs) > 0 {
-					ui.Row(c.Key("tab-navigation")).Height(workbenchTabsHeight).Shrink(0).AlignItems(ui.Center).Background(style.TabBar).Children(func() {
-						ui.Column(c).Grow(1).MinWidth(0).Children(func() { a.tabs(c) })
-						if workbenchButton(c, "已打开文档").Height(32).Shrink(0).Margin(6, 8).
-							Tooltip("搜索已打开的文档 · Ctrl+P").KeepFocus().Clicked() {
-							a.openDocumentPicker()
-						}
-					})
-				} else {
-					a.revealedTabID = 0
-				}
-				if a.exportJob != nil {
-					ui.Row(c.Key("export-progress")).Height(36).Shrink(0).Padding(4, 12).Gap(8).Children(func() {
-						ui.Text(c, "正在导出…").FontSize(12).Grow(1)
-						if ui.Button(c, "取消导出").Height(28).Clicked() {
-							a.cancelEngineExport("已取消导出")
-						}
-					})
-				}
-				a.packageProgress(c)
-				if a.ShowPlugins {
-					// The palette or activity bar may have opened this panel in this frame.
-					a.revokeSourceLanguageShortcut(nil)
-					a.clearFindTransient()
-					a.pluginPanel(c)
-					return
-				}
-				a.sourceLanguagePanel(c)
-				if a.ShowFind {
-					a.findbar(c)
-				}
-				if a.ShowSettings {
-					a.settings(c)
-				}
-				if a.ShowGoToLine {
-					a.goToLineBar(c)
-				}
-				if a.ShowIssues {
-					a.issues(c)
-				}
-				if a.ShowWorkspaceSearch {
-					a.workspaceResults(c)
-				}
-				if t := a.Current(); t != nil {
-					if t.textCapable() && t.Doc.Buffer != nil && t.Doc.Buffer.History().Truncated {
-						ui.Row(c.Key("history-budget-notice")).Height(30).Shrink(0).Padding(7, 18).Children(func() {
-							ui.Text(c, historyBudgetNotice).FontSize(11).TextColor(theme.Warning).
-								SingleLine().Tooltip(historyBudgetNotice).Grow(1)
+				a.workbenchHeader(c)
+				// Floating rounded workspace sheet: separates calm matte chrome
+				// from the crisp porcelain/graphite reading & editing canvas.
+				ui.Column(c.Key("workspace-sheet")).Grow(1).MinWidth(0).MinHeight(0).
+					Margin(0, sheetMarginRight, sheetMarginBottom, sheetMarginLeft).
+					Radius(sheetRadius).Background(style.Canvas).
+					Border(1, style.SheetBorder).
+					InsetShadow(0, 1, 0, 0, style.Specular).
+					Shadow(0, 4, 24, -6, style.SheetShadow).
+					Clip().Children(func() {
+					if a.exportJob != nil {
+						ui.Row(c.Key("export-progress")).Height(36).Shrink(0).Padding(4, 16).Gap(8).AlignItems(ui.Center).
+							Background(style.Card).DrawOver(func(p *ui.Painter, r ui.Rect) {
+							p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, style.SoftBorder, 0)
+						}).Children(func() {
+							ui.Text(c, "正在导出…").FontSize(12).TextColor(style.Subtle).Grow(1)
+							if workbenchButton(c, "取消导出").Height(26).Padding(0, 10).FontSize(12).Border(1, style.SheetBorder).Clicked() {
+								a.cancelEngineExport("已取消导出")
+							}
 						})
 					}
-					if t.Conflict {
-						a.conflictBar(c, t)
+					a.packageProgress(c)
+					if a.ShowPlugins {
+						// The palette or activity bar may have opened this panel in this frame.
+						a.revokeSourceLanguageShortcut(nil)
+						a.clearFindTransient()
+						a.pluginPanel(c)
+						return
 					}
-					if t.Warning != "" {
-						ui.Text(c, t.Warning).FontSize(12).TextColor(theme.Warning).Padding(10, 18)
+					a.sourceLanguagePanel(c)
+					if a.ShowFind {
+						a.findbar(c)
 					}
-					if t.FormatWarning != "" {
-						ui.Text(c, t.FormatWarning).FontSize(12).TextColor(theme.Warning).Padding(10, 18)
+					if a.ShowGoToLine {
+						a.goToLineBar(c)
 					}
-					if t.SyntaxNotice != "" {
-						ui.Text(c, t.SyntaxNotice).FontSize(11).TextColor(theme.TextMuted).Padding(7, 18)
+					if a.ShowIssues {
+						a.issues(c)
 					}
-					if t.ByteInspector && t.CanReinterpret {
-						a.encodingChoices(c, t)
+					if a.ShowWorkspaceSearch {
+						a.workspaceResults(c)
 					}
-					a.documentView(c, t)
-				} else {
-					a.welcome(c)
-				}
+					if t := a.Current(); t != nil {
+						if t.textCapable() && t.Doc.Buffer != nil && t.Doc.Buffer.History().Truncated {
+							ui.Row(c.Key("history-budget-notice")).Height(30).Shrink(0).Padding(7, 18).Children(func() {
+								ui.Text(c, historyBudgetNotice).FontSize(11).TextColor(theme.Warning).
+									SingleLine().Tooltip(historyBudgetNotice).Grow(1)
+							})
+						}
+						if t.Conflict {
+							a.conflictBar(c, t)
+						}
+						if t.Warning != "" {
+							ui.Text(c, t.Warning).FontSize(12).TextColor(theme.Warning).Padding(10, 18)
+						}
+						if t.FormatWarning != "" {
+							ui.Text(c, t.FormatWarning).FontSize(12).TextColor(theme.Warning).Padding(10, 18)
+						}
+						if t.SyntaxNotice != "" {
+							ui.Text(c, t.SyntaxNotice).FontSize(11).TextColor(theme.TextMuted).Padding(7, 18)
+						}
+						if t.ByteInspector && t.CanReinterpret {
+							a.encodingChoices(c, t)
+						}
+						a.documentView(c, t)
+					} else {
+						a.welcome(c)
+					}
+				})
 			})
 		})
 		a.workbenchStatus(c)
 	})
+	if a.ShowSettings {
+		a.settingsDialog(c)
+	}
 	a.openDocumentsDialog(c)
 	a.commandPaletteDialog(c)
+	a.libraryDialog(c)
 }
 func (a *App) sidebar(c *ui.Context) {
-	s := workbenchAppearance(a.Dark)
+	if a.SidebarCollapsed {
+		return
+	}
+	s := a.appearance()
 	t := c.Theme()
 	ui.Column(c.Key("sidebar")).Width(a.workbenchSidebarWidth(c)).Shrink(0).FillHeight().MinHeight(0).
-		Background(s.Sidebar).BorderWidth(0, 1, 0, 0).BorderColor(t.Border).Children(func() {
-		ui.Row(c).Height(workbenchTabsHeight).Shrink(0).Padding(6, 12).Gap(4).AlignItems(ui.Center).Children(func() {
-			label := "工作区"
-			if a.ShowOutline {
-				label = "文档大纲"
-			} else if a.Root != "" {
-				label = filepath.Base(a.Root)
-			}
-			ui.Text(c, label).FontSize(14).TextColor(t.Text).Grow(1).MinWidth(0).SingleLine().Tooltip(label)
-			outlineLabel := "大纲"
-			if a.ShowOutline {
-				outlineLabel = "文件"
-			}
-			if workbenchButton(c, outlineLabel).Label("切换文件树与文档大纲").Disabled(a.Current().isBinary() && !a.ShowOutline).Height(32).Shrink(0).Clicked() {
-				a.setOutlineVisible(!a.ShowOutline)
-			}
-			if !a.ShowOutline && workbenchButton(c, "↻").Label("刷新文件树").Height(32).Width(28).Shrink(0).Clicked() {
-				a.refreshTree()
+		Background(s.Shell).Children(func() {
+		// Borderless 44px brand header aligned cleanly with the right header.
+		ui.Row(c.Key("sidebar-header")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 10, 0, 14).Gap(8).AlignItems(ui.Center).Children(func() {
+			kitBrandMark(c, 22, s)
+			ui.Text(c, "LevNote").FontSize(13.5).FontWeight(600).TextColor(t.Text).Grow(1).MinWidth(0).SingleLine()
+			newMenu := workbenchIconButton(c, "sidebar-new-menu", "新建文档菜单", workbenchPlusIcon, false, false, "新建文档")
+			newMenu.PopoverMenuButton(func(m *ui.Menu) {
+				if m.Item("Markdown").Shortcut(ui.Cmd, ui.KeyN).Chosen() {
+					a.NewDocument("markdown")
+				}
+				if m.Item("纯文本").Chosen() {
+					a.NewDocument("text")
+				}
+				if m.Item("思维导图").Chosen() {
+					a.NewDocument("mindmap")
+				}
+				if m.Item("图纸").Chosen() {
+					a.NewDocument("drawio")
+				}
+			})
+			if workbenchIconButton(c, "sidebar-collapse", "收起侧栏", workbenchSidebarIcon, false, false, "收起侧栏 · Ctrl+B").Clicked() {
+				a.SidebarCollapsed = true
 			}
 		})
+		// Recessed capsule switcher between Files and Outline.
+		ui.Row(c.Key("sidebar-mode-wrap")).Shrink(0).Padding(2, 12, 8, 12).Children(func() {
+			kitSegmentTrack(c, "sidebar-mode-track", 32, s).FillWidth().Children(func() {
+				filesActive := !a.ShowOutline && !a.ShowPlugins
+				if workbenchSegmentIconButton(c, "activity-files", "文件树", workbenchFilesIcon, filesActive, false, "文件树", s).Height(26).Grow(1).Clicked() {
+					a.setOutlineVisible(false)
+					a.ShowPlugins = false
+				}
+				outlineActive := a.ShowOutline && !a.ShowPlugins
+				if workbenchSegmentIconButton(c, "activity-outline", "文档大纲", workbenchOutlineIcon, outlineActive, a.Current().isBinary() && !a.ShowOutline, "文档大纲", s).Height(26).Grow(1).Clicked() {
+					a.setOutlineVisible(true)
+					a.ShowPlugins = false
+				}
+				if workbenchSegmentIconButton(c, "activity-library", "工作区线索", workbenchFolderFindIcon, a.library.open, false, "搜索工作区 · Ctrl+Shift+F", s).Height(26).Grow(1).KeepFocus().Clicked() {
+					a.openLibrary("")
+				}
+			})
+		})
+		if !a.ShowOutline {
+			workspaceLabel := "工作区"
+			if a.Root != "" {
+				workspaceLabel = filepath.Base(a.Root)
+			}
+			ui.Row(c.Key("sidebar-workspace-bar")).Height(28).Shrink(0).Padding(0, 10, 0, 14).Gap(2).AlignItems(ui.Center).Children(func() {
+				ui.Text(c, workspaceLabel).FontSize(11).FontWeight(600).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Tooltip(a.Root)
+				if workbenchIconButton(c, "toolbar-folder", "文件夹", workbenchFolderIcon, false, false, "打开工作区文件夹").Width(24).Height(24).Clicked() {
+					a.ChooseFolder()
+				}
+				if a.Root != "" && workbenchIconButton(c, "sidebar-refresh", "刷新文件树", workbenchRefreshIcon, false, false, "刷新文件树").Width(24).Height(24).Clicked() {
+					a.refreshTree()
+				}
+			})
+		}
 		if a.ShowOutline {
 			a.outlineSidebar(c)
 		} else if a.Root == "" {
-			ui.Column(c).Padding(16, 12).Gap(14).Children(func() {
-				ui.Text(c, "打开一个文件夹，\n把资料放在一起。").FontSize(13).TextColor(t.TextMuted)
-				if ui.PrimaryButton(c, "打开文件夹").Height(32).Radius(6).FontSize(13).FillWidth().Clicked() {
-					a.ChooseFolder()
-				}
+			ui.Column(c).Padding(10, 12).Gap(10).Children(func() {
+				kitSectionCard(c, s).Shadow(0, 2, 10, -4, s.CardShadow).Children(func() {
+					ui.Text(c, "本地工作区").FontSize(12.5).FontWeight(600).TextColor(t.Text)
+					ui.Text(c, "打开一个本地文件夹，在侧栏里浏览文档与结构。").FontSize(11.5).LineHeight(1.55).TextColor(t.TextMuted)
+					if kitPrimaryButton(c, "打开文件夹", s).Height(32).Radius(8).FontSize(12.5).FillWidth().Clicked() {
+						a.ChooseFolder()
+					}
+				})
 			})
 		} else {
 			if a.TreeTruncated {
@@ -192,38 +250,48 @@ func (a *App) sidebar(c *ui.Context) {
 					return entries[i].Name
 				}
 				a.treeListLifetime.built = true
-				list := ui.List(c, &a.TreeList, len(entries), func(i int) {
-					if !current() || i < 0 || i >= len(entries) {
-						return
-					}
-					if a.treeRowBuilt != nil {
-						a.treeRowBuilt(i)
-					}
-					if !current() {
-						return
-					}
-					entry := entries[i]
-					ui.Row(c).FillWidth().Height(32).Padding(6, 12, 6, 12+float32(entry.Depth)*14).Gap(6).AlignItems(ui.Center).Children(func() {
-						if entry.Directory {
-							chevron := ui.Icon(c, workbenchChevronIcon).Size(10, 10).TextColor(s.Subtle)
-							if a.Expanded[entry.Path] {
-								chevron.Rotate(90)
-							}
-							ui.Icon(c, workbenchFolderIcon).Size(16, 16).TextColor(s.Subtle)
-						} else {
-							ui.Box(c).Width(10).Shrink(0)
-							ui.Icon(c, workbenchFileIcon(entry.Name)).Size(16, 16).TextColor(t.Accent)
+				var list ui.Element
+				ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Padding(4, 6).Children(func() {
+					list = ui.List(c, &a.TreeList, len(entries), func(i int) {
+						if !current() || i < 0 || i >= len(entries) {
+							return
 						}
-						name := ui.Text(c, entry.Name).FontSize(13).SingleLine().Grow(1).MinWidth(0).Tooltip(entry.Path)
-						if entry.Directory {
-							prefix := "› "
-							if a.Expanded[entry.Path] {
-								prefix = "⌄ "
-							}
-							name.Label(prefix + entry.Name)
+						if a.treeRowBuilt != nil {
+							a.treeRowBuilt(i)
 						}
-					})
-				}).Grow(1)
+						if !current() {
+							return
+						}
+						entry := entries[i]
+						iconColor := kitFileAccent(entry.Name, s)
+						if entry.Directory {
+							iconColor = s.Subtle
+							if i == selected {
+								iconColor = t.Text
+							}
+						}
+						ui.Row(c).FillWidth().Height(30).Padding(4, 8, 4, 8+float32(entry.Depth)*14).Gap(7).AlignItems(ui.Center).Children(func() {
+							if entry.Directory {
+								chevron := ui.Icon(c, workbenchChevronIcon).Size(10, 10).TextColor(s.Subtle)
+								if a.Expanded[entry.Path] {
+									chevron.Rotate(90)
+								}
+								ui.Icon(c, workbenchFolderIcon).Size(14, 14).TextColor(iconColor)
+							} else {
+								ui.Box(c).Width(10).Shrink(0)
+								ui.Icon(c, workbenchFileIcon(entry.Name)).Size(14, 14).TextColor(iconColor)
+							}
+							name := ui.Text(c, entry.Name).FontSize(12.5).SingleLine().Grow(1).MinWidth(0).Tooltip(entry.Path)
+							if entry.Directory {
+								prefix := "› "
+								if a.Expanded[entry.Path] {
+									prefix = "⌄ "
+								}
+								name.Label(prefix + entry.Name)
+							}
+						})
+					}).Grow(1)
+				})
 				if current() {
 					a.TreeSelected = selected
 					if list.Submitted() && selected >= 0 && selected < len(entries) &&
@@ -236,29 +304,42 @@ func (a *App) sidebar(c *ui.Context) {
 		if !a.ShowOutline && (a.Root == "" || len(a.Entries) == 0) {
 			ui.Spacer(c)
 		}
-		ui.Column(c).Padding(0, 12, 12, 12).Gap(2).Shrink(0).Children(func() {
-			ui.Row(c).Height(1).FillWidth().Margin(0, 0, 8, 0).Background(s.Theme.Border)
-			ui.Text(c, "新建文档").FontSize(11).TextColor(s.Subtle).Padding(2, 8, 4, 8).FillWidth()
-			items := []struct {
-				label, kind string
-				icon        *ui.SVG
-			}{
-				{"Markdown", "markdown", workbenchMarkdownIcon},
-				{"纯文本", "text", workbenchDocumentIcon},
-				{"思维导图", "mindmap", workbenchDiagramIcon},
-				{"图纸", "drawio", workbenchShapesIcon},
+		// Subtle inset hairline + compact Codex utility dock at sidebar bottom.
+		ui.Row(c).Height(1).Shrink(0).Margin(0, 14).Background(s.SoftBorder)
+		ui.Row(c.Key("sidebar-dock")).Height(44).Shrink(0).Padding(0, 10).Gap(2).AlignItems(ui.Center).Children(func() {
+			if workbenchIconButton(c, "toolbar-open", "打开", workbenchOpenFileIcon, false, false, "打开文件 · Ctrl+O").Clicked() {
+				a.ChooseOpen()
 			}
-			for _, item := range items {
-				b := workbenchButton(c.Key("sidebar-new-"+item.kind), "").Label(item.label).
-					Tooltip("新建 "+item.label).Height(30).Padding(0, 8).Gap(8).Radius(6).FillWidth().
-					Justify(ui.Start).AlignItems(ui.Center)
-				b.Children(func() {
-					ui.Icon(c, item.icon).Size(14, 14).Shrink(0).TextColor(s.Subtle)
-					ui.Text(c, item.label).FontSize(13).SingleLine()
-				})
-				if b.Clicked() {
-					a.NewDocument(item.kind)
+			a.closedFilesMenu(c)
+			if workbenchIconButton(c, "activity-search", "查找", workbenchSearchIcon, a.ShowFind && !a.ShowPlugins, !a.Current().textCapable(), "查找与替换 · Ctrl+F").KeepFocus().Clicked() {
+				if a.ShowPlugins {
+					a.openFind()
+				} else {
+					a.toggleFind()
 				}
+			}
+			if workbenchIconButton(c, "activity-plugins", "插件", workbenchPluginsIcon, a.ShowPlugins, false, "插件与引擎包").Clicked() {
+				a.closeGoToLine()
+				a.ShowPlugins = !a.ShowPlugins
+			}
+			if workbenchIconButton(c, "activity-settings", "设置", workbenchSettingsIcon, a.ShowSettings && !a.ShowPlugins, false, "外观与编辑器设置").Clicked() {
+				if a.ShowPlugins {
+					a.ShowPlugins = false
+					a.ShowSettings = true
+				} else {
+					a.ShowSettings = !a.ShowSettings
+				}
+			}
+			ui.Spacer(c)
+			themeIcon := workbenchMoonIcon
+			themeTip := "切换到深色主题"
+			if a.Dark {
+				themeIcon = workbenchSunIcon
+				themeTip = "切换到浅色主题"
+			}
+			if workbenchIconButton(c, "sidebar-theme-toggle", "快速切换主题", themeIcon, false, false, themeTip).Clicked() {
+				a.Dark = !a.Dark
+				a.markPersistPending()
 			}
 		})
 	})
@@ -281,35 +362,60 @@ func (a *App) tabs(c *ui.Context) {
 	s := workbenchAppearance(a.Dark)
 	var activeButton ui.Element
 	activeButtonID, closeIndex := 0, -1
-	ui.ScrollHorizontal(c.Key("tabs")).Height(workbenchTabsHeight).Shrink(0).Padding(6, 8).Background(s.TabBar).Children(func() {
-		ui.Row(c).Gap(6).AlignItems(ui.Center).Children(func() {
+	ui.ScrollHorizontal(c.Key("tabs")).Height(workbenchTabsHeight).Shrink(0).Padding(7, 2).Background(ui.Transparent).Children(func() {
+		ui.Row(c).Gap(4).AlignItems(ui.Center).Children(func() {
 			for i, t := range a.Tabs {
 				i, t := i, t
-				label := t.Name
-				if t.Doc != nil && !t.Doc.ReadOnly && t.Doc.Dirty() {
-					label = "• " + label
+				dirty := t.Doc != nil && !t.Doc.ReadOnly && t.Doc.Dirty()
+				accessLabel := t.Name
+				if dirty {
+					accessLabel = "• " + accessLabel
 				}
-				tab := ui.Row(c.Key(t.ID)).Height(32).Shrink(0).Padding(0, 3).Gap(0).AlignItems(ui.Center).Radius(8)
-				if i == a.Active {
-					tab.Background(s.TabActive)
+				active := i == a.Active
+				tab := ui.Row(c.Key(t.ID)).Height(30).Shrink(0).Padding(0, 3, 0, 2).Gap(2).AlignItems(ui.Center).Radius(9)
+				if active {
+					tab.Background(s.Elevated).Border(1, s.SheetBorder).
+						InsetShadow(0, 1, 0, 0, s.Specular).
+						Shadow(0, 2, 8, -2, s.ControlShadow)
 				}
 				tab.Children(func() {
-					b := workbenchButton(c, label).Height(32).Radius(6).MaxWidth(230).Padding(5, 8, 5, 29).Tooltip(t.Name).
+					iconColor := kitFileAccent(t.Name, s)
+					if !active {
+						iconColor = iconColor.Alpha(0.72)
+					}
+					leftPad := float32(25)
+					if dirty {
+						leftPad = 35
+					}
+					b := workbenchButton(c, t.Name).Label(accessLabel).Height(28).Radius(7).MaxWidth(210).
+						FontSize(12.5).Padding(3, 6, 3, leftPad).
 						Draw(func(p *ui.Painter, r ui.Rect) {
-							p.Icon(workbenchFileIcon(t.Name), ui.Rect{X: r.X + 6, Y: r.Y + (r.H-16)/2, W: 16, H: 16}, s.Theme.Focus)
+							iconX := r.X + 7
+							if dirty {
+								p.Fill(ui.Rect{X: r.X + 7, Y: r.Y + (r.H-6)/2, W: 6, H: 6}, s.Theme.Warning, 3)
+								iconX = r.X + 17
+							}
+							p.Icon(workbenchFileIcon(t.Name), ui.Rect{X: iconX, Y: r.Y + (r.H-13)/2, W: 13, H: 13}, iconColor)
 						})
-					if i == a.Active {
-						b.TextColor(s.Theme.Text)
+					if active {
+						b.FontWeight(500).TextColor(s.Theme.Text).Background(ui.Color{})
 					} else {
 						b.TextColor(s.Subtle)
 					}
+					kitTooltip(c, b, t.Name, s)
 					if b.Clicked() {
 						a.Select(i)
 					}
 					if current := a.Current(); current != nil && current.ID == t.ID {
 						activeButton, activeButtonID = b, t.ID
 					}
-					if workbenchButton(c, "×").Label("关闭 " + t.Name).Height(26).Width(26).Shrink(0).Padding(2).Clicked() {
+					closeTab := workbenchButton(c, "").Label("关闭 " + t.Name).
+						Height(28).Width(26).Shrink(0).Padding(0).Radius(5).TextColor(s.Subtle)
+					closeTab.Children(func() {
+						ui.Icon(c, workbenchCloseIcon).Size(11, 11)
+					})
+					kitTooltip(c, closeTab, "关闭 "+t.Name+" · Ctrl+W", s)
+					if closeTab.Clicked() {
 						closeIndex = i
 					}
 				})
@@ -332,89 +438,235 @@ func (a *App) tabs(c *ui.Context) {
 func (a *App) welcome(c *ui.Context) {
 	s := workbenchAppearance(a.Dark)
 	width, height := c.Size()
-	inset, top := float32(28), float32(24)
-	if width-workbenchActivityWidth-a.workbenchSidebarWidth(c) >= 720 && height >= 640 {
-		inset, top = 56, 60
+	mainWidth := width - a.workbenchSidebarWidth(c)
+	spacious := mainWidth >= 700 && height >= 620
+	padX, padTop, sectionGap := float32(20), float32(18), float32(14)
+	if spacious {
+		padX, padTop, sectionGap = 48, 56, 22
 	}
 	ui.Scroll(c.Key("welcome")).Grow(1).MinHeight(0).Children(func() {
-		ui.Column(c).FillWidth().MaxWidth(800).Padding(top, inset, 28, inset).Gap(8).Children(func() {
-			ui.Text(c, "LevNote").FontSize(16).TextColor(s.Subtle)
-			ui.Text(c, "留一点空间给想法。").FontSize(30).Bold().TextColor(s.Theme.Text)
-			ui.Text(c, "在同一个工作区阅读、记录和整理。").FontSize(13).TextColor(s.Subtle)
-			ui.Text(c, "开始").FontSize(14).Margin(8, 0, 4, 0)
-			ui.Row(c).FillWidth().MaxWidth(460).Gap(12).Wrap().Children(func() {
-				ui.Column(c).Grow(1).MinWidth(160).Gap(8).Children(func() {
-					if ui.PrimaryButton(c, "新建 Markdown").FillWidth().Height(44).Shrink(0).Padding(10, 16).Radius(10).FontSize(14).Clicked() {
-						a.NewDocument("markdown")
-					}
-					ui.Text(c, "Ctrl+N").FontSize(12).TextColor(s.Subtle)
+		ui.Row(c).FillWidth().Justify(ui.Center).Children(func() {
+			ui.Column(c).FillWidth().MaxWidth(680).Padding(padTop, padX, 32, padX).Gap(sectionGap).Children(func() {
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					kitBrandMark(c, 40, s)
+					ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
+						if a.Root == "" {
+							ui.Text(c, "LevNote").FontSize(22).FontWeight(600).TextColor(s.Theme.Text)
+							ui.Text(c, "留一点空间给想法。").FontSize(13).TextColor(s.Subtle)
+						} else {
+							ui.Text(c, "工作区").FontSize(12).TextColor(s.Subtle)
+							ui.Text(c, filepath.Base(a.Root)).SingleLine().FillWidth().FontSize(21).FontWeight(600).TextColor(s.Theme.Text).Tooltip(a.Root)
+						}
+					})
 				})
-				ui.Column(c).Grow(1).MinWidth(160).Gap(8).Children(func() {
-					open := workbenchButton(c, "打开文件").FillWidth().Height(44).Shrink(0).Padding(10, 16).Radius(10).FontSize(14).
-						Border(1, s.Theme.Border)
-					if !open.Hovered() && !open.Pressed() {
-						open.Background(s.Sidebar)
+				// 2x2 elevated creation card grid with tinted icon tiles
+				type welcomeCard struct {
+					title, desc, kind string
+					icon              *ui.SVG
+					fg, bg            ui.Color
+				}
+				cardRows := [][]welcomeCard{
+					{
+						{"Markdown", ".md", "markdown", workbenchMarkdownIcon, s.AccentMarkdown, s.AccentMarkdownBg},
+						{"纯文本", ".txt", "text", workbenchDocumentIcon, s.AccentText, s.AccentTextBg},
+					},
+					{
+						{"思维导图", ".mindmap", "mindmap", workbenchDiagramIcon, s.AccentMindmap, s.AccentMindmapBg},
+						{"图纸", ".drawio", "drawio", workbenchShapesIcon, s.AccentDrawio, s.AccentDrawioBg},
+					},
+				}
+				ui.Column(c).FillWidth().Gap(10).Children(func() {
+					for rowIndex, row := range cardRows {
+						ui.Row(c.Key(fmt.Sprintf("welcome-card-row-%d", rowIndex))).FillWidth().Gap(10).Wrap().Children(func() {
+							for _, item := range row {
+								item := item
+								if kitActionCard(c, "welcome-new-"+item.kind, item.title, item.desc, item.icon, item.fg, item.bg, !spacious, s).Clicked() {
+									a.NewDocument(item.kind)
+								}
+							}
+						})
 					}
-					if open.Clicked() {
+				})
+				// Primary & secondary open actions
+				ui.Row(c).FillWidth().Gap(10).Wrap().AlignItems(ui.Center).Children(func() {
+					if a.Root != "" {
+						if kitPrimaryButton(c, "搜索线索", s).Clicked() {
+							a.openLibrary("")
+						}
+						if kitSecondaryButton(c, "汇总待办", s).Clicked() {
+							a.openLibrary(search.Task)
+						}
+					} else if kitPrimaryButton(c, "打开文件夹", s).Clicked() {
+						a.ChooseFolder()
+					}
+					if kitSecondaryButton(c, "打开文件", s).Clicked() {
 						a.ChooseOpen()
 					}
-					ui.Text(c, "Ctrl+O").FontSize(12).TextColor(s.Subtle)
+					if a.Root != "" && workbenchIconButton(c, "welcome-folder", "打开文件夹", workbenchFolderIcon, false, false, "切换工作区文件夹").Clicked() {
+						a.ChooseFolder()
+					}
+					if a.Root == "" && workbenchIconButton(c, "welcome-library", "从工作区整理线索", workbenchFolderFindIcon, false, false, "搜索线索并整理为草稿 · Ctrl+Shift+F").Clicked() {
+						a.openLibrary("")
+					}
+				})
+				a.welcomeRecentFiles(c, s)
+			})
+		})
+	})
+}
+func (a *App) settingsDialog(c *ui.Context) {
+	s := a.appearance()
+	width, height := c.Size()
+	backdropAlpha := float32(0.24)
+	if a.Dark {
+		backdropAlpha = 0.50
+	}
+	isFontsTab := a.settingsTab == "fonts"
+	maxW := float32(520)
+	maxH := float32(460)
+	if isFontsTab {
+		maxW = 680
+		maxH = 710
+	}
+	shown := true
+	panel := ui.DialogBase(c.Key("settings-dialog"), &shown, func(backdrop, panel ui.Element) {
+		backdrop.Background(ui.RGBA(0, 0, 0, backdropAlpha))
+		panel.Width(min(maxW, max(300, width-32))).
+			MaxHeight(min(maxH, max(240, height-32))).
+			Background(s.Elevated).Border(1, s.SheetBorder).Radius(16).
+			InsetShadow(0, 1, 0, 0, s.Specular).
+			Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, 0.42)).
+			Label("外观与编辑器设置")
+		ui.Column(c).FillWidth().MinHeight(0).Padding(20).Gap(16).Children(func() {
+			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+				ui.Column(c).Grow(1).Gap(2).Children(func() {
+					ui.Text(c, "设置").FontSize(16).FontWeight(600).TextColor(s.Theme.Text)
+					ui.Text(c, "外观主题与编辑器排版偏好").FontSize(12).TextColor(s.Subtle)
+				})
+				kitSegmentTrack(c, "settings-tab-track", 32, s).Children(func() {
+					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", !isFontsTab, false, s).Clicked() {
+						a.settingsTab = "general"
+					}
+					if workbenchSegmentButton(c, "settings-tab-fonts", "字体", "中英文字体与自定义字体设置", isFontsTab, false, s).Clicked() {
+						a.settingsTab = "fonts"
+						a.syncFontInputs()
+					}
+				})
+				if workbenchIconButton(c, "settings-close", "关闭设置", workbenchCloseIcon, false, false, "关闭设置 · Esc").Clicked() {
+					a.ShowSettings = false
+				}
+			})
+			if isFontsTab {
+				a.settingsFontsTab(c, s)
+				return
+			}
+			// Appearance section card
+			kitSectionCard(c, s).Children(func() {
+				ui.Text(c, "外观").FontSize(11).FontWeight(600).TextColor(s.Subtle)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "界面主题").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "在浅色纸面与深色炭灰之间切换").FontSize(11.5).TextColor(s.Subtle)
+					})
+					kitSegmentTrack(c, "settings-theme-track", 32, s).Children(func() {
+						lightLabel := "浅色主题"
+						darkLabel := "深色主题"
+						if a.Dark {
+							lightLabel = "切换明暗"
+						} else {
+							darkLabel = "切换明暗"
+						}
+						if workbenchSegmentButton(c, "settings-theme-light", "浅色", lightLabel, !a.Dark, false, s).Clicked() {
+							if a.Dark {
+								a.Dark = false
+								a.markPersistPending()
+							}
+						}
+						if workbenchSegmentButton(c, "settings-theme-dark", "深色", darkLabel, a.Dark, false, s).Clicked() {
+							if !a.Dark {
+								a.Dark = true
+								a.markPersistPending()
+							}
+						}
+					})
 				})
 			})
-			ui.Text(c, "快捷操作").FontSize(14).Margin(12, 0, 4, 0)
-			ui.Text(c, "Ctrl+P  切换已打开文档     Ctrl+S  保存\nCtrl+F  查找与替换          Ctrl+G  转到行").FontSize(13).TextColor(s.Subtle)
+			// Editor preferences card
+			kitSectionCard(c, s).Children(func() {
+				ui.Text(c, "编辑器").FontSize(11).FontWeight(600).TextColor(s.Subtle)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "字体大小").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "调整源码与纯文本编辑区字号").FontSize(11.5).TextColor(s.Subtle)
+					})
+					kitSegmentTrack(c, "settings-font-track", 32, s).Gap(4).Children(func() {
+						if workbenchButton(c, "A−").Height(26).Padding(0, 10).Radius(6.5).FontSize(12.5).Clicked() {
+							a.font(-1)
+						}
+						ui.Text(c, fmt.Sprintf("%g px", a.FontSize)).Font("monospace").FontSize(12.5).FontWeight(500).TextColor(s.Theme.Text).Padding(0, 6)
+						if workbenchButton(c, "A+").Height(26).Padding(0, 10).Radius(6.5).FontSize(12.5).Clicked() {
+							a.font(1)
+						}
+					})
+				})
+				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "行号栏").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "在源码编辑区左侧显示行号").FontSize(11.5).TextColor(s.Subtle)
+					})
+					lineLabel := "显示行号"
+					if a.LineNumbers {
+						lineLabel = "隐藏行号"
+					}
+					if kitSwitch(c, "settings-line-numbers", lineLabel, a.LineNumbers, lineLabel, s).Clicked() {
+						a.LineNumbers = !a.LineNumbers
+						a.applyEditorPreferences()
+						a.Persist()
+					}
+				})
+				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "自动换行").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "长行按编辑区宽度自动折行显示").FontSize(11.5).TextColor(s.Subtle)
+					})
+					wrapLabel := "自动换行"
+					if a.SoftWrap {
+						wrapLabel = "关闭换行"
+					}
+					if kitSwitch(c, "settings-soft-wrap", wrapLabel, a.SoftWrap, wrapLabel, s).Clicked() {
+						a.SoftWrap = !a.SoftWrap
+						a.applyEditorPreferences()
+						a.Persist()
+					}
+				})
+			})
 		})
 	})
-}
-func (a *App) settings(c *ui.Context) {
-	ui.Column(c).Padding(10, 18).Gap(7).Background(c.Theme().Surface).Children(func() {
-		ui.Row(c).Gap(8).Children(func() {
-			ui.Text(c, "外观").Bold().Grow(1)
-			if ui.Button(c, "关闭设置").Clicked() {
-				a.ShowSettings = false
-			}
-		})
-		ui.Row(c).Gap(8).Wrap().Children(func() {
-			if ui.Button(c, "切换明暗").Clicked() {
-				a.Dark = !a.Dark
-				a.markPersistPending()
-			}
-			if ui.Button(c, "A−").Clicked() {
-				a.font(-1)
-			}
-			ui.Text(c, fmt.Sprintf("%g px", a.FontSize))
-			if ui.Button(c, "A+").Clicked() {
-				a.font(1)
-			}
-			lineLabel := "显示行号"
-			if a.LineNumbers {
-				lineLabel = "隐藏行号"
-			}
-			if ui.Button(c, lineLabel).Clicked() {
-				a.LineNumbers = !a.LineNumbers
-				a.applyEditorPreferences()
-				a.Persist()
-			}
-			wrapLabel := "自动换行"
-			if a.SoftWrap {
-				wrapLabel = "关闭换行"
-			}
-			if ui.Button(c, wrapLabel).Clicked() {
-				a.SoftWrap = !a.SoftWrap
-				a.applyEditorPreferences()
-				a.Persist()
-			}
-		})
-	})
+	if panel.Dismissed() || !shown {
+		a.ShowSettings = false
+	}
 }
 func (a *App) pluginPanel(c *ui.Context) {
-	ui.Column(c.Key("plugins-panel")).Grow(1).MinHeight(0).Children(func() {
-		ui.Row(c.Key("plugin-kinds")).Padding(5, 18).Gap(8).Height(38).Children(func() {
-			if ui.Button(c, "格式配置").Label("查看格式配置").Height(28).Clicked() {
-				a.showEnginePackages = false
-			}
-			if ui.Button(c, "引擎包").Label("查看本地引擎包").Height(28).Clicked() {
-				a.showEnginePackages = true
+	s := workbenchAppearance(a.Dark)
+	ui.Column(c.Key("plugins-panel")).Grow(1).MinHeight(0).Background(s.Canvas).Children(func() {
+		ui.Row(c.Key("plugin-kinds")).Padding(10, 24).Gap(10).Height(52).Shrink(0).AlignItems(ui.Center).
+			Background(s.Canvas).DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.SoftBorder, 0)
+		}).Children(func() {
+			ui.Text(c, "扩展与引擎").FontSize(15).FontWeight(600).TextColor(s.Theme.Text)
+			kitSegmentTrack(c, "plugin-tabs-track", 32, s).Children(func() {
+				if workbenchSegmentButton(c, "plugin-tab-format", "格式配置", "查看格式配置", !a.showEnginePackages, false, s).Clicked() {
+					a.showEnginePackages = false
+				}
+				if workbenchSegmentButton(c, "plugin-tab-engine", "引擎包", "查看本地引擎包", a.showEnginePackages, false, s).Clicked() {
+					a.showEnginePackages = true
+				}
+			})
+			ui.Spacer(c)
+			if workbenchIconButton(c, "plugins-close", "关闭插件", workbenchCloseIcon, false, false, "关闭插件 · Esc").Clicked() {
+				a.ShowPlugins = false
 			}
 		})
 		if a.showEnginePackages {
@@ -426,83 +678,120 @@ func (a *App) pluginPanel(c *ui.Context) {
 }
 
 func (a *App) formatPluginPanel(c *ui.Context) {
-	ui.Column(c).Grow(1).Padding(12, 18).Gap(7).Background(c.Theme().Surface).Border(1, c.Theme().Border).Children(func() {
-		ui.Row(c).Gap(8).Children(func() {
-			ui.Text(c, "格式插件").Bold().FontSize(15).Grow(1)
-			if ui.Button(c, "安装").Clicked() {
-				a.installPlugin()
-			}
-			if ui.Button(c, "重新扫描").Clicked() {
-				a.refreshPlugins()
-			}
-			if ui.Button(c, "安装目录").Clicked() {
-				a.Message = "插件安装目录：" + filepath.Join(a.configDir, "plugins")
-			}
-			if ui.Button(c, "关闭插件").Clicked() {
-				a.ShowPlugins = false
-			}
-		})
-		ui.Text(c, "本地 JSON 配置不执行插件代码。可配置高亮、逐行源码大纲，或使用内置 Markdown / 思维导图；未匹配时显示源码，只读文件可另存副本。").FontSize(11).TextColor(c.Theme().TextMuted)
-		if a.pluginManager == nil {
-			ui.Text(c, "插件管理器不可用。").TextColor(c.Theme().Warning)
-			return
-		}
-		ui.Scroll(c).Grow(1).Children(func() {
-			for index, manifest := range a.pluginManager.Manifests() {
-				manifest := manifest
-				status := "可用"
-				if manifest.Builtin {
-					status = "内置启用"
-					if !manifest.Enabled {
-						status = "内置停用"
-					}
-				} else if manifest.Enabled && manifest.Active {
-					status = "已启用"
-				} else if manifest.Enabled {
-					status = "载入失败"
-				} else {
-					status = "已停用"
-				}
-				ui.Column(c.Key(index)).Padding(4, 0).Gap(3).Children(func() {
-					ui.Row(c).Gap(8).Children(func() {
-						ui.Text(c, manifest.Name).Bold().Grow(1)
-						ui.Text(c, manifest.ID).FontSize(11).TextColor(c.Theme().TextMuted).Width(105)
-						ui.Text(c, status).FontSize(11).TextColor(c.Theme().TextMuted)
-						label := "启用"
-						if manifest.Enabled {
-							label = "停用"
+	s := workbenchAppearance(a.Dark)
+	ui.Scroll(c).Grow(1).MinHeight(0).Children(func() {
+		ui.Row(c).FillWidth().Justify(ui.Center).Children(func() {
+			ui.Column(c).FillWidth().MaxWidth(820).Padding(20, 24, 32, 24).Gap(14).Children(func() {
+				ui.Row(c).Gap(8).AlignItems(ui.Center).Wrap().Children(func() {
+					ui.Column(c).Grow(1).MinWidth(200).Gap(3).Children(func() {
+						ui.Text(c, "格式插件").Bold().FontSize(16).TextColor(s.Theme.Text)
+						ui.Text(c, "本地 JSON 配置不执行插件代码。可配置高亮、逐行源码大纲，或使用内置 Markdown / 思维导图；未匹配时显示源码，只读文件可另存副本。").
+							FontSize(12).LineHeight(1.5).TextColor(s.Subtle)
+					})
+					ui.Row(c).Gap(6).Shrink(0).Children(func() {
+						installBtn := ui.PrimaryButton(c, "").Label("安装").Tooltip("安装本地格式插件").
+							Width(30).Height(30).Padding(0).Radius(7).Shrink(0)
+						installBtn.Children(func() {
+							ui.Icon(c, workbenchInstallIcon).Size(15, 15)
+						})
+						if installBtn.Clicked() {
+							a.installPlugin()
 						}
-						if ui.Button(c, label).Label(label + "插件 " + manifest.Name).Height(24).Clicked() {
-							a.setPluginEnabled(manifest.ID, !manifest.Enabled)
+						rescan := workbenchIconButton(c, "plugins-rescan", "重新扫描", workbenchRefreshIcon, false, false, "重新扫描插件目录").
+							Border(1, s.Theme.Border)
+						if !rescan.Hovered() && !rescan.Pressed() {
+							rescan.Background(s.Theme.Surface)
+						}
+						if rescan.Clicked() {
+							a.refreshPlugins()
+						}
+						dirBtn := workbenchIconButton(c, "plugins-dir", "安装目录", workbenchFolderIcon, false, false, "查看插件安装目录").
+							Border(1, s.Theme.Border)
+						if !dirBtn.Hovered() && !dirBtn.Pressed() {
+							dirBtn.Background(s.Theme.Surface)
+						}
+						if dirBtn.Clicked() {
+							a.Message = "插件安装目录：" + filepath.Join(a.configDir, "plugins")
 						}
 					})
-					ui.Text(c, extensionLines(manifest.Extensions)).FillWidth().FontSize(11).TextColor(c.Theme().TextMuted)
+				})
+				if a.pluginManager == nil {
+					ui.Text(c, "插件管理器不可用。").TextColor(s.Theme.Warning)
+					return
+				}
+				for index, manifest := range a.pluginManager.Manifests() {
+					manifest := manifest
+					status := "可用"
+					statusColor := s.Subtle
 					if manifest.Builtin {
-						if adapter, ok := a.adapterByID(manifest.ID); ok && adapter.ExportEngine != nil {
-							ui.Text(c, a.exportStatusText(*adapter.ExportEngine)).FillWidth().FontSize(11).TextColor(c.Theme().TextMuted)
+						status = "内置启用"
+						statusColor = s.Theme.Success
+						if !manifest.Enabled {
+							status = "内置停用"
+							statusColor = s.Subtle
 						}
+					} else if manifest.Enabled && manifest.Active {
+						status = "已启用"
+						statusColor = s.Theme.Success
+					} else if manifest.Enabled {
+						status = "载入失败"
+						statusColor = s.Theme.Warning
+					} else {
+						status = "已停用"
 					}
-					if manifest.Declarative && a.pluginManager != nil {
-						if syntax, ok := a.pluginManager.Syntax(manifest.ID); ok {
-							if syntax.Schema == 3 {
-								ui.Row(c).Gap(8).Children(func() {
-									ui.Text(c, "使用 "+nativeRouteLabel(syntax.NativeRoute)).Grow(1).FontSize(12).
-										Tooltip(manifest.Name + " · " + manifest.ID + " · schema3 · " + string(syntax.NativeRoute))
-									if ui.Button(c, "新建文档").Label("使用 " + manifest.Name + " 新建文档").Height(27).
-										Disabled(!manifest.Enabled || !manifest.Active).Clicked() {
-										a.NewFromPlugin(manifest.ID)
-									}
-								})
-							} else {
-								ui.Text(c, declarativeCapability(syntax)).FillWidth().FontSize(11).TextColor(c.Theme().TextMuted)
+					ui.Column(c.Key(index)).FillWidth().Padding(14, 16).Gap(6).Radius(10).
+						Background(s.Card).Border(1, s.Theme.Border).Children(func() {
+						ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+							ui.Text(c, manifest.Name).Bold().FontSize(14).TextColor(s.Theme.Text)
+							ui.Text(c, manifest.ID).Font("monospace").FontSize(11).TextColor(s.Subtle).
+								Padding(2, 6).Background(s.Track).Radius(4)
+							ui.Spacer(c)
+							ui.Text(c, status).FontSize(11).TextColor(statusColor).
+								Padding(2, 8).Background(s.Theme.Surface).Border(1, s.Theme.Border).Radius(10)
+							label := "启用"
+							if manifest.Enabled {
+								label = "停用"
+							}
+							toggleBtn := workbenchButton(c, label).Label(label+"插件 "+manifest.Name).
+								Height(28).Padding(0, 10).Radius(6).FontSize(12).Border(1, s.Theme.Border)
+							if !toggleBtn.Hovered() && !toggleBtn.Pressed() {
+								toggleBtn.Background(s.Theme.Surface)
+							}
+							if toggleBtn.Clicked() {
+								a.setPluginEnabled(manifest.ID, !manifest.Enabled)
+							}
+						})
+						if exts := extensionLines(manifest.Extensions); exts != "" {
+							ui.Text(c, exts).FillWidth().Font("monospace").FontSize(11.5).TextColor(s.Subtle)
+						}
+						if manifest.Builtin {
+							if adapter, ok := a.adapterByID(manifest.ID); ok && adapter.ExportEngine != nil {
+								ui.Text(c, a.exportStatusText(*adapter.ExportEngine)).FillWidth().FontSize(11.5).TextColor(s.Subtle)
 							}
 						}
-					}
-				})
-			}
-			for i, issue := range a.pluginManager.LoadErrors() {
-				ui.Text(c.Key(fmt.Sprintf("plugin-error-%d", i)), "载入错误 · "+filepath.Base(issue.Path)+" · "+issue.Message).FontSize(11).TextColor(c.Theme().Warning)
-			}
+						if manifest.Declarative && a.pluginManager != nil {
+							if syntax, ok := a.pluginManager.Syntax(manifest.ID); ok {
+								if syntax.Schema == 3 {
+									ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+										ui.Text(c, "使用 "+nativeRouteLabel(syntax.NativeRoute)).Grow(1).FontSize(12).TextColor(s.Subtle).
+											Tooltip(manifest.Name + " · " + manifest.ID + " · schema3 · " + string(syntax.NativeRoute))
+										if ui.PrimaryButton(c, "新建文档").Label("使用 "+manifest.Name+" 新建文档").Height(28).Padding(0, 12).Radius(6).FontSize(12).
+											Disabled(!manifest.Enabled || !manifest.Active).Clicked() {
+											a.NewFromPlugin(manifest.ID)
+										}
+									})
+								} else {
+									ui.Text(c, declarativeCapability(syntax)).FillWidth().FontSize(11.5).TextColor(s.Subtle)
+								}
+							}
+						}
+					})
+				}
+				for i, issue := range a.pluginManager.LoadErrors() {
+					ui.Text(c.Key(fmt.Sprintf("plugin-error-%d", i)), "载入错误 · "+filepath.Base(issue.Path)+" · "+issue.Message).
+						FontSize(11.5).TextColor(s.Theme.Warning).Padding(8, 12).Background(s.Card).Border(1, s.Theme.Border).Radius(8)
+				}
+			})
 		})
 	})
 }
@@ -529,50 +818,70 @@ func (a *App) font(delta float32) {
 	a.Persist()
 }
 func (a *App) issues(c *ui.Context) {
-	ui.Scroll(c).Height(150).Padding(12).Children(func() {
-		limitText := fmt.Sprintf("问题清单只保留本次运行最近 %d 条（当前 %d 条）。", issueHistoryLimit, len(a.Issues))
-		if a.IssuesDropped > 0 {
-			limitText += fmt.Sprintf("另有 %d 条较早记录未保留。", a.IssuesDropped)
-		}
-		ui.Text(c, limitText).FontSize(11).TextColor(c.Theme().TextMuted)
-		if current := a.Current(); current != nil && len(current.ViewWarnings) > 0 {
-			ui.Text(c, "当前格式的提示").Bold().FontSize(12)
-			for i, warning := range current.ViewWarnings {
-				ui.Text(c.Key(fmt.Sprintf("view-warning-%d", i)), warning).FontSize(12).TextColor(c.Theme().Warning)
+	s := workbenchAppearance(a.Dark)
+	ui.Column(c.Key("issues-panel")).Height(176).Shrink(0).Background(s.Chrome).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+	}).Children(func() {
+		ui.Row(c).Height(38).Shrink(0).Padding(0, 16).Gap(8).AlignItems(ui.Center).DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+		}).Children(func() {
+			ui.Text(c, "本次运行的问题").FontSize(12.5).Bold().TextColor(s.Theme.Text).Grow(1)
+			if workbenchIconButton(c, "issues-copy", "复制全部", workbenchCopyIcon, false, false, "复制全部问题到剪贴板").Width(26).Height(26).Clicked() {
+				a.copyIssues(a.writeIssuesClipboard)
 			}
-		}
-		if len(a.SearchIssues) > 0 {
-			searchIssueText := fmt.Sprintf("工作区搜索跳过项（显示 %d 项", len(a.SearchIssues))
-			if a.SearchIssuesDropped > 0 {
-				searchIssueText += fmt.Sprintf("，另有 %d 项未保留", a.SearchIssuesDropped)
+			if workbenchIconButton(c, "issues-close", "收起问题", workbenchCloseIcon, false, false, "收起问题清单").Width(26).Height(26).Clicked() {
+				a.ShowIssues = false
 			}
-			searchIssueText += "）"
-			ui.Text(c, searchIssueText).Bold().FontSize(12).TextColor(c.Theme().Warning)
-			for i, issue := range a.SearchIssues {
-				detail := issue.Path + " · " + issue.Reason
-				if issue.Detail != "" {
-					detail += " · " + issue.Detail
+		})
+		ui.Scroll(c).Grow(1).MinHeight(0).Padding(10, 16).Gap(6).Children(func() {
+			limitText := fmt.Sprintf("问题清单只保留本次运行最近 %d 条（当前 %d 条）。", issueHistoryLimit, len(a.Issues))
+			if a.IssuesDropped > 0 {
+				limitText += fmt.Sprintf("另有 %d 条较早记录未保留。", a.IssuesDropped)
+			}
+			ui.Text(c, limitText).FontSize(11.5).TextColor(s.Subtle)
+			if current := a.Current(); current != nil && len(current.ViewWarnings) > 0 {
+				ui.Text(c, "当前格式的提示").Bold().FontSize(12).TextColor(s.Theme.Text)
+				for i, warning := range current.ViewWarnings {
+					ui.Text(c.Key(fmt.Sprintf("view-warning-%d", i)), warning).FontSize(12).TextColor(s.Theme.Warning)
 				}
-				ui.Text(c.Key(fmt.Sprintf("search-issue-%d", i)), detail).FontSize(12)
 			}
-		}
-		for i, issue := range a.Issues {
-			ui.Text(c.Key(i), issue).FontSize(12)
-		}
-		if ui.Button(c, "复制全部").Clicked() {
-			a.copyIssues(a.writeIssuesClipboard)
-		}
-		if ui.Button(c, "收起问题").Clicked() {
-			a.ShowIssues = false
-		}
+			if len(a.SearchIssues) > 0 {
+				searchIssueText := fmt.Sprintf("工作区搜索跳过项（显示 %d 项", len(a.SearchIssues))
+				if a.SearchIssuesDropped > 0 {
+					searchIssueText += fmt.Sprintf("，另有 %d 项未保留", a.SearchIssuesDropped)
+				}
+				searchIssueText += "）"
+				ui.Text(c, searchIssueText).Bold().FontSize(12).TextColor(s.Theme.Warning)
+				for i, issue := range a.SearchIssues {
+					detail := issue.Path + " · " + issue.Reason
+					if issue.Detail != "" {
+						detail += " · " + issue.Detail
+					}
+					ui.Text(c.Key(fmt.Sprintf("search-issue-%d", i)), detail).FontSize(12)
+				}
+			}
+			for i, issue := range a.Issues {
+				ui.Text(c.Key(i), issue).FontSize(12).TextColor(s.Theme.Text)
+			}
+		})
 	})
 }
 func (a *App) shortcuts(c *ui.Context) {
+	if a.library.open {
+		return
+	}
+	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyF) {
+		a.openLibrary("")
+		return
+	}
 	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyP) || c.Shortcut(0, ui.KeyF1) {
 		a.openCommandPalette()
 	}
+	if c.Shortcut(ui.Cmd, ui.KeyB) {
+		a.SidebarCollapsed = !a.SidebarCollapsed
+	}
 	if c.Shortcut(ui.Cmd, ui.KeyP) {
-		a.openDocumentPicker()
+		a.quickOpen()
 	}
 	if c.Shortcut(ui.Cmd, ui.KeyN) {
 		a.NewDocument("markdown")
@@ -692,20 +1001,29 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		return
 	}
 	s := workbenchAppearance(a.Dark)
-	ui.Row(c.Key("document-toolbar")).Height(42).Shrink(0).Padding(3, 12).Gap(8).AlignItems(ui.Center).Background(s.TabActive).Children(func() {
+	ui.Row(c.Key("document-toolbar")).Height(40).Shrink(0).Padding(0, 18).Gap(8).AlignItems(ui.Center).Background(s.Canvas).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.SoftBorder, 0)
+	}).Children(func() {
 		name, detail := t.Adapter.Name, t.Adapter.Name
 		if t.MatchedPlugin.Declarative {
 			name = t.SourceCapabilityBadge
 			detail = t.MatchedPlugin.Name + " · " + t.MatchedPlugin.ID + " · " + t.SourceCapabilityDetail
 		}
-		ui.Text(c, name).FontSize(13).TextColor(c.Theme().TextMuted).Grow(1).MinWidth(0).SingleLine().Tooltip(detail)
+		ui.Row(c).Gap(7).AlignItems(ui.Center).Grow(1).MinWidth(0).Children(func() {
+			ui.Icon(c, workbenchFileIcon(t.Name)).Size(13.5, 13.5).TextColor(kitFileAccent(t.Name, s)).Shrink(0)
+			ui.Text(c, name).FontSize(12).FontWeight(500).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Tooltip(detail)
+		})
 		currentModeClicked := false
-		ui.Row(c.Key("document-modes")).Height(36).Shrink(0).Padding(2).Gap(2).Radius(8).Background(s.Sidebar).Children(func() {
-			for _, mode := range []struct{ id, label string }{{"preview", "阅读 / 编辑"}, {"source", "源码"}, {"split", "分屏"}} {
-				b := workbenchButton(c, mode.label).Height(32).Radius(6)
-				if mode.id == t.Mode {
-					b.Background(c.Theme().Selection).TextColor(c.Theme().Text)
-				}
+		kitSegmentTrack(c, "document-modes", 28, s).Shrink(0).Children(func() {
+			for _, mode := range []struct {
+				id, label, tip string
+				icon           *ui.SVG
+			}{
+				{"preview", "阅读 / 编辑", "阅读 / 编辑视图", workbenchPreviewIcon},
+				{"source", "源码", "源码视图", workbenchCodeIcon},
+				{"split", "分屏", "分屏对照视图", workbenchSplitIcon},
+			} {
+				b := workbenchSegmentIconButton(c, "mode-"+mode.id, mode.label, mode.icon, mode.id == t.Mode, false, mode.tip, s).Height(22)
 				if b.Clicked() {
 					if mode.id == t.Mode {
 						currentModeClicked = true
@@ -714,7 +1032,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 					if a.setMode(t, mode.id) {
 						if mountModeTarget == "" {
 							mountModeTarget = mode.id
-								mountPhaseBinding = t.inputBinding
+							mountPhaseBinding = t.inputBinding
 						}
 					}
 				}
@@ -724,13 +1042,13 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			return
 		}
 		if len(t.Adapter.Exports) > 0 {
-			label, access, tooltip := "导出", "导出", ""
+			access, tooltip := "导出", "导出当前文档"
 			disabled := a.exportJob != nil
 			if capability := t.Adapter.ExportEngine; capability != nil && capability.RequiresView {
 				tooltip = "导出当前选择的图纸页面（SVG）"
-				label, access = "导出页面", "导出图纸当前页面"
+				access = "导出图纸当前页面"
 				if !exportViewModeValid(t.Mode) {
-					label, access = "选择页面后导出", "选择页面后导出"
+					access = "选择页面后导出"
 					tooltip = "图纸导出需要阅读或分屏视图；请切换到阅读或分屏并选择页面"
 					disabled = true
 				} else if t.View == nil {
@@ -738,9 +1056,10 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 					disabled = true
 				}
 			}
-			button := workbenchButton(c, label).Label(access).Height(32).Shrink(0).Disabled(disabled)
-			if tooltip != "" {
-				button.Tooltip(tooltip)
+			button := workbenchIconButton(c, "document-export", access, workbenchExportIcon, false, disabled, tooltip).
+				Width(28).Height(28).Radius(8).Border(1, s.SheetBorder)
+			if !button.Hovered() && !button.Pressed() {
+				button.Background(s.Elevated).InsetShadow(0, 1, 0, 0, s.Specular).Shadow(0, 1, 3, -1, s.ControlShadow)
 			}
 			if button.Clicked() {
 				a.exportCurrent()
@@ -803,6 +1122,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			return
 		}
 	}
+	a.applyGraphClue(t)
 	warnings := t.View.Warnings()
 	t.ViewWarnings = append(t.ViewWarnings[:0], warnings...)
 	inlineWarnings := false
@@ -823,11 +1143,8 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			if len(warnings) > 1 {
 				message += fmt.Sprintf("（另有 %d 项）", len(warnings)-1)
 			}
-			label := ui.Text(c, message).FontSize(11).TextColor(c.Theme().Warning).Grow(1).
-				Description(detail).Tooltip(detail)
-			if compact {
-				label.MinWidth(0).SingleLine()
-			}
+			ui.Text(c, message).FontSize(11).TextColor(c.Theme().Warning).Grow(1).
+				MinWidth(0).SingleLine().Ellipsis("…").Description(detail).Tooltip(detail)
 			if ui.Button(c, "查看详情").Height(24).Shrink(0).Description(detail).Clicked() {
 				a.ShowIssues = true
 			}
@@ -842,7 +1159,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 				a.bindSourceLanguageShortcut(t)
 				t.Editor.View(c.Key(t.ID))
 			})
-			ui.Column(c).Grow(1).Border(1, c.Theme().Border).Children(func() { t.View.Draw(c.Key(t.ID)) })
+			ui.Column(c).Grow(1).BorderWidth(0, 0, 0, 1).BorderColor(c.Theme().Border).Children(func() { t.View.Draw(c.Key(t.ID)) })
 		})
 	} else {
 		// The first warning can appear while native input is composing. A
@@ -877,8 +1194,10 @@ func (a *App) setMode(t *Tab, mode string) bool {
 }
 
 func (a *App) applyEditorPreferences() {
+	mono := a.resolvedMonoFont()
 	for _, t := range a.Tabs {
 		t.Editor.SetFontSize(a.FontSize)
+		t.Editor.SetFontFamily(mono)
 		if t.isBinary() {
 			t.Editor.SetSoftWrap(false)
 			t.Editor.LineNumbers = false

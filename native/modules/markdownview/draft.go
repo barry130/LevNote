@@ -61,6 +61,7 @@ func (v *View) ownsFlushedDraft(owner draftOwner) bool {
 
 func (v *View) clearDraft() bool {
 	draft := v.draft
+	v.slash = slashState{}
 	v.tableActionEpoch++
 	v.tableActionPress = tableActionGesture{}
 	v.tableActionPointerContinuation = false

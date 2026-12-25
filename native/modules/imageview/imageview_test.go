@@ -349,7 +349,7 @@ func TestOneRequestAndPublicToolbarInput(t *testing.T) {
 			t.Fatalf("toolbar text %q missing: %#v", text, tester.Texts())
 		}
 	}
-	if !tester.HasText("查看字节") || tester.HasText("查看只读源码") {
+	if !tester.HasText("查看只读字节") || tester.HasText("查看只读源码") {
 		t.Fatalf("binary byte-view action label is wrong: %#v", tester.Texts())
 	}
 

@@ -13,8 +13,8 @@ indent_size = 2
 # Markdown 里行尾的两个空格是「硬换行」，删掉会改变渲染结果
 trim_trailing_whitespace = false
 
-[*.rs]
-indent_size = 4
+[*.go]
+indent_style = tab
 
 [*.{json,yml,yaml}]
 indent_size = 2

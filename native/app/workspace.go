@@ -62,6 +62,10 @@ func (a *App) Shutdown() {
 	}
 	defer close(a.shutdownJoined)
 	languageTask := a.stopSourceLanguage()
+	a.closeLibrary()
+	if a.library.worker != nil {
+		a.library.worker.close()
+	}
 	a.closeOpenDocuments()
 	a.closeCommandPalette()
 	a.clearClosedFiles()
@@ -151,25 +155,30 @@ func (a *App) addSearchIssues(issues []search.FileIssue) {
 }
 
 func (a *App) workspaceResults(c *ui.Context) {
+	s := a.appearance()
 	panelHeight := float32(230)
 	if _, height := c.Size(); height > 0 && height < 600 {
 		// Leave source input usable beside Find at the 760x480 minimum.
 		panelHeight = min(panelHeight, max(float32(110), height-260))
 	}
-	ui.Column(c).Height(panelHeight).Shrink(1).MinHeight(110).Border(1, c.Theme().Border).Children(func() {
-		ui.Row(c).Padding(8, 12).Gap(8).Children(func() {
+	ui.Column(c).Height(panelHeight).Shrink(1).MinHeight(110).Background(s.Chrome).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+	}).Children(func() {
+		ui.Row(c).Padding(6, 14).Gap(8).AlignItems(ui.Center).DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+		}).Children(func() {
 			label := a.SearchSummary
 			if a.Searching {
 				label = "正在搜索工作区…"
 			}
-			ui.Text(c, label).FontSize(12).SingleLine().Grow(1).Shrink(1).MinWidth(0).Tooltip(label)
-			if a.Searching && ui.Button(c, "取消搜索").Shrink(0).Clicked() && a.searchCancel != nil {
+			ui.Text(c, label).FontSize(12).Bold().TextColor(s.Theme.Text).SingleLine().Grow(1).Shrink(1).MinWidth(0).Tooltip(label)
+			if a.Searching && workbenchButton(c, "取消搜索").Height(26).Padding(0, 10).FontSize(12).Border(1, s.Theme.Border).Shrink(0).Clicked() && a.searchCancel != nil {
 				a.searchCancel()
 			}
-			if len(a.SearchIssues) > 0 && ui.Button(c, "查看跳过详情").Shrink(0).Clicked() {
+			if len(a.SearchIssues) > 0 && workbenchButton(c, "查看跳过详情").Height(26).Padding(0, 10).FontSize(12).Border(1, s.Theme.Border).Shrink(0).Clicked() {
 				a.ShowIssues = true
 			}
-			if ui.Button(c, "收起结果").Shrink(0).Clicked() {
+			if workbenchIconButton(c, "workspace-search-close", "收起结果", workbenchCloseIcon, false, false, "收起搜索结果").Width(26).Height(26).Clicked() {
 				a.ShowWorkspaceSearch = false
 				a.SearchList.Handle.CancelFocus()
 			}
@@ -215,22 +224,25 @@ func (a *App) workspaceResults(c *ui.Context) {
 				return fmt.Sprintf("%s:%d  %s", filepath.Base(result.Path), result.Line, result.Preview)
 			}
 			a.searchListLifetime.built = true
-			list := ui.List(c, &a.SearchList, len(results), func(i int) {
-				if !current() || i < 0 || i >= len(results) {
-					return
-				}
-				if a.searchRowBuilt != nil {
-					a.searchRowBuilt(i)
-				}
-				if !current() {
-					return
-				}
-				result := results[i]
-				label := fmt.Sprintf("%s:%d  %s", filepath.Base(result.Path), result.Line, result.Preview)
-				ui.Row(c).FillWidth().Height(28).Padding(4, 8).Children(func() {
-					ui.Text(c, label).SingleLine().Grow(1).MinWidth(0).Tooltip(result.Path + "\n" + label)
-				})
-			}).Grow(1)
+			var list ui.Element
+			ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Padding(4, 8).Children(func() {
+				list = ui.List(c, &a.SearchList, len(results), func(i int) {
+					if !current() || i < 0 || i >= len(results) {
+						return
+					}
+					if a.searchRowBuilt != nil {
+						a.searchRowBuilt(i)
+					}
+					if !current() {
+						return
+					}
+					result := results[i]
+					label := fmt.Sprintf("%s:%d  %s", filepath.Base(result.Path), result.Line, result.Preview)
+					ui.Row(c).FillWidth().Height(28).Padding(4, 10).AlignItems(ui.Center).Children(func() {
+						ui.Text(c, label).FontSize(12.5).SingleLine().Grow(1).MinWidth(0).Tooltip(result.Path + "\n" + label)
+					})
+				}).Grow(1)
+			})
 			if current() {
 				a.SearchSelected = selected
 				if list.Submitted() && selected >= 0 && selected < len(results) && selected < len(a.SearchResults) {
@@ -452,9 +464,13 @@ func (a *App) workspaceSearchAdoptionCheck(target *workspaceSearchTarget, doc *d
 }
 
 func (a *App) conflictBar(c *ui.Context, t *Tab) {
-	ui.Row(c).Padding(8, 14).Gap(8).Background(c.Theme().Warning.Alpha(.12)).Children(func() {
-		ui.Text(c, "磁盘上的文件已改变。").Grow(1).FontSize(12)
-		if ui.Button(c, "重新载入").Clicked() {
+	s := workbenchAppearance(a.Dark)
+	ui.Row(c).Padding(8, 16).Gap(8).AlignItems(ui.Center).Background(s.Theme.Warning.Alpha(.10)).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		p.Fill(ui.Rect{X: r.X, Y: r.Y, W: 3, H: r.H}, s.Theme.Warning, 0)
+		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+	}).Children(func() {
+		ui.Text(c, "磁盘上的文件已改变。").Grow(1).FontSize(12.5).TextColor(s.Theme.Text)
+		if workbenchButton(c, "重新载入").Height(26).Padding(0, 10).FontSize(12).Border(1, s.Theme.Border).Clicked() {
 			if t.isBinary() {
 				a.reloadBinary(t)
 				return

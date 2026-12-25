@@ -16,9 +16,9 @@ func main() {
 		log.Fatal(err)
 	}
 	s := app.New(filepath.Join(config, "LevNoteNative"))
-	mygo.App.SetName("轻笺")
+	mygo.App.SetName("LevNote")
 	mygo.App.WhenReady(func() {
-		s.Window = mygo.NewWindow(mygo.WindowOptions{Title: "轻笺 · 原生版", Width: 1180, Height: 780, MinWidth: 760, MinHeight: 480, Content: ui.View(s.View)})
+		s.Window = mygo.NewWindow(mygo.WindowOptions{Title: "LevNote", Width: 1180, Height: 780, MinWidth: 760, MinHeight: 480, Content: ui.View(s.View)})
 		s.Restore()
 		s.Window.OnClose(func(e *mygo.CloseEvent) {
 			if !s.CanClose() {

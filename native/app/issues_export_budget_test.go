@@ -25,7 +25,7 @@ func TestCopyIssuesIdentifiesApplicationAndExportMoment(t *testing.T) {
 		return nil
 	})
 	after := time.Now().UTC()
-	if !strings.Contains(copied, "应用：轻笺 · 原生版\n") {
+	if !strings.Contains(copied, "应用：LevNote\n") {
 		t.Fatalf("copy lacks the native application identity: %q", copied)
 	}
 	_, rest, ok := strings.Cut(copied, "导出时刻：")

@@ -102,12 +102,13 @@ func imageReferenceName(label string) string {
 // retain the previous Span path. Source-coordinate conversion advances once
 // through each visible row, never rescanning the document prefix per link.
 func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value string, base int, inline []markdown.InlineSpan) ui.Element {
+	mono := v.monoFont()
 	count := linkCount(inline)
 	if count == 0 {
-		return ui.RichText(c, spans(value, base, inline, c.Theme())...)
+		return ui.RichText(c, spans(value, base, inline, c.Theme(), mono)...)
 	}
 	if linkFallbackReason(inline) != "" {
-		readable := spans(value, base, inline, c.Theme())
+		readable := spans(value, base, inline, c.Theme(), mono)
 		for i := range readable {
 			readable[i].Underline = false
 		}
@@ -156,7 +157,7 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 			} else {
 				// Reuse the existing non-link styles without introducing a
 				// second interpretation of nested/unsupported Markdown syntax.
-				ui.RichText(c, spans(value[left:right], in.Range.Start, []markdown.InlineSpan{in}, c.Theme())...)
+				ui.RichText(c, spans(value[left:right], in.Range.Start, []markdown.InlineSpan{in}, c.Theme(), mono)...)
 			}
 			cursor = right
 		}

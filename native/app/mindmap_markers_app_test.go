@@ -46,7 +46,8 @@ func openMarkerPanel(t *testing.T, tester *ui.Tester, width, height float32) {
 func revealMarkerControl(t *testing.T, tester *ui.Tester, width, height float32, label string, minHeight float32) ui.Rect {
 	t.Helper()
 	statusTop := height - 29
-	tester.Wheel(width-6, height-35, 0, -3000)
+	wheelX, wheelY := mindmapInspectorWheelPoint(t, tester)
+	tester.Wheel(wheelX, wheelY, 0, -3000)
 	tester.Advance(time.Second)
 	for attempt := 0; attempt < 30; attempt++ {
 		rect, ok := tester.Find(label)
@@ -57,7 +58,7 @@ func revealMarkerControl(t *testing.T, tester *ui.Tester, width, height float32,
 			rect.X+rect.W <= width+0.1 && rect.Y+rect.H <= statusTop+0.1 {
 			return rect
 		}
-		tester.Wheel(width-6, height-35, 0, 30)
+		tester.Wheel(wheelX, wheelY, 0, 30)
 		tester.Advance(time.Second)
 	}
 	t.Fatalf("marker control %q is not reachable: %#v", label, tester.Texts())
@@ -74,7 +75,8 @@ func clickMarkerControl(t *testing.T, tester *ui.Tester, width, height float32, 
 func revealMarkerRecoveryButton(t *testing.T, tester *ui.Tester, width, height float32, label string) ui.Rect {
 	t.Helper()
 	statusTop := height - 29
-	tester.Wheel(width-6, height-35, 0, -3000)
+	wheelX, wheelY := mindmapInspectorWheelPoint(t, tester)
+	tester.Wheel(wheelX, wheelY, 0, -3000)
 	tester.Advance(time.Second)
 	for attempt := 0; attempt < 30; attempt++ {
 		access, ok := tester.AccessByRole(ui.RoleButton, label)
@@ -86,7 +88,7 @@ func revealMarkerRecoveryButton(t *testing.T, tester *ui.Tester, width, height f
 			access.Bounds.X+access.Bounds.W <= width+0.1 && access.Bounds.Y+access.Bounds.H <= statusTop+0.1 {
 			return access.Bounds
 		}
-		tester.Wheel(width-6, height-35, 0, 30)
+		tester.Wheel(wheelX, wheelY, 0, 30)
 		tester.Advance(time.Second)
 	}
 	access, _ := tester.AccessByRole(ui.RoleButton, label)

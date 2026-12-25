@@ -88,7 +88,7 @@ func TestLanguageResultsControlsMinimumWindowAndInputGate(t *testing.T) {
 		tester.Frame()
 		if a.sourceLanguage.visible || a.sourceLanguage.owner != nil || a.sourceLanguage.pending != nil || a.sourceLanguage.task != nil ||
 			len(a.sourceLanguage.result.Symbols) != 0 || a.sourceLanguage.list.Handle != handle || a.sourceLanguage.list.Key != nil || a.sourceLanguage.list.Label != nil || a.sourceLanguage.list.Selected != nil {
-			t.Fatalf("stale result/list lifecycle was not retired: state=%+v list=%+v", a.sourceLanguage, a.sourceLanguage.list)
+			t.Fatalf("stale result/list lifecycle was not retired: state=%+v list=%+v", snapshotSourceLanguageState(&a.sourceLanguage), a.sourceLanguage.list)
 		}
 	})
 }
@@ -376,7 +376,7 @@ func TestLanguagePendingSemanticIntentKeepsAdmittedUTF16CoordinateAndOneSlot(t *
 	}
 	languageReceive(t, queue.calls)()
 	if a.sourceLanguage.status != string(code.ServiceComplete) || len(a.sourceLanguage.result.References) != 1 || queue.maximum.Load() != 1 || queue.outstanding.Load() != 0 {
-		t.Fatalf("latest semantic result/slot limits failed: state=%+v queue=%d/%d", a.sourceLanguage, queue.maximum.Load(), queue.outstanding.Load())
+		t.Fatalf("latest semantic result/slot limits failed: state=%+v queue=%d/%d", snapshotSourceLanguageState(&a.sourceLanguage), queue.maximum.Load(), queue.outstanding.Load())
 	}
 	languageUnchanged(t, tab, before)
 }
@@ -404,7 +404,7 @@ func TestLanguageCancelCommandCancelsRealHeldAnalyzer(t *testing.T) {
 	tester.Frame()
 	if a.commandPalette.open || a.sourceLanguage.task != task || a.sourceLanguage.pending != nil || a.sourceLanguage.owner != nil ||
 		a.sourceLanguage.status != string(code.ServiceCanceled) || a.sourceLanguage.reason != "canceled-by-host" {
-		t.Fatalf("real cancel action failed or released physical slot early: palette=%t taskSame=%t state=%+v", a.commandPalette.open, a.sourceLanguage.task == task, a.sourceLanguage)
+		t.Fatalf("real cancel action failed or released physical slot early: palette=%t taskSame=%t state=%+v", a.commandPalette.open, a.sourceLanguage.task == task, snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	// The real parser is still held; its one notice can only be queued after the
 	// physical worker returns, regardless of the host cancellation request.
@@ -418,7 +418,7 @@ func TestLanguageCancelCommandCancelsRealHeldAnalyzer(t *testing.T) {
 	}
 	languageReceive(t, queue.calls)()
 	if a.sourceLanguage.status != string(code.ServiceCanceled) || a.sourceLanguage.task != nil || queue.outstanding.Load() != 0 {
-		t.Fatalf("late real completion overwrote explicit cancellation: state=%+v queued=%d", a.sourceLanguage, queue.outstanding.Load())
+		t.Fatalf("late real completion overwrote explicit cancellation: state=%+v queued=%d", snapshotSourceLanguageState(&a.sourceLanguage), queue.outstanding.Load())
 	}
 }
 
@@ -541,7 +541,7 @@ func TestLanguageResultsInvalidAndStaleStatesAreDistinct(t *testing.T) {
 		tester.Frame()
 		if a.sourceLanguage.status != sourceLanguageStale || a.sourceLanguage.owner != nil || len(a.sourceLanguage.result.Symbols) != 0 ||
 			!strings.Contains(a.Message, "语言结果已过期") {
-			t.Fatalf("stale owner was presented as live/successful or its retirement was silent: state=%+v message=%q texts=%v", a.sourceLanguage, a.Message, tester.Texts())
+			t.Fatalf("stale owner was presented as live/successful or its retirement was silent: state=%+v message=%q texts=%v", snapshotSourceLanguageState(&a.sourceLanguage), a.Message, tester.Texts())
 		}
 	})
 }
@@ -587,7 +587,7 @@ func TestLanguageSavedRowActionCannotNavigateAfterNewRequest(t *testing.T) {
 	languageWait(t, task.done)
 	languageReceive(t, queue.calls)()
 	if a.sourceLanguage.status != string(code.ServiceComplete) || len(a.sourceLanguage.result.Symbols) == 0 {
-		t.Fatalf("fresh successor result was damaged by stale action: %+v", a.sourceLanguage)
+		t.Fatalf("fresh successor result was damaged by stale action: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 }
 
@@ -720,7 +720,7 @@ func task98CompletedDisplay(t *testing.T, operation code.ServiceOperation, limit
 	tester.Frame() // publish/cache the completed result before the mutation
 	if a.sourceLanguage.status != string(code.ServiceComplete) || a.sourceLanguage.result.Status != code.ServiceComplete ||
 		a.sourceLanguage.owner == nil || !a.sourceLanguage.rowsReady || a.sourceLanguage.task != nil || queue.outstanding.Load() != 0 {
-		t.Fatalf("real completed/cached display fixture failed: %+v", a.sourceLanguage)
+		t.Fatalf("real completed/cached display fixture failed: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	if operation == code.ServiceSymbols && len(a.sourceLanguageRows()) != 1 {
 		t.Fatalf("expected real x symbol, got %+v", a.sourceLanguageRows())
@@ -793,7 +793,7 @@ func TestLanguageCompletedDiagnosticsEditCannotKeepZeroDiagnosticsClaim(t *testi
 	if a.sourceLanguage.status != string(code.ServiceInvalid) || len(a.sourceLanguage.result.Diagnostics) == 0 ||
 		!a.sourceLanguage.rowsReady || len(a.sourceLanguage.rows) == 0 || a.sourceLanguage.rows[0].kind != "diagnostic" ||
 		!tester.HasText("源码无效") || tester.HasText("未发现语法诊断") || a.sourceLanguage.analysisVersion != tab.Doc.Buffer.Version() {
-		t.Fatalf("fresh explicit analysis did not replace the stale zero-diagnostics result: %+v texts=%v", a.sourceLanguage, tester.Texts())
+		t.Fatalf("fresh explicit analysis did not replace the stale zero-diagnostics result: %+v texts=%v", snapshotSourceLanguageState(&a.sourceLanguage), tester.Texts())
 	}
 	languageUnchanged(t, tab, before)
 }
@@ -847,7 +847,7 @@ func TestLanguageEditUndoDoesNotReviveCachedResultAndExplicitRequestRefreshes(t 
 	tester.Frame()
 	if a.sourceLanguage.status != string(code.ServiceComplete) || a.sourceLanguage.owner != newOwner ||
 		a.sourceLanguage.analysisVersion != buffer.Version() || len(a.sourceLanguageRows()) != 1 {
-		t.Fatalf("fresh request did not cache a new real result: %+v", a.sourceLanguage)
+		t.Fatalf("fresh request did not cache a new real result: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	newRows := append([]sourceLanguageRow(nil), a.sourceLanguage.rows...)
 	a.navigateSourceLanguageRow(oldAction)
@@ -871,7 +871,7 @@ func TestLanguageEditUndoDoesNotReviveCachedResultAndExplicitRequestRefreshes(t 
 	tester.Frame()
 	if a.sourceLanguage.status != string(code.ServiceComplete) || !a.sourceLanguage.rowsReady || len(a.sourceLanguage.rows) != 2 ||
 		len(a.sourceLanguage.result.Symbols) != 2 || a.sourceLanguage.analysisVersion != buffer.Version() {
-		t.Fatalf("explicit analysis did not publish new text's two real symbols: %+v", a.sourceLanguage)
+		t.Fatalf("explicit analysis did not publish new text's two real symbols: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	foundY := false
 	for _, symbol := range a.sourceLanguage.result.Symbols {
@@ -1052,7 +1052,7 @@ func TestLanguageStaleRevealCallbackPreservesExplicitSuccessor(t *testing.T) {
 	languageReceive(t, queue.calls)()
 	tester.Frame()
 	if a.sourceLanguage.status != string(code.ServiceInvalid) || len(a.sourceLanguage.result.Diagnostics) == 0 || a.sourceLanguage.owner != successor {
-		t.Fatalf("callback successor could not finish against its new source: %+v", a.sourceLanguage)
+		t.Fatalf("callback successor could not finish against its new source: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	languageUnchanged(t, tab, callbackExit)
 }

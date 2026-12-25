@@ -319,7 +319,7 @@ func TestTableAggregateDescriptorBudget(t *testing.T) {
 	}
 }
 
-func TestTableLiteralHTMLExportAndFallbacks(t *testing.T) {
+func TestTableFormattedHTMLExportAndFallbacks(t *testing.T) {
 	source := "| <b> & \"x\" | [link](https://x) | `code\\|` |\n" +
 		"| :--- | ---: | --- |\n" +
 		"| <img onerror=x> | a\\|b | c |\n"
@@ -332,9 +332,9 @@ func TestTableLiteralHTMLExportAndFallbacks(t *testing.T) {
 		"<table>\n<thead>\n<tr>",
 		`<th style="text-align:left">&lt;b&gt; &amp; &#34;x&#34;</th>`,
 		`<th style="text-align:right">[link](https://x)</th>`,
-		"`code\\|`",
+		"<code>code|</code>",
 		"&lt;img onerror=x&gt;",
-		"a\\|b",
+		"a|b",
 	} {
 		if !strings.Contains(htmlText, want) {
 			t.Fatalf("literal export missing %q:\n%s", want, htmlText)

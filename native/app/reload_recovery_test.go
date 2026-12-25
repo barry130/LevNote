@@ -262,7 +262,7 @@ func TestReloadRecoveryPersistenceFailureKeepsSnapshotAndReportsAdoptedDisk(t *t
 			// whole snapshot fail; no persistence implementation is replaced.
 			a.NewDocument("text")
 			other := a.Current()
-			other.Editor.ReplaceText(nil, strings.Repeat("x", session.MaxDraftBytes+1))
+			other.Editor.ReplaceText(nil, strings.Repeat("x", session.MaxStoredDraftBytes+1))
 			if !a.Select(0) {
 				t.Fatal("could not select the reload target")
 			}

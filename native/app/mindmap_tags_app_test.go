@@ -69,9 +69,20 @@ func openRealMindmapTagsBody(t *testing.T, width, height float32, body string) (
 	return a, tab, tester, path
 }
 
+func mindmapInspectorWheelPoint(t *testing.T, tester *ui.Tester) (float32, float32) {
+	t.Helper()
+	inspector, ok := tester.AccessByRole(ui.RoleScroll, "节点属性")
+	bounds := inspector.Bounds
+	if !ok || inspector.Offscreen || bounds.W < 16 || bounds.H <= 0 {
+		t.Fatalf("mindmap inspector has no visible scroll viewport: %+v", inspector)
+	}
+	return bounds.X + 8, bounds.Y + bounds.H/2
+}
+
 func revealTagAppControl(t *testing.T, tester *ui.Tester, width, height float32, label string, role ui.Role, minHeight float32) ui.AccessInfo {
 	t.Helper()
-	tester.Wheel(width-6, height-35, 0, -6000)
+	wheelX, wheelY := mindmapInspectorWheelPoint(t, tester)
+	tester.Wheel(wheelX, wheelY, 0, -6000)
 	tester.Advance(time.Second)
 	for attempt := 0; attempt < 65; attempt++ {
 		info, ok := tester.AccessByRole(role, label)
@@ -79,7 +90,7 @@ func revealTagAppControl(t *testing.T, tester *ui.Tester, width, height float32,
 			t.Logf("tag control %q bounds=%+v disabled=%t", label, info.Bounds, info.Disabled)
 			return info
 		}
-		tester.Wheel(width-6, height-35, 0, 20)
+		tester.Wheel(wheelX, wheelY, 0, 20)
 		tester.Advance(time.Second)
 	}
 	info, _ := tester.AccessByRole(role, label)

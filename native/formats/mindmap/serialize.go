@@ -182,6 +182,9 @@ func encodeTags(tags []Tag) (encodeArray, error) {
 	array := make(encodeArray, len(tags))
 	for i, tag := range tags {
 		if !tag.Object {
+			if tag.ClassNameSet || tag.ClassName != "" || tag.StyleSet || len(tag.Style.Members) != 0 || len(tag.Extra.Members) != 0 {
+				return nil, fmt.Errorf("%w: string tag at index %d carries object metadata", ErrInvalidDocument, i)
+			}
 			array[i] = tag.Text
 			continue
 		}

@@ -29,6 +29,7 @@ type Editor struct {
 	ReadOnly    bool
 	SoftWrap    bool
 	FontSize    float32
+	FontFamily  string
 	LineNumbers bool
 	// Label and MinHeight allow this same native input engine to serve a
 	// bounded property field without using a toolkit-owned editing model.
@@ -44,8 +45,8 @@ type Editor struct {
 	// traversal. Nil preserves document indentation. The UI-thread callback
 	// must only check current host ownership: no input settlement, focus,
 	// source snapshot, asynchronous work or reentry. Input admission runs first.
-	TabNavigation    func() error
-	Copy             func(string) error
+	TabNavigation func() error
+	Copy          func(string) error
 	// CopyThen, when supplied by a host, must call done on the UI goroutine.
 	// The default native path also waits for confirmed clipboard success.
 	CopyThen   func(string, func(error))
@@ -61,6 +62,7 @@ type Editor struct {
 	cachedShapeLimit             int
 	cachedGutter                 float32
 	cachedBuffer                 *text.Buffer
+	cachedFontFamily             string
 	rowCounts                    map[int]int
 	rowTree                      map[int]int
 	indexedLines                 int
@@ -307,6 +309,23 @@ func (e *Editor) ReleaseView() {
 
 func (e *Editor) SetFontSize(size float32) {
 	e.FontSize = max(10, min(32, size))
+	e.invalidateStyle()
+}
+
+func (e *Editor) fontFamily() string {
+	family := strings.TrimSpace(e.FontFamily)
+	if family == "" {
+		return "monospace"
+	}
+	return family
+}
+
+func (e *Editor) SetFontFamily(family string) {
+	family = strings.TrimSpace(family)
+	if e.FontFamily == family {
+		return
+	}
+	e.FontFamily = family
 	e.invalidateStyle()
 }
 

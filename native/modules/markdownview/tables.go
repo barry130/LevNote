@@ -18,7 +18,7 @@ const (
 	tableTooltipBytes             = 512
 	tableColumnLabelBytes         = 96
 	tableCellLines                = 3
-	tableLiteralHint              = "双击单元格或 Tab 聚焦后按 Enter 可编辑单元格原文；“编辑表格源码”保留用于整体结构修改。… 仅省略预览。"
+	tableLiteralHint              = "双击单元格或 Tab 后按 Enter 编辑原文；结构修改请编辑表格源码。"
 	tableReadonlyHint             = "只读表格；完整源码仍在文档中。单元格可聚焦，按 Enter 或双击会说明只读状态。"
 	tableEditButtonLabel          = "编辑表格源码"
 	tableReadonlyLabel            = "只读表格"
@@ -159,7 +159,7 @@ func (v *View) tableRow(c *ui.Context, b markdown.Block, preview previewSnapshot
 	tableRow := b.Table.Rows[row.tableRow]
 
 	grid := tableRowUsableForGrid(v, columns)
-	ui.Column(c).Gap(6).Children(func() {
+	ui.Column(c).Gap(3).Children(func() {
 		if row.tableRow == 0 {
 			// Stacked records already repeat each column's name. Keep their
 			// header compact so the first data record fits beside app chrome.
@@ -187,10 +187,6 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 		ui.Text(c, label).FontSize(11).TextColor(c.Theme().TextMuted).
 			Description(tableLiteralHint).Tooltip(tableLiteralHint)
 	})
-	if !compact {
-		ui.Text(c, tableLiteralHint).FontSize(11).TextColor(c.Theme().TextMuted).
-			MaxLines(2).Ellipsis("…").Tooltip(tableLiteralHint)
-	}
 	if v.host.ReadOnly && !compact {
 		ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(c.Theme().TextMuted).
 			MaxLines(2).Ellipsis("…").Tooltip(boundedTableText(tableReadonlyHint, tableTooltipBytes))
@@ -222,7 +218,7 @@ func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previ
 	button := ui.Button(c, tableEditButtonLabel).Label(tableEditButtonLabel).
 		Tooltip("打开完整表格源码；保留原始字节。").Disabled(reason != "")
 	if compact {
-		button.Height(28).Tooltip("打开完整表格源码；保留原始字节。" + tableLiteralHint)
+		button.Height(28).Tooltip("打开完整表格源码，保留原始字节。")
 	}
 	if reason == "" {
 		button.HandleInput(func(event ui.InputEvent) bool {
@@ -292,7 +288,8 @@ func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previ
 
 func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row previewRow, tableRow markdown.TableRowRef, columns int) {
 	header := row.tableRow == 0
-	ui.Grid(c).Columns(columns).Gap(0).Border(1, c.Theme().Border).Clip().Children(func() {
+	tracks := v.tableColumnTracks(row.tableMetrics, columns)
+	ui.Grid(c).ColumnTracks(tracks...).Gap(0).Border(1, c.Theme().Border).Clip().Children(func() {
 		for index, cell := range tableRow.Cells {
 			index, cell := index, cell
 			value, ok := tableCellLiteral(preview, cell)
@@ -318,8 +315,8 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 					Description(tableCellActionHint).HandleInput(v.tableCellInput(preview, target))
 			}
 			box.Children(func() {
-				text := ui.Text(c, tableVisibleCell(value, ok)).Font("monospace").FontSize(13).
-					LineHeight(1.35).MaxLines(tableCellLines).Ellipsis("…").
+				text := v.tableCellText(c, value, ok).FontSize(13).
+					LineHeight(1.35).MaxLines(tableCellMaxLines(value, ok)).Ellipsis("…").
 					Tooltip(tip).TextAlign(tableAlignment(alignmentAt(preview, row, index)))
 				if !ok || value == "" {
 					text.TextColor(c.Theme().TextMuted)
@@ -353,7 +350,7 @@ func (v *View) drawStackedTableRow(c *ui.Context, preview previewSnapshot, row p
 			if ok && value != "" {
 				tip = boundedTableText(value, tableTooltipBytes)
 			}
-			ui.Grid(c).ColumnTracks(ui.Fixed(76), ui.Fr(1)).Gap(0).Children(func() {
+			ui.Grid(c).ColumnTracks(ui.Fixed(tableStackedLabelWidth), ui.Fr(1)).Gap(0).Children(func() {
 				ui.Box(c).Padding(3, 7).BorderEndWidth(1).BorderColor(c.Theme().Border).Children(func() {
 					ui.Text(c, label).FontSize(11).TextColor(c.Theme().TextMuted).
 						MaxLines(2).Ellipsis("…").Tooltip(tableColumnTooltip(preview, row, index))
@@ -370,8 +367,8 @@ func (v *View) drawStackedTableRow(c *ui.Context, preview previewSnapshot, row p
 						HandleInput(v.tableCellInput(preview, target))
 				}
 				valueBox.Children(func() {
-					text := ui.Text(c, tableVisibleCell(value, ok)).Font("monospace").FontSize(13).
-						LineHeight(1.35).MaxLines(tableCellLines).Ellipsis("…").Tooltip(tip).
+					text := v.tableCellText(c, value, ok).FontSize(13).
+						LineHeight(1.35).MaxLines(tableCellMaxLines(value, ok)).Ellipsis("…").Tooltip(tip).
 						TextAlign(tableAlignment(alignmentAt(preview, row, index))).IgnoreInput(true)
 					if !ok || value == "" {
 						text.TextColor(c.Theme().TextMuted)

@@ -1641,7 +1641,7 @@ func TestClosePersistsOnlyTheRemainingTabs(t *testing.T) {
 	}
 }
 
-func TestCloseDoesNotDiscardTabWhenRemainingDraftIsOversized(t *testing.T) {
+func TestClosePersistsLargeRemainingDraftIndependently(t *testing.T) {
 	dir := t.TempDir()
 	a := newTestApp(t, dir)
 	a.NewDocument("text")
@@ -1652,54 +1652,47 @@ func TestCloseDoesNotDiscardTabWhenRemainingDraftIsOversized(t *testing.T) {
 	retained.Editor.ReplaceText(nil, "small draft")
 	a.Persist()
 
+	if err := retained.Doc.Buffer.SetSelection(0, retained.Doc.Buffer.LenUTF16()); err != nil {
+		t.Fatal(err)
+	}
 	retained.Editor.ReplaceText(nil, strings.Repeat("x", session.MaxDraftBytes+1))
 	remaining, active := tabsAfterRemoval(a.Tabs, a.Active, 0)
-	if a.commitClose(remaining, active, func() { a.removeTab(0) }) {
-		t.Fatal("close succeeded while the remaining draft could not be persisted")
+	if !a.commitClose(remaining, active, func() { a.removeTab(0) }) {
+		t.Fatalf("close failed while persisting a supported large draft: %s", a.lastPersistError)
 	}
-	if len(a.Tabs) != 2 || a.Tabs[0] != discard || a.Tabs[1] != retained {
-		t.Fatal("failed recovery update removed the explicitly discarded tab")
+	if len(a.Tabs) != 1 || a.Tabs[0] != retained {
+		t.Fatal("close did not remove only the explicitly discarded tab")
 	}
 	snapshot, issues := session.Load(filepath.Join(dir, "session.json"))
-	if len(issues) != 0 || len(snapshot.Tabs) != 2 {
-		t.Fatalf("old recovery snapshot was overwritten or removed: tabs=%d issues=%#v", len(snapshot.Tabs), issues)
+	if len(issues) != 0 || len(snapshot.Tabs) != 1 ||
+		snapshot.Tabs[0].Draft == nil || *snapshot.Tabs[0].Draft != strings.Repeat("x", session.MaxDraftBytes+1) {
+		t.Fatalf("large recovery draft was not retained: tabs=%d issues=%#v", len(snapshot.Tabs), issues)
 	}
 }
 
-func TestCloseRejectsEscapeHeavyRecoveryBeforeChangingWorkflow(t *testing.T) {
+func TestClosePersistsEscapeHeavyDraftOutsideTheManifest(t *testing.T) {
 	dir := t.TempDir()
 	a := newTestApp(t, dir)
 	a.NewDocument("text")
 	previous := a.Current()
 	previous.Editor.ReplaceText(nil, "previous recovery")
 	a.Persist()
-	before, err := os.ReadFile(filepath.Join(dir, "session.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
 
 	a.NewDocument("text")
 	retained := a.Current()
-	// Three MiB is below the raw per-draft limit, but each NUL expands sixfold
-	// in JSON and exceeds the 16 MiB recovery-file budget.
 	retained.Editor.ReplaceText(nil, strings.Repeat("\x00", 3<<20))
 	a.closeDialog = func(*Tab) (closeDecision, error) { return closeDiscard, nil }
 
-	if a.CloseTab(0) {
-		t.Fatal("close succeeded while the escape-heavy remaining draft could not be persisted")
+	if !a.CloseTab(0) {
+		t.Fatalf("close rejected an independently stored draft: %s", a.lastPersistError)
 	}
-	if len(a.Tabs) != 2 || a.Tabs[0] != previous || a.Tabs[1] != retained || a.Active != 1 {
-		t.Fatalf("failed close changed the tab workflow: active=%d tabs=%#v", a.Active, a.Tabs)
+	if len(a.Tabs) != 1 || a.Tabs[0] != retained || a.Active != 0 {
+		t.Fatalf("successful close left the wrong workflow: active=%d tabs=%#v", a.Active, a.Tabs)
 	}
-	after, err := os.ReadFile(filepath.Join(dir, "session.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if string(after) != string(before) {
-		t.Fatal("escape-heavy preflight failure overwrote the previous recovery")
-	}
-	if !strings.Contains(a.lastPersistError, "existing recovery file kept") {
-		t.Fatalf("encoded recovery rejection was not disclosed: %q", a.lastPersistError)
+	snapshot, issues := session.Load(filepath.Join(dir, "session.json"))
+	if len(issues) != 0 || len(snapshot.Tabs) != 1 || snapshot.Tabs[0].Draft == nil ||
+		*snapshot.Tabs[0].Draft != strings.Repeat("\x00", 3<<20) {
+		t.Fatalf("escape-heavy recovery was not restored: tabs=%d issues=%#v", len(snapshot.Tabs), issues)
 	}
 }
 
@@ -1721,10 +1714,10 @@ func TestCloseStopsBeforeCapturingAggregateOversizedRecovery(t *testing.T) {
 	if len(a.Tabs) != session.MaxDraftAggregateBytes/session.MaxDraftBytes+2 {
 		t.Fatal("aggregate recovery failure changed the open tabs")
 	}
+	snapshot, issues := session.Load(filepath.Join(dir, "session.json"))
 	if !strings.Contains(a.lastPersistError, "现有恢复快照保持不变") {
 		t.Fatalf("aggregate preflight was not disclosed: %q", a.lastPersistError)
 	}
-	snapshot, issues := session.Load(filepath.Join(dir, "session.json"))
 	if len(issues) != 0 || len(snapshot.Tabs) != 1 ||
 		snapshot.Tabs[0].Draft == nil || *snapshot.Tabs[0].Draft != "previous recovery" {
 		t.Fatalf("previous recovery changed after aggregate preflight failure: %#v issues=%#v", snapshot, issues)

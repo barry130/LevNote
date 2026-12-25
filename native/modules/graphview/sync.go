@@ -71,6 +71,7 @@ func (v *view) ensureSynced(c *ui.Context) {
 		gestureWarning = err.Error()
 	}
 	v.lastSynced, v.syncedBuffer = current, v.host.Buffer
+	v.pendingDiagramCenter = diagramCellPosition{}
 	v.clearParsedCache()
 	v.syncError = nil
 	selected := v.selectedID

@@ -327,7 +327,6 @@ func cloneTagSelectionSet(set text.SelectionSet) text.SelectionSet {
 	return text.SelectionSet{Ranges: append([]text.Range(nil), set.Ranges...), Primary: set.Primary}
 }
 
-
 func (v *view) captureTag(action int, info tagPresentation, ordinals ...int) tagGesture {
 	ordinal := 0
 	if len(ordinals) > 0 {
@@ -377,7 +376,10 @@ func clampTagSelections(source string, set text.SelectionSet) (text.SelectionSet
 	if len(set.Ranges) == 0 || len(set.Ranges) > text.MaxSelections || set.Primary < 0 || set.Primary >= len(set.Ranges) {
 		return text.SelectionSet{}, false, text.ErrSelectionSet
 	}
-	type endpoint struct{ offset, rangeIndex int; anchor bool }
+	type endpoint struct {
+		offset, rangeIndex int
+		anchor             bool
+	}
 	points := make([]endpoint, 0, len(set.Ranges)*2)
 	for i, r := range set.Ranges {
 		points = append(points, endpoint{r.Anchor, i, true}, endpoint{r.Head, i, false})
@@ -385,18 +387,30 @@ func clampTagSelections(source string, set text.SelectionSet) (text.SelectionSet
 	sort.Slice(points, func(i, j int) bool { return points[i].offset < points[j].offset })
 	maxOffset := 0
 	for _, r := range source {
-		if r > 0xffff { maxOffset += 2 } else { maxOffset++ }
+		if r > 0xffff {
+			maxOffset += 2
+		} else {
+			maxOffset++
+		}
 	}
 	changed := false
 	for i := range points {
-		if points[i].offset < 0 { points[i].offset = 0; changed = true }
-		if points[i].offset > maxOffset { points[i].offset = maxOffset; changed = true }
+		if points[i].offset < 0 {
+			points[i].offset = 0
+			changed = true
+		}
+		if points[i].offset > maxOffset {
+			points[i].offset = maxOffset
+			changed = true
+		}
 	}
 	unit := 0
 	point := 0
 	for _, r := range source {
 		width := 1
-		if r > 0xffff { width = 2 }
+		if r > 0xffff {
+			width = 2
+		}
 		next := unit + width
 		for point < len(points) && points[point].offset <= next {
 			if points[point].offset > unit && points[point].offset < next {
@@ -409,39 +423,89 @@ func clampTagSelections(source string, set text.SelectionSet) (text.SelectionSet
 	}
 	result := cloneTagSelectionSet(set)
 	for _, p := range points {
-		if p.anchor { result.Ranges[p.rangeIndex].Anchor = p.offset } else { result.Ranges[p.rangeIndex].Head = p.offset }
+		if p.anchor {
+			result.Ranges[p.rangeIndex].Anchor = p.offset
+		} else {
+			result.Ranges[p.rangeIndex].Head = p.offset
+		}
 	}
 	normalized, didNormalize, err := normalizeClampedSelections(result)
-	if err != nil { return text.SelectionSet{}, false, err }
+	if err != nil {
+		return text.SelectionSet{}, false, err
+	}
 	return normalized, changed || didNormalize, nil
 }
 
 func normalizeClampedSelections(set text.SelectionSet) (text.SelectionSet, bool, error) {
-	if len(set.Ranges) == 0 || len(set.Ranges) > text.MaxSelections || set.Primary < 0 || set.Primary >= len(set.Ranges) { return text.SelectionSet{}, false, text.ErrSelectionSet }
+	if len(set.Ranges) == 0 || len(set.Ranges) > text.MaxSelections || set.Primary < 0 || set.Primary >= len(set.Ranges) {
+		return text.SelectionSet{}, false, text.ErrSelectionSet
+	}
 	parts := make([]text.Range, 0, len(set.Ranges))
 	owners := make([]bool, 0, len(set.Ranges))
-	for i, r := range set.Ranges { if r.Start() != r.End() { parts = append(parts, r); owners = append(owners, i == set.Primary) } }
-	order := make([]int, len(parts)); for i := range order { order[i] = i }
+	for i, r := range set.Ranges {
+		if r.Start() != r.End() {
+			parts = append(parts, r)
+			owners = append(owners, i == set.Primary)
+		}
+	}
+	order := make([]int, len(parts))
+	for i := range order {
+		order[i] = i
+	}
 	sort.SliceStable(order, func(i, j int) bool { return parts[order[i]].Start() < parts[order[j]].Start() })
-	merged := make([]text.Range, 0, len(parts)); primary := make([]bool, 0, len(parts))
+	merged := make([]text.Range, 0, len(parts))
+	primary := make([]bool, 0, len(parts))
 	for _, index := range order {
 		r := parts[index]
-		if len(merged) == 0 || r.Start() >= merged[len(merged)-1].End() { merged = append(merged, r); primary = append(primary, owners[index]); continue }
-		last := len(merged)-1; start, end := merged[last].Start(), max(merged[last].End(), r.End()); backward := merged[last].Anchor > merged[last].Head
-		if owners[index] { backward = r.Anchor > r.Head }; merged[last] = text.Range{Anchor:start, Head:end}; if backward { merged[last] = text.Range{Anchor:end, Head:start} }; primary[last] = primary[last] || owners[index]
+		if len(merged) == 0 || r.Start() >= merged[len(merged)-1].End() {
+			merged = append(merged, r)
+			primary = append(primary, owners[index])
+			continue
+		}
+		last := len(merged) - 1
+		start, end := merged[last].Start(), max(merged[last].End(), r.End())
+		backward := merged[last].Anchor > merged[last].Head
+		if owners[index] {
+			backward = r.Anchor > r.Head
+		}
+		merged[last] = text.Range{Anchor: start, Head: end}
+		if backward {
+			merged[last] = text.Range{Anchor: end, Head: start}
+		}
+		primary[last] = primary[last] || owners[index]
 	}
 	nonempty := len(merged)
 	for i, r := range set.Ranges {
-		if r.Start() != r.End() { continue }
-		p := r.Head; at := sort.Search(nonempty, func(j int) bool { return merged[j].End() >= p })
-		if at < nonempty && merged[at].End() == p && at+1 < nonempty && merged[at+1].Start() == p { at++ }
-		if at < nonempty && merged[at].Start() <= p { primary[at] = primary[at] || i == set.Primary; continue }
-		merged = append(merged, r); primary = append(primary, i == set.Primary)
+		if r.Start() != r.End() {
+			continue
+		}
+		p := r.Head
+		at := sort.Search(nonempty, func(j int) bool { return merged[j].End() >= p })
+		if at < nonempty && merged[at].End() == p && at+1 < nonempty && merged[at+1].Start() == p {
+			at++
+		}
+		if at < nonempty && merged[at].Start() <= p {
+			primary[at] = primary[at] || i == set.Primary
+			continue
+		}
+		merged = append(merged, r)
+		primary = append(primary, i == set.Primary)
 	}
-	order = make([]int, len(merged)); for i := range order { order[i] = i }; sort.SliceStable(order, func(i, j int) bool { return merged[order[i]].Start() < merged[order[j]].Start() })
+	order = make([]int, len(merged))
+	for i := range order {
+		order[i] = i
+	}
+	sort.SliceStable(order, func(i, j int) bool { return merged[order[i]].Start() < merged[order[j]].Start() })
 	result := text.SelectionSet{Ranges: make([]text.Range, len(order)), Primary: -1}
-	for i, index := range order { result.Ranges[i] = merged[index]; if primary[index] { result.Primary = i } }
-	if result.Primary < 0 { return text.SelectionSet{}, false, text.ErrSelectionSet }
+	for i, index := range order {
+		result.Ranges[i] = merged[index]
+		if primary[index] {
+			result.Primary = i
+		}
+	}
+	if result.Primary < 0 {
+		return text.SelectionSet{}, false, text.ErrSelectionSet
+	}
 	return result, !sameSelectionSet(result, set), nil
 }
 
@@ -599,74 +663,143 @@ func (v *view) activateTag(g tagGesture) (err error) {
 }
 
 func (v *view) activateTagMove(g tagGesture) error {
-	if g.err != nil { return g.err }
+	if g.err != nil {
+		return g.err
+	}
 	if v.kind != kindMindmap || !v.sameTagGesture(g) || g.buffer.Version() != g.version || g.buffer.ChangeStamp() != g.stamp ||
 		g.buffer.SelectionGeneration() != g.selectionGeneration || !sameSelectionSet(g.buffer.SelectionSet(), g.selections) {
 		return errTagStale
 	}
-	if v.host.ReadOnly { return errors.New("当前文档只读，不能调整标签顺序") }
-	if v.host.SourceMutationError == nil { return errors.New("当前源码输入状态无法确认，不能调整标签顺序；输入仍保留") }
-	if err := v.host.SourceMutationError(v); err != nil { return err }
+	if v.host.ReadOnly {
+		return errors.New("当前文档只读，不能调整标签顺序")
+	}
+	if v.host.SourceMutationError == nil {
+		return errors.New("当前源码输入状态无法确认，不能调整标签顺序；输入仍保留")
+	}
+	if err := v.host.SourceMutationError(v); err != nil {
+		return err
+	}
 	if !v.sameTagGesture(g) || g.buffer.Version() != g.version || g.buffer.ChangeStamp() != g.stamp ||
 		g.buffer.SelectionGeneration() != g.selectionGeneration || !sameSelectionSet(g.buffer.SelectionSet(), g.selections) {
 		return errTagStale
 	}
-	if g.buffer.InGroup() { return text.ErrGroup }
+	if g.buffer.InGroup() {
+		return text.ErrGroup
+	}
 	if v.draft != nil && v.draft.input != nil {
-		if err := v.draft.input.InputActionError(); err != nil { return err }
+		if err := v.draft.input.InputActionError(); err != nil {
+			return err
+		}
 	}
 	if v.tagDraft != nil && v.tagDraft.input != nil {
-		if err := v.tagDraft.input.InputActionError(); err != nil { return err }
+		if err := v.tagDraft.input.InputActionError(); err != nil {
+			return err
+		}
 	}
 	if v.search.open {
 		for _, input := range []*editor.Editor{v.search.query, v.search.replacement} {
-			if input != nil { if err := input.InputActionError(); err != nil { return err } }
+			if input != nil {
+				if err := input.InputActionError(); err != nil {
+					return err
+				}
+			}
 		}
-		if v.fieldSearchBusy() { return errors.New("请先完成或放弃字段查找输入，再调整标签顺序") }
+		if v.fieldSearchBusy() {
+			return errors.New("请先完成或放弃字段查找输入，再调整标签顺序")
+		}
 	}
-	if v.draftError != nil { return v.draftError }
-	if err := v.previewSizeError(); err != nil { return err }
-	if v.pendingTagDraft() || v.pendingReorderFieldDraft() { return errTagPending }
+	if v.draftError != nil {
+		return v.draftError
+	}
+	if v.tagError != nil {
+		return v.tagError
+	}
+	if err := v.previewSizeError(); err != nil {
+		return err
+	}
+	if v.pendingTagDraft() || v.pendingReorderFieldDraft() {
+		return errTagPending
+	}
 	beforeText := g.buffer.String()
-	if len(beforeText) > mindmap.DefaultMaxBytes { return errMindmapPreviewTooLarge }
+	if len(beforeText) > mindmap.DefaultMaxBytes {
+		return errMindmapPreviewTooLarge
+	}
 	before, _, err := mindmap.Parse([]byte(beforeText), mindmap.ParseOptions{})
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	node, ok := before.FindNode(g.nodeID)
 	values, present := tagValues(node)
-	if !ok || present != g.present || !tagListsEqual(values, g.tags, false) { return errTagStale }
-	if err := tagBudget(values); err != nil { return err }
+	if !ok || present != g.present || !tagListsEqual(values, g.tags, false) {
+		return errTagStale
+	}
+	if err := tagBudget(values); err != nil {
+		return err
+	}
 	to := g.ordinal
-	if g.action == tagMoveUp { to-- } else { to++ }
-	if g.ordinal < 0 || g.ordinal >= len(values) || to < 0 || to >= len(values) { return errTagStale }
-	if err := before.MoveTag(g.nodeID, g.ordinal, to); err != nil { return err }
-	if !before.Dirty() { return nil }
+	if g.action == tagMoveUp {
+		to--
+	} else {
+		to++
+	}
+	if g.ordinal < 0 || g.ordinal >= len(values) || to < 0 || to >= len(values) {
+		return errTagStale
+	}
+	if err := before.MoveTag(g.nodeID, g.ordinal, to); err != nil {
+		return err
+	}
+	if !before.Dirty() {
+		return nil
+	}
 	serialized, err := before.Serialize(mindmap.SerializeOptions{})
-	if err != nil { return err }
-	if len(serialized) > mindmap.DefaultMaxBytes { return errMindmapPreviewTooLarge }
+	if err != nil {
+		return err
+	}
+	if len(serialized) > mindmap.DefaultMaxBytes {
+		return errMindmapPreviewTooLarge
+	}
 	checked, _, err := mindmap.Parse(serialized, mindmap.ParseOptions{})
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	checkedNode, ok := checked.FindNode(g.nodeID)
 	checkedTags, _ := tagValues(checkedNode)
-	if !ok || len(checkedTags) != len(values) || tagBudget(checkedTags) != nil { return errTagStale }
+	if !ok || len(checkedTags) != len(values) || tagBudget(checkedTags) != nil {
+		return errTagStale
+	}
 	for i, tag := range checkedTags {
 		want := values[i]
-		if i == g.ordinal { want = values[to] } else if g.action == tagMoveUp && i == to { want = values[g.ordinal] } else if g.action == tagMoveDown && i == to { want = values[g.ordinal] }
+		if i == g.ordinal {
+			want = values[to]
+		} else if g.action == tagMoveUp && i == to {
+			want = values[g.ordinal]
+		} else if g.action == tagMoveDown && i == to {
+			want = values[g.ordinal]
+		}
 		if tag.Object != want.Object || tag.Text != want.Text || tag.ClassName != want.ClassName || tag.ClassNameSet != want.ClassNameSet || tag.StyleSet != want.StyleSet || !objectsEqual(tag.Style, want.Style) || !objectsEqual(tag.Extra, want.Extra) {
 			return errors.New("标签顺序序列化核对失败；原文仍保留")
 		}
 	}
-	if string(serialized) == beforeText { return nil }
+	if string(serialized) == beforeText {
+		return nil
+	}
 	if !v.sameTagGesture(g) || g.buffer.Version() != g.version || g.buffer.ChangeStamp() != g.stamp ||
 		g.buffer.SelectionGeneration() != g.selectionGeneration || !sameSelectionSet(g.buffer.SelectionSet(), g.selections) || g.buffer.InGroup() {
 		return errTagStale
 	}
 	afterSelections, clamped, err := clampTagSelections(string(serialized), g.selections)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	history := g.buffer.History()
 	changed, err := g.buffer.ApplyPatchUTF16(g.version, g.selectionGeneration,
 		[]text.PatchEdit{{Start: 0, End: text.UTF16Len(beforeText), OldText: beforeText, NewText: string(serialized)}}, afterSelections)
-	if err != nil { return err }
-	if !changed { return nil }
+	if err != nil {
+		return err
+	}
+	if !changed {
+		return nil
+	}
 	afterHistory := g.buffer.History()
 	trimmed := afterHistory.Truncated && afterHistory.UndoDepth <= history.UndoDepth
 	normalized := !sameSelectionSet(g.buffer.SelectionSet(), afterSelections)
@@ -679,19 +812,31 @@ func (v *view) activateTagMove(g tagGesture) error {
 	if clamped || normalized {
 		v.addWarning("标签顺序已调整并重新序列化源码；部分选区已夹取或合并，撤销可恢复原选区")
 	}
-	if trimmed { v.addWarning("标签顺序已调整；为保留本次完整撤销记录，部分较早撤销记录已裁剪") }
-	if v.host.Changed != nil { v.host.Changed() }
+	if trimmed {
+		v.addWarning("标签顺序已调整；为保留本次完整撤销记录，部分较早撤销记录已裁剪")
+	}
+	if v.host.Changed != nil {
+		v.host.Changed()
+	}
 	return nil
 }
 
 func (v *view) pendingReorderFieldDraft() bool {
-	if v.flushing { return true }
+	if v.flushing {
+		return true
+	}
 	d := v.draft
-	if d == nil { return false }
-	if _, composing := d.input.MarkedRange(); composing { return true }
+	if d == nil {
+		return false
+	}
+	if _, composing := d.input.MarkedRange(); composing {
+		return true
+	}
 	buffer := d.input.Buffer
 	version := buffer.Version()
-	if d.pendingKnown && d.pendingVersion == version { return d.pending }
+	if d.pendingKnown && d.pendingVersion == version {
+		return d.pending
+	}
 	// Never String() an unbounded or unexpectedly detached draft while deciding
 	// whether this unrelated source action may proceed. Unknown state fails closed.
 	if buffer.LenBytes() > mindmap.DefaultMaxBytes || d.buffer != v.host.Buffer || d.nodeID != v.selectedID {
@@ -703,9 +848,13 @@ func (v *view) pendingReorderFieldDraft() bool {
 }
 
 func objectsEqual(a, b mindmap.Object) bool {
-	if len(a.Members) != len(b.Members) { return false }
+	if len(a.Members) != len(b.Members) {
+		return false
+	}
 	for i := range a.Members {
-		if a.Members[i].Key != b.Members[i].Key || !bytes.Equal(a.Members[i].Raw, b.Members[i].Raw) { return false }
+		if a.Members[i].Key != b.Members[i].Key || !bytes.Equal(a.Members[i].Raw, b.Members[i].Raw) {
+			return false
+		}
 	}
 	return true
 }

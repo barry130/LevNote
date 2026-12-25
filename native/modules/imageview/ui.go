@@ -7,60 +7,88 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
+func imageSVG(body string) *ui.SVG {
+	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">` + body + `</svg>`))
+}
+
+var (
+	imageFitIcon     = imageSVG(`<path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>`)
+	imageZoomOutIcon = imageSVG(`<path d="M5 12h14"/>`)
+	imageZoomInIcon  = imageSVG(`<path d="M12 5v14M5 12h14"/>`)
+	imageBytesIcon   = imageSVG(`<path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>`)
+)
+
+func imageIconButton(c *ui.Context, key, label string, icon *ui.SVG, disabled bool, tooltip string) ui.Element {
+	theme := c.Theme()
+	b := ui.Button(c.Key(key), "").Label(label).Tooltip(tooltip).
+		Width(28).Height(28).Padding(0).Radius(6).Shrink(0).
+		Border(1, theme.Border).TextColor(theme.TextMuted).Disabled(disabled)
+	if b.Pressed() {
+		b.Background(theme.SurfacePressed)
+	} else if b.Hovered() {
+		b.Background(theme.SurfaceHover).TextColor(theme.Text)
+	} else {
+		b.Background(theme.Surface)
+	}
+	b.Children(func() {
+		ui.Icon(c, icon).Size(14, 14)
+	})
+	return b
+}
+
 func (v *view) drawToolbar(c *ui.Context) {
 	theme := c.Theme()
 	hasImage := v.bitmap != nil
 	ui.Column(c).
 		Key("image-toolbar").
 		Shrink(0).
-		MinHeight(46).
-		Padding(6, 12).
-		Gap(4).
-		Background(theme.Surface).
-		Border(1, theme.Border).
+		MinHeight(44).
+		Padding(6, 14).
+		Gap(6).
+		Background(theme.Background).
+		DrawOver(func(p *ui.Painter, r ui.Rect) {
+			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, theme.Border, 0)
+		}).
 		Children(func() {
-			ui.Row(c).Key("image-zoom-controls").FillWidth().Wrap().Gap(6).
+			ui.Row(c).Key("image-zoom-controls").FillWidth().Wrap().Gap(6).AlignItems(ui.Center).
 				Tooltip("图片区域获焦后：方向键移动").Children(func() {
-				if ui.Button(c, "适合窗口").Shrink(0).Label("适合窗口").Height(30).Disabled(!hasImage).
-					Tooltip("适合窗口：0").Clicked() {
+				if imageIconButton(c, "img-fit", "适合窗口", imageFitIcon, !hasImage, "适合窗口 · 0").Clicked() {
 					v.fitMode()
 					v.canvas.Focus()
 				}
-				if ui.Button(c, "100%").Shrink(0).Label("按百分之百显示").Height(30).Disabled(!hasImage).
-					Tooltip("100%：1").Clicked() {
+				if ui.Button(c.Key("img-100"), "100%").Shrink(0).Label("按百分之百显示").Height(28).Padding(0, 8).Radius(6).Font("monospace").FontSize(11.5).Disabled(!hasImage).
+					Tooltip("原始尺寸 100% · 1").Clicked() {
 					v.zoomToCenter(1)
 					v.canvas.Focus()
 				}
-				if ui.Button(c, "减小").Shrink(0).Label("减小图片显示").Height(30).
-					Disabled(!hasImage || v.viewport.zoom <= MinZoom).
-					Tooltip("减小：-").Clicked() {
+				if imageIconButton(c, "img-zoom-out", "减小图片显示", imageZoomOutIcon, !hasImage || v.viewport.zoom <= MinZoom, "缩小 · -").Clicked() {
 					v.zoomAroundCenter(1 / 1.25)
 					v.canvas.Focus()
 				}
 				ui.Text(c, fmt.Sprintf("%d%%", percent(v.viewport.zoom))).
 					Label("当前缩放比例").
+					Font("monospace").
 					FontSize(12).
+					TextColor(theme.TextMuted).
 					Width(48).
 					NoWrap()
-				if ui.Button(c, "增大").Shrink(0).Label("增大图片显示").Height(30).
-					Disabled(!hasImage || v.viewport.zoom >= MaxZoom).
-					Tooltip("增大：+ / =").Clicked() {
+				if imageIconButton(c, "img-zoom-in", "增大图片显示", imageZoomInIcon, !hasImage || v.viewport.zoom >= MaxZoom, "放大 · + / =").Clicked() {
 					v.zoomAroundCenter(1.25)
 					v.canvas.Focus()
 				}
 			})
-			ui.Row(c).Key("image-details").FillWidth().Shrink(0).Justify(ui.End).Gap(6).Children(func() {
+			ui.Row(c).Key("image-details").FillWidth().Shrink(0).Justify(ui.End).Gap(8).AlignItems(ui.Center).Children(func() {
 				if meta := v.metadata(); meta != "" {
 					ui.Text(c, meta).
 						Label("图片元数据").
 						Grow(1).
 						MinWidth(0).
-						FontSize(12).
+						FontSize(11.5).
 						TextColor(theme.TextMuted).
 						MaxLines(1).
 						Ellipsis("…")
 				}
-				if v.host.ShowSource != nil && ui.Button(c, "查看字节").Label("查看只读字节").Height(30).Clicked() {
+				if v.host.ShowSource != nil && imageIconButton(c, "img-bytes", "查看只读字节", imageBytesIcon, false, "查看只读字节").Clicked() {
 					v.requestSource()
 				}
 			})
@@ -90,7 +118,7 @@ func (v *view) drawViewport(p *ui.Painter, r ui.Rect) {
 	changed := oldCanvasRect != r
 	v.canvasRect = r
 	theme := p.Theme()
-	p.Fill(r, theme.Background, 0)
+	p.Fill(r, theme.SurfaceHover.Alpha(0.28), 0)
 
 	if v.bitmap == nil {
 		return

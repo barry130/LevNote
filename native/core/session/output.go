@@ -81,7 +81,9 @@ func writeExactly(w io.Writer, data []byte) error {
 func writeSnapshotJSON(w io.Writer, snapshot Snapshot, expected int) error {
 	exact := newEncodedSessionWriter(w, expected)
 	var encoded any = snapshot
-	if hasBinaryTab(snapshot) {
+	if snapshot.Version == recoveryVersion {
+		encoded = newRecoverySnapshotWire(snapshot)
+	} else if hasBinaryTab(snapshot) {
 		encoded = newSnapshotWire(snapshot)
 	}
 	if err := json.NewEncoder(exact).Encode(encoded); err != nil {

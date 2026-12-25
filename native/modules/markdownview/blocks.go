@@ -7,23 +7,58 @@ import (
 	"levnote.local/native/formats/markdown"
 )
 
+func (v *View) monoFont() string {
+	if v != nil && v.host.MonoFont != nil {
+		if family := v.host.MonoFont(); family != "" {
+			return family
+		}
+	}
+	return "monospace"
+}
+
 func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, row previewRow) {
 	switch b.Kind {
 	case markdown.BlockHeading:
-		sizes := []float32{30, 25, 21, 19, 17, 16}
-		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).FontSize(sizes[max(0, min(5, b.Level-1))]).Bold().Selectable()
+		sizes := []float32{30, 23, 19, 16.5, 15.5, 14.5}
+		level := max(0, min(5, b.Level-1))
+		topPad := float32(6)
+		if level == 0 {
+			topPad = 4
+		} else if level == 1 {
+			topPad = 14
+		} else if level == 2 {
+			topPad = 10
+		}
+		heading := v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
+			FontSize(sizes[level]).FontWeight(600).Padding(topPad, 0, 4, 0).Selectable()
+		if level == 0 {
+			heading.LetterSpacing(-0.55)
+		} else if level == 1 {
+			heading.LetterSpacing(-0.3)
+		}
+		if level == 1 {
+			theme := c.Theme()
+			heading.Padding(topPad, 0, 8, 0).DrawOver(func(p *ui.Painter, r ui.Rect) {
+				p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, theme.Border.Alpha(0.65), 0)
+			})
+		}
 	case markdown.BlockCode:
-		ui.Column(c).Padding(14).Gap(8).Radius(5).Background(c.Theme().Surface).Children(func() {
-			if b.Language != "" {
-				ui.Text(c, b.Language).FontSize(11).TextColor(c.Theme().TextMuted)
-			}
-			ui.Text(c, b.Text).Font("monospace").FontSize(14).Selectable()
-		})
+		v.codeBlock(c, b, preview, row)
 	case markdown.BlockList:
 		// Lists are flattened by the virtual preview; never build all items
 		// inside one otherwise-visible block.
 	case markdown.BlockQuote:
-		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).Padding(12).Background(c.Theme().Surface).TextColor(c.Theme().TextMuted).FontSize(16).Selectable()
+		theme := c.Theme()
+		quoteBg := theme.SurfaceHover.Alpha(0.28)
+		if theme.Dark {
+			quoteBg = ui.RGBA(255, 255, 255, 0.03)
+		}
+		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
+			Padding(12, 18, 12, 20).Radius(8).Background(quoteBg).
+			TextColor(theme.TextMuted).FontSize(15).LineHeight(1.72).Selectable().
+			DrawOver(func(p *ui.Painter, r ui.Rect) {
+				p.Fill(ui.Rect{X: r.X + 4, Y: r.Y + 8, W: 3, H: max(float32(0), r.H-16)}, theme.TextMuted.Alpha(0.45), 1.5)
+			})
 	case markdown.BlockDivider:
 		ui.Divider(c)
 	case markdown.BlockDocBlock:
@@ -31,7 +66,7 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 	case markdown.BlockTable:
 		v.tableRow(c, b, preview, row)
 	default:
-		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).FontSize(16).LineHeight(1.7).Selectable()
+		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).FontSize(15.5).LineHeight(1.76).Selectable()
 	}
 }
 
@@ -57,7 +92,10 @@ func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarge
 		}
 	})
 }
-func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme) []ui.Span {
+func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme, monoFont string) []ui.Span {
+	if monoFont == "" {
+		monoFont = "monospace"
+	}
 	result := []ui.Span{}
 	cursor := 0
 	for _, in := range inline {
@@ -74,11 +112,16 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 			span.Weight = 700
 		case markdown.InlineItalic:
 			span.Italic = true
+		case markdown.InlineBoldItalic:
+			span.Weight = 700
+			span.Italic = true
+		case markdown.InlineStrike:
+			span.Strikethrough = true
 		case markdown.InlineCode:
-			span.Font = "monospace"
+			span.Font = monoFont
 			span.Background = theme.Surface
-			span.PaddingX = 3
-			span.Radius = 3
+			span.PaddingX = 4
+			span.Radius = 4
 		case markdown.InlineLink:
 			span.Color = linkForeground(theme)
 			span.Underline = true
@@ -86,7 +129,16 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 			// Dense/fallback rows must retain the complete reference syntax.
 			span.Text = value[left:right]
 		}
-		result = append(result, span)
+		if nested := markdown.NestedInline(in); len(nested) > 0 {
+			for _, part := range spans(in.Text, 0, nested, theme, monoFont) {
+				part.Weight = span.Weight
+				part.Italic = span.Italic
+				part.Strikethrough = span.Strikethrough
+				result = append(result, part)
+			}
+		} else {
+			result = append(result, span)
+		}
 		cursor = right
 	}
 	if cursor < len(value) {

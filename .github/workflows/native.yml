@@ -1,0 +1,27 @@
+name: LevNote Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: native
+    env:
+      CGO_ENABLED: '0'
+      GOPROXY: 'off'
+      GOFLAGS: -mod=vendor
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - run: go build ./cmd/...
+      - run: go vet ./core/... ./formats/... ./modules/... ./ui/... ./app ./cmd/...
+      - run: go test -count=1 ./core/... ./formats/... ./modules/... ./ui/... ./app ./cmd/...

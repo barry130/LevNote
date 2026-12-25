@@ -165,11 +165,11 @@ func TestMarkdownRowsRealAdapterBytesUndoModesSaveReopenAndHTML(t *testing.T) {
 	// asynchronously dispatched repository worker has run in this test.
 	html, err := rtab.View.Export("html")
 	wantTable := "<table>\n<thead>\n<tr><th style=\"text-align:left\">名称</th><th style=\"text-align:right\">说明</th></tr>\n</thead>\n<tbody>\n" +
-		"<tr><td style=\"text-align:left\">改&lt;&amp;🙂</td><td style=\"text-align:right\">**字面**</td></tr>\n" +
+		"<tr><td style=\"text-align:left\">改&lt;&amp;🙂</td><td style=\"text-align:right\"><strong>字面</strong></td></tr>\n" +
 		"<tr><td style=\"text-align:left\">🙂</td><td style=\"text-align:right\">[链接](https://example.com)</td></tr>\n</tbody>\n</table>\n"
 	if err != nil || !bytes.Contains(html, []byte(wantTable)) || bytes.Count(html, []byte("<tr>")) != 3 ||
 		!bytes.Contains(html, []byte("<p>表格前的正文</p>")) || !bytes.Contains(html, []byte("<p>表格后的正文</p>")) ||
-		bytes.Contains(html, []byte("href=\"https://example.com")) || bytes.Contains(html, []byte("<strong>字面")) {
+		bytes.Contains(html, []byte("href=\"https://example.com")) || bytes.Contains(html, []byte("**字面**")) {
 		t.Fatalf("row HTML literal/escaped/order oracle failed: %v\n%s", err, html)
 	}
 	if rtab.Doc.Buffer.Version() != version || rtab.Doc.Buffer.Selection() != selection || rtab.Doc.Buffer.History() != history ||

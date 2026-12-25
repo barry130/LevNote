@@ -40,7 +40,7 @@ func TestLanguageHostActualBuiltinAndCustomRoute(t *testing.T) {
 			} else {
 				languageComplete(t, a, q, languageIntent(code.ServiceSymbols))
 				if a.sourceLanguage.status != string(code.ServiceComplete) || len(a.sourceLanguage.result.Symbols) == 0 {
-					t.Fatalf("real symbols missing: %+v", a.sourceLanguage)
+					t.Fatalf("real symbols missing: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 				}
 				for _, symbol := range a.sourceLanguage.result.Symbols {
 					span := symbol.Span

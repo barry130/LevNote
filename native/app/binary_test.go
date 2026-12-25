@@ -411,6 +411,13 @@ func TestNativeImageCopySurvivesNavigationAndClosedTabOutcome(t *testing.T) {
 	a := newTestApp(t, filepath.Join(dir, "config"))
 	a.Open(source)
 	entered, release := make(chan struct{}), make(chan struct{})
+	t.Cleanup(func() {
+		select {
+		case <-release:
+		default:
+			close(release)
+		}
+	})
 	a.binaryLane.close()
 	a.binaryLane = newBinaryLane(func(ctx context.Context, r binaryRequest) binaryOutput {
 		out := executeBinary(ctx, r)

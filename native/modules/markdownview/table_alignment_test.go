@@ -227,7 +227,8 @@ func TestTableAlignmentPostCellLimitRefusal(t *testing.T) {
 
 func TestTableAlignmentRapidContinuationAndHeldRepeat(t *testing.T) {
 	t.Run("rapid-pointer", func(t *testing.T) {
-		buffer := text.New(rowActionSource)
+		source := "# 对齐前置🙂\r\n\r\n" + rowActionSource
+		buffer := text.New(source)
 		v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
 		tester := ui.NewTester(v.Draw, 760, 480)
 		tester.Frame()
@@ -243,13 +244,13 @@ func TestTableAlignmentRapidContinuationAndHeldRepeat(t *testing.T) {
 		}
 		focusAlignment(t, tester, 0, markdown.TableAlignDefault)
 		tester.Key(0, ui.KeyEnter)
-		if v.draft != nil || buffer.String() != rowActionSource || buffer.History().UndoDepth != 0 {
+		if v.draft != nil || buffer.String() != source || buffer.History().UndoDepth != 0 {
 			t.Fatal("noop did not finish initial panel")
 		}
 		cell := tableCellAccess(t, tester, ui.RoleCell, "数据，第 3 行，第 1 列：同")
 		x, y := cell.Bounds.X+cell.Bounds.W/2, cell.Bounds.Y+cell.Bounds.H*3/4
 		tester.ClickAt(x, y) // no virtual-time advance: continuation reopens
-		if v.draft == nil || buffer.String() != rowActionSource {
+		if v.draft == nil || buffer.String() != source {
 			t.Fatal("rapid continuation must actually reopen the selected cell")
 		}
 		button := alignmentButton(t, tester, 0, markdown.TableAlignRight)
@@ -258,12 +259,12 @@ func TestTableAlignmentRapidContinuationAndHeldRepeat(t *testing.T) {
 		}
 		draft, history, version := v.draft, buffer.History(), buffer.Version()
 		tester.ClickAt(x, y)
-		if buffer.String() != rowActionSource || buffer.History() != history || buffer.Version() != version || v.draft != draft || v.tableActionPress.active {
+		if buffer.String() != source || buffer.History() != history || buffer.Version() != version || v.draft != draft || v.tableActionPress.active {
 			t.Fatal("continuation clicked through the panel into alignment")
 		}
 		tester.Advance(time.Second)
 		clickDraftControl(t, tester, "第1列右对齐")
-		if buffer.String() != strings.Replace(rowActionSource, "|---|---|", "|---:|---|", 1) || buffer.History().UndoDepth != 1 || v.draft != nil {
+		if buffer.String() != strings.Replace(source, "|---|---|", "|---:|---|", 1) || buffer.History().UndoDepth != 1 || v.draft != nil {
 			t.Fatal("fresh single click remained blocked")
 		}
 	})

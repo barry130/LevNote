@@ -40,6 +40,7 @@ func TestWorkerExportBundledHostPathAcceptance(t *testing.T) {
 	}
 	root := t.TempDir()
 	source := "# 字🙂\r\n\r\n- [x] task\r\n\r\n| A | B |\r\n| --- | --- |\r\n| <& | **字** |\r\n\r\n[external](https://example.com)\r\n\r\n<script>literal</script>\r\n"
+	source += "\r\n```mermaid\r\n" + repaymentFlow + "```\r\n"
 	path := filepath.Join(root, "bundled.md")
 	originalBytes := append([]byte{0xef, 0xbb, 0xbf}, []byte(source)...)
 	if err := os.WriteFile(path, originalBytes, 0600); err != nil {
@@ -96,10 +97,13 @@ func TestWorkerExportBundledHostPathAcceptance(t *testing.T) {
 			t.Fatal("production warning metadata drift")
 		}
 	}
-	for _, fragment := range []string{`<h1 id="字">字🙂</h1>`, `<input type="checkbox" disabled checked> task`, `<th>A</th>`, `<td>&lt;&amp;</td>`, `<td>**字**</td>`, `<p>external</p>`, `&lt;script&gt;literal&lt;/script&gt;`} {
+	for _, fragment := range []string{`<h1 id="字">字🙂</h1>`, `<input type="checkbox" disabled checked> task`, `<th>A</th>`, `<td>&lt;&amp;</td>`, `<td><strong>字</strong></td>`, `<p>external</p>`, `&lt;script&gt;literal&lt;/script&gt;`} {
 		if !bytes.Contains(got, []byte(fragment)) {
 			t.Fatalf("independent bundled HTML fragment missing: %s", fragment)
 		}
+	}
+	if !bytes.Contains(got, []byte("<svg")) || !bytes.Contains(got, []byte("登记还款流水")) {
+		t.Fatal("bundled Markdown worker did not export the flowchart")
 	}
 	if bytes.Contains(got, []byte(`<a href="https://example.com"`)) || bytes.Contains(got, []byte("<script>")) {
 		t.Fatal("unsafe/raw input became active HTML")

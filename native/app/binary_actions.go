@@ -35,16 +35,19 @@ func (a *App) finishHeadlessBinary(j *binaryJob) {
 	}
 }
 
-func (a *App) openBinaryRequest(path string, kind document.BinaryKind, notice string, reopen *reopenReceipt) bool {
-	j := &binaryJob{op: "open", name: filepath.Base(path), notice: notice, reopen: reopen}
+func (a *App) openBinaryRequest(path string, kind document.BinaryKind, notice string, request openRequest) bool {
+	j := &binaryJob{op: "open", name: filepath.Base(path), notice: notice, reopen: request.reopen, library: request.library}
 	var notify func()
 	var selected bool
 	if !a.updateWait(func() {
 		notify = a.binaryNotify()
-		if j.err = a.checkReopen(reopen); j.err != nil {
+		if j.err = a.checkReopen(request.reopen); j.err != nil {
 			return
 		}
-		if selected = a.selectOpenDuplicate(canonical(path), openRequest{reopen: reopen}); selected {
+		if j.err = a.checkLibraryNavigation(request.library); j.err != nil {
+			return
+		}
+		if selected = a.selectOpenDuplicate(canonical(path), request); selected {
 			return
 		}
 		if j.err = a.admitNewTab(); j.err != nil {
@@ -238,6 +241,12 @@ func (a *App) completeBinaryExplicit(j *binaryJob, out binaryOutput) {
 		}
 		return
 	}
+	if err := a.checkLibraryNavigation(j.library); err != nil {
+		if claimOpen() {
+			a.report(err)
+		}
+		return
+	}
 	path := ""
 	if out.file != nil {
 		path = out.file.Path()
@@ -246,11 +255,11 @@ func (a *App) completeBinaryExplicit(j *binaryJob, out binaryOutput) {
 	}
 	for index, existing := range a.Tabs {
 		if sameNativeFilePath(canonical(existing.path()), canonical(path)) {
-			if j.reopen != nil {
+			if j.reopen != nil || j.library != nil {
 				if !claimOpen() {
 					return
 				}
-				a.selectOpenDuplicate(canonical(path), openRequest{reopen: j.reopen})
+				a.selectOpenDuplicate(canonical(path), openRequest{reopen: j.reopen, library: j.library})
 				return
 			}
 			if !claimOpen() {
@@ -271,6 +280,9 @@ func (a *App) completeBinaryExplicit(j *binaryJob, out binaryOutput) {
 		return
 	}
 	check := a.reopenAdoptionCheck(j.reopen)
+	if j.library != nil {
+		check = func() error { return a.checkLibraryNavigation(j.library) }
+	}
 	if old := a.Current(); old != nil {
 		result := a.flushTabResult(old, "打开图片")
 		switch result.kind {

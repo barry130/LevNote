@@ -94,6 +94,7 @@ type binaryJob struct {
 	err          error
 	abandoned    atomic.Bool
 	reopen       *reopenReceipt
+	library      *libraryNavigation
 }
 
 func (a *App) ensureBinaryLane() *binaryLane {
@@ -299,18 +300,34 @@ func (a *App) deliverBinary() {
 }
 
 func (a *App) binaryDocumentView(c *ui.Context, t *Tab) {
-	ui.Row(c).Height(38).Shrink(0).Padding(5, 12).Gap(6).Children(func() {
-		ui.Text(c, "图片 · 只读").Grow(1).FontSize(12)
-		if ui.Button(c, "图片").Disabled(t.Adapter == nil).Height(28).Clicked() {
-			a.setMode(t, "preview")
+	s := workbenchAppearance(a.Dark)
+	ui.Row(c.Key("binary-toolbar")).Height(38).Shrink(0).Padding(0, 16).Gap(8).AlignItems(ui.Center).
+		Background(s.Theme.Background).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
+	}).Children(func() {
+		ui.Text(c, "图片 · 只读").Grow(1).FontSize(12).TextColor(s.Subtle).SingleLine()
+		ui.Row(c.Key("binary-modes")).Height(28).Shrink(0).Padding(2).Gap(2).Radius(7).Background(s.Track).Border(1, s.Theme.Border).AlignItems(ui.Center).Children(func() {
+			if workbenchSegmentIconButton(c, "binary-mode-preview", "图片", workbenchImageIcon, t.Mode == "preview", t.Adapter == nil, "图片视图", s).Height(22).Clicked() {
+				a.setMode(t, "preview")
+			}
+			if workbenchSegmentIconButton(c, "binary-mode-source", "字节视图", workbenchCodeIcon, t.Mode != "preview", false, "只读字节视图", s).Height(22).Clicked() {
+				a.setMode(t, "source")
+			}
+		})
+		saveCopy := workbenchIconButton(c, "binary-save-copy", "另存副本", workbenchSaveCopyIcon, false, t.Binary == nil || t.Saving, "另存副本").
+			Width(28).Height(28).Radius(7).Border(1, s.Theme.Border)
+		if !saveCopy.Hovered() && !saveCopy.Pressed() {
+			saveCopy.Background(s.Theme.Surface)
 		}
-		if ui.Button(c, "字节视图").Height(28).Clicked() {
-			a.setMode(t, "source")
-		}
-		if ui.Button(c, "另存副本").Disabled(t.Binary == nil || t.Saving).Height(28).Clicked() {
+		if saveCopy.Clicked() {
 			a.Save(t, true)
 		}
-		if ui.Button(c, "重新载入").Disabled(t.Binary == nil).Height(28).Clicked() {
+		reloadBtn := workbenchIconButton(c, "binary-reload", "重新载入", workbenchRefreshIcon, false, t.Binary == nil, "重新载入文件").
+			Width(28).Height(28).Radius(7).Border(1, s.Theme.Border)
+		if !reloadBtn.Hovered() && !reloadBtn.Pressed() {
+			reloadBtn.Background(s.Theme.Surface)
+		}
+		if reloadBtn.Clicked() {
 			a.Reload()
 		}
 	})

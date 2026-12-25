@@ -1,51 +1,13 @@
-node_modules/
-dist/
 *.local
 .DS_Store
-.vite/
-
-# 包管理器是 pnpm（package.json 的 packageManager 字段），锁文件只有 pnpm-lock.yaml。
-# 这条挡的是「顺手 npm install」再生出一份 package-lock.json 被误提交 ——
-# 两份锁文件并存时「到底哪份是真的」没人答得上来。
-package-lock.json
-yarn.lock
-
-# Rust 构建产物
-src-tauri/target/
-
-# tauri-build 生成的 capability 校验 schema，属于构建产物不进版本库
-src-tauri/gen/schemas/
-
-# 编辑器与系统临时文件
 *.swp
 Thumbs.db
-
-# AI 助手的项目记忆，属于工具状态而非源码
 .workbuddy-ai/
-
-# V3（长文档输入延迟）的压测材料是生成物，脚本才是资产
+.localtools/
 docs/samples/v3-longdoc*.md
-
-# V3 自动化的两个本地产物：Edge 调试用的一次性用户目录、跑出来的 JSON 读数
-.v3-edge-*/
-.v3-out/
-
-# V2（mind-elixir 500 节点压测）跑出来的 JSON 读数。
-# 压测台（v2-page.html）与探针（v2-probe.mjs）是资产，读数不是 —— 它们随机器负载漂。
-.v2-out/
-
-# V1（drawio 查看器能否独立渲染）下下来的第三方产物与读数。
-# 产物是**被观测的对象**：viewer.min.js 2.7 MB、viewer-static 4.1 MB、stencils.min.js 7.3 MB，
-# 加起来十几 MB，且它们随上游版本变 —— 脚本（v1-samples / v1-page / v1-run）才是资产。
-# 重新拿到产物的方式写在 v1-run.mjs 的报错提示里（本机只有 Python urllib 能过代理）。
-.v1-out/
-
-# 原生版的本地工具链、构建缓存与可执行产物（均可由 scripts 重建）
 native/tools/
+native/build/
 native/build-cache/
 native/bin/
 native/artifacts/
 native/*.exe
-
-# Current local Windows toolchain/cache/evidence; not product source.
-.localtools/

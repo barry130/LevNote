@@ -21,6 +21,7 @@ func (v *view) drawCanvas(p *ui.Painter, r ui.Rect) {
 	if !v.fitted {
 		v.fitCanvas()
 	}
+	v.centerPendingDiagramCell()
 	v.centerOutlineTarget()
 	v.drawGrid(p, r, theme)
 	p.Clip(r, 0, func() {
@@ -150,12 +151,19 @@ func (v *view) drawDiagram(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 		}
 		v.frameEdges++
 		color := theme.TextMuted
-		if value := graphStyleValue(edge.Style, "strokeColor"); value != "" {
+		selected := v.drawioSelected(edge.ID)
+		if selected {
+			color = theme.Accent
+		} else if value := graphStyleValue(edge.Style, "strokeColor"); value != "" {
 			if parsed, ok := graphColor(value); ok {
 				color = parsed
 			}
 		}
-		p.StrokePolyline(points, max32(1.1, 1.5*v.zoom), color)
+		stroke := max32(1.1, 1.5*v.zoom)
+		if selected {
+			stroke = max32(2.6, 2.4*v.zoom)
+		}
+		p.StrokePolyline(points, stroke, color)
 		drawArrow(p, points[len(points)-2], points[len(points)-1], color, v.zoom)
 	}
 	for _, node := range page.Model.Nodes {

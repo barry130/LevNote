@@ -60,11 +60,11 @@ func TestLayoutRecoveryStackedTableBodyAboveAddParagraph(t *testing.T) {
 				cell := requireMarkdownCellAccess(t, tester, ui.RoleCell, name)
 				requireRecoveryLayoutRect(t, name, cell.Bounds, add.Y)
 			}
-			literal, ok := tester.Find("**字面**")
+			formatted, ok := tester.Find("字面")
 			if !ok {
-				t.Fatal("literal body text disappeared")
+				t.Fatal("formatted body text disappeared")
 			}
-			requireRecoveryLayoutRect(t, "literal body text", literal, add.Y)
+			requireRecoveryLayoutRect(t, "formatted body text", formatted, add.Y)
 			if buffer.String() != markdownTablesScreenshotBody || buffer.Version() != version ||
 				buffer.Selection() != selection || buffer.History() != history || tab.Doc.Dirty() {
 				t.Fatal("layout settling changed source, selection, history or dirty state")

@@ -49,6 +49,35 @@ func (v *view) focusTagControl(c *ui.Context, input *editor.Editor, target *ui.H
 	target.Focus()
 }
 
+func (v *view) tagActionFocusTarget(info tagPresentation, reason error) *ui.Handle {
+	if reason != nil || v.pendingDraft() {
+		return &v.tagHandle
+	}
+	if v.pendingTagDraft() {
+		return &v.tagAddHandle
+	}
+	if info.count > 1 {
+		return &v.tagMoveDownHandle
+	}
+	if info.count > 0 {
+		return &v.tagClearHandle
+	}
+	return &v.tagHandle
+}
+
+func (v *view) focusTagAction(c *ui.Context, info tagPresentation, reason error) {
+	target := v.tagActionFocusTarget(info, reason)
+	if v.tagDraft != nil {
+		v.focusTagControl(c, v.tagDraft.input, target)
+		return
+	}
+	if v.draft != nil {
+		v.focusTagControl(c, v.draft.input, target)
+		return
+	}
+	target.Focus()
+}
+
 func tagActionLabel(action, ordinal int) string {
 	switch action {
 	case tagAdd:
@@ -74,8 +103,12 @@ func (v *view) drawTagButton(c *ui.Context, info tagPresentation, action, ordina
 	if action >= 0 {
 		face = "移除"
 	}
-	if action == tagMoveUp { face = "↑" }
-	if action == tagMoveDown { face = "↓" }
+	if action == tagMoveUp {
+		face = "↑"
+	}
+	if action == tagMoveDown {
+		face = "↓"
+	}
 	if action == tagDiscard {
 		face = "放弃输入"
 	}
@@ -90,7 +123,10 @@ func (v *view) drawTagButton(c *ui.Context, info tagPresentation, action, ordina
 		button.Bind(&v.tagAddHandle).Grow(1)
 	}
 	if action == tagClear {
-		button.FillWidth().Tooltip("移除全部标签，包括对象标签，并写入空列表 []。")
+		button.Bind(&v.tagClearHandle).FillWidth().Tooltip("移除全部标签，包括对象标签，并写入空列表 []。")
+	}
+	if action == tagMoveDown && ordinal == 0 {
+		button.Bind(&v.tagMoveDownHandle)
 	}
 	if action == tagDiscard {
 		button.Grow(1)
@@ -165,11 +201,22 @@ func (v *view) drawTags(c *ui.Context) {
 	info := v.tagPresentation()
 	theme := c.Theme()
 	ui.Column(c).Key("mindmap-tags").FillWidth().Shrink(0).Gap(6).HandleInput(v.graphInspectorScrollInput).Children(func() {
+		reason := info.err
+		if reason == nil && v.host.ReadOnly {
+			reason = errors.New("当前文档只读，不能修改标签")
+		}
+		if reason == nil && v.host.Buffer != nil && v.host.Buffer.InGroup() {
+			reason = errors.New("其他文本事务正在进行，暂时不能修改标签")
+		}
 		label, face := "展开标签面板", "▸ 标签"
 		if v.tagOpen {
 			label, face = "收起标签面板", "▾ 标签"
 		}
-		if ui.Button(c.Key("tag-toggle"), face).Label(label).FillWidth().Height(30).Bind(&v.tagHandle).Expanded(v.tagOpen).Clicked() {
+		toggle := ui.Button(c.Key("tag-toggle"), face).Label(label).FillWidth().Height(30).Bind(&v.tagHandle).Expanded(v.tagOpen)
+		if toggle.Shortcut(0, ui.KeyF6) {
+			v.focusTagAction(c, info, reason)
+		}
+		if toggle.Clicked() {
 			v.tagOpen = !v.tagOpen
 			v.invalidateTagActions()
 			v.refreshTagDraft()
@@ -183,13 +230,6 @@ func (v *view) drawTags(c *ui.Context) {
 			return
 		}
 		v.refreshTagDraft()
-		reason := info.err
-		if reason == nil && v.host.ReadOnly {
-			reason = errors.New("当前文档只读，不能修改标签")
-		}
-		if reason == nil && v.host.Buffer != nil && v.host.Buffer.InGroup() {
-			reason = errors.New("其他文本事务正在进行，暂时不能修改标签")
-		}
 		if reason != nil {
 			ui.Text(c, reason.Error()).FontSize(11).MaxLines(3).Tooltip(reason.Error()).TextColor(theme.Warning)
 		}
@@ -200,14 +240,14 @@ func (v *view) drawTags(c *ui.Context) {
 			d.input.ReadOnly = reason != nil && !v.pendingTagDraft()
 			box := ui.Column(c.Key("tag-input")).Height(48).FillWidth().Border(1, theme.Border)
 			if box.Shortcut(0, ui.KeyF6) || box.Shortcut(0, ui.KeyTab) {
-				v.focusTagControl(c, d.input, &v.tagAddHandle)
+				v.focusTagControl(c, d.input, v.tagActionFocusTarget(info, reason))
 			}
 			if box.Shortcut(ui.Shift, ui.KeyTab) {
 				v.focusTagControl(c, d.input, &v.tagHandle)
 			}
 			box.Children(func() { d.input.View(c) })
 		}
-		hint := "F6 进入标签操作；组合输入请先确认。"
+		hint := "F6 进入标签操作；再次 F6 可调整顺序；组合输入请先确认。"
 		if v.tagDraft != nil {
 			if _, composing := v.tagDraft.input.MarkedRange(); composing {
 				hint = "请先确认正在输入的文字，再移动到属性操作。"

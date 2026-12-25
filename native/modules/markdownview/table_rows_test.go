@@ -223,7 +223,8 @@ func TestTableRowsF6PreservesCompositionAndHeldKeys(t *testing.T) {
 }
 
 func TestTableRowsRapidClickContinuationCannotDeleteReopenedCell(t *testing.T) {
-	buffer := text.New(rowActionSource)
+	source := "快速点击前置说明🙂\r\n\r\n" + rowActionSource
+	buffer := text.New(source)
 	v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
 	tester := ui.NewTester(v.Draw, 760, 480)
 	tester.Frame()
@@ -236,7 +237,7 @@ func TestTableRowsRapidClickContinuationCannotDeleteReopenedCell(t *testing.T) {
 	}
 	tester.Key(0, ui.KeyF6)
 	tester.Key(0, ui.KeyEnter)
-	want := strings.Replace(rowActionSource, "| 甲 | 乙 |\r\n", "| 甲 | 乙 |\r\n| | |\r\n", 1)
+	want := strings.Replace(source, "| 甲 | 乙 |\r\n", "| 甲 | 乙 |\r\n| | |\r\n", 1)
 	if buffer.String() != want || buffer.History().UndoDepth != 1 || v.draft != nil {
 		t.Fatal("rapid-click fixture did not complete its initial row insertion")
 	}

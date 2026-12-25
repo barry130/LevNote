@@ -398,10 +398,17 @@ func (a *App) openDocumentsDialog(c *ui.Context) {
 	shown, clickedID, cancel := true, 0, false
 	var input ui.Element
 	width, height := c.Size()
+	s := a.appearance()
+	backdropAlpha := float32(0.22)
+	if a.Dark {
+		backdropAlpha = 0.45
+	}
 	panel := ui.DialogBase(c.Key(fmt.Sprintf("open-documents-%d", generation)), &shown, func(backdrop, panel ui.Element) {
-		backdrop.KeepFocus().Background(ui.RGBA(0, 0, 0, 0.25))
-		panel.Width(min(float32(560), max(240, width-32))).Height(min(float32(360), max(160, height-32))).
-			Background(c.Theme().Surface).Border(1, c.Theme().Border).Radius(6).
+		backdrop.KeepFocus().Background(ui.RGBA(0, 0, 0, backdropAlpha))
+		panel.Width(min(float32(560), max(240, width-32))).Height(min(float32(380), max(160, height-32))).
+			Background(s.Elevated).Border(1, s.SheetBorder).Radius(16).
+			InsetShadow(0, 1, 0, 0, s.Specular).
+			Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, 0.44)).
 			Label("已打开文档").ObserveInput(func(ev ui.InputEvent) {
 			if !a.openDocumentsCurrent(generation) {
 				return
@@ -416,16 +423,16 @@ func (a *App) openDocumentsDialog(c *ui.Context) {
 		if panel.Shortcut(ui.Cmd, ui.KeyP) {
 			p.queryHandle.Focus()
 		}
-		ui.Column(c).Fill().Padding(12).Gap(7).Children(func() {
-			ui.Row(c).Gap(8).Children(func() {
-				ui.Text(c, "已打开文档").Bold().Grow(1)
-				ui.Text(c, fmt.Sprintf("%d / %d", len(p.matches), len(p.rows))).TextColor(c.Theme().TextMuted)
-				if ui.Button(c, "取消").Label("关闭已打开文档").KeepFocus().Height(28).Clicked() {
+		ui.Column(c).Fill().Padding(16).Gap(10).Children(func() {
+			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+				ui.Text(c, "已打开文档").FontSize(15).Bold().TextColor(s.Theme.Text).Grow(1)
+				ui.Text(c, fmt.Sprintf("%d / %d", len(p.matches), len(p.rows))).FontSize(11.5).TextColor(s.Subtle)
+				if workbenchButton(c, "取消").Label("关闭已打开文档").Height(28).Padding(0, 10).FontSize(12.5).TextColor(s.Subtle).KeepFocus().Clicked() {
 					cancel = true
 				}
 			})
 			input = ui.TextInput(c.Key("query"), &p.query).Label(openDocumentsQueryLabel).
-				Placeholder("按标题或路径搜索").FillWidth().Height(32).MaxLength(128).Bind(&p.queryHandle).
+				Placeholder("按标题或路径搜索").FillWidth().Height(36).MaxLength(128).Bind(&p.queryHandle).
 				OnTextKey(func(k ui.TextKey) bool { return a.openDocumentsKey(generation, k) })
 			// The native input applies changed text during this build.
 			if p.query != p.filteredQuery {
@@ -439,48 +446,53 @@ func (a *App) openDocumentsDialog(c *ui.Context) {
 				p.list.ScrollIntoView(p.selected)
 				p.reveal = false
 			}
-			list := ui.List(c.Key("open-document-list"), &p.list, len(rows), func(i int) {
-				row := rows[i]
-				secondary := c.Theme().TextMuted
-				if i == p.selected {
-					secondary = c.Theme().AccentText
-				}
-				button := ui.ButtonBase(c).Role(ui.RoleButton).FillWidth().Height(48).Padding(5, 8).KeepFocus().Label(openDocumentRowLabel(row))
-				button.Children(func() {
-					ui.Column(c).FillWidth().Gap(2).Children(func() {
-						ui.Row(c).Gap(6).Children(func() {
-							ui.Text(c, row.title).SingleLine().Grow(1)
-							badge := fmt.Sprintf("#%d", row.id)
-							if row.id == p.originID {
-								badge += " · 当前"
-							}
-							if row.dirty {
-								badge += " · 未保存"
-							}
-							if row.readOnly {
-								badge += " · 只读"
-							}
-							if row.binary {
-								badge += " · 二进制"
-							}
-							ui.Text(c, badge).FontSize(11).TextColor(secondary)
+			var list ui.Element
+			ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Children(func() {
+				list = ui.List(c.Key("open-document-list"), &p.list, len(rows), func(i int) {
+					row := rows[i]
+					selectedRow := i == p.selected
+					button := ui.ButtonBase(c).Role(ui.RoleButton).FillWidth().Height(48).Padding(5, 10).Radius(6).KeepFocus().Label(openDocumentRowLabel(row))
+					if selectedRow {
+						button.DrawOver(func(p *ui.Painter, r ui.Rect) {
+							p.Fill(ui.Rect{X: r.X + 2, Y: r.Y + 9, W: 2, H: r.H - 18}, s.Theme.Text, 1)
 						})
-						path := row.path
-						if path == "" {
-							path = "尚未保存到文件"
-						}
-						ui.Text(c, path).FontSize(11).TextColor(secondary).SingleLine()
-					})
-				})
-				if button.Clicked() && a.openDocumentsCurrent(generation) {
-					if p.composing {
-						p.message = "请先完成或取消输入法组合"
-					} else {
-						p.pendingID = row.id
 					}
-					c.Invalidate()
-				}
-			}).Grow(1).MinHeight(0).KeepFocus()
+					button.Children(func() {
+						ui.Column(c).FillWidth().Gap(2).Children(func() {
+							ui.Row(c).Gap(6).AlignItems(ui.Center).Children(func() {
+								ui.Text(c, row.title).FontSize(13.5).TextColor(s.Theme.Text).SingleLine().Grow(1)
+								badge := fmt.Sprintf("#%d", row.id)
+								if row.id == p.originID {
+									badge += " · 当前"
+								}
+								if row.dirty {
+									badge += " · 未保存"
+								}
+								if row.readOnly {
+									badge += " · 只读"
+								}
+								if row.binary {
+									badge += " · 二进制"
+								}
+								ui.Text(c, badge).FontSize(11).TextColor(s.Subtle)
+							})
+							path := row.path
+							if path == "" {
+								path = "尚未保存到文件"
+							}
+							ui.Text(c, path).FontSize(11).TextColor(s.Subtle).SingleLine()
+						})
+					})
+					if button.Clicked() && a.openDocumentsCurrent(generation) {
+						if p.composing {
+							p.message = "请先完成或取消输入法组合"
+						} else {
+							p.pendingID = row.id
+						}
+						c.Invalidate()
+					}
+				}).Grow(1).MinHeight(0).KeepFocus()
+			})
 			if list.Submitted() && p.selected >= 0 && p.selected < len(rows) {
 				clickedID = rows[p.selected].id
 			}

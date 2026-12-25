@@ -214,6 +214,9 @@ func (s Snapshot) String() string {
 	_, _ = s.WriteTo(&out)
 	return out.String()
 }
+
+func (s Snapshot) LenBytes() int { return s.bytes }
+
 func (b *Buffer) Snapshot() Snapshot {
 	return Snapshot{
 		pieces: append([]piece(nil), b.pieces...), units: b.units, bytes: b.bytes, lines: b.lines,

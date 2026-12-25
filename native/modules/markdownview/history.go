@@ -10,6 +10,35 @@ import (
 var errHistoryReadOnly = errors.New("文档当前只读，无法撤销或重做")
 var errHistoryPending = errors.New("草稿尚未写回；请先完成或放弃草稿，再撤销或重做文档")
 
+func mdHistorySVG(body string) *ui.SVG {
+	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">` + body + `</svg>`))
+}
+
+var (
+	mdUndoIcon         = mdHistorySVG(`<path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>`)
+	mdRedoIcon         = mdHistorySVG(`<path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/>`)
+	mdInsertImageIcon  = mdHistorySVG(`<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><path d="M18 3v6"/><path d="M15 6h6"/>`)
+	mdAddParagraphIcon = mdHistorySVG(`<path d="M4 6h16"/><path d="M4 11h11"/><path d="M4 16h10"/><path d="M18 14v7"/><path d="M14.5 17.5h7"/>`)
+)
+
+func mdGhostIconButton(c *ui.Context, key, label string, icon *ui.SVG, tip string, disabled bool) ui.Element {
+	theme := c.Theme()
+	b := ui.Button(c.Key(key), "").Label(label).Tooltip(tip).
+		Width(24).Height(24).Padding(0).Radius(6).Shrink(0).
+		Border(0, ui.Color{}).TextColor(theme.TextMuted).Disabled(disabled)
+	if b.Pressed() {
+		b.Background(theme.SurfacePressed)
+	} else if b.Hovered() {
+		b.Background(theme.SurfaceHover).TextColor(theme.Text)
+	} else {
+		b.Background(ui.Color{})
+	}
+	b.Children(func() {
+		ui.Icon(c, icon).Size(14, 14)
+	})
+	return b
+}
+
 // Keep the public Handle, but detach old geometry without changing a ListState
 // that MyGo may still be measuring in this pass. Release/cache-drop cancellation
 // prevents an obsolete queued focus request surviving omission/rebinding.
@@ -28,18 +57,19 @@ func (v *View) drawHistoryControls(c *ui.Context, target historyTarget) {
 	target.controls = true
 	history := target.buffer.History()
 	blocked := v.host.ReadOnly || v.pendingDraft() || target.buffer.InGroup()
-	tip := "文档历史：Ctrl/Cmd+Z 撤销；Ctrl/Cmd+Y 或 Ctrl/Cmd+Shift+Z 重做"
+	undoTip := "撤销文档 · Ctrl+Z"
+	redoTip := "重做文档 · Ctrl+Y / Ctrl+Shift+Z"
 	if v.pendingDraft() {
-		tip = errHistoryPending.Error()
+		undoTip, redoTip = errHistoryPending.Error(), errHistoryPending.Error()
 	} else if v.host.ReadOnly {
-		tip = errHistoryReadOnly.Error()
+		undoTip, redoTip = errHistoryReadOnly.Error(), errHistoryReadOnly.Error()
 	}
-	ui.Row(c.Key("document-history")).Bind(&v.historyControls).Wrap().Gap(6).Padding(0, 18).Shrink(0).
+	ui.Row(c.Key("document-history")).Bind(&v.historyControls).Wrap().Gap(2).Padding(0, 4).Shrink(0).
 		ObserveInput(func(event ui.InputEvent) { v.historyCommand(target, event) }).Children(func() {
-		if ui.Button(c, "撤销文档").Height(26).Disabled(blocked || history.UndoDepth == 0).Tooltip(tip).Clicked() {
+		if mdGhostIconButton(c, "history-undo", "撤销文档", mdUndoIcon, undoTip, blocked || history.UndoDepth == 0).Clicked() {
 			v.changeHistory(target, false)
 		}
-		if ui.Button(c, "重做文档").Height(26).Disabled(blocked || history.RedoDepth == 0).Tooltip(tip).Clicked() {
+		if mdGhostIconButton(c, "history-redo", "重做文档", mdRedoIcon, redoTip, blocked || history.RedoDepth == 0).Clicked() {
 			v.changeHistory(target, true)
 		}
 	})

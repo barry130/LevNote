@@ -210,7 +210,7 @@ func TestLanguageHostSingleSlotCoalescesLatestIntent(t *testing.T) {
 		t.Fatalf("slot bounds: starts=%d active=%d maximum=%d notices=%d", count.Load(), active.Load(), maximum.Load(), q.maximum.Load())
 	}
 	if a.sourceLanguage.status != string(code.ServiceComplete) || len(a.sourceLanguage.result.Symbols) < 2 {
-		t.Fatalf("latest real symbols missing: %+v", a.sourceLanguage)
+		t.Fatalf("latest real symbols missing: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 	}
 	found := false
 	for _, symbol := range a.sourceLanguage.result.Symbols {
@@ -371,13 +371,13 @@ func TestLanguageHostOwnerABAMatrix(t *testing.T) {
 			languageReceive(t, q.calls)()
 			if name == "selection-read" {
 				if a.sourceLanguage.status != string(code.ServiceComplete) || a.sourceLanguage.owner != original {
-					t.Fatalf("ordinary selection movement invalidated read: %+v", a.sourceLanguage)
+					t.Fatalf("ordinary selection movement invalidated read: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 				}
 				if err := original.input.CheckSourceTarget(original.target, true); err == nil {
 					t.Fatal("selection-sensitive target unexpectedly survived")
 				}
 			} else if a.sourceLanguage.status == string(code.ServiceComplete) || a.sourceLanguage.owner != nil || len(a.sourceLanguage.result.Symbols) != 0 {
-				t.Fatalf("old owner revived through %s: %+v", name, a.sourceLanguage)
+				t.Fatalf("old owner revived through %s: %+v", name, snapshotSourceLanguageState(&a.sourceLanguage))
 			}
 			languageUnchanged(t, tab, before)
 		})
@@ -518,7 +518,7 @@ func TestLanguageHostNativeInputAndForeignGroupsRemainOwned(t *testing.T) {
 			}
 			languageComplete(t, a, q, languageIntent(code.ServiceDiagnostics))
 			if a.sourceLanguage.status != string(code.ServiceComplete) {
-				t.Fatalf("retry after original owner cancellation: %+v", a.sourceLanguage)
+				t.Fatalf("retry after original owner cancellation: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 			}
 		})
 	}
@@ -628,7 +628,7 @@ func TestLanguageHostCancellationAndFailureShape(t *testing.T) {
 			}
 			if name == "host-error" || name == "panic" || name == "malformed" {
 				if a.sourceLanguage.status != sourceLanguageHostError || a.sourceLanguage.failure == nil {
-					t.Fatalf("host failure hidden: %+v", a.sourceLanguage)
+					t.Fatalf("host failure hidden: %+v", snapshotSourceLanguageState(&a.sourceLanguage))
 				}
 			} else if a.sourceLanguage.status != string(want) {
 				t.Fatalf("status=%q want %q reason=%q", a.sourceLanguage.status, want, a.sourceLanguage.reason)

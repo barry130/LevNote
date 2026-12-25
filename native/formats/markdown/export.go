@@ -177,14 +177,23 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 			return
 		}
 		switch span.Kind {
-		case InlineBold:
-			out.WriteString("<strong>")
+		case InlineBold, InlineItalic, InlineBoldItalic, InlineStrike:
+			open, closeTag := "<strong>", "</strong>"
+			switch span.Kind {
+			case InlineItalic:
+				open, closeTag = "<em>", "</em>"
+			case InlineBoldItalic:
+				open, closeTag = "<strong><em>", "</em></strong>"
+			case InlineStrike:
+				open, closeTag = "<del>", "</del>"
+			}
+			out.WriteString(open)
+			renderInline(out, NestedInline(span), span.Text, 0, nil)
+			out.WriteString(closeTag)
+		case InlineBreak:
+			out.WriteString("<br>")
+		case InlineLiteral:
 			out.escaped(span.Text)
-			out.WriteString("</strong>")
-		case InlineItalic:
-			out.WriteString("<em>")
-			out.escaped(span.Text)
-			out.WriteString("</em>")
 		case InlineCode:
 			out.WriteString("<code>")
 			out.escaped(span.Text)
@@ -308,6 +317,10 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 				renderPre(out, block.Text)
 			}
 		case BlockCode:
+			if out.resources == nil && strings.EqualFold(block.Language, "mermaid") {
+				renderMermaidFence(out, block, warnings)
+				break
+			}
 			out.WriteString("<pre><code>")
 			out.escaped(block.Text)
 			out.WriteString("</code></pre>\n")
@@ -538,7 +551,7 @@ func writeTableCell(out *htmlSink, tag string, alignment TableAlignment, text st
 	default:
 		out.WriteString("<" + tag + ">")
 	}
-	out.escaped(text)
+	renderInline(out, TableCellInline(text), text, 0, nil)
 	out.WriteString("</" + tag + ">")
 }
 
@@ -791,7 +804,8 @@ func CaptureHTMLResources(ctx context.Context, source string, identity HTMLIdent
 	s := &HTMLSnapshot{ctx: ctx, identity: identity.clone(), options: options, holder: holder, warningBytes: 2}
 	keep := false
 	defer func() { if !keep { s.Release() } }()
-	s.doc = Parse(strings.Clone(source))
+	// A9 keeps its strict resource policy and literal fallback byte contract.
+	s.doc = parseMarkdown(strings.Clone(source), false)
 	if s.doc.Partial { return nil, ErrPartialDocument }
 	if len(s.doc.Warnings) >= warningLimit {
 		return nil, htmlFailure("warning-limit", "parser-completeness", "", SourceRange{}, nil)
