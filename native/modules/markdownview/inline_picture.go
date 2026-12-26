@@ -104,6 +104,9 @@ func (v *View) pictureCard(c *ui.Context, preview previewSnapshot, row previewRo
 			v.inlineLink(c, alt, in.Text, target, "")
 			ui.Spacer(c)
 			label, tip, icon := "预览图片："+alt, "在文中预览图片", flowZoomIcon
+			if in.Reference {
+				label, tip = "预览引用图片："+alt, "在文中预览引用图片"
+			}
 			if expanded {
 				label, tip, icon = "收起图片："+alt, "收起图片", pictureHide
 				meta := "正在读取…"

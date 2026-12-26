@@ -25,6 +25,7 @@ type view struct {
 	compressedBytes int64
 	imageWidth      int
 	imageHeight     int
+	quarterTurns    int
 	bitmap          *ui.Bitmap
 
 	canvas       ui.Handle
@@ -109,6 +110,7 @@ func (v *view) Release() {
 	v.orientation = 0
 	v.compressedBytes = 0
 	v.imageWidth, v.imageHeight = 0, 0
+	v.quarterTurns = 0
 	v.err = nil
 	v.sourceNotice = nil
 	v.dragging = false
@@ -254,5 +256,10 @@ func (v *view) metadata() string {
 		size /= 1024
 		unit = "MiB"
 	}
-	return fmt.Sprintf("%s · %d × %d · %.1f %s", v.format, v.imageWidth, v.imageHeight, size, unit)
+	width, height := v.bitmap.Size()
+	label := fmt.Sprintf("%s · %d × %d · %.1f %s", v.format, width, height, size, unit)
+	if v.quarterTurns != 0 {
+		label += fmt.Sprintf(" · 预览旋转 %d°", v.quarterTurns*90)
+	}
+	return label
 }

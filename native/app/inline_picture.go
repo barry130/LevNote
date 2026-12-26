@@ -15,22 +15,53 @@ import (
 
 func (a *App) beginInlineImage(t *Tab, syntax text.Range, live func() bool, complete func(editor.ImageResult, error)) (func(), error) {
 	invalid := errors.New("图片引用无效或已变化，请重新预览")
-	if syntax.End()-syntax.Start() > markdown.ImageMaxSyntax {
+	if t == nil || t.Doc == nil || t.Doc.Buffer == nil || t.Doc.Path == "" || live == nil || !live() || complete == nil ||
+		syntax.Start() < 0 || syntax.End() <= syntax.Start() || syntax.End()-syntax.Start() > markdown.ImageMaxSyntax {
 		return nil, invalid
 	}
-	raw, err := t.Doc.Buffer.SliceUTF16(syntax.Start(), syntax.End())
-	if err != nil || len(raw) > markdown.ImageMaxSyntax {
+	buffer := t.Doc.Buffer
+	source := buffer.String()
+	left, err := markdown.ImageUTF16ToByte(source, syntax.Start())
+	if err != nil {
 		return nil, invalid
 	}
-	doc := markdown.Parse(raw)
-	if doc.Partial || len(doc.Blocks) != 1 {
+	right, err := markdown.ImageUTF16ToByte(source, syntax.End())
+	if err != nil || right <= left || right-left > markdown.ImageMaxSyntax {
 		return nil, invalid
 	}
-	in, ok := doc.Blocks[0].StandaloneImage()
-	if !ok || in.Range.Start != 0 || in.Range.End != len(raw) {
+	raw := source[left:right]
+	if len(source) > markdown.MaxParseBytes || len(raw) > markdown.ImageMaxSyntax {
 		return nil, invalid
+	}
+
+	var in markdown.InlineSpan
+	local := markdown.Parse(raw)
+	if !local.Partial && len(local.Blocks) == 1 {
+		if candidate, ok := local.Blocks[0].StandaloneImage(); ok && candidate.Range == (markdown.SourceRange{Start: 0, End: len(raw)}) && !candidate.Reference {
+			in = candidate
+		}
+	}
+	if in.Kind == "" {
+		doc := markdown.Parse(source)
+		if doc.Partial {
+			return nil, invalid
+		}
+		matches := 0
+		for _, block := range doc.Blocks {
+			candidate, ok := block.StandaloneImage()
+			if ok && candidate.Range == (markdown.SourceRange{Start: left, End: right}) {
+				in = candidate
+				matches++
+			}
+		}
+		if matches != 1 || !in.Reference || source[in.Range.Start:in.Range.End] != raw || !live() {
+			return nil, invalid
+		}
 	}
 	request := binaryRequest{op: "attachment", path: filepath.Dir(t.Doc.Path), relative: filepath.FromSlash(in.Href)}
+	if !live() {
+		return nil, invalid
+	}
 	a.cancelBinaryPreview(nil)
 	job := &binaryJob{op: request.op, tab: t, inlineLive: live, complete: complete, task: newBinaryTask(request, a.binaryNotify())}
 	if err := a.ensureBinaryLane().submit(job.task, false); err != nil {

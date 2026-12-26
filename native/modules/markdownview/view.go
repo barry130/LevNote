@@ -65,6 +65,7 @@ type View struct {
 	list                           *ui.ListState
 	rows                           []previewRow
 	nextRowID                      uint64
+	foldedFrontMatter              uint64
 	taskActivation                 taskTarget   // numeric identity captured by native input before rebuild
 	taskRow                        taskTarget   // exact own-toggle row identity, retained until reparse
 	linkModifiers                  ui.Modifiers // ObserveInput updates before native hit testing
@@ -163,6 +164,12 @@ func (v *View) refresh() {
 	}
 	if v.draft != nil && v.loaded {
 		return // keep the rendered block identity stable while editing
+	}
+	// A split-editor preedit can temporarily displace the opening --- at
+	// byte zero. Keep the confirmed panel until the input group settles.
+	if v.loaded && v.docBuffer == v.host.Buffer && v.docBuffer.InGroup() &&
+		len(v.doc.Blocks) > 0 && v.doc.Blocks[0].Kind == markdown.BlockFrontMatter {
+		return
 	}
 	if v.linkActivation.buffer != nil && v.docBuffer == v.host.Buffer &&
 		v.version != v.host.Buffer.Version() {

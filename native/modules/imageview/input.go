@@ -16,6 +16,17 @@ func (v *view) handleInput(ev ui.InputEvent) bool {
 			return false
 		}
 		switch ev.Key {
+		case ui.KeyR:
+			if ev.Mods == 0 || ev.Mods == ui.Shift {
+				if !ev.Repeat {
+					if ev.Mods == ui.Shift {
+						v.rotate(-1)
+					} else {
+						v.rotate(1)
+					}
+				}
+				return true
+			}
 		case ui.KeyEqual:
 			if ev.Mods == 0 || ev.Mods == ui.Shift {
 				v.zoomAroundCenter(1.25)

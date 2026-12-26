@@ -14,6 +14,8 @@ const (
 	TableColumnInsertBefore TableColumnAction = iota + 1
 	TableColumnInsertAfter
 	TableColumnDelete
+	TableColumnMoveLeft
+	TableColumnMoveRight
 )
 
 // TableColumnEdit replaces an original-source byte range with Text. Edits in a
@@ -45,7 +47,7 @@ type tableColumnRow struct {
 	degenerateOnePipe bool
 }
 
-// PlanTableColumnEdit inserts or deletes one complete column in a supported
+// PlanTableColumnEdit inserts, moves or deletes a complete column in a supported
 // pipe table. Caller ranges are identities checked against a fresh parse; they
 // are never used as trusted descriptors. column is zero based.
 func PlanTableColumnEdit(
@@ -54,7 +56,7 @@ func PlanTableColumnEdit(
 	column int,
 	action TableColumnAction,
 ) (TableColumnPatch, error) {
-	if action != TableColumnInsertBefore && action != TableColumnInsertAfter && action != TableColumnDelete {
+	if action < TableColumnInsertBefore || action > TableColumnMoveRight {
 		return TableColumnPatch{}, ErrTableColumnAction
 	}
 	if len(source) > MaxParseBytes {
@@ -106,6 +108,13 @@ func PlanTableColumnEdit(
 	if !foundAnchor {
 		return TableColumnPatch{}, ErrTableColumnTarget
 	}
+	if action == TableColumnMoveLeft || action == TableColumnMoveRight {
+		left := column
+		if action == TableColumnMoveLeft {
+			left--
+		}
+		return swapTableColumns(source, doc, blockIndex, beforeRows, left)
+	}
 	if action == TableColumnDelete && columns == 1 {
 		return TableColumnPatch{}, ErrTableColumnMinimum
 	}
@@ -150,6 +159,65 @@ func PlanTableColumnEdit(
 		source, candidate, doc, afterDoc, blockIndex, beforeRows, column, action,
 	); err != nil {
 		return TableColumnPatch{}, err
+	}
+	return TableColumnPatch{Edits: edits}, nil
+}
+
+// Include the physical delimiter row so alignment travels with the column.
+// Reparse to reject changes in pipe escaping, optional outer pipes or context.
+func swapTableColumns(source string, doc Document, index int, rows []tableColumnRow, left int) (TableColumnPatch, error) {
+	alignments := slices.Clone(doc.Blocks[index].Table.Alignments)
+	if left < 0 || left+1 >= len(alignments) {
+		return TableColumnPatch{}, ErrTableColumnTarget
+	}
+	alignments[left], alignments[left+1] = alignments[left+1], alignments[left]
+	var edits []TableColumnEdit
+	for _, row := range rows {
+		a, b := row.ref.Cells[left].Range, row.ref.Cells[left+1].Range
+		if source[a.Start:a.End] != source[b.Start:b.End] {
+			edits = append(edits, TableColumnEdit{
+				Range: rangeAt(a.Start, b.End),
+				Text:  source[b.Start:b.End] + source[a.End:b.Start] + source[a.Start:a.End],
+			})
+		}
+	}
+	if len(edits) == 0 {
+		return TableColumnPatch{}, nil
+	}
+	candidate, err := applyTableColumnEdits(source, edits)
+	if err != nil {
+		return TableColumnPatch{}, err
+	}
+	after := Parse(candidate)
+	if after.Partial || len(after.Blocks) != len(doc.Blocks) || !slices.Equal(doc.Warnings, after.Warnings) {
+		return TableColumnPatch{}, ErrTableColumnContext
+	}
+	for i, block := range doc.Blocks {
+		if i != index && !alignmentBlockPreserved(block, after.Blocks[i], 0) {
+			return TableColumnPatch{}, ErrTableColumnContext
+		}
+	}
+	next := after.Blocks[index]
+	moved, err := columnPhysicalRows(candidate, next)
+	if err != nil || !slices.Equal(alignments, next.Table.Alignments) || len(moved) != len(rows) {
+		return TableColumnPatch{}, ErrTableColumnContext
+	}
+	for i, row := range rows {
+		if moved[i].ref.Range != row.ref.Range {
+			return TableColumnPatch{}, ErrTableColumnContext
+		}
+		for j, original := range row.ref.Cells {
+			target := j
+			switch j {
+			case left:
+				target++
+			case left + 1:
+				target--
+			}
+			if !sameSurvivingColumnCell(source, candidate, original, moved[i].ref.Cells[target]) {
+				return TableColumnPatch{}, ErrTableColumnContext
+			}
+		}
 	}
 	return TableColumnPatch{Edits: edits}, nil
 }

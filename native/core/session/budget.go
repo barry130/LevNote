@@ -197,11 +197,26 @@ func preferencesEncodedLength(p Preferences) int {
 	if p.Typewriter {
 		total += len(`,"typewriter":true`)
 	}
+	if p.HideSelectionToolbar {
+		total += len(`,"hideSelectionToolbar":true`)
+	}
+	if p.OnlyMarkdownFiles {
+		total += len(`,"onlyMarkdownFiles":true`)
+	}
+	if p.HideDotEntries {
+		total += len(`,"hideDotEntries":true`)
+	}
 	if p.FontSize != 0 {
 		total += len(`,"fontSize":`) + floatBytes(p.FontSize)
 	}
 	if p.SidebarWidth != 0 {
 		total += len(`,"sidebarWidth":`) + floatBytes(p.SidebarWidth)
+	}
+	if p.ReadingFontSize != 0 {
+		total += len(`,"readingFontSize":`) + floatBytes(p.ReadingFontSize)
+	}
+	if p.ReadingLineSpacing != 0 {
+		total += len(`,"readingLineSpacing":`) + floatBytes(p.ReadingLineSpacing)
 	}
 	if p.LineNumbers != nil {
 		total += len(`,"lineNumbers":`) + boolBytes(*p.LineNumbers)
@@ -369,6 +384,12 @@ func validatePreferences(p Preferences) error {
 	}
 	if !validReadingWidth(p.ReadingWidth) {
 		return errors.New("invalid session reading width")
+	}
+	if !validReadingFontSize(p.ReadingFontSize) {
+		return errors.New("invalid session reading font size")
+	}
+	if !validReadingLineSpacing(p.ReadingLineSpacing) {
+		return errors.New("invalid session reading line spacing")
 	}
 	for _, family := range []string{p.FontFamily, p.MonoFontFamily} {
 		if family == "" {

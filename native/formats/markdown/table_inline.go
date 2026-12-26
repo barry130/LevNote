@@ -3,7 +3,7 @@ package markdown
 import "strings"
 
 func TableCellInline(value string) []InlineSpan {
-	if len(value) > maxTableCellTextBytes || !strings.ContainsAny(value, "*_`~<\\$=") {
+	if len(value) > maxTableCellTextBytes || !strings.ContainsAny(value, "*_`~^<\\$=") {
 		return nil
 	}
 	return decorativeInline(value, true)
@@ -12,7 +12,7 @@ func TableCellInline(value string) []InlineSpan {
 func NestedInline(span InlineSpan) []InlineSpan {
 	switch span.Kind {
 	case InlineBold, InlineItalic, InlineBoldItalic, InlineStrike:
-		if strings.ContainsAny(span.Text, "`<\\$=") {
+		if strings.ContainsAny(span.Text, "`<\\$=~^") {
 			return decorativeInline(span.Text, false)
 		}
 	}
@@ -37,7 +37,8 @@ func decorativeInline(value string, table bool) []InlineSpan {
 			if !table {
 				continue
 			}
-		case InlineCode, InlineLiteral, InlineBreak, InlineMath, InlineMark, InlineMarkOpen, InlineMarkClose:
+		case InlineCode, InlineLiteral, InlineBreak, InlineMath, InlineMark, InlineMarkOpen, InlineMarkClose,
+			InlineUnderline, InlineKeyboard, InlineSuperscript, InlineSubscript:
 		default:
 			continue
 		}

@@ -21,6 +21,7 @@ type previewRow struct {
 	tocHeadings      []markdown.Heading
 	tocCount         int
 	tocLimited       bool
+	properties       []markdown.FrontMatterField
 }
 
 type rowIdentity struct {
@@ -144,6 +145,9 @@ func (v *View) setPreview(doc markdown.Document) {
 				}
 			} else {
 				appendRow(index, -1, -1, block.Range, text.Range{}, 0)
+				if block.Kind == markdown.BlockFrontMatter && len(block.Raw) <= maxPreviewBlockBytes {
+					rows[len(rows)-1].properties, _ = block.FrontMatterFields()
+				}
 				if block.Kind == markdown.BlockTOC {
 					count := min(max(0, maxPreviewTOCItems-tocItemsUsed), len(tocHeadings))
 					row := &rows[len(rows)-1]
@@ -169,10 +173,15 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 		paddingY = 0
 	}
 	row := ui.Column(c).Padding(paddingY, 8).Gap(4)
+	if block.Kind == markdown.BlockFrontMatter {
+		row.KeepFocus()
+	}
 	row.ObserveInput(func(event ui.InputEvent) { v.linkModifiers = event.Mods })
 	row.HandleInput(func(event ui.InputEvent) bool {
 		if event.Kind == ui.InputPointerDown && event.Button == 0 && event.Clicks >= 2 && !v.host.ReadOnly {
-			if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" {
+			if block.Kind == markdown.BlockFrontMatter {
+				v.editFrontMatter(preview, entry, block)
+			} else if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" {
 				target, ok := tableEditTargetOf(preview, entry, block, false)
 				captured, capturedOK := captureTableTarget(preview, target)
 				if !ok || !capturedOK {
@@ -223,7 +232,7 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 			} else {
 				v.listItem(c, block, entry.item, preview.taskTarget(entry, item), preview, entry)
 			}
-		} else if len(block.Raw) > maxPreviewBlockBytes {
+		} else if len(block.Raw) > maxPreviewBlockBytes && block.Kind != markdown.BlockFrontMatter {
 			ui.Text(c, fmt.Sprintf("较大内容块（%d 字节）：双击分段编辑，或切到源码查看完整内容", len(block.Raw))).TextColor(c.Theme().Warning)
 		} else {
 			v.block(c, block, preview, entry)

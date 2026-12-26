@@ -207,7 +207,7 @@ func TestSlashAllTemplatesAtUnterminatedEOF(t *testing.T) {
 }
 
 func TestSlashAllOptionsReachable(t *testing.T) {
-	ids := strings.Fields("h1 h2 h3 task bullet ordered quote code table mermaid sequence math")
+	ids := strings.Fields("h1 h2 h3 task bullet ordered quote code table mermaid sequence pie math")
 	if len(slashTemplates) != len(ids) {
 		t.Fatalf("template count: %d", len(slashTemplates))
 	}
@@ -244,6 +244,8 @@ func TestSlashMathFooterAndParagraph(t *testing.T) {
 		t.Cleanup(v.Release)
 		if footer {
 			clickSlash(t, tester, "快速插入")
+			// The final option is in the scrollable portion of a short pane.
+			tester.Key(0, ui.KeyUp)
 		} else {
 			beginDraft(t, v, tester, "段落")
 			tester.Command("selectAll")

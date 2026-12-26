@@ -7,23 +7,11 @@ import (
 	"levnote.local/native/core/text"
 	"levnote.local/native/formats/markdown"
 	"levnote.local/native/ui/editor"
+	"levnote.local/native/ui/markdownbar"
 )
 
 var errInlineStale = errors.New("编辑位置已变化，请重新选择文字后操作")
 var errInlineComposing = errors.New("请先确认输入法文字，再设置行内格式")
-
-var inlineActions = []struct {
-	kind  markdown.InlineKind
-	label string
-	key   ui.Key
-	tip   string
-	icon  *ui.SVG
-}{
-	{markdown.InlineBold, "粗体", ui.KeyB, "粗体 / 取消粗体 · Ctrl+B", mdHistorySVG(`<path stroke-width="3" d="M6 4h8a4 4 0 0 1 0 8H6m0-8v16h9a4 4 0 0 0 0-8h-1"/>`)},
-	{markdown.InlineItalic, "斜体", ui.KeyI, "斜体 / 取消斜体 · Ctrl+I", mdHistorySVG(`<path d="M10 4h9M5 20h9M15 4 9 20"/>`)},
-	{markdown.InlineCode, "行内代码", ui.KeyE, "行内代码 / 取消代码 · Ctrl+E", codeTextIcon},
-	{markdown.InlineMark, "高亮", ui.KeyM, "高亮 / 取消高亮 · Ctrl+M", mdHistorySVG(`<path d="m10 17-4-4L16 3l5 5-10 10-1-1Zm-3-3-4 4 3 1 3-3M3 22h18"/>`)},
-}
 
 type inlineActionGesture struct {
 	kind                                   markdown.InlineKind
@@ -157,21 +145,21 @@ func (v *View) bindInlineDraftKeys(c *ui.Context, box ui.Element, draft *editor.
 		return
 	}
 	box.ObserveInput(func(event ui.InputEvent) {
-		if event.Kind != ui.InputKeyDown || event.Mods != ui.Cmd {
+		if event.Kind != ui.InputKeyDown || event.Repeat {
 			return
 		}
-		for _, action := range inlineActions {
-			if event.Key == action.key && !event.Repeat {
-				v.inlineActionPress = v.captureInlineAction(action.kind, draft)
+		for _, action := range markdownbar.Actions {
+			if event.Key == action.Key && event.Mods == action.Mods {
+				v.inlineActionPress = v.captureInlineAction(action.Kind, draft)
 				v.inlineActionPress.up = true
 			}
 		}
 	})
-	for _, action := range inlineActions {
-		if box.Shortcut(ui.Cmd, action.key) {
+	for _, action := range markdownbar.Actions {
+		if box.Shortcut(action.Mods, action.Key) {
 			g := v.inlineActionPress
 			v.inlineActionPress = inlineActionGesture{}
-			if !c.ShortcutRepeated() && g.active && g.draft == draft && g.kind == action.kind {
+			if !c.ShortcutRepeated() && g.active && g.draft == draft && g.kind == action.Kind {
 				_ = v.activateInlineAction(g)
 				c.Invalidate()
 			}
@@ -187,16 +175,16 @@ func (v *View) drawInlineActions(c *ui.Context) {
 		return
 	}
 	draft := v.draft
-	for _, action := range inlineActions {
-		button := mdGhostIconButton(c, string(action.kind), action.label, action.icon, action.tip,
-			v.host.ReadOnly || draft.ReadOnly).KeepFocus().KeyShortcuts(ui.Cmd, action.key)
+	for _, action := range markdownbar.Actions {
+		button := mdGhostIconButton(c, string(action.Kind), action.Label, action.Icon, action.Tooltip(),
+			v.host.ReadOnly || draft.ReadOnly).KeepFocus().KeyShortcuts(action.Mods, action.Key)
 		button.HandleInput(func(event ui.InputEvent) bool {
 			if event.Kind == ui.InputPointerDown && event.Button == 0 && event.Mods == 0 {
 				v.inlineActionPress = inlineActionGesture{}
 				if event.Clicks > 1 || v.tableActionPointerContinuation {
 					return true
 				}
-				v.inlineActionPress = v.captureInlineAction(action.kind, draft)
+				v.inlineActionPress = v.captureInlineAction(action.Kind, draft)
 			} else if event.Kind == ui.InputPointerUp && event.Button == 0 {
 				if event.Canceled {
 					v.inlineActionPress = inlineActionGesture{}
@@ -207,7 +195,7 @@ func (v *View) drawInlineActions(c *ui.Context) {
 				if event.Repeat {
 					return true
 				}
-				v.inlineActionPress = v.captureInlineAction(action.kind, draft)
+				v.inlineActionPress = v.captureInlineAction(action.Kind, draft)
 				v.inlineActionPress.up = true
 			}
 			return false
@@ -215,7 +203,7 @@ func (v *View) drawInlineActions(c *ui.Context) {
 		if button.Clicked() {
 			g := v.inlineActionPress
 			v.inlineActionPress = inlineActionGesture{}
-			if g.active && g.draft == draft && g.kind == action.kind {
+			if g.active && g.draft == draft && g.kind == action.Kind {
 				_ = v.activateInlineAction(g)
 				c.Invalidate()
 			}

@@ -160,6 +160,24 @@ func (e *Editor) InputFocused(c *ui.Context) bool {
 	return e != nil && e.handle.Focused(c)
 }
 
+// SelectionBounds returns a settled, visible single-row selection and the
+// editor viewport, in window coordinates. Never obscure a drag in progress.
+func (e *Editor) SelectionBounds(c *ui.Context) (ui.Rect, ui.Rect, bool) {
+	if !e.InputFocused(c) || e.Buffer == nil || e.dragging || e.CompositionActive() {
+		return ui.Rect{}, ui.Rect{}, false
+	}
+	selection := e.Buffer.Selection()
+	if selection.Anchor == selection.Head {
+		return ui.Rect{}, ui.Rect{}, false
+	}
+	request := ui.TextInputRange{Start: selection.Start(), End: selection.End()}
+	row, actual, visible := e.BoundsForRange(request)
+	box := e.handle.Bounds(c)
+	row.X += box.X
+	row.Y += box.Y
+	return row, box, visible && actual == request
+}
+
 // CaretBounds returns the visible insertion caret in window coordinates.
 func (e *Editor) CaretBounds(c *ui.Context) (ui.Rect, bool) {
 	if !e.InputFocused(c) || e.Buffer == nil || e.width <= 0 || e.height <= 0 {

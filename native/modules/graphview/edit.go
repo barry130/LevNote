@@ -118,11 +118,22 @@ func (v *view) commitBufferSelection(value string, preserveSelection bool) (bool
 	if value == before {
 		return false, nil
 	}
+	var restored text.SelectionSet
+	clamped := false
+	if preserveSelection {
+		restored = v.host.Buffer.SelectionSet()
+		if len(restored.Ranges) > 1 {
+			var err error
+			restored, clamped, err = clampTagSelections(value, restored)
+			if err != nil {
+				return false, err
+			}
+		}
+	}
 	start, end := 0, v.host.Buffer.LenUTF16()
 	if v.kind == kindDrawio && preserveSelection {
 		start, end, value = graphReplacement(before, value)
 	}
-	selection := v.host.Buffer.Selection()
 	if err := v.host.Buffer.BeginGroup(); err != nil {
 		return false, err
 	}
@@ -130,14 +141,16 @@ func (v *view) commitBufferSelection(value string, preserveSelection bool) (bool
 		v.host.Buffer.CancelGroup()
 		return false, err
 	}
-	clamped := false
 	if preserveSelection {
-		restored := clampGraphSelection(v.host.Buffer, selection)
-		if err := v.host.Buffer.SetSelection(restored.Anchor, restored.Head); err != nil {
+		if len(restored.Ranges) == 1 {
+			span := restored.Ranges[0]
+			restored.Ranges[0] = clampGraphSelection(v.host.Buffer, span)
+			clamped = clamped || span != restored.Ranges[0]
+		}
+		if err := v.host.Buffer.SetSelectionSet(restored); err != nil {
 			v.host.Buffer.CancelGroup()
 			return false, err
 		}
-		clamped = restored != selection
 	}
 	if !v.host.Buffer.EndGroup() {
 		return false, errors.New("graph edit produced no buffer transaction")

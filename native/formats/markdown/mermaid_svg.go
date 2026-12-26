@@ -43,6 +43,10 @@ func flowNumber(n float32) string {
 // Only geometry and fixed styles enter attributes. Write labels as escaped
 // text through the same bounded sink used for counting and filling HTML.
 func renderFlowSVG(out *htmlSink, d *FlowDiagram) {
+	if d.Pie != nil {
+		renderPieSVG(out, d)
+		return
+	}
 	// Preserve the logical font size even for a long horizontal diagram.
 	out.WriteString(`<div style="max-width:100%;overflow-x:auto">`)
 	out.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="` + d.Title() + `" width="` + flowNumber(d.Width/d.Scale) +

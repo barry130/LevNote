@@ -3,6 +3,7 @@ package app
 import (
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -13,6 +14,7 @@ import (
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/text"
 	"levnote.local/native/ui/editor"
+	"levnote.local/native/ui/markdownbar"
 )
 
 func paletteOpen(t *testing.T, a *App, tester *ui.Tester) {
@@ -325,6 +327,81 @@ func TestCommandPaletteActionLabelsAndHints(t *testing.T) {
 			tester.Frame()
 			if a.commandPalette.open || !tester.Focused("文档编辑区") || tab.Doc.Buffer.String() != "项目记录" {
 				t.Fatal("icon close failed to restore the original editor")
+			}
+		})
+	}
+}
+
+func TestCommandPaletteMarkdownFormatIconsHintsAndNarrowScreenshots(t *testing.T) {
+	out := os.Getenv("LEVNOTE_PALETTE_SCREENSHOT_DIR")
+	if out != "" {
+		if err := os.MkdirAll(out, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, theme := range []string{"light", "dark"} {
+		t.Run(theme, func(t *testing.T) {
+			a := newTestApp(t, t.TempDir())
+			a.Dark = theme == "dark"
+			tab := a.add(document.New("# 源文档\n\n保持原文。"), "源文档.md", "")
+			if !a.setMode(tab, "source") {
+				t.Fatal(a.Message)
+			}
+			tester := ui.NewTester(a.View, 760, 480)
+			tester.SetDark(a.Dark)
+			paletteOpen(t, a, tester)
+			dialog, ok := tester.Access("命令面板")
+			if !ok || dialog.Offscreen || math.Abs(float64(dialog.Bounds.X+dialog.Bounds.W/2-380)) > 1 ||
+				math.Abs(float64(dialog.Bounds.Y+dialog.Bounds.H/2-240)) > 1 {
+				t.Fatalf("command dialog is not centered above the editor: %+v", dialog)
+			}
+			tester.Type("Markdown 格式")
+			tester.Frame()
+			if len(a.commandPalette.matches) != 18 {
+				t.Fatalf("Markdown format query matched %d commands", len(a.commandPalette.matches))
+			}
+			capture := func(name string) {
+				t.Helper()
+				if out != "" {
+					captureAcceptanceTester(t, filepath.Join(out, name+".png"), tester)
+				}
+			}
+			capture("markdown-format-" + theme + "-760")
+			headings := make(map[*ui.SVG]bool, 6)
+			for level := 1; level <= 6; level++ {
+				icon := workbenchCommandIconFor(fmt.Sprintf("edit.markdown.heading%d", level))
+				if icon == nil || headings[icon] {
+					t.Fatalf("heading level %d does not have a distinct icon", level)
+				}
+				headings[icon] = true
+			}
+			for _, action := range markdownbar.Actions {
+				if workbenchCommandIconFor("edit.markdown."+action.ID) != action.Icon {
+					t.Fatalf("command icon diverged from Markdown action %q", action.ID)
+				}
+			}
+			button, ok := tester.AccessByRole(ui.RoleButton, "执行命令：编辑：Markdown 一级标题")
+			if !ok || button.Description != "编辑：Markdown 一级标题" || button.Disabled || button.Offscreen {
+				t.Fatalf("shortcut hint missing from heading row: %+v", button)
+			}
+			tester.Move(button.Bounds.X+button.Bounds.W/2, button.Bounds.Y+button.Bounds.H/2)
+			tester.Advance(time.Second)
+			tester.Frame()
+			if tip, ok := tester.AccessByRole(ui.RoleTooltip, ""); !ok || tip.Offscreen || !strings.Contains(strings.Join(tester.Texts(), " "), "Ctrl+1") {
+				t.Fatalf("heading tooltip lost its shortcut: %+v %v", tip, tester.Texts())
+			}
+			capture("markdown-format-" + theme + "-760-hint")
+			tester.Move(1, 1)
+			for i := 1; i < len(a.commandPalette.matches); i++ {
+				tester.Key(0, ui.KeyDown)
+				tester.Frame()
+				if i == 10 {
+					capture("markdown-format-" + theme + "-760-lists")
+				}
+			}
+			capture("markdown-format-" + theme + "-760-scrolled")
+			if a.Current().Doc.Buffer.String() != "# 源文档\n\n保持原文。" || !tester.Focused(commandPaletteQueryLabel) {
+				t.Fatal("format search changed the source or lost the search focus")
 			}
 		})
 	}

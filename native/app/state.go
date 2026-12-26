@@ -87,6 +87,8 @@ func (a *App) Restore() {
 	a.FontFamily = snapshot.Preferences.FontFamily
 	a.MonoFontFamily = snapshot.Preferences.MonoFontFamily
 	a.readingWidth = snapshot.Preferences.ReadingWidth
+	a.readingFontSize = snapshot.Preferences.ReadingFontSize
+	a.readingLineSpacing = snapshot.Preferences.ReadingLineSpacing
 	a.typewriter = snapshot.Preferences.Typewriter
 	a.customUIFontInput = a.resolvedUIFont()
 	a.customMonoFontInput = a.resolvedMonoFont()
@@ -94,6 +96,9 @@ func (a *App) Restore() {
 	if snapshot.Preferences.LineNumbers != nil {
 		a.LineNumbers = *snapshot.Preferences.LineNumbers
 	}
+	a.hideSelectionToolbar = snapshot.Preferences.HideSelectionToolbar
+	a.onlyMarkdownFiles = snapshot.Preferences.OnlyMarkdownFiles
+	a.hideDotEntries = snapshot.Preferences.HideDotEntries
 	if snapshot.Preferences.SidebarWidth >= 160 {
 		a.SidebarWidth = snapshot.Preferences.SidebarWidth
 	}
@@ -257,8 +262,13 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		FontFamily: a.FontFamily, MonoFontFamily: a.MonoFontFamily,
 		LineNumbers: &lineNumbers,
 		WordWrap:    a.SoftWrap, SidebarWidth: a.SidebarWidth,
-		ReadingWidth: a.readingWidth,
-		Typewriter:   a.typewriter,
+		ReadingWidth:         a.readingWidth,
+		ReadingFontSize:      a.readingFontSize,
+		ReadingLineSpacing:   a.readingLineSpacing,
+		Typewriter:           a.typewriter,
+		HideSelectionToolbar: a.hideSelectionToolbar,
+		OnlyMarkdownFiles:    a.onlyMarkdownFiles,
+		HideDotEntries:       a.hideDotEntries,
 	}); err != nil {
 		return nil, a.reportPersistFailure(fmt.Errorf(
 			"%s：%w；草稿未写入恢复快照，现有恢复快照保持不变", action, err,

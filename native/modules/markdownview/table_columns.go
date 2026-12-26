@@ -26,7 +26,7 @@ func planTableColumnAction(source string, plan tableCellPlan, action markdown.Ta
 	for i, edit := range patch.Edits {
 		edits[i] = tableActionEdit{rng: edit.Range, value: edit.Text}
 	}
-	return tableActionPatch{edits: edits}, nil
+	return tableActionPatch{edits: edits, noop: len(edits) == 0}, nil
 }
 
 var (

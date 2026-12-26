@@ -135,6 +135,8 @@ type App struct {
 	Root                                            string
 	Entries                                         []Entry
 	Expanded                                        map[string]bool
+	onlyMarkdownFiles                               bool
+	hideDotEntries                                  bool
 	Message                                         string
 	Issues                                          []string
 	IssuesDropped                                   int
@@ -149,11 +151,14 @@ type App struct {
 	systemFontsCache                                []ui.FontFamily
 	importedFonts                                   []importedFont
 	SoftWrap, LineNumbers                           bool
+	hideSelectionToolbar                            bool
 	SidebarWidth                                    float32
 	SidebarCollapsed                                bool
 	focusWriting                                    bool
 	typewriter                                      bool
 	readingWidth                                    string
+	readingFontSize                                 float32
+	readingLineSpacing                              float32
 	readingWidthOpen                                bool
 	ShowFind, ShowSettings, ShowIssues, ShowPlugins bool
 	Query, Replacement                              string
@@ -1310,24 +1315,29 @@ func (a *App) refreshTreeRevealing(path string) {
 	if a.shuttingDown.Load() {
 		return
 	}
-	a.treeGeneration++
-	root := a.Root
-	a.resetTreeIdentity(root)
-	if root == "" {
-		a.Entries = nil
-		a.TreeTruncated = false
-		a.TreeIssues = nil
-		return
+	task := a.newTreeScan(path)
+	if task.root != "" {
+		a.treeWorker.submit(task)
 	}
+}
+
+func (a *App) newTreeScan(reveal string) treeScanTask {
+	a.treeGeneration++
+	a.resetTreeIdentity(a.Root)
 	expanded := make(map[string]bool, len(a.Expanded))
 	for path, open := range a.Expanded {
 		if open {
 			expanded[path] = true
 		}
 	}
-	a.treeWorker.submit(treeScanTask{
-		root: root, expanded: expanded, generation: a.treeGeneration, reveal: path,
-	})
+	return treeScanTask{
+		root:              a.Root,
+		expanded:          expanded,
+		generation:        a.treeGeneration,
+		reveal:            reveal,
+		onlyMarkdownFiles: a.onlyMarkdownFiles,
+		hideDotEntries:    a.hideDotEntries,
+	}
 }
 
 func (a *App) resetTreeIdentity(root string) {

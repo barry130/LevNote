@@ -23,8 +23,18 @@ var (
 	ErrLimitExceeded   = errors.New("draw.io limit exceeded")
 	ErrInvalidGeometry = errors.New("invalid draw.io geometry")
 	ErrInvalidShape    = errors.New("unsupported native draw.io shape")
+	ErrInvalidOrder    = errors.New("draw.io layer order is invalid")
 	ErrEmptyDocument   = errors.New("draw.io document contains no model")
 	ErrSVGOutputLimit  = errors.New("draw.io SVG output exceeds byte limit")
+)
+
+type ZOrderAction uint8
+
+const (
+	ZOrderBringToFront ZOrderAction = iota + 1
+	ZOrderSendToBack
+	ZOrderMoveForward
+	ZOrderMoveBackward
 )
 
 type Severity string
@@ -151,6 +161,7 @@ type Document struct {
 
 	original []byte
 	source   []byte
+	stacks   map[int][]stackCell // source spans by page, independent of the mutable preview
 	options  ParseOptions
 	dirty    bool
 }

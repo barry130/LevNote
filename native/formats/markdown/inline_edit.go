@@ -28,12 +28,20 @@ var (
 // An empty plain selection inserts a delimiter pair with the caret between it.
 // Nested/partial marks and ambiguous delimiter boundaries are left unchanged.
 func PlanInlineEdit(source string, selection SourceRange, kind InlineKind) (InlineEdit, error) {
-	marker := ""
+	marker, closing := "", ""
 	switch kind {
 	case InlineBold:
 		marker = "**"
 	case InlineMark:
 		marker = "=="
+	case InlineStrike:
+		marker = "~~"
+	case InlineSuperscript:
+		marker = "^"
+	case InlineSubscript:
+		marker = "~"
+	case InlineUnderline:
+		marker, closing = "<u>", "</u>"
 	case InlineItalic:
 		marker = "*"
 	case InlineCode:
@@ -57,7 +65,7 @@ func PlanInlineEdit(source string, selection SourceRange, kind InlineKind) (Inli
 	}
 	// Empty pairs produced by this command may be incomplete syntax until the
 	// next character is typed (notably ** for italic and two backticks).
-	if selection.Start == selection.End {
+	if selection.Start == selection.End && closing == "" {
 		p, n := selection.Start, len(marker)
 		if p >= n && p+n <= len(source) && source[p-n:p] == marker && source[p:p+n] == marker &&
 			(p == n || source[p-n-1] != marker[0]) && (p+n == len(source) || source[p+n] != marker[0]) {
@@ -118,14 +126,17 @@ func PlanInlineEdit(source string, selection SourceRange, kind InlineKind) (Inli
 		}
 		marker = strings.Repeat("`", longest+1)
 	}
-	plan := InlineEdit{Range: selection, Text: marker + value + marker,
+	if closing == "" {
+		closing = marker
+	}
+	plan := InlineEdit{Range: selection, Text: marker + value + closing,
 		Selection: rangeAt(selection.Start+len(marker), selection.Start+len(marker)+len(value))}
 	// Validate an empty insertion using a temporary payload; the actual plan
 	// still inserts only the pair. No placeholder enters the user's buffer.
 	probe, payload := plan, value
 	if value == "" {
 		payload = "文"
-		probe.Text = marker + payload + marker
+		probe.Text = marker + payload + closing
 	}
 	expected := InlineSpan{Kind: kind, Range: rangeAt(selection.Start, selection.Start+len(probe.Text)), Text: payload}
 	if err := validateInlineEdit(source, before, probe, &expected); err != nil {
@@ -172,8 +183,15 @@ func inlineContentRange(source string, span InlineSpan) (SourceRange, bool) {
 	r := span.Range
 	n := 0
 	switch span.Kind {
-	case InlineBold, InlineMark:
+	case InlineBold, InlineMark, InlineStrike:
 		n = 2
+	case InlineUnderline:
+		return rangeAt(r.Start+3, r.End-4), true
+	case InlineSubscript, InlineSuperscript:
+		if source[r.Start] == '<' {
+			return rangeAt(r.Start+5, r.End-6), true
+		}
+		n = 1
 	case InlineItalic:
 		n = 1
 	case InlineCode:

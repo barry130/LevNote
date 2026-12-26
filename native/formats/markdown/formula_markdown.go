@@ -53,15 +53,26 @@ func trimHorizontal(content string) (int, int) {
 	return lead, tail
 }
 
+func displayFormulaClose(open string) string {
+	if open == `\[` {
+		return `\]`
+	}
+	return "$$"
+}
+
 func classifyDisplayFormula(content string) (displayFormulaKind, int, int) {
 	lead, tail := trimHorizontal(content)
-	if tail-lead < 2 || content[lead] != '$' || content[lead+1] != '$' {
+	if tail-lead < 2 {
+		return noDisplayFormula, 0, 0
+	}
+	open := content[lead : lead+2]
+	if open != "$$" && open != `\[` {
 		return noDisplayFormula, 0, 0
 	}
 	if tail-lead == 2 {
-		return multiLineDisplayFormula, 0, 0
+		return multiLineDisplayFormula, lead, tail
 	}
-	if tail-lead >= 4 && content[tail-2] == '$' && content[tail-1] == '$' {
+	if tail-lead >= 4 && content[tail-2:tail] == displayFormulaClose(open) {
 		return singleLineDisplayFormula, lead + 2, tail - 2
 	}
 	return noDisplayFormula, 0, 0
@@ -81,11 +92,12 @@ func parseDisplayFormula(source string, lines []line, index int) (Block, int, []
 	bodyStart, bodyEnd := start+innerStart, start+innerEnd
 	end, next := lines[index].end, index+1
 	if kind == multiLineDisplayFormula {
+		delimiter := displayFormulaClose(source[bodyStart:bodyEnd])
 		bodyStart, bodyEnd, end = lines[index].end, len(source), len(source)
 		for next < len(lines) {
 			closing := lines[next]
 			next++
-			if strings.Trim(closing.content, " \t") == "$$" {
+			if strings.Trim(closing.content, " \t") == delimiter {
 				bodyEnd, end = closing.start, closing.end
 				break
 			}
@@ -116,7 +128,7 @@ func (p *inlineParser) inlineMath(start int) int {
 			p.markExhausted("scan-budget", "inline syntax scan exceeded the bounded work limit; source remains visible")
 			return start + 1
 		}
-		if strings.HasPrefix(suffix, "$$") || strings.HasPrefix(suffix, "$\\") {
+		if strings.HasPrefix(suffix, "$$") || strings.HasPrefix(suffix, "$\\") || strings.HasPrefix(suffix, `\(`) {
 			p.warnings = appendSyntaxWarning(p.warnings, formulaUnmatchedWarning, formulaUnmatchedMessage,
 				rangeAt(p.offset+start, p.offset+start+2))
 			return start + 2
@@ -124,12 +136,13 @@ func (p *inlineParser) inlineMath(start int) int {
 		return start + 1
 	}
 	end := start + length
-	if suffix[1] == '$' {
+	body, ok := inlineFormulaBody(suffix[:length])
+	if !ok {
 		// Double dollars are display delimiters only on a standalone line.
 		p.warn(formulaUnsupportedWarning, start, end)
 		return end
 	}
-	layout, err := LayoutFormula(suffix[1 : length-1])
+	layout, err := LayoutFormula(body)
 	if err != nil {
 		code, message := formulaValidationMessage(err)
 		p.warnings = appendSyntaxWarning(p.warnings, code, message, rangeAt(p.offset+start, p.offset+end))
@@ -139,26 +152,43 @@ func (p *inlineParser) inlineMath(start int) int {
 	return end
 }
 
+func inlineFormulaBody(raw string) (string, bool) {
+	if len(raw) >= 4 && strings.HasPrefix(raw, `\(`) && strings.HasSuffix(raw, `\)`) {
+		return raw[2 : len(raw)-2], true
+	}
+	if len(raw) >= 3 && raw[0] == '$' && raw[1] != '$' && raw[len(raw)-1] == '$' {
+		return raw[1 : len(raw)-1], true
+	}
+	return "", false
+}
+
 // Also used by the emphasis scanner: a multiplication sign or subscript
 // inside a complete formula must not close the surrounding Markdown mark.
 func inlineFormulaEnd(s string) (length, scanned int) {
 	if len(s) < 2 || strings.ContainsRune(" \t\r\n{", rune(s[1])) {
 		return 0, 0
 	}
+	latex := strings.HasPrefix(s, `\(`)
 	double := s[1] == '$'
 	start := 1
-	if double {
+	if double || latex {
 		start++
 	}
 	for i := start; i < len(s); i++ {
 		switch s[i] {
 		case '\\':
+			if latex && i+1 < len(s) && s[i+1] == ')' {
+				return i + 2, i + 2
+			}
 			if i+1 < len(s) && s[i+1] != '\r' && s[i+1] != '\n' {
 				i++
 			}
 		case '\r', '\n':
 			return 0, i + 1
 		case '$':
+			if latex {
+				continue
+			}
 			if double {
 				if i+1 < len(s) && s[i+1] == '$' {
 					return i + 2, i + 2
@@ -206,6 +236,10 @@ func emphasisTextStart(span InlineSpan) int {
 // Table cells and emphasis are normally decorated lazily. Report invalid
 // formulas at parse time too, while their original byte offsets are known.
 // Never recursively interpret emphasis inside another emphasis span.
+func mayContainInlineFormula(value string) bool {
+	return strings.Contains(value, "$") || strings.Contains(value, `\(`)
+}
+
 func parseDocumentInline(value string, base int, budget *inlineLimit) ([]InlineSpan, []Warning) {
 	spans, warnings := parseInline(value, base, budget)
 	direct := len(warnings)
@@ -215,7 +249,7 @@ func parseDocumentInline(value string, base int, budget *inlineLimit) ([]InlineS
 		}
 		switch span.Kind {
 		case InlineBold, InlineItalic, InlineBoldItalic, InlineStrike:
-			if !strings.Contains(span.Text, "$") {
+			if !mayContainInlineFormula(span.Text) {
 				continue
 			}
 			_, nested := parseInline(span.Text, emphasisTextStart(span), decorativeBudget(span.Text))
@@ -229,7 +263,7 @@ func parseDocumentInline(value string, base int, budget *inlineLimit) ([]InlineS
 }
 
 func appendTableFormulaWarnings(warnings []Warning, source string, block Block) []Warning {
-	if !strings.Contains(block.Raw, "$") {
+	if !mayContainInlineFormula(block.Raw) {
 		return warnings
 	}
 	for _, row := range block.Table.Rows {
@@ -238,7 +272,7 @@ func appendTableFormulaWarnings(warnings []Warning, source string, block Block) 
 				return warnings
 			}
 			value := source[cell.TextRange.Start:cell.TextRange.End]
-			if strings.Contains(value, "$") {
+			if mayContainInlineFormula(value) {
 				_, nested := parseDocumentInline(value, cell.TextRange.Start, decorativeBudget(value))
 				warnings = appendFormulaWarnings(warnings, nested)
 			}

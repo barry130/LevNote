@@ -118,6 +118,8 @@ func TestFormulaPreviewDoubleLineBoundaryAndUndo(t *testing.T) {
 		name, source, field, want string
 	}{
 		{"single", "$$x^2$$", "x^2", "$$y$$"},
+		{"latex", "\\[x^2\\]", "x^2", "\\[\\frac{x}{y}\\]"},
+		{"latex-multi", "\\[\r\nx^2\r\n\\]\r\n", "x^2\r\n", "\\[\r\n\\frac{x}{y}\r\n\\]\r\n"},
 		{"multiline", "$$\n\\frac{a}{b}\n$$\n", "\\frac{a}{b}\n", "$$\n\\frac{x}{y}\n$$\n"},
 		{"fence", "```math\n\\frac{a}{b}\n```\n\n后文\n", "\\frac{a}{b}\n", "```math\n\\frac{x}{y}\n```\n\n后文\n"},
 	} {

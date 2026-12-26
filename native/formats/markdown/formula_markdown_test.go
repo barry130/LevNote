@@ -50,6 +50,51 @@ func TestFormulaMarkdownRangesAndDelimiters(t *testing.T) {
 	}
 }
 
+func TestFormulaLatexDelimiters(t *testing.T) {
+	const inline = `\(x^2 + y_i\)`
+	const source = "利率🙂 " + inline + "，**公式 " + `\(a*b\)` + "**。\r\n" +
+		"\\[x_1\\]\r\n\\[\r\n\\frac{本金}{期数}\r\n\\]\r\n" +
+		"| 利率 |\r\n|---|\r\n| \\(y^2\\) |\r\n\r\n" +
+		"``" + `\(z\)` + "`` 和 " + `\\(原样\\)` + "\r\n"
+	doc := Parse(source)
+	if doc.Partial || doc.Raw() != source || len(doc.Warnings) != 0 || len(doc.Blocks) != 5 {
+		t.Fatalf("unexpected structure: %+v", doc)
+	}
+	spans := doc.Blocks[0].Inline
+	if len(spans) != 2 || spans[0].Kind != InlineMath || spans[0].Text != "x² + yᵢ" ||
+		source[spans[0].Range.Start:spans[0].Range.End] != inline || spans[1].Kind != InlineBold {
+		t.Fatal(spans)
+	}
+	for i, body := range []string{"x_1", "\\frac{本金}{期数}\r\n"} {
+		block := doc.Blocks[i+1]
+		if !block.HasFormula() || source[block.TextRange.Start:block.TextRange.End] != body {
+			t.Fatal(block)
+		}
+	}
+	output, warnings := ExportHTML(doc)
+	if len(warnings) != 0 || strings.Count(output, "<svg ") != 5 ||
+		!strings.Contains(output, `data-tex="`+inline+`"`) || !strings.Contains(output, `<code>\(z\)</code>`) {
+		t.Fatal(output, warnings)
+	}
+}
+
+func TestFormulaLatexLiteralAndMissingDelimiters(t *testing.T) {
+	const source = `\(x \unknown{[[忽略]] #跳过}\) [[目标]]` + "\n\n\\[\n$$\n"
+	doc := Parse(source)
+	if len(doc.Warnings) != 2 || doc.Warnings[0].Code != formulaUnsupportedWarning ||
+		doc.Warnings[1].Code != formulaUnmatchedWarning || doc.Raw() != source {
+		t.Fatal(doc)
+	}
+	var refs []string
+	WalkNoteReferences(doc, func(r NoteReference) bool {
+		refs = append(refs, r.Href)
+		return true
+	})
+	if !slices.Equal(refs, []string{"目标"}) {
+		t.Fatal(refs)
+	}
+}
+
 func TestFormulaMarkdownCurrencyAndMixedProse(t *testing.T) {
 	for _, source := range []string{
 		"$10 至 $20，折后 $9.95。", "$5-$10，$1,200.00和$2,300.00", "价格 US$20，余额 $30/天。",

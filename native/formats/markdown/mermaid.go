@@ -35,6 +35,7 @@ func (b *Block) validateMermaid(closed bool) {
 	}
 	_, b.flowchart = graph.(*flowGraph)
 	_, b.sequence = graph.(*sequenceDiagram)
+	_, b.pie = graph.(*pieGraph)
 }
 
 type flowVertex struct {
@@ -74,8 +75,11 @@ func parseMermaid(source string) (mermaidGraph, error) {
 	if kind == "sequenceDiagram" {
 		return parseSequence(source, p.rest)
 	}
+	if kind == "pie" {
+		return parseMermaidPie(source)
+	}
 	if kind != "flowchart" && kind != "graph" {
-		return nil, errors.New("仅支持 flowchart、graph 流程图和 sequenceDiagram 时序图")
+		return nil, errors.New("仅支持 pie 饼图、flowchart、graph 流程图和 sequenceDiagram 时序图")
 	}
 	if !p.spaces() {
 		return nil, errFlowSyntax

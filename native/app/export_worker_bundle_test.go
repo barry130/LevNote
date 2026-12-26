@@ -237,6 +237,28 @@ func TestHTMLExportBundledPresentation(t *testing.T) {
 		}
 		t.Logf("%s: %d bytes, SHA256 %x", theme.label, len(html), sha256.Sum256(html))
 	}
+	bookPath := filepath.Join(root, "杭州周末.epub")
+	a.exportDialog = func(mygo.SaveDialogOptions) (string, error) { return bookPath, nil }
+	paletteRun(t, a, tester, "导出 EPUB")
+	pickerClick(t, tester, "嵌入本篇图片")
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.exportJob == nil {
+		t.Fatal(a.Message)
+	}
+	select {
+	case <-a.exportJob.done:
+	case <-time.After(40 * time.Second):
+		t.Fatal("EPUB export did not join")
+	}
+	drainOneExportCallback(t, queue)
+	files := readEPUB(t, bookPath)
+	if !strings.Contains(files["EPUB/book.opf"], `properties="svg"`) ||
+		!strings.Contains(files["EPUB/nav.xhtml"], "content.xhtml#西湖漫步") ||
+		strings.Count(files["EPUB/content.xhtml"], "<svg ") < 3 || files["EPUB/images/1.png"] != string(capture) ||
+		!tab.Doc.Buffer.EqualSnapshot(before) || tab.Doc.Dirty() {
+		t.Fatal("packaged EPUB lost data or changed the document", a.Message)
+	}
+	captureEPUB(t, bookPath)
 	if err := a.closeEngineExport(); err != nil {
 		t.Fatal(err)
 	}

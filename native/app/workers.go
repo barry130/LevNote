@@ -12,6 +12,7 @@ import (
 	"sync"
 
 	"levnote.local/native/core/document"
+	"levnote.local/native/core/search"
 )
 
 // coalescedWorker runs one task at a time and keeps only the newest pending
@@ -102,10 +103,12 @@ func (w *coalescedWorker[T]) close() {
 }
 
 type treeScanTask struct {
-	root       string
-	expanded   map[string]bool
-	generation uint64
-	reveal     string
+	root              string
+	expanded          map[string]bool
+	generation        uint64
+	reveal            string
+	onlyMarkdownFiles bool
+	hideDotEntries    bool
 }
 
 type treeScanResult struct {
@@ -245,14 +248,11 @@ func scanTree(ctx context.Context, task treeScanTask) treeScanResult {
 	if task.reveal != "" {
 		reveal = workbenchTreePathKey(task.reveal)
 	}
-	var walk func(string, int)
-	walk = func(dir string, depth int) {
-		if ctx.Err() != nil || depth > treeDepthLimit || len(result.entries) >= treeEntryLimit {
-			result.truncated = true
-			return
-		}
-		remaining := treeEntryLimit - len(result.entries)
-		if remaining <= 0 {
+	// Count filtered rows against the same scan budget as visible rows.
+	remaining := treeEntryLimit
+	var walk func(string, int, bool)
+	walk = func(dir string, depth int, hiddenParent bool) {
+		if ctx.Err() != nil || depth > treeDepthLimit || remaining <= 0 {
 			result.truncated = true
 			return
 		}
@@ -276,11 +276,23 @@ func scanTree(ctx context.Context, task treeScanTask) treeScanResult {
 				if entry.IsDir() != isDir || entry.Name() == ".git" {
 					continue
 				}
-				if len(result.entries) >= treeEntryLimit {
+				if remaining <= 0 {
 					result.truncated = true
 					return
 				}
+				remaining--
 				path := filepath.Join(dir, entry.Name())
+				// A hidden ancestor lets the scan reach the requested file only.
+				hidden := hiddenParent || task.hideDotEntries && strings.HasPrefix(entry.Name(), ".")
+				ancestor, target := false, false
+				if reveal != "" {
+					key := workbenchTreePathKey(path)
+					ancestor = isDir && strings.HasPrefix(reveal, key+string(filepath.Separator))
+					target = !isDir && key == reveal
+				}
+				if !ancestor && !target && (hidden || !isDir && task.onlyMarkdownFiles && !search.IsNotePath(entry.Name())) {
+					continue
+				}
 				result.entries = append(result.entries, Entry{
 					Path: path, Name: entry.Name(), Directory: entry.IsDir(), Depth: depth,
 				})
@@ -289,11 +301,11 @@ func scanTree(ctx context.Context, task treeScanTask) treeScanResult {
 				}
 				// Descend only through directories found by the bounded scan.
 				// Keep their real spelling even for mixed-case Windows requests.
-				if reveal != "" && strings.HasPrefix(reveal, workbenchTreePathKey(path)+string(filepath.Separator)) {
+				if ancestor {
 					result.opened = append(result.opened, path)
-					walk(path, depth+1)
-				} else if task.expanded[path] {
-					walk(path, depth+1)
+				}
+				if ancestor || task.expanded[path] {
+					walk(path, depth+1, hidden)
 				}
 			}
 		}
@@ -303,7 +315,7 @@ func scanTree(ctx context.Context, task treeScanTask) treeScanResult {
 		}
 	}
 	if task.root != "" {
-		walk(task.root, 0)
+		walk(task.root, 0, false)
 	}
 	return result
 }
@@ -312,6 +324,9 @@ func (a *App) applyTreeScan(task treeScanTask, result treeScanResult) bool {
 	if a.shuttingDown.Load() || task.generation != a.treeGeneration || task.root != a.Root {
 		return false
 	}
+	// The user may have moved the selection while the worker was scanning.
+	selected := a.selectedTreePath()
+	a.TreeSelected = -1
 	a.Entries = result.entries
 	a.TreeTruncated = result.truncated
 	a.TreeIssues = append([]string(nil), result.issues...)
@@ -322,7 +337,6 @@ func (a *App) applyTreeScan(task treeScanTask, result treeScanResult) bool {
 		for _, dir := range result.opened {
 			a.Expanded[dir] = true
 		}
-		a.TreeSelected = -1
 		for i, entry := range a.Entries {
 			if entry.Directory || !sameNativeFilePath(entry.Path, task.reveal) {
 				continue
@@ -332,21 +346,28 @@ func (a *App) applyTreeScan(task treeScanTask, result treeScanResult) bool {
 			return true
 		}
 		a.report(fmt.Errorf("文件树中未找到 %s", filepath.Base(task.reveal)))
+		return true
+	}
+	if selected != "" {
+		for i, entry := range a.Entries {
+			if sameNativeFilePath(entry.Path, selected) {
+				a.TreeSelected = i
+				break
+			}
+		}
 	}
 	return true
 }
 
-func (a *App) refreshTreeNow() {
-	a.treeGeneration++
-	root := a.Root
-	a.resetTreeIdentity(root)
-	expanded := make(map[string]bool, len(a.Expanded))
-	for path, open := range a.Expanded {
-		if open {
-			expanded[path] = true
-		}
+func (a *App) selectedTreePath() string {
+	if a.TreeSelected < 0 || a.TreeSelected >= len(a.Entries) {
+		return ""
 	}
-	task := treeScanTask{root: root, expanded: expanded, generation: a.treeGeneration}
+	return a.Entries[a.TreeSelected].Path
+}
+
+func (a *App) refreshTreeNow() {
+	task := a.newTreeScan("")
 	a.applyTreeScan(task, scanTree(context.Background(), task))
 }
 

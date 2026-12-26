@@ -28,6 +28,9 @@ func planTableRowAction(source string, plan tableCellPlan, action markdown.Table
 			return tableActionPatch{}, errTableActionStale
 		}
 	}
+	if source[patch.Range.Start:patch.Range.End] == patch.Text {
+		return tableActionPatch{noop: true}, nil
+	}
 	return tableActionPatch{edits: []tableActionEdit{{rng: patch.Range, value: patch.Text}}}, nil
 }
 

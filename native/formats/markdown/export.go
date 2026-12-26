@@ -190,7 +190,7 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 			out.WriteString("<mark>")
 		case InlineMarkClose:
 			out.WriteString("</mark>")
-		case InlineBold, InlineItalic, InlineBoldItalic, InlineStrike:
+		case InlineBold, InlineItalic, InlineBoldItalic, InlineStrike, InlineUnderline, InlineKeyboard, InlineSubscript, InlineSuperscript:
 			open, closeTag := "<strong>", "</strong>"
 			switch span.Kind {
 			case InlineItalic:
@@ -199,6 +199,14 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 				open, closeTag = "<strong><em>", "</em></strong>"
 			case InlineStrike:
 				open, closeTag = "<del>", "</del>"
+			case InlineUnderline:
+				open, closeTag = "<u>", "</u>"
+			case InlineKeyboard:
+				open, closeTag = "<kbd>", "</kbd>"
+			case InlineSubscript:
+				open, closeTag = "<sub>", "</sub>"
+			case InlineSuperscript:
+				open, closeTag = "<sup>", "</sup>"
 			}
 			out.WriteString(open)
 			renderInline(out, NestedInline(span), span.Text, 0, nil)
@@ -342,6 +350,10 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 				tocHeadingsReady = true
 			}
 			renderTOC(out, tocHeadings, tocHeadingsTruncated, &tocLinksRemaining, &tocLimitShown, warnings)
+		case BlockReferenceDefinition:
+			if block.ReferenceProblem != "" {
+				renderPre(out, block.Text+"\n引用定义不可用："+block.ReferenceProblem)
+			}
 		case BlockHeading:
 			level := clampHeading(block.Level)
 			anchor, _ := anchors.Next(block.Text)
@@ -398,6 +410,8 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 			out.WriteString("<hr>\n")
 		case BlockDocBlock:
 			renderPre(out, block.Raw)
+		case BlockFrontMatter:
+			renderFrontMatter(out, block)
 		case BlockHTML:
 			renderPre(out, block.Text)
 		case BlockTable:

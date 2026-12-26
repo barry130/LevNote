@@ -12,6 +12,8 @@ type TableRowAction uint8
 const (
 	TableRowInsertAfter TableRowAction = iota + 1
 	TableRowDelete
+	TableRowMoveUp
+	TableRowMoveDown
 )
 
 // TableRowPatch addresses the supplied source in bytes. A failed plan always
@@ -34,7 +36,7 @@ var (
 // checks the complete candidate too: global table-descriptor exhaustion can
 // turn a later table into fallback without setting Document.Partial.
 func PlanTableRowEdit(source string, tableRange, rowRange SourceRange, action TableRowAction) (TableRowPatch, error) {
-	if action != TableRowInsertAfter && action != TableRowDelete {
+	if action < TableRowInsertAfter || action > TableRowMoveDown {
 		return TableRowPatch{}, ErrTableRowAction
 	}
 	if len(source) > MaxParseBytes {
@@ -70,6 +72,13 @@ func PlanTableRowEdit(source string, tableRange, rowRange SourceRange, action Ta
 		return TableRowPatch{}, ErrTableRowTarget
 	}
 	before := doc.Blocks[blockIndex]
+	if action == TableRowMoveUp || action == TableRowMoveDown {
+		first := rowIndex
+		if action == TableRowMoveUp {
+			first--
+		}
+		return swapTableRows(source, doc, blockIndex, first)
+	}
 	patch := TableRowPatch{Range: rowRange}
 	separatorBytes := 0
 	if action == TableRowDelete {
@@ -148,6 +157,30 @@ func PlanTableRowEdit(source string, tableRange, rowRange SourceRange, action Ta
 		}
 	}
 	return patch, nil
+}
+
+// Swap the two physical contents, leaving CR/LF separators in their slots.
+func swapTableRows(source string, doc Document, blockIndex, first int) (TableRowPatch, error) {
+	rows := doc.Blocks[blockIndex].Table.Rows
+	if first < 1 || first+1 >= len(rows) {
+		return TableRowPatch{}, ErrTableRowTarget
+	}
+	content := make([]tableSortRow, len(rows)-1)
+	endings := make([]string, len(content))
+	for i, row := range rows[1:] {
+		raw := source[row.Range.Start:row.Range.End]
+		endings[i] = tableRowEnding(raw)
+		content[i].content = strings.TrimSuffix(raw, endings[i])
+	}
+	content[first-1], content[first] = content[first], content[first-1]
+	span := rangeAt(rows[first].Range.Start, rows[first+1].Range.End)
+	value := content[first-1].content + endings[first-1] + content[first].content + endings[first]
+	candidate := source[:span.Start] + value + source[span.End:]
+	after := Parse(candidate)
+	if after.Partial || !tableSortContextPreserved(source, candidate, doc, after, blockIndex, content, endings) {
+		return TableRowPatch{}, ErrTableRowContext
+	}
+	return TableRowPatch{Range: span, Text: value}, nil
 }
 
 func tableRowEnding(line string) string {

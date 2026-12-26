@@ -61,6 +61,7 @@ type xmlParser struct {
 	decompressed int
 	pageIndex    int
 	issues       []Issue
+	stacks       map[int][]stackCell
 }
 
 func Parse(data []byte, options ParseOptions) (*Document, []Issue, error) {
@@ -79,6 +80,7 @@ func parseOwnedDocumentBytes(data []byte, options ParseOptions) (*Document, []Is
 		return nil, nil, fmt.Errorf("%w: input is larger than %d bytes", ErrLimitExceeded, options.MaxBytes)
 	}
 	parser := newXMLParser(data, options)
+	parser.stacks = make(map[int][]stackCell)
 	token, start, end, err := parser.next()
 	if err != nil {
 		return nil, nil, err
@@ -113,6 +115,7 @@ root:
 	document := &Document{
 		original: data,
 		source:   data,
+		stacks:   parser.stacks,
 		options:  options,
 	}
 	switch root.Name.Local {
@@ -455,6 +458,7 @@ func parseStandaloneModel(data []byte, options ParseOptions, pageIndex int) (Mod
 
 func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth int) (Model, int, int, error) {
 	model := Model{ID: attrValue(start, "id")}
+	var stack []stackCell
 	if selfClosing, err := p.selfClosing(startTag, endTag); err != nil {
 		return model, endTag, -1, err
 	} else if selfClosing {
@@ -497,7 +501,10 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 				}
 				rootClose = closeOffset
 				model.HasBaseLayer = cells.baseLayer && start.Name.Space == "" && typed.Name.Space == ""
-				model.Nodes = append(model.Nodes, cells.nodes...)
+				model.Nodes = cells.orderedNodes()
+				if !cells.unsafeOrder && start.Name.Space == "" && typed.Name.Space == "" {
+					stack = cells.stack
+				}
 				model.Edges = append(model.Edges, cells.edges...)
 				continue
 			}
@@ -510,6 +517,10 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 				return model, modelEnd, rootClose, fmt.Errorf("%w: mismatched mxGraphModel end element", ErrInvalidXML)
 			}
 			modelEnd = tokenStart
+			// Standalone compressed models have no offsets in the outer file.
+			if p.stacks != nil && len(stack) > 0 && model.ReadOnlyReason == "" {
+				p.stacks[p.pageIndex] = stack
+			}
 			model.Bounds = computeBounds(model.Nodes, model.Edges)
 			p.validateEdgeEndpoints(model)
 			return model, modelEnd, rootClose, nil
@@ -518,9 +529,12 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 }
 
 type parsedCells struct {
-	nodes     []Node
-	edges     []Edge
-	baseLayer bool
+	nodes       []Node
+	edges       []Edge
+	baseLayer   bool
+	ids         map[string]bool
+	stack       []stackCell
+	unsafeOrder bool
 }
 
 type parsedCellState struct {
@@ -530,8 +544,7 @@ type parsedCellState struct {
 }
 
 func (p *xmlParser) parseRootCells(start xml.StartElement, startTag, endTag, depth int) (int, parsedCells, error) {
-	cells := parsedCells{}
-	duplicates := make(map[string]struct{})
+	cells := parsedCells{ids: make(map[string]bool)}
 	rootClose := -1
 	lastCellID := ""
 	cellIndex := 0
@@ -584,10 +597,10 @@ func (p *xmlParser) parseRootCells(start xml.StartElement, startTag, endTag, dep
 			if id == "" {
 				return rootClose, cells, fmt.Errorf("%w: mxCell id is required", ErrInvalidXML)
 			}
-			if _, exists := duplicates[id]; exists {
+			if cells.ids[id] {
 				return rootClose, cells, fmt.Errorf("%w: %q", ErrDuplicateID, id)
 			}
-			duplicates[id] = struct{}{}
+			cells.ids[id] = true
 			lastCellID = id
 			secondContainer := firstContainerIssue >= 0 && cellIndex == 1 && isCanonicalContainerStart(typed, false)
 			state := parsedCellState{nonVertexIssueIndex: -1}
@@ -611,9 +624,13 @@ func (p *xmlParser) parseRootCells(start xml.StartElement, startTag, endTag, dep
 				firstContainerIssue = state.nonVertexIssueIndex
 			}
 			cellIndex++
+			slot := stackCell{id: id, parent: node.Parent, start: tokenStart, end: int(p.decoder.InputOffset()), vertex: -1}
+			cells.unsafeOrder = cells.unsafeOrder || ambiguousStackCell(typed, isNode, isEdge)
 			if isNode {
+				slot.vertex = len(cells.nodes)
 				cells.nodes = append(cells.nodes, node)
 			}
+			cells.stack = append(cells.stack, slot)
 			if isEdge {
 				cells.edges = append(cells.edges, edge)
 			}

@@ -295,7 +295,7 @@ func markdownWarningDetail(code, message string) string {
 	case "unmatched-link-url":
 		return "链接地址不完整，原文保留"
 	case "unsupported-reference-link":
-		return "引用式链接暂不支持预览，原文保留"
+		return "引用式链接需要唯一且有效的本地定义，已保留原文"
 	case "unsafe-link":
 		return "链接地址不安全，链接文字仍保留"
 	case "unmatched-bold":

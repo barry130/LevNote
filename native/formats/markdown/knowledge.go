@@ -49,7 +49,9 @@ func WalkNoteReferences(doc Document, visit func(NoteReference) bool) {
 			return
 		}
 		block := &doc.Blocks[blockIndex]
-		if line.start < block.Range.Start || block.Kind == BlockCode || block.Kind == BlockDocBlock || block.Kind == BlockHTML {
+		if line.start < block.Range.Start || block.Kind == BlockCode || block.Kind == BlockDocBlock ||
+			block.Kind == BlockReferenceDefinition ||
+			block.Kind == BlockHTML || block.Kind == BlockFrontMatter {
 			continue
 		}
 		ref := NoteReference{Owner: block.Range, Line: rangeAt(line.start, line.start+len(line.content)), Number: n + 1}
@@ -123,6 +125,7 @@ func WalkNoteReferences(doc Document, visit func(NoteReference) bool) {
 func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, nested bool, ref NoteReference, visit func(NoteReference) bool) bool {
 	value := source[r.Start:r.End]
 	tagBase := 0
+	noLatexClose := false
 	for i := 0; i < len(value); {
 		at := r.Start + i
 		for len(spans) > 0 && spans[0].Range.End <= at {
@@ -163,6 +166,14 @@ func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, neste
 		}
 		switch value[i] {
 		case '\\':
+			if !noLatexClose && strings.HasPrefix(value[i:], `\(`) {
+				length, _ := inlineFormulaEnd(value[i:])
+				if length > 0 {
+					i += length
+					continue
+				}
+				noLatexClose = true
+			}
 			if strings.HasPrefix(value[i+1:], "[[") {
 				if end := strings.IndexAny(value[i+3:], "[]"); end >= 0 && strings.HasPrefix(value[i+3+end:], "]]") {
 					i += end + 5
@@ -262,19 +273,22 @@ func skipNoteLine(line string, fence *string) bool {
 		return true
 	}
 	trimmed := strings.TrimSpace(line)
-	if trimmed == "$$" && *fence == "" {
-		*fence = "$$"
+	if (trimmed == "$$" || trimmed == `\[`) && *fence == "" {
+		*fence = displayFormulaClose(trimmed)
 		return true
 	}
 	if *fence != "" {
-		if strings.HasPrefix(trimmed, *fence) && strings.Trim(trimmed, (*fence)[:1]) == "" {
+		if strings.HasPrefix(*fence, "~~~") || strings.HasPrefix(*fence, "```") {
+			if isFenceClose(line, *fence) {
+				*fence = ""
+			}
+		} else if trimmed == *fence {
 			*fence = ""
 		}
 		return true
 	}
-	if strings.HasPrefix(trimmed, "~~~") || strings.HasPrefix(trimmed, "```") {
-		length := len(trimmed) - len(strings.TrimLeft(trimmed, trimmed[:1]))
-		*fence = trimmed[:length]
+	if match := openingFence(line); match != nil {
+		*fence = match[1]
 		return true
 	}
 	return false

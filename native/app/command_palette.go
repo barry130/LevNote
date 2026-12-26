@@ -37,6 +37,8 @@ var workbenchCommands = []workbenchCommand{
 	{"file.save", "文件：保存", "save", "Ctrl+S", func(a *App) bool { return commandHasText(a) && !a.Current().Doc.ReadOnly && !a.Current().Saving }, func(a *App) { a.Save(a.Current(), false) }},
 	{"file.saveAs", "文件：另存为", "save as", "Ctrl+Shift+S", func(a *App) bool { return commandHasText(a) && !a.Current().Saving }, func(a *App) { a.Save(a.Current(), true) }},
 	{"file.exportHTML", "文件：导出 HTML", "导出 排版 主题 网页 export html", "Ctrl+Shift+E", canExportHTML, (*App).openHTMLExport},
+	{"file.exportEPUB", "文件：导出 EPUB", "导出 电子书 目录 书籍 export ebook", "", canExportHTML, func(a *App) { a.openPublication(true) }},
+	{"file.exportDOCX", "文件：导出 DOCX", "导出 Word 文档 docx office", "", canExportHTML, (*App).openDOCXExport},
 	{"file.close", "文件：关闭当前文档", "close tab", "Ctrl+W", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.CloseTab(a.Active) }},
 	{"navigation.documents", "导航：搜索已打开文档", "open documents tabs switch", "", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.openDocumentPicker() }},
 	{"library.files", "导航：快速打开文件", "quick open file", "Ctrl+P", nil, func(a *App) { a.quickOpen() }},
@@ -51,6 +53,7 @@ var workbenchCommands = []workbenchCommand{
 	{"library.follow", "导航：打开光标处的笔记链接", "双链 打开链接 跳转 follow wiki link", "", commandHasNoteCursor, func(a *App) { a.showLibrary(search.Relations, true) }},
 	{"library.back", "导航：返回上一笔记", "双链 图谱 返回 上一篇 back", "Alt+←", canReturnNote, func(a *App) { a.returnNote() }},
 	{"library.forward", "导航：前进到下一笔记", "双链 图谱 前进 下一篇 forward", "Alt+→", canForwardNote, func(a *App) { a.forwardNote() }},
+	{"edit.comment", "编辑：切换行注释", "toggle line comment 取消注释", "Ctrl+/", func(a *App) bool { return sourceCommentMarker(a) != "" }, (*App).toggleLineComment},
 	{"fold.current", "编辑：折叠当前位置", "fold collapse current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(foldCurrentPosition) }},
 	{"fold.unfoldCurrent", "编辑：展开当前位置", "unfold expand current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldCurrentPosition) }},
 	{"fold.unfoldAll", "编辑：展开全部", "unfold expand all", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldEverything) }},
@@ -394,7 +397,7 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 						iconColor, titleColor = s.Theme.Focus, s.Theme.Focus
 					}
 					button.Children(func() {
-						ui.Icon(c, workbenchCommandIconFor(command.id)).Size(16, 16).Shrink(0).TextColor(iconColor)
+						ui.Icon(c, workbenchCommandIconFor(command.id)).Size(18, 18).Shrink(0).TextColor(iconColor)
 						title := ui.Text(c, action).SingleLine().Grow(1).MinWidth(0).FontSize(13.5).TextColor(titleColor)
 						if selected {
 							title.FontWeight(600)
@@ -406,11 +409,23 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 							kitKeycap(c, command.shortcut, s).Background(s.Shell)
 						}
 					})
-					tip := command.title
+					description := command.title
 					if !enabled {
-						tip += " · 当前不可用"
+						description += " · 当前不可用"
 					}
-					kitTooltip(c, button, tip, s)
+					if command.shortcut == "" {
+						kitTooltip(c, button, description, s)
+					} else {
+						// Description appends text in MyGo. Keep the keycap visual only.
+						ui.TooltipBase(c, button.Description(description), func(tip ui.Element) {
+							tip.Padding(6, 10).Radius(7).Background(s.TooltipBg).Border(1, s.TooltipBorder).Children(func() {
+								ui.Row(c).Gap(7).AlignItems(ui.Center).Children(func() {
+									ui.Text(c, description).FontSize(12).TextColor(s.TooltipText)
+									ui.Text(c, command.shortcut).FontSize(11.5).TextColor(s.TooltipText).Padding(1, 5).Radius(4).Background(s.TooltipKeyBg)
+								})
+							})
+						})
+					}
 					if button.Clicked() && a.commandPaletteCurrent(generation) {
 						if p.composing {
 							p.message = "请先完成或取消输入法组合"

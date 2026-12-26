@@ -44,6 +44,46 @@ func requireApplyRoundTrip(t *testing.T, e *Editor, edits []text.PatchEdit, poli
 	requireSelections(t, b, after)
 }
 
+func TestLanguageApplyEditsWithSelectionsPublishesOneCompleteTransaction(t *testing.T) {
+	b := text.New("🙂 x")
+	e := New(b)
+	before := setSelections(t, b, []text.Range{{Anchor: 2, Head: 0}, {Anchor: 4, Head: 4}}, 1)
+	patch := []text.PatchEdit{{Start: 0, End: 2, OldText: "🙂", NewText: "**🙂**"}, {Start: 4, End: 4, NewText: "****"}}
+	after := text.SelectionSet{Ranges: []text.Range{{Anchor: 4, Head: 2}, {Anchor: 10, Head: 10}}, Primary: 1}
+	target := captureLanguageTarget(t, e)
+	calls := 0
+	e.OnChange = func() {
+		calls++
+		requireSelections(t, b, after)
+	}
+	requirePureSourceRefusal(t, e, func() error {
+		_, err := e.ApplySourceEditsWithSelections(target, patch, text.SelectionSet{Ranges: []text.Range{{Anchor: 3, Head: 3}}})
+		return err
+	}, text.ErrSurrogate, b)
+	changed, err := e.ApplySourceEditsWithSelections(target, patch, after)
+	if err != nil || !changed || calls != 1 || b.String() != "**🙂** x****" || b.History().UndoDepth != 1 {
+		t.Fatalf("apply = %v, %v, calls=%d, text=%q, history=%+v", changed, err, calls, b.String(), b.History())
+	}
+	if !b.Undo() || b.String() != "🙂 x" {
+		t.Fatal("undo omitted part of the source patch")
+	}
+	requireSelections(t, b, before)
+	requirePureSourceRefusal(t, e, func() error {
+		_, err := e.ApplySourceEditsWithSelections(target, patch, after)
+		return err
+	}, errSourceTargetStale, b)
+	if !b.Redo() || b.String() != "**🙂** x****" || calls != 1 {
+		t.Fatal("stale patch affected redo or notified the host")
+	}
+	requireSelections(t, b, after)
+	e.SetReadOnly(true)
+	readOnly := captureLanguageTarget(t, e)
+	requirePureSourceRefusal(t, e, func() error {
+		_, err := e.ApplySourceEditsWithSelections(readOnly, nil, after)
+		return err
+	}, ErrSourceReadOnly, b)
+}
+
 func TestLanguageApplyEditsRevalidatesFullSelectionAndComposition(t *testing.T) {
 	base := text.SelectionSet{Ranges: []text.Range{{Anchor: 3, Head: 1}, {Anchor: 7, Head: 5}, {Anchor: 10, Head: 10}}, Primary: 1}
 	for _, name := range []string{"secondary", "primary", "direction", "selection-ABA", "direct-buffer", "buffer-ABA", "direct-readonly", "readonly-ABA", "readonly-live", "direct-view", "release", "undo-journal-ABA", "restore", "foreign-issuer", "zero"} {

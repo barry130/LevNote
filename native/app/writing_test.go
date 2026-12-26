@@ -212,6 +212,15 @@ func TestWritingReadingWidthAndRestore(t *testing.T) {
 	if narrow <= normal+50 {
 		t.Fatalf("narrow page left edge %v vs standard %v", narrow, normal)
 	}
+	pickerClick(t, tester, "阅读宽度")
+	pickerClick(t, tester, "18")
+	pickerClick(t, tester, "阅读宽度")
+	pickerClick(t, tester, "宽松行距")
+	if a.readingFontSize != 18 || a.readingLineSpacing != 1.95 ||
+		a.Current().Doc.Buffer.String() != source || a.Current().Doc.Dirty() {
+		t.Fatalf("reading typography changed unexpectedly: font=%v spacing=%v dirty=%t",
+			a.readingFontSize, a.readingLineSpacing, a.Current().Doc.Dirty())
+	}
 	tester.Key(0, ui.KeyF8)
 	measure()
 	if tester.HasText("Markdown 预览工具栏") || !tester.HasText("退出专注写作") {
@@ -227,8 +236,10 @@ func TestWritingReadingWidthAndRestore(t *testing.T) {
 	restored := newTestApp(t, dir)
 	restored.Restore()
 	tester = ui.NewTester(restored.View, 1376, 780)
-	if got := measure(); got != narrow || !tester.HasText("已打开文档") {
-		t.Fatalf("restored page %v, want %v and visible tabs", got, narrow)
+	if got := measure(); got != narrow || !tester.HasText("已打开文档") ||
+		restored.readingFontSize != 18 || restored.readingLineSpacing != 1.95 {
+		t.Fatalf("restored reading layout width=%v want=%v font=%v spacing=%v",
+			got, narrow, restored.readingFontSize, restored.readingLineSpacing)
 	}
 	pickerClick(t, tester, "阅读宽度")
 	pickerClick(t, tester, "全宽")

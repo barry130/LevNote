@@ -279,6 +279,8 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 		MonoFont:         a.resolvedMonoFont,
 		FocusWriting:     func() bool { return a.focusWriting },
 		ReadingWidth:     a.readingColumnWidth,
+		ReadingTextSize:  func() float32 { return a.readingFontSize },
+		ReadingLineSpacing: func() float32 { return a.readingLineSpacing },
 	}
 	if adapter != nil && adapter.ID == "markdown" && filepath.IsAbs(path) && !hasDoublePathRoot(path) && a.imageEnabled() {
 		host.BeginInlineImage = func(requested editor.View, syntax text.Range, complete func(editor.ImageResult, error)) (func(), error) {

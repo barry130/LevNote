@@ -12,6 +12,8 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
+var treeFilterIcon = workbenchSVG(`<path d="M3 4h18l-7 8v6l-4 2v-8z"/>`)
+
 func (a *App) View(c *ui.Context) {
 	a.beginAppListFrame()
 	a.beginSourceLanguageFrame()
@@ -150,6 +152,7 @@ func (a *App) View(c *ui.Context) {
 		})
 		a.workbenchStatus(c)
 	})
+	a.markdownSelectionToolbar(c)
 	if a.ShowSettings {
 		a.settingsDialog(c)
 	}
@@ -233,6 +236,22 @@ func (a *App) sidebar(c *ui.Context) {
 				if workbenchIconButton(c, "toolbar-folder", "文件夹", workbenchFolderIcon, false, false, "切换工作区文件夹").Width(24).Height(24).Clicked() {
 					a.ChooseFolder()
 				}
+				filter := workbenchIconButton(c, "tree-filter", "筛选文件树", treeFilterIcon,
+					a.onlyMarkdownFiles || a.hideDotEntries, false, "筛选文件树").Size(24, 24)
+				filter.PopoverMenuButton(func(m *ui.Menu) {
+					markdown := m.Item("仅显示 Markdown 文件").Checked(a.onlyMarkdownFiles).Chosen()
+					dot := m.Item("隐藏点开头的文件和目录").Checked(a.hideDotEntries).Chosen()
+					if markdown || dot {
+						if markdown {
+							a.onlyMarkdownFiles = !a.onlyMarkdownFiles
+						}
+						if dot {
+							a.hideDotEntries = !a.hideDotEntries
+						}
+						a.refreshTree()
+						a.Persist()
+					}
+				})
 				if workbenchIconButton(c, "sidebar-refresh", "刷新文件树", workbenchRefreshIcon, false, false, "刷新文件树").Width(24).Height(24).Clicked() {
 					a.refreshTree()
 				}
@@ -243,7 +262,16 @@ func (a *App) sidebar(c *ui.Context) {
 			entries := a.Entries
 			if len(entries) == 0 {
 				a.TreeList.Handle.CancelFocus()
-				ui.Text(c, "此文件夹为空。").FontSize(13).TextColor(t.TextMuted).Padding(10, 12)
+				emptyText := "此文件夹为空。"
+				switch {
+				case len(a.TreeIssues) > 0:
+					emptyText = "文件夹读取失败，请刷新重试。"
+				case a.TreeTruncated:
+					emptyText = "已扫描的项目中没有可显示的内容。"
+				case a.onlyMarkdownFiles || a.hideDotEntries:
+					emptyText = "没有符合当前筛选条件的项目。"
+				}
+				ui.Text(c, emptyText).FontSize(13).TextColor(t.TextMuted).Padding(10, 12)
 			} else {
 				root, generation := a.Root, a.treeGeneration
 				current := func() bool {
@@ -626,7 +654,7 @@ func (a *App) settingsDialog(c *ui.Context) {
 				})
 			})
 			// Editor preferences card
-			kitSectionCard(c, s).Children(func() {
+			kitSectionCard(c, s).Gap(8).Children(func() {
 				ui.Text(c, "编辑器").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
 					ui.Column(c).Grow(1).Gap(2).Children(func() {
@@ -672,6 +700,21 @@ func (a *App) settingsDialog(c *ui.Context) {
 					if kitSwitch(c, "settings-soft-wrap", wrapLabel, a.SoftWrap, wrapLabel, s).Clicked() {
 						a.SoftWrap = !a.SoftWrap
 						a.applyEditorPreferences()
+						a.Persist()
+					}
+				})
+				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "选区工具栏").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "在源码选区旁显示 Markdown 格式按钮").FontSize(11.5).TextColor(s.Subtle)
+					})
+					toolbarLabel := "关闭选区工具栏"
+					if a.hideSelectionToolbar {
+						toolbarLabel = "显示选区工具栏"
+					}
+					if kitSwitch(c, "settings-selection-toolbar", toolbarLabel, !a.hideSelectionToolbar, toolbarLabel, s).Clicked() {
+						a.hideSelectionToolbar = !a.hideSelectionToolbar
 						a.Persist()
 					}
 				})
@@ -916,7 +959,14 @@ func (a *App) shortcuts(c *ui.Context) {
 		a.openNotePicker(c)
 		return
 	}
+	if a.markdownSourceFormatShortcut(c) {
+		return
+	}
 	if c.Shortcut(ui.Cmd, ui.KeySlash) && !c.ShortcutRepeated() {
+		if sourceCommentMarker(a) != "" && a.Current().Editor.InputFocused(c) {
+			a.toggleLineComment()
+			return
+		}
 		a.toggleReading()
 		return
 	}
@@ -1144,7 +1194,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			disabled := a.exportJob != nil
 			html := supportsHTMLExport(t)
 			if html {
-				tooltip = "导出 HTML · Ctrl+Shift+E"
+				tooltip = "导出 HTML、EPUB 或 DOCX · Ctrl+Shift+E"
 			}
 			if capability := t.Adapter.ExportEngine; capability != nil && capability.RequiresView {
 				tooltip = "导出当前选择的图纸页面（SVG）"

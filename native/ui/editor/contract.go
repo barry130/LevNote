@@ -193,6 +193,12 @@ type Host struct {
 	// ReadingWidth returns the preferred column width in logical pixels. Zero
 	// fills the pane and a nil callback lets the view use its default.
 	ReadingWidth func() float32
+	// ReadingTextSize returns the preferred Markdown prose size in logical
+	// pixels. Zero preserves the view's existing per-block sizes.
+	ReadingTextSize func() float32
+	// ReadingLineSpacing returns a prose line-height multiplier. Zero preserves
+	// the view's existing per-block line spacing.
+	ReadingLineSpacing func() float32
 }
 type Adapter struct {
 	ID, Name string

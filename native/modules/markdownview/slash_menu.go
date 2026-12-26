@@ -22,6 +22,7 @@ var slashIcons = map[string]*ui.SVG{
 	"math":    mdHistorySVG(`<path d="M18 5H6l6 7-6 7h12"/>`),
 
 	"sequence": mdHistorySVG(`<path d="M4 3v18M20 3v18M7 8h10l-3-3m3 11H7l3 3"/>`),
+	"pie":      mdHistorySVG(`<path d="M12 2v10l8 6A10 10 0 1 1 12 2Z"/><path d="M15 2a9 9 0 0 1 7 8h-10V2Z"/>`),
 }
 
 type slashState struct {
@@ -127,6 +128,7 @@ func (v *View) drawSlashOptions(c *ui.Context, target slashTarget, options []sla
 	if v.readingWidth > 0 && v.readingWidth < 360 {
 		columns, maxRows = 1, 5
 	}
+
 	if target.owner.draft != nil {
 		maxRows = 3
 		if v.tableWindowHeight < 390 {

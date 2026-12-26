@@ -36,6 +36,8 @@ type exportJob struct {
 	version          uint64
 	adapter          *editor.Adapter
 	capability       editor.ExportEngine
+	epub             bool
+	docx             bool
 	imageSource      string
 	name             string
 	mode             string
@@ -215,14 +217,14 @@ func (a *App) startEngineExport(t *Tab, options htmlExportOptions) {
 	ctx, cancel := context.WithCancel(context.Background())
 	j := &exportJob{generation: a.exportGeneration, tab: t, doc: doc, buffer: buffer, input: input,
 		version: version, adapter: adapter, capability: capability, name: name,
-		mode: mode, view: view, page: page, token: token, imageSource: options.imageSource,
+		mode: mode, view: view, page: page, token: token, imageSource: options.imageSource, epub: options.epub, docx: options.docx,
 		cancel: cancel, done: make(chan struct{}), lane: a.engineLane, engineGeneration: a.engineGeneration}
 	snapshot := buffer.Snapshot()
 	source := engineruntime.Source{Size: int64(buffer.LenBytes()), Data: snapshot, Page: requestPage}
 	a.exportJob = j
 	a.Message = "正在导出…"
 	task := &engineTask{ctx: ctx, cancel: cancel, id: engineipc.EngineID(j.capability.ID), source: source, export: true, complete: j.complete}
-	if task.id == engineipc.MarkdownHTML && options.presentation.Theme != "" {
+	if task.id == engineipc.MarkdownHTML && (options.presentation.Theme != "" || options.epub || options.docx) {
 		task.prepare = func(ctx context.Context, result *engineruntime.Result) error {
 			var err error
 			j.imageCount, err = options.prepareHTML(ctx, snapshot, result)
@@ -372,11 +374,17 @@ func (a *App) deliverEngineExport(j *exportJob) {
 		return
 	}
 	base := exportBaseName(j.name)
+	format := j.capability.Format
+	if j.epub {
+		format = "epub"
+	} else if j.docx {
+		format = "docx"
+	}
 	var path string
 	var err error
 	func() {
 		defer a.deferExportDelivery()()
-		path, err = a.chooseExportPath(mygo.SaveDialogOptions{Parent: a.Window, Title: "导出 " + strings.ToUpper(j.capability.Format), DefaultPath: base + "." + j.capability.Format})
+		path, err = a.chooseExportPath(mygo.SaveDialogOptions{Parent: a.Window, Title: "导出 " + strings.ToUpper(format), DefaultPath: base + "." + format})
 	}()
 	if err != nil {
 		a.exportOutcome(j, "选择导出位置失败，未发布文件")

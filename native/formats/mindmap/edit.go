@@ -173,12 +173,53 @@ func (d *Document) SetCollapsed(id string, collapsed bool) error {
 	if !ok {
 		return fmt.Errorf("%w: %q", ErrNodeNotFound, id)
 	}
+	d.setCollapsed(node, collapsed)
+	return nil
+}
+
+func (d *Document) setCollapsed(node *Node, collapsed bool) {
 	if node.Collapsed != nil && *node.Collapsed == collapsed {
-		return nil
+		return
 	}
 	value := collapsed
 	node.Collapsed = &value
 	d.dirty = true
+}
+
+// SetBranchCollapsed includes the selected topic and visits even hidden
+// descendants. Absent flags already mean expanded. Never mark a leaf folded.
+func (d *Document) SetBranchCollapsed(id string, collapsed bool) error {
+	root, ok := d.FindNode(id)
+	if !ok {
+		return fmt.Errorf("%w: %q", ErrNodeNotFound, id)
+	}
+	var visit func(*Node)
+	visit = func(node *Node) {
+		if collapsed && len(node.Children) > 0 || !collapsed && node.Collapsed != nil {
+			d.setCollapsed(node, collapsed)
+		}
+		for _, child := range node.Children {
+			visit(child)
+		}
+	}
+	visit(root)
+	return nil
+}
+
+// CollapseToFirstLevel leaves the root and its children visible. Reopening
+// one child with the ordinary toggle restores that branch's previous detail.
+func (d *Document) CollapseToFirstLevel() error {
+	if d == nil || d.Root == nil {
+		return ErrInvalidDocument
+	}
+	if d.Root.Collapsed != nil {
+		d.setCollapsed(d.Root, false)
+	}
+	for _, child := range d.Root.Children {
+		if len(child.Children) > 0 {
+			d.setCollapsed(child, true)
+		}
+	}
 	return nil
 }
 

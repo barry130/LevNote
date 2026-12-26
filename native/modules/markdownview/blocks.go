@@ -16,8 +16,36 @@ func (v *View) monoFont() string {
 	return "monospace"
 }
 
+func (v *View) readingTextSize(base float32) float32 {
+	if v != nil && v.host.ReadingTextSize != nil {
+		if size := v.host.ReadingTextSize(); size > 0 {
+			return base * size / 15.5
+		}
+	}
+	return base
+}
+
+func (v *View) readingLineHeight(base float32) (float32, bool) {
+	if v != nil && v.host.ReadingLineSpacing != nil {
+		if spacing := v.host.ReadingLineSpacing(); spacing > 0 {
+			return base * spacing / 1.76, true
+		}
+	}
+	return base, false
+}
+
 func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, row previewRow) {
 	switch b.Kind {
+	case markdown.BlockReferenceDefinition:
+		theme := c.Theme()
+		ui.Row(c).Gap(10).AlignItems(ui.Center).Children(func() {
+			ui.Text(c, "引用定义").FontSize(11).TextColor(theme.TextMuted).Shrink(0)
+			v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
+				Grow(1).FontSize(13).TextColor(theme.TextMuted).Selectable()
+		})
+		if b.ReferenceProblem != "" {
+			ui.Text(c, "定义不可用："+b.ReferenceProblem).FontSize(12).TextColor(theme.Warning).Padding(0, 20, 4, 20)
+		}
 	case markdown.BlockTOC:
 		v.tocBlock(c, row)
 	case markdown.BlockHeading:
@@ -32,7 +60,10 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 			topPad = 10
 		}
 		heading := v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
-			FontSize(sizes[level]).FontWeight(600).Padding(topPad, 0, 4, 0).Selectable()
+			FontSize(v.readingTextSize(sizes[level])).FontWeight(600).Padding(topPad, 0, 4, 0).Selectable()
+		if lineHeight, custom := v.readingLineHeight(1.36); custom {
+			heading.LineHeight(lineHeight)
+		}
 		if level == 0 {
 			heading.LetterSpacing(-0.55)
 		} else if level == 1 {
@@ -59,9 +90,10 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		if theme.Dark {
 			quoteBg = ui.RGBA(255, 255, 255, 0.03)
 		}
+		lineHeight, _ := v.readingLineHeight(1.72)
 		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
 			Padding(12, 18, 12, 20).Radius(8).Background(quoteBg).
-			TextColor(theme.TextMuted).FontSize(15).LineHeight(1.72).Selectable().
+			TextColor(theme.TextMuted).FontSize(v.readingTextSize(15)).LineHeight(lineHeight).Selectable().
 			DrawOver(func(p *ui.Painter, r ui.Rect) {
 				p.Fill(ui.Rect{X: r.X + 4, Y: r.Y + 8, W: 3, H: max(float32(0), r.H-16)}, theme.TextMuted.Alpha(0.45), 1.5)
 			})
@@ -69,6 +101,8 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		ui.Divider(c)
 	case markdown.BlockDocBlock:
 		v.docBlock(c, preview, row, b)
+	case markdown.BlockFrontMatter:
+		v.frontMatterBlock(c, preview, row, b)
 	case markdown.BlockTable:
 		v.tableRow(c, b, preview, row)
 		v.tableNoteLinks(c, preview, row, b)
@@ -77,7 +111,9 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 			v.pictureCard(c, preview, row, b, in)
 			return
 		}
-		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).FontSize(15.5).LineHeight(1.76).Selectable()
+		lineHeight, _ := v.readingLineHeight(1.76)
+		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
+			FontSize(v.readingTextSize(15.5)).LineHeight(lineHeight).Selectable()
 	}
 }
 
@@ -97,9 +133,13 @@ func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarge
 		if len(item.Text) > maxPreviewBlockBytes {
 			ui.Text(c, "较大列表项：双击编辑，或切到源码查看完整内容").Grow(1).TextColor(c.Theme().Warning)
 		} else if item.Task != nil && item.Text == "" {
-			ui.Text(c, "（空任务）").Grow(1).FontSize(16).TextColor(c.Theme().TextMuted)
+			ui.Text(c, "（空任务）").Grow(1).FontSize(v.readingTextSize(16)).TextColor(c.Theme().TextMuted)
 		} else {
-			v.richText(c, preview, row, item.Text, item.TextRange.Start, item.Inline).Grow(1).FontSize(16).Selectable()
+			text := v.richText(c, preview, row, item.Text, item.TextRange.Start, item.Inline).
+				Grow(1).FontSize(v.readingTextSize(16)).Selectable()
+			if lineHeight, custom := v.readingLineHeight(1.76); custom {
+				text.LineHeight(lineHeight)
+			}
 		}
 	})
 }
@@ -151,6 +191,16 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 			span.Italic = true
 		case markdown.InlineStrike:
 			span.Strikethrough = true
+		case markdown.InlineUnderline:
+			span.Underline = true
+		case markdown.InlineSuperscript:
+			span.Size, span.BaselineShift = 11.5, 5.5
+		case markdown.InlineSubscript:
+			span.Size, span.BaselineShift = 11.5, -3
+		case markdown.InlineKeyboard:
+			span.Font, span.Size = monoFont, 13
+			span.Background, span.Radius = theme.Surface, 4
+			span.PaddingX, span.PaddingY = 5, 2
 		case markdown.InlineCode:
 			span.Font = monoFont
 			span.Background = theme.Surface

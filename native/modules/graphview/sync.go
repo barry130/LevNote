@@ -110,8 +110,14 @@ func (v *view) ensureSynced(c *ui.Context) {
 		if selected == "" && !graphPending {
 			selected = document.RootID()
 		}
-		if _, ok := document.FindNode(selected); !ok && !graphPending {
-			selected = document.RootID()
+		if !graphPending {
+			// Folding or replaying history may hide the current topic. Its
+			// first folded ancestor is still visible and owns the inspector.
+			if ancestors, ok := collapsedAncestors(document.Root, selected); !ok {
+				selected = document.RootID()
+			} else if len(ancestors) != 0 {
+				selected = ancestors[0]
+			}
 		}
 		v.selectedID = selected
 		v.layout = mindmap.Layout(document, mindmap.NativeLayoutOptions())

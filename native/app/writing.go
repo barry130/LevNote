@@ -26,6 +26,26 @@ var readingWidths = [...]struct {
 	{"full", "全宽", 0},
 }
 
+var readingFontSizes = [...]struct {
+	size  float32
+	label string
+}{
+	{0, "默认"},
+	{14, "14"},
+	{16, "16"},
+	{18, "18"},
+}
+
+var readingLineSpacings = [...]struct {
+	value float32
+	label string
+}{
+	{0, "默认"},
+	{1.55, "紧凑"},
+	{1.76, "标准"},
+	{1.95, "宽松"},
+}
+
 func (a *App) readingColumnWidth() float32 {
 	for _, option := range readingWidths {
 		if option.id == a.readingWidth {
@@ -36,7 +56,8 @@ func (a *App) readingColumnWidth() float32 {
 }
 
 func (a *App) readingWidthButton(c *ui.Context, s workbenchStyle) {
-	button := workbenchIconButton(c, "reading-width", "阅读宽度", readingWidthIcon, a.readingWidthOpen, false, "阅读宽度").KeepFocus()
+	button := workbenchIconButton(c, "reading-width", "阅读宽度", readingWidthIcon, a.readingWidthOpen, false,
+		"阅读宽度、正文字号与行距").KeepFocus()
 	if button.Clicked() {
 		a.readingWidthOpen = !a.readingWidthOpen
 	}
@@ -44,18 +65,52 @@ func (a *App) readingWidthButton(c *ui.Context, s workbenchStyle) {
 		return
 	}
 	ui.PopoverBase(c.Key("reading-width-menu"), button, &a.readingWidthOpen, func(panel ui.Element) {
-		panel.Label("选择阅读宽度").Radius(12).Background(s.Elevated).Border(1, s.SheetBorder).
+		panel.Label("选择阅读排版").Width(310).Radius(12).Background(s.Elevated).Border(1, s.SheetBorder).
 			Shadow(0, 8, 24, -4, ui.RGBA(0, 0, 0, 0.22)).KeepFocus()
-		ui.Column(c).Padding(10, 12, 12, 12).Gap(8).Children(func() {
+		ui.Column(c).FillWidth().Padding(10, 12, 12, 12).Gap(8).Children(func() {
 			ui.Text(c, "阅读宽度").FontSize(12).FontWeight(500).TextColor(s.Subtle)
-			kitSegmentTrack(c, "width-options", 34, s).Children(func() {
+			kitSegmentTrack(c, "width-options", 34, s).FillWidth().Children(func() {
 				for _, option := range readingWidths {
 					active := a.readingWidth == option.id
-					item := workbenchSegmentButton(c, "width-"+option.id, option.label, option.label, active, false, s).KeepFocus()
+					item := workbenchSegmentButton(c, "width-"+option.id, option.label, option.label, active, false, s).Grow(1).KeepFocus()
 					if item.Clicked() {
 						a.readingWidthOpen = false
 						if !active {
 							a.readingWidth = option.id
+							a.markPersistPending()
+						}
+					}
+				}
+			})
+			ui.Text(c, "正文字号").FontSize(12).FontWeight(500).TextColor(s.Subtle)
+			kitSegmentTrack(c, "reading-font-size-options", 34, s).FillWidth().Children(func() {
+				for _, option := range readingFontSizes {
+					active := a.readingFontSize == option.size
+					label := option.label
+					if option.size == 0 {
+						label = "默认字号"
+					}
+					item := workbenchSegmentButton(c, fmt.Sprintf("reading-font-size-%g", option.size), label, label, active, false, s).
+						Grow(1).KeepFocus()
+					if item.Clicked() {
+						a.readingWidthOpen = false
+						if !active {
+							a.readingFontSize = option.size
+							a.markPersistPending()
+						}
+					}
+				}
+			})
+			ui.Text(c, "行距").FontSize(12).FontWeight(500).TextColor(s.Subtle)
+			kitSegmentTrack(c, "reading-line-spacing-options", 34, s).FillWidth().Children(func() {
+				for _, option := range readingLineSpacings {
+					active := a.readingLineSpacing == option.value
+					item := workbenchSegmentButton(c, fmt.Sprintf("reading-line-spacing-%g", option.value), option.label, option.label+"行距", active, false, s).
+						Grow(1).KeepFocus()
+					if item.Clicked() {
+						a.readingWidthOpen = false
+						if !active {
+							a.readingLineSpacing = option.value
 							a.markPersistPending()
 						}
 					}

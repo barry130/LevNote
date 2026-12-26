@@ -17,38 +17,44 @@ type Warning struct {
 type BlockKind string
 
 const (
-	BlockHeading   BlockKind = "heading"
-	BlockTOC       BlockKind = "toc"
-	BlockParagraph BlockKind = "paragraph"
-	BlockCode      BlockKind = "code"
-	BlockList      BlockKind = "list"
-	BlockQuote     BlockKind = "quote"
-	BlockHTML      BlockKind = "html"
-	BlockDivider   BlockKind = "divider"
-	BlockDocBlock  BlockKind = "doc-block"
-	BlockTable     BlockKind = "table"
+	BlockHeading             BlockKind = "heading"
+	BlockTOC                 BlockKind = "toc"
+	BlockParagraph           BlockKind = "paragraph"
+	BlockCode                BlockKind = "code"
+	BlockList                BlockKind = "list"
+	BlockQuote               BlockKind = "quote"
+	BlockHTML                BlockKind = "html"
+	BlockDivider             BlockKind = "divider"
+	BlockDocBlock            BlockKind = "doc-block"
+	BlockTable               BlockKind = "table"
+	BlockReferenceDefinition BlockKind = "reference-definition"
 )
 
 type InlineKind string
 
 const (
-	InlineBold       InlineKind = "bold"
-	InlineItalic     InlineKind = "italic"
-	InlineBoldItalic InlineKind = "bold-italic"
-	InlineStrike     InlineKind = "strike"
-	InlineBreak      InlineKind = "break"
-	InlineLiteral    InlineKind = "literal"
-	InlineCode       InlineKind = "code"
-	InlineMath       InlineKind = "math"
-	InlineLink       InlineKind = "link"
-	InlineImage      InlineKind = "image"
+	InlineBold        InlineKind = "bold"
+	InlineItalic      InlineKind = "italic"
+	InlineBoldItalic  InlineKind = "bold-italic"
+	InlineStrike      InlineKind = "strike"
+	InlineUnderline   InlineKind = "underline"
+	InlineSubscript   InlineKind = "subscript"
+	InlineSuperscript InlineKind = "superscript"
+	InlineKeyboard    InlineKind = "keyboard"
+	InlineBreak       InlineKind = "break"
+	InlineLiteral     InlineKind = "literal"
+	InlineCode        InlineKind = "code"
+	InlineMath        InlineKind = "math"
+	InlineLink        InlineKind = "link"
+	InlineImage       InlineKind = "image"
 )
 
 type InlineSpan struct {
-	Kind  InlineKind
-	Range SourceRange
-	Text  string
-	Href  string
+	Kind      InlineKind
+	Range     SourceRange
+	Text      string
+	Href      string
+	Reference bool // The image destination came from a Markdown reference definition.
 }
 
 // TaskMarker identifies a task checkbox at the start of a list item body.
@@ -139,9 +145,15 @@ type Block struct {
 	DocBlock  DocBlockRef
 	Table     TableRef
 	Raw       string
-	flowchart bool
-	sequence  bool
-	formula   bool // A closed display formula accepted by the ordinary parser.
+	// ReferenceLabel and ReferenceDestination hold a safe, normalized
+	// projection of a definition while Raw/Text retain its exact source.
+	ReferenceLabel       string
+	ReferenceDestination string
+	ReferenceProblem     string
+	flowchart            bool
+	sequence             bool
+	pie                  bool
+	formula              bool // A closed display formula accepted by the ordinary parser.
 
 	mermaidIssue string
 }
@@ -158,7 +170,12 @@ func (b Block) HasFlowchart() bool {
 
 // HasMermaid reports whether the closed fence has a native diagram preview.
 func (b Block) HasMermaid() bool {
-	return b.Kind == BlockCode && (b.flowchart || b.sequence)
+	return b.Kind == BlockCode && (b.flowchart || b.sequence || b.pie)
+}
+
+// HasPie reports whether Parse accepted a complete native Mermaid pie chart.
+func (b Block) HasPie() bool {
+	return b.Kind == BlockCode && b.pie
 }
 
 // MermaidProblem explains a fallback without quoting untrusted diagram text.

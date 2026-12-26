@@ -35,12 +35,13 @@ const (
 const inlineImageReferenceMessage = "image syntax is preserved as an explicit picture reference; inline images are not rendered"
 
 type inlineLimit struct {
-	footnotes bool
-	scanSpent int
-	spans     int
-	exhausted bool
-	warning   string
-	message   string
+	footnotes  bool
+	references map[string]int
+	scanSpent  int
+	spans      int
+	exhausted  bool
+	warning    string
+	message    string
 }
 
 func parseInline(source string, offset int, limit *inlineLimit) ([]InlineSpan, []Warning) {
@@ -71,25 +72,29 @@ func (p *inlineParser) parse() []Warning {
 			p.markExhausted("inline-limit", "block inline syntax element limit reached; source remains visible")
 			break
 		}
+		if markLineEnd <= i {
+			line, size := firstQuoteLine(p.source[markLineEnd:])
+			literalLine = skipNoteLine(line, &fence)
+			markLineEnd += size
+			markStart = -1
+			if literalLine {
+				i = markLineEnd
+				continue
+			}
+		}
 		_, width := utf8.DecodeRuneInString(p.source[i:])
 		if width == 0 {
 			width = 1
 		}
-		switch p.source[i] {
+		ch := p.source[i]
+		latex := ch == '\\' && strings.HasPrefix(p.source[i:], `\(`)
+		switch ch {
 		case '=':
 			end := i + 1
 			for end < len(p.source) && p.source[end] == '=' {
 				end++
 			}
 			if end-i == 2 {
-				// Advance only when a candidate is encountered, once per line.
-				// This also protects indented and quoted code left as plain text.
-				for markLineEnd <= i {
-					line, size := firstQuoteLine(p.source[markLineEnd:])
-					literalLine = skipNoteLine(line, &fence)
-					markLineEnd += size
-					markStart = -1
-				}
 				if literalLine {
 					i = end
 					continue
@@ -109,7 +114,15 @@ func (p *inlineParser) parse() []Warning {
 			}
 			i = end
 		case '\\':
-			if i+1 < len(p.source) && (strings.IndexByte("*_~$|`", p.source[i+1]) >= 0 || strings.HasPrefix(p.source[i+1:], "==")) {
+			if p.limit.references != nil && strings.HasPrefix(p.source[i:], "\\[") {
+				i = p.escapedReferenceEnd(i)
+				continue
+			}
+			if latex && !literalLine {
+				i = p.inlineMath(i)
+				continue
+			}
+			if i+1 < len(p.source) && (strings.IndexByte("*_~^$|`", p.source[i+1]) >= 0 || strings.HasPrefix(p.source[i+1:], "==")) {
 				p.addSpan(InlineLiteral, i, i+2, p.source[i+1:i+2])
 				i += 2
 			} else if i+1 < len(p.source) && p.source[i+1] < utf8.RuneSelf {
@@ -117,9 +130,29 @@ func (p *inlineParser) parse() []Warning {
 			} else {
 				i++
 			}
-		case '*', '_', '~':
+		case '~', '^':
+			if i+1 < len(p.source) && p.source[i+1] == ch {
+				if ch == '~' {
+					i = p.emphasis(i)
+				} else {
+					for i < len(p.source) && p.source[i] == ch {
+						i++
+					}
+				}
+			} else if literalLine {
+				i++
+			} else {
+				i = p.script(i)
+			}
+		case '*', '_':
 			i = p.emphasis(i)
 		case '<':
+			if !literalLine {
+				if end := p.textTag(i); end > i {
+					i = end
+					continue
+				}
+			}
 			length := breakTagLength(p.source[i:])
 			if length != 0 {
 				p.addSpan(InlineBreak, i, i+length, "\n")
@@ -188,21 +221,7 @@ func (p *inlineParser) parse() []Warning {
 				i = rest
 				continue
 			}
-			if rest < len(p.source) && p.source[rest] == '[' {
-				// A local note may touch a citation or a second note. Let the
-				// next marker reach its own scanner instead of claiming [a][b].
-				if strings.HasPrefix(label, "[") && strings.HasSuffix(label, "]") &&
-					(strings.HasPrefix(p.source[rest:], "[^") || strings.HasPrefix(p.source[rest:], "[[")) {
-					i = rest
-					continue
-				}
-				if _, end, found := p.readBracketLabel(rest); found {
-					p.warn("unsupported-reference-link", i, end+1)
-					i = end + 1
-					continue
-				}
-			}
-			i = rest
+			i = p.reference(i, rest, label, false)
 		case '!':
 			if strings.HasPrefix(p.source[i:], "![") {
 				label, closing, ok := p.readBracketLabel(i + 1)
@@ -217,19 +236,7 @@ func (p *inlineParser) parse() []Warning {
 				}
 				rest := closing + 1
 				if rest >= len(p.source) || p.source[rest] != '(' {
-					end := closing + 1
-					if rest < len(p.source) && p.source[rest] == '[' {
-						if _, referenceEnd, found := p.readBracketLabel(rest); found {
-							end = referenceEnd + 1
-						} else {
-							if p.limit.exhausted {
-								break
-							}
-							end = p.rejectedImageLineEnd(i)
-						}
-					}
-					p.warn("unsupported-image", i, end)
-					i = end
+					i = p.reference(i, rest, label, true)
 					continue
 				}
 				urlStart := rest + 1
@@ -433,7 +440,11 @@ func (p *inlineParser) emphasis(start int) int {
 	suffix := p.suffix(content)
 	for offset := 0; offset < len(suffix); {
 		switch suffix[offset] {
-		case '$':
+		case '$', '\\':
+			if suffix[offset] == '\\' && !strings.HasPrefix(suffix[offset:], `\(`) {
+				offset = min(len(suffix), offset+2)
+				continue
+			}
 			end, scanned := inlineFormulaEnd(suffix[offset:])
 			if end > 0 {
 				offset += end
@@ -443,9 +454,6 @@ func (p *inlineParser) emphasis(start int) int {
 			if !p.spendScan(scanned) {
 				return content
 			}
-		case '\\':
-			offset = min(len(suffix), offset+2)
-			continue
 		case '\r', '\n':
 			p.spendScan(offset + 1)
 			return content

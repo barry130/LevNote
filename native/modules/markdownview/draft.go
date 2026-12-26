@@ -328,6 +328,8 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 		// local input and all internal line endings remain unchanged.
 		if strings.HasSuffix(source, "\r\n") {
 			source = strings.TrimSuffix(source, "\r\n")
+		} else if v.fencedDraft.ending == "\r" && strings.HasSuffix(source, "\r") {
+			source = strings.TrimSuffix(source, "\r")
 		} else {
 			source = strings.TrimSuffix(source, "\n")
 		}
@@ -484,16 +486,22 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	v.editBase = strings.Clone(raw[field.Start:field.End])
 	// Only a closing delimiter on its own line needs a separator. In
 	// $$x$$ even the line ending after the closing $$ is outside the field.
-	if block.Kind == markdown.BlockCode && field == block.TextRange && field.End < block.Range.End &&
+	if (block.Kind == markdown.BlockCode || block.Kind == markdown.BlockFrontMatter) &&
+		field == block.TextRange && field.End < block.Range.End &&
 		field.End > 0 && (raw[field.End-1] == '\n' || raw[field.End-1] == '\r') {
 		// An empty body borrows the opening fence's line ending.
 		ending := "\n"
 		if strings.HasSuffix(raw[:field.End], "\r\n") {
 			ending = "\r\n"
+		} else if block.Kind == markdown.BlockFrontMatter && raw[field.End-1] == '\r' {
+			ending = "\r"
 		}
 		v.fencedDraft = &fencedDraft{ending: ending, source: v.editBase}
 	}
 	draft := editor.New(text.New(v.editBase))
+	if block.Kind == markdown.BlockFrontMatter {
+		draft.Label = "文档属性源码"
+	}
 	draft.ShapeLimit = shapeLimit
 	draft.MinHeight = 48
 	draft.LineNumbers = false

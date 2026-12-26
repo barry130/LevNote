@@ -26,17 +26,24 @@ type sourcePatchBoundary struct {
 	start, end int
 }
 
+func (e *Editor) checkSourceEditTarget(target SourceTarget) error {
+	if err := e.CheckSourceTarget(target, true); err != nil {
+		return err
+	}
+	if e.ReadOnly {
+		return ErrSourceReadOnly
+	}
+	return nil
+}
+
 // ApplySourceEdits revalidates the full opaque target and applies exact edits
 // with their complete after-selection state in one transaction. Admission never
 // observes/repairs input ownership, settles composition or invokes host code.
 // On a changing success, OnChange is the final host callback: synchronous host
 // attachment replacement or nested edits retain their exact callback exit state.
 func (e *Editor) ApplySourceEdits(target SourceTarget, edits []text.PatchEdit, policy SourceSelectionPolicy) (bool, error) {
-	if err := e.CheckSourceTarget(target, true); err != nil {
+	if err := e.checkSourceEditTarget(target); err != nil {
 		return false, err
-	}
-	if e.ReadOnly {
-		return false, ErrSourceReadOnly
 	}
 	if policy != PreserveMappedSelections && policy != SingleInsertionCaret || policy == SingleInsertionCaret && len(edits) != 1 {
 		return false, ErrSourceSelectionPolicy
@@ -92,6 +99,20 @@ func (e *Editor) ApplySourceEdits(target SourceTarget, edits []text.PatchEdit, p
 			after.Ranges[i] = text.Range{Anchor: anchor, Head: head}
 		}
 	}
+	return e.commitSourceEdits(target, edits, after)
+}
+
+// ApplySourceEditsWithSelections takes directed UTF-16 ranges in the proposed
+// output. The buffer validates them and records them with the patch before the
+// host sees the change, including carets inside a new delimiter pair.
+func (e *Editor) ApplySourceEditsWithSelections(target SourceTarget, edits []text.PatchEdit, after text.SelectionSet) (bool, error) {
+	if err := e.checkSourceEditTarget(target); err != nil {
+		return false, err
+	}
+	return e.commitSourceEdits(target, edits, after)
+}
+
+func (e *Editor) commitSourceEdits(target SourceTarget, edits []text.PatchEdit, after text.SelectionSet) (bool, error) {
 	a := e.captureInputAction()
 	changed, err := e.Buffer.ApplyPatchUTF16(target.stamp.version, target.stamp.selectionGen, edits, after)
 	if err != nil || !changed {

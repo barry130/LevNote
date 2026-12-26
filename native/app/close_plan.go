@@ -49,6 +49,8 @@ func (a *App) sessionSeal(full bool) func() bool {
 	draftGeneration := a.draftRecoveryGeneration
 	dark, font, wrap, numbers, sidebar := a.Dark, a.FontSize, a.SoftWrap, a.LineNumbers, a.SidebarWidth
 	readingWidth, typewriter := a.readingWidth, a.typewriter
+	readingFontSize, readingLineSpacing := a.readingFontSize, a.readingLineSpacing
+	hideToolbar, markdownOnly, hideDot := a.hideSelectionToolbar, a.onlyMarkdownFiles, a.hideDotEntries
 	checks := make([]func() bool, len(tabs))
 	for i, t := range tabs {
 		checks[i] = sealSessionTab(t, full)
@@ -59,7 +61,10 @@ func (a *App) sessionSeal(full bool) func() bool {
 		}
 		if full && (a.draftRecoveryGeneration != draftGeneration || a.Dark != dark || a.FontSize != font ||
 			a.SoftWrap != wrap || a.LineNumbers != numbers || a.SidebarWidth != sidebar ||
-			a.readingWidth != readingWidth || a.typewriter != typewriter) {
+			a.readingWidth != readingWidth || a.typewriter != typewriter ||
+			a.readingFontSize != readingFontSize || a.readingLineSpacing != readingLineSpacing ||
+			a.hideSelectionToolbar != hideToolbar || a.onlyMarkdownFiles != markdownOnly ||
+			a.hideDotEntries != hideDot) {
 			return false
 		}
 		for i, t := range tabs {

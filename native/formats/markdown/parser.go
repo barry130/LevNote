@@ -70,10 +70,24 @@ var (
 	headingRe   = regexp.MustCompile(`^(#{1,6})([ \t]+)(.*)$`)
 	orderedRe   = regexp.MustCompile(`^(\d{1,9})[.)][ \t]+(.*)$`)
 	bulletRe    = regexp.MustCompile(`^[-*+][ \t]+(.*)$`)
-	openFenceRe = regexp.MustCompile("^(`{3,})[ \\t]*([^`\\s]*)[^\\n]*$")
-	fenceOnlyRe    = regexp.MustCompile("^( {0,3})(`{3,})[ \\t]*$")
+	openFenceRe = regexp.MustCompile("^ {0,3}(`{3,}|~{3,})[ \\t]*([^`\\s]*)[^\\n]*$")
+	setextRe    = regexp.MustCompile(`^ {0,3}(=+|-+)[ \t]*$`)
+	fenceOnlyRe = regexp.MustCompile("^( {0,3})(`{3,})[ \\t]*$")
 )
 
+// A backtick fence cannot have a backtick in its info string. Without this
+// check, a line containing only a long inline code span starts a code block.
+func openingFence(line string) []string {
+	match := openFenceRe.FindStringSubmatchIndex(line)
+	if match == nil {
+		return nil
+	}
+	marker := line[match[2]:match[3]]
+	if marker[0] == '`' && strings.ContainsRune(line[match[3]:], '`') {
+		return nil
+	}
+	return []string{line, marker, line[match[4]:match[5]]}
+}
 func isTableRow(content string) bool {
 	start := 0
 	for start < len(content) && (content[start] == ' ' || content[start] == '\t') {
@@ -83,6 +97,16 @@ func isTableRow(content string) bool {
 }
 
 func isBlank(s string) bool { return strings.Trim(s, " \t\r\n") == "" }
+
+// A tab within the first four columns reaches the first code indent.
+func indentedCode(s string) bool {
+	for i := 0; i < len(s) && i < 4; i++ {
+		if s[i] != ' ' {
+			return s[i] == '\t'
+		}
+	}
+	return len(s) >= 4
+}
 
 func isThematic(s string) bool {
 	start := 0
@@ -133,11 +157,11 @@ func startsList(s string) (bool, bool, string) {
 }
 
 func isBlockStart(s string) bool {
-	if isBlank(s) || headingRe.MatchString(s) || startsFootnoteDefinition(s) {
+	if isBlank(s) || headingRe.MatchString(s) || startsFootnoteDefinition(s) || startsReferenceDefinition(s) {
 		return true
 	}
 	list, _, _ := startsList(s)
-	return list || openFenceRe.MatchString(s) || strings.HasPrefix(s, ">") || isDisplayFormulaStart(s)
+	return list || openingFence(s) != nil || strings.HasPrefix(s, ">") || isDisplayFormulaStart(s)
 }
 
 func Parse(source string) Document {
@@ -162,8 +186,12 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			Range: rangeAt(limitStart(lines), len(source)),
 		})
 	}
-	inlineBudget := &inlineLimit{footnotes: strings.Contains(source, "[^")}
-	toc := tocMarkers(source, lines)
+	body := source
+	if first := parseFrontMatter(source, lines, &doc); first != 0 {
+		body = source[lines[first-1].end:]
+		lines = lines[first:]
+	}
+	inlineBudget := &inlineLimit{footnotes: strings.Contains(body, "[^"), references: referenceCandidates(body, lines)}
 	tableCellsUsed := 0
 	syncInlineExhaustion := func(warnings []Warning) []Warning {
 		if inlineBudget.exhausted && inlineBudget.warning != "" {
@@ -194,7 +222,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			continue
 		}
 
-		if toc[i] {
+		if isTOCMarker(line.content) {
 			doc.Blocks = append(doc.Blocks, Block{
 				Kind: BlockTOC, Range: lineRange(line), TextRange: rangeAt(line.start, lineContentEnd(line)),
 				Text: line.content, Raw: source[line.start:line.end],
@@ -203,8 +231,14 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			continue
 		}
 
-		if match := headingRe.FindStringSubmatch(line.content); match != nil {
-			textStart := line.start + len(match[1]) + len(match[2])
+		if label, value, ok := referenceParts(line.content); ok {
+			doc.Blocks = append(doc.Blocks, referenceBlock(source, line, label, value))
+			i++
+			continue
+		}
+
+		if level, indent, count := headingPrefix(lines[i:]); level > 0 {
+			textStart := line.start + indent
 			textEnd := line.start + len(strings.TrimRight(line.content, " \t"))
 			if textEnd < textStart {
 				textEnd = textStart
@@ -212,11 +246,12 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			text := source[textStart:textEnd]
 			inline, inlineWarnings := parseDocumentInline(text, textStart, inlineBudget)
 			doc.Warnings = appendWarningsCapped(doc.Warnings, inlineWarnings)
+			rawEnd := lines[i+count-1].end
 			doc.Blocks = append(doc.Blocks, Block{
-				Kind: BlockHeading, Range: lineRange(line), TextRange: rangeAt(textStart, textEnd),
-				Text: text, Inline: inline, Level: len(match[1]), Raw: source[line.start:line.end],
+				Kind: BlockHeading, Range: rangeAt(line.start, rawEnd), TextRange: rangeAt(textStart, textEnd),
+				Text: text, Inline: inline, Level: level, Raw: source[line.start:rawEnd],
 			})
-			i++
+			i += count
 			continue
 		}
 
@@ -226,6 +261,22 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			doc.Blocks = append(doc.Blocks, block)
 			tableCellsUsed = cells
 			i = next
+			continue
+		}
+
+		if indentedCode(line.content) {
+			end := i + 1
+			for end < len(lines) && indentedCode(lines[end].content) {
+				end++
+			}
+			// The editable body includes the original indentation. Leave its
+			// terminal line ending outside the field, like an ordinary paragraph.
+			body := rangeAt(line.start, lineContentEnd(lines[end-1]))
+			doc.Blocks = append(doc.Blocks, Block{
+				Kind: BlockCode, Range: body, TextRange: body,
+				Raw: source[body.Start:body.End], Text: source[body.Start:body.End],
+			})
+			i = end
 			continue
 		}
 
@@ -259,7 +310,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 			continue
 		}
 
-		if match := openFenceRe.FindStringSubmatch(line.content); match != nil {
+		if match := openingFence(line.content); match != nil {
 			language := strings.TrimSpace(match[2])
 			block, next, blockWarnings := parseFence(source, lines, i, match[1], language)
 			mermaid := language == "mermaid" || flowcharts && strings.EqualFold(language, "mermaid")
@@ -317,7 +368,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 				rangeAt(line.start, len(source)))
 			break
 		}
-		for end < len(lines) && !toc[end] && !isBlank(lines[end].content) && !isBlockStart(lines[end].content) {
+		for end < len(lines) && !isTOCMarker(lines[end].content) && !indentedCode(lines[end].content) && !isBlockStart(lines[end].content) {
 			if end > i && end+1 < len(lines) &&
 				tableCandidate(lines[end].content) &&
 				delimiterShapedContent(lines[end+1].content) {
@@ -342,6 +393,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 	if inlineBudget.exhausted {
 		doc.Partial = true
 	}
+	doc.resolveReferenceLinks(inlineBudget.references)
 	if inlineBudget.footnotes && !doc.Partial {
 		doc.resolveFootnotes()
 	}
@@ -356,13 +408,36 @@ func limitStart(lines []line) int {
 	return lines[len(lines)-1].end
 }
 
+// A single-line Setext heading owns its underline but exposes only its
+// title as the editable field, just like an ATX heading.
+func headingPrefix(lines []line) (level, indent, count int) {
+	title := lines[0].content
+	if match := headingRe.FindStringSubmatch(title); match != nil {
+		return len(match[1]), len(match[1]) + len(match[2]), 1
+	}
+	if len(lines) < 2 {
+		return 0, 0, 0
+	}
+	underline := setextRe.FindStringSubmatch(lines[1].content)
+	if underline == nil || isBlockStart(title) || isThematic(title) || isTableRow(title) {
+		return 0, 0, 0
+	}
+	body := strings.TrimLeft(title, " ")
+	indent = len(title) - len(body)
+	if indent > 3 || strings.HasPrefix(body, "\t") || strings.HasPrefix(body, ">") || setextRe.MatchString(body) {
+		return 0, 0, 0
+	}
+	if underline[1][0] == '=' {
+		return 1, indent, 2
+	}
+	return 2, indent, 2
+}
+
 func parseFence(source string, lines []line, index int, ticks, language string) (*Block, int, []Warning) {
-	fenceLength := len(ticks)
 	bodyStart := lines[index].end
 	end := -1
 	for i := index + 1; i < len(lines); i++ {
-		trimmed := strings.TrimLeft(lines[i].content, " \t")
-		if isFenceClose(trimmed, fenceLength) {
+		if isFenceClose(lines[i].content, ticks) {
 			end = i
 			break
 		}
@@ -391,13 +466,12 @@ func parseFence(source string, lines []line, index int, ticks, language string) 
 	return &block, next, warnings
 }
 
-func isFenceClose(s string, fence int) bool {
-	count := 0
-	for len(s) > 0 && s[0] == '`' {
-		count++
-		s = s[1:]
+func isFenceClose(s, fence string) bool {
+	if indentedCode(s) {
+		return false
 	}
-	return count >= fence && strings.TrimLeft(s, " \t") == ""
+	s = strings.TrimLeft(s, " ")
+	return strings.HasPrefix(s, fence) && strings.TrimLeft(strings.TrimLeft(s[len(fence):], fence[:1]), " \t") == ""
 }
 
 // parseTaskMarker recognizes the approved task subset at an already recognized

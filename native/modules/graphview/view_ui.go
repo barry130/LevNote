@@ -73,15 +73,15 @@ func graphMenuIconButton(c *ui.Context, key, label string, icon *ui.SVG, open, d
 
 func (v *view) drawToolbar(c *ui.Context) {
 	theme := c.Theme()
-	gap := float32(4)
-	if width, _ := c.Size(); width <= 900 && v.kind == kindDrawio {
-		gap = 2
+	gap, padding := float32(4), float32(10)
+	if width, _ := c.Size(); width <= 900 {
+		gap, padding = 2, 8
 	}
 	ui.Row(c).
 		Key("graph-toolbar").
 		Wrap().
 		MinHeight(42).
-		Padding(6, 10).
+		Padding(6, padding).
 		Gap(gap).
 		AlignItems(ui.Center).
 		Background(theme.Surface).
@@ -98,33 +98,41 @@ func (v *view) drawToolbar(c *ui.Context) {
 			}
 			v.drawFieldSearchToggle(c)
 			ui.Spacer(c)
-			ui.Row(c).Shrink(0).Padding(2).Gap(4).Radius(8).Background(theme.Surface).Border(1, theme.Border).AlignItems(ui.Center).Children(func() {
-				if graphIconButton(c, "zoom-out", "缩小画布", graphMinusIcon, false, false, "缩小画布").Width(24).Height(24).KeepFocus().Background(ui.Color{}).Clicked() {
-					v.zoomAroundCenter(0.85)
-				}
-				ui.Text(c, fmt.Sprintf("%d%%", int(v.zoom*100+0.5))).Font("monospace").FontSize(11.5).TextColor(theme.TextMuted).Width(42).NoWrap()
-				if graphIconButton(c, "zoom-in", "放大画布", graphPlusIcon, false, false, "放大画布").Width(24).Height(24).KeepFocus().Background(ui.Color{}).Clicked() {
-					v.zoomAroundCenter(1.18)
-				}
-				if graphIconButton(c, "zoom-fit", "适应画布", graphFitIcon, false, false, "适应画布").Width(24).Height(24).KeepFocus().Background(ui.Color{}).Clicked() {
-					v.fitCanvas()
-				}
+			// Wrap the view controls together when a split pane is narrow.
+			ui.Row(c).Shrink(0).Gap(gap).AlignItems(ui.Center).Children(func() {
+				v.drawViewControls(c, gap)
 			})
-			label := "收起节点属性"
-			if v.inspectorHidden {
-				label = "展开节点属性"
-			}
-			if graphIconButton(c, "graph-inspector-toggle", label, graphInspectorIcon, !v.inspectorHidden, false, label).
-				Expanded(!v.inspectorHidden).KeepFocus().Clicked() {
-				if !v.inspectorHidden && (v.CompositionActive() || v.Flush() != nil) {
-					return
-				}
-				v.cancelGraphGesture()
-				v.inspectorHidden = !v.inspectorHidden
-				v.fitted = false
-				v.canvasHandle.Focus()
-			}
 		})
+}
+
+func (v *view) drawViewControls(c *ui.Context, gap float32) {
+	theme := c.Theme()
+	ui.Row(c).Shrink(0).Padding(2).Gap(gap).Radius(8).Background(theme.Surface).Border(1, theme.Border).AlignItems(ui.Center).Children(func() {
+		if graphIconButton(c, "zoom-out", "缩小画布", graphMinusIcon, false, false, "缩小画布").Size(24, 24).KeepFocus().Background(ui.Color{}).Clicked() {
+			v.zoomAroundCenter(0.85)
+		}
+		ui.Text(c, fmt.Sprintf("%d%%", int(v.zoom*100+0.5))).Font("monospace").FontSize(11.5).TextColor(theme.TextMuted).Width(34).NoWrap()
+		if graphIconButton(c, "zoom-in", "放大画布", graphPlusIcon, false, false, "放大画布").Size(24, 24).KeepFocus().Background(ui.Color{}).Clicked() {
+			v.zoomAroundCenter(1.18)
+		}
+		if graphIconButton(c, "zoom-fit", "适应画布", graphFitIcon, false, false, "适应画布").Size(24, 24).KeepFocus().Background(ui.Color{}).Clicked() {
+			v.fitCanvas()
+		}
+	})
+	label := "收起节点属性"
+	if v.inspectorHidden {
+		label = "展开节点属性"
+	}
+	if graphIconButton(c, "graph-inspector-toggle", label, graphInspectorIcon, !v.inspectorHidden, false, label).
+		Expanded(!v.inspectorHidden).KeepFocus().Clicked() {
+		if !v.inspectorHidden && (v.CompositionActive() || v.Flush() != nil) {
+			return
+		}
+		v.cancelGraphGesture()
+		v.inspectorHidden = !v.inspectorHidden
+		v.fitted = false
+		v.canvasHandle.Focus()
+	}
 }
 
 func (v *view) drawMindmapToolbar(c *ui.Context, readOnly bool) {
@@ -261,13 +269,14 @@ func (v *view) drawWarnings(c *ui.Context, warnings []string) {
 	detail := strings.Join(warnings, "\n")
 	// The row is compact, but the group and Details control retain the full
 	// report. Do not copy potentially large warning bodies into a second string.
-	summary := fmt.Sprintf("提示 %d 项：%s", len(warnings), warnings[0])
+	first := friendlyGraphWarning(warnings[0])
+	summary := fmt.Sprintf("提示 %d 项：%s", len(warnings), first)
 	if err := v.warningDetailsInputError(); err != nil {
 		guidance := "请先完成或取消当前输入，再查看详情"
 		if v.tagError == errTagConfirm || v.draftError == errTagConfirm {
 			guidance = errTagConfirm.Error() + "；" + guidance
 		}
-		summary = guidance + "；" + warnings[0]
+		summary = guidance + "；" + first
 		detail += "\n" + guidance + "：" + err.Error()
 	}
 	ui.Row(c.Key("graph-warnings")).Height(28).Shrink(0).Padding(2, 14).Gap(6).
@@ -296,6 +305,54 @@ func (v *view) drawWarnings(c *ui.Context, warnings []string) {
 	})
 }
 
+func friendlyGraphWarning(message string) string {
+	switch {
+	case strings.HasPrefix(message, "file version ") && strings.Contains(message, "is newer than supported version"):
+		return "导图版本较新，已保留未识别的属性"
+	case strings.HasSuffix(message, "unknown top-level field(s)"):
+		return "导图含未识别的文档属性，已保留原值"
+	case message == "empty topic metadata is preserved":
+		return "导图含空主题，已保留主题属性"
+	case strings.HasPrefix(message, "unknown layout ") || strings.HasPrefix(message, "layout ") && strings.Contains(message, "is preserved and rendered as"):
+		return "暂用双向布局显示，已保留原布局设置"
+	case strings.HasSuffix(message, "preserved unknown field(s)"):
+		if id, found := quotedWarningValue(message); found {
+			return fmt.Sprintf("节点 %s 含未识别属性，原内容已保留，编辑前请核对", id)
+		}
+		return "节点含未识别属性，原内容已保留，编辑前请核对"
+	case strings.Contains(message, "cell wrapper <") && strings.Contains(message, "is preserved but not rendered"):
+		return "图纸含兼容元素，原内容已保留且当前未显示，编辑前请核对"
+	case message == "mxCell is neither a vertex nor an edge and is not rendered":
+		return "图纸含非图形和非连线的单元，已保留原文"
+	case strings.HasPrefix(message, "unknown mx") && strings.HasSuffix(message, "is preserved"),
+		message == "unknown child of mxCell is preserved",
+		strings.Contains(message, "unsupported <") && strings.Contains(message, "inside diagram is preserved"):
+		return "图纸含暂不支持的元素，原内容已保留，编辑前请核对"
+	case strings.Contains(message, "HTML label is preserved verbatim"):
+		return "HTML 标签按纯文本显示，原内容已保留"
+	case strings.Contains(message, "custom stencil is preserved and rendered with a basic-shape fallback"):
+		return "自定义图形暂以基础形状显示，原内容已保留"
+	case strings.Contains(message, "image or remote image style is preserved"):
+		return "图片样式已保留，原生预览不会读取图片"
+	case strings.HasSuffix(message, "preserved read-only"):
+		return "图纸原内容已保留并以只读方式显示"
+	default:
+		return message
+	}
+}
+
+func quotedWarningValue(message string) (string, bool) {
+	start := strings.IndexByte(message, '"')
+	if start < 0 {
+		return "", false
+	}
+	end := strings.IndexByte(message[start+1:], '"')
+	if end < 0 {
+		return "", false
+	}
+	return message[start+1 : start+1+end], true
+}
+
 func (v *view) drawInspector(c *ui.Context) {
 	theme := c.Theme()
 	width, _ := c.Size()
@@ -317,6 +374,7 @@ func (v *view) drawInspector(c *ui.Context) {
 		BorderColor(theme.Border).
 		Children(func() {
 			if v.drawioMultiSelected() {
+				v.drawDrawioZOrder(c)
 				v.drawDrawioAlignment(c)
 				return
 			}
@@ -324,7 +382,11 @@ func (v *view) drawInspector(c *ui.Context) {
 				ui.Text(c, "节点属性").Bold().FontSize(13).Tooltip("ID · " + truncate(v.selectedID, 80))
 				ui.Spacer(c)
 				if n := v.selectedMindNode(); n != nil && len(n.Children) > 0 {
-					ui.Text(c, fmt.Sprintf("%d 个子节点", len(n.Children))).FontSize(11).TextColor(theme.TextMuted)
+					ui.Text(c, fmt.Sprintf("%d 个子节点", len(n.Children))).FontSize(11).TextColor(theme.TextMuted).SingleLine().MinWidth(0).Ellipsis("…")
+					v.foldButton(c, "mm-expand-branch", "展开选中分支", "展开选中主题及所有后代", expandBranchIcon, v.host.ReadOnly || v.syncFailed,
+						func(d *mindmap.Document, id string) error { return d.SetBranchCollapsed(id, false) })
+					v.foldButton(c, "mm-fold-branch", "折叠选中分支", "折叠选中主题及所有后代", foldBranchIcon, v.host.ReadOnly || v.syncFailed,
+						func(d *mindmap.Document, id string) error { return d.SetBranchCollapsed(id, true) })
 				} else if v.kind == kindDrawio && v.selectedID != "" {
 					ui.Text(c, truncate(v.selectedID, 80)).FontSize(11).TextColor(theme.TextMuted).
 						MaxWidth(panelWidth - 98).SingleLine().Ellipsis("…").Tooltip("ID · " + truncate(v.selectedID, 80))
@@ -468,6 +530,7 @@ func (v *view) drawDrawioInspector(c *ui.Context, readOnly bool) {
 	if len(node.Unsupported) > 0 {
 		ui.Text(c, "保留但未原生解释："+strings.Join(node.Unsupported, "、")).FontSize(11).TextColor(theme.Warning)
 	}
+	v.drawDrawioZOrder(c)
 	page := v.currentPage()
 	if page != nil && page.ReadOnly {
 		ui.Text(c, page.ReadOnlyReason).FontSize(11).TextColor(theme.Warning)

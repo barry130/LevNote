@@ -6,13 +6,15 @@ func quoteExportSpans(spans []InlineSpan) []InlineSpan {
 	var result []InlineSpan
 	for _, span := range spans {
 		switch span.Kind {
-		case InlineMath, InlineFootnote, InlineMark, InlineMarkOpen, InlineMarkClose:
+		case InlineMath, InlineFootnote, InlineMark, InlineMarkOpen, InlineMarkClose,
+			InlineUnderline, InlineKeyboard, InlineSubscript, InlineSuperscript, InlineStrike:
 			result = append(result, span)
 			continue
 		}
 		for _, nested := range NestedInline(span) {
 			switch nested.Kind {
-			case InlineMath, InlineMark, InlineMarkOpen, InlineMarkClose:
+			case InlineMath, InlineMark, InlineMarkOpen, InlineMarkClose,
+				InlineUnderline, InlineKeyboard, InlineSubscript, InlineSuperscript:
 				base := emphasisTextStart(span)
 				nested.Range = rangeAt(base+nested.Range.Start, base+nested.Range.End)
 				result = append(result, nested)
@@ -26,12 +28,12 @@ func renderInlineFormulaHTML(out *htmlSink, raw string, warnings *[]Warning, rng
 	if out.err != nil {
 		return
 	}
-	if len(raw) < 3 || raw[0] != '$' || raw[len(raw)-1] != '$' || raw[1] == '$' {
+	source, ok := inlineFormulaBody(raw)
+	if !ok {
 		out.warning(warnings, formulaUnsupportedWarning, formulaUnsupportedMessage, rng)
 		out.escaped(raw)
 		return
 	}
-	source := raw[1 : len(raw)-1]
 	layout, err := LayoutFormula(source)
 	if err != nil {
 		code, message := formulaValidationMessage(err)

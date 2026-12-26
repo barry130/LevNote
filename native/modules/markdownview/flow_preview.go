@@ -46,6 +46,10 @@ func drawFlowPreview(c *ui.Context, diagram *markdown.FlowDiagram) {
 }
 
 func paintFlowDiagram(p *ui.Painter, diagram *markdown.FlowDiagram, x, y, fit float32) {
+	if diagram.Pie != nil {
+		paintPieDiagram(p, diagram, x, y, fit)
+		return
+	}
 	scale := diagram.Scale * fit
 	if diagram.Sequence {
 		paintFlowNodes(p, diagram, x, y, fit, scale)

@@ -15,6 +15,8 @@ var (
 	imageFitIcon     = imageSVG(`<path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>`)
 	imageZoomOutIcon = imageSVG(`<path d="M5 12h14"/>`)
 	imageZoomInIcon  = imageSVG(`<path d="M12 5v14M5 12h14"/>`)
+	imageLeftIcon    = imageSVG(`<path d="M3 3v6h6M3 9a9 9 0 1 1 0 6"/>`)
+	imageRightIcon   = imageSVG(`<path d="M21 3v6h-6m6 0a9 9 0 1 0 0 6"/>`)
 	imageBytesIcon   = imageSVG(`<path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>`)
 )
 
@@ -74,6 +76,14 @@ func (v *view) drawToolbar(c *ui.Context) {
 					NoWrap()
 				if imageIconButton(c, "img-zoom-in", "增大图片显示", imageZoomInIcon, !hasImage || v.viewport.zoom >= MaxZoom, "放大 · + / =").Clicked() {
 					v.zoomAroundCenter(1.25)
+					v.canvas.Focus()
+				}
+				if imageIconButton(c, "img-left", "向左旋转", imageLeftIcon, !hasImage, "预览向左旋转 90° · Shift+R").KeyShortcuts(ui.Shift, ui.KeyR).Clicked() {
+					v.rotate(-1)
+					v.canvas.Focus()
+				}
+				if imageIconButton(c, "img-right", "向右旋转", imageRightIcon, !hasImage, "预览向右旋转 90° · R").KeyShortcuts(0, ui.KeyR).Clicked() {
+					v.rotate(1)
 					v.canvas.Focus()
 				}
 			})
@@ -156,8 +166,40 @@ func (v *view) drawViewport(p *ui.Painter, r ui.Rect) {
 	}
 	p.Clip(r, 0, func() {
 		drawCheckerboard(p, imageRect, visible, theme.Dark)
-		p.Image(v.bitmap, imageRect, ui.FillBox)
+		cx, cy := imageRect.X+imageRect.W/2, imageRect.Y+imageRect.H/2
+		if v.quarterTurns%2 != 0 {
+			imageRect.W, imageRect.H = imageRect.H, imageRect.W
+			imageRect.X, imageRect.Y = cx-imageRect.W/2, cy-imageRect.H/2
+		}
+		p.Transform(ui.Rotation(float32(v.quarterTurns*90)), cx, cy, func() {
+			p.Image(v.bitmap, imageRect, ui.FillBox)
+		})
 	})
+}
+
+// Keep a single EXIF-oriented bitmap. Geometry and input use the rotated
+// dimensions, so fit and pan constraints remain in screen coordinates.
+func (v *view) rotate(direction int) {
+	if v.bitmap == nil || v.dragging {
+		return
+	}
+	v.quarterTurns = (v.quarterTurns + direction + 4) % 4
+	v.imageWidth, v.imageHeight = v.imageHeight, v.imageWidth
+	if v.viewport.fitMode {
+		v.applyFit()
+		return
+	}
+	// Rotate the point beneath the viewport centre before clamping to edges.
+	w, h := float64(v.canvasRect.W), float64(v.canvasRect.H)
+	x, y := w/2-v.viewport.panX, h/2-v.viewport.panY
+	zoom := v.viewport.zoom
+	if direction > 0 {
+		x, y = float64(v.imageWidth)*zoom-y, x
+	} else {
+		x, y = y, float64(v.imageHeight)*zoom-x
+	}
+	v.viewport.panX = clampPan(w, float64(v.imageWidth)*zoom, w/2-x)
+	v.viewport.panY = clampPan(h, float64(v.imageHeight)*zoom, h/2-y)
 }
 
 // drawCheckerboard paints only the visible part of the image rectangle. Cell

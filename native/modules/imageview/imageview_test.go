@@ -512,6 +512,8 @@ func TestToolbarControlsRemainReachableAtNarrowWidths(t *testing.T) {
 				"减小图片显示",
 				"当前缩放比例",
 				"增大图片显示",
+				"向左旋转",
+				"向右旋转",
 				"图片元数据",
 				"查看只读字节",
 			} {
@@ -678,7 +680,12 @@ func TestImageKeyboardFocusAndInputContainment(t *testing.T) {
 	}
 
 	for _, activation := range []ui.Key{ui.KeyEnter, ui.KeySpace} {
-		tester.Key(ui.Shift, ui.KeyTab)
+		for _, label := range []string{"查看只读字节", "向右旋转", "向左旋转"} {
+			tester.Key(ui.Shift, ui.KeyTab)
+			if !tester.Focused(label) {
+				t.Fatalf("Shift+Tab skipped %s: %#v", label, tester.Texts())
+			}
+		}
 		tester.Key(ui.Shift, ui.KeyTab)
 		if !tester.Focused("增大图片显示") {
 			t.Fatalf("Shift+Tab did not reach the zoom-in button before %v: %#v", activation, tester.Texts())

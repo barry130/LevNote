@@ -26,19 +26,32 @@ const MaxTabs = 100
 const MaxFontFamilyBytes = 256
 
 type Preferences struct {
-	Theme          string  `json:"theme,omitempty"`
-	FontSize       float32 `json:"fontSize,omitempty"`
-	FontFamily     string  `json:"fontFamily,omitempty"`
-	MonoFontFamily string  `json:"monoFontFamily,omitempty"`
-	LineNumbers    *bool   `json:"lineNumbers,omitempty"`
-	WordWrap       bool    `json:"wordWrap"`
-	SidebarWidth   float32 `json:"sidebarWidth,omitempty"`
-	ReadingWidth   string  `json:"readingWidth,omitempty"`
-	Typewriter     bool    `json:"typewriter,omitempty"`
+	Theme                string  `json:"theme,omitempty"`
+	FontSize             float32 `json:"fontSize,omitempty"`
+	FontFamily           string  `json:"fontFamily,omitempty"`
+	MonoFontFamily       string  `json:"monoFontFamily,omitempty"`
+	LineNumbers          *bool   `json:"lineNumbers,omitempty"`
+	WordWrap             bool    `json:"wordWrap"`
+	SidebarWidth         float32 `json:"sidebarWidth,omitempty"`
+	ReadingWidth         string  `json:"readingWidth,omitempty"`
+	ReadingFontSize      float32 `json:"readingFontSize,omitempty"`
+	ReadingLineSpacing   float32 `json:"readingLineSpacing,omitempty"`
+	Typewriter           bool    `json:"typewriter,omitempty"`
+	HideSelectionToolbar bool    `json:"hideSelectionToolbar,omitempty"`
+	OnlyMarkdownFiles    bool    `json:"onlyMarkdownFiles,omitempty"`
+	HideDotEntries       bool    `json:"hideDotEntries,omitempty"`
 }
 
 func validReadingWidth(width string) bool {
 	return width == "" || width == "narrow" || width == "wide" || width == "full"
+}
+
+func validReadingFontSize(size float32) bool {
+	return size == 0 || size == 14 || size == 16 || size == 18
+}
+
+func validReadingLineSpacing(spacing float32) bool {
+	return spacing == 0 || spacing == 1.55 || spacing == 1.76 || spacing == 1.95
 }
 
 type Tab struct {
@@ -279,6 +292,12 @@ func decodeManifest(path string, data []byte, hydrate bool) (Snapshot, []Issue) 
 	}
 	if !validReadingWidth(result.Preferences.ReadingWidth) {
 		result.Preferences.ReadingWidth = ""
+	}
+	if !validReadingFontSize(result.Preferences.ReadingFontSize) {
+		result.Preferences.ReadingFontSize = 0
+	}
+	if !validReadingLineSpacing(result.Preferences.ReadingLineSpacing) {
+		result.Preferences.ReadingLineSpacing = 0
 	}
 	if result.Preferences.Theme != "dark" && result.Preferences.Theme != "light" && result.Preferences.Theme != "system" {
 		result.Preferences.Theme = "system"

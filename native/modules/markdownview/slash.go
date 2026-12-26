@@ -33,6 +33,8 @@ var slashTemplates = []slashTemplate{
 	{"sequence", "Mermaid 时序图", "sequence sequencediagram 时序 时序图 图表", markdown.BlockCode,
 		"```mermaid\nsequenceDiagram\n  actor U as 客户\n  participant S as 服务端\n" +
 			"  U->>+S: 提交申请\n  Note right of S: 校验申请信息\n  S-->>-U: 返回结果\n```", "提交申请"},
+	{"pie", "Mermaid 饼图", "mermaid pie chart 饼图 占比 图表", markdown.BlockCode,
+		"```mermaid\npie showData title 预算分配\n  \"住房\": 55\n  \"餐饮\": 25\n  \"交通\": 20\n```", "预算分配"},
 	{"math", "数学公式", "math formula latex 公式 数学", markdown.BlockCode,
 		"```math\n\\frac{a}{b}\n```", "a"},
 }

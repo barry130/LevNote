@@ -410,7 +410,7 @@ func tableHeaderEligible(content string) bool {
 	return !isBlank(content) &&
 		!headingRe.MatchString(content) &&
 		!list &&
-		!openFenceRe.MatchString(content) &&
+		openingFence(content) == nil &&
 		!strings.HasPrefix(content, ">") &&
 		!isThematic(content)
 }

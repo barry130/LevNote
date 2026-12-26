@@ -390,6 +390,38 @@ func (v *View) drawTableActions(c *ui.Context) {
 		v.drawTableColumnButtons(c, edit, draft)
 		v.drawTableAlignmentButtons(c, edit, draft)
 		v.drawTableSortButtons(c, edit, draft)
+		v.drawTableMoveButtons(c, edit, draft)
+	})
+}
+
+var (
+	tableMoveUp    = mdHistorySVG(`<path d="M12 16V3m-5 5 5-5 5 5M4 21h16"/>`)
+	tableMoveDown  = mdHistorySVG(`<path d="M12 8v13m-5-5 5 5 5-5M4 3h16"/>`)
+	tableMoveLeft  = mdHistorySVG(`<path d="M16 12H3m5-5-5 5 5 5M21 4v16"/>`)
+	tableMoveRight = mdHistorySVG(`<path d="M8 12h13m-5-5 5 5-5 5M3 4v16"/>`)
+)
+
+func (v *View) drawTableMoveButtons(c *ui.Context, edit *tableCellEdit, draft *editor.Editor) {
+	target := edit.target
+	tableButtonGroup(c, "table-move-actions").Children(func() {
+		for _, item := range []struct {
+			label   string
+			icon    *ui.SVG
+			action  tableAction
+			blocked bool
+		}{
+			{"上移此行", tableMoveUp, tableAction{kind: tableActionRow, row: markdown.TableRowMoveUp}, target.row <= 1},
+			{"下移此行", tableMoveDown, tableAction{kind: tableActionRow, row: markdown.TableRowMoveDown}, target.row == 0 || target.row+1 >= len(target.rows)},
+			{"左移此列", tableMoveLeft, tableAction{kind: tableActionColumn, column: markdown.TableColumnMoveLeft}, target.column == 0},
+			{"右移此列", tableMoveRight, tableAction{kind: tableActionColumn, column: markdown.TableColumnMoveRight}, target.column+1 >= target.columns},
+		} {
+			tip := "与相邻数据行交换，保留表头"
+			if item.action.kind == tableActionColumn {
+				tip = "连同表头和对齐方式交换相邻列"
+			}
+			button := tableIconButton(c, item.label, item.icon, tip, v.host.ReadOnly || item.blocked)
+			v.bindTableAction(c, button, item.action, edit, draft)
+		}
 	})
 }
 

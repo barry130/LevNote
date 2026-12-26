@@ -1,6 +1,9 @@
 package app
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/ui"
+	"levnote.local/native/ui/markdownbar"
+)
 
 // The workbench uses local, monochrome SVGs. They follow the theme's text
 // color and never depend on a symbol font, a network asset or an icon package.
@@ -67,13 +70,71 @@ var (
 	workbenchWrapIcon        = workbenchSVG(`<path d="M3 5h18M3 11h14a4 4 0 0 1 0 8h-6m3-3-3 3 3 3M3 17h3"/>`)
 	workbenchFontIcon        = workbenchSVG(`<path d="M3 19 9 5l6 14M5 14h8M16 12h5m-2.5 0v7"/>`)
 	workbenchLineIcon        = workbenchSVG(`<path d="M3 6h18M3 18h18M11 12h10M3 9l3 3-3 3"/>`)
+	workbenchEbookIcon       = workbenchSVG(`<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 4.5v17M8 6h8M8 10h8M8 14h6"/>`)
+	workbenchCommentIcon     = workbenchSVG(`<path d="M5 5h14v11H9l-4 4zM8 9h8m-8 4h5"/>`)
+	workbenchParagraphIcon   = workbenchSVG(`<path d="M7 4h7a4 4 0 0 1 0 8H7zm0 0v16m7-8v8M19 4v16"/>`)
+	workbenchQuoteIcon       = workbenchSVG(`<path d="M10 11H5V6h6v6l-4 6m12-7h-5V6h6v6l-4 6"/>`)
+	workbenchBulletListIcon  = workbenchSVG(`<circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/>`)
+	workbenchNumberListIcon  = workbenchSVG(`<path d="M4 5h2v4M4 9h3M4 12h3l-3 3h3M10 6h11M10 12h11M10 18h11"/>`)
+	workbenchStatisticsIcon  = workbenchSVG(`<path d="M4 20V11h4v9m2 0V5h4v15m2 0v-8h4v8M3 20h18"/>`)
+	workbenchHeadingIcons    = [6]*ui.SVG{
+		workbenchSVG(`<path d="M2.5 5v14m6-14v14m-6-7h6m5.5 3-1.5-2 4-4v14m-3 0h6"/>`),
+		workbenchSVG(`<path d="M2.5 5v14m6-14v14m-6-7h6m5.5-3c0-3 7-3 7 0 0 2-7 5-7 8h7"/>`),
+		workbenchSVG(`<path d="M2.5 5v14m6-14v14m-6-7h6m5.5-7h7v5h-6m2 0c5 0 5 8 0 8-1.5 0-2.5-.5-3-1.5"/>`),
+		workbenchSVG(`<path d="M2.5 5v14m6-14v14m-6-7h6m6.5 7V5l-5 9h8"/>`),
+		workbenchSVG(`<path d="M2.5 5v14m6-14v14m-6-7h6m6.5-7h6l-1 6c-6-1-8 7-2 7 2 0 3-.8 3.5-2"/>`),
+		workbenchSVG(`<path d="M2.5 5v14m6-14v14m-6-7h6m7-7c-3 2-4 5-4 9 0 6 9 6 9 1 0-4-6-5-9-1"/>`),
+	}
 )
 
 func workbenchCommandIconFor(id string) *ui.SVG {
+	for _, action := range markdownbar.Actions {
+		if id == "edit.markdown."+action.ID {
+			return action.Icon
+		}
+	}
 	switch id {
+	case "outline.markdownToMindmap":
+		return workbenchDiagramIcon
+	case "outline.mindmapToMarkdown":
+		return workbenchMarkdownIcon
+	case "edit.markdown.heading1":
+		return workbenchHeadingIcons[0]
+	case "edit.markdown.heading2":
+		return workbenchHeadingIcons[1]
+	case "edit.markdown.heading3":
+		return workbenchHeadingIcons[2]
+	case "edit.markdown.heading4":
+		return workbenchHeadingIcons[3]
+	case "edit.markdown.heading5":
+		return workbenchHeadingIcons[4]
+	case "edit.markdown.heading6":
+		return workbenchHeadingIcons[5]
+	case "edit.markdown.paragraph":
+		return workbenchParagraphIcon
+	case "edit.markdown.quote":
+		return workbenchQuoteIcon
+	case "edit.markdown.bullet":
+		return workbenchBulletListIcon
+	case "edit.markdown.ordered":
+		return workbenchNumberListIcon
+	case "edit.comment":
+		return workbenchCommentIcon
+	case "file.exportEPUB":
+		return workbenchEbookIcon
+	case "view.focus":
+		return enterWritingIcon
+	case "view.statistics":
+		return workbenchStatisticsIcon
+	case "view.typewriter":
+		return typewriterIcon
+	case "view.reveal":
+		return workbenchFolderFindIcon
+	case "library.insert":
+		return workbenchLinkIcon
 	case "file.new.markdown":
 		return workbenchMarkdownIcon
-	case "file.new.text":
+	case "file.new.text", "file.exportDOCX":
 		return workbenchDocumentIcon
 	case "file.new.mindmap", "library.graph":
 		return workbenchDiagramIcon
@@ -125,7 +186,7 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		return workbenchNoticeIcon
 	case "language.complete", "language.rename":
 		return workbenchWriteIcon
-	case "view.preview":
+	case "view.preview", "view.toggleReading":
 		return workbenchPreviewIcon
 	case "view.split":
 		return workbenchSplitIcon

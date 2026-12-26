@@ -14,10 +14,14 @@ type FlowDiagram struct {
 	Edges         []FlowEdge
 	Scale         float32
 	Sequence      bool
+	Pie           *PieLayout
 }
 
 // Title is also the accessible name used by the exported SVG.
 func (d *FlowDiagram) Title() string {
+	if d.Pie != nil {
+		return "饼图"
+	}
 	if d.Sequence {
 		return "时序图"
 	}
