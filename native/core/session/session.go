@@ -33,21 +33,30 @@ type Preferences struct {
 	LineNumbers    *bool   `json:"lineNumbers,omitempty"`
 	WordWrap       bool    `json:"wordWrap"`
 	SidebarWidth   float32 `json:"sidebarWidth,omitempty"`
+	ReadingWidth   string  `json:"readingWidth,omitempty"`
+	Typewriter     bool    `json:"typewriter,omitempty"`
 }
+
+func validReadingWidth(width string) bool {
+	return width == "" || width == "narrow" || width == "wide" || width == "full"
+}
+
 type Tab struct {
-	Path         string            `json:"path,omitempty"`
-	OriginalPath string            `json:"originalPath,omitempty"`
-	Title        string            `json:"title,omitempty"`
-	Draft        *string           `json:"draft,omitempty"`
-	Encoding     document.Encoding `json:"encoding,omitempty"`
-	BOM          bool              `json:"bom"`
-	Selection    text.Range        `json:"selection"`
-	Scroll       float32           `json:"scroll,omitempty"`
-	PluginID     string            `json:"pluginId,omitempty"`
-	View         string            `json:"view,omitempty"`
-	binary       *BinaryTab
-	ref          *draftRef
-	source       *draftSource
+	Path          string            `json:"path,omitempty"`
+	OriginalPath  string            `json:"originalPath,omitempty"`
+	Title         string            `json:"title,omitempty"`
+	Draft         *string           `json:"draft,omitempty"`
+	Encoding      document.Encoding `json:"encoding,omitempty"`
+	BOM           bool              `json:"bom"`
+	Selection     text.Range        `json:"selection"`
+	Scroll        float32           `json:"scroll,omitempty"`
+	ReadingOffset int               `json:"readingOffset,omitempty"` // First visible Markdown block in UTF-16 units. Zero means top.
+	ReadingAtTop  bool              `json:"readingAtTop,omitempty"`
+	PluginID      string            `json:"pluginId,omitempty"`
+	View          string            `json:"view,omitempty"`
+	binary        *BinaryTab
+	ref           *draftRef
+	source        *draftSource
 }
 
 type BinaryTab struct {
@@ -86,6 +95,8 @@ type Restored struct {
 	Document                            *document.Document
 	OriginalPath, Title, PluginID, View string
 	Scroll                              float32
+	ReadingOffset                       int
+	ReadingPositionSet                  bool
 }
 
 func DefaultPath() (string, error) {
@@ -266,6 +277,9 @@ func decodeManifest(path string, data []byte, hydrate bool) (Snapshot, []Issue) 
 	if result.Preferences.SidebarWidth < 160 || result.Preferences.SidebarWidth > 640 {
 		result.Preferences.SidebarWidth = 230
 	}
+	if !validReadingWidth(result.Preferences.ReadingWidth) {
+		result.Preferences.ReadingWidth = ""
+	}
 	if result.Preferences.Theme != "dark" && result.Preferences.Theme != "light" && result.Preferences.Theme != "system" {
 		result.Preferences.Theme = "system"
 	}
@@ -285,6 +299,18 @@ func sanitizeFontFamily(value string) string {
 		}
 	}
 	return value
+}
+
+// A block must start before EOF. Check the UTF-16 boundary against the actual
+// buffer, since the saved file may have changed independently of its session.
+func readingOffset(buffer *text.Buffer, offset int) int {
+	if offset <= 0 || offset >= buffer.LenUTF16() {
+		return 0
+	}
+	if _, err := buffer.SliceUTF16(offset, offset); err != nil {
+		return 0
+	}
+	return offset
 }
 
 func RestoreTab(tab Tab) (Restored, error) {
@@ -324,7 +350,17 @@ func RestoreTab(tab Tab) (Restored, error) {
 	if err = doc.Buffer.SetSelection(anchor, head); err != nil {
 		_ = doc.Buffer.SetSelection(0, 0)
 	}
-	return Restored{doc, original, tab.Title, tab.PluginID, tab.View, tab.Scroll}, nil
+	offset := tab.ReadingOffset
+	if tab.ReadingAtTop {
+		offset = 0
+	} else {
+		offset = readingOffset(doc.Buffer, offset)
+	}
+	return Restored{
+		Document: doc, OriginalPath: original, Title: tab.Title, PluginID: tab.PluginID,
+		View: tab.View, Scroll: tab.Scroll, ReadingOffset: offset,
+		ReadingPositionSet: tab.ReadingAtTop || tab.ReadingOffset != 0,
+	}, nil
 }
 
 func RestoreBinary(tab Tab) (RestoredBinary, error) {

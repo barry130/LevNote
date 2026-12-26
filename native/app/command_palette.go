@@ -36,6 +36,7 @@ var workbenchCommands = []workbenchCommand{
 	{"file.folder", "文件：打开文件夹", "open folder workspace", "", nil, func(a *App) { a.ChooseFolder() }},
 	{"file.save", "文件：保存", "save", "Ctrl+S", func(a *App) bool { return commandHasText(a) && !a.Current().Doc.ReadOnly && !a.Current().Saving }, func(a *App) { a.Save(a.Current(), false) }},
 	{"file.saveAs", "文件：另存为", "save as", "Ctrl+Shift+S", func(a *App) bool { return commandHasText(a) && !a.Current().Saving }, func(a *App) { a.Save(a.Current(), true) }},
+	{"file.exportHTML", "文件：导出 HTML", "导出 排版 主题 网页 export html", "Ctrl+Shift+E", canExportHTML, (*App).openHTMLExport},
 	{"file.close", "文件：关闭当前文档", "close tab", "Ctrl+W", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.CloseTab(a.Active) }},
 	{"navigation.documents", "导航：搜索已打开文档", "open documents tabs switch", "", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.openDocumentPicker() }},
 	{"library.files", "导航：快速打开文件", "quick open file", "Ctrl+P", nil, func(a *App) { a.quickOpen() }},
@@ -46,8 +47,10 @@ var workbenchCommands = []workbenchCommand{
 	{"library.tags", "工作区：浏览标签", "tags # 标签检索 线索", "", nil, func(a *App) { a.openLibrary(search.Tag) }},
 	{"library.relations", "导航：当前文档关系", "双链 反向引用 反向链接 来链 去链 线索 backlinks wikilinks", "", commandHasNote, func(a *App) { a.openLibrary(search.Relations) }},
 	{"library.graph", "导航：关系图谱", "笔记图谱 双链 同标签 graph", "", commandHasNote, func(a *App) { a.openNoteMap() }},
+	{"library.insert", "编辑：插入双链", "链接 笔记 标题 wiki link insert [[", "Ctrl+K", canInsertNote, func(a *App) { a.openNotePicker(nil) }},
 	{"library.follow", "导航：打开光标处的笔记链接", "双链 打开链接 跳转 follow wiki link", "", commandHasNoteCursor, func(a *App) { a.showLibrary(search.Relations, true) }},
-	{"library.back", "导航：返回上一笔记", "双链 图谱 返回 上一篇 back", "", canReturnNote, func(a *App) { a.returnNote() }},
+	{"library.back", "导航：返回上一笔记", "双链 图谱 返回 上一篇 back", "Alt+←", canReturnNote, func(a *App) { a.returnNote() }},
+	{"library.forward", "导航：前进到下一笔记", "双链 图谱 前进 下一篇 forward", "Alt+→", canForwardNote, func(a *App) { a.forwardNote() }},
 	{"fold.current", "编辑：折叠当前位置", "fold collapse current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(foldCurrentPosition) }},
 	{"fold.unfoldCurrent", "编辑：展开当前位置", "unfold expand current block", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldCurrentPosition) }},
 	{"fold.unfoldAll", "编辑：展开全部", "unfold expand all", "", sourceFoldCommandAvailable, func(a *App) { a.runSourceFoldCommand(unfoldEverything) }},
@@ -61,12 +64,17 @@ var workbenchCommands = []workbenchCommand{
 	{"language.rename", "语言：重命名本文件符号", "language rename local binding Go", "", languageRenameCommandAvailable, func(a *App) { a.runSourceRenameCommand() }},
 	{"language.cancel", "语言：取消当前分析", "language cancel", "", languageCancelCommandAvailable, func(a *App) { a.runSourceLanguageCancel() }},
 
-	{"view.source", "视图：源码", "source code", "", commandHasView, func(a *App) { a.ShowPlugins = false; a.setMode(a.Current(), "source") }},
-	{"view.preview", "视图：阅读与编辑", "preview read edit", "", commandHasView, func(a *App) { a.ShowPlugins = false; a.setMode(a.Current(), "preview") }},
-	{"view.split", "视图：分屏", "split preview source", "", commandHasView, func(a *App) { a.ShowPlugins = false; a.setMode(a.Current(), "split") }},
-	{"view.outline", "视图：显示文档大纲", "outline headings", "", commandHasText, func(a *App) { a.setOutlineVisible(true) }},
-	{"view.files", "视图：显示文件树", "explorer files", "", nil, func(a *App) { a.setOutlineVisible(false) }},
-	{"view.sidebar", "视图：切换侧栏显示", "sidebar toggle panel", "Ctrl+B", nil, func(a *App) { a.SidebarCollapsed = !a.SidebarCollapsed }},
+	{"view.source", "视图：源码", "source code", "", commandHasView, func(a *App) { a.ShowPlugins = false; a.switchDocumentMode(a.Current(), "source") }},
+	{"view.preview", "视图：阅读与编辑", "preview read edit", "", commandHasView, func(a *App) { a.ShowPlugins = false; a.switchDocumentMode(a.Current(), "preview") }},
+	{"view.split", "视图：分屏", "split preview source", "", commandHasView, func(a *App) { a.ShowPlugins = false; a.switchDocumentMode(a.Current(), "split") }},
+	{"view.toggleReading", "视图：切换阅读与源码", "toggle reading source", "Ctrl+/", canToggleReading, (*App).toggleReading},
+	{"view.outline", "视图：显示文档大纲", "outline headings", "Ctrl+Shift+L", commandHasText, func(a *App) { a.showSidebar(true) }},
+	{"view.files", "视图：显示文件树", "explorer files", "", nil, func(a *App) { a.showSidebar(false) }},
+	{"view.reveal", "导航：在文件树中定位当前文档", "reveal file explorer 定位文件", "", canRevealTreeFile, func(a *App) { a.revealTreeFile(a.Current()) }},
+	{"view.sidebar", "视图：切换侧栏显示", "sidebar toggle panel", "Ctrl+B", nil, func(a *App) { a.toggleSidebar() }},
+	{"view.focus", "视图：切换专注写作", "focus zen 免打扰 沉浸", "F8", canFocusWriting, func(a *App) { a.toggleWritingFocus() }},
+	{"view.typewriter", "视图：切换打字机模式", "typewriter 光标居中", "F9", canUseTypewriter, (*App).toggleTypewriter},
+	{"view.statistics", "视图：字数统计", "words count 字符 行数 阅读时长 statistics", "", hasWritingStats, func(a *App) { a.writing.open = true }},
 	{"view.theme", "外观：切换明暗主题", "theme dark light", "", nil, func(a *App) { a.Dark = !a.Dark; a.markPersistPending() }},
 	{"view.wrap", "外观：切换自动换行", "word wrap", "", nil, func(a *App) { a.SoftWrap = !a.SoftWrap; a.applyEditorPreferences(); a.markPersistPending() }},
 	{"view.lineNumbers", "外观：切换行号显示", "line numbers", "", nil, func(a *App) { a.LineNumbers = !a.LineNumbers; a.applyEditorPreferences(); a.markPersistPending() }},
@@ -105,7 +113,7 @@ func (a *App) commandPaletteAllowed() error {
 	if err := a.sourceLanguageInputError(); err != nil {
 		return err
 	}
-	if a.commandPalette.composing || a.openDocuments.composing || a.findCompositionActive() || a.GoToLineComposing || a.sourceCompositionActive(a.Current()) {
+	if a.commandPalette.composing || a.openDocuments.composing || a.outlineBrowser.composing || a.findCompositionActive() || a.GoToLineComposing || a.sourceCompositionActive(a.Current()) {
 		return errors.New("请先完成或取消输入法组合，再打开命令面板")
 	}
 	return nil

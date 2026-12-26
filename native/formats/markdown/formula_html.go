@@ -5,12 +5,14 @@ package markdown
 func quoteExportSpans(spans []InlineSpan) []InlineSpan {
 	var result []InlineSpan
 	for _, span := range spans {
-		if span.Kind == InlineMath || span.Kind == InlineFootnote {
+		switch span.Kind {
+		case InlineMath, InlineFootnote, InlineMark, InlineMarkOpen, InlineMarkClose:
 			result = append(result, span)
 			continue
 		}
 		for _, nested := range NestedInline(span) {
-			if nested.Kind == InlineMath {
+			switch nested.Kind {
+			case InlineMath, InlineMark, InlineMarkOpen, InlineMarkClose:
 				base := emphasisTextStart(span)
 				nested.Range = rangeAt(base+nested.Range.Start, base+nested.Range.End)
 				result = append(result, nested)

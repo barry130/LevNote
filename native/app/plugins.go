@@ -189,6 +189,7 @@ func (a *App) applyConfigureControlCleanup(snapshot configureControlSnapshot) bo
 	t.sourceLanguageRoute = a.sourceLanguage.routeSequence
 	t.sourceLanguageProfile = ""
 	t.Adapter = nil
+	configureMarkdownLists(t)
 	t.OutlineFactory = nil
 	a.outlineFactorySequence++
 	t.OutlineFactoryGeneration = a.outlineFactorySequence
@@ -225,6 +226,7 @@ func (a *App) configureTab(t *Tab) bool {
 	if !a.retireSourceLanguage(t) {
 		return false
 	}
+	defer configureMarkdownLists(t)
 	t.formatHostEpoch++
 	t.formatHostActive = false
 	a.sourceLanguage.routeSequence++

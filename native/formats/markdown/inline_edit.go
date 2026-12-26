@@ -32,6 +32,8 @@ func PlanInlineEdit(source string, selection SourceRange, kind InlineKind) (Inli
 	switch kind {
 	case InlineBold:
 		marker = "**"
+	case InlineMark:
+		marker = "=="
 	case InlineItalic:
 		marker = "*"
 	case InlineCode:
@@ -150,14 +152,27 @@ func inlineEditSpans(source string) ([]InlineSpan, error) {
 	if limit.exhausted {
 		return nil, errInlineBudget
 	}
-	return spans, nil
+	// A note is resolved separately for reading. Its flanking delimiters
+	// have no intervening parser spans and form one toggleable selection.
+	result := spans[:0]
+	for i := 0; i < len(spans); i++ {
+		span := spans[i]
+		if span.Kind == InlineMarkOpen && i+1 < len(spans) && spans[i+1].Kind == InlineMarkClose {
+			i++
+			span.Kind = InlineMark
+			span.Text = source[span.Range.End:spans[i].Range.Start]
+			span.Range.End = spans[i].Range.End
+		}
+		result = append(result, span)
+	}
+	return result, nil
 }
 
 func inlineContentRange(source string, span InlineSpan) (SourceRange, bool) {
 	r := span.Range
 	n := 0
 	switch span.Kind {
-	case InlineBold:
+	case InlineBold, InlineMark:
 		n = 2
 	case InlineItalic:
 		n = 1

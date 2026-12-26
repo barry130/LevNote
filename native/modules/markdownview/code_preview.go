@@ -1,6 +1,8 @@
 package markdownview
 
 import (
+	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/egoist/mygo/ui"
@@ -12,16 +14,23 @@ import (
 const (
 	codePreviewBytes = 8 << 10
 	codePreviewLines = 96
+	codeGutterBytes  = 16 << 10
+	codeGutterLines  = 1024
+	codeFontSize     = 13
+	codeLineHeight   = 1.48
 	codePreviewPlain = "代码较长，已按纯文本显示"
 	codeCopyFailed   = "复制代码失败：无法写入剪贴板"
 	codePreviewStale = "代码块已变化，请刷新预览后重试"
 )
 
 var (
-	codeCopyIcon  = mdHistorySVG(`<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5H6a2 2 0 0 0-2 2v10"/>`)
-	codeDoneIcon  = mdHistorySVG(`<path d="m5 12 4 4L19 6"/>`)
-	codeTextIcon  = mdHistorySVG(`<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/>`)
-	codeChartIcon = mdHistorySVG(`<rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v5M5 16v-3h14v3"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>`)
+	codeCopyIcon   = mdHistorySVG(`<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5H6a2 2 0 0 0-2 2v10"/>`)
+	codeDoneIcon   = mdHistorySVG(`<path d="m5 12 4 4L19 6"/>`)
+	codeTextIcon   = mdHistorySVG(`<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/>`)
+	codeChartIcon  = mdHistorySVG(`<rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v5M5 16v-3h14v3"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>`)
+	codeLineIcon   = mdHistorySVG(`<path d="M3 5l2-1v6m-2 0h4m-4 5c0-2 4-2 4 0 0 1-1 2-4 5h4M11 5h10M11 12h10M11 19h10"/>`)
+	codeFoldIcon   = mdHistorySVG(`<path d="M4 4h16M6 15l6-6 6 6M4 20h16"/>`)
+	codeUnfoldIcon = mdHistorySVG(`<path d="M4 4h16M6 9l6 6 6-6M4 20h16"/>`)
 )
 
 type codePreviewKey struct {
@@ -31,10 +40,15 @@ type codePreviewKey struct {
 }
 
 type codeBlockPreviewState struct {
-	showSource bool
-	copyID     uint64
-	copied     bool
-	issue      string
+	showSource      bool
+	showLineNumbers bool
+	linesLimited    bool
+	lineCount       int
+	gutter          codeGutter
+	folded          bool
+	copyID          uint64
+	copied          bool
+	issue           string
 
 	flowWidth float32
 	diagram   *markdown.FlowDiagram
@@ -56,7 +70,14 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 	key := codePreviewKey{v, preview.buffer, row.id}
 	card := ui.Column(c.Key(key)).FillWidth().MinWidth(0).Radius(8).Clip().
 		Border(1, theme.Border.Alpha(0.65)).Background(theme.Surface)
-	state := ui.Local(card, "code-preview-state", func() codeBlockPreviewState { return codeBlockPreviewState{} })
+	state := ui.Local(card, "code-preview-state", func() codeBlockPreviewState {
+		lines := codePhysicalLineCount(block.Text)
+		if strings.HasSuffix(block.Text, "\n") || strings.HasSuffix(block.Text, "\r") {
+			lines-- // The closing fence is not an extra line of code.
+		}
+		limited := len(block.Text) > codeGutterBytes || lines > codeGutterLines
+		return codeBlockPreviewState{lineCount: lines, showLineNumbers: !limited, linesLimited: limited}
+	})
 	mermaid := strings.EqualFold(block.Language, "mermaid")
 	if mermaid && block.HasMermaid() {
 		width := v.flowPreviewWidth(c)
@@ -75,6 +96,11 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			card.MaxWidth(min(formulaMaxCard, max(440, state.formula.Width+64))).AlignSelf(ui.Center)
 		}
 	}
+	codeName := boundedReferenceCopy(block.Language, 96)
+	if codeName == "" {
+		codeName = "text"
+	}
+	embedded := mermaid || block.Language == "math"
 	card.Children(func() {
 		ui.Row(c).FillWidth().Padding(2, 8).Gap(3).AlignItems(ui.Center).
 			Background(theme.SurfaceHover.Alpha(0.40)).Children(func() {
@@ -90,26 +116,18 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 					c.Invalidate()
 				}
 			} else {
-				label := boundedReferenceCopy(block.Language, 96)
-				if label == "" {
-					label = "纯文本"
-				}
-				ui.Text(c, label).Grow(1).Shrink(1).MinWidth(0).SingleLine().Ellipsis("…").
+				ui.Text(c, codeName).Grow(1).Shrink(1).MinWidth(0).SingleLine().Ellipsis("…").
 					FontSize(11).FontWeight(500).TextColor(theme.TextMuted)
 			}
 			if state.diagram != nil {
 				zoomLabel := "放大查看" + state.diagram.Title()
 				if codePreviewButton(c, "open-flow-zoom", zoomLabel, flowZoomIcon, zoomLabel).Clicked() {
-					var inputErr error
-					if v.draft != nil {
-						inputErr = v.draft.InputActionError()
-					}
-					if inputErr != nil {
+					if inputErr := v.zoomInputError(); inputErr != nil {
 						v.report(inputErr)
 					} else if !v.codePreviewCurrent(preview, row) {
 						state.issue = codePreviewStale
 					} else {
-						state.zoom = flowZoom{open: true, version: preview.buffer.Version(), scale: 1.25}
+						state.zoom = flowZoom{open: true, version: preview.buffer.Version(), scale: 1.25, returnFocus: v.zoomReturnFocus(c)}
 					}
 				}
 				label, icon := "查看图表源码", codeTextIcon
@@ -123,6 +141,9 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 					state.showSource = !state.showSource
 					c.Invalidate()
 				}
+			}
+			if !embedded || state.showSource {
+				state.sourceControls(c, codeName)
 			}
 			tip, icon := "复制代码", codeCopyIcon
 			if state.copied {
@@ -147,6 +168,10 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			v.drawFormulaPreview(c, state.formula)
 			return
 		}
+		if state.folded && (!embedded || state.showSource) {
+			ui.Text(c, "代码块已折叠 · "+strconv.Itoa(state.lineCount)+" 行").Padding(6, 10).FontSize(11).TextColor(theme.TextMuted)
+			return
+		}
 		if block.Language == "math" && state.formula == nil {
 			ui.Text(c, "此公式无法预览，源码已保留").Padding(6, 10, 0, 10).
 				FontSize(11).TextColor(theme.Warning)
@@ -163,7 +188,7 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			ui.Text(c, message).Padding(6, 10, 0, 10).
 				FontSize(11).TextColor(theme.Warning)
 		}
-		v.codeBlockText(c, block, state)
+		v.codeBlockText(c, block, state, !embedded || state.showSource)
 	})
 	if state.zoom.open {
 		if state.diagram == nil || preview.buffer != v.host.Buffer || preview.buffer.Version() != state.zoom.version {
@@ -171,6 +196,8 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			return
 		}
 		state.zoom.draw(c, state.diagram)
+	} else {
+		state.zoom.restoreFocus()
 	}
 }
 
@@ -206,10 +233,41 @@ func codePreviewButton(c *ui.Context, key, label string, icon *ui.SVG, tip strin
 		HandleInput(func(ui.InputEvent) bool { return false })
 }
 
-func (v *View) codeBlockText(c *ui.Context, block markdown.Block, state *codeBlockPreviewState) {
+func (state *codeBlockPreviewState) sourceControls(c *ui.Context, name string) {
+	lineAction := "显示行号"
+	if state.showLineNumbers {
+		lineAction = "隐藏行号"
+	}
+	lineTip := lineAction + " · 仅当前代码块，不改变源码"
+	if state.linesLimited {
+		lineAction = "行号已停用"
+		lineTip = "代码超过 16 KiB 或 1024 行，已停用行号"
+	}
+	lines := codePreviewButton(c, "toggle-code-lines", lineAction+" · "+name, codeLineIcon, lineTip).
+		Role(ui.RoleToggleButton).Checked(state.showLineNumbers).Disabled(state.linesLimited)
+	if state.showLineNumbers && !lines.Hovered() && !lines.Pressed() {
+		lines.Background(c.Theme().Accent.Alpha(0.1)).TextColor(c.Theme().Accent)
+	}
+	if lines.Clicked() {
+		state.showLineNumbers = !state.showLineNumbers
+		c.Invalidate()
+	}
+	action, icon := "折叠", codeFoldIcon
+	if state.folded {
+		action, icon = "展开", codeUnfoldIcon
+	}
+	tip := action + "当前代码块 · 复制代码仍保留全部源码和原换行"
+	fold := codePreviewButton(c, "toggle-code-fold", action+"代码 · "+name, icon, tip).
+		Role(ui.RoleToggleButton).Checked(state.folded).Expanded(!state.folded)
+	if fold.Clicked() {
+		state.folded = !state.folded
+		c.Invalidate()
+	}
+}
+
+func (v *View) codeBlockText(c *ui.Context, block markdown.Block, state *codeBlockPreviewState, controls bool) {
 	if !state.tokensReady {
-		state.plain = len(block.Text) > codePreviewBytes ||
-			strings.Count(block.Text, "\n")+strings.Count(block.Text, "\r")-strings.Count(block.Text, "\r\n") > codePreviewLines
+		state.plain = len(block.Text) > codePreviewBytes || state.lineCount > codePreviewLines
 		if !state.plain {
 			state.tokens = codePreviewTokens(block.Text, codePreviewLanguage(block.Language))
 			if len(state.tokens) > 1536 {
@@ -221,7 +279,11 @@ func (v *View) codeBlockText(c *ui.Context, block markdown.Block, state *codeBlo
 	mono := v.monoFont()
 	ui.Column(c).MinWidth(0).Padding(8, 10, 9, 10).Gap(4).Children(func() {
 		if state.plain {
-			ui.Text(c, codePreviewPlain).FontSize(11).TextColor(c.Theme().TextMuted)
+			notice := codePreviewPlain
+			if controls && state.linesLimited {
+				notice += " · 已停用行号"
+			}
+			ui.Text(c, notice).FontSize(11).TextColor(c.Theme().TextMuted)
 		}
 		var body ui.Element
 		if len(state.tokens) == 0 {
@@ -229,8 +291,59 @@ func (v *View) codeBlockText(c *ui.Context, block markdown.Block, state *codeBlo
 		} else {
 			body = ui.RichText(c, codePreviewSpans(block.Text, state.tokens, c.Theme())...)
 		}
-		body.MinWidth(0).Font(mono).FontSize(13).LineHeight(1.48).Selectable()
+		body.MinWidth(0).Font(mono).FontSize(codeFontSize).LineHeight(codeLineHeight).Selectable()
+		if controls && state.showLineNumbers {
+			state.gutter.attach(body, block.Text, state.lineCount, mono, c.Theme())
+		}
 	})
+}
+
+// Selectable RichText isn't a TextArea. TrackLines doesn't include its soft
+// wraps. Cache only the first row of each source line for this mounted block.
+type codeGutter struct {
+	width float32
+	mono  string
+	rows  []ui.Rect
+}
+
+func (g *codeGutter) attach(body ui.Element, source string, count int, mono string, theme *ui.Theme) {
+	gutter := max(float32(34), float32(20+8*len(strconv.Itoa(count))))
+	body.Padding(0, 0, 0, gutter).DrawOver(func(p *ui.Painter, r ui.Rect) {
+		width := r.W - gutter
+		if width <= 0 || source == "" {
+			return
+		}
+		if g.width != width || g.mono != mono {
+			g.width, g.mono = width, mono
+			g.rows = g.rows[:0]
+			font := ui.Font{Family: mono, Size: codeFontSize, LineHeight: codeLineHeight}
+			// Highlighting changes colors only. Contiguous UTF-16 offsets mean
+			// the next row continues this line, including across a wrapped emoji.
+			end := -1
+			for _, row := range ui.ShapeText(source, font, width).Lines() {
+				if row.Start > end && len(g.rows) < count {
+					g.rows = append(g.rows, row.Rect)
+				}
+				end = row.End
+			}
+		}
+		visible := p.Visible()
+		first := sort.Search(len(g.rows), func(i int) bool { return r.Y+g.rows[i].Y+g.rows[i].H > visible.Y })
+		p.Fill(ui.Rect{X: r.X + gutter - 10, Y: r.Y, W: 1, H: r.H}, theme.Border.Alpha(0.6), 0)
+		for i := first; i < len(g.rows); i++ {
+			row := g.rows[i]
+			if r.Y+row.Y >= visible.Y+visible.H {
+				break
+			}
+			span := ui.Span{Text: strconv.Itoa(i + 1), Font: mono, Size: 11, Color: theme.TextMuted}
+			w, h := p.MeasureText(0, span)
+			p.RichText(r.X+gutter-17-w, r.Y+row.Y+(row.H-h)/2, 0, span)
+		}
+	})
+}
+
+func codePhysicalLineCount(source string) int {
+	return 1 + strings.Count(source, "\n") + strings.Count(source, "\r") - strings.Count(source, "\r\n")
 }
 
 func codePreviewLanguage(info string) code.Language {

@@ -18,6 +18,35 @@ type fencedDraft struct {
 	source string
 }
 
+func (v *View) DraftInput() (*editor.Editor, text.Range) {
+	if v.draft == nil || v.editBuffer == nil || v.host.Buffer != v.editBuffer {
+		return nil, text.Range{}
+	}
+	return v.draft, v.editSpan
+}
+
+func (v *View) NoteDraft() (*editor.Editor, text.Range) {
+	draft, span := v.DraftInput()
+	if draft == nil || !v.noteDraftEligible() || v.host.ReadOnly || draft.ReadOnly ||
+		v.editBuffer.Version() != v.editVersion || v.draftError != nil || draft.Buffer.InGroup() ||
+		draft.Buffer.ChangeStamp() != v.syncedDraft || draft.CompositionActive() {
+		return nil, text.Range{}
+	}
+	return draft, span
+}
+
+func (v *View) noteDraftEligible() bool {
+	if v.cellEdit != nil || v.fencedDraft != nil || v.editing < 0 || v.editing >= len(v.doc.Blocks) {
+		return false
+	}
+	switch v.doc.Blocks[v.editing].Kind {
+	case markdown.BlockHeading, markdown.BlockParagraph, markdown.BlockQuote, markdown.BlockTable:
+		return true
+	default:
+		return false
+	}
+}
+
 func (v *View) pendingDraft() bool {
 	if v.draft == nil {
 		return false
@@ -66,6 +95,7 @@ func (v *View) clearDraft() bool {
 	v.tableActionPress = tableActionGesture{}
 	v.tableActionPointerContinuation = false
 	v.draft, v.editBuffer = nil, nil
+	v.syncedDraft = text.ChangeStamp{}
 	v.editing, v.editBase, v.editPanelHeight, v.draftError = -1, "", 0, nil
 	v.cellEdit, v.fencedDraft = nil, nil
 	notify := v.resetCellDraftRecovery()
@@ -287,6 +317,7 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 	}
 	value := v.draft.Buffer.String()
 	if value == v.editBase {
+		v.syncedDraft = v.draft.Buffer.ChangeStamp()
 		v.setDraftError(nil)
 		return nil
 	}
@@ -323,6 +354,7 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 	}
 	v.editGuard.Head += text.UTF16Len(source) - (v.editSpan.End() - v.editSpan.Start())
 	v.editBase, v.editVersion = value, v.host.Buffer.Version()
+	v.syncedDraft = v.draft.Buffer.ChangeStamp()
 	v.editSpan.Head = v.editSpan.Start() + text.UTF16Len(source)
 	if v.fencedDraft != nil {
 		v.fencedDraft.source = source
@@ -473,6 +505,7 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	}
 	v.editPanelHeight = panelHeight
 	v.draft = draft
+	v.syncedDraft = draft.Buffer.ChangeStamp()
 	draft.Focus()
 	return nil
 }

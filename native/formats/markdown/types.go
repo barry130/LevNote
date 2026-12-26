@@ -18,6 +18,7 @@ type BlockKind string
 
 const (
 	BlockHeading   BlockKind = "heading"
+	BlockTOC       BlockKind = "toc"
 	BlockParagraph BlockKind = "paragraph"
 	BlockCode      BlockKind = "code"
 	BlockList      BlockKind = "list"

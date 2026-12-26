@@ -18,6 +18,8 @@ func (v *View) monoFont() string {
 
 func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, row previewRow) {
 	switch b.Kind {
+	case markdown.BlockTOC:
+		v.tocBlock(c, row)
 	case markdown.BlockHeading:
 		sizes := []float32{30, 23, 19, 16.5, 15.5, 14.5}
 		level := max(0, min(5, b.Level-1))
@@ -48,6 +50,10 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		// Lists are flattened by the virtual preview; never build all items
 		// inside one otherwise-visible block.
 	case markdown.BlockQuote:
+		if callout, ok := b.Callout(); ok {
+			v.calloutBlock(c, preview, row, b, callout)
+			return
+		}
 		theme := c.Theme()
 		quoteBg := theme.SurfaceHover.Alpha(0.28)
 		if theme.Dark {
@@ -67,6 +73,10 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		v.tableRow(c, b, preview, row)
 		v.tableNoteLinks(c, preview, row, b)
 	default:
+		if in, ok := b.StandaloneImage(); ok && v.host.BeginInlineImage != nil && v.host.OpenReference != nil {
+			v.pictureCard(c, preview, row, b, in)
+			return
+		}
 		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).FontSize(15.5).LineHeight(1.76).Selectable()
 	}
 }
@@ -93,11 +103,28 @@ func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarge
 		}
 	})
 }
+
+func highlightSpan(span ui.Span, theme *ui.Theme) ui.Span {
+	span.Background, span.Color = ui.Hex("#ffeb9c"), ui.Hex("#473509")
+	if theme.Dark {
+		span.Background, span.Color = ui.Hex("#624c19"), ui.Hex("#fff1b8")
+	}
+	span.Radius = 3
+	return span
+}
+
 func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme, monoFont string) []ui.Span {
 	if monoFont == "" {
 		monoFont = "monospace"
 	}
 	result := []ui.Span{}
+	marked := false
+	add := func(span ui.Span) {
+		if marked {
+			span = highlightSpan(span, theme)
+		}
+		result = append(result, span)
+	}
 	cursor := 0
 	for _, in := range inline {
 		left, right := in.Range.Start-base, in.Range.End-base
@@ -105,10 +132,16 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 			continue
 		}
 		if left > cursor {
-			result = append(result, ui.Span{Text: value[cursor:left]})
+			add(ui.Span{Text: value[cursor:left]})
 		}
 		span := ui.Span{Text: in.Text}
 		switch in.Kind {
+		case markdown.InlineMarkOpen, markdown.InlineMarkClose:
+			marked = in.Kind == markdown.InlineMarkOpen
+			cursor = right
+			continue
+		case markdown.InlineMark:
+			span = highlightSpan(span, theme)
 		case markdown.InlineBold:
 			span.Weight = 700
 		case markdown.InlineItalic:
@@ -141,15 +174,15 @@ func spans(value string, base int, inline []markdown.InlineSpan, theme *ui.Theme
 				part.Weight = span.Weight
 				part.Italic = span.Italic
 				part.Strikethrough = span.Strikethrough
-				result = append(result, part)
+				add(part)
 			}
 		} else {
-			result = append(result, span)
+			add(span)
 		}
 		cursor = right
 	}
 	if cursor < len(value) {
-		result = append(result, ui.Span{Text: value[cursor:]})
+		add(ui.Span{Text: value[cursor:]})
 	}
 	return result
 }

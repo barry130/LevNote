@@ -93,6 +93,14 @@ func markdownDestination(href string) string {
 
 func (mark *noteMark) localDestination() bool {
 	raw, fragment, _ := strings.Cut(strings.TrimSpace(mark.target), "#")
+	anchor, err := url.PathUnescape(fragment)
+	if err != nil || !utf8.ValidString(anchor) || strings.IndexFunc(anchor, unicode.IsControl) >= 0 {
+		return false
+	}
+	if mark.wiki && raw == "" && strings.TrimSpace(anchor) != "" {
+		mark.target, mark.anchor = "", anchor
+		return true
+	}
 	name, err := url.PathUnescape(raw)
 	if err != nil || name == "" || !utf8.ValidString(name) || strings.ContainsAny(name, ":?") || strings.IndexFunc(name, unicode.IsControl) >= 0 {
 		return false
@@ -100,10 +108,6 @@ func (mark *noteMark) localDestination() bool {
 	name = strings.ReplaceAll(name, `\`, "/")
 	last := name[strings.LastIndexByte(name, '/')+1:]
 	if strings.HasPrefix(name, "/") || last == "" || last == "." || last == ".." || !mark.wiki && !IsNotePath(name) {
-		return false
-	}
-	anchor, err := url.PathUnescape(fragment)
-	if err != nil || !utf8.ValidString(anchor) || strings.IndexFunc(anchor, unicode.IsControl) >= 0 {
 		return false
 	}
 	mark.target, mark.anchor = name, anchor

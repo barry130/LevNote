@@ -83,6 +83,16 @@ func TestKnowledgeGraphFlowAndThemes(t *testing.T) {
 				t.Fatalf("graph return changed original: %s %s", a.Current().Name, a.Message)
 			}
 			paletteRun(t, a, tester, "关系图谱")
+			knowledgeCapture(t, tester, "graph-forward-"+theme, "前进到下一笔记", "图谱中心：杭州周末.md")
+			pickerClick(t, tester, "前进到下一笔记")
+			tester.Frame()
+			checkNoteSelection(t, a, "酒店.md", "地址")
+			tester.Key(ui.Alt, ui.KeyLeft)
+			tester.Frame()
+			if a.Current() != tab {
+				t.Fatal("Alt+Left did not return to the graph origin")
+			}
+			paletteRun(t, a, tester, "关系图谱")
 			tester.Type("沿途")
 			tester.Frame()
 			if len(a.library.rows) != 0 || a.library.neighbors.Total != 1 {

@@ -12,6 +12,7 @@ import (
 const MaxParseBytes = maxInputBytes
 
 const maxAnchorBaseBytes = 256
+const MaxTOCHeadings = 2048
 
 // HeadingAnchors assigns deterministic, unique current-document link slugs.
 // It is not a navigation identity across source edits. The per-base suffix
@@ -72,10 +73,12 @@ func (a *HeadingAnchors) Next(label string) (anchor string, clipped bool) {
 }
 
 type Heading struct {
-	Range    SourceRange
-	Level    int
-	Text     string
-	AnchorID string
+	Range     SourceRange
+	TextRange SourceRange
+	Level     int
+	Text      string
+	Inline    []InlineSpan
+	AnchorID  string
 }
 
 // Headings reuses only parser-recognized heading blocks. Text/Range refer to
@@ -93,7 +96,10 @@ func Headings(doc Document, limit int) ([]Heading, bool) {
 		}
 		anchor, clipped := anchors.Next(block.Text)
 		partial = partial || clipped
-		headings = append(headings, Heading{Range: block.Range, Level: clampHeading(block.Level), Text: block.Text, AnchorID: anchor})
+		headings = append(headings, Heading{
+			Range: block.Range, TextRange: block.TextRange, Level: clampHeading(block.Level),
+			Text: block.Text, Inline: block.Inline, AnchorID: anchor,
+		})
 	}
 	return headings, partial
 }

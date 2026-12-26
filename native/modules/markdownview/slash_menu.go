@@ -2,6 +2,7 @@ package markdownview
 
 import (
 	"github.com/egoist/mygo/ui"
+	"levnote.local/native/formats/markdown"
 	"levnote.local/native/ui/editor"
 )
 
@@ -136,6 +137,19 @@ func (v *View) drawSlashOptions(c *ui.Context, target slashTarget, options []sla
 	height := float32(min(rows, maxRows)*32 + 10)
 	ui.Scroll(c.Key("slash-options")).Height(height).MinHeight(0).MaxWidth(364).Padding(5).Gap(2).
 		Background(theme.Surface).Border(1, theme.Border).Radius(7).Children(func() {
+		if target.query == "" {
+			ui.Row(c.Key("callouts")).Role(ui.RoleToolbar).Label("插入提示块").AlignItems(ui.Center).Gap(4).Padding(2, 6).Shrink(0).Children(func() {
+				ui.Text(c, "提示块").FontSize(12).TextColor(theme.TextMuted).SingleLine().MinWidth(0)
+				for _, option := range calloutTemplates {
+					style, _ := markdown.CalloutStyleFor(option.id)
+					accent, _ := calloutColors(theme, style)
+					tip := option.label + " · /" + option.id + "\n" + style.Hint
+					button := mdGhostIconButton(c, option.id, option.label, calloutIcons[option.id], tip, false).
+						TextColor(accent).KeepFocus().TabStop(false)
+					v.bindSlashOption(c, button, target, option)
+				}
+			})
+		}
 		for row := 0; row < rows; row++ {
 			ui.Row(c.Key(row)).Gap(4).Height(30).Shrink(0).Children(func() {
 				for column := 0; column < columns; column++ {
@@ -165,9 +179,15 @@ func (v *View) drawSlashOption(c *ui.Context, target slashTarget, option slashTe
 	case button.Hovered():
 		button.Background(theme.SurfaceHover)
 	}
+	icon := slashIcons[option.id]
+	if style, ok := markdown.CalloutStyleFor(option.id); ok {
+		icon = calloutIcons[option.id]
+		iconColor, _ = calloutColors(theme, style)
+		button.Tooltip(option.label + " · /" + option.id + "\n" + style.Hint)
+	}
 	button.Children(func() {
 		ui.Row(c).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
-			ui.Icon(c, slashIcons[option.id]).Size(16, 16).Shrink(0).TextColor(iconColor)
+			ui.Icon(c, icon).Size(16, 16).Shrink(0).TextColor(iconColor)
 			ui.Text(c, option.label).FontSize(12.5).SingleLine().MinWidth(0).TextColor(theme.Text)
 		})
 	})
@@ -175,6 +195,10 @@ func (v *View) drawSlashOption(c *ui.Context, target slashTarget, option slashTe
 		button.ScrollIntoView()
 		v.slash.reveal = false
 	}
+	v.bindSlashOption(c, button, target, option)
+}
+
+func (v *View) bindSlashOption(c *ui.Context, button ui.Element, target slashTarget, option slashTemplate) {
 	button.HandleInput(func(event ui.InputEvent) bool {
 		if event.Kind == ui.InputPointerDown && event.Button == 0 {
 			v.slash.pressed, v.slash.pressedID = target, option.id

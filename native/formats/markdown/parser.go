@@ -163,6 +163,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 		})
 	}
 	inlineBudget := &inlineLimit{footnotes: strings.Contains(source, "[^")}
+	toc := tocMarkers(source, lines)
 	tableCellsUsed := 0
 	syncInlineExhaustion := func(warnings []Warning) []Warning {
 		if inlineBudget.exhausted && inlineBudget.warning != "" {
@@ -189,6 +190,15 @@ func parseMarkdown(source string, flowcharts bool) Document {
 				doc.Warnings = syncInlineExhaustion(doc.Warnings)
 				break
 			}
+			i++
+			continue
+		}
+
+		if toc[i] {
+			doc.Blocks = append(doc.Blocks, Block{
+				Kind: BlockTOC, Range: lineRange(line), TextRange: rangeAt(line.start, lineContentEnd(line)),
+				Text: line.content, Raw: source[line.start:line.end],
+			})
 			i++
 			continue
 		}
@@ -292,19 +302,10 @@ func parseMarkdown(source string, flowcharts bool) Document {
 		}
 
 		if strings.HasPrefix(line.content, ">") {
-			end := i
-			for end < len(lines) && strings.HasPrefix(lines[end].content, ">") {
-				end++
-			}
-			quoteText := source[lines[i].start:lines[end-1].end]
-			quoteInline, quoteWarnings := parseDocumentInline(quoteText, lines[i].start, inlineBudget)
+			block, next, quoteWarnings := parseQuote(source, lines, i, inlineBudget)
 			doc.Warnings = appendWarningsCapped(doc.Warnings, quoteWarnings)
-			doc.Blocks = append(doc.Blocks, Block{
-				Kind: BlockQuote, Range: rangeAt(lines[i].start, lines[end-1].end),
-				TextRange: rangeAt(lines[i].start, lines[end-1].end), Text: quoteText,
-				Inline: quoteInline, Raw: quoteText,
-			})
-			i = end
+			doc.Blocks = append(doc.Blocks, block)
+			i = next
 			continue
 		}
 
@@ -316,7 +317,7 @@ func parseMarkdown(source string, flowcharts bool) Document {
 				rangeAt(line.start, len(source)))
 			break
 		}
-		for end < len(lines) && !isBlank(lines[end].content) && !isBlockStart(lines[end].content) {
+		for end < len(lines) && !toc[end] && !isBlank(lines[end].content) && !isBlockStart(lines[end].content) {
 			if end > i && end+1 < len(lines) &&
 				tableCandidate(lines[end].content) &&
 				delimiterShapedContent(lines[end+1].content) {

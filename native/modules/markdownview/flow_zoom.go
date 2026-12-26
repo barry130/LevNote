@@ -16,7 +16,7 @@ var (
 	flowExitIcon = mdHistorySVG(`<path d="m5 5 14 14M19 5 5 19"/>`)
 )
 
-// Owned by the visible code card. The viewport contains only logical pixel
+// Shared by diagrams and attachment thumbnails. The viewport owns only
 // geometry, never a separate document snapshot or an editable selection.
 type flowZoom struct {
 	open, fit, dragging bool
@@ -25,6 +25,45 @@ type flowZoom struct {
 	width, height       float32
 	graphW, graphH      float32
 	lastX, lastY        float32
+	returnFocus         func()
+}
+
+func (v *View) zoomReturnFocus(c *ui.Context) func() {
+	if v.host.SourceFocusReturn != nil {
+		if restore := v.host.SourceFocusReturn(v, c); restore != nil {
+			return restore
+		}
+	}
+	if draft := v.draft; draft.InputFocused(c) {
+		return draft.Focus
+	}
+	if v.list.FocusWithin(c) {
+		return func() { v.list.Handle.Focus() }
+	}
+	return nil
+}
+
+// The modal still owns shortcuts during the dismissal frame. Restore the
+// opener once when the overlay has left the widget tree.
+func (z *flowZoom) restoreFocus() {
+	if z.returnFocus != nil {
+		z.returnFocus()
+		z.returnFocus = nil
+	}
+}
+
+// A modal moves focus away from both the draft and the split source editor.
+// Let the current IME client finish its composition in place first.
+func (v *View) zoomInputError() error {
+	if v.draft != nil {
+		if err := v.draft.InputActionError(); err != nil {
+			return err
+		}
+	}
+	if v.host.SourceMutationError != nil {
+		return v.host.SourceMutationError(v)
+	}
+	return nil
 }
 
 func (z *flowZoom) fitScale() float32 {
@@ -110,10 +149,15 @@ func (z *flowZoom) input(event ui.InputEvent) bool {
 }
 
 func (z *flowZoom) draw(c *ui.Context, diagram *markdown.FlowDiagram) {
-	title := diagram.Title()
+	z.drawCanvas(c, diagram.Title(), diagram.Width/diagram.Scale, diagram.Height/diagram.Scale, func(p *ui.Painter, x, y, scale float32) {
+		paintFlowDiagram(p, diagram, x, y, scale/diagram.Scale)
+	})
+}
+
+func (z *flowZoom) drawCanvas(c *ui.Context, title string, width, height float32, paint func(*ui.Painter, float32, float32, float32)) {
 	w, h := c.Size()
 	w, h = max(1, w-24), max(1, h-24)
-	z.graphW, z.graphH = diagram.Width/diagram.Scale, diagram.Height/diagram.Scale
+	z.graphW, z.graphH = width, height
 	panel := ui.Modal(c.Key("flow-zoom"), &z.open, func() {
 		ui.Row(c).FillWidth().Height(28).Gap(3).AlignItems(ui.Center).Children(func() {
 			if w >= 320 {
@@ -156,7 +200,7 @@ func (z *flowZoom) draw(c *ui.Context, diagram *markdown.FlowDiagram) {
 				c.Invalidate()
 			}
 			p.Clip(r, 6, func() {
-				paintFlowDiagram(p, diagram, r.X+z.x, r.Y+z.y, z.scale/diagram.Scale)
+				paint(p, r.X+z.x, r.Y+z.y, z.scale)
 			})
 		})
 	})

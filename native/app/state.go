@@ -86,6 +86,8 @@ func (a *App) Restore() {
 	}
 	a.FontFamily = snapshot.Preferences.FontFamily
 	a.MonoFontFamily = snapshot.Preferences.MonoFontFamily
+	a.readingWidth = snapshot.Preferences.ReadingWidth
+	a.typewriter = snapshot.Preferences.Typewriter
 	a.customUIFontInput = a.resolvedUIFont()
 	a.customMonoFontInput = a.resolvedMonoFont()
 	a.SoftWrap = snapshot.Preferences.WordWrap
@@ -166,6 +168,9 @@ func (a *App) Restore() {
 		t.Mode = restored.View
 		if t.Mode == "" {
 			t.Mode = "source"
+		}
+		if restored.ReadingPositionSet && (t.Mode == "preview" || t.Mode == "split") {
+			t.rememberReadingOffset(restored.ReadingOffset)
 		}
 	}
 	if len(a.Tabs) > 0 {
@@ -252,6 +257,8 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		FontFamily: a.FontFamily, MonoFontFamily: a.MonoFontFamily,
 		LineNumbers: &lineNumbers,
 		WordWrap:    a.SoftWrap, SidebarWidth: a.SidebarWidth,
+		ReadingWidth: a.readingWidth,
+		Typewriter:   a.typewriter,
 	}); err != nil {
 		return nil, a.reportPersistFailure(fmt.Errorf(
 			"%s：%w；草稿未写入恢复快照，现有恢复快照保持不变", action, err,
@@ -286,8 +293,10 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 				OriginalPath: t.OriginalPath, PluginID: t.MatchedPlugin.ID, View: t.Mode,
 			})
 		} else {
+			offset, known := t.readingPositionForSession()
 			err = builder.AddDocumentWithOptions(t.Doc, session.CaptureOptions{
 				Title: t.Name, Scroll: t.Editor.ScrollY, OriginalPath: t.OriginalPath,
+				ReadingOffset: offset, ReadingAtTop: known && offset == 0,
 				PluginID: t.MatchedPlugin.ID, View: t.Mode,
 			})
 		}

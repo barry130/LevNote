@@ -172,6 +172,7 @@ type linkTarget struct {
 	kind              markdown.BlockKind
 	inlineKind        markdown.InlineKind
 	item              bool
+	imageCard         bool
 	href              string
 	pressX, pressY    float32
 }
@@ -243,6 +244,10 @@ func imageReferenceName(label string) string {
 // retain the previous Span path. Source-coordinate conversion advances once
 // through each visible row, never rescanning the document prefix per link.
 func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value string, base int, inline []markdown.InlineSpan) ui.Element {
+	return v.inlineText(c, p, row, value, base, inline, p.doc.Blocks[row.block].Kind == markdown.BlockQuote)
+}
+
+func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, value string, base int, inline []markdown.InlineSpan, quote bool) ui.Element {
 	mono := v.monoFont()
 	block := p.doc.Blocks[row.block]
 	owner := block.Range
@@ -250,10 +255,13 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 		owner = block.Items[row.item].Range
 	}
 	if notes := v.notes.rows[owner]; len(notes) > 0 {
+		if block.Kind == markdown.BlockQuote && base != owner.Start {
+			notes = calloutSpans(notes, markdown.SourceRange{Start: base, End: base + len(value)})
+		}
 		merged := readingInline(p.doc.Raw(), inline, notes)
 		if reason := linkFallbackReason(merged); reason != "" && linkFallbackReason(inline) == "" {
 			display := value
-			if block.Kind == markdown.BlockQuote {
+			if quote {
 				display, _, _ = projectQuote(value, base, nil)
 			}
 			return ui.RichText(c, ui.Span{Text: display}, ui.Span{Text: "\n" + reason, Color: c.Theme().TextMuted})
@@ -261,7 +269,7 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 		inline = merged
 	}
 	var sourceByDisplay map[quoteInlineKey]markdown.InlineSpan
-	if block.Kind == markdown.BlockQuote {
+	if quote {
 		value, inline, sourceByDisplay = projectQuote(value, base, inline)
 	}
 	count := linkCount(inline)
@@ -279,26 +287,47 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 		cursor := 0
 		byteCursor := owner.Start
 		unitCursor := row.span.Start()
+		marked := false
 		for _, in := range inline {
 			left, right := in.Range.Start-base, in.Range.End-base
 			if left < cursor || left < 0 || right > len(value) || right < left {
 				continue
 			}
 			if left > cursor {
-				ui.Text(c, value[cursor:left])
+				if marked {
+					ui.RichText(c, highlightSpan(ui.Span{Text: value[cursor:left]}, c.Theme()))
+				} else {
+					ui.Text(c, value[cursor:left])
+				}
 			}
-			if isInlineReference(in.Kind) {
+			if in.Kind == markdown.InlineMarkOpen || in.Kind == markdown.InlineMarkClose {
+				marked = in.Kind == markdown.InlineMarkOpen
+			} else if isInlineReference(in.Kind) {
 				sourceSpan := in
 				if sourceByDisplay != nil {
 					if original, ok := sourceByDisplay[quoteInlineKey{in.Range.Start, in.Range.End, in.Kind}]; ok {
 						sourceSpan = original
 					}
 				}
-				v.referenceSpan(c.Key(in.Range.Start-base), p, row, sourceSpan, &byteCursor, &unitCursor)
+				linkContext := c.Key(in.Range.Start - base)
+				if marked {
+					style := highlightSpan(ui.Span{}, c.Theme())
+					ui.RichText(linkContext).Background(style.Background).Radius(style.Radius).Children(func() {
+						v.referenceSpan(linkContext, p, row, sourceSpan, &byteCursor, &unitCursor)
+					})
+				} else {
+					v.referenceSpan(linkContext, p, row, sourceSpan, &byteCursor, &unitCursor)
+				}
 			} else {
 				// Reuse the existing non-link styles without introducing a
 				// second interpretation of nested/unsupported Markdown syntax.
-				ui.RichText(c, spans(value[left:right], in.Range.Start, []markdown.InlineSpan{in}, c.Theme(), mono)...)
+				parts := spans(value[left:right], in.Range.Start, []markdown.InlineSpan{in}, c.Theme(), mono)
+				if marked {
+					for i := range parts {
+						parts[i] = highlightSpan(parts[i], c.Theme())
+					}
+				}
+				ui.RichText(c, parts...)
 			}
 			cursor = right
 		}
@@ -330,7 +359,9 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 	tip := unavailable
 	if tip == "" {
 		tip = "Ctrl/Cmd+点击或 Tab 后 Enter 打开：" + boundedLinkText(target.href, 512)
-		if image {
+		if target.imageCard {
+			tip = "打开原图 · Ctrl/Cmd+点击或 Tab 后 Enter：" + boundedLinkText(target.href, 512)
+		} else if image {
 			tip = "图片引用（不内嵌显示）；Ctrl/Cmd+点击或 Tab 后 Enter 打开：" + boundedLinkText(target.href, 512)
 		} else if isFootnote(target.inlineKind) {
 			tip = alt
@@ -352,6 +383,9 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 	linkColor := linkForeground(c.Theme())
 	link := ui.Text(c, label).TextColor(linkColor).Underline().Role(ui.RoleLink).
 		Label(name).Tooltip(tip).Disabled(unavailable != "")
+	if target.imageCard {
+		link.FontSize(13).SingleLine().MinWidth(0).Shrink(1).Ellipsis("…")
+	}
 	if target.inlineKind == markdown.InlineTag {
 		link = link.TextColor(tagForeground(c.Theme())).Background(tagBackground(c.Theme())).Radius(4).PaddingX(3)
 	} else if isFootnote(target.inlineKind) {

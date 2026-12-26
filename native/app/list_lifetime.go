@@ -64,14 +64,15 @@ func (a *App) beginAppListFrame() {
 }
 
 func (a *App) cancelHiddenListFocus() {
-	if a.ShowOutline || a.Root == "" {
+	if a.ShowOutline || a.Root == "" || a.focusWriting || a.SidebarCollapsed {
 		a.TreeList.Handle.CancelFocus()
 	}
 	if !a.ShowWorkspaceSearch || a.ShowPlugins {
 		a.SearchList.Handle.CancelFocus()
 	}
-	if !a.ShowOutline || a.Current() == nil || a.Current().isBinary() {
+	if !a.ShowOutline || a.Current() == nil || a.Current().isBinary() || a.focusWriting || a.SidebarCollapsed {
 		a.OutlineList.Handle.CancelFocus()
+		a.outlineBrowser.cancelInput()
 	}
 }
 

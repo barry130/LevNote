@@ -23,6 +23,8 @@ const (
 	binaryOriginalPathKey = "originalPath"
 	binarySelectionKey    = "selection"
 	binaryScrollKey       = "scroll"
+	binaryReadingKey      = "readingOffset"
+	binaryReadingTopKey   = "readingAtTop"
 )
 
 // binaryTabWire is the only persisted shape for binary authority. It is a
@@ -70,7 +72,7 @@ func validateBinaryTabContainer(tab Tab) error {
 		return err
 	}
 	if tab.OriginalPath != "" || tab.Draft != nil || tab.Encoding != "" || tab.BOM ||
-		tab.Selection.Anchor != 0 || tab.Selection.Head != 0 || tab.Scroll != 0 {
+		tab.Selection.Anchor != 0 || tab.Selection.Head != 0 || tab.Scroll != 0 || tab.ReadingOffset != 0 || tab.ReadingAtTop {
 		return errors.New("binary tab contains text-only fields")
 	}
 	return nil

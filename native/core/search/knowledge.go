@@ -152,6 +152,9 @@ func (c noteCatalog) inside(path string) bool {
 }
 
 func (c noteCatalog) resolve(source *indexedFile, mark noteMark) (*indexedFile, string) {
+	if mark.wiki && mark.target == "" && mark.anchor != "" {
+		return source, ""
+	}
 	var target *indexedFile
 	var found bool
 	if mark.wiki && !strings.Contains(mark.target, "/") {
@@ -190,6 +193,9 @@ func (c noteCatalog) heading(file *indexedFile, fragment string) (libraryRow, bo
 			}
 		}
 		c.headings[file] = byID
+	}
+	if i, ok := byID[fragment]; ok {
+		return file.rows[i], true
 	}
 	var anchors markdown.HeadingAnchors
 	anchor, clipped := anchors.Next(fragment)
@@ -264,7 +270,7 @@ func (lib *Library) relations(ctx context.Context, tabID int, query, direction s
 			if i%256 == 0 && ctx.Err() != nil {
 				return RelationResult{}
 			}
-			if mark.target == "" {
+			if mark.target == "" && mark.anchor == "" {
 				if neighbors != nil && !outside && mark.tag != "" && !networkPath(file.path) {
 					neighbors.share(file, mark, terms)
 				}

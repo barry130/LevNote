@@ -35,7 +35,7 @@ func WalkNoteReferences(doc Document, visit func(NoteReference) bool) {
 	}
 	blockIndex, child := 0, 0
 	continuation := false
-	var fence string
+	var fence, quoteFence string
 	var inline []InlineSpan
 	for n, line := range lines {
 		for blockIndex < len(doc.Blocks) && line.start >= doc.Blocks[blockIndex].Range.End {
@@ -43,6 +43,7 @@ func WalkNoteReferences(doc Document, visit func(NoteReference) bool) {
 			child = 0
 			inline = nil
 			continuation = false
+			quoteFence = ""
 		}
 		if blockIndex == len(doc.Blocks) {
 			return
@@ -73,7 +74,13 @@ func WalkNoteReferences(doc Document, visit func(NoteReference) bool) {
 			continuation = len(trimmed) != len(content)
 			content = trimmed
 		}
-		if skipNoteLine(content, &fence) || continuation || !strings.ContainsAny(content, "[#") {
+		// An unclosed literal inside a quote ends with its owner. A fence
+		// opened outside the quote still shields the entire quoted source.
+		activeFence := &fence
+		if block.Kind == BlockQuote && fence == "" {
+			activeFence = &quoteFence
+		}
+		if skipNoteLine(content, activeFence) || continuation || !strings.ContainsAny(content, "[#") {
 			continue
 		}
 		if block.Kind == BlockTable {
@@ -115,6 +122,7 @@ func WalkNoteReferences(doc Document, visit func(NoteReference) bool) {
 
 func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, nested bool, ref NoteReference, visit func(NoteReference) bool) bool {
 	value := source[r.Start:r.End]
+	tagBase := 0
 	for i := 0; i < len(value); {
 		at := r.Start + i
 		for len(spans) > 0 && spans[0].Range.End <= at {
@@ -123,6 +131,12 @@ func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, neste
 		if len(spans) > 0 && spans[0].Range.Start <= at {
 			span := spans[0]
 			switch span.Kind {
+			case InlineMarkOpen:
+				// A tag may start immediately after a parsed opening marker.
+				// A plain equals sign is still part of the preceding word.
+				i = span.Range.End - r.Start
+				tagBase = i
+				continue
 			case InlineItalic, InlineBold, InlineBoldItalic, InlineStrike:
 				// Only descend through one level of emphasis, like NestedInline.
 				// Its closing underscores cannot become part of a tag name.
@@ -219,7 +233,7 @@ func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, neste
 				return false
 			}
 		case '#':
-			tag := noteTag(value, i)
+			tag := noteTag(value[tagBase:], i-tagBase)
 			if tag == "" {
 				i++
 				continue
@@ -236,7 +250,8 @@ func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, neste
 	return true
 }
 
-// Also cover indented code and tilde/quoted fences outside the parser subset.
+// Notes and highlights also respect literal lines outside the block parser's
+// subset, including indented code, quoted display math and tilde fences.
 func skipNoteLine(line string, fence *string) bool {
 	trimmedLeft := strings.TrimLeft(line, " ")
 	for strings.HasPrefix(trimmedLeft, ">") {
@@ -247,6 +262,10 @@ func skipNoteLine(line string, fence *string) bool {
 		return true
 	}
 	trimmed := strings.TrimSpace(line)
+	if trimmed == "$$" && *fence == "" {
+		*fence = "$$"
+		return true
+	}
 	if *fence != "" {
 		if strings.HasPrefix(trimmed, *fence) && strings.Trim(trimmed, (*fence)[:1]) == "" {
 			*fence = ""

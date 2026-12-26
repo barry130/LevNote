@@ -45,7 +45,24 @@ func (v *View) ensureWarningCache() {
 		v.warningCacheWarningHead == head {
 		return
 	}
-	v.warningCache = summarizeMarkdownWarnings(v.doc.Raw(), v.doc.Warnings)
+	warnings := v.doc.Warnings
+	if v.host.BeginInlineImage != nil && v.host.OpenReference != nil && !v.doc.Partial && len(warnings) > 0 {
+		// An eligible card reports its own state, including failed reads. Keep
+		// diagnostics for literal inline images, remote targets and other blocks.
+		warnings = make([]markdown.Warning, 0, len(v.doc.Warnings))
+		for _, warning := range v.doc.Warnings {
+			if warning.Code == "image-reference" {
+				index := sort.Search(len(v.doc.Blocks), func(i int) bool { return v.doc.Blocks[i].Range.End > warning.Range.Start })
+				if index < len(v.doc.Blocks) && len(v.doc.Blocks[index].Raw) <= maxPreviewBlockBytes {
+					if in, ok := v.doc.Blocks[index].StandaloneImage(); ok && in.Range == warning.Range {
+						continue
+					}
+				}
+			}
+			warnings = append(warnings, warning)
+		}
+	}
+	v.warningCache = summarizeMarkdownWarnings(v.doc.Raw(), warnings)
 	v.warningCacheReady = true
 	v.warningCacheBuffer = v.docBuffer
 	v.warningCacheVersion = v.version

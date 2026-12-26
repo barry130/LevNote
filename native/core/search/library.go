@@ -44,6 +44,7 @@ type Clue struct {
 	Page, TabID            int
 	TagCount, TagFiles     int
 	LinkIssue              string
+	NoteTarget             string
 }
 
 type libraryRow struct {

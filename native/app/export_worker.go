@@ -36,6 +36,7 @@ type exportJob struct {
 	version          uint64
 	adapter          *editor.Adapter
 	capability       editor.ExportEngine
+	imageSource      string
 	name             string
 	mode             string
 	view             editor.View
@@ -46,6 +47,7 @@ type exportJob struct {
 	delivering       bool // UI only; modal nested callbacks cannot deliver twice.
 	mu               sync.Mutex
 	result           engineruntime.Result
+	imageCount       int // set before completion, read after ready
 	err              error
 	ready            bool
 	invalid          string
@@ -87,7 +89,7 @@ func (j *exportJob) clear() {
 	j.mu.Unlock()
 }
 
-func (a *App) startEngineExport(t *Tab) {
+func (a *App) startEngineExport(t *Tab, options htmlExportOptions) {
 	scope := a.beginFlushRefusal(flushRefusalExport)
 	lifecycle := a.captureFlushRefusalLifecycle()
 	exportJob0, generation0 := a.exportJob, a.exportGeneration
@@ -161,6 +163,7 @@ func (a *App) startEngineExport(t *Tab) {
 	// not retarget this export to another tab, buffer or advertised operation.
 	if a.shuttingDown.Load() || a.Current() != t || a.exportJob != nil || a.exportGeneration != generation ||
 		t.Doc != doc || t.Doc.Buffer != buffer || t.Editor != input || t.Adapter != adapter || t.Name != name ||
+		options.imageSource != "" && (doc.Path != options.imageSource || !a.imageEnabled()) ||
 		t.Mode != mode || t.View != view ||
 		t.Adapter.ExportEngine == nil || *t.Adapter.ExportEngine != capability {
 		if requestCurrent() && a.claimFlushRefusal(flushRefusalExport, scope) {
@@ -212,12 +215,20 @@ func (a *App) startEngineExport(t *Tab) {
 	ctx, cancel := context.WithCancel(context.Background())
 	j := &exportJob{generation: a.exportGeneration, tab: t, doc: doc, buffer: buffer, input: input,
 		version: version, adapter: adapter, capability: capability, name: name,
-		mode: mode, view: view, page: page, token: token,
+		mode: mode, view: view, page: page, token: token, imageSource: options.imageSource,
 		cancel: cancel, done: make(chan struct{}), lane: a.engineLane, engineGeneration: a.engineGeneration}
-	source := engineruntime.Source{Size: int64(buffer.LenBytes()), Data: buffer.Snapshot(), Page: requestPage}
+	snapshot := buffer.Snapshot()
+	source := engineruntime.Source{Size: int64(buffer.LenBytes()), Data: snapshot, Page: requestPage}
 	a.exportJob = j
 	a.Message = "正在导出…"
 	task := &engineTask{ctx: ctx, cancel: cancel, id: engineipc.EngineID(j.capability.ID), source: source, export: true, complete: j.complete}
+	if task.id == engineipc.MarkdownHTML && options.presentation.Theme != "" {
+		task.prepare = func(ctx context.Context, result *engineruntime.Result) error {
+			var err error
+			j.imageCount, err = options.prepareHTML(ctx, snapshot, result)
+			return err
+		}
+	}
 	if a.Window != nil {
 		task.notify = a.Window.Invalidate
 	}
@@ -247,6 +258,7 @@ func (a *App) startEngineExport(t *Tab) {
 func (a *App) validExportIdentity(j *exportJob) bool {
 	valid := !a.shuttingDown.Load() && a.exportJob == j && a.exportGeneration == j.generation && j.lane == a.engineLane && j.engineGeneration == a.engineGeneration &&
 		a.Current() == j.tab && j.tab.Doc == j.doc && j.tab.Doc.Buffer == j.buffer && j.tab.Editor == j.input &&
+		(j.imageSource == "" || j.doc.Path == j.imageSource && a.imageEnabled()) &&
 		j.tab.Name == j.name && j.tab.Adapter == j.adapter &&
 		j.tab.Adapter != nil && j.tab.Adapter.ExportEngine != nil &&
 		*j.tab.Adapter.ExportEngine == j.capability && j.buffer.Version() == j.version
@@ -359,10 +371,7 @@ func (a *App) deliverEngineExport(j *exportJob) {
 		a.exportOutcome(j, "文档或输入已变化，未发布文件")
 		return
 	}
-	base := j.name
-	if dot := strings.LastIndexByte(base, '.'); dot > 0 {
-		base = base[:dot]
-	}
+	base := exportBaseName(j.name)
 	var path string
 	var err error
 	func() {
@@ -402,6 +411,9 @@ func (a *App) deliverEngineExport(j *exportJob) {
 		a.report(fmt.Errorf("导出提示 [%s]：%s", warning.Code, warning.Message))
 	}
 	a.Message = "已导出 " + path
+	if j.imageSource != "" {
+		a.Message += fmt.Sprintf("（嵌入 %d 张图片）", j.imageCount)
+	}
 	a.exportOutcome(j, "文件已导出")
 	if len(result.Warnings) > 0 {
 		a.Message += fmt.Sprintf("（%d 项提示，见问题记录）", len(result.Warnings))

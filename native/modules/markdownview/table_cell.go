@@ -64,6 +64,7 @@ type tableCellTarget struct {
 type tableCellEdit struct {
 	target tableCellTarget
 	label  string
+	reveal bool
 }
 
 type tableCellContext struct {
@@ -377,6 +378,7 @@ func (v *View) openTableCellDraft(context tableCellContext, target tableCellTarg
 	v.cellEdit = &tableCellEdit{
 		target: target,
 		label:  tableCellPanelLabel(v.previewTableRow(context.index, target.row), target.column),
+		reveal: true,
 	}
 
 	draft := editor.New(text.New(v.editBase))

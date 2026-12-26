@@ -93,16 +93,18 @@ func (d *DeferredDrafts) retain(path string, previous Snapshot, next *Snapshot) 
 }
 
 type recoveryTabWire struct {
-	Path         string            `json:"path,omitempty"`
-	OriginalPath string            `json:"originalPath,omitempty"`
-	Title        string            `json:"title,omitempty"`
-	Encoding     document.Encoding `json:"encoding,omitempty"`
-	BOM          bool              `json:"bom"`
-	Selection    selectionWire     `json:"selection"`
-	Scroll       float32           `json:"scroll,omitempty"`
-	PluginID     string            `json:"pluginId,omitempty"`
-	View         string            `json:"view,omitempty"`
-	DraftRef     *draftRef         `json:"draftRef,omitempty"`
+	Path          string            `json:"path,omitempty"`
+	OriginalPath  string            `json:"originalPath,omitempty"`
+	Title         string            `json:"title,omitempty"`
+	Encoding      document.Encoding `json:"encoding,omitempty"`
+	BOM           bool              `json:"bom"`
+	Selection     selectionWire     `json:"selection"`
+	Scroll        float32           `json:"scroll,omitempty"`
+	ReadingOffset int               `json:"readingOffset,omitempty"`
+	ReadingAtTop  bool              `json:"readingAtTop,omitempty"`
+	PluginID      string            `json:"pluginId,omitempty"`
+	View          string            `json:"view,omitempty"`
+	DraftRef      *draftRef         `json:"draftRef,omitempty"`
 }
 
 type selectionWire struct {
@@ -164,7 +166,8 @@ func recoveryTab(tab Tab) recoveryTabWire {
 		Path: tab.Path, OriginalPath: tab.OriginalPath, Title: tab.Title,
 		Encoding: tab.Encoding, BOM: tab.BOM,
 		Selection: selectionWire{Anchor: tab.Selection.Anchor, Head: tab.Selection.Head},
-		Scroll:    tab.Scroll, PluginID: tab.PluginID, View: tab.View, DraftRef: tab.ref,
+		Scroll:    tab.Scroll, ReadingOffset: tab.ReadingOffset, ReadingAtTop: tab.ReadingAtTop,
+		PluginID: tab.PluginID, View: tab.View, DraftRef: tab.ref,
 	}
 	return wire
 }

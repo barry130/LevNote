@@ -12,11 +12,13 @@ import (
 // Set these fields before capture; adding them to a returned snapshot afterward
 // would bypass the builder's early budget check (Save still validates it).
 type CaptureOptions struct {
-	Title        string
-	Scroll       float32
-	OriginalPath string
-	PluginID     string
-	View         string
+	Title         string
+	Scroll        float32
+	ReadingOffset int
+	ReadingAtTop  bool
+	OriginalPath  string
+	PluginID      string
+	View          string
 }
 
 // SnapshotBuilder is owned by the same goroutine as its documents. It counts
@@ -62,8 +64,13 @@ func (b *SnapshotBuilder) AddDocumentWithOptions(doc *document.Document, options
 	if doc == nil || doc.Buffer == nil {
 		return errors.New("session document or text buffer is nil")
 	}
+	offset := readingOffset(doc.Buffer, options.ReadingOffset)
+	if options.ReadingAtTop {
+		offset = 0
+	}
 	tab := Tab{Path: doc.Path, Title: options.Title, Encoding: doc.Encoding,
 		BOM: doc.BOM, Selection: doc.Buffer.Selection(), Scroll: options.Scroll,
+		ReadingOffset: offset, ReadingAtTop: options.ReadingAtTop,
 		OriginalPath: options.OriginalPath, PluginID: options.PluginID, View: options.View}
 	dirty := doc.Dirty()
 	if err := validateTabMetadata(tab, dirty); err != nil {

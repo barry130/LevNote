@@ -80,6 +80,19 @@ func (b *Buffer) setSelections(primary Range, extra selectionExtra, invalidate b
 func (b *Buffer) SelectionSet() SelectionSet  { return selectionSet(b.selection, b.selections) }
 func (s Snapshot) SelectionSet() SelectionSet { return selectionSet(s.selection, s.selections) }
 
+// HasSelection checks all ranges without copying them on every UI frame.
+func (b *Buffer) HasSelection() bool {
+	if b.selection.Anchor != b.selection.Head {
+		return true
+	}
+	for _, r := range b.selections.secondary {
+		if r.Anchor != r.Head {
+			return true
+		}
+	}
+	return false
+}
+
 // SelectionGeneration changes independently of the text revision. Undo, Redo,
 // CancelGroup and Restore invalidate earlier selection identities, even when
 // the restored coordinates happen to equal the current ones.

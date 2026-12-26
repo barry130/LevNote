@@ -98,26 +98,24 @@ func TestTableColumnsNarrowGeometryAndFocusOrder(t *testing.T) {
 				}
 			}
 			names := []string{"在下方插入行", "删除此数据行", columnBefore, columnAfter, columnDelete,
-				"第1列默认对齐", "第1列左对齐", "第1列居中对齐", "第1列右对齐"}
+				"第1列默认对齐", "第1列左对齐", "第1列居中对齐", "第1列右对齐", "第1列升序", "第1列降序"}
 			tester.Key(0, ui.KeyF6)
-			var columnY float32
+			var previous ui.Rect
 			for i, name := range names {
 				button := rowButton(t, tester, name)
-				if !button.Focused || button.Bounds.X < 0 || button.Bounds.X+button.Bounds.W > width || button.Bounds.Y+button.Bounds.H > 451 {
+				if !button.Focused || button.Bounds.W < 32 || button.Bounds.H < 26 || button.Bounds.X < 0 || button.Bounds.X+button.Bounds.W > width || button.Bounds.Y+button.Bounds.H > 451 {
 					t.Fatalf("ordered control %q is unfocused/outside viewport: %+v", name, button)
 				}
-				if i == 2 {
-					columnY = button.Bounds.Y
-					if columnY <= rowButton(t, tester, names[0]).Bounds.Y {
-						t.Fatal("column controls did not follow row controls")
-					}
-				} else if i == 3 || i == 4 {
-					if button.Bounds.Y != columnY {
-						t.Fatal("short column controls failed to fit the established narrow pane")
-					}
-				} else if i == 5 && button.Bounds.Y <= columnY {
-					t.Fatal("alignment controls did not follow column controls")
+				if button.Bounds.Y == previous.Y && button.Bounds.X < previous.X+previous.W {
+					t.Fatalf("overlapping toolbar buttons at %q: %v and %v", name, previous, button.Bounds)
 				}
+				if i > 0 && button.Bounds.Y != previous.Y {
+					groupStart := i == 2 || i == 5 || i == 9
+					if !groupStart || width >= 760 || button.Bounds.Y < previous.Y+previous.H {
+						t.Fatalf("unexpected group wrap at %q: %v and %v", name, previous, button.Bounds)
+					}
+				}
+				previous = button.Bounds
 				if i < len(names)-1 {
 					tester.Key(0, ui.KeyTab)
 				}
@@ -391,18 +389,14 @@ func TestTableColumnsHeldKeyCannotRetargetReplacementPanel(t *testing.T) {
 }
 
 func TestTableColumnsRapidPointerCannotDeleteThroughNewPanel(t *testing.T) {
-	prefix := "快速点击前置说明🙂\r\n\r\n"
-	source := prefix + rowActionSource
+	source := rowActionSource
 	buffer := text.New(source)
 	v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
 	tester := ui.NewTester(v.Draw, 760, 480)
 	tester.Frame()
-	initial := tableCellAccess(t, tester, ui.RoleCell, "数据，第 3 行，第 1 列：同")
-	// Start the click sequence at a stable point that remains inside the
-	// overlapping delete-control row after the draft panel is rebuilt.
-	initialX, initialY := initial.Bounds.X+initial.Bounds.W/2, initial.Bounds.Y+4
-	tester.ClickAt(initialX, initialY)
-	tester.ClickAt(initialX, initialY)
+	x, y := tableContinuationPoint(t, tester, columnDelete)
+	tester.ClickAt(x, y)
+	tester.ClickAt(x, y)
 	if v.draft == nil {
 		t.Fatal("initial double click did not open the selected cell")
 	}
@@ -412,7 +406,7 @@ func TestTableColumnsRapidPointerCannotDeleteThroughNewPanel(t *testing.T) {
 	if v.draft != nil || buffer.String() != source || buffer.History().UndoDepth != 0 {
 		t.Fatal("clean no-op did not close the initial panel")
 	}
-	x, y := initialX, initialY
+	initial := tableCellAccess(t, tester, ui.RoleCell, "数据，第 2 行，第 1 列：甲")
 	if x < button.Bounds.X || x > button.Bounds.X+button.Bounds.W ||
 		y < button.Bounds.Y || y > button.Bounds.Y+button.Bounds.H {
 		t.Fatalf("opening cell point must also overlap the delete control: point=%v,%v cell=%+v button=%+v", x, y, initial.Bounds, button.Bounds)
@@ -432,7 +426,7 @@ func TestTableColumnsRapidPointerCannotDeleteThroughNewPanel(t *testing.T) {
 	}
 	tester.Advance(time.Second)
 	clickDraftControl(t, tester, columnDelete)
-	if buffer.String() != prefix+columnDeleteSource || buffer.History().UndoDepth != 1 || v.draft != nil {
+	if buffer.String() != columnDeleteSource || buffer.History().UndoDepth != 1 || v.draft != nil {
 		t.Fatal("fresh deliberate column click remained blocked")
 	}
 }

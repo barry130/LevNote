@@ -63,6 +63,7 @@ func (a *App) Shutdown() {
 	defer close(a.shutdownJoined)
 	languageTask := a.stopSourceLanguage()
 	a.closeLibrary()
+	a.writing.worker.close()
 	if a.library.worker != nil {
 		a.library.worker.close()
 	}

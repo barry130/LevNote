@@ -14,6 +14,7 @@ import (
 type binaryRequest struct {
 	op       string
 	path     string
+	relative string // attachment under path, for an explicit Markdown preview
 	kind     document.BinaryKind
 	token    document.BinaryToken
 	snapshot *document.BinarySnapshot
@@ -240,6 +241,9 @@ func (l *binaryLane) close() {
 func executeBinary(ctx context.Context, request binaryRequest) binaryOutput {
 	out := binaryOutput{snapshot: request.snapshot}
 	switch request.op {
+	case "attachment":
+		out.image, out.err = decodeInlinePicture(ctx, request.path, request.relative)
+		return out
 	case "open", "restore", "reload":
 		out.file, out.snapshot, out.err = document.OpenBinary(ctx, request.path, request.kind)
 		if errors.Is(out.err, document.ErrTooLarge) && request.op != "reload" {

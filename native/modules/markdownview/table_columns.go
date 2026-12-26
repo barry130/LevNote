@@ -29,21 +29,26 @@ func planTableColumnAction(source string, plan tableCellPlan, action markdown.Ta
 	return tableActionPatch{edits: edits}, nil
 }
 
+var (
+	tableAddColumnBefore = mdHistorySVG(`<rect x="11" y="3" width="10" height="18" rx="2"/><path d="M16 3v18M2 12h6m-3-3v6"/>`)
+	tableAddColumnAfter  = mdHistorySVG(`<rect x="3" y="3" width="10" height="18" rx="2"/><path d="M8 3v18M16 12h6m-3-3v6"/>`)
+	tableRemoveColumn    = mdHistorySVG(`<rect x="3" y="3" width="10" height="18" rx="2"/><path d="M8 3v18M16 12h6"/>`)
+)
+
 func (v *View) drawTableColumnButtons(c *ui.Context, edit *tableCellEdit, draft *editor.Editor) {
-	ui.Row(c.Key("table-column-actions")).Wrap().Gap(4).Children(func() {
+	tableButtonGroup(c, "table-column-actions").Children(func() {
 		for _, action := range []markdown.TableColumnAction{markdown.TableColumnInsertBefore, markdown.TableColumnInsertAfter, markdown.TableColumnDelete} {
-			face, name := "前插列", "在此列前插入列"
+			icon, name := tableAddColumnBefore, "在此列前插入列"
 			tip := "先写回单元格，再插入一个空列；表格最多八列。"
 			if action == markdown.TableColumnInsertAfter {
-				face, name = "后插列", "在此列后插入列"
+				icon, name = tableAddColumnAfter, "在此列后插入列"
 			} else if action == markdown.TableColumnDelete {
-				face, name = "删此列", "删除此列"
+				icon, name = tableRemoveColumn, "删除此列"
 				tip = "先写回单元格，再删除当前整列；表格至少保留一列。"
 			}
 			disabled := v.host.ReadOnly || action == markdown.TableColumnDelete && edit.target.columns <= 1 ||
 				action != markdown.TableColumnDelete && edit.target.columns >= 8
-			button := ui.Button(c.Key(action), face).Label(name).Width(62).Height(26).Padding(0, 4).
-				FontSize(11).Tooltip(tip).Disabled(disabled)
+			button := tableIconButton(c, name, icon, tip, disabled)
 			v.bindTableAction(c, button, tableAction{kind: tableActionColumn, column: action}, edit, draft)
 		}
 	})

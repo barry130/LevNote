@@ -98,6 +98,32 @@ type NoteNavigator interface {
 	RevealNote(offset int) error
 }
 
+// ReadingNavigator maps the live selection when the user switches views.
+// A caret in blank space may resolve to a nearby block. Indexed links still
+// require an exact location through NoteNavigator.
+type ReadingNavigator interface {
+	ReadingSelection() text.Range
+	RevealReadingCaret()
+	// The first visible UTF-16 source offset is valid even at zero. A view
+	// without a current layout reports false so it cannot overwrite a bookmark.
+	NoteViewportForSession() (int, bool)
+	// FollowReadingSource scrolls the reader without changing selection or focus.
+	FollowReadingSource(offset int, followCaret bool)
+	// RevealInsertedImage focuses the reader for undo and previews only the
+	// exact, just-published reference if it occupies a paragraph of its own.
+	RevealInsertedImage(syntax text.Range)
+}
+
+// NoteDraftProvider exposes a live, synchronized prose input and its current
+// UTF-16 span in the host buffer. A nil input declines link insertion. The host
+// must recheck both before applying an edit through the input's own history.
+type NoteDraftProvider interface {
+	// DraftInput returns the active raw editor and source span for focus ownership.
+	// The returned input may still be ineligible for note insertion.
+	DraftInput() (*Editor, text.Range)
+	NoteDraft() (*Editor, text.Range)
+}
+
 // OutlineProvider is the legacy mounted-view contract. New hosts should use
 // Adapter.Outline and OutlineNavigator for fallible, source-mode-safe access.
 type OutlineProvider interface {
@@ -113,6 +139,14 @@ type Host struct {
 	Report           func(error)
 	OpenReference    func(string)
 	InsertLocalImage func(owner View)
+	PasteImage       func(owner View, services ui.Services)
+	// BeginInlineImage accepts only a UTF-16 span in the mounted document.
+	// The host re-parses it and owns confined local file access. The UI
+	// receives one decoded image or an error unless canceled or superseded.
+	BeginInlineImage func(owner View, syntax text.Range, complete func(ImageResult, error)) (cancel func(), err error)
+	// SourceFocusReturn captures a focused split editor before a modal opens.
+	// Invoke the returned action only after dismissal, on the UI thread.
+	SourceFocusReturn func(owner View, c *ui.Context) func()
 	// OpenNote receives a revalidated UTF-16 range in the mounted buffer.
 	// An empty tag follows the indexed note at that range. This channel
 	// accepts no URL or filesystem path from the view.
@@ -154,6 +188,11 @@ type Host struct {
 	// MonoFont optionally provides the user's configured monospace font stack
 	// for code blocks and inline code. Nil or empty falls back to "monospace".
 	MonoFont func() string
+	// FocusWriting hides auxiliary reading controls without remounting the view.
+	FocusWriting func() bool
+	// ReadingWidth returns the preferred column width in logical pixels. Zero
+	// fills the pane and a nil callback lets the view use its default.
+	ReadingWidth func() float32
 }
 type Adapter struct {
 	ID, Name string

@@ -85,10 +85,18 @@ func (panel *libraryPanel) mapFooter(c *ui.Context, style workbenchStyle) {
 		ui.Text(c, fmt.Sprintf("%d / %d", start/size+1, (count+size-1)/size)).FontSize(11.5).TextColor(style.Subtle)
 		page("下一页", start+size)
 	}
-	if len(panel.trail) > 0 && workbenchStatusButton(c.Key("note-back"), "返回上一笔记").KeepFocus().
-		TextColor(style.AccentMarkdown).Disabled(panel.composing || panel.loading || panel.filtering).Clicked() {
-		panel.goBack = true
-		c.Invalidate()
+	if len(panel.trail)+len(panel.future) > 0 {
+		busy := panel.composing || panel.loading || panel.filtering
+		if workbenchIconButton(c, "note-back", "返回上一笔记", workbenchBackIcon, false, busy || len(panel.trail) == 0, "返回上一笔记 · Alt+←").
+			Size(26, 26).KeyShortcuts(ui.Alt, ui.KeyLeft).KeepFocus().Clicked() {
+			panel.historyKey = ui.KeyLeft
+			c.Invalidate()
+		}
+		if workbenchIconButton(c, "note-forward", "前进到下一笔记", workbenchForwardIcon, false, busy || len(panel.future) == 0, "前进到下一笔记 · Alt+→").
+			Size(26, 26).KeyShortcuts(ui.Alt, ui.KeyRight).KeepFocus().Clicked() {
+			panel.historyKey = ui.KeyRight
+			c.Invalidate()
+		}
 	}
 }
 

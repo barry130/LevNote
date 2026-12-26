@@ -2,26 +2,77 @@ package app
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"path/filepath"
 
 	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/transfer"
+	"github.com/egoist/mygo/ui"
 	"levnote.local/native/formats/markdown"
 	"levnote.local/native/ui/editor"
 )
 
-func (a *App) insertLocalMarkdownImage(tab *Tab, owner editor.View) {
-	if a == nil || tab == nil || owner == nil || tab.View != owner ||
+func (a *App) markdownImageTarget(tab *Tab, owner editor.View) (assetTarget, bool) {
+	if a == nil || tab == nil || tab.Editor == nil || owner == nil || tab.View != owner ||
 		a.Current() != tab || !a.tabIsOpen(tab) || a.shuttingDown.Load() {
-		return
+		return assetTarget{}, false
 	}
 	seal, sealValid := captureEditorTerminalSeal(tab.Editor)
 	host, _ := a.editorHostForMount(tab, tab.Editor.OnChange, seal, sealValid)
 	target, err := captureAssetTarget(a, tab, owner, host)
 	if err != nil {
+		var resource *editor.ResourceError
+		if errors.As(err, &resource) {
+			switch resource.Code {
+			case editor.ResourceUnsavedDocument:
+				err = errors.New("请先保存文档，再插入图片")
+			case editor.ResourceDraftNotReady:
+				err = errors.New("请先按 Ctrl+Enter 完成段落或单元格编辑，再插入图片")
+			case editor.ResourceModeUnsupported:
+				err = errors.New("请切换到阅读视图，再插入图片")
+			case editor.ResourceReadOnly:
+				err = errors.New("只读文档无法插入图片")
+			}
+		}
 		a.report(err)
+		return assetTarget{}, false
+	}
+	return target, true
+}
+
+func (a *App) pasteMarkdownImage(tab *Tab, owner editor.View, services ui.Services) {
+	target, ok := a.markdownImageTarget(tab, owner)
+	if !ok {
+		return
+	}
+	// A selection carried over from source mode is invisible in the reader.
+	// Pasting a screenshot must never silently replace that text.
+	if target.buffer.HasSelection() {
+		a.report(errors.New("请先在源码中取消选区，再粘贴图片"))
+		return
+	}
+	payload, err := services.ReadClipboardData(transfer.PNG).Read(transfer.PNG)
+	if !target.identityCurrent() {
+		a.report(errors.New("读取剪贴板期间文档或选区已变化，请重新粘贴图片"))
+		return
+	}
+	if err != nil || len(payload) == 0 {
+		a.report(errors.New("剪贴板中没有可读取的图片，请重新复制截图"))
+		return
+	}
+	if int64(len(payload)) > markdown.ImageMaxCompressed {
+		a.report(errors.New("剪贴板图片超过 16 MiB 导入上限"))
+		return
+	}
+	a.publishMarkdownImage(target, payload, string(transfer.PNG))
+}
+
+func (a *App) insertLocalMarkdownImage(tab *Tab, owner editor.View) {
+	target, ok := a.markdownImageTarget(tab, owner)
+	if !ok {
 		return
 	}
 	paths, err := a.chooseOpenPaths(mygo.OpenDialogOptions{
@@ -45,13 +96,23 @@ func (a *App) insertLocalMarkdownImage(tab *Tab, owner editor.View) {
 		a.report(assetFacts(assetPublication{Path: path}, err))
 		return
 	}
+	a.publishMarkdownImage(target, payload, mime)
+}
+
+func (a *App) publishMarkdownImage(target assetTarget, payload []byte, mime string) {
 	if a.markdownAssets == nil {
 		a.markdownAssets = newPlatformAssetCoordinator()
 	}
 	receipt, err := a.markdownAssets.insertReference(target, payload, mime)
 	if err != nil {
-		a.report(err)
+		a.report(fmt.Errorf("插入图片：%w", err))
 		return
+	}
+	if !assetNotificationOwnerCurrent(target) || a.Current() != target.tab || target.buffer.ChangeStamp() != receipt.AfterStamp {
+		return
+	}
+	if reader, ok := target.owner.(editor.ReadingNavigator); ok {
+		reader.RevealInsertedImage(receipt.AfterRange)
 	}
 	if receipt.Durability == "unconfirmed" {
 		a.Message = "图片已插入；Windows 无法确认资源目录已持久化"

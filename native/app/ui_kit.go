@@ -9,7 +9,7 @@ import (
 
 func splitTooltipSpec(spec string) (string, string) {
 	title, shortcut, ok := strings.Cut(spec, " · ")
-	if !ok || !(strings.HasPrefix(shortcut, "Ctrl+") || shortcut == "Esc") {
+	if !ok || !(strings.HasPrefix(shortcut, "Ctrl+") || strings.HasPrefix(shortcut, "Alt+") || shortcut == "Esc" || shortcut == "F8" || shortcut == "F9") {
 		return spec, ""
 	}
 	return strings.TrimSpace(title), strings.TrimSpace(shortcut)

@@ -9,6 +9,7 @@ import (
 	"io"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"unicode/utf8"
 )
 
@@ -50,7 +51,10 @@ func (r Range) End() int {
 	return r.Head
 }
 
-type chunk struct{ value string }
+type chunk struct {
+	value   string
+	writing atomic.Pointer[writingPart]
+}
 type piece struct {
 	data                     *chunk
 	start, end, units, lines int
@@ -752,7 +756,7 @@ func piecesOf(value string) []piece {
 			}
 		}
 		owned := strings.Clone(value[:n])
-		c := &chunk{owned}
+		c := &chunk{value: owned}
 		out = append(out, makePiece(c, 0, n))
 		value = value[n:]
 	}
@@ -906,7 +910,7 @@ func (b *Buffer) replace(start, end int, value string) {
 			}
 			if last.end-last.start+p.end-p.start <= chunkBytes {
 				joined := last.data.value[last.start:last.end] + p.data.value[p.start:p.end]
-				*last = makePiece(&chunk{joined}, 0, len(joined))
+				*last = makePiece(&chunk{value: joined}, 0, len(joined))
 				continue
 			}
 		}

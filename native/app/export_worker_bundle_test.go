@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -13,6 +14,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/engineipc"
 	"levnote.local/native/core/engineruntime"
@@ -141,6 +143,103 @@ func TestWorkerExportBundledHostPathAcceptance(t *testing.T) {
 		"registered app host-path tester with real bundled worker; injected SaveDialog only", exe, engine.Version, engine.SHA256, hex.EncodeToString(digest[:]), len(got), len(warnings), dialogs, time.Since(start).Seconds(), true}
 	data, _ := json.MarshalIndent(record, "", "  ")
 	t.Log(string(data))
+}
+
+func TestHTMLExportBundledPresentation(t *testing.T) {
+	if os.Getenv("LEVNOTE_WORKER_BUNDLE_ACCEPTANCE") != "1" {
+		t.Skip("explicit packaged bundle integration gate")
+	}
+	const source = "# 杭州周末\r\n\r\n[TOC]\r\n\r\n" +
+		"## 西湖漫步\r\n\r\n> [!TIP] 行前准备\r\n> 在 ==北山街== 看日落。\r\n\r\n" +
+		"沿湖步行 $s=vt$，可在桥边休息。[^步行]\r\n\r\n" +
+		"![行程关系图](./杭州周末.assets/行程.png)\r\n\r\n" +
+		"## 回程\r\n\r\n```mermaid\r\nflowchart LR\r\n  A[西湖] --> B[龙翔桥]\r\n  B --> C[杭州东站]\r\n```\r\n\r\n" +
+		"[^步行]: 预留半小时拍照。\r\n"
+	root := t.TempDir()
+	path := filepath.Join(root, "杭州周末.md")
+	assets := filepath.Join(root, "杭州周末.assets")
+	if err := os.Mkdir(assets, 0700); err != nil {
+		t.Fatal(err)
+	}
+	capture := graphScreenshotPNG(t)
+	if err := os.WriteFile(filepath.Join(assets, "行程.png"), capture, 0600); err != nil {
+		t.Fatal(err)
+	}
+	imageTag := []byte(`<img alt="行程关系图" src="data:image/png;base64,` + base64.StdEncoding.EncodeToString(capture) + `">`)
+	if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+		t.Fatal(err)
+	}
+	a := newTestApp(t, filepath.Join(root, "config"))
+	a.Open(path)
+	tab := a.Current()
+	if tab == nil || !a.setMode(tab, "split") {
+		t.Fatal(a.Message)
+	}
+	runner, err := engineruntime.NewBundled()
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.exporter = runner
+	queue := make(chan func(), 4)
+	a.uiDispatch = func(fn func()) { queue <- fn }
+	tester := ui.NewTester(a.View, 1180, 800)
+	tester.Frame()
+	before := tab.Doc.Buffer.Snapshot()
+	for _, theme := range []struct{ label, paper string }{
+		{"简洁", "#ffffff"}, {"暖纸", "#faf6eb"}, {"夜读", "#191c23"},
+	} {
+		destination := filepath.Join(root, theme.label+".html")
+		a.exportDialog = func(mygo.SaveDialogOptions) (string, error) { return destination, nil }
+		tester.Key(ui.Cmd|ui.Shift, ui.KeyE)
+		tester.Frame()
+		pickerClick(t, tester, theme.label)
+		pickerClick(t, tester, "宽栏")
+		pickerClick(t, tester, "18 px")
+		pickerClick(t, tester, "嵌入本篇图片")
+		tester.Key(ui.Cmd, ui.KeyEnter)
+		job := a.exportJob
+		if job == nil {
+			t.Fatal("export did not start", a.Message)
+		}
+		select {
+		case <-job.done:
+		case <-time.After(40 * time.Second):
+			t.Fatal("styled export did not join")
+		}
+		drainOneExportCallback(t, queue)
+		tester.Frame()
+		html, err := os.ReadFile(destination)
+		if err != nil {
+			t.Fatal(err, a.Message)
+		}
+		for _, required := range []string{
+			"<title>杭州周末</title>", "--paper:" + theme.paper, "max-width:960px;font-size:18px", "@media print",
+			`<nav class="levnote-toc"`, `href="#西湖漫步"`, `<aside class="levnote-callout levnote-tip"`,
+			"<mark>北山街</mark>", `class="levnote-formula levnote-formula-inline"`, "杭州东站", `href="#fn:`,
+		} {
+			if !bytes.Contains(html, []byte(required)) {
+				t.Fatalf("%s: missing %q", theme.label, required)
+			}
+		}
+		if !tab.Doc.Buffer.EqualSnapshot(before) || tab.Doc.Dirty() || bytes.Count(html, []byte("<svg ")) < 3 {
+			t.Fatal("styled export changed source or dropped a diagram", a.Message)
+		}
+		if bytes.Count(html, imageTag) != 1 || !strings.Contains(a.Message, "嵌入 1 张图片") || strings.Contains(a.Message, "项提示") {
+			t.Fatalf("%s: packaged export did not preserve the attached PNG: %s", theme.label, a.Message)
+		}
+		if dir := os.Getenv("LEVNOTE_HTML_BUNDLE_CAPTURE_DIR"); dir != "" {
+			if err := os.MkdirAll(dir, 0755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, filepath.Base(destination)), html, 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		t.Logf("%s: %d bytes, SHA256 %x", theme.label, len(html), sha256.Sum256(html))
+	}
+	if err := a.closeEngineExport(); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // Integration prepares the deliberately missing/altered bundle in a separate

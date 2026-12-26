@@ -18,6 +18,7 @@ type engineTask struct {
 	id       engineipc.EngineID
 	source   engineruntime.Source
 	export   bool
+	prepare  func(context.Context, *engineruntime.Result) error
 	complete func(engineruntime.Result, error)
 	notify   func()
 	// Protected by the lane lock, not the view's lifecycle lock.
@@ -57,7 +58,7 @@ func finishEngineTask(task *engineTask, result engineruntime.Result, err error) 
 	task.source = engineruntime.Source{}
 	task.cancel()
 	complete, notify := task.complete, task.notify
-	task.complete, task.notify = nil, nil
+	task.prepare, task.complete, task.notify = nil, nil, nil
 	complete(result, err)
 	if notify != nil {
 		notify()
@@ -192,6 +193,12 @@ func (l *engineLane) run() {
 			}
 			if err == nil {
 				result, err = l.runner.Export(ctx, task.id, task.source)
+			}
+			if err == nil && task.prepare != nil {
+				err = task.prepare(ctx, &result)
+				if err != nil {
+					result.Payload, result.Warnings = nil, nil
+				}
 			}
 			cancel()
 			l.mu.Lock()

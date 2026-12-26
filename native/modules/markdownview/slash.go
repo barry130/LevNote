@@ -37,6 +37,26 @@ var slashTemplates = []slashTemplate{
 		"```math\n\\frac{a}{b}\n```", "a"},
 }
 
+// The unfiltered menu groups the five variants in one icon row. Searching
+// expands them into individual choices for arrow keys and Enter.
+var calloutTemplates = []slashTemplate{
+	calloutTemplate("note", "说明 笔记 注释", "补充一条背景说明"),
+	calloutTemplate("tip", "建议 方法 小贴士", "写下实用的操作建议"),
+	calloutTemplate("important", "重点 关键", "写下需要优先确认的事项"),
+	calloutTemplate("warning", "风险 告警", "说明操作前需要检查的风险"),
+	calloutTemplate("caution", "小心 谨慎 危险", "说明操作后果和预防措施"),
+}
+
+var tocTemplates = []slashTemplate{
+	{"toc", "自动目录", "toc table of contents 目录 标题", markdown.BlockTOC, "[TOC]", "[TOC]"},
+}
+
+func calloutTemplate(id, aliases, placeholder string) slashTemplate {
+	style, _ := markdown.CalloutStyleFor(id)
+	return slashTemplate{id, style.Label + "提示块", id + " callout alert " + aliases, markdown.BlockQuote,
+		"> [!" + strings.ToUpper(id) + "]\n> " + placeholder, placeholder}
+}
+
 var errSlashStale = errors.New("快速插入位置已变化，请重新打开菜单")
 var errSlashContext = errors.New("此处无法插入独立的 Markdown 内容块，请切到源码视图编辑")
 var errSlashHost = errors.New("当前预览无法确认源码编辑状态，未插入内容")
@@ -98,11 +118,13 @@ func matchingSlashTemplates(query string) []slashTemplate {
 		return slashTemplates
 	}
 	var matches []slashTemplate
-	for _, option := range slashTemplates {
-		// Match English words from the start so /ordered skips unordered,
-		// while /标题 still finds all three heading levels.
-		if strings.Contains(strings.ToLower(option.label), query) || strings.Contains(" "+option.aliases, " "+query) {
-			matches = append(matches, option)
+	for _, group := range [][]slashTemplate{slashTemplates, calloutTemplates, tocTemplates} {
+		for _, option := range group {
+			// Match English words from the start so /ordered skips unordered,
+			// while /标题 still finds all three heading levels.
+			if strings.Contains(strings.ToLower(option.label), query) || strings.Contains(" "+option.aliases, " "+query) {
+				matches = append(matches, option)
+			}
 		}
 	}
 	return matches

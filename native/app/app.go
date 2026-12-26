@@ -46,6 +46,9 @@ type Tab struct {
 	ImageWidth, ImageHeight int
 	Editor                  *editor.Editor
 	Mode                    string
+	revealReadingCaret      bool
+	reading                 readingPosition
+	splitDraft              text.BaselineID
 	Warning                 string
 	FormatWarning           string
 	SyntaxNotice            string
@@ -112,6 +115,7 @@ type App struct {
 	previewJob                                      *previewJob
 	engineCleanupReported                           bool
 	exportJob                                       *exportJob
+	htmlExport                                      htmlExportState
 	exportGeneration                                uint64
 	draftRecoveryGeneration                         uint64
 	deferredDrafts                                  *session.DeferredDrafts
@@ -120,6 +124,7 @@ type App struct {
 	modalDepth                                      int
 	openDocuments                                   openDocumentPicker
 	library                                         libraryPanel
+	writing                                         writingStatus
 	commandPalette                                  commandPaletteState
 	sourceLanguage                                  sourceLanguageState
 	sourceLanguageHooks                             *sourceLanguageHooks
@@ -146,6 +151,10 @@ type App struct {
 	SoftWrap, LineNumbers                           bool
 	SidebarWidth                                    float32
 	SidebarCollapsed                                bool
+	focusWriting                                    bool
+	typewriter                                      bool
+	readingWidth                                    string
+	readingWidthOpen                                bool
 	ShowFind, ShowSettings, ShowIssues, ShowPlugins bool
 	Query, Replacement                              string
 	FindQueryComposing, FindReplacementComposing    bool
@@ -200,6 +209,8 @@ type App struct {
 	TreeSelected                                    int
 	SearchSelected                                  int
 	OutlineSelected                                 int
+	outlineBrowser                                  outlineBrowser
+	splitFollow                                     splitFollowState
 	ShowOutline                                     bool
 	OutlineSource                                   editor.OutlineSource
 	OutlineTabID                                    int
@@ -535,7 +546,7 @@ func New(configDir string) *App {
 		shutdownJoined:    make(chan struct{}),
 	}
 	a.treeWorker = newCoalescedWorker(func(ctx context.Context, task treeScanTask) {
-		result := scanTree(ctx, task.root, task.expanded)
+		result := scanTree(ctx, task)
 		if ctx.Err() != nil {
 			return
 		}
@@ -1292,6 +1303,10 @@ func (a *App) ChooseFolder() {
 	}
 }
 func (a *App) refreshTree() {
+	a.refreshTreeRevealing("")
+}
+
+func (a *App) refreshTreeRevealing(path string) {
 	if a.shuttingDown.Load() {
 		return
 	}
@@ -1311,7 +1326,7 @@ func (a *App) refreshTree() {
 		}
 	}
 	a.treeWorker.submit(treeScanTask{
-		root: root, expanded: expanded, generation: a.treeGeneration,
+		root: root, expanded: expanded, generation: a.treeGeneration, reveal: path,
 	})
 }
 
@@ -1760,6 +1775,7 @@ func (a *App) releaseTabPresentation(t *Tab, keepBinarySnapshot bool) bool {
 	if input0 != nil {
 		inputBuffer0, readOnly = input0.Buffer, input0.ReadOnly
 	}
+	wasActive := t.formatHostActive
 	t.formatHostActive = false // revoke format callbacks before any release seam
 	a.revokeSourceInput(t)     // no terminal observer during the release continuation
 	epoch := t.inputEpoch
@@ -1889,6 +1905,15 @@ func (a *App) releaseTabPresentation(t *Tab, keepBinarySnapshot bool) bool {
 		return false
 	}
 	if view0 != nil {
+		if reader, ok := view0.(editor.ReadingNavigator); ok && wasActive && mode != "source" {
+			offset, known := reader.NoteViewportForSession()
+			if !current() {
+				return false
+			}
+			if known {
+				t.rememberReadingOffset(offset)
+			}
+		}
 		view0.Release()
 	}
 	if !current() {

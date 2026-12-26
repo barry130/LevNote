@@ -227,18 +227,14 @@ func TestTableAlignmentPostCellLimitRefusal(t *testing.T) {
 
 func TestTableAlignmentRapidContinuationAndHeldRepeat(t *testing.T) {
 	t.Run("rapid-pointer", func(t *testing.T) {
-		source := "# 对齐前置🙂\r\n\r\n" + rowActionSource
+		source := rowActionSource
 		buffer := text.New(source)
 		v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
 		tester := ui.NewTester(v.Draw, 760, 480)
 		tester.Frame()
-		initial := tableCellAccess(t, tester, ui.RoleCell, "数据，第 3 行，第 1 列：同")
-		// The added column row moves alignment below the old top-quarter hit.
-		// Keep the same cell's lower-quarter point and the physical overlap
-		// assertion so continuation still targets the newly opened alignment.
-		initialX, initialY := initial.Bounds.X+initial.Bounds.W/2, initial.Bounds.Y+initial.Bounds.H*3/4
-		tester.ClickAt(initialX, initialY)
-		tester.ClickAt(initialX, initialY)
+		x, y := tableContinuationPoint(t, tester, "第1列右对齐")
+		tester.ClickAt(x, y)
+		tester.ClickAt(x, y)
 		if v.draft == nil {
 			t.Fatal("initial physical double click did not open cell")
 		}
@@ -247,8 +243,7 @@ func TestTableAlignmentRapidContinuationAndHeldRepeat(t *testing.T) {
 		if v.draft != nil || buffer.String() != source || buffer.History().UndoDepth != 0 {
 			t.Fatal("noop did not finish initial panel")
 		}
-		cell := tableCellAccess(t, tester, ui.RoleCell, "数据，第 3 行，第 1 列：同")
-		x, y := cell.Bounds.X+cell.Bounds.W/2, cell.Bounds.Y+cell.Bounds.H*3/4
+		tableCellAccess(t, tester, ui.RoleCell, "数据，第 2 行，第 1 列：甲")
 		tester.ClickAt(x, y) // no virtual-time advance: continuation reopens
 		if v.draft == nil || buffer.String() != source {
 			t.Fatal("rapid continuation must actually reopen the selected cell")

@@ -89,6 +89,7 @@ type binaryJob struct {
 	adapter      *editor.Adapter
 	mode         string
 	complete     func(editor.ImageResult, error)
+	inlineLive   func() bool
 	done         chan struct{}
 	notice, name string
 	err          error
@@ -203,6 +204,7 @@ func (a *App) cancelBinaryPreview(t *Tab) {
 	}
 	a.binaryPreview = nil
 	j.complete, j.tab, j.owner, j.view, j.adapter = nil, nil, nil, nil, nil
+	j.inlineLive = nil
 	a.binaryLane.cancelTask(j.task, true)
 }
 
@@ -258,6 +260,20 @@ func (a *App) deliverBinary() {
 	}
 	j := a.binaryPreview
 	if j == nil {
+		return
+	}
+	if j.op == "attachment" {
+		if !j.inlineLive() {
+			a.cancelBinaryPreview(nil)
+			return
+		}
+		if out, ready := j.task.take(); ready {
+			a.binaryPreview = nil
+			a.binaryLane.release(j.task, false)
+			complete := j.complete
+			j.complete, j.inlineLive, j.tab = nil, nil, nil
+			complete(out.image, out.err)
+		}
 		return
 	}
 	if !a.validBinaryJob(j) || j.tab.Mode != j.mode || j.op == "preview" &&

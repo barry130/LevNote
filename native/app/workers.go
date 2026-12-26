@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 
 	"levnote.local/native/core/document"
@@ -104,12 +105,14 @@ type treeScanTask struct {
 	root       string
 	expanded   map[string]bool
 	generation uint64
+	reveal     string
 }
 
 type treeScanResult struct {
 	entries   []Entry
 	truncated bool
 	issues    []string
+	opened    []string
 }
 
 type diskCheckTarget struct {
@@ -236,8 +239,12 @@ func (a *App) applyDiskCheck(task diskCheckTask, results []diskCheckResult) bool
 	return true
 }
 
-func scanTree(ctx context.Context, root string, expanded map[string]bool) treeScanResult {
+func scanTree(ctx context.Context, task treeScanTask) treeScanResult {
 	result := treeScanResult{}
+	var reveal string
+	if task.reveal != "" {
+		reveal = workbenchTreePathKey(task.reveal)
+	}
 	var walk func(string, int)
 	walk = func(dir string, depth int) {
 		if ctx.Err() != nil || depth > treeDepthLimit || len(result.entries) >= treeEntryLimit {
@@ -277,7 +284,15 @@ func scanTree(ctx context.Context, root string, expanded map[string]bool) treeSc
 				result.entries = append(result.entries, Entry{
 					Path: path, Name: entry.Name(), Directory: entry.IsDir(), Depth: depth,
 				})
-				if entry.IsDir() && expanded[path] {
+				if !entry.IsDir() {
+					continue
+				}
+				// Descend only through directories found by the bounded scan.
+				// Keep their real spelling even for mixed-case Windows requests.
+				if reveal != "" && strings.HasPrefix(reveal, workbenchTreePathKey(path)+string(filepath.Separator)) {
+					result.opened = append(result.opened, path)
+					walk(path, depth+1)
+				} else if task.expanded[path] {
 					walk(path, depth+1)
 				}
 			}
@@ -287,8 +302,8 @@ func scanTree(ctx context.Context, root string, expanded map[string]bool) treeSc
 			return
 		}
 	}
-	if root != "" {
-		walk(root, 0)
+	if task.root != "" {
+		walk(task.root, 0)
 	}
 	return result
 }
@@ -302,6 +317,21 @@ func (a *App) applyTreeScan(task treeScanTask, result treeScanResult) bool {
 	a.TreeIssues = append([]string(nil), result.issues...)
 	for _, issue := range result.issues {
 		a.report(fmt.Errorf("刷新文件树：%s", issue))
+	}
+	if task.reveal != "" {
+		for _, dir := range result.opened {
+			a.Expanded[dir] = true
+		}
+		a.TreeSelected = -1
+		for i, entry := range a.Entries {
+			if entry.Directory || !sameNativeFilePath(entry.Path, task.reveal) {
+				continue
+			}
+			a.TreeSelected = i
+			a.treeListLifetime.reveal(&a.TreeList, i)
+			return true
+		}
+		a.report(fmt.Errorf("文件树中未找到 %s", filepath.Base(task.reveal)))
 	}
 	return true
 }
@@ -317,7 +347,7 @@ func (a *App) refreshTreeNow() {
 		}
 	}
 	task := treeScanTask{root: root, expanded: expanded, generation: a.treeGeneration}
-	a.applyTreeScan(task, scanTree(context.Background(), root, expanded))
+	a.applyTreeScan(task, scanTree(context.Background(), task))
 }
 
 type directoryReader interface {

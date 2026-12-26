@@ -3,7 +3,6 @@ package imageview
 import (
 	"errors"
 	"fmt"
-	"image"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/ui/editor"
@@ -187,7 +186,7 @@ func (v *view) complete(epoch uint64, result editor.ImageResult, err error) {
 		v.err = err
 		return
 	}
-	if validationErr := validateResult(result); validationErr != nil {
+	if validationErr := result.Validate(); validationErr != nil {
 		result.Pixels = nil
 		v.err = validationErr
 		return
@@ -208,38 +207,6 @@ func (v *view) complete(epoch uint64, result editor.ImageResult, err error) {
 	if v.viewport.fitMode && v.canvasRect.W > 0 && v.canvasRect.H > 0 {
 		v.applyFit()
 	}
-}
-
-func validateResult(result editor.ImageResult) error {
-	if result.Format == "" {
-		return errors.New("解码结果缺少格式名称")
-	}
-	if !validImage(result.Width, result.Height) || !validImage(result.SourceWidth, result.SourceHeight) {
-		return errors.New("解码结果包含无效尺寸")
-	}
-	if result.Orientation > 8 {
-		return errors.New("解码结果的 EXIF 方向无效")
-	}
-	if result.CompressedBytes < 0 {
-		return errors.New("解码结果包含无效压缩大小")
-	}
-	expectedWidth, expectedHeight := result.SourceWidth, result.SourceHeight
-	if result.Orientation >= 5 {
-		expectedWidth, expectedHeight = expectedHeight, expectedWidth
-	}
-	if result.Width != expectedWidth || result.Height != expectedHeight {
-		return errors.New("解码结果的方向后尺寸与源尺寸不一致")
-	}
-	if result.Pixels == nil {
-		return errors.New("解码成功但未提供像素")
-	}
-	bounds := result.Pixels.Bounds()
-	if bounds.Min != (image.Point{}) || bounds.Dx() != result.Width || bounds.Dy() != result.Height ||
-		result.Pixels.Stride != 4*result.Width ||
-		len(result.Pixels.Pix) != 4*result.Width*result.Height {
-		return errors.New("解码像素不是紧密排列的零起点 RGBA")
-	}
-	return nil
 }
 
 func (v *view) dispose() {

@@ -24,6 +24,7 @@ type htmlSink struct {
 	bytes     []byte
 	text      *strings.Builder
 	err       error
+	verify    *htmlVerification
 	resources *HTMLSnapshot
 	footnotes footnoteIndex
 	collect   *[]Warning
@@ -53,6 +54,9 @@ func (out *htmlSink) WriteString(value string) {
 		copy(out.bytes[out.written:], value)
 	} else if out.text != nil {
 		out.text.WriteString(value)
+	} else if out.verify != nil && string(out.verify.payload[out.written:out.written+len(value)]) != value {
+		out.err = errHTMLImageMismatch
+		return
 	}
 	out.written += len(value)
 }
@@ -67,7 +71,7 @@ func (out *htmlSink) escaped(value string) {
 		out.err = ErrOutputLimit
 		return
 	}
-	if out.bytes == nil && out.text == nil {
+	if out.bytes == nil && out.text == nil && out.verify == nil {
 		// Counting needs only entity expansion deltas, not simulated writes of
 		// every run/entity. The same entity function serves the fill path.
 		remaining := out.limit - out.written
@@ -178,6 +182,14 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 			return
 		}
 		switch span.Kind {
+		case InlineMark:
+			out.WriteString("<mark>")
+			out.escaped(span.Text)
+			out.WriteString("</mark>")
+		case InlineMarkOpen:
+			out.WriteString("<mark>")
+		case InlineMarkClose:
+			out.WriteString("</mark>")
 		case InlineBold, InlineItalic, InlineBoldItalic, InlineStrike:
 			open, closeTag := "<strong>", "</strong>"
 			switch span.Kind {
@@ -235,8 +247,8 @@ func renderInline(out *htmlSink, spans []InlineSpan, text string, base int, warn
 				out.resources.renderImage(out, span)
 				break
 			}
-			// Image references are explicitly reference-only in the native
-			// reader. HTML preserves the complete original syntax literally.
+			// Source-only exports have no attachment snapshot. Keep the
+			// complete syntax, even for images previewed by the desktop UI.
 			out.escaped(text[start:end])
 		default:
 			out.escaped(text[start:end])
@@ -304,9 +316,17 @@ func ExportHTMLBytes(doc Document, maxBytes int) ([]byte, []Warning, error) {
 
 func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 	out.footnotes = doc.footnotes
-	out.WriteString("<!doctype html>\n<meta charset=\"utf-8\">\n<body>\n")
+	out.WriteString(htmlHeader)
+	writeAnnotationStyles(out, doc)
+	out.WriteString("<body>\n")
 	var anchors HeadingAnchors
+	var tocHeadings []Heading
+	tocHeadingsReady, tocHeadingsTruncated, tocLimitShown := false, false, false
+	tocLinksRemaining := maxHTMLTOCLinks
 	for _, block := range doc.Blocks {
+		if out.verify != nil && out.err == nil {
+			out.err = out.verify.ctx.Err()
+		}
 		if out.err != nil {
 			return
 		}
@@ -314,6 +334,14 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 			continue
 		}
 		switch block.Kind {
+		case BlockTOC:
+			if !tocHeadingsReady {
+				tocHeadings, _ = Headings(doc, maxHTMLTOCLinks+1)
+				tocHeadingsTruncated = len(tocHeadings) > maxHTMLTOCLinks
+				tocHeadings = tocHeadings[:min(len(tocHeadings), maxHTMLTOCLinks)]
+				tocHeadingsReady = true
+			}
+			renderTOC(out, tocHeadings, tocHeadingsTruncated, &tocLinksRemaining, &tocLimitShown, warnings)
 		case BlockHeading:
 			level := clampHeading(block.Level)
 			anchor, _ := anchors.Next(block.Text)
@@ -324,11 +352,25 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 			out.WriteString("</h" + strconv.Itoa(level) + ">\n")
 		case BlockParagraph:
 			out.WriteString("<p>")
+			start := out.written
 			renderInline(out, block.Inline, block.Text, block.TextRange.Start, warnings)
+			if out.verify != nil && out.err == nil {
+				if span, ok := block.StandaloneImage(); ok {
+					// Only whitespace surrounds the syntax, so its UTF-8 byte
+					// lengths are unchanged by HTML escaping.
+					prefix := span.Range.Start - block.TextRange.Start
+					suffix := block.TextRange.End - span.Range.End
+					out.verify.images = append(out.verify.images, HTMLImageSlot{Span: span, Start: start + prefix, End: out.written - suffix})
+				}
+			}
 			out.WriteString("</p>\n")
 		case BlockList:
 			renderList(out, block, warnings)
 		case BlockQuote:
+			if callout, ok := block.Callout(); ok {
+				renderCallout(out, block, callout, warnings)
+				break
+			}
 			inline := block.Inline
 			if out.resources == nil {
 				inline = quoteExportSpans(inline)

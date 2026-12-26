@@ -23,6 +23,15 @@ const maxInlineSpansPerBlock = 4096
 const maxInlineSpans = 16384
 const maxInlineImageDestinationBytes = 4096
 
+// A plain highlight owns its complete source range. For mixed content the
+// delimiters flank the existing flat spans so links, images and citations
+// retain the same byte addresses and continue through their normal resolvers.
+const (
+	InlineMark      InlineKind = "mark"
+	InlineMarkOpen  InlineKind = "mark-open"
+	InlineMarkClose InlineKind = "mark-close"
+)
+
 const inlineImageReferenceMessage = "image syntax is preserved as an explicit picture reference; inline images are not rendered"
 
 type inlineLimit struct {
@@ -46,6 +55,9 @@ func parseInline(source string, offset int, limit *inlineLimit) ([]InlineSpan, [
 
 func (p *inlineParser) parse() []Warning {
 	i := 0
+	markStart, markIndex := -1, 0
+	markLineEnd, literalLine := 0, false
+	var fence string
 	for i < len(p.source) {
 		if p.limit.exhausted {
 			p.exhausted = true
@@ -64,8 +76,40 @@ func (p *inlineParser) parse() []Warning {
 			width = 1
 		}
 		switch p.source[i] {
+		case '=':
+			end := i + 1
+			for end < len(p.source) && p.source[end] == '=' {
+				end++
+			}
+			if end-i == 2 {
+				// Advance only when a candidate is encountered, once per line.
+				// This also protects indented and quoted code left as plain text.
+				for markLineEnd <= i {
+					line, size := firstQuoteLine(p.source[markLineEnd:])
+					literalLine = skipNoteLine(line, &fence)
+					markLineEnd += size
+					markStart = -1
+				}
+				if literalLine {
+					i = end
+					continue
+				}
+				previous, _ := utf8.DecodeLastRuneInString(p.source[:i])
+				next, _ := utf8.DecodeRuneInString(p.source[end:])
+				if markStart >= 0 && !unicode.IsSpace(previous) && i-markStart <= maxInlineScanSuffix {
+					p.addHighlight(markStart, i, markIndex)
+					markStart = -1
+				} else if end < len(p.source) && !unicode.IsSpace(next) {
+					markStart, markIndex = i, len(p.spans)
+				} else {
+					markStart = -1
+				}
+			} else if end-i > 2 {
+				markStart = -1
+			}
+			i = end
 		case '\\':
-			if i+1 < len(p.source) && strings.IndexByte("*_~$|`", p.source[i+1]) >= 0 {
+			if i+1 < len(p.source) && (strings.IndexByte("*_~$|`", p.source[i+1]) >= 0 || strings.HasPrefix(p.source[i+1:], "==")) {
 				p.addSpan(InlineLiteral, i, i+2, p.source[i+1:i+2])
 				i += 2
 			} else if i+1 < len(p.source) && p.source[i+1] < utf8.RuneSelf {
@@ -145,6 +189,13 @@ func (p *inlineParser) parse() []Warning {
 				continue
 			}
 			if rest < len(p.source) && p.source[rest] == '[' {
+				// A local note may touch a citation or a second note. Let the
+				// next marker reach its own scanner instead of claiming [a][b].
+				if strings.HasPrefix(label, "[") && strings.HasSuffix(label, "]") &&
+					(strings.HasPrefix(p.source[rest:], "[^") || strings.HasPrefix(p.source[rest:], "[[")) {
+					i = rest
+					continue
+				}
 				if _, end, found := p.readBracketLabel(rest); found {
 					p.warn("unsupported-reference-link", i, end+1)
 					i = end + 1
@@ -212,6 +263,23 @@ func (p *inlineParser) parse() []Warning {
 		}
 	}
 	return p.warnings
+}
+
+func (p *inlineParser) addHighlight(start, close, index int) {
+	// The local reader resolves notes and tags after parsing. Leave space
+	// between the delimiters for their clickable spans as well.
+	if index == len(p.spans) && !strings.ContainsAny(p.source[start+2:close], "[#") {
+		p.addSpan(InlineMark, start, close+2, p.source[start+2:close])
+		return
+	}
+	if len(p.spans)+2 > maxInlineSpansPerBlock || p.limit.spans+len(p.spans)+2 > maxInlineSpans {
+		p.markExhausted("inline-limit", "inline syntax element limit reached; source remains visible")
+		return
+	}
+	p.spans = append(p.spans, InlineSpan{})
+	copy(p.spans[index+1:], p.spans[index:])
+	p.spans[index] = InlineSpan{Kind: InlineMarkOpen, Range: rangeAt(p.offset+start, p.offset+start+2)}
+	p.addSpan(InlineMarkClose, close, close+2, "")
 }
 
 func (p *inlineParser) addSpan(kind InlineKind, start, end int, text string) {

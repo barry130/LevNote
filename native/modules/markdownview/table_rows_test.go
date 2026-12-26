@@ -222,16 +222,30 @@ func TestTableRowsF6PreservesCompositionAndHeldKeys(t *testing.T) {
 	}
 }
 
+// Measure the new panel in a separate window. Keep the real click counter
+// uninterrupted at one point shared by a data cell and the action over it.
+func tableContinuationPoint(t *testing.T, tester *ui.Tester, action string) (float32, float32) {
+	t.Helper()
+	cell := tableCellAccess(t, tester, ui.RoleCell, "数据，第 2 行，第 1 列：甲").Bounds
+	_, _, preview := rowView(t, rowActionSource, 760)
+	button := rowButton(t, preview, action).Bounds
+	left, top := max(cell.X, button.X), max(cell.Y, button.Y)
+	right, bottom := min(cell.X+cell.W, button.X+button.W), min(cell.Y+cell.H, button.Y+button.H)
+	if right-left < 2 || bottom-top < 2 {
+		t.Fatalf("cell and %q must physically overlap: %v %v", action, cell, button)
+	}
+	return (left + right) / 2, (top + bottom) / 2
+}
+
 func TestTableRowsRapidClickContinuationCannotDeleteReopenedCell(t *testing.T) {
-	source := "快速点击前置说明🙂\r\n\r\n" + rowActionSource
+	source := rowActionSource
 	buffer := text.New(source)
 	v := Adapter().Create(editor.Host{Buffer: buffer}).(*View)
 	tester := ui.NewTester(v.Draw, 760, 480)
 	tester.Frame()
-	initial := tableCellAccess(t, tester, ui.RoleCell, "数据，第 2 行，第 1 列：甲")
-	initialX, initialY := initial.Bounds.X+initial.Bounds.W/4, initial.Bounds.Y+initial.Bounds.H/2
-	tester.ClickAt(initialX, initialY)
-	tester.ClickAt(initialX, initialY)
+	x, y := tableContinuationPoint(t, tester, "删除此数据行")
+	tester.ClickAt(x, y)
+	tester.ClickAt(x, y)
 	if v.draft == nil {
 		t.Fatal("initial physical double click did not open cell")
 	}
@@ -241,10 +255,7 @@ func TestTableRowsRapidClickContinuationCannotDeleteReopenedCell(t *testing.T) {
 	if buffer.String() != want || buffer.History().UndoDepth != 1 || v.draft != nil {
 		t.Fatal("rapid-click fixture did not complete its initial row insertion")
 	}
-	cell := tableCellAccess(t, tester, ui.RoleCell, "数据，第 2 行，第 1 列：甲")
-	// The compact face puts delete in the left quarter of this cell's old
-	// rectangle. The intersection assertion below keeps the oracle physical.
-	x, y := cell.Bounds.X+cell.Bounds.W/4, cell.Bounds.Y+cell.Bounds.H/2
+	tableCellAccess(t, tester, ui.RoleCell, "数据，第 2 行，第 1 列：甲")
 	// No virtual time advance: the native click counter continues the earlier
 	// opening. This first press already opens the compact panel at this point.
 	tester.ClickAt(x, y)

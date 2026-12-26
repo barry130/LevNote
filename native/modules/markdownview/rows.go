@@ -18,6 +18,9 @@ type previewRow struct {
 	tableOffsetUnits int        // UTF-16 units from the table start to this row
 	tableMetrics     []tableColumnMetric
 	kind             markdown.BlockKind
+	tocHeadings      []markdown.Heading
+	tocCount         int
+	tocLimited       bool
 }
 
 type rowIdentity struct {
@@ -60,6 +63,19 @@ func (v *View) setPreview(doc markdown.Document) {
 	v.taskRow = taskTarget{}
 	v.hasLinks = false
 	v.hasTables = false
+	var tocHeadings []markdown.Heading
+	tocHeadingsTruncated := false
+	if !doc.Partial {
+		for _, block := range doc.Blocks {
+			if block.Kind == markdown.BlockTOC {
+				tocHeadings, _ = markdown.Headings(doc, maxPreviewTOCItems+1)
+				tocHeadingsTruncated = len(tocHeadings) > maxPreviewTOCItems
+				tocHeadings = tocHeadings[:min(len(tocHeadings), maxPreviewTOCItems)]
+				break
+			}
+		}
+	}
+	tocItemsUsed := 0
 	rows := make([]previewRow, 0, len(doc.Blocks))
 	byteCursor, unitCursor := 0, 0
 	appendRow := func(block, item, tableRow int, r markdown.SourceRange, tableSpan text.Range, tableOffsetUnits int) {
@@ -128,6 +144,13 @@ func (v *View) setPreview(doc markdown.Document) {
 				}
 			} else {
 				appendRow(index, -1, -1, block.Range, text.Range{}, 0)
+				if block.Kind == markdown.BlockTOC {
+					count := min(max(0, maxPreviewTOCItems-tocItemsUsed), len(tocHeadings))
+					row := &rows[len(rows)-1]
+					row.tocHeadings, row.tocCount = tocHeadings, count
+					row.tocLimited = tocHeadingsTruncated || count < len(tocHeadings)
+					tocItemsUsed += count
+				}
 			}
 		}
 	}

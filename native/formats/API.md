@@ -287,14 +287,41 @@ if err != nil {
 // 由宿主处理 warnings，再以“不覆盖已有文件”的写入入口发布 html。
 ```
 
-块类型有 `BlockHeading`、`BlockParagraph`、`BlockCode`、`BlockList`、
-`BlockQuote`、`BlockHTML`、`BlockDivider`、`BlockDocBlock`、`BlockTable`。块的 `Range`
-包含语法，`TextRange` 指向可编辑正文；`Level`、`Language`、`Ordered`、
-`Start`、`Items`、`DocBlock` 都是 `Block` 的直接字段，没有单独的
-包围这些字段的 `Heading` 或 `Code` 子对象。
+块类型有 `BlockHeading`、`BlockTOC`、`BlockParagraph`、`BlockCode`、`BlockList`、
+`BlockQuote`、`BlockHTML`、`BlockDivider`、`BlockDocBlock`、`BlockTable`。`Range`
+覆盖整块原文（含语法），`TextRange` 随块类型而定。标题取正文，引用和表格
+取整块，列表正文按 `ListItem.TextRange` 取。`Level`、`Language`、`Ordered`、
+`Start`、`Items`、`DocBlock`、`Table` 都是 `Block` 的直接字段。
+
+独占一行且无前后空白的 `[TOC]` 或 `[toc]` 解析为 `BlockTOC`，引用、代码围栏
+和块公式内的标记除外。`TextRange` 只含标记，`Raw` 保留原行尾。HTML 目录
+按标题层级缩进，链接复用 `Heading.AnchorID`。同一文档的所有目录合计最多
+生成 `MaxTOCHeadings`（2048）条链接，超出时在目录中提示。
+
+`Block.Callout() (Callout, bool)` 识别 `BlockQuote` 首行的提示块。`>` 后允许
+0–3 个空格，随后是 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]` 或
+`[!CAUTION]`（忽略大小写），标记后须为空格、tab 或行末。`Kind` 归为小写，
+可传给 `CalloutStyleFor`。`Title` 和 `Body` 都是原文字节范围。标题排除标记、
+紧随的空格/tab 和换行符，正文从下一行开始，保留每行的 `>` 前缀与行尾。
+HTML 用 `<aside>` 输出提示块，空标题使用内置标签。未知标记按普通引用处理。
 
 `InlineSpan` 含 `Kind/Range/Text/Href`，可描述强调、行内代码、链接、图片、
-数学公式和脚注等。解析器对超出支持范围的语法保留原文，并提供警告。
+数学公式、脚注和高亮等。`==高亮==` 限同一行，定界符内侧不能紧邻空白。
+简单高亮用 `InlineMark`，其 `Range` 包含两端标记，`Text` 只含正文。含其他行内跨度
+或 `[`、`#` 时用 `InlineMarkOpen` 和 `InlineMarkClose` 标出两端，内部引用沿用
+原文坐标。HTML 输出 `<mark>`。`PlanInlineEdit` 接受 `InlineMark` 切换单行高亮。
+
+`Block.StandaloneImage() (InlineSpan, bool)` 仅判断预览资格。段落去掉首尾空白后
+须恰好是一个 `InlineImage`，语法最多 `ImageMaxSyntax`（16 KiB），`Href` 最多
+`ImageMaxHref`（4096 字节）。路径禁用冒号和 NUL，反斜杠换成正斜杠后须通过
+`filepath.IsLocal`，扩展名限 `.png`、`.jpg`、`.jpeg`（忽略大小写）。百分号按
+文件名字面量处理。此判断不读文件，返回的跨度仍指向原文。
+
+`VerifyHTMLImages(ctx, source, payload) ([]HTMLImageSlot, error)` 依照同一个 HTML
+渲染器逐段核对原文与完整引擎输出。每项 `Span.Range` 指向源语法，`[Start, End)`
+指向输出中转义后的语法字节，保留段落两端空白。只有符合 `StandaloneImage` 的
+段落可产生此范围。取消、文档解析不完整或输出不一致时整次失败。桌面宿主在用户
+选择嵌入后，再核对图片警告范围并读取同名 `.assets` 目录中的普通图片文件。
 
 `InlineFootnote` 和 `InlineFootnoteDefinition` 的 `Href` 存储脚注标签。
 `Document.FootnoteTarget(kind, key)` 返回当前文档中定义或首次引用的字节范围。
@@ -336,12 +363,25 @@ type TaskMarker struct {
 // ListItem.Task *TaskMarker；nil 表示普通列表项。
 ```
 
-任务仅在现有简单无序/有序列表正文开头识别：`[ ]`、`[x]`、`[X]` 后接
+`BlockList` 的 `Items` 按原文顺序平铺，`ListItem.Depth` 从 0 到 8，`Ordered` 和
+`Start` 分别记录每项是否有序和原编号数值。顶层标记从行首开始，子项标记
+至少比父标记缩进两列且须达到父项正文起始列（tab 按 4 列制表位计算）。
+大幅缩进只增加一级，可混合有序和无序子列表。HTML 按层级生成 `<ol>` 和
+`<ul>`。每块最多 4096 项，超出项数或深度、缩进无法归层时保留源码并置
+`Partial`。识别到缩进续行或列表内围栏时结束列表并给出 `unsupported-list-continuation` 警告。
+
+各层有序和无序列表均可在项正文开头识别任务。`[ ]`、`[x]`、`[X]` 后接
 ASCII 空格、tab 或已裁去行尾空白的正文结尾。`Task.Range` 包含原始三个
 ASCII 字节；Checked 对 x/X 为 true。任务的 Text/TextRange/Inline 是
 标记及紧随的空格/tab 之后的标签；空标签范围有效且长度为零。整项 Range
-和 doc.Raw 保留原编号、行尾和尾随空白。普通列表项语义不变，缩进/嵌套、
-围栏、引用及 `[x]word` 不借此扩展为任务。
+和 doc.Raw 保留原编号、行尾和尾随空白。`[x]word` 按普通标签处理。
+
+`NewListEditor(buffer *text.Buffer) *ListEditor` 绑定单个缓冲。`PlanEnter()` 和
+`PlanIndent(outdent bool)` 均返回 `(text.LineEditPlanSet, bool, error)`，编辑与
+选区使用 UTF-16 坐标，由调用方提交。回车延续标记和局部行尾，有序编号递增，
+新任务重置为 `[ ]`。空项先退一级缩进，顶层空项移除前缀。`PlanIndent` 对每个
+选中行只操作一次，`outdent=true` 减少缩进，保留选区方向。围栏内或扫描预算
+不足时返回 `handled=false`，选区端点落在 CRLF 中间时返回错误。
 
 HTML 任务输出 `<input type="checkbox" disabled>`，完成项再加 `checked`，
 非空格式化标签前加一个空格；空任务仅输出方框。不含脚本、事件或网络
@@ -385,16 +425,19 @@ type TableRef struct {
 一致；识别到但结构或预算失败的连续候选仍是一个 `BlockTable`，保留完整
 `Raw`、有界 `Problem` 和不构造行列。表头加分隔行、零正文行有效。
 
-声明子集为 1–8 列；允许每行独立可选外管道、最多三个前导 ASCII 空格/tab、
-空单元格和奇偶反斜杠转义。反引号不保护未转义管道。上限为 256 个正文行、
+支持 1–8 列。单列表每行须有前导管道，其余外管道可逐行省略。每行最多三个
+前导 ASCII 空格/tab，允许空单元格。管道前有奇数个连续反斜杠时才被转义，
+反引号不保护未转义管道。分隔格至少三个短横线，左端、两端或右端加冒号
+分别表示左对齐、居中或右对齐，省略冒号为默认对齐。上限为 256 个正文行、
 每单元格 `TextRange` 4096 UTF-8 字节、完整表 `Raw` 32 KiB、每文档累计
 16,384 个 cell 描述项。预算避免无界描述项保留；完整 `Raw` 有意作为
 源码回退保留，超过 32 KiB 时视图只给有界源码入口而不物化整张预览。
 
-有效表可导出语义 `<table>/<thead>/<tbody>/<tr>/<th>/<td>`。单元格只输出
-HTML 转义的 `TextRange` 字面文字，只把固定对齐枚举转换为 `text-align`；
-不解释其中的 Markdown 转义、链接、图片或 HTML。无效/超限表把完整 `Raw`
-转义放进 `<pre>`；描述项损坏时也先验证范围/计数/枚举再写表格标记。
+有效表可导出语义 `<table>/<thead>/<tbody>/<tr>/<th>/<td>`。导出将对齐枚举
+映射为 `text-align`，把 `TextRange` 原文交给 `TableCellInline(value string)`。
+返回的 `[]InlineSpan` 使用相对 `value` 的字节范围，支持强调、删除线、行内代码、
+转义、`<br>`、公式和高亮。链接、图片及其他 HTML 按字面文字转义输出。
+表格无效、超限或描述项校验失败时，完整 `Raw` 转义后放入 `<pre>`。
 `ExportHTMLChecked` 对 `Partial` 仍返回空内容与错误。
 
 第一切片已通过格式、原生视图和真实注册适配器聚焦门，并在冻结源码上完成
@@ -410,8 +453,8 @@ SHA-256
 `TableCellRef.TextRange`、完整`BlockTable.Range`和原始UTF-8范围，先以
 当前完整解析核对候选，再由宿主对精确UTF-16范围执行一次写回。单格草稿
 最大4096 UTF-8字节，拒绝换行、未转义结构管道、候选表超过32 KiB或文档
-解析上限，以及行列数/对齐等表形变化。无改动完成不写宿主。该草稿属于
-视图本地状态，不进入自动会话/崩溃快照；无效草稿通过现有恢复回调显式
+解析上限，以及行列数/对齐等表形变化。无改动完成不写宿主。已确认输入但尚未
+写回的单格草稿可随会话保存为独立未同步副本。无效草稿也可通过恢复回调显式
 打开为未同步副本。真实应用聚焦门、最终视图检查、全量test/vet/build、
 12/12证据核验和隔离隐藏启动关闭均已通过；根代理已接受13,425,152字节
 单元格发布产物。
@@ -464,8 +507,8 @@ func PlanTableAlignmentEdit(source string, tableRange SourceRange,
     column int, alignment TableAlignment) (TableAlignmentPatch, error)
 ```
 
-`column`从0起；仅接受`TableAlignDefault/Left/Center/Right`。重解完整源码，
-要求精确同一受支持表，再复用原分隔行scanner与对齐判据。相同语义返回
+`column` 从 0 起，接受 `TableAlignDefault`、`TableAlignLeft`、`TableAlignCenter`、
+`TableAlignRight`。重新解析完整源码，核对表范围及分隔行。相同语义返回
 `TableAlignmentPatch{Noop:true}`，Range/Text保持零值，不改不规范但合法的
 原始拼写，也不构造候选。真实修改只替换分隔格的非填充`TextRange`：保留
 原短横线数、调整两端冒号，补丁以外所有字节保持。调用方负责转UTF-16和事务。
@@ -477,16 +520,40 @@ func PlanTableAlignmentEdit(source string, tableRange SourceRange,
 256正文行/16,384描述项预算不变。候选完整解析核对所选表形状/值/对齐、
 其它块语义/表回退状态、警告及范围平移，不能只看Partial。
 
-原生行/对齐共享`table_actions.go`生命周期，捕获列/原对齐、source/draft
+原生行、列、对齐和排序操作共享 `table_actions.go` 生命周期，捕获列/原对齐、source/draft
 版本/选区与Release世代。自身Flush仅接受可证明的0/1版本receipt；成功
 与Noop都完成单格面板。干净Noop无source/version/history/Changed；先写
 单元格后Noop只保留单元格编辑，真实对齐另记撤销。回调释放/替换/原位
 改源或输入不能被旧local error覆盖，也不能重造旧draft。源码选区在替换
 标记内时移到标记起点，其后按delta平移，保留方向。实际`.5`交付、独立
 源码审查、真实适配器/窄窗/包证据见[列对齐交接](../handoffs/markdown-table-alignment.md)。
-无新表格语法、列插入/删除、排序或合并API。
+
+```go
+func PlanTableColumnEdit(source string, tableRange, anchorRowRange SourceRange,
+    column int, action TableColumnAction) (TableColumnPatch, error)
+func PlanTableSortEdit(source string, tableRange SourceRange,
+    column int, ascending bool) (TableSortPatch, error)
+```
+
+两者都重新解析完整源码，按 `tableRange` 精确匹配受支持的表，`column` 从 0 起。
+返回实际补丁前重解析候选，核对表结构、其他块和警告，失败返回零值补丁。
+
+`PlanTableColumnEdit` 要求 `anchorRowRange` 精确匹配表头或正文行。操作为
+`TableColumnInsertBefore`、`TableColumnInsertAfter` 或 `TableColumnDelete`。
+插入空列时分隔格为 `---`，删除唯一一列返回 `ErrTableColumnMinimum`，已有
+8 列时再插入返回 `ErrTableColumnLimit`。必要时补外管道，保留其余单元格原文和
+各行行尾。`TableColumnPatch.Edits` 中的 `TableColumnEdit{Range, Text}` 按原文
+字节位置升序排列，互不重叠，调用方按逆序应用。
+
+`PlanTableSortEdit` 用指定列的 `TextRange` 原文稳定排序正文行。所有非空值
+均为十进制数（允许 `e/E`，指数绝对值最多 4096）时精确比较数值，否则全列
+按 `strings.ToLower` 后的字符串比较。升降序均将空值置后。`TableSortPatch` 的
+`Range` 和 `Text` 只替换正文，表头、分隔行及各物理位置的行尾（含末行无换行）
+均保留。正文不足两行或结果相同时返回 `TableSortPatch{Noop:true}`。
 
 HTML 导出转义正文和属性；原始 HTML、doc-block 以文本输出，不执行脚本。
+默认纯 worker 通过 `Parse` 和 `ExportHTMLBytes` 导出，`InlineImage` 的完整
+Markdown 语法经 HTML 转义后保留，并带回解析时的 `image-reference` 警告。
 链接仅允许相对路径、锚点和 `mailto:`，其他链接保留文字并报告警告。
 这与应用打开引用的策略不同：应用不启动邮件程序，也不打开外部 URL。
 
@@ -548,9 +615,17 @@ var ErrOutputLimit error
 `ErrPartialDocument`和解析警告副本；无部分HTML。64MiB是worker传入的
 固定协议上限；API没有文件、进程或协议副作用，结果容量不等于RSS上限。
 
+`StyleHTML(payload []byte, options HTMLPresentation, maxBytes int) ([]byte, error)`
+对原生 HTML 成品排版。输出上限为 `min(maxBytes, HTMLMaxOutput)`（最多 64 MiB），
+超限返回 `ErrOutputLimit`。空主题通过预算检查后直接返回原切片。启用排版时，
+`Theme` 可选 `HTMLClean`、`HTMLPaper`、`HTMLNight`，`Title` 须为有效 UTF-8 且
+最多 4096 字节，`Width` 为 0–4096 CSS 像素（0 表示不限宽），`FontSize` 为
+12–24 像素。函数校验原生 HTML 结构，在 `<body>` 前插入 viewport、转义后的
+标题和内置页面及打印样式，逐字节保留正文。
+
 标题元数据通过 `Headings(doc Document, limit int) ([]Heading, bool)` 提取，
-只采用解析器的 `BlockHeading`。`Heading{Range, Level, Text, AnchorID}`
-中的范围/文字引用 doc；长期缓存必须另存有界副本。bool 表示解析不完整、
+只采用解析器的 `BlockHeading`。`Heading{Range, TextRange, Level, Text, Inline, AnchorID}`
+中的范围、文字和行内跨度引用 doc，长期缓存须另存有界副本。bool 表示解析不完整、
 项数限制或 anchor 裁剪。`MaxParseBytes` 暴露已有 8 MiB 解析保护值，方便
 调用方在 `Buffer.String()` 分配前拒绝过大文档。
 
@@ -559,6 +634,16 @@ var ErrOutputLimit error
 空结果为 `section`。基础 slug 最多 256 UTF-8 字节，重复项选择未使用的
 `-2`、`-3` 等后缀，连字面标题 `a-2` 也不会碰撞。HTML 属性再做安全转义。
 这是当前文档链接规则，不是编辑前后的稳定导航身份。
+
+`PlanSectionMove(source string, from, to int) (SectionMovePlan, error)` 的两个
+索引取自完整 `Headings` 结果，从 0 起。要求 UTF-8 有效、大纲完整且最多 2048 项，
+两位置不同、同父且同级。父级取前方最近的 `Level` 更小的标题，无则为根。
+可跨多个同级章节移动，正文和子标题随章节一起移动。每段取标题起点到该节
+最后一个解析块末尾，保留原文及行尾，段间空白留在原位置。`Edits` 是互不重叠的
+`SectionMoveEdit{Start, End, OldText, NewText}`，按原文 UTF-8 字节定位。
+`TargetStart` 是移动后标题的字节起点，`Headings` 记录各标题原索引及移动前后
+的位置。候选重解析后逐一核对标题位置、级别和文字。若未闭合围栏等导致大纲
+改变，返回 `ErrSectionMoveStructure`。
 
 ## 可选大纲契约
 

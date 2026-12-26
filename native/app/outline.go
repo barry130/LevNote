@@ -35,6 +35,7 @@ func (a *App) setOutlineVisible(visible bool) {
 
 func (a *App) releaseOutline() {
 	a.outlineGeneration++
+	a.outlineBrowser.reset()
 	source := a.OutlineSource
 	a.OutlineSource = nil
 	a.OutlineTabID = 0
@@ -94,6 +95,8 @@ func (a *App) outlineSidebar(c *ui.Context) {
 	t := c.Theme()
 	if current := a.Current(); current != nil {
 		_ = a.ensureOutlineSnapshot(current, "", false)
+		a.applyQueuedOutlineSectionMove()
+		a.applyOutlineClick()
 	}
 	ui.Column(c.Key("outline-panel")).Grow(1).MinHeight(0).Padding(8, 10).Gap(5).Children(func() {
 		if a.Current() == nil {
@@ -130,37 +133,72 @@ func (a *App) outlineSidebar(c *ui.Context) {
 		path, mode, buffer := tab.Doc.Path, tab.Mode, tab.Doc.Buffer
 		generation, version := a.outlineGeneration, a.OutlineSnapshotVersion
 		current := func() bool {
-			return !a.shuttingDown.Load() && a.ShowOutline && a.OutlineSnapshotVersion == version && buffer.Version() == version &&
+			return !a.shuttingDown.Load() && a.ShowOutline && !a.SidebarCollapsed && !a.focusWriting &&
+				a.OutlineSnapshotVersion == version && buffer.Version() == version &&
 				a.outlineNavigationContextMatches(tab, tabID, adapter, factoryGeneration, path, mode, buffer, generation)
 		}
-		selected := a.OutlineSelected
+		s := a.appearance()
+		b := &a.outlineBrowser
+		if b.rows != nil {
+			a.outlineControls(c, s, current)
+			if len(b.rows) == 0 {
+				a.outlineListLifetime.reset(&a.OutlineList)
+				ui.Text(c, "没有匹配的标题").FontSize(12).TextColor(s.Subtle).Padding(6, 4)
+				return
+			}
+		}
+		rows, revision := b.rows, b.revision
+		moveEnabled := a.outlineSectionMoveAllowed()
+		count := len(items)
+		if rows != nil {
+			count = len(rows)
+		}
+		sourceIndex := func(row int) int {
+			if row < 0 || row >= count {
+				return -1
+			}
+			if rows != nil {
+				return rows[row]
+			}
+			return row
+		}
+		rowsCurrent := func() bool {
+			return current() && b.revision == revision
+		}
+		selected := b.rowOf(a.OutlineSelected)
 		a.OutlineList.Selected = &selected
 		// Release may run while rows are constructed. Their captured
 		// identities must stay distinct although their content expires.
-		a.OutlineList.Key = func(i int) any {
-			if i < 0 || i >= len(items) {
-				return i
+		a.OutlineList.Key = func(row int) any {
+			i := sourceIndex(row)
+			if i < 0 {
+				return row
 			}
 			return items[i].ID
 		}
-		a.OutlineList.Label = func(i int) string {
-			if !current() || i < 0 || i >= len(items) {
+		a.OutlineList.Label = func(row int) string {
+			i := sourceIndex(row)
+			if !rowsCurrent() || i < 0 {
 				return ""
 			}
 			return items[i].Text
 		}
 		a.outlineListLifetime.built = true
-		s := a.appearance()
 		var list ui.Element
 		ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Children(func() {
-			list = ui.List(c.Key("outline-list"), &a.OutlineList, len(items), func(i int) {
-				if !current() || i < 0 || i >= len(items) {
+			list = ui.List(c.Key("outline-list"), &a.OutlineList, count, func(row int) {
+				i := sourceIndex(row)
+				if !rowsCurrent() || i < 0 {
 					return
 				}
 				if a.outlineRowBuilt != nil {
 					a.outlineRowBuilt(i)
 				}
-				if !current() {
+				if !rowsCurrent() {
+					return
+				}
+				if rows != nil {
+					a.outlineHeading(c, s, i, row == selected, moveEnabled)
 					return
 				}
 				item := items[i]
@@ -169,11 +207,42 @@ func (a *App) outlineSidebar(c *ui.Context) {
 					ui.Text(c, item.Text).FontSize(13).SingleLine().Grow(1).MinWidth(0).Tooltip(item.Text)
 				})
 			}).Grow(1)
+			if rows != nil {
+				list.ContextMenu(func(menu *ui.Menu) {
+					if !rowsCurrent() || selected < 0 || selected >= count {
+						return
+					}
+					index := sourceIndex(selected)
+					if index < 0 || index >= len(items) || items[index].ID != a.OutlineItems[index].ID {
+						return
+					}
+					previous, next := a.outlineSibling(index, -1), a.outlineSibling(index, 1)
+					previousID, nextID := "", ""
+					if previous >= 0 {
+						previousID = items[previous].ID
+					}
+					if next >= 0 {
+						nextID = items[next].ID
+					}
+					a.outlineSectionMoveMenu(c, menu, items[index].ID, previousID, nextID,
+						moveEnabled, tabID, version, revision)
+				})
+			}
+			if b.composing {
+				list.KeepFocus().Disabled(true).DimDisabled(false)
+			}
 		})
-		if current() {
-			a.OutlineSelected = selected
-			if list.Submitted() && selected >= 0 && selected < len(items) && selected < len(a.OutlineItems) &&
-				a.OutlineItems[selected].ID == items[selected].ID {
+		if rowsCurrent() && !b.composing {
+			i := sourceIndex(selected)
+			a.OutlineSelected = i
+			if rows != nil && list.Shortcut(0, ui.KeyLeft) {
+				a.outlineArrow(false)
+			} else if rows != nil && list.Shortcut(0, ui.KeyRight) {
+				a.outlineArrow(true)
+			} else if rows != nil && b.query != "" && list.Shortcut(0, ui.KeyEscape) {
+				a.filterOutline("")
+			} else if list.Submitted() && b.pendingID == "" && i >= 0 && i < len(a.OutlineItems) &&
+				a.OutlineItems[i].ID == items[i].ID {
 				a.activateSelectedOutlineItem()
 			}
 		}
@@ -193,6 +262,7 @@ func (a *App) ensureOutlineSnapshot(t *Tab, preferredID string, force bool) erro
 	}
 	source, err := a.outlineSourceFor(t)
 	if err != nil {
+		a.outlineBrowser.reset()
 		a.OutlineLoaded = true
 		a.OutlineCheckedVersion = t.Doc.Buffer.Version()
 		a.OutlineError = err.Error()
@@ -214,6 +284,7 @@ func (a *App) ensureOutlineSnapshot(t *Tab, preferredID string, force bool) erro
 	a.OutlineLoaded = true
 	a.OutlineCheckedVersion = version
 	if err != nil {
+		a.outlineBrowser.reset()
 		a.OutlineError = fmt.Sprintf("读取大纲失败：%v", err)
 		a.OutlineItems = nil
 		a.OutlineTruncated = false
@@ -222,6 +293,7 @@ func (a *App) ensureOutlineSnapshot(t *Tab, preferredID string, force bool) erro
 		return err
 	}
 	if snapshot.Version != version {
+		a.outlineBrowser.reset()
 		err = fmt.Errorf("%w：大纲版本与文档不一致", editor.ErrOutlineStale)
 		a.OutlineError = err.Error()
 		a.OutlineItems = nil
@@ -238,6 +310,11 @@ func (a *App) ensureOutlineSnapshot(t *Tab, preferredID string, force bool) erro
 	a.OutlineSnapshotVersion = version
 	a.OutlineTruncated = snapshot.Truncated || truncated
 	a.OutlineError = ""
+	if t.Adapter != nil && t.Adapter.ID == "markdown" && len(items) > 0 {
+		a.outlineBrowser.snapshot(items, source)
+	} else {
+		a.outlineBrowser.reset()
+	}
 
 	selectionID := preferredID
 	if selectionID == "" && previousID != "" {
@@ -255,7 +332,8 @@ func (a *App) ensureOutlineSnapshot(t *Tab, preferredID string, force bool) erro
 			}
 		}
 	}
-	a.selectOutlineItem(selectionID, true)
+	a.selectOutlineItem(selectionID, false)
+	a.fitOutlineSelection()
 	return nil
 }
 
@@ -304,7 +382,7 @@ func (a *App) selectOutlineItem(id string, scroll bool) {
 		if item.ID == id {
 			a.OutlineSelected = i
 			if scroll {
-				a.outlineListLifetime.reveal(&a.OutlineList, i)
+				a.showOutlineTarget(i)
 			}
 			return
 		}

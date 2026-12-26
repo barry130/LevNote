@@ -9,7 +9,12 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-var tableAlignmentFaces = [...]string{"默认", "左", "中", "右"}
+var tableAlignmentIcons = [...]*ui.SVG{
+	mdHistorySVG(`<path d="M4 4v5h5M4 9a8 8 0 1 1 1 8"/>`),
+	mdHistorySVG(`<path d="M4 5h16M4 10h10M4 15h16M4 20h10"/>`),
+	mdHistorySVG(`<path d="M4 5h16M7 10h10M4 15h16M7 20h10"/>`),
+	mdHistorySVG(`<path d="M4 5h16M10 10h10M4 15h16M10 20h10"/>`),
+}
 var tableAlignmentNames = [...]string{"默认", "左", "居中", "右"}
 
 func tableAlignmentName(column int, alignment markdown.TableAlignment) string {
@@ -48,13 +53,15 @@ func (v *View) tableAlignmentPanelTitle(edit *tableCellEdit) string {
 }
 
 func (v *View) drawTableAlignmentButtons(c *ui.Context, edit *tableCellEdit, draft *editor.Editor) {
-	ui.Row(c.Key("table-alignment-actions")).Gap(4).Children(func() {
-		for value, face := range tableAlignmentFaces {
+	tableButtonGroup(c, "table-alignment-actions").Children(func() {
+		for value, icon := range tableAlignmentIcons {
 			alignment := markdown.TableAlignment(value)
 			name := tableAlignmentName(edit.target.column, alignment)
-			tip := name + "；先写回并完成单元格，再修改整列。相同对齐只完成编辑，不增加对齐撤销。源码选区落在分隔标记内时移到标记起点。"
-			button := ui.Button(c.Key(value), face).Label(name).Width(46).Height(26).Padding(0, 4).
-				FontSize(11).Tooltip(tip).Disabled(v.host.ReadOnly)
+			button := tableIconButton(c, name, icon, "先写回单元格，再对齐整列", v.host.ReadOnly).Width(40)
+			if edit.target.buffer == v.host.Buffer && edit.target.version == v.host.Buffer.Version() &&
+				edit.target.alignments[edit.target.column] == alignment {
+				button.Background(c.Theme().Accent.Alpha(0.14)).TextColor(c.Theme().Text)
+			}
 			v.bindTableAction(c, button, tableAction{kind: tableActionAlignment, alignment: alignment}, edit, draft)
 		}
 	})

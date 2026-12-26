@@ -62,7 +62,7 @@ func TestSnapshotPreflightEqualsSerializedSize(t *testing.T) {
 			{Version: Version, Root: root, Active: 1, Tabs: []Tab{
 				{Path: filepath.Join(root, "<&>\"中.txt"), Title: "\b\f\n", Scroll: scroll},
 				{Draft: &draft, Path: filepath.Join(root, "a.txt"), OriginalPath: filepath.Join(root, "original.txt"), Title: "中文", Encoding: document.UTF16LE, BOM: true, Selection: text.Range{Anchor: 12345, Head: 42}, PluginID: "example.plugin", View: "split", Scroll: scroll},
-			}, Preferences: Preferences{Theme: "dark", FontSize: 15.125, WordWrap: true, LineNumbers: &falseValue, SidebarWidth: 230.5}},
+			}, Preferences: Preferences{Theme: "dark", FontSize: 15.125, WordWrap: true, LineNumbers: &falseValue, SidebarWidth: 230.5, ReadingWidth: "narrow", Typewriter: true}},
 		}
 		for _, snapshot := range snapshots {
 			encoded, err := json.Marshal(snapshot)
@@ -196,7 +196,7 @@ func TestInvalidPreferencesAndMetadataPreserveExistingRecovery(t *testing.T) {
 		t.Fatal(err)
 	}
 	before, _ := os.ReadFile(path)
-	for _, p := range []Preferences{{Theme: "unknown"}, {FontSize: float32(math.NaN())}, {FontSize: 1}, {SidebarWidth: float32(math.Inf(1))}, {SidebarWidth: 1024}} {
+	for _, p := range []Preferences{{Theme: "unknown"}, {FontSize: float32(math.NaN())}, {FontSize: 1}, {SidebarWidth: float32(math.Inf(1))}, {SidebarWidth: 1024}, {ReadingWidth: "unknown"}} {
 		if err := Save(path, Snapshot{Preferences: p}); err == nil {
 			t.Fatal("invalid preferences accepted", p)
 		}

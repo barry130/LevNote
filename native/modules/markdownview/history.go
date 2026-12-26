@@ -18,6 +18,7 @@ var (
 	mdUndoIcon         = mdHistorySVG(`<path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>`)
 	mdRedoIcon         = mdHistorySVG(`<path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/>`)
 	mdInsertImageIcon  = mdHistorySVG(`<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><path d="M18 3v6"/><path d="M15 6h6"/>`)
+	mdPasteImageIcon   = mdHistorySVG(`<rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h1M16 4h2a2 2 0 0 1 2 2v1"/><rect x="10" y="10" width="12" height="11" rx="2"/><path d="m10 19 4-4 3 3 2-2 3 3"/>`)
 	mdAddParagraphIcon = mdHistorySVG(`<path d="M4 6h16"/><path d="M4 11h11"/><path d="M4 16h10"/><path d="M18 14v7"/><path d="M14.5 17.5h7"/>`)
 )
 

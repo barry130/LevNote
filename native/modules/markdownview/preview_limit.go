@@ -32,6 +32,8 @@ func (v *View) checkPreviewSize() error {
 }
 
 func (v *View) dropPreviewCache() {
+	v.clearPicture()
+	v.tocPress = tocGesture{}
 	v.doc = markdown.Document{}
 	v.rows = nil
 	v.taskActivation, v.taskRow = taskTarget{}, taskTarget{}

@@ -750,7 +750,9 @@ func (e *Editor) finishInputRelease(a *inputAction) {
 // Kept here so the action's complete bookkeeping uses no synchronous geometry
 // callback before publication. The next normal draw performs caret reveal.
 func (e *Editor) prepareInputSelection() {
-	e.revealCaret = true
+	// Pointer down, move and up can all arrive before the next draw. Keep
+	// the pointer's source row under it even after the drag has ended.
+	e.revealCaret = !e.typewriter || !e.dragging
 	e.blinkStart = e.frameNow
 	e.services.Invalidate()
 }

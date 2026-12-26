@@ -8,6 +8,13 @@ import (
 	"levnote.local/native/core/document"
 )
 
+func exportBaseName(name string) string {
+	if dot := strings.LastIndexByte(name, '.'); dot > 0 {
+		return name[:dot]
+	}
+	return name
+}
+
 func (a *App) exportCurrent() {
 	t := a.Current()
 	if t == nil {
@@ -25,7 +32,7 @@ func (a *App) exportCurrent() {
 		if a.refuseUnpreparedViewExport(t, *t.Adapter.ExportEngine) {
 			return
 		}
-		a.startEngineExport(t)
+		a.startEngineExport(t, htmlExportOptions{})
 		return
 	}
 	if t.View == nil || t.Adapter == nil || len(t.Adapter.Exports) == 0 {
@@ -44,13 +51,9 @@ func (a *App) exportCurrent() {
 		a.report(err)
 		return
 	}
-	base := t.Name
-	if dot := strings.LastIndexByte(base, '.'); dot > 0 {
-		base = base[:dot]
-	}
 	path, err := a.chooseExportPath(mygo.SaveDialogOptions{
 		Parent: a.Window, Title: "导出 " + strings.ToUpper(format),
-		DefaultPath: base + "." + format,
+		DefaultPath: exportBaseName(t.Name) + "." + format,
 	})
 	if err != nil {
 		a.report(err)

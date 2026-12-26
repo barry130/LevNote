@@ -11,6 +11,18 @@ import (
 	"levnote.local/native/core/document"
 )
 
+func TestReadingWidthFallback(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "session.json")
+	for _, raw := range []string{`{}`, `{"readingWidth":"obsolete"}`} {
+		if err := os.WriteFile(path, []byte(`{"version":1,"preferences":`+raw+`}`), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if s, issues := Load(path); len(issues) != 0 || s.Preferences.ReadingWidth != "" {
+			t.Fatalf("reading width for %s: %+v %v", raw, s.Preferences, issues)
+		}
+	}
+}
+
 func TestDirtyRecoveryCannotOverwriteChangedOriginal(t *testing.T) {
 	dir := t.TempDir()
 	original := filepath.Join(dir, "note.md")

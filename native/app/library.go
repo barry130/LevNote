@@ -28,9 +28,12 @@ type libraryPanel struct {
 	collect                                           bool
 	followLink                                        bool
 	reading                                           *noteRequest
+	insert                                            *noteInsertion
+	bracketTyped, dismissInline                       bool
 	position                                          *noteLocation
-	trail                                             []noteLocation
-	mapView, goBack                                   bool
+	trail, future                                     []noteLocation
+	mapView                                           bool
+	historyKey                                        ui.Key
 	neighbors                                         search.NoteGraph
 	focus                                             noteFocus
 	relationDirection                                 string
@@ -105,7 +108,9 @@ func (a *App) closeLibrary() {
 	panel.collect = false
 	panel.focus, panel.followLink = noteFocus{}, false
 	panel.reading = nil
-	panel.mapView, panel.goBack, panel.neighbors = false, false, search.NoteGraph{}
+	panel.insert = nil
+	panel.bracketTyped, panel.dismissInline = false, false
+	panel.mapView, panel.historyKey, panel.neighbors = false, 0, search.NoteGraph{}
 	panel.relationDirection, panel.relationIncoming, panel.relationOutgoing = "", 0, 0
 	panel.pins, panel.pinError = nil, ""
 	panel.rows, panel.pending, panel.query, panel.notice = nil, nil, "", ""
@@ -205,6 +210,7 @@ func (a *App) filterLibrary() {
 	panel.notice = ""
 	panel.list = ui.ListState{Handle: panel.list.Handle}
 	tabID, direction, cursor, mapView := panel.focus.id, panel.relationDirection, -1, panel.showingMap()
+	inserting := panel.insert != nil
 	if panel.followLink && tabID != 0 && panel.focus.current(panel.origin) {
 		cursor = panel.origin.Doc.Buffer.Selection().Start()
 		if panel.reading != nil {
@@ -215,7 +221,9 @@ func (a *App) filterLibrary() {
 		var rows []search.Clue
 		var more bool
 		var relations search.RelationResult
-		if scope == search.Relations {
+		if inserting {
+			rows, more = index.SuggestNotes(ctx, tabID, query)
+		} else if scope == search.Relations {
 			if mapView {
 				relations = index.FindRelationGraph(ctx, tabID, query, direction)
 			} else if tabID != 0 {
@@ -278,9 +286,19 @@ func (a *App) processLibrary() {
 	if panel.composing || panel.loading || panel.filtering {
 		return
 	}
-	if panel.goBack {
-		panel.goBack = false
-		a.returnNote()
+	if panel.insert != nil {
+		if panel.pending != nil {
+			a.insertNoteLink(*panel.pending)
+		}
+		return
+	}
+	if key := panel.historyKey; key != 0 {
+		panel.historyKey = 0
+		if key == ui.KeyLeft {
+			a.returnNote()
+		} else {
+			a.forwardNote()
+		}
 		return
 	}
 	if panel.reading != nil && !panel.reading.current(panel.origin) {
@@ -563,6 +581,14 @@ func (a *App) libraryDialog(c *ui.Context) {
 	if !panel.open {
 		return
 	}
+	if panel.insert != nil {
+		if panel.insert.inline {
+			a.noteSuggestions(c)
+		} else {
+			a.notePicker(c)
+		}
+		return
+	}
 	style := a.appearance()
 	width, height := c.Size()
 	shown, closePanel, choose := true, false, false
@@ -574,12 +600,22 @@ func (a *App) libraryDialog(c *ui.Context) {
 				panel.composing = event.Text != ""
 				if panel.composing {
 					panel.cancelFollow()
-					panel.submitAfterFilter, panel.collect, panel.goBack = false, false, false
+					panel.submitAfterFilter, panel.collect, panel.historyKey = false, false, 0
 				}
 			case ui.InputText:
 				panel.composing = false
 			}
 		})
+		if panel.showingMap() && !panel.composing && !panel.loading && !panel.filtering {
+			if box.Shortcut(ui.Alt, ui.KeyLeft) && canReturnNote(a) && !c.ShortcutRepeated() {
+				panel.historyKey = ui.KeyLeft
+				c.Invalidate()
+			}
+			if box.Shortcut(ui.Alt, ui.KeyRight) && canForwardNote(a) && !c.ShortcutRepeated() {
+				panel.historyKey = ui.KeyRight
+				c.Invalidate()
+			}
+		}
 		ui.Column(c).Fill().Padding(16).Gap(10).Children(func() {
 			ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(8).Children(func() {
 				ui.Icon(c, workbenchFolderFindIcon).Size(18, 18).TextColor(style.AccentMarkdown)
@@ -679,6 +715,13 @@ func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 			hint = "正在整理本地文件…"
 		} else if panel.filtering {
 			hint = "正在搜索…"
+		} else if panel.insert != nil {
+			hint = "没有匹配的笔记，输入 # 查找本文标题"
+			if strings.Contains(panel.query, "#") {
+				hint = "没有匹配的标题"
+			} else if panel.root == "" {
+				hint = "可链接已打开的笔记，或输入 # 查找本文标题"
+			}
 		} else if panel.root == "" && len(a.Tabs) == 0 {
 			hint = "打开文件夹，开始搜索工作区"
 		} else if panel.scope == search.Relations && panel.focus.id == 0 {
@@ -711,7 +754,11 @@ func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 				}
 				return
 			}
-			button := ui.ButtonBase(c).Role(ui.RoleButton).Label("定位："+row.Preview).KeepFocus().FillWidth().Height(52).Radius(8).Padding(5, 12)
+			action := "定位："
+			if panel.insert != nil {
+				action = "插入："
+			}
+			button := ui.ButtonBase(c).Role(ui.RoleButton).Label(action+row.Preview).KeepFocus().FillWidth().Height(52).Radius(8).Padding(5, 12)
 			button.Children(func() {
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
 					ui.Icon(c, workbenchFileIcon(row.Relative)).Size(16, 16).TextColor(kitFileAccent(row.Relative, style))

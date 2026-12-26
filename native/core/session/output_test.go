@@ -82,6 +82,8 @@ func TestSessionOutputMatchesJSONMarshal(t *testing.T) {
 					LineNumbers:  nil,
 					WordWrap:     true,
 					SidebarWidth: 230.5,
+					ReadingWidth: "wide",
+					Typewriter:   true,
 				},
 			},
 		},

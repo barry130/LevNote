@@ -136,23 +136,50 @@ func (e *Editor) CaptureSourceSnapshot(maxBytes int) (SourceSnapshot, error) {
 		return SourceSnapshot{}, fmt.Errorf("%w: source is %d bytes, limit is %d", errSourceSnapshotBudget, buffer.LenBytes(), limit)
 	}
 
-	stamp := e.inputStamp()
-	snapshot := buffer.Snapshot()
-	source := snapshot.String()
-	selections := snapshot.SelectionSet()
-	targetSelections := cloneSourceSelectionSet(selections)
-	target := SourceTarget{
-		issuer:     &sourceTargetIssuer{editor: e, marker: 1},
-		editor:     e,
-		stamp:      stamp,
-		selections: targetSelections,
-	}
+	target := e.sourceTarget()
 	return SourceSnapshot{
-		Source:     source,
-		Version:    stamp.version,
-		Selections: cloneSourceSelectionSet(selections),
+		Source:     buffer.Snapshot().String(),
+		Version:    target.stamp.version,
+		Selections: cloneSourceSelectionSet(target.selections),
 		Target:     target,
 	}, nil
+}
+
+// CaptureSourceTarget binds a future edit to the current text and selections
+// without materializing a copy of the entire document. UI thread only.
+func (e *Editor) CaptureSourceTarget() (SourceTarget, error) {
+	if err := e.sourceReadAdmission(); err != nil {
+		return SourceTarget{}, err
+	}
+	return e.sourceTarget(), nil
+}
+
+// InputFocused reports focus on this editor's native text input, excluding
+// surrounding panels and other editors in the same split view.
+func (e *Editor) InputFocused(c *ui.Context) bool {
+	return e != nil && e.handle.Focused(c)
+}
+
+// CaretBounds returns the visible insertion caret in window coordinates.
+func (e *Editor) CaretBounds(c *ui.Context) (ui.Rect, bool) {
+	if !e.InputFocused(c) || e.Buffer == nil || e.width <= 0 || e.height <= 0 {
+		return ui.Rect{}, false
+	}
+	at := e.Buffer.Selection().Head
+	caret, _, ok := e.BoundsForRange(ui.TextInputRange{Start: at, End: at})
+	box := e.handle.Bounds(c)
+	caret.X += box.X
+	caret.Y += box.Y
+	return caret, ok
+}
+
+func (e *Editor) sourceTarget() SourceTarget {
+	return SourceTarget{
+		issuer:     &sourceTargetIssuer{editor: e, marker: 1},
+		editor:     e,
+		stamp:      e.inputStamp(),
+		selections: e.Buffer.SelectionSet(),
+	}
 }
 
 // CheckSourceTarget is UI-thread-only. Ordinary selection changes are ignored

@@ -278,6 +278,18 @@ func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previ
 	}
 }
 
+func (v *View) bindTableCell(c *ui.Context, box ui.Element, preview previewSnapshot, row previewRow, target tableCellTarget, value string, ok bool) {
+	v.noteTableCellBuilt(target)
+	active := v.cellEdit != nil && sameTableCellIdentity(v.cellEdit.target, target)
+	box.Focusable().TabStop(true).Label(tableCellName(row, target.column, value, ok)).
+		Description(tableCellActionHint).AccessSelected(active).HandleInput(v.tableCellInput(preview, target))
+	if active || box.Focused() {
+		box.Background(c.Theme().Accent.Alpha(0.13))
+	} else if box.Hovered() {
+		box.Background(c.Theme().Accent.Alpha(0.06))
+	}
+}
+
 func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row previewRow, tableRow markdown.TableRowRef, columns int) {
 	header := row.tableRow == 0
 	theme := c.Theme()
@@ -315,14 +327,7 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 			}
 			box = box.Role(role).Selectable()
 			if target, actionOK := tableCellTargetOf(preview, row, preview.doc.Blocks[row.block], index); actionOK {
-				v.noteTableCellBuilt(target)
-				box = box.Focusable().TabStop(true).Label(tableCellName(row, index, value, ok)).
-					Description(tableCellActionHint).HandleInput(v.tableCellInput(preview, target))
-				if box.Focused() {
-					box.Background(theme.Accent.Alpha(0.12))
-				} else if box.Hovered() {
-					box.Background(theme.Accent.Alpha(0.06))
-				}
+				v.bindTableCell(c, box, preview, row, target, value, ok)
 			}
 			box.Children(func() {
 				text := v.tableCellText(c, value, ok).FontSize(13).
@@ -367,14 +372,11 @@ func (v *View) drawStackedTableRow(c *ui.Context, preview previewSnapshot, row p
 				})
 				valueBox := ui.Box(c).Padding(3, 7).Selectable()
 				if target, actionOK := tableCellTargetOf(preview, row, preview.doc.Blocks[row.block], index); actionOK {
-					v.noteTableCellBuilt(target)
 					role := ui.RoleCell
 					if header {
 						role = ui.RoleColumnHeader
 					}
-					valueBox = valueBox.Role(role).Focusable().TabStop(true).
-						Label(tableCellName(row, index, value, ok)).Description(tableCellActionHint).
-						HandleInput(v.tableCellInput(preview, target))
+					v.bindTableCell(c, valueBox.Role(role), preview, row, target, value, ok)
 				}
 				valueBox.Children(func() {
 					text := v.tableCellText(c, value, ok).FontSize(13).

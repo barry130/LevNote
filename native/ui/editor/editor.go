@@ -46,7 +46,11 @@ type Editor struct {
 	// must only check current host ownership: no input settlement, focus,
 	// source snapshot, asynchronous work or reentry. Input admission runs first.
 	TabNavigation func() error
-	Copy          func(string) error
+	// PlanLineKey optionally specializes plain Enter and Tab/Shift+Tab. It
+	// must only plan against the current buffer on the UI thread. Returning
+	// false leaves single-selection editing to the ordinary key handler.
+	PlanLineKey func(ui.InputEvent) (text.LineEditPlanSet, bool, error)
+	Copy        func(string) error
 	// CopyThen, when supplied by a host, must call done on the UI goroutine.
 	// The default native path also waits for confirmed clipboard success.
 	CopyThen   func(string, func(error))
@@ -83,6 +87,7 @@ type Editor struct {
 	inputOwner                   inputOwner
 	nativeClient                 *nativeInputClient
 	longLineWarned               bool
+	typewriter                   bool
 	theme                        *ui.Theme
 	frameNow                     time.Time
 	blinkStart                   time.Time
@@ -335,6 +340,20 @@ func (e *Editor) SetSoftWrap(enabled bool) {
 	}
 	e.SoftWrap = enabled
 	e.invalidateStyle()
+}
+
+// SetTypewriter opts into centering the active visual row on caret reveals.
+// It is safe for a host to repeat the same setting on every view build.
+func (e *Editor) SetTypewriter(enabled bool) {
+	if e.typewriter == enabled {
+		return
+	}
+	e.typewriter = enabled
+	e.geometryGeneration++
+	if enabled && !e.dragging && !e.CompositionActive() {
+		e.revealCaret = true
+	}
+	e.services.Invalidate()
 }
 
 func (e *Editor) SetCaretBlink(enabled bool) {
@@ -719,7 +738,11 @@ func (e *Editor) UnmarkText() {
 		return
 	}
 	a := e.beginInputAction()
-	a.fail(e.settleSingleInput(a))
+	if err := e.settleSingleInput(a); err != nil {
+		a.fail(err)
+	} else if e.typewriter {
+		e.prepareInputSelection()
+	}
 	a.finish()
 }
 
@@ -1302,8 +1325,8 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		e.hasDesiredX = false
 		e.affinity = position.Affinity
 		pos := position.Index
-		e.selectInputAction(a, pos, ev.Mods&ui.Shift != 0)
 		e.dragging = true
+		e.selectInputAction(a, pos, ev.Mods&ui.Shift != 0)
 		if ev.Clicks == 2 && a.insideWord(pos) {
 			a.fail(e.Buffer.SetSelection(a.word(pos, -1, true), a.word(pos, 1, true)))
 		} else if ev.Clicks >= 2 {
@@ -1326,6 +1349,10 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		e.dragging = false
 		return ev.Button == 0
 	case ui.InputScroll:
+		if e.typewriter && (ev.DX != 0 || ev.DY != 0) {
+			// The user's wheel can supersede a reveal queued for this paint.
+			e.revealCaret = false
+		}
 		if e.SoftWrap {
 			e.ScrollY += ev.DY
 		} else if ev.Mods&ui.Shift != 0 {
@@ -1432,13 +1459,17 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			}
 			return true
 		case ui.KeyEnter:
-			if !e.ReadOnly {
-				e.newlineInputAction(a)
+			if e.ReadOnly || ev.Mods == 0 && e.applyLineKey(a, ev) {
+				return true
 			}
+			e.newlineInputAction(a)
 			return true
 		case ui.KeyTab:
 			if e.ReadOnly {
 				return false
+			}
+			if (ev.Mods == 0 || ev.Mods == ui.Shift) && e.applyLineKey(a, ev) {
+				return true
 			}
 			if extend {
 				e.commandInputAction(a, "outdent")

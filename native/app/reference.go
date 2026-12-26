@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"strings"
 
+	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
 	"levnote.local/native/ui/editor"
 )
@@ -202,6 +203,17 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 	}
 	host := editor.Host{
 		Buffer: buffer, ReadOnly: doc.ReadOnly, Path: doc.Path,
+		SourceFocusReturn: func(requested editor.View, c *ui.Context) func() {
+			binding := t.inputBinding
+			if requested == nil || requested != owner || t.Mode != "split" || !current(binding) || !input.InputFocused(c) {
+				return nil
+			}
+			return func() {
+				if a.Current() == t && t.Mode == "split" && current(binding) && input.InputActionError() == nil {
+					input.Focus()
+				}
+			}
+		},
 		SourceMutationError: func(requested editor.View) error {
 			binding := t.inputBinding
 			if requested == nil || owner != requested || !current(binding) {
@@ -263,7 +275,23 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 			return t == a.Current() && a.tabIsOpen(t) && t.View == owner && a.setMode(t, "source")
 		},
 		InsertLocalImage: func(owner editor.View) { a.insertLocalMarkdownImage(t, owner) },
+		PasteImage:       func(owner editor.View, services ui.Services) { a.pasteMarkdownImage(t, owner, services) },
 		MonoFont:         a.resolvedMonoFont,
+		FocusWriting:     func() bool { return a.focusWriting },
+		ReadingWidth:     a.readingColumnWidth,
+	}
+	if adapter != nil && adapter.ID == "markdown" && filepath.IsAbs(path) && !hasDoublePathRoot(path) && a.imageEnabled() {
+		host.BeginInlineImage = func(requested editor.View, syntax text.Range, complete func(editor.ImageResult, error)) (func(), error) {
+			binding, stamp := t.inputBinding, buffer.ChangeStamp()
+			live := func() bool {
+				return requested != nil && requested == owner && a.Current() == t && current(binding) &&
+					buffer.ChangeStamp() == stamp && a.imageEnabled()
+			}
+			if !live() || complete == nil {
+				return nil, errors.New("文档或图片视图已切换，请重新预览")
+			}
+			return a.beginInlineImage(t, syntax, live, complete)
+		}
 	}
 	if adapter != nil && adapter.SceneEngine != nil {
 		capability := *adapter.SceneEngine

@@ -51,6 +51,8 @@ var (
 	workbenchCloseIcon       = workbenchSVG(`<path d="M6 6l12 12M18 6 6 18"/>`)
 	workbenchArrowUpIcon     = workbenchSVG(`<path d="m18 15-6-6-6 6"/>`)
 	workbenchArrowDownIcon   = workbenchSVG(`<path d="m6 9 6 6 6-6"/>`)
+	workbenchBackIcon        = workbenchSVG(`<path d="M20 12H4m7-7-7 7 7 7"/>`)
+	workbenchForwardIcon     = workbenchSVG(`<path d="M4 12h16m-7-7 7 7-7 7"/>`)
 	workbenchReplaceIcon     = workbenchSVG(`<path d="M4 7h11m0 0-3-3m3 3-3 3M20 17H9m0 0 3-3m-3 3 3 3"/>`)
 	workbenchReplaceAllIcon  = workbenchSVG(`<path d="M4 6h12m0 0-2.5-2.5M16 6l-2.5 2.5M4 12h12m0 0-2.5-2.5M16 12l-2.5 2.5M20 18H8m0 0 2.5-2.5M8 18l2.5 2.5"/>`)
 	workbenchFolderFindIcon  = workbenchSVG(`<path d="M3 8V6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V11M3 8v10a2 2 0 0 0 2 2h6"/><circle cx="16.5" cy="16.5" r="3.25"/><path d="m19 19 2 2"/>`)
@@ -85,6 +87,8 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		return workbenchSaveIcon
 	case "file.saveAs":
 		return workbenchSaveCopyIcon
+	case "file.exportHTML":
+		return workbenchExportIcon
 	case "file.close", "language.cancel":
 		return workbenchCloseIcon
 	case "navigation.documents":
@@ -104,7 +108,9 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 	case "library.relations", "library.follow":
 		return workbenchLinkIcon
 	case "library.back":
-		return workbenchHistoryIcon
+		return workbenchBackIcon
+	case "library.forward":
+		return workbenchForwardIcon
 	case "fold.current":
 		return workbenchChevronIcon
 	case "fold.unfoldCurrent", "fold.unfoldAll":

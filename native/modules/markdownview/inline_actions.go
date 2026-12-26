@@ -17,10 +17,12 @@ var inlineActions = []struct {
 	label string
 	key   ui.Key
 	tip   string
+	icon  *ui.SVG
 }{
-	{markdown.InlineBold, "粗体", ui.KeyB, "粗体 / 取消粗体 · Ctrl+B"},
-	{markdown.InlineItalic, "斜体", ui.KeyI, "斜体 / 取消斜体 · Ctrl+I"},
-	{markdown.InlineCode, "行内代码", ui.KeyE, "行内代码 / 取消代码 · Ctrl+E"},
+	{markdown.InlineBold, "粗体", ui.KeyB, "粗体 / 取消粗体 · Ctrl+B", mdHistorySVG(`<path stroke-width="3" d="M6 4h8a4 4 0 0 1 0 8H6m0-8v16h9a4 4 0 0 0 0-8h-1"/>`)},
+	{markdown.InlineItalic, "斜体", ui.KeyI, "斜体 / 取消斜体 · Ctrl+I", mdHistorySVG(`<path d="M10 4h9M5 20h9M15 4 9 20"/>`)},
+	{markdown.InlineCode, "行内代码", ui.KeyE, "行内代码 / 取消代码 · Ctrl+E", codeTextIcon},
+	{markdown.InlineMark, "高亮", ui.KeyM, "高亮 / 取消高亮 · Ctrl+M", mdHistorySVG(`<path d="m10 17-4-4L16 3l5 5-10 10-1-1Zm-3-3-4 4 3 1 3-3M3 22h18"/>`)},
 }
 
 type inlineActionGesture struct {
@@ -186,8 +188,8 @@ func (v *View) drawInlineActions(c *ui.Context) {
 	}
 	draft := v.draft
 	for _, action := range inlineActions {
-		button := ui.Button(c.Key(string(action.kind)), action.label).Height(26).Padding(4, 8).KeepFocus().Tooltip(action.tip).
-			Disabled(v.host.ReadOnly || draft.ReadOnly)
+		button := mdGhostIconButton(c, string(action.kind), action.label, action.icon, action.tip,
+			v.host.ReadOnly || draft.ReadOnly).KeepFocus().KeyShortcuts(ui.Cmd, action.key)
 		button.HandleInput(func(event ui.InputEvent) bool {
 			if event.Kind == ui.InputPointerDown && event.Button == 0 && event.Mods == 0 {
 				v.inlineActionPress = inlineActionGesture{}

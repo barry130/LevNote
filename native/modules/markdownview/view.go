@@ -37,6 +37,7 @@ type View struct {
 	draft                          *editor.Editor
 	editBuffer                     *text.Buffer
 	editVersion                    uint64
+	syncedDraft                    text.ChangeStamp
 	editSpan                       text.Range // UTF-16 range of the latest synchronized field
 	editGuard                      text.Range // enclosing syntax cannot change under the draft
 	editBase                       string
@@ -98,6 +99,8 @@ type View struct {
 	tableWindowKnown               bool
 	tablePaneCompact               bool
 	hasLinks                       bool
+	picture                        *inlinePicture
+	tocPress                       tocGesture
 	notes                          readingNotes
 	hasTables                      bool
 	outline                        *outlineSource
@@ -124,6 +127,9 @@ func Adapter() editor.Adapter {
 }
 
 func (v *View) refresh() {
+	if v.picture != nil && !v.picture.current(v) {
+		v.clearPicture()
+	}
 	if v.host.Buffer == nil {
 		return
 	}
@@ -190,6 +196,8 @@ func (v *View) refresh() {
 }
 
 func (v *View) Release() {
+	v.clearPicture()
+	v.tocPress = tocGesture{}
 	v.slash = slashState{}
 	referenceRefusal := v.referenceClickRefusal
 	v.inlineActionPress = inlineActionGesture{}
@@ -330,13 +338,18 @@ func (v *View) Export(format string) ([]byte, error) {
 }
 
 func (v *View) readingPadX() float32 {
-	if v.readingWidth > 820 {
-		return min(float32(140), max(float32(28), (v.readingWidth-760)/2))
-	}
+	margin := float32(18)
 	if v.readingWidth > 560 {
-		return 28
+		margin = 28
 	}
-	return 18
+	column := float32(760)
+	if v.host.ReadingWidth != nil {
+		column = v.host.ReadingWidth()
+	}
+	if column <= 0 {
+		return margin
+	}
+	return max(margin, (v.readingWidth-column)/2)
 }
 
 func (v *View) Draw(c *ui.Context) {
@@ -389,6 +402,9 @@ func (v *View) Draw(c *ui.Context) {
 	if !v.tableWindowKnown || windowWidth != v.tableWindowWidth || windowHeight != v.tableWindowHeight {
 		// A changed window or an unknown first frame starts conservatively.
 		// The List's committed rectangle supplies the next frame's real width.
+		if v.tableWindowWidth != windowWidth {
+			v.readingWidth = 0
+		}
 		v.tableWindowWidth, v.tableWindowHeight, v.tableWindowKnown = windowWidth, windowHeight, true
 		v.tableViewport, v.tableViewportKnown = 0, false
 	}
@@ -398,6 +414,7 @@ func (v *View) Draw(c *ui.Context) {
 	// Use the committed pane, which excludes the app toolbar, status row
 	// and any format warning. Keep the compact layout through warning changes.
 	compactCell := v.cellEdit != nil && v.tablePaneCompact
+	focused := v.host.FocusWriting != nil && v.host.FocusWriting()
 	gap := float32(4)
 	if compactCell {
 		gap = 2
@@ -435,30 +452,26 @@ func (v *View) Draw(c *ui.Context) {
 		if v.hasLinks {
 			linkHint += "链接 / 图片引用：Ctrl/Cmd+点击 · Tab 后 Enter"
 		}
+		if linkHint != "" {
+			hint += "\n" + linkHint
+		}
 		if compactCell {
-			ui.Text(c, hint).Shrink(0).Padding(0, 12).FontSize(11).TextColor(c.Theme().TextMuted)
-			if linkHint != "" {
-				ui.Text(c, linkHint).Shrink(0).Padding(0, 12).FontSize(11).TextColor(c.Theme().TextMuted).
-					SingleLine().Description(linkHint).Tooltip(linkHint)
-			}
 			ui.Row(c.Key("compact-table-toolbar")).Role(ui.RoleToolbar).Label("Markdown 预览工具栏").Padding(0, 6).Gap(4).AlignItems(ui.Center).Shrink(0).Children(func() {
+				ui.Text(c, "ⓘ").Label("预览操作提示").Description(hint).Tooltip(hint).FontSize(14).TextColor(c.Theme().TextMuted).Shrink(0)
 				v.drawHistoryControls(c, history)
 				c.Resolve(v.historyControls).Padding(0).MinWidth(0).Grow(1)
 				if !v.host.ReadOnly && !v.doc.Partial {
 					addParagraphClicked = mdGhostIconButton(c, "compact-add-paragraph", "添加段落", mdAddParagraphIcon, "在文档末尾添加新段落", false).Clicked()
 				}
 			})
-		} else {
-			insertLocalImageClicked := false
+		} else if !focused {
+			insertLocalImageClicked, pasteImageClicked := false, false
 			ui.Row(c.Key("markdown-microbar")).Role(ui.RoleToolbar).Label("Markdown 预览工具栏").Padding(6, padX, 2, padX).Gap(8).AlignItems(ui.Center).Shrink(0).Children(func() {
 				if v.host.ReadOnly {
-					ui.Text(c, hint).FontSize(11.5).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1)
+					ui.Text(c, "只读预览").Description(hint).Tooltip(hint).FontSize(11.5).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1)
 				} else {
 					ui.Text(c, "ⓘ").Label("预览操作提示").Description(hint).Tooltip(hint).
 						FontSize(14).TextColor(c.Theme().TextMuted).SingleLine().Shrink(0)
-				}
-				if linkHint != "" {
-					ui.Text(c, "· "+linkHint).FontSize(11).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1).Tooltip(linkHint)
 				}
 				ui.Spacer(c)
 				v.drawHistoryControls(c, history)
@@ -466,9 +479,15 @@ func (v *View) Draw(c *ui.Context) {
 				if !v.host.ReadOnly && !v.doc.Partial && v.host.InsertLocalImage != nil {
 					insertLocalImageClicked = mdGhostIconButton(c, "insert-local-image", "插入图片", mdInsertImageIcon, "插入本地图片", false).Clicked()
 				}
+				if !v.host.ReadOnly && !v.doc.Partial && v.host.PasteImage != nil {
+					pasteImageClicked = mdGhostIconButton(c, "paste-image", "粘贴图片", mdPasteImageIcon, "在阅读视图粘贴图片 · Ctrl+V", false).
+						KeyShortcuts(ui.Cmd, ui.KeyV).KeepFocus().Clicked()
+				}
 			})
 			if insertLocalImageClicked {
 				v.host.InsertLocalImage(v)
+			} else if pasteImageClicked {
+				v.host.PasteImage(v, c.Services())
 			}
 		}
 		if v.notes.limited {
@@ -499,6 +518,14 @@ func (v *View) Draw(c *ui.Context) {
 				panel.Shrink(1).MinHeight(0)
 			}
 			panel.Children(func() { v.drawDraft(c, compactCell) })
+			// Wait for the draft's first layout before revealing the row. A
+			// request made during cell activation uses the old, taller viewport.
+			if edit := v.cellEdit; edit != nil && edit.reveal {
+				edit.reveal = false
+				if row := v.caretRow(v.editSpan.Start()); row >= 0 && v.rows[row].id == edit.target.rowID {
+					v.list.ScrollIntoView(row)
+				}
+			}
 		}
 		if v.doc.Partial {
 			message := partialSourceGuidance
@@ -522,7 +549,9 @@ func (v *View) Draw(c *ui.Context) {
 		// flush a draft and invalidate the next preview, but this pass continues
 		// to use one immutable parser/row snapshot and its original identities.
 		preview := previewSnapshot{v.doc, v.rows, v.docBuffer, v.version}
-		list := ui.List(c.Key("preview-list"), v.list, len(preview.rows)).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Padding(9, padX, 13, padX).Gap(0).
+		// Keep the top inset outside the scrollport. Otherwise ScrollTo(Start)
+		// leaves a sliver of the previous row visible on each restore.
+		list := ui.List(c.Key("preview-list"), v.list, len(preview.rows)).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
 			ItemKey(func(i int) any { return preview.rows[i].id }).Rows(func(row ui.ListRow) { v.drawPreviewRow(row.Context, preview, row.Index) })
 		if compactCell {
 			// Give the draft its natural height first. The virtualized preview
@@ -561,6 +590,7 @@ func (v *View) Draw(c *ui.Context) {
 			v.addParagraph()
 		}
 	})
+	v.pictureZoom(c.Key("picture-zoom"))
 	// A release whose pressed row disappeared before Clicked is finished after
 	// this pass. A visible matching button consumes it above when MyGo queues
 	// its click; no retained gesture can keep an obsolete preview forever.
@@ -621,8 +651,14 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 	}
 	panel.Background(c.Theme().Surface).Border(1, c.Theme().Focus).Radius(10).Children(func() {
 		if v.cellEdit != nil {
-			ui.Text(c, v.tableAlignmentPanelTitle(v.cellEdit)).FontSize(11).Bold().TextColor(c.Theme().TextMuted).
-				MaxLines(1).Ellipsis("…").Tooltip(v.cellEdit.label)
+			ui.Row(c).Wrap().Gap(4).AlignItems(ui.Center).Children(func() {
+				ui.Text(c, v.tableAlignmentPanelTitle(v.cellEdit)).FontSize(11).Bold().TextColor(c.Theme().TextMuted).
+					MaxLines(1).Ellipsis("…").Tooltip(v.cellEdit.label)
+				if !compact || v.draftError == nil && v.tableActionError == nil {
+					ui.Text(c, tableCellStagedNotice).FontSize(11).TextColor(c.Theme().TextMuted).
+						SingleLine().Description(tableCellSessionHint).Tooltip(tableCellStagedNotice + "\n" + tableCellSessionHint)
+				}
+			})
 		}
 		draft.ReadOnly = v.host.ReadOnly && !v.pendingDraft()
 		revealActions := false
@@ -655,16 +691,7 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 			return
 		}
 		if v.cellEdit != nil {
-			warning := v.draftError != nil || v.tableActionError != nil
-			if !compact || !warning {
-				tip := tableCellSessionHint
-				if compact {
-					tip = tableCellStagedNotice + "\n" + tableCellSessionHint
-				}
-				ui.Text(c, tableCellStagedNotice).FontSize(11).TextColor(c.Theme().TextMuted).
-					SingleLine().Description(tableCellSessionHint).Tooltip(tip)
-			}
-			if warning {
+			if v.draftError != nil || v.tableActionError != nil {
 				message, detail := "单元格未写回；草稿仍保留。", ""
 				if v.draftError != nil {
 					detail = v.draftError.Error()
@@ -699,7 +726,7 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		} else {
 			ui.Text(c, "修改已同步到文档").FontSize(11).TextColor(c.Theme().TextMuted)
 		}
-		ui.Row(c).Wrap().Gap(4).Children(func() {
+		ui.Row(c).Wrap().Gap(4).AlignItems(ui.Center).Children(func() {
 			inline := v.inlineDraftEligible()
 			v.drawInlineActions(c)
 			if !v.ownsDraft(owner) {
@@ -727,9 +754,12 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 			if (v.draftError != nil || v.cellEdit != nil) && ui.Button(c, discardFace).Label("放弃草稿").Height(26).Clicked() {
 				v.DiscardDraft()
 			}
+			if v.ownsDraft(owner) && v.cellEdit != nil {
+				v.drawTableActionHint(c, compact)
+			}
 		})
 		if v.ownsDraft(owner) {
-			v.drawTableActions(c, compact)
+			v.drawTableActions(c)
 			if revealActions && v.ownsDraft(owner) {
 				c.Resolve(v.tableActionHandle).ScrollIntoView()
 			}

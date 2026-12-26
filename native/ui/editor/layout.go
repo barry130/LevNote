@@ -560,6 +560,11 @@ func (p *sourceRevealLayout) commit(e *Editor) {
 	e.cachedBuffer, e.cachedShapeLimit, e.cachedGutter = p.buffer, p.limit, p.gutter
 	e.indexedLines, e.version, e.folds = p.indexed, p.version, p.folds
 	e.ScrollX, e.ScrollY, e.longLineWarned = p.scrollX, p.scrollY, p.longWarned
+	if e.typewriter {
+		// Keep the guarded commit free of shaping and host callbacks. The
+		// next paint knows the actual viewport after any fold controls change.
+		e.revealCaret = true
+	}
 }
 
 func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
@@ -572,7 +577,7 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 		e.resetGeometry()
 		e.revealCaret = true
 	}
-	if e.height != r.H && e.hasCollapsedFolds() {
+	if e.height != r.H && (e.typewriter || e.hasCollapsedFolds()) {
 		e.revealCaret = true
 	}
 	e.width, e.height = r.W, r.H
@@ -671,7 +676,7 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 			line++
 		}
 	})
-	height := float32(e.totalVisualRows())*e.rowHeight() + 24
+	height := e.scrollHeight()
 	if height > r.H {
 		thumb := max(24, r.H*r.H/height)
 		y := r.Y + e.ScrollY/max(1, height-r.H)*(r.H-thumb)
@@ -681,6 +686,17 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 		e.folds.painted = e.foldIdentity()
 	}
 }
+
+// The last visual row needs half a viewport below its midpoint. Keep the
+// normal 12px top padding, including when the document fits on screen.
+func (e *Editor) scrollHeight() float32 {
+	bottom := float32(12)
+	if e.typewriter {
+		bottom = max(bottom, (e.height-e.rowHeight())/2)
+	}
+	return float32(e.totalVisualRows())*e.rowHeight() + 12 + bottom
+}
+
 func (e *Editor) clampScroll() {
 	if e.SoftWrap {
 		e.ScrollX = 0
@@ -690,7 +706,7 @@ func (e *Editor) clampScroll() {
 	if e.width <= 0 || e.height <= 0 {
 		return
 	}
-	total := float32(e.totalVisualRows())*e.rowHeight() + 24
+	total := e.scrollHeight()
 	e.ScrollY = max(0, min(e.ScrollY, total-e.height))
 }
 func (e *Editor) ensureCaret() {
@@ -700,12 +716,29 @@ func (e *Editor) ensureCaret() {
 	}
 	l := e.lineAt(line, column)
 	caret := l.layout.CaretAt(ui.TextCaretPosition{Index: column - l.windowStart, Affinity: e.affinity})
-	y := 12 + float32(e.visualBase(line))*e.rowHeight() + caret.Y
-	if y < e.ScrollY {
-		e.ScrollY = y
+	center := e.typewriter && e.height > 0 && !e.CompositionActive() && !e.dragging
+	if center && e.SoftWrap {
+		// Unvisited paragraphs count as one row. Shape just the visible
+		// predecessors above the caret before calculating its visual base,
+		// so their first paint cannot push the requested row offscreen.
+		remaining := (e.height-e.rowHeight())/2 - caret.Y
+		for previous := line - 1; previous >= 0 && remaining >= 0; previous-- {
+			previous = e.nextVisible(previous, -1)
+			remaining -= float32(e.line(previous).rows) * e.rowHeight()
+		}
 	}
-	if e.height > 0 && y+e.rowHeight()+12 > e.ScrollY+e.height {
-		e.ScrollY = max(0, y+e.rowHeight()+12-e.height)
+	y := 12 + float32(e.visualBase(line))*e.rowHeight() + caret.Y
+	if center {
+		e.ScrollY = max(0, y+(e.rowHeight()-e.height)/2)
+	} else if !e.typewriter {
+		// In typewriter mode even a preedit outside a manually scrolled
+		// viewport must wait for confirmed input before moving it back.
+		if y < e.ScrollY {
+			e.ScrollY = y
+		}
+		if e.height > 0 && y+e.rowHeight()+12 > e.ScrollY+e.height {
+			e.ScrollY = max(0, y+e.rowHeight()+12-e.height)
+		}
 	}
 	if e.SoftWrap || e.width <= 0 {
 		return
@@ -768,6 +801,15 @@ func (e *Editor) positionForPoint(p ui.Point) (ui.TextCaretPosition, bool) {
 func (e *Editor) IndexForPoint(p ui.Point) (int, bool) {
 	position, ok := e.positionForPoint(p)
 	return position.Index, ok
+}
+
+// ReadingFollowInputState reports only the native source-input conditions
+// that make following a caret safe for the reading pane.
+func (e *Editor) ReadingFollowInputState() (focused, composing, selecting bool) {
+	if e == nil {
+		return false, false, false
+	}
+	return e.focused, e.composing || e.CompositionActive(), e.dragging
 }
 
 func (e *Editor) moveVertical(delta int, extend bool) {

@@ -87,6 +87,19 @@ func (tabs *boundedTabs) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// A malformed position must never reject a recoverable text draft. Limit the
+// second decode to the longest possible nonnegative int (19 decimal digits).
+type readingOffsetHint int
+
+func (hint *readingOffsetHint) UnmarshalJSON(data []byte) error {
+	var offset int
+	if len(data) > 19 || json.Unmarshal(data, &offset) != nil || offset < 0 {
+		offset = 0
+	}
+	*hint = readingOffsetHint(offset)
+	return nil
+}
+
 // decodeTab discriminates by the raw record key, then decodes the appropriate
 // small branch. Ordinary text records still have exactly one draft-sized
 // unmarshal; binary records reject forbidden keys by presence, even when the
@@ -109,7 +122,7 @@ func decodeTab(data []byte, tab *Tab) error {
 		for key := range fields {
 			switch key {
 			case binaryRecordKey, binaryKindKey, binaryPathKey, binaryTitleKey, binaryPluginKey, binaryViewKey:
-			case binaryDraftKey, binaryEncodingKey, binaryBOMKey, binaryOriginalPathKey, binarySelectionKey, binaryScrollKey:
+			case binaryDraftKey, binaryEncodingKey, binaryBOMKey, binaryOriginalPathKey, binarySelectionKey, binaryScrollKey, binaryReadingKey, binaryReadingTopKey:
 				return errors.New("binary tab contains forbidden text field")
 			default:
 				return errors.New("binary tab contains unknown field")
@@ -134,9 +147,14 @@ func decodeTab(data []byte, tab *Tab) error {
 		*tab = binaryTab
 		return nil
 	}
-	if err := json.Unmarshal(data, tab); err != nil {
+	wire := struct {
+		*Tab
+		ReadingOffset readingOffsetHint `json:"readingOffset"`
+	}{Tab: tab}
+	if err := json.Unmarshal(data, &wire); err != nil {
 		return err
 	}
+	tab.ReadingOffset = int(wire.ReadingOffset)
 	if field, exists := fields["draftRef"]; exists {
 		if _, inline := fields["draft"]; inline || tab.Draft != nil {
 			return errors.New("tab contains both inline and external draft")

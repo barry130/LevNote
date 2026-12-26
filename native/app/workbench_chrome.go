@@ -17,7 +17,7 @@ const (
 
 // Keep a useful document width without changing the persisted sidebar preference.
 func (a *App) workbenchSidebarWidth(c *ui.Context) float32 {
-	if a.SidebarCollapsed {
+	if a.SidebarCollapsed || a.focusWriting {
 		return 0
 	}
 	width, _ := c.Size()
@@ -191,12 +191,23 @@ func workbenchFileIcon(name string) *ui.SVG {
 
 func (a *App) workbenchStatus(c *ui.Context) {
 	s := workbenchAppearance(a.Dark)
+	if !hasWritingStats(a) {
+		a.writing.key, a.writing.ready, a.writing.open = writingKey{}, false, false
+	}
 	width, _ := c.Size()
 	ui.Row(c.Key("status")).Height(workbenchStatusHeight).Shrink(0).Padding(0, 14).Gap(8).Clip().
 		Background(s.Shell).TextColor(s.StatusText).AlignItems(ui.Center).Children(func() {
 		message := a.Message
+		if a.focusWriting && a.Current() != nil {
+			ui.Text(c, a.Current().Name).MaxWidth(width * 0.25).MinWidth(0).SingleLine().Ellipsis("…").FontSize(11.5).TextColor(s.StatusText)
+			if message == "已打开 "+a.Current().Name {
+				message = ""
+			}
+		}
 		if message == "" {
 			switch {
+			case a.focusWriting:
+				message = ""
 			case a.Root != "":
 				message = "Ctrl+Shift+F 搜索工作区 · F1 命令面板"
 			case a.Current() != nil:
@@ -213,6 +224,9 @@ func (a *App) workbenchStatus(c *ui.Context) {
 			if t.isBinary() {
 				a.binaryStatus(c, t).FontSize(11.5).TextColor(s.StatusText).Shrink(0)
 			} else {
+				if hasWritingStats(a) {
+					a.writingButton(c, t, s)
+				}
 				if width >= 900 || a.Message == "" {
 					line, col, _ := t.Doc.Buffer.LineColumn(t.Doc.Buffer.Selection().Head)
 					position := fmt.Sprintf("第 %d 行，第 %d 列", line+1, col+1)
@@ -255,6 +269,12 @@ func (a *App) workbenchStatus(c *ui.Context) {
 			if issuesBtn.Clicked() {
 				a.ShowIssues = !a.ShowIssues
 			}
+		}
+		if canUseTypewriter(a) {
+			a.typewriterButton(c)
+		}
+		if canFocusWriting(a) {
+			a.focusButton(c)
 		}
 	})
 }

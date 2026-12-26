@@ -9,6 +9,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/text"
+	"levnote.local/native/ui/editor"
 )
 
 func (a *App) View(c *ui.Context) {
@@ -31,6 +32,7 @@ func (a *App) View(c *ui.Context) {
 	a.expireFindFocus()
 	a.processOpenDocuments()
 	a.processCommandPalette()
+	a.updateNoteSuggestions(c)
 	a.processLibrary()
 	a.processSourceLanguageActions()
 	if a.ShowPlugins && a.ShowFind {
@@ -40,6 +42,12 @@ func (a *App) View(c *ui.Context) {
 		a.closeGoToLine()
 	}
 	a.shortcuts(c)
+	if !canFocusWriting(a) {
+		a.focusWriting = false
+	}
+	if tab := a.Current(); a.focusWriting || a.ShowPlugins || tab == nil || tab.Mode == "source" || tab.Adapter == nil || tab.Adapter.ID != "markdown" {
+		a.readingWidthOpen = false
+	}
 	a.cancelHiddenListFocus()
 	a.cancelHiddenSourceLanguageListFocus()
 	a.consumeHistoryNotices()
@@ -54,22 +62,31 @@ func (a *App) View(c *ui.Context) {
 	if a.SidebarCollapsed {
 		sheetMarginLeft = sheetMarginRight
 	}
+	if a.focusWriting {
+		sheetMarginLeft, sheetMarginRight, sheetMarginBottom, sheetRadius = 0, 0, 0, 0
+	}
 	ui.Column(c).Fill().Background(style.Shell).Children(func() {
 		ui.Row(c).Grow(1).MinHeight(0).AlignItems(ui.Stretch).Children(func() {
-			a.sidebar(c)
+			if !a.focusWriting {
+				a.sidebar(c)
+			}
 			// The fixed status row remains visually authoritative when a rich
 			// editor is squeezed below its preferred content height.
 			ui.Column(c.Key("main")).Grow(1).MinWidth(0).MinHeight(0).ClipY().Children(func() {
-				a.workbenchHeader(c)
+				if !a.focusWriting {
+					a.workbenchHeader(c)
+				}
 				// Floating rounded workspace sheet: separates calm matte chrome
 				// from the crisp porcelain/graphite reading & editing canvas.
-				ui.Column(c.Key("workspace-sheet")).Grow(1).MinWidth(0).MinHeight(0).
+				sheet := ui.Column(c.Key("workspace-sheet")).Grow(1).MinWidth(0).MinHeight(0).
 					Margin(0, sheetMarginRight, sheetMarginBottom, sheetMarginLeft).
 					Radius(sheetRadius).Background(style.Canvas).
 					Border(1, style.SheetBorder).
 					InsetShadow(0, 1, 0, 0, style.Specular).
 					Shadow(0, 4, 24, -6, style.SheetShadow).
-					Clip().Children(func() {
+					Clip().ObserveInput(a.observeNoteInput)
+				a.bindNoteSuggestions(c, sheet)
+				sheet.Children(func() {
 					if a.exportJob != nil {
 						ui.Row(c.Key("export-progress")).Height(36).Shrink(0).Padding(4, 16).Gap(8).AlignItems(ui.Center).
 							Background(style.Card).DrawOver(func(p *ui.Painter, r ui.Rect) {
@@ -139,6 +156,7 @@ func (a *App) View(c *ui.Context) {
 	a.openDocumentsDialog(c)
 	a.commandPaletteDialog(c)
 	a.libraryDialog(c)
+	a.htmlExportDialog(c)
 }
 func (a *App) sidebar(c *ui.Context) {
 	if a.SidebarCollapsed {
@@ -173,23 +191,24 @@ func (a *App) sidebar(c *ui.Context) {
 					a.NewDocument("drawio")
 				}
 			})
-			if workbenchIconButton(c, "sidebar-collapse", "收起侧栏", workbenchSidebarIcon, false, false, "收起侧栏 · Ctrl+B").KeyShortcuts(ui.Cmd, ui.KeyB).Clicked() {
-				a.SidebarCollapsed = true
+			if workbenchIconButton(c, "sidebar-collapse", "收起侧栏", workbenchSidebarIcon, false, a.outlineBrowser.composing, "收起侧栏 · Ctrl+B").KeyShortcuts(ui.Cmd, ui.KeyB).Clicked() {
+				a.toggleSidebar()
 			}
 		})
 		ui.Row(c.Key("sidebar-mode-wrap")).Role(ui.RoleNavigation).Label("工作区导航").Shrink(0).Padding(2, 12, 8, 12).Children(func() {
 			kitSegmentTrack(c, "sidebar-mode-track", 32, s).FillWidth().Children(func() {
 				filesActive := !a.ShowOutline && !a.ShowPlugins
-				if workbenchLabeledSegment(c, "activity-files", "文件", "文件树", workbenchFilesIcon, filesActive, false, "文件树", s).Grow(1).Clicked() {
+				if workbenchLabeledSegment(c, "activity-files", "文件", "文件树", workbenchFilesIcon, filesActive, a.outlineBrowser.composing, "文件树", s).Grow(1).Clicked() {
 					a.setOutlineVisible(false)
 					a.ShowPlugins = false
 				}
 				outlineActive := a.ShowOutline && !a.ShowPlugins
-				if workbenchLabeledSegment(c, "activity-outline", "大纲", "文档大纲", workbenchOutlineIcon, outlineActive, a.Current().isBinary() && !a.ShowOutline, "文档大纲", s).Grow(1).Clicked() {
+				if workbenchLabeledSegment(c, "activity-outline", "大纲", "文档大纲", workbenchOutlineIcon, outlineActive, a.Current().isBinary() && !a.ShowOutline, "文档大纲 · Ctrl+Shift+L", s).
+					KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyL).Grow(1).Clicked() {
 					a.setOutlineVisible(true)
 					a.ShowPlugins = false
 				}
-				if workbenchLabeledSegment(c, "activity-library", "搜索", "工作区线索", workbenchFolderFindIcon, a.library.open, false, "搜索工作区 · Ctrl+Shift+F", s).
+				if workbenchLabeledSegment(c, "activity-library", "搜索", "工作区线索", workbenchFolderFindIcon, a.library.open && a.library.insert == nil, false, "搜索工作区 · Ctrl+Shift+F", s).
 					KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyF).Grow(1).KeepFocus().Clicked() {
 					a.openLibrary("")
 				}
@@ -410,6 +429,9 @@ func (a *App) treeRow(c *ui.Context, entry Entry, state workbenchTreeFileState, 
 			kitStatusDot(c, s.Theme.Warning).Role(ui.RoleText).Label("未保存：" + entry.Name)
 		}
 	})
+	row.PopoverMenu(func(m *ui.Menu) {
+		a.fileCopyMenu(c, m, entry.Name, entry.Path, entry.Directory)
+	})
 	kitTooltip(c, row, entry.Name, s)
 }
 
@@ -430,6 +452,8 @@ func (a *App) activateTreeEntry(i int) {
 func (a *App) tabs(c *ui.Context) {
 	s := a.appearance()
 	var activeTab ui.Element
+	var move tabMove
+	canOrganize := !a.outlineBrowser.composing && a.openDocumentsAllowed() == nil
 	activeTabID, closeIndex := 0, -1
 	maxTitleWidth := float32(210)
 	if width, _ := c.Size(); width < 840 {
@@ -450,6 +474,10 @@ func (a *App) tabs(c *ui.Context) {
 					tab.Background(s.Elevated).Border(1, s.SheetBorder).
 						InsetShadow(0, 1, 0, 0, s.Specular).
 						Shadow(0, 2, 8, -2, s.ControlShadow)
+				}
+				if canOrganize {
+					a.tabDropTarget(tab, i, s.Theme.Focus, &move)
+					tab.PopoverMenu(func(m *ui.Menu) { a.tabMenu(c, m, i, &move, &closeIndex) })
 				}
 				tab.Children(func() {
 					iconColor := kitFileAccent(t.Name, s)
@@ -473,6 +501,9 @@ func (a *App) tabs(c *ui.Context) {
 					b.Children(func() {
 						ui.Text(c, t.Name).SingleLine().MinWidth(0).Ellipsis(workbenchFileEllipsis(t.Name))
 					})
+					if canOrganize && len(a.Tabs) > 1 {
+						b.Drag(tabDrag{t}).KeepFocus()
+					}
 					if active {
 						b.Current(ui.CurrentItem).FontWeight(500).TextColor(s.Theme.Text).Background(ui.Color{})
 					} else {
@@ -505,7 +536,13 @@ func (a *App) tabs(c *ui.Context) {
 	})
 	// Closing compacts and clears the live backing slice. Finish building it
 	// first, then let the next pass choose the surviving tab.
-	if closeIndex >= 0 && a.CloseTab(closeIndex) {
+	if closeIndex >= 0 {
+		if a.CloseTab(closeIndex) {
+			c.Invalidate()
+		}
+		return
+	}
+	if a.moveTab(move) {
 		c.Invalidate()
 		return
 	}
@@ -864,18 +901,54 @@ func (a *App) issues(c *ui.Context) {
 	})
 }
 func (a *App) shortcuts(c *ui.Context) {
-	if a.library.open {
+	if a.library.open || a.outlineBrowser.composing || a.htmlExport.panel != nil {
+		return
+	}
+	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyE) && canExportHTML(a) && !c.ShortcutRepeated() {
+		a.openHTMLExport()
 		return
 	}
 	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyF) {
 		a.openLibrary("")
 		return
 	}
+	if c.Shortcut(ui.Cmd, ui.KeyK) && !c.ShortcutRepeated() {
+		a.openNotePicker(c)
+		return
+	}
+	if c.Shortcut(ui.Cmd, ui.KeySlash) && !c.ShortcutRepeated() {
+		a.toggleReading()
+		return
+	}
+	if !c.FocusTakesText() && c.Shortcut(ui.Cmd, ui.KeyV) && !c.ShortcutRepeated() &&
+		canToggleReading(a) && a.Current().Mode == "preview" && !a.ShowSettings && !a.ShowIssues &&
+		!a.commandPalette.open && !a.openDocuments.open && !a.ShowGoToLine && !a.ShowFind && a.modalDepth == 0 {
+		tab := a.Current()
+		a.pasteMarkdownImage(tab, tab.View, c.Services())
+		return
+	}
+	if c.Shortcut(ui.Alt, ui.KeyLeft) && canReturnNote(a) && !c.ShortcutRepeated() {
+		a.returnNote()
+		return
+	}
+	if c.Shortcut(ui.Alt, ui.KeyRight) && canForwardNote(a) && !c.ShortcutRepeated() {
+		a.forwardNote()
+		return
+	}
 	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyP) || c.Shortcut(0, ui.KeyF1) {
 		a.openCommandPalette()
 	}
-	if c.Shortcut(ui.Cmd, ui.KeyB) {
-		a.SidebarCollapsed = !a.SidebarCollapsed
+	if c.Shortcut(0, ui.KeyF8) && !c.ShortcutRepeated() {
+		a.toggleWritingFocus()
+	}
+	if c.Shortcut(0, ui.KeyF9) && !c.ShortcutRepeated() {
+		a.toggleTypewriter()
+	}
+	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyL) && !c.ShortcutRepeated() && commandHasText(a) {
+		a.showSidebar(a.focusWriting || a.SidebarCollapsed || !a.ShowOutline || a.ShowPlugins)
+	}
+	if c.Shortcut(ui.Cmd, ui.KeyB) && !c.ShortcutRepeated() {
+		a.toggleSidebar()
 	}
 	if c.Shortcut(ui.Cmd, ui.KeyP) {
 		a.quickOpen()
@@ -913,7 +986,11 @@ func (a *App) shortcuts(c *ui.Context) {
 	// The focused numeric field must receive Escape so an active IME can
 	// cancel its candidates without closing the panel underneath it.
 	findOwnsEscape := a.ShowFind && a.findPanel.FocusWithin(c)
-	if !a.ShowGoToLine && !findOwnsEscape && c.Shortcut(0, ui.KeyEscape) {
+	if !a.ShowGoToLine && !findOwnsEscape && !a.outlineOwnsEscape(c) && c.Shortcut(0, ui.KeyEscape) {
+		if a.focusWriting && !a.ShowFind && !a.ShowSettings && !a.ShowIssues && !a.ShowPlugins && !a.commandPalette.open &&
+			!a.openDocuments.open && !a.writing.open && !a.sourceCompositionActive(a.Current()) {
+			a.focusWriting = false
+		}
 		if a.ShowFind {
 			a.cancelFind()
 		}
@@ -927,6 +1004,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		a.binaryDocumentView(c, t)
 		return
 	}
+	t.Editor.SetTypewriter(a.typewriter && !t.ByteInspector)
 	observer0 := t.Editor.OnChange
 	hostTerminalSeal, hostSealValid := captureEditorTerminalSeal(t.Editor)
 	mountTabID, mountDoc, mountInput := t.ID, t.Doc, t.Editor
@@ -998,9 +1076,16 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		return
 	}
 	s := a.appearance()
-	ui.Row(c.Key("document-toolbar")).Height(40).Shrink(0).Padding(0, 12).Gap(8).AlignItems(ui.Center).Background(s.Canvas).DrawOver(func(p *ui.Painter, r ui.Rect) {
+	toolbar := ui.Row(c.Key("document-toolbar")).Height(40).Shrink(0).Padding(0, 12).Gap(8).AlignItems(ui.Center).Background(s.Canvas).DrawOver(func(p *ui.Painter, r ui.Rect) {
 		p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.SoftBorder, 0)
-	}).Children(func() {
+	})
+	if a.focusWriting {
+		toolbar.Height(0).Clip()
+	}
+	toolbar.Children(func() {
+		if a.focusWriting {
+			return
+		}
 		name, detail := t.Adapter.Name, t.Adapter.Name
 		if t.MatchedPlugin.Declarative {
 			name = t.SourceCapabilityBadge
@@ -1020,13 +1105,20 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 				{"source", "源码", "源码", "源码视图", workbenchCodeIcon},
 				{"split", "分屏", "分屏", "分屏对照视图", workbenchSplitIcon},
 			} {
+				shortcut := t.Adapter.ID == "markdown" && (mode.id == "source" && t.Mode != "source" || mode.id == "preview" && t.Mode == "source")
+				if shortcut {
+					mode.tip += " · Ctrl+/"
+				}
 				b := workbenchLabeledSegment(c, "mode-"+mode.id, mode.face, mode.label, mode.icon, mode.id == t.Mode, false, mode.tip, s).Height(24)
+				if shortcut {
+					b.KeyShortcuts(ui.Cmd, ui.KeySlash)
+				}
 				if b.Clicked() {
 					if mode.id == t.Mode {
 						currentModeClicked = true
 						return
 					}
-					if a.setMode(t, mode.id) {
+					if a.switchDocumentMode(t, mode.id) {
 						if mountModeTarget == "" {
 							mountModeTarget = mode.id
 							mountPhaseBinding = t.inputBinding
@@ -1038,9 +1130,22 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		if currentModeClicked {
 			return
 		}
+		if t.Adapter.ID == "markdown" && t.Mode != "source" {
+			if t.Mode == "split" {
+				a.splitFollowButton(c, t)
+			}
+			a.readingWidthButton(c, s)
+		}
+		if canInsertNote(a) && workbenchIconButton(c, "document-link", "插入双链", workbenchLinkIcon, false, false, "插入双链 · Ctrl+K").KeyShortcuts(ui.Cmd, ui.KeyK).KeepFocus().Clicked() {
+			a.openNotePicker(c)
+		}
 		if len(t.Adapter.Exports) > 0 {
 			access, tooltip := "导出", "导出当前文档"
 			disabled := a.exportJob != nil
+			html := supportsHTMLExport(t)
+			if html {
+				tooltip = "导出 HTML · Ctrl+Shift+E"
+			}
 			if capability := t.Adapter.ExportEngine; capability != nil && capability.RequiresView {
 				tooltip = "导出当前选择的图纸页面（SVG）"
 				access = "导出图纸当前页面"
@@ -1056,11 +1161,18 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			}
 			button := workbenchIconButton(c, "document-export", access, workbenchExportIcon, false, disabled, tooltip).
 				Width(28).Height(28).Radius(8).Border(1, s.SheetBorder)
+			if html {
+				button.KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyE).KeepFocus()
+			}
 			if !button.Hovered() && !button.Pressed() {
 				button.Background(s.Elevated).InsetShadow(0, 1, 0, 0, s.Specular).Shadow(0, 1, 3, -1, s.ControlShadow)
 			}
-			if button.Clicked() {
-				a.exportCurrent()
+			if button.Clicked() && a.Current() == t {
+				if html {
+					a.openHTMLExport()
+				} else {
+					a.exportCurrent()
+				}
 			}
 		}
 	})
@@ -1120,6 +1232,15 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			return
 		}
 	}
+	if a.library.position != nil || t.revealReadingCaret {
+		t.reading = readingPosition{}
+	}
+	if t.revealReadingCaret {
+		t.revealReadingCaret = false
+		if reader, ok := t.View.(editor.ReadingNavigator); ok {
+			reader.RevealReadingCaret()
+		}
+	}
 	a.applyGraphClue(t)
 	warnings := t.View.Warnings()
 	t.ViewWarnings = append(t.ViewWarnings[:0], warnings...)
@@ -1157,12 +1278,16 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 				a.bindSourceLanguageShortcut(t)
 				t.Editor.View(c.Key(t.ID))
 			})
+			a.followSplitSource(c, t)
+			t.resumeReading()
 			ui.Column(c).Grow(1).BorderWidth(0, 0, 0, 1).BorderColor(c.Theme().Border).Children(func() { t.View.Draw(c.Key(t.ID)) })
+			t.rememberSplitInput(c)
 		})
 	} else {
 		// The first warning can appear while native input is composing. A
 		// conditional sibling must not change the view's identity and drop
 		// its focus, marked input or inspector scroll position.
+		t.resumeReading()
 		t.View.Draw(c.Key(t.ID))
 	}
 }
@@ -1186,6 +1311,9 @@ func (a *App) setMode(t *Tab, mode string) bool {
 		return false
 	}
 	t.Mode = mode
+	t.revealReadingCaret = false
+	t.reading = readingPosition{}
+	t.splitDraft = text.BaselineID{}
 	a.bindSourceInput(t)
 	a.markPersistPending()
 	return true

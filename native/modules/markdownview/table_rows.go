@@ -31,15 +31,20 @@ func planTableRowAction(source string, plan tableCellPlan, action markdown.Table
 	return tableActionPatch{edits: []tableActionEdit{{rng: patch.Range, value: patch.Text}}}, nil
 }
 
+var (
+	tableAddRow    = mdHistorySVG(`<rect x="3" y="3" width="18" height="10" rx="2"/><path d="M3 8h18M12 16v6m-3-3h6"/>`)
+	tableRemoveRow = mdHistorySVG(`<rect x="3" y="3" width="18" height="10" rx="2"/><path d="M3 8h18M8 19h8"/>`)
+)
+
 func (v *View) drawTableRowButtons(c *ui.Context, edit *tableCellEdit, draft *editor.Editor) {
-	ui.Row(c.Key("table-row-actions")).Gap(8).Children(func() {
+	tableButtonGroup(c, "table-row-actions").Children(func() {
 		for _, action := range []markdown.TableRowAction{markdown.TableRowInsertAfter, markdown.TableRowDelete} {
-			face, name, tip := "插入行", "在下方插入行", "表头会在分隔行后插入第一条数据行；其他行在当前行后插入。"
+			icon, name, tip := tableAddRow, "在下方插入行", "表头下方会插入第一条数据行"
 			if action == markdown.TableRowDelete {
-				face, name, tip = "删此行", "删除此数据行", "删除当前数据行，保留其他行的原始内容和行尾。"
+				icon, name, tip = tableRemoveRow, "删除此数据行", "表头不可删除"
 			}
 			disabled := v.host.ReadOnly || action == markdown.TableRowDelete && edit.target.row == 0
-			button := ui.Button(c.Key(action), face).Label(name).Height(26).FontSize(11).Tooltip(tip).Disabled(disabled)
+			button := tableIconButton(c, name, icon, tip, disabled)
 			if action == markdown.TableRowInsertAfter {
 				button.Bind(&v.tableActionHandle)
 			}

@@ -23,6 +23,7 @@ const (
 	tableActionRow tableActionKind = iota
 	tableActionAlignment
 	tableActionColumn
+	tableActionSort
 )
 
 type tableAction struct {
@@ -30,9 +31,13 @@ type tableAction struct {
 	row       markdown.TableRowAction
 	alignment markdown.TableAlignment
 	column    markdown.TableColumnAction
+	ascending bool
 }
 
 func (a tableAction) refusal() string {
+	if a.kind == tableActionSort {
+		return "排序未完成"
+	}
 	if a.kind == tableActionAlignment {
 		return "对齐未修改"
 	}
@@ -175,6 +180,8 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 		patch, err = planTableAlignmentAction(source, plan, g.action.alignment)
 	case tableActionColumn:
 		patch, err = planTableColumnAction(source, plan, g.action.column)
+	case tableActionSort:
+		patch, err = planTableSortAction(source, plan, g.column, g.action.ascending)
 	default:
 		patch, err = planTableRowAction(source, plan, g.action.row)
 	}
@@ -345,7 +352,7 @@ func (v *View) bindTableAction(c *ui.Context, button ui.Element, action tableAct
 	}
 }
 
-func (v *View) drawTableActions(c *ui.Context, compact bool) {
+func (v *View) drawTableActionHint(c *ui.Context, compact bool) {
 	edit, draft := v.cellEdit, v.draft
 	if edit == nil || draft == nil {
 		return
@@ -368,15 +375,31 @@ func (v *View) drawTableActions(c *ui.Context, compact bool) {
 			face = "F6 表格操作 · 表头不能删除"
 		}
 	}
-	label := ui.Text(c, face).Height(30).FontSize(11).MaxLines(2).Description(hint).Tooltip(hint).TextColor(c.Theme().TextMuted)
-	if compact {
-		// Keep one slot across native blur/confirmation so a held button
-		// still occupies the same point when MyGo delivers pointer-up.
-		label.Height(18).SingleLine()
-	} else if v.tableViewportKnown && !tableRowUsableForGrid(v, edit.target.columns) {
-		label.Height(20).SingleLine()
+	// Reserve the same space across native focus changes. The button under
+	// the pointer must stay put while an IME composition is confirmed.
+	ui.Text(c, face).Height(18).SingleLine().FontSize(11).Description(hint).Tooltip(hint).TextColor(c.Theme().TextMuted)
+}
+
+func (v *View) drawTableActions(c *ui.Context) {
+	edit, draft := v.cellEdit, v.draft
+	if edit == nil || draft == nil {
+		return
 	}
-	v.drawTableRowButtons(c, edit, draft)
-	v.drawTableColumnButtons(c, edit, draft)
-	v.drawTableAlignmentButtons(c, edit, draft)
+	ui.Row(c.Key("table-actions")).Role(ui.RoleToolbar).Label("表格操作").Wrap().Gap(6).Children(func() {
+		v.drawTableRowButtons(c, edit, draft)
+		v.drawTableColumnButtons(c, edit, draft)
+		v.drawTableAlignmentButtons(c, edit, draft)
+		v.drawTableSortButtons(c, edit, draft)
+	})
+}
+
+// Wrap whole groups on narrow panes, keeping native focus traversal in the
+// same order as the visible tools. Each hit target is at least 32 by 26.
+func tableButtonGroup(c *ui.Context, key string) ui.Element {
+	return ui.Row(c.Key(key)).Shrink(0).Gap(2).Radius(7).Background(c.Theme().SurfaceHover.Alpha(0.48))
+}
+
+func tableIconButton(c *ui.Context, label string, icon *ui.SVG, detail string, disabled bool) ui.Element {
+	button := mdGhostIconButton(c, label, label, icon, label+" · "+detail, disabled)
+	return button.Width(32).Height(26)
 }

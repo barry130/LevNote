@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/transfer"
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/text"
@@ -28,8 +29,14 @@ import (
 func requireMarkdownImageReference(t *testing.T, tester *ui.Tester, alt, target string) {
 	t.Helper()
 	info, ok := tester.AccessByRole(ui.RoleLink, "图片引用："+alt)
+	want := "图片引用（不内嵌显示）；Ctrl/Cmd+点击或 Tab 后 Enter 打开：" + target
+	_, preview := tester.Find("预览图片：" + alt)
+	_, collapse := tester.Find("收起图片：" + alt)
+	if preview || collapse {
+		want = "打开原图 · Ctrl/Cmd+点击或 Tab 后 Enter：" + target
+	}
 	if !ok || !info.Focusable || info.Disabled || info.Offscreen || info.Bounds.W <= 0 ||
-		info.Description != "图片引用（不内嵌显示）；Ctrl/Cmd+点击或 Tab 后 Enter 打开："+target {
+		info.Description != want {
 		t.Fatalf("registered image reference unavailable: %+v texts=%q", info, tester.Texts())
 	}
 }
@@ -221,6 +228,143 @@ func TestMarkdownLocalImageImportReportsPickerFailure(t *testing.T) {
 		a.Current().Doc.Buffer.String() != source || a.Current().Doc.Dirty() {
 		t.Fatalf("native image-picker failure was hidden or changed the source: message=%q source=%q",
 			a.Message, a.Current().Doc.Buffer.String())
+	}
+}
+
+func TestMarkdownPasteImagePublishesOnceAndPreservesBytes(t *testing.T) {
+	const body = "# 调研笔记\r\n\r\n记录窗口里的细节。\r\n\r\n"
+	for _, action := range []string{"toolbar", "shortcut"} {
+		t.Run(action, func(t *testing.T) {
+			content := append([]byte{0xef, 0xbb, 0xbf}, []byte(body)...)
+			f := openRealMarkdownLinks(t, content, 760, 504, false)
+			a, tab, tester := f.app, f.tab, f.tester
+			image := imageFixture(t, filepath.Join(t.TempDir(), "截图.png"), "PNG")
+			buffer := tab.Doc.Buffer
+			end := buffer.LenUTF16()
+			if err := buffer.SetSelection(end, end); err != nil {
+				t.Fatal(err)
+			}
+			var reads int
+			tester.SetClipboardData(transfer.New(transfer.NewItem(transfer.Lazy(transfer.PNG, func() ([]byte, error) {
+				reads++
+				return image, nil
+			}))))
+			tester.Frame()
+			if reads != 0 {
+				t.Fatal("building the preview read the clipboard")
+			}
+			if action == "toolbar" {
+				pickerClick(t, tester, "粘贴图片")
+			} else {
+				tester.Key(ui.Cmd, ui.KeyV)
+			}
+			tester.Frame()
+			after := buffer.String()
+			if reads != 1 || !tab.Doc.Dirty() || buffer.History().UndoDepth != 1 || !strings.HasPrefix(after, body+"![图片](") || !strings.HasSuffix(after, ".png)") {
+				t.Fatalf("bad clipboard edit: reads=%d text=%q message=%q", reads, after, a.Message)
+			}
+			href := strings.TrimSuffix(strings.TrimPrefix(after, body+"![图片]("), ")")
+			ref := resolveLocalReference(f.sourcePath, href)
+			if ref.kind != referenceLocal || !strings.HasPrefix(href, "./links.assets/") {
+				t.Fatalf("expected a relative attachment, got %q", href)
+			}
+			if got, err := readAssetFile(ref.path); err != nil || !bytes.Equal(got, image) {
+				t.Fatalf("screenshot bytes changed: %v", err)
+			}
+			settleMarkdownImageReader(t, a, tester)
+			requireMarkdownImageReference(t, tester, "图片", href)
+			if _, ok := tester.Find("放大查看：图片"); !ok || tester.HasText(after[len(body):]) || len(tab.View.Warnings()) != 0 {
+				t.Fatalf("paste did not show a thumbnail: %q %q", tester.Texts(), tab.View.Warnings())
+			}
+			if action == "toolbar" {
+				knowledgeCapture(t, tester, "clipboard-image-760", "调研笔记", "粘贴图片")
+			}
+			tester.Key(ui.Cmd, ui.KeyZ)
+			if buffer.String() != body || tab.Doc.Dirty() || buffer.Selection().Head != end {
+				t.Fatalf("undo: source=%q selection=%v want=%d history=%v message=%q", buffer.String(), buffer.Selection(), end, buffer.History(), a.Message)
+			}
+			tester.Key(ui.Cmd, ui.KeyY)
+			if buffer.String() != after || !a.Save(tab, false) {
+				t.Fatal("redo/save failed", a.Message)
+			}
+			if got, err := os.ReadFile(f.sourcePath); err != nil || !bytes.Equal(got, append(content, after[len(body):]...)) {
+				t.Fatalf("save changed BOM or line endings: %q, %v", got, err)
+			}
+			clickMarkdownLink(t, tester, "图片引用：图片")
+			settleMarkdownImageReader(t, a, tester)
+			if a.Current().path() != ref.path || a.Current().ImageWidth != 40 || a.Current().ImageHeight != 24 {
+				t.Fatalf("pasted image did not open: %s", a.Message)
+			}
+		})
+	}
+}
+
+func TestMarkdownPasteImageRefusesStaleOrUnsafeTargets(t *testing.T) {
+	const body = "# 笔记\n\n"
+	for _, test := range []struct {
+		name, hint string
+		reads      int
+	}{
+		{"unsaved", "保存", 0}, {"readonly", "只读", 0}, {"selection", "选区", 0},
+		{"missing", "剪贴板", 0}, {"bad", "图片", 1}, {"switched", "变化", 1},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			f := openRealMarkdownLinks(t, []byte(body), 1024, 650, test.name == "readonly")
+			a, tab, tester := f.app, f.tab, f.tester
+			switch test.name {
+			case "unsaved":
+				tab = a.add(document.New(body), "新建.md", "")
+			case "selection":
+				if err := tab.Doc.Buffer.SetSelection(0, 1); err != nil {
+					t.Fatal(err)
+				}
+			}
+			tester.Frame()
+			var reads int
+			image := imageFixture(t, filepath.Join(t.TempDir(), "原图.png"), "PNG")
+			if test.name == "missing" {
+				tester.SetClipboard("普通文字")
+			} else {
+				tester.SetClipboardData(transfer.New(transfer.NewItem(transfer.Lazy(transfer.PNG, func() ([]byte, error) {
+					reads++
+					switch test.name {
+					case "switched":
+						a.add(document.New(body), "另外一篇.md", "")
+					case "bad":
+						return []byte("not an image"), nil
+					}
+					return image, nil
+				}))))
+			}
+			a.Message = ""
+			tester.Key(ui.Cmd, ui.KeyV)
+			tester.Frame()
+			if reads != test.reads || !strings.Contains(a.Message, test.hint) || tab.Doc.Buffer.String() != body || tab.Doc.Buffer.CanUndo() || a.Current().Doc.Buffer.String() != body {
+				t.Fatalf("rejected paste: reads=%d message=%q source=%q", reads, a.Message, tab.Doc.Buffer.String())
+			}
+			if entries, err := os.ReadDir(filepath.Join(filepath.Dir(f.sourcePath), "links.assets")); len(entries) != 0 || err != nil && !errors.Is(err, os.ErrNotExist) {
+				t.Fatalf("unexpected attachment: %v %v", entries, err)
+			}
+		})
+	}
+}
+
+func TestMarkdownPasteImageRespectsTextInput(t *testing.T) {
+	a, tab, tester, _ := openMarkdownInlineApp(t, 1060, 720, false)
+	var reads int
+	tester.SetClipboardData(transfer.New(transfer.NewItem(transfer.Bytes(transfer.Text, []byte("新标题")),
+		transfer.Lazy(transfer.PNG, func() ([]byte, error) {
+			reads++
+			return nil, errors.New("unexpected clipboard read")
+		}))))
+	tester.Key(ui.Cmd, ui.KeyV)
+	tester.Frame()
+	if reads != 0 || !strings.HasPrefix(tab.Doc.Buffer.String(), "# 新标题\r\n") {
+		t.Fatalf("normal paste intercepted: reads=%d text=%q", reads, tab.Doc.Buffer.String())
+	}
+	pickerClick(t, tester, "粘贴图片")
+	if reads != 0 || !strings.Contains(a.Message, "完成") || !strings.HasPrefix(tab.Doc.Buffer.String(), "# 新标题\r\n") {
+		t.Fatalf("independent draft bypassed: reads=%d message=%q", reads, a.Message)
 	}
 }
 

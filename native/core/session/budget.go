@@ -181,12 +181,22 @@ func tabEncodedLength(tab Tab, draftSize int) int {
 	if tab.Scroll != 0 {
 		total += len(`,"scroll":`) + floatBytes(tab.Scroll)
 	}
+	if tab.ReadingOffset != 0 {
+		total += len(`,"readingOffset":`) + intBytes(tab.ReadingOffset)
+	}
+	if tab.ReadingAtTop {
+		total += len(`,"readingAtTop":true`)
+	}
 	return total
 }
 
 func preferencesEncodedLength(p Preferences) int {
 	total := len(`{"wordWrap":}`) + boolBytes(p.WordWrap) + optionalStringBytes("theme", p.Theme) +
-		optionalStringBytes("fontFamily", p.FontFamily) + optionalStringBytes("monoFontFamily", p.MonoFontFamily)
+		optionalStringBytes("fontFamily", p.FontFamily) + optionalStringBytes("monoFontFamily", p.MonoFontFamily) +
+		optionalStringBytes("readingWidth", p.ReadingWidth)
+	if p.Typewriter {
+		total += len(`,"typewriter":true`)
+	}
 	if p.FontSize != 0 {
 		total += len(`,"fontSize":`) + floatBytes(p.FontSize)
 	}
@@ -356,6 +366,9 @@ func validatePreferences(p Preferences) error {
 	}
 	if !finite(p.SidebarWidth) || (p.SidebarWidth != 0 && (p.SidebarWidth < 160 || p.SidebarWidth > 640)) {
 		return errors.New("invalid session sidebar width")
+	}
+	if !validReadingWidth(p.ReadingWidth) {
+		return errors.New("invalid session reading width")
 	}
 	for _, family := range []string{p.FontFamily, p.MonoFontFamily} {
 		if family == "" {
