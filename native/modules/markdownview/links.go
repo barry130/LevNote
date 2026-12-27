@@ -381,6 +381,9 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 		}
 	}
 	linkColor := linkForeground(c.Theme())
+	if v.appearance.Theme != nil {
+		linkColor = v.appearance.Theme.Focus
+	}
 	link := ui.Text(c, label).TextColor(linkColor).Underline().Role(ui.RoleLink).
 		Label(name).Tooltip(tip).Disabled(unavailable != "")
 	if target.imageCard {

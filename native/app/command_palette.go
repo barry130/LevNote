@@ -79,6 +79,7 @@ var workbenchCommands = []workbenchCommand{
 	{"view.typewriter", "视图：切换打字机模式", "typewriter 光标居中", "F9", canUseTypewriter, (*App).toggleTypewriter},
 	{"view.statistics", "视图：字数统计", "words count 字符 行数 阅读时长 statistics", "", hasWritingStats, func(a *App) { a.writing.open = true }},
 	{"view.theme", "外观：切换明暗主题", "theme dark light", "", nil, func(a *App) { a.Dark = !a.Dark; a.markPersistPending() }},
+	{"view.readingStyle", "外观：阅读主题与排版", "markdown 文档主题 正文字号 行距 段落间距 宽度 typography", "", nil, (*App).openReadingSettings},
 	{"view.wrap", "外观：切换自动换行", "word wrap", "", nil, func(a *App) { a.SoftWrap = !a.SoftWrap; a.applyEditorPreferences(); a.markPersistPending() }},
 	{"view.lineNumbers", "外观：切换行号显示", "line numbers", "", nil, func(a *App) { a.LineNumbers = !a.LineNumbers; a.applyEditorPreferences(); a.markPersistPending() }},
 	{"view.font.increase", "外观：增大编辑字号", "font zoom increase", "", nil, func(a *App) { a.font(1) }},

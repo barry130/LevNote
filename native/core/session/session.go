@@ -23,23 +23,26 @@ const MaxDraftBytes = 4 << 20
 const MaxDraftAggregateBytes = MaxBytes
 const MaxStoredDraftBytes = MaxDraftAggregateBytes
 const MaxTabs = 100
+const MaxReadingHistory = 100
 const MaxFontFamilyBytes = 256
 
 type Preferences struct {
-	Theme                string  `json:"theme,omitempty"`
-	FontSize             float32 `json:"fontSize,omitempty"`
-	FontFamily           string  `json:"fontFamily,omitempty"`
-	MonoFontFamily       string  `json:"monoFontFamily,omitempty"`
-	LineNumbers          *bool   `json:"lineNumbers,omitempty"`
-	WordWrap             bool    `json:"wordWrap"`
-	SidebarWidth         float32 `json:"sidebarWidth,omitempty"`
-	ReadingWidth         string  `json:"readingWidth,omitempty"`
-	ReadingFontSize      float32 `json:"readingFontSize,omitempty"`
-	ReadingLineSpacing   float32 `json:"readingLineSpacing,omitempty"`
-	Typewriter           bool    `json:"typewriter,omitempty"`
-	HideSelectionToolbar bool    `json:"hideSelectionToolbar,omitempty"`
-	OnlyMarkdownFiles    bool    `json:"onlyMarkdownFiles,omitempty"`
-	HideDotEntries       bool    `json:"hideDotEntries,omitempty"`
+	Theme                string           `json:"theme,omitempty"`
+	FontSize             float32          `json:"fontSize,omitempty"`
+	FontFamily           string           `json:"fontFamily,omitempty"`
+	MonoFontFamily       string           `json:"monoFontFamily,omitempty"`
+	LineNumbers          *bool            `json:"lineNumbers,omitempty"`
+	WordWrap             bool             `json:"wordWrap"`
+	SidebarWidth         float32          `json:"sidebarWidth,omitempty"`
+	ReadingWidth         string           `json:"readingWidth,omitempty"`
+	ReadingFontSize      float32          `json:"readingFontSize,omitempty"`
+	ReadingLineSpacing   float32          `json:"readingLineSpacing,omitempty"`
+	ReadingStyle         ReadingStyle     `json:"readingStyle,omitzero"`
+	ReadingHistory       *[]ReadingRecord `json:"readingHistory,omitzero"`
+	Typewriter           bool             `json:"typewriter,omitempty"`
+	HideSelectionToolbar bool             `json:"hideSelectionToolbar,omitempty"`
+	OnlyMarkdownFiles    bool             `json:"onlyMarkdownFiles,omitempty"`
+	HideDotEntries       bool             `json:"hideDotEntries,omitempty"`
 }
 
 func validReadingWidth(width string) bool {
@@ -65,6 +68,7 @@ type Tab struct {
 	Scroll        float32           `json:"scroll,omitempty"`
 	ReadingOffset int               `json:"readingOffset,omitempty"` // First visible Markdown block in UTF-16 units. Zero means top.
 	ReadingAtTop  bool              `json:"readingAtTop,omitempty"`
+	ReadingStyle  ReadingStyle      `json:"readingStyle,omitzero"`
 	PluginID      string            `json:"pluginId,omitempty"`
 	View          string            `json:"view,omitempty"`
 	binary        *BinaryTab

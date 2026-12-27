@@ -764,11 +764,25 @@ func piecesOf(value string) []piece {
 }
 func makePiece(data *chunk, start, end int) piece {
 	value := data.value[start:end]
+	// Piece values are validated UTF-8 before they reach here. Leading bytes
+	// count code points, and F0-F4 marks the supplementary code points that
+	// occupy two UTF-16 units.
 	var hash uint64
+	units, lines := 0, 0
 	for i := 0; i < len(value); i++ {
-		hash = hash*257 + uint64(value[i]) + 1
+		byteValue := value[i]
+		hash = hash*257 + uint64(byteValue) + 1
+		if byteValue == '\n' {
+			lines++
+		}
+		if utf8.RuneStart(byteValue) {
+			units++
+			if byteValue >= 0xf0 && byteValue <= 0xf4 {
+				units++
+			}
+		}
 	}
-	return piece{data, start, end, UTF16Len(value), strings.Count(value, "\n"), hash}
+	return piece{data, start, end, units, lines, hash}
 }
 func pow257(n int) uint64 {
 	result, base := uint64(1), uint64(257)

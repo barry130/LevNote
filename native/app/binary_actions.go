@@ -335,6 +335,7 @@ func (a *App) completeBinaryExplicit(j *binaryJob, out binaryOutput) {
 	}
 	t := a.appendBinary(out, j.name, j.notice)
 	a.Active = len(a.Tabs) - 1
+	a.ShowPlugins = false
 	a.closeFind()
 	a.setOutlineVisible(false)
 	a.closeGoToLine()

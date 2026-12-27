@@ -236,11 +236,9 @@ func (a *App) selectOpenDuplicate(path string, request openRequest) bool {
 		}
 		if a.selectChecked(index, beforeSelect) {
 			a.acknowledgeReopen(request.reopen)
+			a.Message = "文件已在标签中打开：" + tab.Name
 			if request.reveal != nil {
 				a.revealTab(tab, *request.reveal)
-			}
-			if request.reopen != nil {
-				a.Message = "文件已在标签中打开：" + tab.Name
 			}
 		}
 		return true

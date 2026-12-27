@@ -122,7 +122,7 @@ func decodeTab(data []byte, tab *Tab) error {
 		for key := range fields {
 			switch key {
 			case binaryRecordKey, binaryKindKey, binaryPathKey, binaryTitleKey, binaryPluginKey, binaryViewKey:
-			case binaryDraftKey, binaryEncodingKey, binaryBOMKey, binaryOriginalPathKey, binarySelectionKey, binaryScrollKey, binaryReadingKey, binaryReadingTopKey:
+			case binaryDraftKey, binaryEncodingKey, binaryBOMKey, binaryOriginalPathKey, binarySelectionKey, binaryScrollKey, binaryReadingKey, binaryReadingTopKey, "readingStyle":
 				return errors.New("binary tab contains forbidden text field")
 			default:
 				return errors.New("binary tab contains unknown field")

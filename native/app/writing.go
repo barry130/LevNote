@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/egoist/mygo/ui"
+	"levnote.local/native/core/session"
 	"levnote.local/native/core/text"
 	"levnote.local/native/ui/editor"
 )
@@ -56,26 +57,53 @@ func (a *App) readingColumnWidth() float32 {
 }
 
 func (a *App) readingWidthButton(c *ui.Context, s workbenchStyle) {
+	tab := a.readingTab()
+	if tab == nil {
+		return
+	}
 	button := workbenchIconButton(c, "reading-width", "阅读宽度", readingWidthIcon, a.readingWidthOpen, false,
 		"阅读宽度、正文字号与行距").KeepFocus()
 	if button.Clicked() {
+		a.readingThemeOpen = false
 		a.readingWidthOpen = !a.readingWidthOpen
+		a.readingQuickGlobal = tab.readingStyle == (session.ReadingStyle{})
 	}
 	if !a.readingWidthOpen {
 		return
 	}
+	style := tab.readingStyle
+	if a.readingQuickGlobal {
+		tab = nil
+		style = session.ReadingStyle{}
+	}
+	effective := a.effectiveReadingStyle(style)
 	ui.PopoverBase(c.Key("reading-width-menu"), button, &a.readingWidthOpen, func(panel ui.Element) {
 		panel.Label("选择阅读排版").Width(310).Radius(12).Background(s.Elevated).Border(1, s.SheetBorder).
 			Shadow(0, 8, 24, -4, ui.RGBA(0, 0, 0, 0.22)).KeepFocus()
 		ui.Column(c).FillWidth().Padding(10, 12, 12, 12).Gap(8).Children(func() {
+			kitSegmentTrack(c, "quick-reading-scope", 32, s).FillWidth().Children(func() {
+				if workbenchSegmentButton(c, "document", "当前文档", "当前文档", tab != nil, false, s).Grow(1).KeepFocus().Clicked() {
+					a.readingQuickGlobal = false
+				}
+				if workbenchSegmentButton(c, "global", "全局默认", "全局默认", tab == nil, false, s).Grow(1).KeepFocus().Clicked() {
+					a.readingQuickGlobal = true
+				}
+			})
 			ui.Text(c, "阅读宽度").FontSize(12).FontWeight(500).TextColor(s.Subtle)
 			kitSegmentTrack(c, "width-options", 34, s).FillWidth().Children(func() {
 				for _, option := range readingWidths {
-					active := a.readingWidth == option.id
+					active := max(0, effective.Width) == int(option.width)
 					item := workbenchSegmentButton(c, "width-"+option.id, option.label, option.label, active, false, s).Grow(1).KeepFocus()
 					if item.Clicked() {
 						a.readingWidthOpen = false
-						if !active {
+						if tab != nil {
+							style.Width = int(option.width)
+							if style.Width == 0 {
+								style.Width = -1
+							}
+							a.setReadingStyle(tab, style)
+						} else if !active {
+							a.readingDefaults.Width = 0
 							a.readingWidth = option.id
 							a.markPersistPending()
 						}
@@ -85,16 +113,25 @@ func (a *App) readingWidthButton(c *ui.Context, s workbenchStyle) {
 			ui.Text(c, "正文字号").FontSize(12).FontWeight(500).TextColor(s.Subtle)
 			kitSegmentTrack(c, "reading-font-size-options", 34, s).FillWidth().Children(func() {
 				for _, option := range readingFontSizes {
-					active := a.readingFontSize == option.size
+					active := effective.Size == int(option.size)
 					label := option.label
 					if option.size == 0 {
 						label = "默认字号"
+						if tab != nil {
+							active = style.Size == 0
+						}
+					} else if tab != nil && style.Size == 0 {
+						active = false
 					}
 					item := workbenchSegmentButton(c, fmt.Sprintf("reading-font-size-%g", option.size), label, label, active, false, s).
 						Grow(1).KeepFocus()
 					if item.Clicked() {
 						a.readingWidthOpen = false
-						if !active {
+						if tab != nil {
+							style.Size = int(option.size)
+							a.setReadingStyle(tab, style)
+						} else if !active {
+							a.readingDefaults.Size = 0
 							a.readingFontSize = option.size
 							a.markPersistPending()
 						}
@@ -104,12 +141,19 @@ func (a *App) readingWidthButton(c *ui.Context, s workbenchStyle) {
 			ui.Text(c, "行距").FontSize(12).FontWeight(500).TextColor(s.Subtle)
 			kitSegmentTrack(c, "reading-line-spacing-options", 34, s).FillWidth().Children(func() {
 				for _, option := range readingLineSpacings {
-					active := a.readingLineSpacing == option.value
+					active := float32(effective.LineHeight)/100 == option.value
+					if tab != nil && style.LineHeight == 0 {
+						active = option.value == 0
+					}
 					item := workbenchSegmentButton(c, fmt.Sprintf("reading-line-spacing-%g", option.value), option.label, option.label+"行距", active, false, s).
 						Grow(1).KeepFocus()
 					if item.Clicked() {
 						a.readingWidthOpen = false
-						if !active {
+						if tab != nil {
+							style.LineHeight = int(option.value*100 + 0.5)
+							a.setReadingStyle(tab, style)
+						} else if !active {
+							a.readingDefaults.LineHeight = 0
 							a.readingLineSpacing = option.value
 							a.markPersistPending()
 						}

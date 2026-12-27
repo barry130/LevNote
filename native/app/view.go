@@ -47,8 +47,9 @@ func (a *App) View(c *ui.Context) {
 	if !canFocusWriting(a) {
 		a.focusWriting = false
 	}
-	if tab := a.Current(); a.focusWriting || a.ShowPlugins || tab == nil || tab.Mode == "source" || tab.Adapter == nil || tab.Adapter.ID != "markdown" {
+	if tab := a.readingTab(); a.focusWriting || a.ShowPlugins || a.ShowSettings || tab == nil || tab.Mode == "source" {
 		a.readingWidthOpen = false
+		a.readingThemeOpen = false
 	}
 	a.cancelHiddenListFocus()
 	a.cancelHiddenSourceLanguageListFocus()
@@ -590,10 +591,14 @@ func (a *App) settingsDialog(c *ui.Context) {
 		backdropAlpha = 0.50
 	}
 	isFontsTab := a.settingsTab == "fonts"
+	isReadingTab := a.settingsTab == "reading"
 	maxW := float32(520)
 	maxH := float32(460)
 	if isFontsTab {
 		maxW = 680
+		maxH = 710
+	} else if isReadingTab {
+		maxW = 668
 		maxH = 710
 	}
 	shown := true
@@ -609,8 +614,12 @@ func (a *App) settingsDialog(c *ui.Context) {
 			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, "设置").Grow(1).FontSize(18).FontWeight(600).TextColor(s.Theme.Text)
 				kitSegmentTrack(c, "settings-tab-track", 32, s).Children(func() {
-					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", !isFontsTab, false, s).Clicked() {
+					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", !isFontsTab && !isReadingTab, false, s).Clicked() {
 						a.settingsTab = "general"
+					}
+					if workbenchSegmentButton(c, "settings-tab-reading", "阅读", "阅读主题与排版", isReadingTab, false, s).Clicked() {
+						a.settingsTab = "reading"
+						a.readingSettingsGlobal = a.readingTab() == nil
 					}
 					if workbenchSegmentButton(c, "settings-tab-fonts", "字体", "中英文字体与自定义字体设置", isFontsTab, false, s).Clicked() {
 						a.settingsTab = "fonts"
@@ -623,6 +632,10 @@ func (a *App) settingsDialog(c *ui.Context) {
 			})
 			if isFontsTab {
 				a.settingsFontsTab(c, s)
+				return
+			}
+			if isReadingTab {
+				a.readingSettings(c, s)
 				return
 			}
 			// Appearance section card
@@ -1184,6 +1197,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			if t.Mode == "split" {
 				a.splitFollowButton(c, t)
 			}
+			a.readingThemeButton(c, s, t)
 			a.readingWidthButton(c, s)
 		}
 		if canInsertNote(a) && workbenchIconButton(c, "document-link", "插入双链", workbenchLinkIcon, false, false, "插入双链 · Ctrl+K").KeyShortcuts(ui.Cmd, ui.KeyK).KeepFocus().Clicked() {

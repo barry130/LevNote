@@ -16,6 +16,7 @@ type CaptureOptions struct {
 	Scroll        float32
 	ReadingOffset int
 	ReadingAtTop  bool
+	ReadingStyle  ReadingStyle
 	OriginalPath  string
 	PluginID      string
 	View          string
@@ -71,6 +72,7 @@ func (b *SnapshotBuilder) AddDocumentWithOptions(doc *document.Document, options
 	tab := Tab{Path: doc.Path, Title: options.Title, Encoding: doc.Encoding,
 		BOM: doc.BOM, Selection: doc.Buffer.Selection(), Scroll: options.Scroll,
 		ReadingOffset: offset, ReadingAtTop: options.ReadingAtTop,
+		ReadingStyle: options.ReadingStyle,
 		OriginalPath: options.OriginalPath, PluginID: options.PluginID, View: options.View}
 	dirty := doc.Dirty()
 	if err := validateTabMetadata(tab, dirty); err != nil {
@@ -275,6 +277,14 @@ func clonePreferences(preferences Preferences) Preferences {
 	if preferences.LineNumbers != nil {
 		value := *preferences.LineNumbers
 		preferences.LineNumbers = &value
+	}
+	if preferences.ReadingHistory != nil {
+		var records []ReadingRecord
+		if *preferences.ReadingHistory != nil {
+			records = make([]ReadingRecord, len(*preferences.ReadingHistory))
+			copy(records, *preferences.ReadingHistory)
+		}
+		preferences.ReadingHistory = &records
 	}
 	return preferences
 }

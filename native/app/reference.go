@@ -278,9 +278,19 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 		PasteImage:       func(owner editor.View, services ui.Services) { a.pasteMarkdownImage(t, owner, services) },
 		MonoFont:         a.resolvedMonoFont,
 		FocusWriting:     func() bool { return a.focusWriting },
-		ReadingWidth:     a.readingColumnWidth,
-		ReadingTextSize:  func() float32 { return a.readingFontSize },
-		ReadingLineSpacing: func() float32 { return a.readingLineSpacing },
+		ReadingWidth: func() float32 {
+			return float32(max(0, a.effectiveReadingStyle(t.readingStyle).Width))
+		},
+		ReadingTextSize: func() float32 {
+			return float32(a.effectiveReadingStyle(t.readingStyle).Size)
+		},
+		ReadingLineSpacing: func() float32 {
+			return float32(a.effectiveReadingStyle(t.readingStyle).LineHeight) / 100
+		},
+		ReadingAppearance: func(base *ui.Theme) editor.ReadingAppearance {
+			style := a.effectiveReadingStyle(t.readingStyle)
+			return readingThemeByID(style.Theme).appearance(base, style)
+		},
 	}
 	if adapter != nil && adapter.ID == "markdown" && filepath.IsAbs(path) && !hasDoublePathRoot(path) && a.imageEnabled() {
 		host.BeginInlineImage = func(requested editor.View, syntax text.Range, complete func(editor.ImageResult, error)) (func(), error) {

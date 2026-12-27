@@ -108,6 +108,7 @@ func (a *App) openPublicationFormat(epub, docx bool) {
 		panel.options.Theme = markdown.HTMLClean
 	}
 	a.readingWidthOpen = false
+	a.readingThemeOpen = false
 	a.htmlExport.generation++
 	a.htmlExport.panel = panel
 }

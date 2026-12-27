@@ -131,6 +131,17 @@ type OutlineProvider interface {
 	GoToOutlineItem(id string) bool
 }
 
+// ReadingAppearance is resolved once per frame. A nil Theme inherits the
+// workbench. ProseFont applies to document rows, leaving controls legible.
+type ReadingAppearance struct {
+	Theme        *ui.Theme
+	ProseFont    string
+	CodeFont     string
+	Heading      ui.Color
+	HeadingScale float32
+	ParagraphGap float32
+}
+
 type Host struct {
 	Buffer           *text.Buffer
 	ReadOnly         bool
@@ -199,6 +210,7 @@ type Host struct {
 	// ReadingLineSpacing returns a prose line-height multiplier. Zero preserves
 	// the view's existing per-block line spacing.
 	ReadingLineSpacing func() float32
+	ReadingAppearance  func(base *ui.Theme) ReadingAppearance
 }
 type Adapter struct {
 	ID, Name string

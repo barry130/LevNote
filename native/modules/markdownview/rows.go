@@ -168,11 +168,17 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 	// Keep spacing on the individual blocks so grid rows can meet without
 	// a strip of document background between them.
 	paddingY := float32(6)
+	if v.appearance.ParagraphGap > 0 {
+		paddingY = v.appearance.ParagraphGap / 2
+	}
 	if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" &&
 		tableRowUsableForGrid(v, len(block.Table.Alignments)) {
 		paddingY = 0
 	}
 	row := ui.Column(c).Padding(paddingY, 8).Gap(4)
+	if v.appearance.ProseFont != "" {
+		row.Font(v.appearance.ProseFont)
+	}
 	if block.Kind == markdown.BlockFrontMatter {
 		row.KeepFocus()
 	}

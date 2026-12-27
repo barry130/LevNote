@@ -89,6 +89,7 @@ func (v *View) ownsFlushedDraft(owner draftOwner) bool {
 }
 
 func (v *View) clearDraft() bool {
+	v.cancelDraftPreviewFinish()
 	draft := v.draft
 	v.slash = slashState{}
 	v.tableActionEpoch++
@@ -259,6 +260,7 @@ func (v *View) flushDraft(actionReceipt bool) (draftFlushReceipt, error) {
 // A successful write can call Changed. Check that its caller still owns the
 // action before opening a panel, navigating, or starting a second edit.
 func (v *View) flushDraftAction() error {
+	v.cancelDraftPreviewFinish()
 	owner := v.draftOwner()
 	receipt, err := v.flushDraft(true)
 	if err != nil {

@@ -8,6 +8,9 @@ import (
 )
 
 func (v *View) monoFont() string {
+	if v != nil && v.appearance.CodeFont != "" {
+		return v.appearance.CodeFont
+	}
 	if v != nil && v.host.MonoFont != nil {
 		if family := v.host.MonoFont(); family != "" {
 			return family
@@ -59,8 +62,15 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		} else if level == 2 {
 			topPad = 10
 		}
+		size := v.readingTextSize(sizes[level])
+		if level < 2 && v.appearance.HeadingScale > 0 {
+			size *= v.appearance.HeadingScale
+		}
 		heading := v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
-			FontSize(v.readingTextSize(sizes[level])).FontWeight(600).Padding(topPad, 0, 4, 0).Selectable()
+			FontSize(size).FontWeight(600).Padding(topPad, 0, 4, 0).Selectable()
+		if v.appearance.Heading != ui.Transparent {
+			heading.TextColor(v.appearance.Heading)
+		}
 		if lineHeight, custom := v.readingLineHeight(1.36); custom {
 			heading.LineHeight(lineHeight)
 		}
@@ -90,12 +100,17 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		if theme.Dark {
 			quoteBg = ui.RGBA(255, 255, 255, 0.03)
 		}
+		bar := theme.TextMuted.Alpha(0.45)
+		if v.appearance.Theme != nil {
+			quoteBg = theme.Surface
+			bar = theme.Focus
+		}
 		lineHeight, _ := v.readingLineHeight(1.72)
 		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
 			Padding(12, 18, 12, 20).Radius(8).Background(quoteBg).
 			TextColor(theme.TextMuted).FontSize(v.readingTextSize(15)).LineHeight(lineHeight).Selectable().
 			DrawOver(func(p *ui.Painter, r ui.Rect) {
-				p.Fill(ui.Rect{X: r.X + 4, Y: r.Y + 8, W: 3, H: max(float32(0), r.H-16)}, theme.TextMuted.Alpha(0.45), 1.5)
+				p.Fill(ui.Rect{X: r.X + 4, Y: r.Y + 8, W: 3, H: max(float32(0), r.H-16)}, bar, 1.5)
 			})
 	case markdown.BlockDivider:
 		ui.Divider(c)

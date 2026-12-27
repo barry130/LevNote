@@ -102,6 +102,7 @@ type recoveryTabWire struct {
 	Scroll        float32           `json:"scroll,omitempty"`
 	ReadingOffset int               `json:"readingOffset,omitempty"`
 	ReadingAtTop  bool              `json:"readingAtTop,omitempty"`
+	ReadingStyle  ReadingStyle      `json:"readingStyle,omitzero"`
 	PluginID      string            `json:"pluginId,omitempty"`
 	View          string            `json:"view,omitempty"`
 	DraftRef      *draftRef         `json:"draftRef,omitempty"`
@@ -167,7 +168,8 @@ func recoveryTab(tab Tab) recoveryTabWire {
 		Encoding: tab.Encoding, BOM: tab.BOM,
 		Selection: selectionWire{Anchor: tab.Selection.Anchor, Head: tab.Selection.Head},
 		Scroll:    tab.Scroll, ReadingOffset: tab.ReadingOffset, ReadingAtTop: tab.ReadingAtTop,
-		PluginID: tab.PluginID, View: tab.View, DraftRef: tab.ref,
+		ReadingStyle: tab.ReadingStyle,
+		PluginID:     tab.PluginID, View: tab.View, DraftRef: tab.ref,
 	}
 	return wire
 }

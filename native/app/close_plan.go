@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/session"
@@ -50,6 +51,7 @@ func (a *App) sessionSeal(full bool) func() bool {
 	dark, font, wrap, numbers, sidebar := a.Dark, a.FontSize, a.SoftWrap, a.LineNumbers, a.SidebarWidth
 	readingWidth, typewriter := a.readingWidth, a.typewriter
 	readingFontSize, readingLineSpacing := a.readingFontSize, a.readingLineSpacing
+	defaults, readingHistory := a.readingDefaults, a.readingHistory
 	hideToolbar, markdownOnly, hideDot := a.hideSelectionToolbar, a.onlyMarkdownFiles, a.hideDotEntries
 	checks := make([]func() bool, len(tabs))
 	for i, t := range tabs {
@@ -63,6 +65,7 @@ func (a *App) sessionSeal(full bool) func() bool {
 			a.SoftWrap != wrap || a.LineNumbers != numbers || a.SidebarWidth != sidebar ||
 			a.readingWidth != readingWidth || a.typewriter != typewriter ||
 			a.readingFontSize != readingFontSize || a.readingLineSpacing != readingLineSpacing ||
+			a.readingDefaults != defaults || !slices.Equal(a.readingHistory, readingHistory) ||
 			a.hideSelectionToolbar != hideToolbar || a.onlyMarkdownFiles != markdownOnly ||
 			a.hideDotEntries != hideDot) {
 			return false
@@ -82,6 +85,7 @@ func sealSessionTab(t *Tab, full bool) func() bool {
 	}
 	id, doc, input, view, adapter := t.ID, t.Doc, t.Editor, t.View, t.Adapter
 	name, mode, original, outline := t.Name, t.Mode, t.OriginalPath, t.OutlineFactoryGeneration
+	readingStyle := t.readingStyle
 	binary, binaryPath, binaryKind, binaryGeneration := t.Binary, t.BinaryPath, t.BinaryKind, t.BinaryGeneration
 	inspector, plugin := t.ByteInspector, t.MatchedPlugin.ID
 	base := func() bool {
@@ -101,7 +105,7 @@ func sealSessionTab(t *Tab, full bool) func() bool {
 	version, selection, history := buffer.Version(), buffer.Selection(), buffer.History()
 	return func() bool {
 		return base() && doc.Buffer == buffer && input.Buffer == buffer && doc.Path == path &&
-			(!full || buffer.Version() == version && buffer.Selection() == selection && buffer.History() == history &&
+			(!full || t.readingStyle == readingStyle && buffer.Version() == version && buffer.Selection() == selection && buffer.History() == history &&
 				doc.Encoding == encoding && doc.BOM == bom && doc.ReadOnly == readonly && doc.IsNew == isNew && (token.Valid() && doc.SameBaseline(token) || !token.Valid() && !doc.DiskToken().Valid()))
 	}
 }

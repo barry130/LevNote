@@ -89,6 +89,11 @@ func (a *App) Restore() {
 	a.readingWidth = snapshot.Preferences.ReadingWidth
 	a.readingFontSize = snapshot.Preferences.ReadingFontSize
 	a.readingLineSpacing = snapshot.Preferences.ReadingLineSpacing
+	a.readingDefaults = snapshot.Preferences.ReadingStyle
+	a.readingHistory = nil
+	if records := snapshot.Preferences.ReadingHistory; records != nil {
+		a.readingHistory = *records
+	}
 	a.typewriter = snapshot.Preferences.Typewriter
 	a.customUIFontInput = a.resolvedUIFont()
 	a.customMonoFontInput = a.resolvedMonoFont()
@@ -171,6 +176,7 @@ func (a *App) Restore() {
 		t.OriginalPath = restored.OriginalPath
 		t.Editor.ScrollY = restored.Scroll
 		t.Mode = restored.View
+		t.readingStyle = saved.ReadingStyle
 		if t.Mode == "" {
 			t.Mode = "source"
 		}
@@ -265,6 +271,8 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		ReadingWidth:         a.readingWidth,
 		ReadingFontSize:      a.readingFontSize,
 		ReadingLineSpacing:   a.readingLineSpacing,
+		ReadingStyle:         a.readingDefaults,
+		ReadingHistory:       a.readingHistorySnapshot(),
 		Typewriter:           a.typewriter,
 		HideSelectionToolbar: a.hideSelectionToolbar,
 		OnlyMarkdownFiles:    a.onlyMarkdownFiles,
@@ -301,6 +309,7 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 				Path: t.Doc.Path, Title: t.Name, Encoding: t.Doc.Encoding, BOM: t.Doc.BOM,
 				Selection: t.Doc.Buffer.Selection(), Scroll: t.Editor.ScrollY,
 				OriginalPath: t.OriginalPath, PluginID: t.MatchedPlugin.ID, View: t.Mode,
+				ReadingStyle: t.readingStyle,
 			})
 		} else {
 			offset, known := t.readingPositionForSession()
@@ -308,6 +317,7 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 				Title: t.Name, Scroll: t.Editor.ScrollY, OriginalPath: t.OriginalPath,
 				ReadingOffset: offset, ReadingAtTop: known && offset == 0,
 				PluginID: t.MatchedPlugin.ID, View: t.Mode,
+				ReadingStyle: t.readingStyle,
 			})
 		}
 		if err == nil && !dropDraft {

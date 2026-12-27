@@ -17,6 +17,7 @@ const partialSourceGuidance = "Markdown 内容超过预览处理上限。完整�
 
 type View struct {
 	host                           editor.Host
+	appearance                     editor.ReadingAppearance
 	doc                            markdown.Document
 	version                        uint64
 	docBuffer                      *text.Buffer
@@ -63,6 +64,8 @@ type View struct {
 	scroll                         ui.ScrollState
 	frameRows                      int // rows built in the most recent pass; resource acceptance
 	list                           *ui.ListState
+	previewDraftPress              draftPreviewPress
+	previewDraftFinish             *draftPreviewFinish
 	rows                           []previewRow
 	nextRowID                      uint64
 	foldedFrontMatter              uint64
@@ -203,6 +206,7 @@ func (v *View) refresh() {
 }
 
 func (v *View) Release() {
+	v.cancelDraftPreviewFinish()
 	v.clearPicture()
 	v.tocPress = tocGesture{}
 	v.slash = slashState{}
@@ -360,6 +364,7 @@ func (v *View) readingPadX() float32 {
 }
 
 func (v *View) Draw(c *ui.Context) {
+	v.advanceDraftPreviewFinish(c)
 	history := v.historyTarget()
 	heldInlineGesture := v.linkActivation.buffer != nil
 	referenceRefusal := v.referenceClickRefusal
@@ -427,20 +432,49 @@ func (v *View) Draw(c *ui.Context) {
 		gap = 2
 	}
 	padX := v.readingPadX()
-	pane := ui.Column(c).Grow(1).MinHeight(0).Clip().Gap(gap).ObserveInput(func(event ui.InputEvent) {
+	if v.host.ReadingAppearance != nil {
+		v.appearance = v.host.ReadingAppearance(c.Theme())
+	}
+	// Theme the existing flex pane. The virtual list must keep its bounded
+	// viewport and its identity when the presentation changes.
+	var paneY, previewStart float32
+	pane := ui.Themed(c, v.appearance.Theme).Grow(1).MinHeight(0).Clip().Gap(gap).ObserveInput(func(event ui.InputEvent) {
 		v.observeInlineReferenceInput(event)
 		v.observeTableActionInput(event)
-	}).HandleInput(v.handleTableActionNavigation)
-	if v.hasTables || v.cellEdit != nil {
+		// Include the gap, gutters and footer below the editor. The observer
+		// never consumes a click destined for the row or an action button.
+		if previewStart > 0 && event.Y >= previewStart {
+			v.observeDraftPreviewInput(event)
+		} else if event.Kind != ui.InputPointerMove {
+			v.cancelDraftPreviewFinish()
+		}
+	}).HandleInput(func(event ui.InputEvent) bool {
+		if event.Kind == ui.InputScroll || event.Kind == ui.InputZoom {
+			v.previewDraftPress = draftPreviewPress{}
+		}
+		return v.handleTableActionNavigation(event)
+	})
+	if v.previewDraftPress.active {
+		// MyGo routes motion to the pressed child, not to ObserveInput.
+		x, y, over := pane.PointerPosition()
+		if !over || !v.previewDraftPress.near(x, y) {
+			v.previewDraftPress = draftPreviewPress{}
+		}
+	}
+	if v.hasTables || v.draft != nil {
 		pane.Draw(func(_ *ui.Painter, r ui.Rect) {
-			if compact := r.H > 0 && r.H <= 360; compact != v.tablePaneCompact {
+			paneY = r.Y
+			if compact := r.H > 0 && r.H <= 360; v.hasTables && compact != v.tablePaneCompact {
 				v.tablePaneCompact = compact
 				c.Invalidate()
 			}
 		})
 	}
 	pane.Children(func() {
-		hint := "双击内容编辑 · Ctrl+Enter 完成"
+		hint := "双击内容编辑 · 单击下方预览或 Ctrl+Enter 完成"
+		if v.cellEdit != nil {
+			hint = "双击单元格编辑 · Ctrl+Enter 完成"
+		}
 		if v.host.ReadOnly {
 			hint = "只读预览"
 		}
@@ -523,6 +557,11 @@ func (v *View) Draw(c *ui.Context) {
 			panel := ui.Box(c.Key("active-draft")).Shrink(0).Padding(0, draftPad)
 			if compactCell {
 				panel.Shrink(1).MinHeight(0)
+			}
+			if v.cellEdit == nil {
+				panel.Draw(func(_ *ui.Painter, r ui.Rect) {
+					previewStart = r.Y + r.H - paneY
+				})
 			}
 			panel.Children(func() { v.drawDraft(c, compactCell) })
 			// Wait for the draft's first layout before revealing the row. A

@@ -46,6 +46,7 @@ type Tab struct {
 	ImageWidth, ImageHeight int
 	Editor                  *editor.Editor
 	Mode                    string
+	readingStyle            session.ReadingStyle
 	revealReadingCaret      bool
 	reading                 readingPosition
 	splitDraft              text.BaselineID
@@ -160,6 +161,11 @@ type App struct {
 	readingFontSize                                 float32
 	readingLineSpacing                              float32
 	readingWidthOpen                                bool
+	readingQuickGlobal                              bool
+	readingThemeOpen                                bool
+	readingSettingsGlobal                           bool
+	readingDefaults                                 session.ReadingStyle
+	readingHistory                                  []session.ReadingRecord
 	ShowFind, ShowSettings, ShowIssues, ShowPlugins bool
 	Query, Replacement                              string
 	FindQueryComposing, FindReplacementComposing    bool
@@ -698,6 +704,7 @@ func (a *App) selectChecked(index int, beforeSelect func() error) bool {
 				return false
 			}
 		}
+		a.ShowPlugins = false
 		a.Current().Editor.Focus()
 		a.closeGoToLine()
 		return true
@@ -723,6 +730,7 @@ func (a *App) selectChecked(index int, beforeSelect func() error) bool {
 		}
 	}
 	a.Active = index
+	a.ShowPlugins = false
 	a.invalidateFindCache()
 	a.closeGoToLine()
 	a.Current().Editor.Focus()
@@ -827,6 +835,7 @@ func (a *App) addDocumentChecked(d *document.Document, name, warning string, byt
 	}
 	t := a.appendTab(d, name, warning, byteInspector, canReinterpret)
 	a.Active = len(a.Tabs) - 1
+	a.ShowPlugins = false
 	a.closeGoToLine()
 	t.Editor.Focus()
 	a.startWatch(d.Path, false)
@@ -851,7 +860,8 @@ func (a *App) appendTab(d *document.Document, name, warning string, byteInspecto
 	}
 	t := &Tab{
 		ID: a.nextID, Name: name, Doc: d, Editor: ed, Mode: "source",
-		Warning: warning, ByteInspector: byteInspector, CanReinterpret: canReinterpret,
+		readingStyle: a.savedReadingStyle(d.Path),
+		Warning:      warning, ByteInspector: byteInspector, CanReinterpret: canReinterpret,
 	}
 	if !a.configureTab(t) {
 		return nil
@@ -1047,7 +1057,6 @@ func canonical(path string) string {
 	return filepath.Clean(path)
 }
 func (a *App) Open(path string) {
-	a.Message = "正在打开 " + filepath.Base(path) + "…"
 	a.OpenMany([]string{path})
 }
 func (a *App) OpenAt(path string, start, end int) {
@@ -1056,7 +1065,9 @@ func (a *App) OpenAt(path string, start, end int) {
 	a.openRequests([]openRequest{{path: path, reveal: target}})
 }
 func (a *App) OpenMany(paths []string) {
-	if len(paths) > 1 {
+	if len(paths) == 1 {
+		a.Message = "正在打开 " + filepath.Base(paths[0]) + "…"
+	} else if len(paths) > 1 {
 		a.Message = fmt.Sprintf("正在打开 %d 个文件…", len(paths))
 	}
 	requests := make([]openRequest, 0, len(paths))
@@ -1515,6 +1526,9 @@ func (a *App) reconcileSavedMetadata(t *Tab, oldPath, oldMode string, forceLangu
 			t.Mode = oldMode
 		} else {
 			t.Mode = "source"
+		}
+		if t.Adapter != nil && t.Adapter.ID == "markdown" {
+			a.rememberReadingStyle(t)
 		}
 		a.startWatch(t.Doc.Path, false)
 	}

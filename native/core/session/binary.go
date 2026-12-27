@@ -72,7 +72,8 @@ func validateBinaryTabContainer(tab Tab) error {
 		return err
 	}
 	if tab.OriginalPath != "" || tab.Draft != nil || tab.Encoding != "" || tab.BOM ||
-		tab.Selection.Anchor != 0 || tab.Selection.Head != 0 || tab.Scroll != 0 || tab.ReadingOffset != 0 || tab.ReadingAtTop {
+		tab.Selection.Anchor != 0 || tab.Selection.Head != 0 || tab.Scroll != 0 || tab.ReadingOffset != 0 || tab.ReadingAtTop ||
+		tab.ReadingStyle != (ReadingStyle{}) {
 		return errors.New("binary tab contains text-only fields")
 	}
 	return nil

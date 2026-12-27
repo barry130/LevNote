@@ -187,6 +187,9 @@ func tabEncodedLength(tab Tab, draftSize int) int {
 	if tab.ReadingAtTop {
 		total += len(`,"readingAtTop":true`)
 	}
+	if tab.ReadingStyle != (ReadingStyle{}) {
+		total += len(`,"readingStyle":`) + readingStyleJSONLength(tab.ReadingStyle)
+	}
 	return total
 }
 
@@ -218,6 +221,10 @@ func preferencesEncodedLength(p Preferences) int {
 	if p.ReadingLineSpacing != 0 {
 		total += len(`,"readingLineSpacing":`) + floatBytes(p.ReadingLineSpacing)
 	}
+	if p.ReadingStyle != (ReadingStyle{}) {
+		total += len(`,"readingStyle":`) + readingStyleJSONLength(p.ReadingStyle)
+	}
+	total += readingHistoryFieldJSONLength(p.ReadingHistory)
 	if p.LineNumbers != nil {
 		total += len(`,"lineNumbers":`) + boolBytes(*p.LineNumbers)
 	}
@@ -391,6 +398,19 @@ func validatePreferences(p Preferences) error {
 	if !validReadingLineSpacing(p.ReadingLineSpacing) {
 		return errors.New("invalid session reading line spacing")
 	}
+	if err := validateReadingStyle(p.ReadingStyle); err != nil {
+		return err
+	}
+	if p.ReadingHistory != nil {
+		if len(*p.ReadingHistory) > MaxReadingHistory {
+			return errors.New("session reading history exceeds 100 records")
+		}
+		for _, record := range *p.ReadingHistory {
+			if err := validateReadingRecord(record); err != nil {
+				return err
+			}
+		}
+	}
 	for _, family := range []string{p.FontFamily, p.MonoFontFamily} {
 		if family == "" {
 			continue
@@ -439,6 +459,9 @@ func validateTabMetadata(tab Tab, hasDraft bool) error {
 	}
 	if !finite(tab.Scroll) || tab.Scroll < 0 {
 		return errors.New("invalid scroll position")
+	}
+	if err := validateReadingStyle(tab.ReadingStyle); err != nil {
+		return err
 	}
 	return nil
 }

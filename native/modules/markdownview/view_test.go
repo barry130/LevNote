@@ -355,8 +355,8 @@ func TestNarrowPreviewToolbarIconActionsRemainAccessible(t *testing.T) {
 		}
 	}
 	hint, ok := tester.Access("预览操作提示")
-	if !ok || hint.Description != "双击内容编辑 · Ctrl+Enter 完成" ||
-		hint.Bounds.W <= 0 || hint.Bounds.W > 20 || tester.HasText("双击内容编辑 · Ctrl+Enter 完成") {
+	if !ok || hint.Description != "双击内容编辑 · 单击下方预览或 Ctrl+Enter 完成" ||
+		hint.Bounds.W <= 0 || hint.Bounds.W > 20 || tester.HasText(hint.Description) {
 		t.Fatalf("preview hint is not compact and accessible: %#v found=%v texts=%q", hint, ok, tester.Texts())
 	}
 	if err := tester.Click("插入图片"); err != nil || imageInsertions != 1 {

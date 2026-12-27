@@ -333,6 +333,7 @@ func (a *App) activateOpenDocument(generation uint64, id int) bool {
 			a.report(err)
 			return false
 		}
+		a.ShowPlugins = false
 		ok = true
 	} else {
 		ok = a.selectChecked(index, check)

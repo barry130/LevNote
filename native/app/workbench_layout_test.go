@@ -2,12 +2,46 @@ package app
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
 )
+
+func TestOpenFromPluginPanelShowsDocumentAndSettlesStatus(t *testing.T) {
+	a, first, tester, path := openMarkdownAlignmentApp(t, readingFixture, 1180, 780, false, false)
+	second := filepath.Join(filepath.Dir(path), "续篇.md")
+	if err := os.WriteFile(second, []byte("# 第二篇\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, step := range []struct{ path, heading string }{
+		{path, "江南手记"}, {second, "第二篇"}, {path, "江南手记"},
+	} {
+		pickerClick(t, tester, "插件")
+		if !a.ShowPlugins {
+			t.Fatal("plugin panel was not opened")
+		}
+		a.Open(step.path)
+		tester.Frame()
+		tester.Frame()
+		if a.ShowPlugins || !tester.HasText(step.heading) || strings.Contains(a.Message, "正在打开") {
+			t.Fatalf("open left the document hidden or busy: plugins=%v message=%q", a.ShowPlugins, a.Message)
+		}
+	}
+	if len(a.Tabs) != 2 || a.Current() != first {
+		t.Fatal("opening an existing path should return to its original tab")
+	}
+	pickerClick(t, tester, "插件")
+	a.Open(filepath.Join(filepath.Dir(path), "missing.md"))
+	if !a.ShowPlugins || a.Current() != first {
+		t.Fatal("a failed open displaced the active panel")
+	}
+	if !a.Select(a.Active) || a.ShowPlugins {
+		t.Fatal("selecting the active tab should reveal its document")
+	}
+}
 
 func TestWorkbenchActivityNavigationRetainsOperations(t *testing.T) {
 	a := newTestApp(t, t.TempDir())

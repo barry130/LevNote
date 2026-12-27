@@ -77,7 +77,7 @@ func markdownToolbarPlacementFor(row, viewport, lineStart, lineEnd, contentEnd u
 
 func (a *App) markdownSelectionToolbar(c *ui.Context) {
 	t := a.Current()
-	if a.hideSelectionToolbar || a.commandPalette.open || a.ShowFind || a.ShowIssues || a.writing.open || a.readingWidthOpen ||
+	if a.hideSelectionToolbar || a.commandPalette.open || a.ShowFind || a.ShowIssues || a.writing.open || a.readingWidthOpen || a.readingThemeOpen ||
 		t == nil || t.Editor == nil || !markdownSourceFormatAvailable(a) {
 		return
 	}

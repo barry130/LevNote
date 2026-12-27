@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"golang.org/x/text/encoding"
 	"golang.org/x/text/encoding/simplifiedchinese"
+	"strings"
 	"unicode/utf16"
 	"unicode/utf8"
 )
@@ -115,7 +116,7 @@ func decode(data []byte) (string, Encoding, bool, error) {
 	}
 	// Do not reinterpret known binary signatures or embedded NUL as text.
 	// Other control characters remain lossless (logs may legitimately have ESC).
-	if bytes.IndexByte([]byte(value), 0) >= 0 {
+	if strings.IndexByte(value, 0) >= 0 {
 		return "", "", false, ErrBinary
 	}
 	return value, enc, bom, nil

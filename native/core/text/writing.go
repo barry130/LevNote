@@ -33,9 +33,11 @@ func countWriting(value string) writingPart {
 			part.nonSpace++
 		}
 		switch {
-		case r == '\'' || r == '’' || unicode.IsMark(r):
+		// ASCII has no combining marks. Avoid the Unicode range searches for
+		// ordinary prose, digits and Markdown punctuation.
+		case r == '\'' || r == '’' || r > unicode.MaxASCII && unicode.IsMark(r):
 			continue
-		case r >= 0x1100 && unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana, unicode.Hangul):
+		case writingCJK(r):
 			part.words++
 			part.cjk++
 			part.endsWord = false
@@ -53,6 +55,17 @@ func countWriting(value string) writingPart {
 		}
 	}
 	return part
+}
+
+func writingCJK(r rune) bool {
+	if r < 0x1100 {
+		return false
+	}
+	// The entire CJK Unified Ideographs block belongs to the Han script.
+	if r >= 0x4e00 && r <= 0x9fff {
+		return true
+	}
+	return unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana, unicode.Hangul)
 }
 
 // Snapshots can share immutable chunks across revisions and worker threads.
