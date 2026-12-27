@@ -163,6 +163,48 @@ func TestKnowledgePanelTagsAndReadOnly(t *testing.T) {
 	}
 }
 
+func TestKnowledgeTagsRespectPathFilterForCountsAndHits(t *testing.T) {
+	a := libraryFixture(t)
+	for name, source := range map[string]string{
+		"贷款.md":     "#贷款 #借款",
+		"归档/旧贷款.md": "#贷款 #借款",
+	} {
+		path := filepath.Join(a.Root, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tester := ui.NewTester(a.View, 760, 480)
+	tester.Frame()
+	tester.Key(ui.Cmd|ui.Shift, ui.KeyF)
+	pickerClick(t, tester, "筛选标签")
+	if _, visible := tester.Find("筛选文件路径"); !visible {
+		t.Fatal("tag search did not show path filtering")
+	}
+	pickerClick(t, tester, "筛选文件路径")
+	tester.Type("*.md,!**/归档/")
+	tester.Key(0, ui.KeyEnter)
+	tester.Frame()
+	if len(a.library.rows) != 2 {
+		t.Fatalf("filtered tag list: %+v, %v", a.library.rows, tester.Texts())
+	}
+	for _, row := range a.library.rows {
+		if row.TagCount != 1 || row.TagFiles != 1 {
+			t.Fatalf("aggregate includes excluded path: %+v", row)
+		}
+	}
+	pickerClick(t, tester, "浏览标签：#贷款")
+	if len(a.library.rows) != 1 || a.library.rows[0].Relative != "贷款.md" || a.library.rows[0].Preview != "#贷款 #借款" {
+		t.Fatalf("tag hit escaped path filter: %+v", a.library.rows)
+	}
+	tester.Key(0, ui.KeyEnter)
+	tester.Frame()
+	checkNoteSelection(t, a, "贷款.md", "#贷款")
+}
+
 func TestKnowledgeCollectionKeepsTagCountsIndependent(t *testing.T) {
 	a, origin, tester := knowledgeFixture(t, true)
 	a.openLibrary(search.Tag)

@@ -9,8 +9,11 @@ import (
 )
 
 func (panel *libraryPanel) activeFilter() search.LibraryFilter {
-	if panel.insert != nil || panel.scope == search.Tag || panel.scope == search.Relations {
+	if panel.insert != nil || panel.scope == search.Relations {
 		return search.LibraryFilter{}
+	}
+	if panel.scope == search.Tag {
+		return search.LibraryFilter{Paths: panel.filter.Paths}
 	}
 	return panel.filter
 }
@@ -34,11 +37,38 @@ func filterLabel(f search.LibraryFilter) string {
 
 func (a *App) libraryFilterBar(c *ui.Context, style workbenchStyle) bool {
 	panel := &a.library
-	if panel.scope == search.Tag || panel.scope == search.Relations {
+	if panel.scope == search.Relations {
 		return false
 	}
 	f := &panel.filter
 	composing := false
+	if panel.scope == search.Tag {
+		ui.Row(c.Key("library-tag-path-filter")).FillWidth().Height(30).Gap(8).AlignItems(ui.Center).Children(func() {
+			field := ui.TextInput(c.Key("path-filter"), &f.Paths).Label("筛选文件路径").
+				Placeholder("路径筛选，如 *.md,!归档/").MaxLength(libraryQueryLimit).Grow(1).MinWidth(0).Height(30).
+				OnTextKey(func(key ui.TextKey) bool {
+					if !panel.open || key.Mods != 0 {
+						return false
+					}
+					if panel.composing {
+						return true
+					}
+					if key.Key != ui.KeyEnter && key.Key != ui.KeyEscape {
+						return false
+					}
+					panel.input.Focus()
+					return true
+				})
+			composing = field.Composing()
+			kitTooltip(c, field, "文件名或相对路径，用英文逗号分隔。* 匹配任意字符，? 匹配单个字符，! 排除。例：*.md,!**/归档/", style)
+			if workbenchButton(c, "重置").Label("重置路径筛选").Height(28).FontSize(12).KeepFocus().
+				Disabled(panel.composing || f.Paths == "").Clicked() {
+				f.Paths = ""
+				panel.input.Focus()
+			}
+		})
+		return composing
+	}
 	ui.Row(c.Key("library-options")).FillWidth().Height(30).Gap(8).AlignItems(ui.Center).Children(func() {
 		kitSegmentTrack(c, "matches", 30, style).Children(func() {
 			for _, option := range []struct {

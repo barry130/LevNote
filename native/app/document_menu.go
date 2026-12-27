@@ -15,7 +15,7 @@ func (a *App) commandMenuItem(m *ui.Menu, id, title string) {
 		}
 		disabled := command.enabled != nil && !command.enabled(a)
 		item := m.Item(title).Disabled(disabled)
-		name := a.commandKeys.saved[id]
+		name := a.commandKeys.customLabel(id)
 		if name == "" {
 			name = command.shortcut
 		}

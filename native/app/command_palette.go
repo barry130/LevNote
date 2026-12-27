@@ -37,12 +37,12 @@ func (command workbenchCommand) matches(terms []string) bool {
 }
 
 func (a *App) commandsWithShortcuts() []workbenchCommand {
-	if len(a.commandKeys.saved) == 0 {
+	if len(a.commandKeys.keys) == 0 {
 		return workbenchCommands
 	}
 	commands := slices.Clone(workbenchCommands)
 	for i, command := range commands {
-		if key := a.commandKeys.saved[command.id]; key != "" {
+		if key := a.commandKeys.customLabel(command.id); key != "" {
 			if command.shortcut != "" {
 				key = command.shortcut + " / " + key
 			}

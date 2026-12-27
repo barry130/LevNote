@@ -15,6 +15,14 @@ const (
 	maxReferenceKeyBytes = 512
 )
 
+// ReferenceFallbackText preserves the source and reason for an unusable definition.
+func (b Block) ReferenceFallbackText() string {
+	if b.Kind != BlockReferenceDefinition || b.ReferenceProblem == "" {
+		return ""
+	}
+	return b.Text + "\n引用定义不可用：" + b.ReferenceProblem
+}
+
 func validReferenceKey(key string) bool {
 	return len(key) <= maxReferenceKeyBytes && strings.TrimSpace(key) != "" && utf8.ValidString(key) &&
 		!strings.HasPrefix(key, "^") && !strings.ContainsAny(key, "[]\r\n\\")

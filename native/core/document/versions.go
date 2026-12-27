@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 	"unicode/utf8"
 
@@ -26,13 +27,18 @@ const (
 )
 
 type Version struct {
-	At       time.Time
-	Manual   bool
-	Encoding Encoding
-	BOM      bool
-	Content  []byte
-	Checksum [sha256.Size]byte
+	At        time.Time
+	Manual    bool
+	Automatic bool `json:"Automatic,omitempty"`
+	Encoding  Encoding
+	BOM       bool
+	Content   []byte
+	Checksum  [sha256.Size]byte
 }
+
+// Keep archive read/modify/publish transactions ordered within this process.
+// The private-state publisher still verifies the target against other writers.
+var versionArchiveWrite sync.Mutex
 
 type versionArchive struct {
 	Path     string
@@ -92,7 +98,7 @@ func (v Version) valid() bool {
 	default:
 		return false
 	}
-	return !v.At.IsZero() && len(v.Content) <= versionSize && utf8.Valid(v.Content) && v.checksum() == v.Checksum
+	return !(v.Manual && v.Automatic) && !v.At.IsZero() && len(v.Content) <= versionSize && utf8.Valid(v.Content) && v.checksum() == v.Checksum
 }
 
 func versionKey(path string) string {
@@ -151,11 +157,29 @@ func (d *Document) BeforeSaveVersion(configDir string) func() error {
 }
 
 func (d *Document) CreateVersion(configDir string) error {
-	if d.Buffer.InGroup() {
-		return ErrComposition
+	write, err := d.captureVersion(configDir, time.Now(), true)
+	if err != nil {
+		return err
 	}
-	v := Version{At: time.Now(), Manual: true, Encoding: d.Encoding, BOM: d.BOM}
-	return v.store(configDir, d.Path, d.Buffer.Snapshot())
+	return write()
+}
+
+// PrepareTimedVersion captures a confirmed snapshot on the document's owner
+// goroutine. The returned write owns only immutable data and may run elsewhere.
+func (d *Document) PrepareTimedVersion(configDir string, at time.Time) (func() error, error) {
+	return d.captureVersion(configDir, at, false)
+}
+
+func (d *Document) captureVersion(configDir string, at time.Time, manual bool) (func() error, error) {
+	if d.Buffer.InGroup() {
+		return nil, ErrComposition
+	}
+	if d.Buffer.LenBytes() > versionSize {
+		return nil, errors.New("单个本地版本限 2 MiB")
+	}
+	v := Version{At: at, Manual: manual, Automatic: !manual, Encoding: d.Encoding, BOM: d.BOM}
+	path, snapshot := d.Path, d.Buffer.Snapshot()
+	return func() error { return v.store(configDir, path, snapshot) }, nil
 }
 
 func (v Version) store(configDir, path string, snapshot text.Snapshot) error {
@@ -171,6 +195,8 @@ func (v Version) store(configDir, path string, snapshot text.Snapshot) error {
 	if !v.valid() {
 		return errors.New("当前文本或编码无法保存为本地版本")
 	}
+	versionArchiveWrite.Lock()
+	defer versionArchiveWrite.Unlock()
 	// A change between reading the history and publishing its replacement must
 	// fail the same target checks as other private state writes.
 	duplicate := false

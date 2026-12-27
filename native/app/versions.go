@@ -71,7 +71,7 @@ func (a *App) openVersionHistory(tab *Tab) {
 			},
 		}
 		a.showPaletteItems("版本历史  /  "+name, "版本", "暂无历史，可保存当前内容的快照", "创建版本", []workbenchCommand{create}, func(int) string {
-			return "快照包含当前正文和未保存的修改。在设置的「常规」中开启「保存时保留上一版」，即可自动保留历史。"
+			return "快照包含当前正文和未保存的修改。也可在设置的「常规」中开启定时快照或保存前快照。"
 		})
 		return
 	}
@@ -80,6 +80,8 @@ func (a *App) openVersionHistory(tab *Tab) {
 		kind := "保存前"
 		if version.Manual {
 			kind = "手动快照"
+		} else if version.Automatic {
+			kind = "定时快照"
 		}
 		stamp := version.At.Local().Format("2006-01-02 15:04:05")
 		encoding := versionEncoding(version.Encoding, version.BOM)

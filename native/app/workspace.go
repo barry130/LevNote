@@ -71,6 +71,7 @@ func (a *App) Shutdown() {
 	a.closeCommandPalette()
 	a.clearClosedFiles()
 	a.cancelAutosave()
+	a.cancelTimedVersions()
 	a.shutdownBinary()
 	a.invalidateFindCache()
 	if err := a.closeEngineExport(); err != nil {
@@ -92,6 +93,7 @@ func (a *App) Shutdown() {
 	if languageTask != nil {
 		<-languageTask.done
 	}
+	a.joinTimedVersion()
 	a.sourceLanguage.task = nil
 }
 func (a *App) searchWorkspace() {

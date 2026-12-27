@@ -64,6 +64,7 @@ func (a *App) Restore() {
 	}
 	a.restoring = true
 	defer func() { a.restoring = false }()
+	a.cancelTimedVersions()
 	sessionPath := filepath.Join(a.configDir, "session.json")
 	snapshot, issues := session.Load(sessionPath)
 	a.deferredDrafts = snapshot.Deferred
@@ -104,6 +105,7 @@ func (a *App) Restore() {
 	a.hideSelectionToolbar = snapshot.Preferences.HideSelectionToolbar
 	a.autoPair = snapshot.Preferences.AutoPair
 	a.keepVersions = snapshot.Preferences.KeepVersions
+	a.timedVersions = snapshot.Preferences.TimedVersions
 	a.onlyMarkdownFiles = snapshot.Preferences.OnlyMarkdownFiles
 	a.hideDotEntries = snapshot.Preferences.HideDotEntries
 	if snapshot.Preferences.SidebarWidth >= 160 {
@@ -279,6 +281,7 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		HideSelectionToolbar: a.hideSelectionToolbar,
 		AutoPair:             a.autoPair,
 		KeepVersions:         a.keepVersions,
+		TimedVersions:        a.timedVersions,
 		OnlyMarkdownFiles:    a.onlyMarkdownFiles,
 		HideDotEntries:       a.hideDotEntries,
 	}); err != nil {
@@ -477,6 +480,7 @@ func (a *App) replace(all bool) {
 		return
 	}
 	input.UnmarkText()
+	before := buffer.ChangeStamp()
 	opts := a.findOptions()
 	changed := false
 	if all {
@@ -506,6 +510,10 @@ func (a *App) replace(all bool) {
 		}
 	}
 	if changed {
+		after := buffer.ChangeStamp()
+		if before.BaselineID == after.BaselineID && before.ConfirmedChangeID != after.ConfirmedChangeID {
+			a.noteTimedVersionEdit(t)
+		}
 		a.invalidateFindCache()
 		if t.View != nil {
 			if !a.releasePresentation(t) {

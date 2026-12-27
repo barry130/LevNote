@@ -101,16 +101,13 @@ func (w *pdfWriter) layout() {
 			w.y += 6
 		case markdown.BlockTOC:
 			w.toc(tocLabel)
-		case markdown.BlockParagraph, markdown.BlockQuote:
-			quote := block.Kind == markdown.BlockQuote
-			indent := 0.0
-			if quote {
-				indent = 13
-			}
-			flow := w.paragraph(indent, 19, quote, false)
+		case markdown.BlockParagraph:
+			flow := w.paragraph(0, 19, false, false)
 			flow.inline(block.Text, block.Inline, block.TextRange.Start, pdfStyle{size: 11.5, color: pdfInk})
 			flow.flush()
 			w.y += 8
+		case markdown.BlockQuote:
+			w.quote(block)
 		case markdown.BlockList:
 			for _, item := range block.Items {
 				marker := "• "
@@ -148,7 +145,10 @@ func (w *pdfWriter) layout() {
 			w.rect(pdfMargin, w.y+3, w.bodyWidth, 0.8, pdfRule)
 			w.y += 16
 		case markdown.BlockReferenceDefinition:
-			continue
+			if fallback := block.ReferenceFallbackText(); fallback != "" {
+				w.warnings["reference"]++
+				w.code(fallback)
+			}
 		case markdown.BlockDocBlock:
 			w.warnings["diagram"]++
 			w.code(block.Raw)
@@ -157,6 +157,33 @@ func (w *pdfWriter) layout() {
 			w.code(block.Raw)
 		}
 	}
+}
+
+func (w *pdfWriter) quote(block markdown.Block) {
+	lines, ok := block.QuoteExportLines()
+	if !ok {
+		w.warnings["quote"]++
+		w.code(block.Text)
+		return
+	}
+	flow := w.paragraph(13, 19, true, false)
+	fallback := false
+	for i, line := range lines {
+		fallback = fallback || line.SourceFallback
+		style := pdfStyle{size: 11.5, color: pdfInk}
+		if line.Title {
+			style.color, style.bold = pdfAccent, true
+		}
+		if i > 0 {
+			flow.text("\n", style)
+		}
+		flow.inline(line.Text, line.Inline, line.SourceStart, style)
+	}
+	if fallback {
+		w.warnings["quote"]++
+	}
+	flow.flush()
+	w.y += 8
 }
 
 func (w *pdfWriter) paragraph(indent, step float64, quote, code bool) *pdfFlow {
@@ -252,6 +279,8 @@ func (w *pdfWriter) notices() []engineipc.Warning {
 		{"link", "%d 个外部或无法定位的链接仅保留文字，PDF 仅支持当前文档标题跳转"},
 		{"table", "%d 个表格因格式或尺寸限制在 PDF 中以源码保留"},
 		{"source", "%d 处 HTML、元数据或其他特殊块在 PDF 中以源码保留"},
+		{"reference", "%d 条不可用的引用定义在 PDF 中以源码保留，并附上原因"},
+		{"quote", "%d 个引用块包含无法排版的行内格式，PDF 已保留受影响的 Markdown 源码"},
 		{"footnote", "%d 处脚注标记在 PDF 中以源码保留"},
 		{"inline", "%d 处特殊行内格式在 PDF 中以源码保留"},
 		{"symbol", "%d 处表情符号采用单色字形，复制时保留原字符"},

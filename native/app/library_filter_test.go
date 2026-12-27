@@ -118,8 +118,8 @@ func TestLibraryPathCompositionAndFocus(t *testing.T) {
 	pickerClick(t, tester, "固定当前搜索")
 	label := a.library.currentPin().label()
 	pickerClick(t, tester, "筛选标签")
-	if _, visible := tester.Find("筛选文件路径"); visible || a.library.currentPin().Filter != (search.LibraryFilter{}) {
-		t.Fatal("file options leaked into tags")
+	if _, visible := tester.Find("筛选文件路径"); !visible || a.library.currentPin().Filter.Paths != "项目*.md" {
+		t.Fatal("tag search did not expose and preserve the path filter")
 	}
 	pickerClick(t, tester, "筛选文件")
 	if a.library.filter.Paths != "项目*.md" || len(a.library.rows) != 1 {

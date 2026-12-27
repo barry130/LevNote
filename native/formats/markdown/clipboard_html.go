@@ -19,11 +19,20 @@ type clipboardNode struct {
 	align        TableAlignment
 }
 
+// ClipboardHTML emits paired tags of at least seven bytes or four-byte void
+// tags. With text runs between tags, the densest output is four tokens per
+// nine bytes, plus a possible leading text token. Leave room for that within
+// 256 KiB while bounding denser input such as self-closing void tags.
+const clipboardHTMLTokenLimit = 120 << 10
+
 var (
-	errClipboardSyntax = errors.New("剪贴板 HTML 缺少完整的标签、引号或有效的字符实体")
-	errClipboardStyle  = errors.New("HTML 含无法保留的样式、交互属性或嵌入内容")
-	clipboardSpace     = regexp.MustCompile("[ \t\r\n]+")
-	clipboardMarkup    = regexp.MustCompile("<([!/?a-zA-Z]|$)")
+	errClipboardSyntax     = errors.New("剪贴板 HTML 缺少完整的标签、引号或有效的字符实体")
+	errClipboardStyle      = errors.New("HTML 含无法保留的样式、交互属性或嵌入内容")
+	errClipboardTokens     = errors.New("HTML 元素或文本片段过多，请分段粘贴")
+	errClipboardDepth      = errors.New("HTML 嵌套超过 24 层，请分段粘贴")
+	errClipboardAttributes = errors.New("单个 HTML 元素的属性超过 16 个")
+	clipboardSpace         = regexp.MustCompile("[ \t\r\n]+")
+	clipboardMarkup        = regexp.MustCompile("<([!/?a-zA-Z]|$)")
 )
 
 // RawToken lets us handle HTML's case-insensitive tags and void elements
@@ -53,8 +62,11 @@ func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
 		if err != nil {
 			return nil, errClipboardSyntax
 		}
-		if count >= 8192 || len(stack) > 24 {
-			return nil, errors.New("HTML 元素过多或嵌套超过 24 层，请分段粘贴")
+		if count >= clipboardHTMLTokenLimit {
+			return nil, errClipboardTokens
+		}
+		if len(stack) > 24 {
+			return nil, errClipboardDepth
 		}
 		parent := stack[len(stack)-1]
 		switch tok := token.(type) {
@@ -65,7 +77,10 @@ func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
 			parent.children = append(parent.children, &clipboardNode{value: string(tok)})
 		case xml.StartElement:
 			node := &clipboardNode{tag: strings.ToLower(tok.Name.Local)}
-			if tok.Name.Space != "" || len(tok.Attr) > 16 {
+			if len(tok.Attr) > 16 {
+				return nil, errClipboardAttributes
+			}
+			if tok.Name.Space != "" {
 				return nil, errClipboardStyle
 			}
 			if err := node.attributes(tok.Attr); err != nil {

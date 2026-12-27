@@ -1015,6 +1015,7 @@ func (a *App) consumeSourceChange(b *sourceInputBinding, d *editor.InputDelivery
 	if invalid {
 		a.invalidateSourceAutoState(b)
 	} else if real {
+		a.noteTimedVersionEdit(t)
 		if auto.cancelBinding != b || auto.cancelFloor != live {
 			auto.manual = false
 		}

@@ -62,6 +62,36 @@ func TestClipboardHTMLSelection(t *testing.T) {
 	}
 }
 
+func TestClipboardLargeTableRoundTrip(t *testing.T) {
+	for _, tc := range []struct {
+		name, headerCells, divider, bodyCells string
+		columnsPerGroup                       int
+	}{
+		{"plain and empty", " a |  |", " --- |", " a |  |", 2},
+		{"centered emphasis", " 列 |", " :---: |", " *x* |", 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			groups := maxTableColumns / tc.columnsPerGroup
+			header := "|" + strings.Repeat(tc.headerCells, groups)
+			divider := "|" + strings.Repeat(tc.divider, maxTableColumns)
+			row := "\n|" + strings.Repeat(tc.bodyCells, groups)
+			source := header + "\n" + divider + strings.Repeat(row, maxTableBodyRows)
+			fragment, err := ClipboardHTML(source)
+			if err != nil {
+				t.Fatalf("copy %d Markdown bytes: %v", len(source), err)
+			}
+			t.Logf("%d columns, %d body rows, %d Markdown bytes, %d HTML bytes", maxTableColumns, maxTableBodyRows, len(source), len(fragment))
+			pasted, err := ClipboardMarkdown(fragment, "\n")
+			if err != nil {
+				t.Fatalf("paste %d HTML bytes from ClipboardHTML: %v", len(fragment), err)
+			}
+			if pasted != source {
+				t.Fatal("copy and paste changed the table source")
+			}
+		})
+	}
+}
+
 func TestClipboardHTMLRejectsLossAndActiveContent(t *testing.T) {
 	for _, fragment := range []string{
 		"", "\xff", "a\x00b", "<p>只取一半</p><script>run()</script>", "<span onclick='x'>点击</span>",
@@ -72,7 +102,6 @@ func TestClipboardHTMLRejectsLossAndActiveContent(t *testing.T) {
 		"<p>&unknown;</p>", "<!DOCTYPE html><p>x</p>", "<![CDATA[x]]>", "<!--hidden--><p>x</p>", "<p>&#13;</p>",
 		"<p>&lt;script&gt;x&lt;/script&gt;</p>", "<span>&lt;</span>img src='file:///x'&gt;", "<p>[注入](javascript:run)</p>",
 		"<p># 纯文字</p>", "<p>- 伪列表</p>", "<p>未转换</p><p></p>", "<pre><code class='language-mermaid'>graph TD</code></pre>",
-		strings.Repeat("<span>", 25) + "x" + strings.Repeat("</span>", 25), strings.Repeat("<p>x</p>", 3000),
 	} {
 		if got, err := ClipboardMarkdown([]byte(fragment), "\n"); err == nil || got != "" {
 			t.Errorf("unsafe or lossy fragment %.70q => %.80q, %v", fragment, got, err)
@@ -92,13 +121,67 @@ func TestClipboardBudgets(t *testing.T) {
 			t.Fatalf("expected copy budget refusal, got %d bytes, %v", len(got), err)
 		}
 	}
-	for _, size := range []int{clipboardHTMLLimit + 1, clipboardMarkdownLimit + 1} {
-		if got, err := ClipboardMarkdown([]byte(strings.Repeat("x", size)), "\n"); !errors.Is(err, errClipboardSize) || got != "" {
-			t.Fatalf("expected paste budget refusal, got %d bytes, %v", len(got), err)
-		}
+	// Escaped '<' followed by a digit stays literal and decodes to less
+	// than the Markdown limit. Pad outside the paragraph to reach 256 KiB.
+	const escapedText = "&lt;1"
+	repeats := (clipboardHTMLLimit - len("<p></p>")) / len(escapedText)
+	html := "<p>" + strings.Repeat(escapedText, repeats) + "</p>"
+	html += strings.Repeat(" ", clipboardHTMLLimit-len(html))
+	if got, err := ClipboardMarkdown([]byte(html), "\n"); err != nil || got != strings.Repeat("<1", repeats) {
+		t.Fatalf("exact HTML budget: got %d Markdown bytes, %v", len(got), err)
+	}
+	if got, err := ClipboardMarkdown([]byte(html+" "), "\n"); !errors.Is(err, errClipboardSize) || got != "" {
+		t.Fatalf("expected HTML budget refusal, got %d bytes, %v", len(got), err)
+	}
+	text := strings.Repeat("x", clipboardMarkdownLimit)
+	if got, err := ClipboardMarkdown([]byte(text), "\n"); err != nil || got != text {
+		t.Fatalf("exact Markdown budget: got %d bytes, %v", len(got), err)
+	}
+	if got, err := ClipboardMarkdown([]byte(text+"x"), "\n"); !errors.Is(err, errClipboardSize) || got != "" {
+		t.Fatalf("expected Markdown budget refusal, got %d bytes, %v", len(got), err)
 	}
 	if _, err := PlanClipboardPaste(strings.Repeat("a", clipboardDocumentLimit+1), SourceRange{}, []byte("x")); !errors.Is(err, errClipboardBudget) {
 		t.Fatal("missing context limit")
+	}
+}
+
+func TestClipboardHTMLParserBudgets(t *testing.T) {
+	// RawToken emits two tokens for a five-byte, self-closing void tag.
+	// Use it to isolate the token limit from the byte and Markdown limits.
+	dense := strings.Repeat("<br/>x", clipboardHTMLTokenLimit/3)
+	if len(dense) >= clipboardHTMLLimit {
+		t.Fatal("dense fixture must fit the HTML byte budget")
+	}
+	if _, err := readClipboardHTML([]byte(dense)); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := readClipboardHTML([]byte(dense + "<br>")); !errors.Is(err, errClipboardTokens) || got != nil {
+		t.Fatalf("expected token budget refusal, got %v", err)
+	}
+	// The synthetic body occupies the first stack entry.
+	nested := func(depth int) string {
+		return strings.Repeat("<span>", depth) + "x" + strings.Repeat("</span>", depth)
+	}
+	if got, err := ClipboardMarkdown([]byte(nested(23)), "\n"); err != nil || got != "x" {
+		t.Fatalf("supported depth: %q, %v", got, err)
+	}
+	if got, err := ClipboardMarkdown([]byte(nested(24)), "\n"); !errors.Is(err, errClipboardDepth) || got != "" {
+		t.Fatalf("expected depth budget refusal, got %q, %v", got, err)
+	}
+	attributes := strings.Repeat(" class='x'", 16)
+	if got, err := readClipboardHTML([]byte("<span" + attributes + ">x</span>")); !errors.Is(err, errClipboardStyle) || got != nil {
+		t.Fatalf("expected duplicate-attribute refusal, got %v", err)
+	}
+	if got, err := readClipboardHTML([]byte("<span" + attributes + " id='x'>x</span>")); !errors.Is(err, errClipboardAttributes) || got != nil {
+		t.Fatalf("expected attribute-count refusal, got %v", err)
+	}
+	const styleProperty = "color:"
+	style := styleProperty + strings.Repeat("x", 4096-len(styleProperty))
+	if got, err := ClipboardMarkdown([]byte("<span style='"+style+"'>x</span>"), "\n"); err != nil || got != "x" {
+		t.Fatalf("exact style budget: %q, %v", got, err)
+	}
+	if got, err := ClipboardMarkdown([]byte("<span style='"+style+"x'>x</span>"), "\n"); !errors.Is(err, errClipboardStyle) || got != "" {
+		t.Fatalf("expected style budget refusal, got %q, %v", got, err)
 	}
 }
 

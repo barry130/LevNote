@@ -26,12 +26,19 @@ func TestVersionHistorySaveManualPreviewRestore(t *testing.T) {
 	tester := ui.NewTester(a.View, 760, 480)
 	tester.Frame()
 	pickerClick(t, tester, "设置")
-	pickerClick(t, tester, "自动保存历史版本")
+	header, _ := tester.Find("关闭设置")
+	tester.Scroll(380, 362, 0, 500)
+	tester.Frame()
+	if closeButton, ok := tester.Find("关闭设置"); !ok || closeButton != header {
+		t.Fatalf("settings header moved while scrolling: %+v -> %+v", header, closeButton)
+	}
+	pickerClick(t, tester, "切换保存版本历史")
+	pickerClick(t, tester, "切换定时版本历史")
 	tester.Advance(time.Second)
-	knowledgeCapture(t, tester, "history-setting", "自动保存历史版本", "关闭设置")
+	knowledgeCapture(t, tester, "history-setting", "切换保存版本历史", "切换定时版本历史", "关闭设置")
 	bounds, ok := tester.Find("外观与编辑器设置")
-	control, _ := tester.Find("自动保存历史版本")
-	if !ok || control.Y+control.H > bounds.Y+bounds.H-8 || !a.keepVersions {
+	control, _ := tester.Find("切换定时版本历史")
+	if !ok || control.Y+control.H > bounds.Y+bounds.H-8 || !a.keepVersions || !a.timedVersions {
 		t.Fatalf("version switch outside settings: %+v %+v", bounds, control)
 	}
 	pickerClick(t, tester, "关闭设置")
@@ -79,8 +86,8 @@ func TestVersionHistorySaveManualPreviewRestore(t *testing.T) {
 	a.Persist()
 	restart := newTestApp(t, config)
 	restart.Restore()
-	if !restart.keepVersions {
-		t.Fatal("history preference did not survive restart")
+	if !restart.keepVersions || !restart.timedVersions {
+		t.Fatal("history preferences did not survive restart")
 	}
 	restart.Open(path)
 	tester = ui.NewTester(restart.View, 760, 480)

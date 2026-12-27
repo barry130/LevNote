@@ -70,6 +70,7 @@ type docxWriter struct {
 	nextRelationshipID                                             int
 	formulaCount, diagramCount, pictureCount, pictureFallbackCount int
 	linkDowngradeCount, tableFallbackCount, rangeFallbackCount     int
+	referenceFallbackCount, quoteFallbackCount                     int
 	bodyErr                                                        error
 }
 
@@ -164,9 +165,7 @@ func (writer *docxWriter) writeDocument() error {
 		case markdown.BlockList:
 			writer.writeList(block)
 		case markdown.BlockQuote:
-			writer.openParagraph("Quote", 0, 0, "")
-			writer.writeInline(block.Text, block.Inline, block.TextRange.Start, docxStyle{})
-			writer.closeParagraph()
+			writer.writeQuote(block)
 		case markdown.BlockCode:
 			writer.writeCodeBlock(block)
 		case markdown.BlockTable:
@@ -184,7 +183,10 @@ func (writer *docxWriter) writeDocument() error {
 		case markdown.BlockFrontMatter:
 			writer.writeSimpleParagraph("CodeBlock", block.Raw)
 		case markdown.BlockReferenceDefinition:
-			continue
+			if fallback := block.ReferenceFallbackText(); fallback != "" {
+				writer.referenceFallbackCount++
+				writer.writeSimpleParagraph("CodeBlock", fallback)
+			}
 		default:
 			if block.Raw != "" {
 				writer.writeSimpleParagraph("CodeBlock", block.Raw)
@@ -199,6 +201,28 @@ func (writer *docxWriter) writeDocument() error {
 	}
 	writer.write(`<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`)
 	return writer.bodyErr
+}
+
+func (writer *docxWriter) writeQuote(block markdown.Block) {
+	lines, ok := block.QuoteExportLines()
+	if !ok {
+		writer.quoteFallbackCount++
+		writer.writeSimpleParagraph("CodeBlock", block.Text)
+		return
+	}
+	writer.openParagraph("Quote", 0, 0, "")
+	fallback := false
+	for index, line := range lines {
+		fallback = fallback || line.SourceFallback
+		if index > 0 {
+			writer.write("<w:r><w:br/></w:r>")
+		}
+		writer.writeInline(line.Text, line.Inline, line.SourceStart, docxStyle{bold: line.Title})
+	}
+	if fallback {
+		writer.quoteFallbackCount++
+	}
+	writer.closeParagraph()
 }
 
 func (writer *docxWriter) writeHeading(block markdown.Block) {
@@ -653,7 +677,7 @@ func (writer *docxWriter) runProperties(style docxStyle) string {
 	return properties.String()
 }
 func (writer *docxWriter) warnings() []engineipc.Warning {
-	warnings := make([]engineipc.Warning, 0, 7)
+	warnings := make([]engineipc.Warning, 0, 9)
 	if writer.formulaCount > 0 {
 		warnings = append(warnings, engineipc.Warning{Code: "docx-formula-downgrade", Message: fmt.Sprintf("%d 处数学公式以源码文字保留，未转换为 Word 公式", writer.formulaCount)})
 	}
@@ -671,6 +695,12 @@ func (writer *docxWriter) warnings() []engineipc.Warning {
 	}
 	if writer.rangeFallbackCount > 0 {
 		warnings = append(warnings, engineipc.Warning{Code: "docx-inline-downgrade", Message: fmt.Sprintf("%d 段内联格式描述无效，已保留原始文字", writer.rangeFallbackCount)})
+	}
+	if writer.referenceFallbackCount > 0 {
+		warnings = append(warnings, engineipc.Warning{Code: "docx-reference-downgrade", Message: fmt.Sprintf("%d 条不可用的引用定义在 Word 文档中以源码保留，并附上原因", writer.referenceFallbackCount)})
+	}
+	if writer.quoteFallbackCount > 0 {
+		warnings = append(warnings, engineipc.Warning{Code: "docx-quote-downgrade", Message: fmt.Sprintf("%d 个引用块包含无法排版的行内格式，Word 文档已保留受影响的 Markdown 源码", writer.quoteFallbackCount)})
 	}
 	if len(writer.document.Warnings) > 0 {
 		warnings = append(warnings, engineipc.Warning{Code: "docx-markdown-warning", Message: fmt.Sprintf("Markdown 解析包含 %d 条格式提示，文档源码未被改写", len(writer.document.Warnings))})

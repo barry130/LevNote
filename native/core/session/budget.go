@@ -209,6 +209,9 @@ func preferencesEncodedLength(p Preferences) int {
 	if p.KeepVersions {
 		total += len(`,"keepVersions":true`)
 	}
+	if p.TimedVersions {
+		total += len(`,"timedVersions":true`)
+	}
 	if p.OnlyMarkdownFiles {
 		total += len(`,"onlyMarkdownFiles":true`)
 	}

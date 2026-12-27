@@ -43,6 +43,7 @@ type Preferences struct {
 	HideSelectionToolbar bool             `json:"hideSelectionToolbar,omitempty"`
 	AutoPair             bool             `json:"autoPair,omitempty"`
 	KeepVersions         bool             `json:"keepVersions,omitempty"`
+	TimedVersions        bool             `json:"timedVersions,omitempty"`
 	OnlyMarkdownFiles    bool             `json:"onlyMarkdownFiles,omitempty"`
 	HideDotEntries       bool             `json:"hideDotEntries,omitempty"`
 }

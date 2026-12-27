@@ -1,6 +1,7 @@
 package app
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -8,6 +9,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
+	"levnote.local/native/core/document"
 )
 
 func TestCommandKeyNamesAndReservedCombinations(t *testing.T) {
@@ -19,13 +21,84 @@ func TestCommandKeyNamesAndReservedCombinations(t *testing.T) {
 			t.Fatalf("lost key %v -> %q -> %v, %v", key, key.label(), got, err)
 		}
 	}
-	for _, name := range []string{"", "F13", "Ctrl+", "Q", "Shift+Z", "Ctrl+Shift+C", "F1", "F2", "F6", "F8", "F9", "Shift+F12", "Ctrl+D", "Ctrl+N", "Ctrl+S", "Alt+F4", "Ctrl+Shift+8", "Ctrl+Shift+T", "Ctrl+Shift+P"} {
-		if _, err := newShortcuts(map[string]string{"file.daily": name}); err == nil {
+	for _, name := range []string{"", "F13", "Ctrl+", "Q", "Shift+Z", "Ctrl+Shift+C", "F1", "F2", "F6", "F8", "F9", "Shift+F10", "Shift+F12", "Ctrl+D", "Ctrl+N", "Ctrl+S", "Alt+F4", "Ctrl+Shift+8", "Ctrl+Shift+T", "Ctrl+Shift+P"} {
+		key, err := parseCommandKey(name)
+		if err == nil && reservedShortcut(key) == nil {
 			t.Fatalf("accepted invalid or occupied key %q", name)
 		}
 	}
 	if _, err := newShortcuts(map[string]string{"file.daily": "F5", "view.split": "F5"}); err == nil {
 		t.Fatal("accepted a duplicate key")
+	}
+}
+
+func TestShortcutSettingsRepairsPreviouslyValidBinding(t *testing.T) {
+	a := libraryFixture(t)
+	path := filepath.Join(a.configDir, "shortcuts.json")
+	legacy := []byte(`{"file.daily":"Shift+F10","view.split":"Ctrl+J"}`)
+	if err := os.WriteFile(path, legacy, 0600); err != nil {
+		t.Fatal(err)
+	}
+	a.loadShortcuts()
+	if a.commandKeys.err != nil || len(a.commandKeys.inactive) != 1 || len(a.commandKeys.keys) != 1 {
+		t.Fatal("migration disabled valid shortcuts", a.commandKeys.err, a.commandKeys.inactive, a.commandKeys.keys)
+	}
+	if data, err := os.ReadFile(path); err != nil || string(data) != string(legacy) {
+		t.Fatalf("loading changed the settings file: %q, %v", data, err)
+	}
+	a.Open(filepath.Join(a.Root, "项目计划.md"))
+	tester := ui.NewTester(a.View, 760, 480)
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyJ)
+	tester.Frame()
+	if a.Current().Mode != "split" {
+		t.Fatal("valid custom shortcut did not run", a.Message)
+	}
+	for _, command := range a.commandsWithShortcuts() {
+		if command.id == "file.daily" && command.shortcut != "" {
+			t.Fatal("inactive shortcut advertised in the command palette", command.shortcut)
+		}
+	}
+	paletteRun(t, a, tester, "自定义快捷键")
+	pickerClick(t, tester, "已自定义快捷键")
+	if !tester.HasText("Shift+F10 · 有冲突") {
+		t.Fatal("inactive assignment is missing in settings", tester.Texts())
+	}
+	pickerClick(t, tester, "设置快捷键：工作区：打开今日笔记")
+	if !tester.HasText("Shift+F10 已用于打开焦点控件的上下文菜单") {
+		t.Fatal("missing conflict reason in recorder", tester.Texts())
+	}
+	tester.Key(0, ui.KeyF7)
+	tester.Key(0, ui.KeyEnter)
+	tester.Frame()
+	restart := newTestApp(t, a.configDir)
+	if restart.commandKeys.customLabel("file.daily") != "F7" || restart.commandKeys.customLabel("view.split") != "Ctrl+J" {
+		t.Fatal("repaired bindings did not persist", restart.commandKeys.saved)
+	}
+	if err := os.WriteFile(path, legacy, 0600); err != nil {
+		t.Fatal(err)
+	}
+	restart.loadShortcuts()
+	if err := restart.setShortcut("file.daily", ""); err != nil || len(restart.commandKeys.saved) != 1 {
+		t.Fatal("could not clear the inactive binding", err, restart.commandKeys.saved)
+	}
+}
+
+func TestPrivateStateWasCommitted(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		err  error
+		want bool
+	}{
+		{name: "clean publication", err: nil, want: false},
+		{name: "cleanup failed after publication", err: &document.StatePublicationError{Committed: true, CleanupErr: errors.New("cleanup")}, want: true},
+		{name: "failure before publication", err: &document.StatePublicationError{Err: errors.New("write")}, want: false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if got := privateStateWasCommitted(test.err); got != test.want {
+				t.Fatalf("privateStateWasCommitted(%v) = %v, want %v", test.err, got, test.want)
+			}
+		})
 	}
 }
 

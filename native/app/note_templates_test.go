@@ -1,6 +1,7 @@
 package app
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -201,6 +202,118 @@ func TestNoteSettingsRefuseStaleConfigAndMissingTemplate(t *testing.T) {
 	}
 	if err := a.openDailyNoteAt(now); err == nil {
 		t.Fatal("created a note using invalid settings")
+	}
+}
+
+func TestNoteSettingsPreserveUnknownOptions(t *testing.T) {
+	a := libraryFixture(t)
+	path := a.noteOptionsPath()
+	initial := "{\"templates\":\"模板\",\"journal\":\"日记\",\"dateFormat\":\"YYYY-MM-DD\",\"future\":{\"mode\":7}}"
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(initial), 0600); err != nil {
+		t.Fatal(err)
+	}
+	options, unknown, err := readNoteOptionsWithUnknown(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	panel := noteSettingsPanel{path: path, saved: options, draft: options, unknown: unknown}
+	panel.draft.DateFormat = "YYYYMMDD"
+	if err := panel.save(); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		t.Fatal(err)
+	}
+	var future map[string]int
+	if err := json.Unmarshal(fields["future"], &future); err != nil || future["mode"] != 7 {
+		t.Fatalf("unknown setting was lost: %s, %v", data, err)
+	}
+	if string(fields["dateFormat"]) != "\"YYYYMMDD\"" {
+		t.Fatalf("known setting did not save: %s", data)
+	}
+}
+
+func TestNoteSettingsRejectUnknownOptionChangedElsewhere(t *testing.T) {
+	a := libraryFixture(t)
+	path := a.noteOptionsPath()
+	initial := "{\"templates\":\"模板\",\"journal\":\"日记\",\"dateFormat\":\"YYYY-MM-DD\",\"future\":true}"
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(initial), 0600); err != nil {
+		t.Fatal(err)
+	}
+	options, unknown, err := readNoteOptionsWithUnknown(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	panel := noteSettingsPanel{path: path, saved: options, draft: options, unknown: unknown}
+	panel.draft.DateFormat = "YYYYMMDD"
+	changed := "{\"templates\":\"模板\",\"journal\":\"日记\",\"dateFormat\":\"YYYY-MM-DD\",\"future\":false}"
+	if err := os.WriteFile(path, []byte(changed), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := panel.save(); err == nil {
+		t.Fatal("overwrote an unknown setting changed by another writer")
+	}
+	data, err := os.ReadFile(path)
+	if err != nil || string(data) != changed {
+		t.Fatalf("changed settings were overwritten: %s, %v", data, err)
+	}
+}
+
+func TestNoteSettingsRejectAmbiguousOrOversizedEncoding(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "notes.json")
+	const base = `{"templates":"Templates","journal":"Daily","dateFormat":"YYYY-MM-DD"`
+	for _, suffix := range []string{
+		`,"templates":"Other"}`,
+		`,"Templates":"Other"}`,
+		`,"TEMPLATE":"Meeting"}`,
+		`,"future":false,"future":true}`,
+	} {
+		raw := base + suffix
+		if err := os.WriteFile(path, []byte(raw), 0600); err != nil {
+			t.Fatal(err)
+		}
+		options, unknown, err := readNoteOptionsWithUnknown(path)
+		if err == nil {
+			t.Fatalf("accepted ambiguous options %s", raw)
+		}
+		p := noteSettingsPanel{path: path, saved: options, draft: defaultNoteOptions(), unknown: unknown, loadErr: err}
+		if err := p.save(); err == nil {
+			t.Fatal("saved over unreadable options")
+		}
+		if data, err := os.ReadFile(path); err != nil || string(data) != raw {
+			t.Fatalf("changed settings bytes: %q, %v", data, err)
+		}
+	}
+	// Adding a setting to a file with a large unknown field can exceed the
+	// encoded limit even though the typed fields are short.
+	prefix := base + `,"future":"`
+	const end = `"}`
+	raw := prefix + strings.Repeat("&", noteOptionsLimit-len(prefix)-len(end)) + end
+	if err := os.WriteFile(path, []byte(raw), 0600); err != nil {
+		t.Fatal(err)
+	}
+	options, unknown, err := readNoteOptionsWithUnknown(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := noteSettingsPanel{path: path, saved: options, draft: options, unknown: unknown}
+	p.draft.Monthly = true
+	if err := p.save(); err == nil || !strings.Contains(err.Error(), "8 KiB") || p.saved != options {
+		t.Fatalf("accepted oversized encoding: %v, %+v", err, p.saved)
+	}
+	if data, err := os.ReadFile(path); err != nil || string(data) != raw {
+		t.Fatal("oversized encoding changed the file", err)
 	}
 }
 

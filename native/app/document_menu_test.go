@@ -106,7 +106,7 @@ func TestAutoPairSettingsAcrossTabsAndSessions(t *testing.T) {
 	pickerClick(t, tester, "设置")
 	pickerClick(t, tester, "源码自动配对")
 	tester.Advance(time.Second)
-	knowledgeCapture(t, tester, "editor-preferences", "源码自动配对", "自动保存历史版本", "关闭设置")
+	knowledgeCapture(t, tester, "editor-preferences", "源码自动配对", "关闭设置")
 	pickerClick(t, tester, "关闭设置")
 	if !a.autoPair || !note.Editor.AutoPair || !note.Editor.MarkdownPairs {
 		t.Fatal("not applied to open Markdown source", a.Message)

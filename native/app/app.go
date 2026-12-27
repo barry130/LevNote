@@ -158,7 +158,10 @@ type App struct {
 	hideSelectionToolbar                            bool
 	autoPair                                        bool
 	keepVersions                                    bool
+	timedVersions                                   bool
 	versionComparison                               *versionComparison
+	timedVersionState                               timedVersionState
+	timedVersionHooks                               *autosaveHooks
 	SidebarWidth                                    float32
 	SidebarCollapsed                                bool
 	focusWriting                                    bool
@@ -1473,6 +1476,7 @@ func (a *App) Save(t *Tab, as bool) bool {
 		}
 		return false
 	}
+	a.cancelTimedVersion(t)
 	t.Conflict = false
 	var historyErr error
 	if recordPrevious != nil {
@@ -1498,6 +1502,9 @@ func (a *App) Save(t *Tab, as bool) bool {
 func (a *App) reconcileSavedMetadata(t *Tab, oldPath, oldMode string, forceLanguageRetirement bool) bool {
 	doc, input, buffer, view, adapter := t.Doc, t.Editor, t.Doc.Buffer, t.View, t.Adapter
 	path, name, mode, epoch := doc.Path, t.Name, t.Mode, t.inputEpoch
+	if candidate := a.timedVersionFor(t); candidate != nil && candidate.path != path {
+		a.cancelTimedVersion(t)
+	}
 	stamp, active, generation := buffer.ChangeStamp(), a.Current(), t.OutlineFactoryGeneration
 	current := func() bool {
 		return a.tabIsOpen(t) && t.Doc == doc && t.Editor == input && doc.Buffer == buffer && input.Buffer == buffer &&
@@ -2002,6 +2009,7 @@ func (a *App) removeTab(index int) {
 	if !a.disposePresentation(t) {
 		return
 	}
+	a.cancelTimedVersion(t)
 	a.revokeSourceInput(t)
 	a.cancelBinaryForClose(t)
 	if cancel := a.watches[t.path()]; cancel != nil {
@@ -2174,6 +2182,7 @@ func (a *App) reloadOwnerCheck(t *Tab) func() bool {
 // An explicit attempt consumes the request, including on failure, so unchanged
 // state is not retried indefinitely by the recovery timer.
 func (a *App) finishTextReload(t *Tab, message string) {
+	a.cancelTimedVersion(t)
 	a.invalidateTabExport(t, "文档已重新载入，已取消导出")
 	a.invalidateDiskChecks()
 	if !a.disposePresentation(t) {

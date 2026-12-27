@@ -25,7 +25,7 @@ func (file *indexedFile) noteClue(kind, preview string, line, start, end int) Cl
 
 // An empty query browses distinct tags. A chosen #tag is exact, while typing
 // part of a name without # searches across the whole tag hierarchy.
-func (lib *Library) findTags(ctx context.Context, query string) ([]Clue, bool) {
+func (lib *Library) findTags(ctx context.Context, files []*indexedFile, query string) ([]Clue, bool) {
 	type count struct {
 		label       string
 		files, hits int
@@ -35,7 +35,7 @@ func (lib *Library) findTags(ctx context.Context, query string) ([]Clue, bool) {
 	var rows []Clue
 	query = strings.ToLower(query)
 	exact := strings.HasPrefix(query, "#")
-	for _, file := range lib.entries {
+	for _, file := range files {
 		if ctx.Err() != nil {
 			return nil, false
 		}

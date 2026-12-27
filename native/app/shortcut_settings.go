@@ -1,6 +1,7 @@
 package app
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/egoist/mygo/ui"
@@ -142,6 +143,9 @@ func (a *App) drawShortcutSettings(c *ui.Context, s workbenchStyle) {
 		ui.Text(c, a.commandKeys.err.Error()).FontSize(13).TextColor(s.Theme.Warning)
 		return
 	}
+	if count := len(a.commandKeys.inactive); count > 0 {
+		ui.Text(c, fmt.Sprintf("%d 个快捷键有冲突，打开对应命令即可更改或清除。", count)).FontSize(12).TextColor(s.Theme.Warning)
+	}
 	p.refresh(a)
 	if len(p.matches) == 0 {
 		message := "没有匹配的命令"
@@ -171,7 +175,11 @@ func (a *App) drawShortcutSettings(c *ui.Context, s workbenchStyle) {
 					kitKeycap(c, command.shortcut, s)
 				}
 				if custom != "" {
-					kitKeycap(c, custom, s).TextColor(s.Theme.Focus).Border(1, s.Theme.Focus)
+					if issue := a.commandKeys.inactive[command.id]; issue != nil {
+						kitKeycap(c, custom+" · 有冲突", s).TextColor(s.Theme.Warning).Border(1, s.Theme.Warning)
+					} else {
+						kitKeycap(c, custom, s).TextColor(s.Theme.Focus).Border(1, s.Theme.Focus)
+					}
 				}
 				ui.Icon(c, workbenchWriteIcon).Size(14, 14).TextColor(s.Subtle)
 			})
@@ -188,12 +196,17 @@ func (a *App) drawShortcutSettings(c *ui.Context, s workbenchStyle) {
 
 func (p *shortcutPanel) drawRecorder(a *App, c *ui.Context, s workbenchStyle) {
 	current := a.commandKeys.saved[p.editing.id]
+	currentIssue := a.commandKeys.inactive[p.editing.id]
 	kitSectionCard(c, s).Gap(14).Children(func() {
 		ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(8).Children(func() {
 			ui.Icon(c, workbenchCommandIconFor(p.editing.id)).Size(17, 17).TextColor(s.Subtle)
 			ui.Text(c, p.editing.title).Grow(1).MinWidth(0).SingleLine().FontSize(14).FontWeight(600)
 			if current != "" {
-				ui.Text(c, "当前").FontSize(12).TextColor(s.Subtle)
+				if currentIssue != nil {
+					ui.Text(c, "已停用").FontSize(12).TextColor(s.Theme.Warning)
+				} else {
+					ui.Text(c, "当前").FontSize(12).TextColor(s.Subtle)
+				}
 				kitKeycap(c, current, s)
 			}
 		})
@@ -224,6 +237,8 @@ func (p *shortcutPanel) drawRecorder(a *App, c *ui.Context, s workbenchStyle) {
 			hint, color = p.problem.Error(), s.Theme.Warning
 		} else if p.candidate != "" {
 			hint = "按 Enter 保存，或继续按键修改。"
+		} else if currentIssue != nil {
+			hint, color = currentIssue.Error(), s.Theme.Warning
 		}
 		ui.Text(c, hint).FontSize(12).TextColor(color).MaxLines(3).Tooltip(hint)
 	})

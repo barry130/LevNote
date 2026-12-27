@@ -50,6 +50,46 @@ func TestLibraryPathsAndQuickOpen(t *testing.T) {
 	}
 }
 
+func TestLibraryTagSearchUsesPathFilter(t *testing.T) {
+	ctx := context.Background()
+	var live []LiveFile
+	for i, name := range []string{"贷款.md", "归档/旧贷款.md"} {
+		buffer := text.New("#贷款 #借款")
+		snapshot := buffer.Snapshot()
+		live = append(live, LiveFile{Name: filepath.FromSlash(name), TabID: i + 1, Snapshot: &snapshot})
+	}
+	lib, err := BuildLibrary(ctx, "", live, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	filter := LibraryFilter{Paths: "*.md,!**/归档/"}
+	for _, tc := range []struct {
+		query string
+		rows  int
+		path  string
+	}{
+		{"", 2, ""},
+		{"#贷款", 1, "贷款.md"},
+		{"借", 1, "贷款.md"},
+	} {
+		rows, more, err := lib.FindFiltered(ctx, tc.query, Tag, filter)
+		if err != nil || more || len(rows) != tc.rows {
+			t.Fatalf("tag query %q returned %d rows, want %d: %+v, more=%v, err=%v", tc.query, len(rows), tc.rows, rows, more, err)
+		}
+		for _, row := range rows {
+			if tc.query == "" && (row.TagFiles != 1 || row.TagCount != 1) {
+				t.Fatalf("tag aggregate %q escaped path filter: %+v", tc.query, row)
+			}
+			if tc.path != "" && row.Relative != tc.path {
+				t.Fatalf("tag query %q escaped path filter: %+v", tc.query, row)
+			}
+			if tc.query != "" && row.Relative != tc.path {
+				t.Fatalf("tag hit %q came from %q, want %q", tc.query, row.Relative, tc.path)
+			}
+		}
+	}
+}
+
 func TestLibraryRegexWordAndUnicodeOffsets(t *testing.T) {
 	buffer := text.New("前文\r\n🙂 \tKat  猫 Cat2 _Cat Cat\u0301 Cat!\r\n笔记\\行程\r\nCat1\r\n")
 	snapshot := buffer.Snapshot()

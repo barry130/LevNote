@@ -357,13 +357,25 @@ func (lib *Library) FindFiltered(ctx context.Context, query, scope string, filte
 	if err := ctx.Err(); err != nil {
 		return nil, false, err
 	}
+	var matcher libraryMatcher
+	var err error
 	if scope == Tag {
-		rows, more := lib.findTags(ctx, strings.TrimSpace(query))
-		return rows, more, nil
+		// Tag names keep their own case-insensitive, exact-when-prefixed
+		// semantics. The shared matcher is only used to validate and apply paths.
+		matcher, err = (LibraryFilter{Paths: filter.Paths}).matcher("")
+	} else {
+		matcher, err = filter.matcher(query)
 	}
-	matcher, err := filter.matcher(query)
 	if err != nil {
 		return nil, false, err
+	}
+	files, err := filteredLibraryEntries(ctx, lib.entries, matcher)
+	if err != nil {
+		return nil, false, err
+	}
+	if scope == Tag {
+		rows, more := lib.findTags(ctx, files, strings.TrimSpace(query))
+		return rows, more, nil
 	}
 	fileMatcher := matcher
 	if (scope == Files || scope == "") && !filter.Regex && strings.Contains(query, "\\") {
@@ -374,18 +386,6 @@ func (lib *Library) FindFiltered(ctx context.Context, query, scope string, filte
 		fileMatcher, err = pathFilter.matcher(strings.ReplaceAll(query, "\\", "/"))
 		if err != nil {
 			return nil, false, err
-		}
-	}
-	files := lib.entries
-	if filter.Paths != "" {
-		files = make([]*indexedFile, 0, len(lib.entries))
-		for _, file := range lib.entries {
-			if ctx.Err() != nil {
-				return nil, false, ctx.Err()
-			}
-			if matcher.accepts(file.relative) {
-				files = append(files, file)
-			}
 		}
 	}
 	var matches []Clue
@@ -442,6 +442,22 @@ func (lib *Library) FindFiltered(ctx context.Context, query, scope string, filte
 		}
 	}
 	return matches, false, nil
+}
+
+func filteredLibraryEntries(ctx context.Context, entries []*indexedFile, matcher libraryMatcher) ([]*indexedFile, error) {
+	if len(matcher.include) == 0 && len(matcher.exclude) == 0 {
+		return entries, nil
+	}
+	files := make([]*indexedFile, 0, len(entries))
+	for _, file := range entries {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		if matcher.accepts(file.relative) {
+			files = append(files, file)
+		}
+	}
+	return files, nil
 }
 
 // Keep offsets attached to the original match, even when several snippets

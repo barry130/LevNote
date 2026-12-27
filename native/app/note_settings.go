@@ -1,6 +1,7 @@
 package app
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
@@ -94,28 +95,8 @@ func (o noteOptions) validate() error {
 }
 
 func readNoteOptions(path string) (noteOptions, error) {
-	defaults := defaultNoteOptions()
-	if path == "" {
-		return defaults, nil
-	}
-	file, err := os.Open(path)
-	if errors.Is(err, os.ErrNotExist) {
-		return defaults, nil
-	}
-	if err != nil {
-		return defaults, err
-	}
-	defer file.Close()
-	const limit = 8 << 10
-	data, err := io.ReadAll(io.LimitReader(file, limit+1))
-	if err != nil {
-		return defaults, err
-	}
-	var o noteOptions
-	if len(data) > limit || !utf8.Valid(data) || json.Unmarshal(data, &o) != nil || o.validate() != nil {
-		return defaults, fmt.Errorf("工作区笔记设置无效，请检查 %s", path)
-	}
-	return o, nil
+	options, _, err := readNoteOptionsWithUnknown(path)
+	return options, err
 }
 
 func (a *App) noteOptionsPath() string {
@@ -128,7 +109,116 @@ func (a *App) noteOptionsPath() string {
 type noteSettingsPanel struct {
 	path             string
 	saved, draft     noteOptions
+	unknown          map[string]json.RawMessage
 	loadErr, saveErr error
+}
+
+var noteOptionKeys = map[string]struct{}{
+	"templates":  {},
+	"journal":    {},
+	"template":   {},
+	"dateFormat": {},
+	"monthly":    {},
+}
+
+const noteOptionsLimit = 8 << 10
+
+func readNoteOptionsWithUnknown(path string) (noteOptions, map[string]json.RawMessage, error) {
+	defaults := defaultNoteOptions()
+	if path == "" {
+		return defaults, nil, nil
+	}
+	file, err := os.Open(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return defaults, nil, nil
+	}
+	if err != nil {
+		return defaults, nil, err
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, noteOptionsLimit+1))
+	if err != nil {
+		return defaults, nil, err
+	}
+	invalid := fmt.Errorf("工作区笔记设置无效，请检查 %s", path)
+	if len(data) > noteOptionsLimit || !utf8.Valid(data) || !json.Valid(data) {
+		return defaults, nil, invalid
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	if token, err := decoder.Token(); err != nil || token != json.Delim('{') {
+		return defaults, nil, invalid
+	}
+	unknown := make(map[string]json.RawMessage)
+	seen := make(map[string]bool)
+	for decoder.More() {
+		token, err := decoder.Token()
+		name, ok := token.(string)
+		var value json.RawMessage
+		if err != nil || !ok || seen[name] || decoder.Decode(&value) != nil {
+			return defaults, nil, invalid
+		}
+		seen[name] = true
+		if _, known := noteOptionKeys[name]; known {
+			continue
+		}
+		// The typed decoder also matches case-insensitive spellings of tags.
+		for key := range noteOptionKeys {
+			if strings.EqualFold(key, name) {
+				return defaults, nil, invalid
+			}
+		}
+		var compact bytes.Buffer
+		if err := json.Compact(&compact, value); err != nil {
+			return defaults, nil, invalid
+		}
+		unknown[name] = json.RawMessage(compact.Bytes())
+	}
+	var options noteOptions
+	if json.Unmarshal(data, &options) != nil || options.validate() != nil {
+		return defaults, nil, invalid
+	}
+	return options, unknown, nil
+}
+
+func noteSettingsUnknownEqual(left, right map[string]json.RawMessage) bool {
+	if len(left) != len(right) {
+		return false
+	}
+	for name, value := range left {
+		if !bytes.Equal(value, right[name]) {
+			return false
+		}
+	}
+	return true
+}
+
+func encodeNoteOptions(options noteOptions, unknown map[string]json.RawMessage) ([]byte, error) {
+	data, err := json.Marshal(options)
+	if err != nil {
+		return nil, err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return nil, err
+	}
+	for name, value := range unknown {
+		fields[name] = value
+	}
+	var encoded bytes.Buffer
+	encoder := json.NewEncoder(&encoded)
+	encoder.SetEscapeHTML(false)
+	if err := encoder.Encode(fields); err != nil {
+		return nil, err
+	}
+	if encoded.Len() > noteOptionsLimit {
+		return nil, errors.New("工作区笔记设置超过 8 KiB，无法保存")
+	}
+	return encoded.Bytes(), nil
+}
+
+func privateStateWasCommitted(err error) bool {
+	var publication *document.StatePublicationError
+	return errors.As(err, &publication) && publication.Committed
 }
 
 func (p *noteSettingsPanel) save() error {
@@ -142,16 +232,24 @@ func (p *noteSettingsPanel) save() error {
 		return err
 	}
 	err := document.WritePrivateStateTo(p.path, func(w io.Writer) error {
-		before, err := readNoteOptions(p.path)
+		before, unknown, err := readNoteOptionsWithUnknown(p.path)
 		if err != nil {
 			return err
 		}
-		if before != p.saved {
+		if before != p.saved || !noteSettingsUnknownEqual(unknown, p.unknown) {
 			return errors.New("设置已在别处更改，请重新打开笔记设置")
 		}
-		return json.NewEncoder(w).Encode(p.draft)
+		data, err := encodeNoteOptions(p.draft, unknown)
+		if err != nil {
+			return err
+		}
+		n, err := w.Write(data)
+		if err == nil && n != len(data) {
+			return io.ErrShortWrite
+		}
+		return err
 	})
-	if err == nil {
+	if err == nil || privateStateWasCommitted(err) {
 		p.saved = p.draft
 	}
 	return err
@@ -167,8 +265,8 @@ func (a *App) drawNoteSettings(c *ui.Context, s workbenchStyle) {
 		return
 	}
 	if a.noteSettings == nil || a.noteSettings.path != path {
-		o, err := readNoteOptions(path)
-		a.noteSettings = &noteSettingsPanel{path: path, saved: o, draft: o, loadErr: err}
+		o, unknown, err := readNoteOptionsWithUnknown(path)
+		a.noteSettings = &noteSettingsPanel{path: path, saved: o, draft: o, unknown: unknown, loadErr: err}
 	}
 	p := a.noteSettings
 	if p.loadErr != nil {

@@ -653,16 +653,16 @@ func (a *App) settingsDialog(c *ui.Context) {
 			InsetShadow(0, 1, 0, 0, s.Specular).
 			Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, 0.42)).
 			Label("外观与编辑器设置")
-		if isShortcutTab && (a.shortcutSettings == nil || a.shortcutSettings.editing.id == "") || isReadingTab && a.readingPresets != nil {
+		if isGeneralTab || isShortcutTab && (a.shortcutSettings == nil || a.shortcutSettings.editing.id == "") || isReadingTab && a.readingPresets != nil {
 			// Filtering must not move the field under the user's pointer.
 			panel.Height(min(maxH, max(240, height-32)))
 		}
-		settings := ui.Column(c).FillWidth().MinHeight(0).Padding(20).Gap(16)
+		settings := ui.Column(c).FillWidth().MinHeight(0).Grow(1).Padding(20).Gap(16)
 		if height < 550 && isGeneralTab {
 			settings.Padding(14, 18).Gap(9)
 		}
 		settings.Children(func() {
-			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+			ui.Row(c).Shrink(0).Gap(8).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, "设置").Grow(1).FontSize(18).FontWeight(600).TextColor(s.Theme.Text)
 				kitSegmentTrack(c, "settings-tab-track", 32, s).Children(func() {
 					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", isGeneralTab, false, s).Clicked() {
@@ -703,7 +703,17 @@ func (a *App) settingsDialog(c *ui.Context) {
 				a.drawShortcutSettings(c, s)
 				return
 			}
-			// Appearance section card
+			a.settingsGeneralTab(c, s)
+		})
+	})
+	if panel.Dismissed() || !shown {
+		a.ShowSettings = false
+	}
+}
+
+func (a *App) settingsGeneralTab(c *ui.Context, s workbenchStyle) {
+	ui.Scroll(c.Key("general-preferences")).Grow(1).MinHeight(0).FillWidth().Children(func() {
+		ui.Column(c).FillWidth().Gap(10).Padding(0, 5, 2, 0).Children(func() {
 			kitSectionCard(c, s).Padding(10, 16).Gap(6).Children(func() {
 				ui.Text(c, "外观").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
@@ -731,7 +741,6 @@ func (a *App) settingsDialog(c *ui.Context) {
 					})
 				})
 			})
-			// Editor preferences card
 			kitSectionCard(c, s).Padding(10, 16).Gap(6).Children(func() {
 				ui.Text(c, "编辑器").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
@@ -798,24 +807,38 @@ func (a *App) settingsDialog(c *ui.Context) {
 						a.Persist()
 					}
 				})
-				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+			})
+			kitSectionCard(c, s).Padding(10, 16).Gap(8).Children(func() {
+				ui.Text(c, "版本历史").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
 					ui.Column(c).Grow(1).Gap(2).Children(func() {
 						ui.Text(c, "保存时保留上一版").FontSize(13.5).FontWeight(500)
 						ui.Text(c, "每个文件最多 12 版，共 6 MiB。按 F1 搜索「版本历史」").FontSize(11.5).TextColor(s.Subtle)
 					})
-					if kitSwitch(c, "settings-versions", "自动保存历史版本", a.keepVersions, "在本机保留原文件的上一版，每版限 2 MiB", s).Clicked() {
+					if kitSwitch(c, "settings-versions", "切换保存版本历史", a.keepVersions, "在本机保留原文件的上一版，每版限 2 MiB", s).Clicked() {
 						a.keepVersions = !a.keepVersions
+						a.Persist()
+					}
+				})
+				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "定时保存版本").FontSize(13.5).FontWeight(500)
+						ui.Text(c, "从已保存文件的一次编辑起计时，约 5 分钟后保留当前正文").FontSize(11.5).TextColor(s.Subtle)
+					})
+					if kitSwitch(c, "settings-timed-versions", "切换定时版本历史", a.timedVersions, "保存到本地版本历史，原文件仍由你保存", s).Clicked() {
+						a.timedVersions = !a.timedVersions
+						if !a.timedVersions {
+							a.cancelTimedVersions()
+						}
 						a.Persist()
 					}
 				})
 			})
 		})
 	})
-	if panel.Dismissed() || !shown {
-		a.ShowSettings = false
-	}
 }
+
 func (a *App) pluginPanel(c *ui.Context) {
 	s := workbenchAppearance(a.Dark)
 	ui.Column(c.Key("plugins-panel")).Grow(1).MinHeight(0).Background(s.Canvas).Children(func() {

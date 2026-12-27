@@ -86,12 +86,28 @@ func parseCommandKey(name string) (commandKey, error) {
 }
 
 func shortcutConflict(id string, key commandKey, custom map[string]string) error {
+	if err := reservedShortcut(key); err != nil {
+		return err
+	}
+	name := key.label()
+	for _, command := range workbenchCommands {
+		if command.id != id && custom[command.id] == name {
+			return fmt.Errorf("%s 已用于「%s」", name, command.title)
+		}
+	}
+	return nil
+}
+
+func reservedShortcut(key commandKey) error {
 	name := key.label()
 	if name == "" {
 		return errors.New("请按 Ctrl 加字母或数字，或选择功能键")
 	}
+	if key.mods == ui.Shift && key.key == ui.KeyF10 {
+		return errors.New("Shift+F10 已用于打开焦点控件的上下文菜单")
+	}
 	for _, command := range workbenchCommands {
-		if command.shortcut == name || command.id != id && custom[command.id] == name {
+		if command.shortcut == name {
 			return fmt.Errorf("%s 已用于「%s」", name, command.title)
 		}
 	}
@@ -113,13 +129,17 @@ func shortcutConflict(id string, key commandKey, custom map[string]string) error
 }
 
 type shortcutState struct {
-	saved map[string]string
-	keys  map[commandKey]workbenchCommand
-	err   error
+	saved    map[string]string
+	keys     map[commandKey]workbenchCommand
+	inactive map[string]error
+	err      error
 }
 
 func newShortcuts(values map[string]string) (shortcutState, error) {
-	keys := make(map[commandKey]workbenchCommand, len(values))
+	state := shortcutState{
+		saved: values, keys: make(map[commandKey]workbenchCommand, len(values)), inactive: make(map[string]error),
+	}
+	seen := make(map[commandKey]string, len(values))
 	for _, command := range workbenchCommands {
 		name, ok := values[command.id]
 		if !ok {
@@ -129,15 +149,27 @@ func newShortcuts(values map[string]string) (shortcutState, error) {
 		if err != nil {
 			return shortcutState{}, err
 		}
-		if err := shortcutConflict(command.id, key, values); err != nil {
-			return shortcutState{}, err
+		if title, duplicate := seen[key]; duplicate {
+			return shortcutState{}, fmt.Errorf("%s 同时用于「%s」与「%s」", name, title, command.title)
 		}
-		keys[key] = command
+		seen[key] = command.title
+		if err := reservedShortcut(key); err != nil {
+			state.inactive[command.id] = err
+			continue
+		}
+		state.keys[key] = command
 	}
-	if len(keys) != len(values) {
+	if len(seen) != len(values) {
 		return shortcutState{}, errors.New("快捷键文件包含未知命令")
 	}
-	return shortcutState{saved: values, keys: keys}, nil
+	return state, nil
+}
+
+func (s shortcutState) customLabel(id string) string {
+	if s.inactive[id] != nil {
+		return ""
+	}
+	return s.saved[id]
 }
 
 func readShortcuts(path string) (shortcutState, error) {
@@ -185,6 +217,8 @@ func (a *App) loadShortcuts() {
 	if err != nil {
 		state.err = fmt.Errorf("自定义快捷键未加载，已保留 %s · %w", path, err)
 		a.report(state.err)
+	} else if count := len(state.inactive); count > 0 {
+		a.report(fmt.Errorf("%d 个自定义快捷键与当前版本冲突，可在设置中更改或清除", count))
 	}
 	a.commandKeys = state
 }
@@ -197,6 +231,13 @@ func (a *App) setShortcut(id, name string) error {
 	if name == "" {
 		delete(values, id)
 	} else {
+		key, err := parseCommandKey(name)
+		if err != nil {
+			return err
+		}
+		if err := shortcutConflict(id, key, values); err != nil {
+			return err
+		}
 		values[id] = name
 	}
 	next, err := newShortcuts(values)
@@ -214,7 +255,7 @@ func (a *App) setShortcut(id, name string) error {
 		}
 		return json.NewEncoder(w).Encode(values)
 	})
-	if err == nil {
+	if err == nil || privateStateWasCommitted(err) {
 		a.commandKeys = next
 	}
 	return err

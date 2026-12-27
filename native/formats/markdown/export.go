@@ -351,8 +351,8 @@ func renderHTML(out *htmlSink, doc Document, warnings *[]Warning) {
 			}
 			renderTOC(out, tocHeadings, tocHeadingsTruncated, &tocLinksRemaining, &tocLimitShown, warnings)
 		case BlockReferenceDefinition:
-			if block.ReferenceProblem != "" {
-				renderPre(out, block.Text+"\n引用定义不可用："+block.ReferenceProblem)
+			if fallback := block.ReferenceFallbackText(); fallback != "" {
+				renderPre(out, fallback)
 			}
 		case BlockHeading:
 			level := clampHeading(block.Level)
