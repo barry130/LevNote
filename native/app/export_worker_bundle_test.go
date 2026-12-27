@@ -239,7 +239,10 @@ func TestHTMLExportBundledPresentation(t *testing.T) {
 	}
 	bookPath := filepath.Join(root, "杭州周末.epub")
 	a.exportDialog = func(mygo.SaveDialogOptions) (string, error) { return bookPath, nil }
+	tab.readingStyle.Theme = "forest"
+	tab.readingStyle.LineHeight = 191
 	paletteRun(t, a, tester, "导出 EPUB")
+	pickerClick(t, tester, "随文档")
 	pickerClick(t, tester, "嵌入本篇图片")
 	tester.Key(ui.Cmd, ui.KeyEnter)
 	if a.exportJob == nil {
@@ -253,12 +256,46 @@ func TestHTMLExportBundledPresentation(t *testing.T) {
 	drainOneExportCallback(t, queue)
 	files := readEPUB(t, bookPath)
 	if !strings.Contains(files["EPUB/book.opf"], `properties="svg"`) ||
+		!strings.Contains(files["EPUB/content.xhtml"], "--heading:#155943") || !strings.Contains(files["EPUB/content.xhtml"], "line-height:1.91") ||
 		!strings.Contains(files["EPUB/nav.xhtml"], "content.xhtml#西湖漫步") ||
 		strings.Count(files["EPUB/content.xhtml"], "<svg ") < 3 || files["EPUB/images/1.png"] != string(capture) ||
 		!tab.Doc.Buffer.EqualSnapshot(before) || tab.Doc.Dirty() {
 		t.Fatal("packaged EPUB lost data or changed the document", a.Message)
 	}
 	captureEPUB(t, bookPath)
+	tester.Frame()
+	pdfPath := filepath.Join(root, "杭州周末.pdf")
+	a.exportDialog = func(options mygo.SaveDialogOptions) (string, error) {
+		if options.DefaultPath != "杭州周末.pdf" || options.Title != "导出 PDF" {
+			t.Fatalf("wrong PDF dialog: %+v", options)
+		}
+		return pdfPath, nil
+	}
+	paletteRun(t, a, tester, "导出 PDF")
+	pickerClick(t, tester, "嵌入本篇图片")
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.exportJob == nil {
+		t.Fatal(a.Message)
+	}
+	select {
+	case <-a.exportJob.done:
+	case <-time.After(40 * time.Second):
+		t.Fatal("PDF export did not join")
+	}
+	drainOneExportCallback(t, queue)
+	pdf, err := os.ReadFile(pdfPath)
+	if err != nil || !bytes.HasPrefix(pdf, []byte("%PDF-1.7")) || !bytes.Contains(pdf, []byte("/Outlines")) ||
+		!bytes.Contains(pdf, []byte("/ToUnicode")) || !bytes.Contains(pdf, []byte("/Subtype /Image")) ||
+		!bytes.Contains(pdf, []byte("/MediaBox [0 0 595.28 841.89]")) || !strings.Contains(a.Message, "嵌入 1 张图片") ||
+		!tab.Doc.Buffer.EqualSnapshot(before) || tab.Doc.Dirty() {
+		t.Fatal("packaged PDF lost content or modified the source", err, a.Message)
+	}
+	if dir := os.Getenv("LEVNOTE_HTML_BUNDLE_CAPTURE_DIR"); dir != "" {
+		if err := document.WriteNewFile(filepath.Join(dir, filepath.Base(pdfPath)), pdf); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Logf("PDF: %d bytes, SHA256 %x", len(pdf), sha256.Sum256(pdf))
 	if err := a.closeEngineExport(); err != nil {
 		t.Fatal(err)
 	}

@@ -50,7 +50,11 @@ type Editor struct {
 	// must only plan against the current buffer on the UI thread. Returning
 	// false leaves single-selection editing to the ordinary key handler.
 	PlanLineKey func(ui.InputEvent) (text.LineEditPlanSet, bool, error)
-	Copy        func(string) error
+	// AutoPair opts a source editor into paired native typing. MarkdownPairs
+	// adds Markdown selection wrappers when AutoPair is enabled.
+	AutoPair      bool
+	MarkdownPairs bool
+	Copy          func(string) error
 	// CopyThen, when supplied by a host, must call done on the UI goroutine.
 	// The default native path also waits for confirmed clipboard success.
 	CopyThen   func(string, func(error))
@@ -96,6 +100,8 @@ type Editor struct {
 	pendingClipboard             *clipboardRequest
 	folds                        *foldState
 	foldControl                  foldControlPress
+	bookmarks                    lineBookmarkState
+	pendingPairs                 []typedPair
 	// UI-thread mutations that can invalidate a detached source navigation.
 	geometryGeneration   uint64
 	navigationGeneration uint64
@@ -156,6 +162,9 @@ func (e *Editor) View(c *ui.Context) {
 func (e *Editor) viewInputAction(a *inputAction, c *ui.Context) {
 	e.services, e.theme = c.Services(), c.Theme()
 	e.frameNow = c.Now()
+	if !e.AutoPair {
+		e.pendingPairs = nil
+	}
 	if request := e.pendingClipboard; request != nil && !request.dispatched {
 		// This frame admits the queued write. Any pre-dispatch failure belongs
 		// to the current View action. A transport result retains request origin.
@@ -1449,9 +1458,10 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			a.homeEnd(ev.Key == ui.KeyEnd, cmd, extend)
 			return true
 		case ui.KeyBackspace:
-			if !e.ReadOnly {
-				e.deleteInputAction(a, -1)
+			if e.ReadOnly || e.AutoPair && ev.Mods == 0 && e.deleteEmptyPair(a) {
+				return true
 			}
+			e.deleteInputAction(a, -1)
 			return true
 		case ui.KeyDelete:
 			if !e.ReadOnly {

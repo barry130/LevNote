@@ -2,6 +2,7 @@ package app
 
 import (
 	"cmp"
+	"fmt"
 	"math"
 	"path/filepath"
 
@@ -59,6 +60,10 @@ func readingLuminance(color ui.Color) float64 {
 		return math.Pow((value+0.055)/1.055, 2.4)
 	}
 	return .2126*linear(color.R) + .7152*linear(color.G) + .0722*linear(color.B)
+}
+
+func readingRGB(color ui.Color) string {
+	return fmt.Sprintf("#%02X%02X%02X", color.R, color.G, color.B)
 }
 
 func readingFontStack(id string) string {
@@ -137,6 +142,43 @@ func (a *App) effectiveReadingStyle(local session.ReadingStyle) session.ReadingS
 		LineHeight:   cmp.Or(local.LineHeight, defaults.LineHeight, int(math.Round(float64(a.readingLineSpacing)*100))),
 		ParagraphGap: cmp.Or(local.ParagraphGap, defaults.ParagraphGap),
 		Width:        cmp.Or(local.Width, defaults.Width, width),
+	}
+}
+
+// Saving a preset or exporting a book takes a snapshot of all the sliders,
+// including ones that currently inherit a legacy or built-in default.
+func (a *App) readingSnapshot(local session.ReadingStyle) session.ReadingStyle {
+	style := a.effectiveReadingStyle(local)
+	style.Size = cmp.Or(style.Size, 16)
+	style.LineHeight = cmp.Or(style.LineHeight, 176)
+	style.ParagraphGap = cmp.Or(style.ParagraphGap, 12)
+	if style.Theme == "custom" {
+		style.Palette = customReadingPalette(style)
+	} else {
+		style.Palette = session.ReadingPalette{}
+	}
+	return style
+}
+
+func (a *App) readingPresentation(tab *Tab) markdown.HTMLPresentation {
+	style := a.readingSnapshot(tab.readingStyle)
+	preset := readingThemeByID(style.Theme)
+	base := a.appearance().Theme
+	appearance := preset.appearance(base, style)
+	theme := cmp.Or(appearance.Theme, base)
+	if style.Font == "theme" {
+		style.Font = cmp.Or(preset.font, "sans")
+	}
+	return markdown.HTMLPresentation{
+		Theme: markdown.HTMLDocument, Width: max(0, style.Width), FontSize: style.Size,
+		Reading: markdown.HTMLReadingStyle{
+			Colors: markdown.HTMLColors{
+				Paper: readingRGB(theme.Background), Ink: readingRGB(theme.Text), Accent: readingRGB(theme.Focus),
+				Panel: readingRGB(theme.Surface), Line: readingRGB(theme.Border),
+			},
+			Heading: readingRGB(cmp.Or(appearance.Heading, theme.Text)), Dark: theme.Dark,
+			Font: style.Font, CodeFont: style.CodeFont, LineHeight: style.LineHeight, ParagraphGap: style.ParagraphGap,
+		},
 	}
 }
 

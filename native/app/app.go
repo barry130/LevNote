@@ -145,6 +145,9 @@ type App struct {
 	FontSize                                        float32
 	FontFamily, MonoFontFamily                      string
 	settingsTab, fontsSubTab                        string
+	noteSettings                                    *noteSettingsPanel
+	commandKeys                                     shortcutState
+	shortcutSettings                                *shortcutPanel
 	uiFontFilter                                    string
 	customUIFontInput, customMonoFontInput          string
 	fontSearchQuery                                 string
@@ -153,6 +156,9 @@ type App struct {
 	importedFonts                                   []importedFont
 	SoftWrap, LineNumbers                           bool
 	hideSelectionToolbar                            bool
+	autoPair                                        bool
+	keepVersions                                    bool
+	versionComparison                               *versionComparison
 	SidebarWidth                                    float32
 	SidebarCollapsed                                bool
 	focusWriting                                    bool
@@ -164,6 +170,7 @@ type App struct {
 	readingQuickGlobal                              bool
 	readingThemeOpen                                bool
 	readingSettingsGlobal                           bool
+	readingPresets                                  *readingPresetPanel
 	readingDefaults                                 session.ReadingStyle
 	readingHistory                                  []session.ReadingRecord
 	ShowFind, ShowSettings, ShowIssues, ShowPlugins bool
@@ -586,6 +593,7 @@ func New(configDir string) *App {
 	}
 	a.initializeEnginePackages()
 	a.loadImportedFonts()
+	a.loadShortcuts()
 	return a
 }
 func (a *App) Current() *Tab {
@@ -1438,6 +1446,10 @@ func (a *App) Save(t *Tab, as bool) bool {
 		}
 		destination = path
 	}
+	var recordPrevious func() error
+	if a.keepVersions && destination == "" {
+		recordPrevious = t.Doc.BeforeSaveVersion(a.configDir)
+	}
 	if err := save(t.Doc, destination); err != nil {
 		if errors.Is(err, document.ErrConflict) {
 			t.Conflict = true
@@ -1462,10 +1474,20 @@ func (a *App) Save(t *Tab, as bool) bool {
 		return false
 	}
 	t.Conflict = false
+	var historyErr error
+	if recordPrevious != nil {
+		historyErr = recordPrevious()
+	}
 	if !a.reconcileSavedMetadata(t, oldPath, oldMode, destination != "") {
+		if historyErr != nil {
+			a.report(fmt.Errorf("文档已写入，未能保留上一版：%w", historyErr))
+		}
 		return false
 	}
 	a.Message = "已保存 " + t.Name
+	if historyErr != nil {
+		a.report(fmt.Errorf("已保存 %s，未能保留上一版：%w", t.Name, historyErr))
+	}
 	a.Persist()
 	return true
 }

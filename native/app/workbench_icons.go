@@ -20,6 +20,7 @@ var workbenchBrandIcon = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2
 </svg>`))
 
 var (
+	workbenchMoreIcon        = workbenchSVG(`<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>`)
 	workbenchBookmarkIcon    = workbenchSVG(`<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>`)
 	workbenchBookmarkedIcon  = workbenchSVG(`<path fill="currentColor" d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>`)
 	workbenchCollectIcon     = workbenchSVG(`<rect x="7" y="3" width="14" height="16" rx="2"/><path d="M3 7v12a3 3 0 0 0 3 3h10M11 8h6M11 12h6M11 16h3"/>`)
@@ -94,6 +95,30 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		}
 	}
 	switch id {
+	case "file.versions", "file.compareSaved":
+		return workbenchHistoryIcon
+	case "edit.markdown.copyRich", "edit.markdown.copyHTMLCode":
+		return workbenchCopyIcon
+	case "edit.markdown.pasteRich":
+		return workbenchMarkdownIcon
+	case "file.version.create", "file.template.save":
+		return workbenchSaveCopyIcon
+	case "file.template.new", "edit.template.insert":
+		return workbenchCollectIcon
+	case "file.daily":
+		return workbenchTasksIcon
+	case "workspace.noteSettings", "workbench.shortcuts":
+		return workbenchSettingsIcon
+	case "bookmark.toggle", "bookmark.next", "bookmark.previous", "bookmark.clear", "bookmark.extract":
+		return workbenchBookmarkIcon
+	case "file.importOPML":
+		return workbenchDiagramIcon
+	case "file.exportOPML", "file.exportImagePNG", "file.exportPDF", "file.exportHTML":
+		return workbenchExportIcon
+	case "drawio.unpack":
+		return workbenchShapesIcon
+	case "edit.markdown.table.fromTSV", "edit.markdown.table.copyTSV", "edit.markdown.table.pasteTSV":
+		return workbenchCollectIcon
 	case "outline.markdownToMindmap":
 		return workbenchDiagramIcon
 	case "outline.mindmapToMarkdown":
@@ -148,8 +173,6 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		return workbenchSaveIcon
 	case "file.saveAs":
 		return workbenchSaveCopyIcon
-	case "file.exportHTML":
-		return workbenchExportIcon
 	case "file.close", "language.cancel":
 		return workbenchCloseIcon
 	case "navigation.documents":
@@ -178,7 +201,7 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		return workbenchChevronDownIcon
 	case "fold.refresh":
 		return workbenchRefreshIcon
-	case "language.analyze", "view.source":
+	case "language.analyze", "view.source", "edit.autoPair":
 		return workbenchCodeIcon
 	case "language.symbols", "view.outline", "view.lineNumbers":
 		return workbenchOutlineIcon
@@ -196,7 +219,7 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		return workbenchMoonIcon
 	case "view.wrap":
 		return workbenchWrapIcon
-	case "view.font.increase", "view.font.decrease", "view.fonts":
+	case "view.font.increase", "view.font.decrease", "view.fonts", "view.readingStyle", "view.readingPresets":
 		return workbenchFontIcon
 	case "workbench.settings":
 		return workbenchSettingsIcon

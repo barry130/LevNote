@@ -1,6 +1,7 @@
 package imageview
 
 import (
+	"context"
 	"errors"
 	"fmt"
 
@@ -27,6 +28,8 @@ type view struct {
 	imageHeight     int
 	quarterTurns    int
 	bitmap          *ui.Bitmap
+	exportContext   context.Context
+	cancelExport    context.CancelFunc
 
 	canvas       ui.Handle
 	canvasRect   ui.Rect
@@ -96,6 +99,7 @@ func (v *view) Release() {
 		return
 	}
 	v.released = true
+	v.resetExportDirection()
 	v.epoch++
 	v.completionOpen = false
 	v.requested = false
@@ -133,6 +137,28 @@ func (v *view) Warnings() []string {
 
 func (*view) Export(string) ([]byte, error) {
 	return nil, errors.New("图片查看器不提供文档导出")
+}
+
+// A rotation and its inverse still invalidate any earlier save dialog or job.
+func (v *view) resetExportDirection() {
+	if v.cancelExport != nil {
+		v.cancelExport()
+		v.exportContext, v.cancelExport = nil, nil
+	}
+	if !v.released {
+		v.exportContext, v.cancelExport = context.WithCancel(context.Background())
+	}
+}
+
+func (v *view) ImageExportState() (editor.ImageExportState, context.Context) {
+	if v.released || v.bitmap == nil || v.loading || v.err != nil || v.dragging {
+		return editor.ImageExportState{}, nil
+	}
+	return editor.ImageExportState{
+		Format: v.format, SourceWidth: v.sourceWidth, SourceHeight: v.sourceHeight,
+		Width: v.imageWidth, Height: v.imageHeight, Orientation: v.orientation,
+		QuarterTurns: v.quarterTurns, CompressedBytes: v.compressedBytes,
+	}, v.exportContext
 }
 
 func (v *view) requestImage() {
@@ -205,6 +231,7 @@ func (v *view) complete(epoch uint64, result editor.ImageResult, err error) {
 	v.sourceWidth, v.sourceHeight = result.SourceWidth, result.SourceHeight
 	v.orientation = result.Orientation
 	v.compressedBytes = result.CompressedBytes
+	v.resetExportDirection()
 	v.err = nil
 	if v.viewport.fitMode && v.canvasRect.W > 0 && v.canvasRect.H > 0 {
 		v.applyFit()
@@ -256,8 +283,7 @@ func (v *view) metadata() string {
 		size /= 1024
 		unit = "MiB"
 	}
-	width, height := v.bitmap.Size()
-	label := fmt.Sprintf("%s · %d × %d · %.1f %s", v.format, width, height, size, unit)
+	label := fmt.Sprintf("%s · %d × %d · %.1f %s", v.format, v.imageWidth, v.imageHeight, size, unit)
 	if v.quarterTurns != 0 {
 		label += fmt.Sprintf(" · 预览旋转 %d°", v.quarterTurns*90)
 	}

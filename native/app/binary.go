@@ -338,6 +338,13 @@ func (a *App) binaryDocumentView(c *ui.Context, t *Tab) {
 		if saveCopy.Clicked() {
 			a.Save(t, true)
 		}
+		if t.Mode == "preview" {
+			png := workbenchIconButton(c, "binary-export-png", "按当前方向导出 PNG", workbenchExportIcon, false, !canExportImagePNG(a), "按当前方向导出 PNG · 保留透明度，省略元数据和 ICC 色彩配置").
+				Size(28, 28).Radius(7).Border(1, s.Theme.Border)
+			if png.Clicked() && a.Current() == t {
+				a.exportImagePNG()
+			}
+		}
 		reloadBtn := workbenchIconButton(c, "binary-reload", "重新载入", workbenchRefreshIcon, false, t.Binary == nil, "重新载入文件").
 			Width(28).Height(28).Radius(7).Border(1, s.Theme.Border)
 		if !reloadBtn.Hovered() && !reloadBtn.Pressed() {

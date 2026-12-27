@@ -53,6 +53,7 @@ func (a *App) sessionSeal(full bool) func() bool {
 	readingFontSize, readingLineSpacing := a.readingFontSize, a.readingLineSpacing
 	defaults, readingHistory := a.readingDefaults, a.readingHistory
 	hideToolbar, markdownOnly, hideDot := a.hideSelectionToolbar, a.onlyMarkdownFiles, a.hideDotEntries
+	autoPair, keepVersions := a.autoPair, a.keepVersions
 	checks := make([]func() bool, len(tabs))
 	for i, t := range tabs {
 		checks[i] = sealSessionTab(t, full)
@@ -67,7 +68,7 @@ func (a *App) sessionSeal(full bool) func() bool {
 			a.readingFontSize != readingFontSize || a.readingLineSpacing != readingLineSpacing ||
 			a.readingDefaults != defaults || !slices.Equal(a.readingHistory, readingHistory) ||
 			a.hideSelectionToolbar != hideToolbar || a.onlyMarkdownFiles != markdownOnly ||
-			a.hideDotEntries != hideDot) {
+			a.hideDotEntries != hideDot || a.autoPair != autoPair || a.keepVersions != keepVersions) {
 			return false
 		}
 		for i, t := range tabs {

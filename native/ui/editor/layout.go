@@ -56,6 +56,8 @@ func (e *Editor) invalidateCacheIfChanged() {
 	if e.version == e.Buffer.Version() {
 		return
 	}
+	// Native input can commit many times before the next painted frame.
+	e.syncLineBookmarks()
 	e.geometryGeneration++
 	first := e.Buffer.ChangedLineSince(e.version)
 	for line := range e.cache {
@@ -597,6 +599,7 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 	}
 	e.clampScroll()
 	first, _ := e.lineAndRowForVisual(max(0, int((e.ScrollY-12)/e.rowHeight())))
+	e.syncLineBookmarks()
 	p.Clip(r, 0, func() {
 		if e.LineNumbers {
 			dividerX := r.X + e.gutter() - 10
@@ -639,6 +642,11 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 					count, _ := e.foldDeductions(candidate.Range.CloseLine)
 					before, _ := e.foldDeductions(candidate.Range.OpenLine + 1)
 					p.Text(r.X+34, y+2, fmt.Sprintf("…%d", count-before), e.FontSize-2, theme.TextMuted)
+				}
+			}
+			if len(e.bookmarks.marks) != 0 && !e.Buffer.InGroup() {
+				if _, marked := e.bookmarks.lookup(line); marked {
+					p.Fill(ui.Rect{X: r.X + e.gutter() - 14, Y: y + e.rowHeight()/2 - 4, W: 8, H: 8}, theme.Accent, 4)
 				}
 			}
 			x := r.X + e.gutter() - e.ScrollX

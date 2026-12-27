@@ -157,10 +157,20 @@ func (a *App) View(c *ui.Context) {
 	if a.ShowSettings {
 		a.settingsDialog(c)
 	}
+	if !a.ShowSettings || a.settingsTab != "notes" {
+		a.noteSettings = nil
+	}
+	if !a.ShowSettings || a.settingsTab != "reading" {
+		a.readingPresets = nil
+	}
+	if !a.ShowSettings || a.settingsTab != "shortcuts" {
+		a.shortcutSettings = nil
+	}
 	a.openDocumentsDialog(c)
 	a.commandPaletteDialog(c)
 	a.libraryDialog(c)
 	a.htmlExportDialog(c)
+	a.drawVersionComparison(c)
 }
 func (a *App) sidebar(c *ui.Context) {
 	if a.SidebarCollapsed {
@@ -194,6 +204,15 @@ func (a *App) sidebar(c *ui.Context) {
 				if m.Item("图纸").Chosen() {
 					a.NewDocument("drawio")
 				}
+				m.Separator()
+				if m.Item("从模板新建…").Chosen() {
+					a.chooseNoteTemplate(false)
+				}
+				if m.Item("今日笔记").Chosen() {
+					a.openDailyNote()
+				}
+				m.Separator()
+				a.commandMenuItem(m, "file.importOPML", "从 OPML 导入思维导图…")
 			})
 			if workbenchIconButton(c, "sidebar-collapse", "收起侧栏", workbenchSidebarIcon, false, a.outlineBrowser.composing, "收起侧栏 · Ctrl+B").KeyShortcuts(ui.Cmd, ui.KeyB).Clicked() {
 				a.toggleSidebar()
@@ -485,8 +504,15 @@ func (a *App) tabs(c *ui.Context) {
 	canOrganize := !a.outlineBrowser.composing && a.openDocumentsAllowed() == nil
 	activeTabID, closeIndex := 0, -1
 	maxTitleWidth := float32(210)
+	closeWidth := float32(26)
 	if width, _ := c.Size(); width < 840 {
 		maxTitleWidth = 180
+		if len(a.Tabs) > 1 && !a.SidebarCollapsed {
+			// Leave room for two clickable titles and their close buttons.
+			// Extra tabs still scroll, with the active tab revealed on switch.
+			closeWidth = 22
+			maxTitleWidth = max(72, (width-a.workbenchSidebarWidth(c)-324)/2-32)
+		}
 	}
 	ui.ScrollHorizontal(c.Key("tabs")).Height(workbenchTabsHeight).Shrink(0).Padding(7, 2).Background(ui.Transparent).Children(func() {
 		ui.Row(c).Gap(4).AlignItems(ui.Center).Children(func() {
@@ -528,7 +554,12 @@ func (a *App) tabs(c *ui.Context) {
 							p.Icon(workbenchFileIcon(t.Name), ui.Rect{X: iconX, Y: r.Y + (r.H-13)/2, W: 13, H: 13}, iconColor)
 						})
 					b.Children(func() {
-						ui.Text(c, t.Name).SingleLine().MinWidth(0).Ellipsis(workbenchFileEllipsis(t.Name))
+						ellipsis := workbenchFileEllipsis(t.Name)
+						if maxTitleWidth < 120 {
+							// Always leave space for the beginning of the filename.
+							ellipsis = "…"
+						}
+						ui.Text(c, t.Name).SingleLine().MinWidth(0).Ellipsis(ellipsis)
 					})
 					if canOrganize && len(a.Tabs) > 1 {
 						b.Drag(tabDrag{t}).KeepFocus()
@@ -551,7 +582,7 @@ func (a *App) tabs(c *ui.Context) {
 						activeTab, activeTabID = tab, t.ID
 					}
 					closeTab := workbenchButton(c, "").Label("关闭 " + t.Name).
-						Height(28).Width(26).Shrink(0).Padding(0).Radius(5).TextColor(s.Subtle)
+						Height(28).Width(closeWidth).Shrink(0).Padding(0).Radius(5).TextColor(s.Subtle)
 					closeTab.Children(func() {
 						ui.Icon(c, workbenchCloseIcon).Size(11, 11)
 					})
@@ -592,14 +623,26 @@ func (a *App) settingsDialog(c *ui.Context) {
 	}
 	isFontsTab := a.settingsTab == "fonts"
 	isReadingTab := a.settingsTab == "reading"
+	isNotesTab := a.settingsTab == "notes"
+	isShortcutTab := a.settingsTab == "shortcuts"
+	isGeneralTab := !isFontsTab && !isReadingTab && !isNotesTab && !isShortcutTab
 	maxW := float32(520)
-	maxH := float32(460)
+	maxH := float32(548)
 	if isFontsTab {
 		maxW = 680
 		maxH = 710
 	} else if isReadingTab {
 		maxW = 668
 		maxH = 710
+		if a.readingPresets != nil {
+			maxH = 560
+		}
+	} else if isNotesTab {
+		maxW = 590
+		maxH = 502
+	} else if isShortcutTab {
+		maxW = 650
+		maxH = 568
 	}
 	shown := true
 	panel := ui.DialogBase(c.Key("settings-dialog"), &shown, func(backdrop, panel ui.Element) {
@@ -610,11 +653,19 @@ func (a *App) settingsDialog(c *ui.Context) {
 			InsetShadow(0, 1, 0, 0, s.Specular).
 			Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, 0.42)).
 			Label("外观与编辑器设置")
-		ui.Column(c).FillWidth().MinHeight(0).Padding(20).Gap(16).Children(func() {
+		if isShortcutTab && (a.shortcutSettings == nil || a.shortcutSettings.editing.id == "") || isReadingTab && a.readingPresets != nil {
+			// Filtering must not move the field under the user's pointer.
+			panel.Height(min(maxH, max(240, height-32)))
+		}
+		settings := ui.Column(c).FillWidth().MinHeight(0).Padding(20).Gap(16)
+		if height < 550 && isGeneralTab {
+			settings.Padding(14, 18).Gap(9)
+		}
+		settings.Children(func() {
 			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, "设置").Grow(1).FontSize(18).FontWeight(600).TextColor(s.Theme.Text)
 				kitSegmentTrack(c, "settings-tab-track", 32, s).Children(func() {
-					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", !isFontsTab && !isReadingTab, false, s).Clicked() {
+					if workbenchSegmentButton(c, "settings-tab-general", "常规", "外观与编辑器常规设置", isGeneralTab, false, s).Clicked() {
 						a.settingsTab = "general"
 					}
 					if workbenchSegmentButton(c, "settings-tab-reading", "阅读", "阅读主题与排版", isReadingTab, false, s).Clicked() {
@@ -624,6 +675,12 @@ func (a *App) settingsDialog(c *ui.Context) {
 					if workbenchSegmentButton(c, "settings-tab-fonts", "字体", "中英文字体与自定义字体设置", isFontsTab, false, s).Clicked() {
 						a.settingsTab = "fonts"
 						a.syncFontInputs()
+					}
+					if workbenchSegmentButton(c, "settings-tab-notes", "笔记", "模板与日记设置", isNotesTab, false, s).Clicked() {
+						a.settingsTab = "notes"
+					}
+					if workbenchSegmentButton(c, "settings-tab-shortcuts", "快捷键", "自定义快捷键", isShortcutTab, false, s).Clicked() {
+						a.settingsTab = "shortcuts"
 					}
 				})
 				if workbenchIconButton(c, "settings-close", "关闭设置", workbenchCloseIcon, false, false, "关闭设置 · Esc").Clicked() {
@@ -638,8 +695,16 @@ func (a *App) settingsDialog(c *ui.Context) {
 				a.readingSettings(c, s)
 				return
 			}
+			if isNotesTab {
+				a.drawNoteSettings(c, s)
+				return
+			}
+			if isShortcutTab {
+				a.drawShortcutSettings(c, s)
+				return
+			}
 			// Appearance section card
-			kitSectionCard(c, s).Children(func() {
+			kitSectionCard(c, s).Padding(10, 16).Gap(6).Children(func() {
 				ui.Text(c, "外观").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
 					ui.Text(c, "界面主题").Grow(1).FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
@@ -667,7 +732,7 @@ func (a *App) settingsDialog(c *ui.Context) {
 				})
 			})
 			// Editor preferences card
-			kitSectionCard(c, s).Gap(8).Children(func() {
+			kitSectionCard(c, s).Padding(10, 16).Gap(6).Children(func() {
 				ui.Text(c, "编辑器").FontSize(11).FontWeight(600).TextColor(s.Subtle)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
 					ui.Column(c).Grow(1).Gap(2).Children(func() {
@@ -685,17 +750,25 @@ func (a *App) settingsDialog(c *ui.Context) {
 					})
 				})
 				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
-				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
-					ui.Column(c).Grow(1).Gap(2).Children(func() {
-						ui.Text(c, "行号栏").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
-						ui.Text(c, "在源码编辑区左侧显示行号").FontSize(11.5).TextColor(s.Subtle)
-					})
+				ui.Row(c).FillWidth().Gap(16).Height(32).AlignItems(ui.Center).Children(func() {
+					ui.Text(c, "行号栏").Grow(1).FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
 					lineLabel := "显示行号"
 					if a.LineNumbers {
 						lineLabel = "隐藏行号"
 					}
-					if kitSwitch(c, "settings-line-numbers", lineLabel, a.LineNumbers, lineLabel, s).Clicked() {
+					if kitSwitch(c, "settings-line-numbers", lineLabel, a.LineNumbers, "在源码编辑区左侧显示行号", s).Clicked() {
 						a.LineNumbers = !a.LineNumbers
+						a.applyEditorPreferences()
+						a.Persist()
+					}
+					ui.Column(c).Width(1).Height(18).Background(s.SoftBorder)
+					ui.Text(c, "自动换行").Grow(1).FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+					wrapLabel := "自动换行"
+					if a.SoftWrap {
+						wrapLabel = "关闭换行"
+					}
+					if kitSwitch(c, "settings-soft-wrap", wrapLabel, a.SoftWrap, "长行按编辑区宽度自动折行显示", s).Clicked() {
+						a.SoftWrap = !a.SoftWrap
 						a.applyEditorPreferences()
 						a.Persist()
 					}
@@ -703,17 +776,11 @@ func (a *App) settingsDialog(c *ui.Context) {
 				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
 				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
 					ui.Column(c).Grow(1).Gap(2).Children(func() {
-						ui.Text(c, "自动换行").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
-						ui.Text(c, "长行按编辑区宽度自动折行显示").FontSize(11.5).TextColor(s.Subtle)
+						ui.Text(c, "自动配对").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "源码中补全括号和引号，Markdown 选区可用标记包裹").FontSize(11.5).TextColor(s.Subtle)
 					})
-					wrapLabel := "自动换行"
-					if a.SoftWrap {
-						wrapLabel = "关闭换行"
-					}
-					if kitSwitch(c, "settings-soft-wrap", wrapLabel, a.SoftWrap, wrapLabel, s).Clicked() {
-						a.SoftWrap = !a.SoftWrap
-						a.applyEditorPreferences()
-						a.Persist()
+					if kitSwitch(c, "settings-auto-pair", "源码自动配对", a.autoPair, "选中文字按 *、_ 或 = 配对，空括号按退格一起删除", s).Clicked() {
+						a.toggleAutoPair()
 					}
 				})
 				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
@@ -728,6 +795,17 @@ func (a *App) settingsDialog(c *ui.Context) {
 					}
 					if kitSwitch(c, "settings-selection-toolbar", toolbarLabel, !a.hideSelectionToolbar, toolbarLabel, s).Clicked() {
 						a.hideSelectionToolbar = !a.hideSelectionToolbar
+						a.Persist()
+					}
+				})
+				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "保存时保留上一版").FontSize(13.5).FontWeight(500)
+						ui.Text(c, "每个文件最多 12 版，共 6 MiB。按 F1 搜索「版本历史」").FontSize(11.5).TextColor(s.Subtle)
+					})
+					if kitSwitch(c, "settings-versions", "自动保存历史版本", a.keepVersions, "在本机保留原文件的上一版，每版限 2 MiB", s).Clicked() {
+						a.keepVersions = !a.keepVersions
 						a.Persist()
 					}
 				})
@@ -957,7 +1035,13 @@ func (a *App) issues(c *ui.Context) {
 	})
 }
 func (a *App) shortcuts(c *ui.Context) {
-	if a.library.open || a.outlineBrowser.composing || a.htmlExport.panel != nil {
+	if a.library.open || a.outlineBrowser.composing || a.htmlExport.panel != nil || a.versionComparison != nil {
+		return
+	}
+	if a.customShortcut(c) {
+		return
+	}
+	if a.lineBookmarkShortcut(c) {
 		return
 	}
 	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyE) && canExportHTML(a) && !c.ShortcutRepeated() {
@@ -1208,7 +1292,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			disabled := a.exportJob != nil
 			html := supportsHTMLExport(t)
 			if html {
-				tooltip = "导出 HTML、EPUB 或 DOCX · Ctrl+Shift+E"
+				tooltip = "导出 HTML、PDF、EPUB 或 DOCX · Ctrl+Shift+E"
 			}
 			if capability := t.Adapter.ExportEngine; capability != nil && capability.RequiresView {
 				tooltip = "导出当前选择的图纸页面（SVG）"
@@ -1383,9 +1467,28 @@ func (a *App) setMode(t *Tab, mode string) bool {
 	return true
 }
 
+func (a *App) applyPairing(t *Tab) {
+	t.Editor.AutoPair = a.autoPair && t.textCapable() && !t.ByteInspector
+	t.Editor.MarkdownPairs = t.Editor.AutoPair && t.Adapter != nil && t.Adapter.ID == "markdown"
+}
+
+func (a *App) toggleAutoPair() {
+	a.autoPair = !a.autoPair
+	for _, t := range a.Tabs {
+		a.applyPairing(t)
+	}
+	if a.autoPair {
+		a.Message = "已开启源码自动配对"
+	} else {
+		a.Message = "已关闭源码自动配对"
+	}
+	a.Persist()
+}
+
 func (a *App) applyEditorPreferences() {
 	mono := a.resolvedMonoFont()
 	for _, t := range a.Tabs {
+		a.applyPairing(t)
 		t.Editor.SetFontSize(a.FontSize)
 		t.Editor.SetFontFamily(mono)
 		if t.isBinary() {

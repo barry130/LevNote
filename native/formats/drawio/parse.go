@@ -53,15 +53,19 @@ func normalizedParseOptions(options ParseOptions) ParseOptions {
 }
 
 type xmlParser struct {
-	decoder      *xml.Decoder
-	source       []byte
-	options      ParseOptions
-	elements     int
-	textBytes    int
-	decompressed int
-	pageIndex    int
-	issues       []Issue
-	stacks       map[int][]stackCell
+	decoder       *xml.Decoder
+	source        []byte
+	options       ParseOptions
+	elements      int
+	textBytes     int
+	decompressed  int
+	pageIndex     int
+	issues        []Issue
+	stacks        map[int][]stackCell
+	unpack        *unpackPlan // only while explicitly creating an editable copy
+	pageEdit      *pageLayout // direct mxfile children, only for page management
+	removedPageID string      // only when validating the result of a page removal
+	embedding     bool        // validate a decoded model before embedding it as XML
 }
 
 func Parse(data []byte, options ParseOptions) (*Document, []Issue, error) {
@@ -76,10 +80,14 @@ func Parse(data []byte, options ParseOptions) (*Document, []Issue, error) {
 // pristine and current-source fields may alias data, while the exported mutable
 // Source field always receives a separate clone.
 func parseOwnedDocumentBytes(data []byte, options ParseOptions) (*Document, []Issue, error) {
+	return newXMLParser(data, options).parseDocument()
+}
+
+func (parser *xmlParser) parseDocument() (*Document, []Issue, error) {
+	data, options := parser.source, parser.options
 	if len(data) > options.MaxBytes {
 		return nil, nil, fmt.Errorf("%w: input is larger than %d bytes", ErrLimitExceeded, options.MaxBytes)
 	}
-	parser := newXMLParser(data, options)
 	parser.stacks = make(map[int][]stackCell)
 	token, start, end, err := parser.next()
 	if err != nil {
@@ -180,6 +188,14 @@ func (p *xmlParser) next() (xml.Token, int, int, error) {
 		}
 		return nil, int(start), int(end), fmt.Errorf("%w: %v", ErrInvalidXML, err)
 	}
+	if instruction, ok := token.(xml.ProcInst); ok && p.embedding && strings.EqualFold(instruction.Target, "xml") {
+		return nil, int(start), int(end), fmt.Errorf("%w: 压缩页包含无法嵌入图纸的 XML 声明", ErrUnsupported)
+	}
+	if p.removedPageID != "" {
+		if element, ok := token.(xml.StartElement); ok && linksToPage(element, p.removedPageID) {
+			return nil, int(start), int(end), errors.New("其他页面仍链接到本页，请先调整链接")
+		}
+	}
 	return token, int(start), int(end), nil
 }
 
@@ -236,7 +252,16 @@ func (p *xmlParser) finishRoot() error {
 }
 
 func (p *xmlParser) parseMxFile(start xml.StartElement, startTag, endTag int, document *Document) error {
-	_ = startTag
+	if p.pageEdit != nil {
+		if err := p.pageEdit.wrapper(start, startTag, endTag); err != nil {
+			return err
+		}
+	}
+	if p.unpack != nil {
+		if err := p.unpack.wrapper(start, startTag, endTag); err != nil {
+			return err
+		}
+	}
 	selfClosing, err := p.selfClosing(startTag, endTag)
 	if err != nil {
 		return err
@@ -274,8 +299,16 @@ func (p *xmlParser) parseMxFile(start xml.StartElement, startTag, endTag int, do
 			if err := p.acceptStart(typed, 1); err != nil {
 				return err
 			}
+			if p.pageEdit != nil {
+				if err := p.pageEdit.wrapper(typed, tokenStart, tokenEnd); err != nil {
+					return err
+				}
+			}
 			if err := p.parseDiagram(typed, tokenStart, tokenEnd, document); err != nil {
 				return err
+			}
+			if p.pageEdit != nil {
+				p.pageEdit.pages[len(document.Pages)-1].end = int(p.decoder.InputOffset())
 			}
 		case xml.EndElement:
 			if typed.Name.Local == start.Name.Local {
@@ -312,6 +345,7 @@ func (p *xmlParser) parseDiagram(start xml.StartElement, startTag, endTag int, d
 	}
 
 	var compressed strings.Builder
+	var payloadSpans []unpackSpan
 	hasModel := false
 	for {
 		token, tokenStart, tokenEnd, err := p.next()
@@ -324,10 +358,22 @@ func (p *xmlParser) parseDiagram(start xml.StartElement, startTag, endTag int, d
 				return err
 			}
 			compressed.Write([]byte(typed))
+			if p.pageEdit != nil && !isXMLWhitespace(typed) {
+				return fmt.Errorf("%w: 第 %d 页含压缩或混合文本。请按 F1 创建可编辑的解压副本。", ErrReadOnly, pageIndex+1)
+			}
+			if p.unpack != nil && !isXMLWhitespace(typed) {
+				if len(payloadSpans) >= p.options.MaxElements {
+					return fmt.Errorf("%w: 第 %d 页的压缩数据分段过多", ErrLimitExceeded, pageIndex+1)
+				}
+				payloadSpans = append(payloadSpans, p.unpack.payloadSpan(tokenStart, tokenEnd))
+			}
 		case xml.Comment, xml.ProcInst:
 		case xml.Directive:
 			return fmt.Errorf("%w: XML directives and DTDs are not accepted", ErrInvalidXML)
 		case xml.StartElement:
+			if p.pageEdit != nil && typed.Name.Local == "mxGraphModel" && (hasModel || typed.Name.Space != "") {
+				return fmt.Errorf("%w: 第 %d 页模型重复或使用了其他命名空间", ErrUnsupported, pageIndex+1)
+			}
 			if typed.Name.Local == "mxGraphModel" && !hasModel {
 				if err := p.acceptStart(typed, 2); err != nil {
 					return err
@@ -367,6 +413,9 @@ func (p *xmlParser) parseDiagram(start xml.StartElement, startTag, endTag int, d
 			}
 			if hasModel {
 				if len(bytes.TrimSpace([]byte(compressed.String()))) != 0 {
+					if p.unpack != nil {
+						return fmt.Errorf("%w: 第 %d 页混有 XML 模型和文本，无法确认压缩内容", ErrUnsupported, pageIndex+1)
+					}
 					p.addIssue(IssueUnsupportedElement, "mixed compressed text and XML model is preserved without rewriting", "", pageIndex)
 				}
 				p.pageIndex = pageIndex + 1
@@ -387,15 +436,29 @@ func (p *xmlParser) parseDiagram(start xml.StartElement, startTag, endTag int, d
 			}
 			modelXML, err := p.decompress(payload)
 			if err != nil {
+				if p.unpack != nil {
+					return fmt.Errorf("第 %d 页解压失败：%w", pageIndex+1, err)
+				}
 				return err
 			}
 			if p.decompressed+len(modelXML) > p.options.MaxDecompressedBytes {
 				return fmt.Errorf("%w: decompressed pages exceed %d bytes", ErrLimitExceeded, p.options.MaxDecompressedBytes)
 			}
 			p.decompressed += len(modelXML)
-			model, issues, err := parseStandaloneModel(modelXML, p.options, pageIndex)
+			if p.unpack != nil && p.decompressed > p.options.MaxBytes {
+				return fmt.Errorf("%w: 解压至第 %d 页时模型总量已超过 %d 字节上限", ErrLimitExceeded, pageIndex+1, p.options.MaxBytes)
+			}
+			model, issues, err := parseStandaloneModel(modelXML, p.options, pageIndex, p.unpack != nil)
 			if err != nil {
+				if p.unpack != nil {
+					return fmt.Errorf("第 %d 页模型无效：%w", pageIndex+1, err)
+				}
 				return fmt.Errorf("compressed page %d: %w", pageIndex, err)
+			}
+			if p.unpack != nil {
+				if err := p.unpack.page(start, startTag, endTag, payloadSpans, modelXML); err != nil {
+					return fmt.Errorf("第 %d 页：%w", pageIndex+1, err)
+				}
 			}
 			p.issues = append(p.issues, issues...)
 			p.addIssue(IssueCompressedReadOnly, "compressed diagram is rendered read-only because its outer base64/deflate payload is preserved verbatim", "", pageIndex)
@@ -405,7 +468,7 @@ func (p *xmlParser) parseDiagram(start xml.StartElement, startTag, endTag int, d
 				Name:           pageName,
 				Compressed:     true,
 				ReadOnly:       true,
-				ReadOnlyReason: "compressed pages render read-only until draw.io re-compression can be proven lossless",
+				ReadOnlyReason: "压缩页只读。按 F1 搜索「创建可编辑的解压副本」可在新图纸中编辑。",
 				Model:          model,
 			})
 			p.pageIndex = pageIndex + 1
@@ -414,9 +477,10 @@ func (p *xmlParser) parseDiagram(start xml.StartElement, startTag, endTag int, d
 	}
 }
 
-func parseStandaloneModel(data []byte, options ParseOptions, pageIndex int) (Model, []Issue, error) {
+func parseStandaloneModel(data []byte, options ParseOptions, pageIndex int, forUnpack bool) (Model, []Issue, error) {
 	parser := newXMLParser(data, options)
 	parser.pageIndex = pageIndex
+	parser.embedding = forUnpack
 	token, start, end, err := parser.next()
 	if err != nil {
 		return Model{}, parser.issues, err
@@ -432,6 +496,9 @@ func parseStandaloneModel(data []byte, options ParseOptions, pageIndex int) (Mod
 			return Model{}, parser.issues, fmt.Errorf("%w: XML directives and DTDs are not accepted", ErrInvalidXML)
 		case xml.StartElement:
 			startElement := typed
+			if forUnpack && startElement.Name.Space != "" {
+				return Model{}, parser.issues, fmt.Errorf("%w: 压缩页使用了非原生模型命名空间", ErrUnsupported)
+			}
 			if startElement.Name.Local != "mxGraphModel" {
 				return Model{}, parser.issues, fmt.Errorf("%w: compressed payload is not mxGraphModel", ErrUnsupported)
 			}
@@ -469,6 +536,7 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 	}
 	rootClose := -1
 	modelEnd := -1
+	seenRoot := false
 	for {
 		token, tokenStart, tokenEnd, err := p.next()
 		if err != nil {
@@ -487,6 +555,15 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 			return model, modelEnd, rootClose, fmt.Errorf("%w: XML directives and DTDs are not accepted", ErrInvalidXML)
 		case xml.StartElement:
 			if typed.Name.Local == "root" {
+				if p.embedding {
+					if seenRoot || typed.Name.Space != "" {
+						return model, modelEnd, rootClose, fmt.Errorf("%w: 压缩页包含多个 root 或非原生命名空间", ErrUnsupported)
+					}
+					seenRoot = true
+					if err := p.acceptStart(typed, depth+1); err != nil {
+						return model, modelEnd, rootClose, err
+					}
+				}
 				if rootClose >= 0 {
 					p.addIssue(IssueUnsupportedElement, "multiple root cell containers are preserved read-only", "", p.pageIndex)
 					model.ReadOnlyReason = "multiple root cell containers are preserved read-only"
@@ -1270,7 +1347,8 @@ func (p *xmlParser) decompress(payload string) ([]byte, error) {
 	if len(compressed) > p.options.MaxBytes {
 		return nil, fmt.Errorf("%w: compressed payload exceeds %d bytes", ErrLimitExceeded, p.options.MaxBytes)
 	}
-	reader := flate.NewReader(bytes.NewReader(compressed))
+	packed := bytes.NewReader(compressed)
+	reader := flate.NewReader(packed)
 	defer reader.Close()
 	limit := int64(p.options.MaxDecompressedBytes) + 1
 	decompressed, err := io.ReadAll(io.LimitReader(reader, limit))
@@ -1279,6 +1357,9 @@ func (p *xmlParser) decompress(payload string) ([]byte, error) {
 	}
 	if len(decompressed) > p.options.MaxDecompressedBytes {
 		return nil, fmt.Errorf("%w: decompressed payload exceeds %d bytes", ErrLimitExceeded, p.options.MaxDecompressedBytes)
+	}
+	if p.unpack != nil && packed.Len() != 0 {
+		return nil, fmt.Errorf("%w: 压缩流后还有额外数据", ErrUnsupported)
 	}
 	xmlData, err := url.PathUnescape(string(decompressed))
 	if err != nil {

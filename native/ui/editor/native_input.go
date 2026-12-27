@@ -368,6 +368,11 @@ func (e *Editor) nativeInputAction(a *inputAction, r *ui.TextInputRange, value s
 		a.fail(text.ErrGroup)
 		return
 	}
+	// Only ordinary typing without an explicit replacement range may pair.
+	// A pending/refused composition owns its final text even without a mark.
+	if e.AutoPair && r == nil && e.compositionBuffer == nil && e.typePair(a, value) {
+		return
+	}
 	e.replaceInputAction(a, r, value)
 }
 

@@ -52,6 +52,40 @@ func TestHTMLPresentationRetainsEngineBodyAndBudget(t *testing.T) {
 	}
 }
 
+func TestHTMLPresentationDocumentBoundaries(t *testing.T) {
+	content, _, _ := ExportHTMLBytes(Parse("# 内容"), 1<<20)
+	colors, _ := HTMLPaper.Colors()
+	options := HTMLPresentation{Theme: HTMLDocument, Width: 360, FontSize: 32, Reading: HTMLReadingStyle{
+		Colors: colors, Heading: "#Aa29bB", Font: "kai", CodeFont: "courier", LineHeight: 120, ParagraphGap: 32,
+	}}
+	styled, err := StyleHTML(content, options, 1<<20)
+	if err != nil || !bytes.Contains(styled, []byte("--heading:#Aa29bB")) || !bytes.Contains(styled, []byte("line-height:1.20")) {
+		t.Fatal(err, string(styled))
+	}
+	if got, err := StyleHTML(content, options, len(styled)-1); got != nil || !errors.Is(err, ErrOutputLimit) {
+		t.Fatal("partial page", err)
+	}
+	for _, damage := range []func(*HTMLPresentation){
+		func(p *HTMLPresentation) { p.Reading.Colors.Paper = "red;}</style>" },
+		func(p *HTMLPresentation) { p.Reading.Colors.Line = "#FE0}F0" },
+		func(p *HTMLPresentation) { p.Reading.Heading = "#11223Z" },
+		func(p *HTMLPresentation) { p.Reading.Font = "url(private)" },
+		func(p *HTMLPresentation) { p.Reading.CodeFont = "editor;}" },
+		func(p *HTMLPresentation) { p.Reading.LineHeight = 241 },
+		func(p *HTMLPresentation) { p.Reading.ParagraphGap = 0 },
+		func(p *HTMLPresentation) { p.Width = 359 },
+		func(p *HTMLPresentation) { p.Width = 1601 },
+		func(p *HTMLPresentation) { p.FontSize = 33 },
+		func(p *HTMLPresentation) { p.Theme = HTMLClean },
+	} {
+		bad := options
+		damage(&bad)
+		if got, err := StyleHTML(content, bad, 1<<20); got != nil || err == nil {
+			t.Fatalf("invalid presentation accepted: %+v", bad)
+		}
+	}
+}
+
 func TestHTMLPresentationRawAndIncompatibleOutput(t *testing.T) {
 	raw := []byte("<!doctype html>\n<p>旧版输出</p>\n")
 	if data, err := StyleHTML(raw, HTMLPresentation{}, len(raw)); err != nil || !bytes.Equal(data, raw) {

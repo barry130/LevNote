@@ -887,6 +887,7 @@ func (a *App) bindSourceInput(t *Tab) {
 	if t == nil || t.Doc == nil || t.Editor == nil || t.Doc.Buffer == nil || t.Editor.Buffer != t.Doc.Buffer || !a.tabIsOpen(t) {
 		return
 	}
+	a.applyPairing(t)
 	if a.sourceInputCurrent(t.inputBinding) {
 		return
 	}

@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/egoist/mygo"
@@ -21,7 +22,7 @@ func (a *App) exportCurrent() {
 		return
 	}
 	if t.isBinary() {
-		a.Message = "图片没有文档导出；请使用另存副本保存原始字节"
+		a.Message = "在图片预览中可按当前方向导出 PNG，或用「另存副本」保留原始字节"
 		return
 	}
 	if a.exportJob != nil {
@@ -67,6 +68,12 @@ func (a *App) exportCurrent() {
 		return
 	}
 	a.Message = "已导出 " + path
+}
+
+func validLocalExchangePath(path, extension string) bool {
+	return isNativeAbsoluteFilePath(path) && filepath.IsLocal(filepath.Base(path)) &&
+		!strings.Contains(path[len(filepath.VolumeName(path)):], ":") &&
+		strings.EqualFold(filepath.Ext(path), extension) && isNativeAbsoluteFilePath(canonical(filepath.Dir(path)))
 }
 
 func writeExportFile(path string, data []byte) error {

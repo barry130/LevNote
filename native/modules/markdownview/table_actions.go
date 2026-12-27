@@ -11,7 +11,7 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-const tableActionHint = "F6 表格操作 · 先写回单元格；两步可分别撤销。"
+const tableActionHint = "Tab 下一格，末格增行 · Shift+Tab 上一格 · F6 表格操作 · 单元格与增行可分别撤销。"
 const tableActionComposingHint = "请先确认输入法组合，再按 F6 进入表格操作。"
 const tableHeaderHint = "表头不能删除；请选中数据行。"
 
@@ -24,6 +24,7 @@ const (
 	tableActionAlignment
 	tableActionColumn
 	tableActionSort
+	tableActionStep
 )
 
 type tableAction struct {
@@ -32,9 +33,13 @@ type tableAction struct {
 	alignment markdown.TableAlignment
 	column    markdown.TableColumnAction
 	ascending bool
+	step      int
 }
 
 func (a tableAction) refusal() string {
+	if a.kind == tableActionStep {
+		return "切换单元格未完成"
+	}
 	if a.kind == tableActionSort {
 		return "排序未完成"
 	}
@@ -176,6 +181,11 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 	}
 	var patch tableActionPatch
 	switch g.action.kind {
+	case tableActionStep:
+		if g.nextCellIndex() < len(g.edit.target.rows)*g.edit.target.columns {
+			return v.openAdjacentCell(plan.tableRange.Start, g)
+		}
+		patch, err = planTableRowAction(source, plan, markdown.TableRowInsertAfter)
 	case tableActionAlignment:
 		patch, err = planTableAlignmentAction(source, plan, g.action.alignment)
 	case tableActionColumn:
@@ -206,10 +216,48 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 	v.tableActionPress = tableActionGesture{}
 	v.list.HoldPlace()
 	v.loaded = false
+	version := g.buffer.Version()
 	if v.host.Changed != nil {
 		v.host.Changed()
 	}
-	return nil // never restore captured UI/selection after Changed
+	if g.action.kind == tableActionStep {
+		if v.host.Buffer != g.buffer || v.host.ReadOnly || v.tableActionReleased != g.released ||
+			v.tableActionEpoch != g.epoch+1 || v.draft != nil || v.cellEdit != nil ||
+			g.buffer.Version() != version || g.buffer.Selection() != selection || g.buffer.InGroup() {
+			return errTableActionStale
+		}
+		return v.openAdjacentCell(plan.tableRange.Start, g)
+	}
+	return nil
+}
+
+func (g tableActionGesture) nextCellIndex() int {
+	t := g.edit.target
+	return t.row*t.columns + t.column + g.action.step
+}
+
+// The previous edit may have shifted every later byte in the table. Resolve
+// the destination against the committed document, including a newly added row.
+func (v *View) openAdjacentCell(tableStart int, g tableActionGesture) error {
+	v.refresh()
+	preview := previewSnapshot{v.doc, v.rows, v.docBuffer, v.version}
+	next, columns := g.nextCellIndex(), g.edit.target.columns
+	for i, block := range preview.doc.Blocks {
+		if block.Range.Start != tableStart || block.Kind != markdown.BlockTable {
+			continue
+		}
+		row := v.previewTableRow(i, next/columns)
+		target, ok := tableCellTargetOf(preview, row, block, next%columns)
+		if !ok {
+			return errTableCellStale
+		}
+		target, ok = captureTableCellTarget(preview, target)
+		if !ok {
+			return errTableCellStale
+		}
+		return v.activateTableCell(target)
+	}
+	return errTableCellStale
 }
 
 // Plans use ascending, nonoverlapping original byte ranges. Convert every range
@@ -365,10 +413,13 @@ func (v *View) drawTableActionHint(c *ui.Context, compact bool) {
 		hint = tableActionComposingHint
 	}
 	face := hint
+	if hint == tableActionHint {
+		face = "Tab 换格 · Shift+Tab 返回 · 末格增行 · F6 表格操作"
+	}
 	if compact {
 		switch hint {
 		case tableActionHint:
-			face = "F6 表格操作 · 先写回，可分开撤销"
+			face = "Tab 换格 · 末格增行 · F6 表格操作"
 		case tableActionComposingHint:
 			face = "请先确认输入法组合，再按 F6"
 		default:
@@ -377,7 +428,7 @@ func (v *View) drawTableActionHint(c *ui.Context, compact bool) {
 	}
 	// Reserve the same space across native focus changes. The button under
 	// the pointer must stay put while an IME composition is confirmed.
-	ui.Text(c, face).Height(18).SingleLine().FontSize(11).Description(hint).Tooltip(hint).TextColor(c.Theme().TextMuted)
+	ui.Text(c, face).Height(18).MinWidth(0).Grow(1).SingleLine().FontSize(11).Description(hint).Tooltip(hint).TextColor(c.Theme().TextMuted)
 }
 
 func (v *View) drawTableActions(c *ui.Context) {

@@ -99,6 +99,9 @@ func (a *App) tabMenu(c *ui.Context, m *ui.Menu, index int, move *tabMove, close
 	if m.Item("在文件树中定位").Disabled(relative == "").Chosen() {
 		a.revealTreeFile(tab)
 	}
+	if m.Item("版本历史…").Disabled(!versionSource(tab)).Chosen() {
+		a.openVersionHistory(tab)
+	}
 	m.Separator()
 	if m.Item("向左移动").Disabled(index == 0).Chosen() {
 		*move = tabMove{tab, a.Tabs[index-1]}

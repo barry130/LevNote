@@ -181,7 +181,7 @@ func TestDOCXPreparationRejectsAlteredWorkerHTML(t *testing.T) {
 	data = bytes.Replace(data, []byte("<p>"), []byte("<p><script/>"), 1)
 	result := exportSuccess().result
 	result.Payload = data
-	_, err = (htmlExportOptions{docx: true, presentation: markdown.HTMLPresentation{Title: "note"}, sourceName: "note.md"}).prepareDOCX(context.Background(), textSnapshot(source), &result)
+	_, err = (htmlExportOptions{format: publicationDOCX, presentation: markdown.HTMLPresentation{Title: "note"}, sourceName: "note.md"}).prepareHTML(context.Background(), textSnapshot(source), &result)
 	if err == nil || !strings.Contains(err.Error(), "当前文档的内置排版结果") {
 		t.Fatalf("altered worker HTML was accepted: %v", err)
 	}

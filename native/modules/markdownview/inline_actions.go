@@ -23,6 +23,9 @@ type inlineActionGesture struct {
 }
 
 func (v *View) inlineDraftEligible() bool {
+	if v.tailDraft != nil {
+		return v.draft != nil
+	}
 	if v.draft == nil || v.cellEdit != nil || v.fencedDraft != nil || v.editing < 0 || v.editing >= len(v.doc.Blocks) {
 		return false
 	}
@@ -146,6 +149,11 @@ func (v *View) bindInlineDraftKeys(c *ui.Context, box ui.Element, draft *editor.
 	}
 	box.ObserveInput(func(event ui.InputEvent) {
 		if event.Kind != ui.InputKeyDown || event.Repeat {
+			return
+		}
+		if event.Mods == ui.Cmd && (event.Key == ui.KeyUp || event.Key == ui.KeyDown) && v.writingDraft() {
+			v.inlineActionPress = v.captureInlineAction("", draft)
+			v.inlineActionPress.up = true
 			return
 		}
 		for _, action := range markdownbar.Actions {

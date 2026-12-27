@@ -184,6 +184,7 @@ func (v *view) rotate(direction int) {
 		return
 	}
 	v.quarterTurns = (v.quarterTurns + direction + 4) % 4
+	v.resetExportDirection()
 	v.imageWidth, v.imageHeight = v.imageHeight, v.imageWidth
 	if v.viewport.fitMode {
 		v.applyFit()

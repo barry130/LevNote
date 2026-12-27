@@ -36,8 +36,7 @@ type exportJob struct {
 	version          uint64
 	adapter          *editor.Adapter
 	capability       editor.ExportEngine
-	epub             bool
-	docx             bool
+	publication      publicationFormat
 	imageSource      string
 	name             string
 	mode             string
@@ -217,14 +216,14 @@ func (a *App) startEngineExport(t *Tab, options htmlExportOptions) {
 	ctx, cancel := context.WithCancel(context.Background())
 	j := &exportJob{generation: a.exportGeneration, tab: t, doc: doc, buffer: buffer, input: input,
 		version: version, adapter: adapter, capability: capability, name: name,
-		mode: mode, view: view, page: page, token: token, imageSource: options.imageSource, epub: options.epub, docx: options.docx,
+		mode: mode, view: view, page: page, token: token, imageSource: options.imageSource, publication: options.format,
 		cancel: cancel, done: make(chan struct{}), lane: a.engineLane, engineGeneration: a.engineGeneration}
 	snapshot := buffer.Snapshot()
 	source := engineruntime.Source{Size: int64(buffer.LenBytes()), Data: snapshot, Page: requestPage}
 	a.exportJob = j
 	a.Message = "正在导出…"
 	task := &engineTask{ctx: ctx, cancel: cancel, id: engineipc.EngineID(j.capability.ID), source: source, export: true, complete: j.complete}
-	if task.id == engineipc.MarkdownHTML && (options.presentation.Theme != "" || options.epub || options.docx) {
+	if task.id == engineipc.MarkdownHTML && (options.presentation.Theme != "" || options.format != publicationHTML) {
 		task.prepare = func(ctx context.Context, result *engineruntime.Result) error {
 			var err error
 			j.imageCount, err = options.prepareHTML(ctx, snapshot, result)
@@ -375,10 +374,8 @@ func (a *App) deliverEngineExport(j *exportJob) {
 	}
 	base := exportBaseName(j.name)
 	format := j.capability.Format
-	if j.epub {
-		format = "epub"
-	} else if j.docx {
-		format = "docx"
+	if j.publication != publicationHTML {
+		format = string(j.publication)
 	}
 	var path string
 	var err error

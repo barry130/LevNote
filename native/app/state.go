@@ -102,6 +102,8 @@ func (a *App) Restore() {
 		a.LineNumbers = *snapshot.Preferences.LineNumbers
 	}
 	a.hideSelectionToolbar = snapshot.Preferences.HideSelectionToolbar
+	a.autoPair = snapshot.Preferences.AutoPair
+	a.keepVersions = snapshot.Preferences.KeepVersions
 	a.onlyMarkdownFiles = snapshot.Preferences.OnlyMarkdownFiles
 	a.hideDotEntries = snapshot.Preferences.HideDotEntries
 	if snapshot.Preferences.SidebarWidth >= 160 {
@@ -275,6 +277,8 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		ReadingHistory:       a.readingHistorySnapshot(),
 		Typewriter:           a.typewriter,
 		HideSelectionToolbar: a.hideSelectionToolbar,
+		AutoPair:             a.autoPair,
+		KeepVersions:         a.keepVersions,
 		OnlyMarkdownFiles:    a.onlyMarkdownFiles,
 		HideDotEntries:       a.hideDotEntries,
 	}); err != nil {

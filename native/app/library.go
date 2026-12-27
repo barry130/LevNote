@@ -15,6 +15,8 @@ import (
 type libraryPanel struct {
 	open, composing, loading, filtering, more, reveal bool
 	root, query, scope, notice                        string
+	filter                                            search.LibraryFilter
+	invalidFilter                                     bool
 	pins                                              []libraryPin
 	pinError                                          string
 	selected                                          int
@@ -113,6 +115,8 @@ func (a *App) closeLibrary() {
 	panel.mapView, panel.historyKey, panel.neighbors = false, 0, search.NoteGraph{}
 	panel.relationDirection, panel.relationIncoming, panel.relationOutgoing = "", 0, 0
 	panel.pins, panel.pinError = nil, ""
+	panel.filter = search.LibraryFilter{}
+	panel.invalidFilter = false
 	panel.rows, panel.pending, panel.query, panel.notice = nil, nil, "", ""
 	panel.list = ui.ListState{Handle: panel.list.Handle}
 }
@@ -163,6 +167,7 @@ func (a *App) indexLibrary(force bool) {
 	panel.relationIncoming, panel.relationOutgoing = 0, 0
 	panel.index, panel.namesOnly, panel.filtering, panel.submitAfterFilter = nil, namesOnly, false, false
 	panel.loading, panel.notice, panel.rows, panel.pending, panel.collect = true, "", nil, nil, false
+	panel.invalidFilter, panel.more = false, false
 	panel.list = ui.ListState{Handle: panel.list.Handle}
 	live := make([]search.LiveFile, 0, len(a.Tabs))
 	for _, tab := range a.Tabs {
@@ -201,10 +206,12 @@ func (a *App) indexLibrary(force bool) {
 func (a *App) filterLibrary() {
 	panel := &a.library
 	index, query, scope := panel.index, panel.query, panel.scope
+	filter := panel.activeFilter()
 	if !panel.open || panel.loading || index == nil {
 		return
 	}
 	panel.filtering, panel.pending, panel.rows, panel.more, panel.collect = true, nil, nil, false, false
+	panel.invalidFilter = false
 	panel.neighbors = search.NoteGraph{}
 	panel.relationIncoming, panel.relationOutgoing = 0, 0
 	panel.notice = ""
@@ -221,6 +228,7 @@ func (a *App) filterLibrary() {
 		var rows []search.Clue
 		var more bool
 		var relations search.RelationResult
+		var findErr error
 		if inserting {
 			rows, more = index.SuggestNotes(ctx, tabID, query)
 		} else if scope == search.Relations {
@@ -231,10 +239,15 @@ func (a *App) filterLibrary() {
 			}
 			rows, more = relations.Rows, relations.More
 		} else {
-			rows, more = index.Find(ctx, query, scope)
+			rows, more, findErr = index.FindFiltered(ctx, query, scope, filter)
 		}
 		return func() {
 			panel.rows, panel.more, panel.filtering, panel.selected, panel.reveal = rows, more, false, 0, true
+			if findErr != nil {
+				panel.invalidFilter, panel.notice = true, findErr.Error()
+				panel.submitAfterFilter, panel.followLink = false, false
+				return
+			}
 			panel.relationIncoming, panel.relationOutgoing = relations.Incoming, relations.Outgoing
 			panel.neighbors = relations.Graph
 			if panel.followLink && !panel.composing {
@@ -434,6 +447,9 @@ func (panel *libraryPanel) collectionDraft() (string, string) {
 	if strings.TrimSpace(panel.query) != "" {
 		fmt.Fprintf(&content, "关键词　%s\n\n", plain(panel.query))
 	}
+	if detail := filterLabel(panel.activeFilter()); detail != "" {
+		fmt.Fprintf(&content, "筛选　%s\n\n", plain(detail))
+	}
 	fmt.Fprintf(&content, "> 当前结果的独立摘录，共 %d 条。长文本仅摘录匹配附近的片段。编辑或勾选不会改动原文。", len(panel.rows))
 	if panel.more || panel.index.Truncated || panel.index.Partial+panel.index.Skipped > 0 {
 		content.WriteString("部分内容未检索或未列出。")
@@ -591,19 +607,19 @@ func (a *App) libraryDialog(c *ui.Context) {
 	}
 	style := a.appearance()
 	width, height := c.Size()
-	shown, closePanel, choose := true, false, false
+	shown, closePanel, choose, pin := true, false, false, false
 	dialog := ui.DialogBase(c.Key("library"), &shown, func(backdrop, box ui.Element) {
-		backdrop.KeepFocus().Background(ui.RGBA(0, 0, 0, 0.27))
+		backdrop.Background(ui.RGBA(0, 0, 0, 0.27))
 		box.Width(min(float32(690), width-36)).Height(min(float32(536), height-44)).Background(style.Elevated).Border(1, style.SheetBorder).Radius(16).Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, 0.38)).Label("工作区线索面板").ObserveInput(func(event ui.InputEvent) {
-			switch event.Kind {
-			case ui.InputCompose:
-				panel.composing = event.Text != ""
-				if panel.composing {
-					panel.cancelFollow()
-					panel.submitAfterFilter, panel.collect, panel.historyKey = false, false, 0
-				}
-			case ui.InputText:
-				panel.composing = false
+			// Input can arrive before the next View rebinds either field. Retire
+			// a delayed Enter before processLibrary can open its previous result.
+			if event.Kind == ui.InputText || event.Kind == ui.InputCompose {
+				panel.composing = event.Kind == ui.InputCompose && event.Text != ""
+			}
+			if panel.composing || event.Kind == ui.InputText || event.Kind == ui.InputCommand ||
+				event.Kind == ui.InputKeyDown && (event.Key == ui.KeyBackspace || event.Key == ui.KeyDelete) {
+				panel.cancelFollow()
+				panel.submitAfterFilter, panel.collect, panel.historyKey = false, false, 0
 			}
 		})
 		if panel.showingMap() && !panel.composing && !panel.loading && !panel.filtering {
@@ -625,7 +641,7 @@ func (a *App) libraryDialog(c *ui.Context) {
 					name = filepath.Base(panel.root) + "  /  打开的文档与工作区"
 				}
 				ui.Text(c, name).FontSize(12).TextColor(style.Subtle).Grow(1).MinWidth(0).SingleLine()
-				a.libraryPinButton(c)
+				pin = a.libraryPinButton(c)
 				if !panel.showingMap() && workbenchIconButton(c, "collect", "将搜索结果整理为草稿", workbenchCollectIcon, false, panel.composing || len(panel.rows) == 0, "将当前结果整理为 Markdown 草稿").KeepFocus().Clicked() {
 					panel.collect = true
 					c.Invalidate()
@@ -636,16 +652,24 @@ func (a *App) libraryDialog(c *ui.Context) {
 				}
 				closePanel = workbenchIconButton(c, "close", "关闭线索", workbenchCloseIcon, false, panel.composing, "关闭 · Esc").KeepFocus().Clicked()
 			})
-			before := panel.query
+			before, previousFilter := panel.query, panel.filter
 			hint := panel.searchHint()
+			if panel.activeFilter().Regex {
+				hint = "输入正则表达式，例如 版本 [0-9]+…"
+			}
 			input := ui.TextInput(c.Key("library-input"), &panel.query).Label("搜索工作区内容").Placeholder(hint).MaxLength(libraryQueryLimit).FillWidth().Height(40).Bind(&panel.input).OnTextKey(a.libraryKey)
-			if !input.Focused() && !input.Composing() {
+			pathComposing := a.libraryFilterBar(c, style)
+			if !input.Focused() && !input.Composing() && !pathComposing {
 				panel.composing = false
 			}
-			if before != panel.query {
+			if before != panel.query || previousFilter != panel.filter {
 				panel.submitAfterFilter = false
 				panel.cancelFollow()
 				a.filterLibrary()
+			}
+			if pin {
+				a.toggleLibraryPin()
+				c.Invalidate()
 			}
 			scopePadding := float32(6)
 			if width < 570 {
@@ -715,6 +739,8 @@ func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 			hint = "正在整理本地文件…"
 		} else if panel.filtering {
 			hint = "正在搜索…"
+		} else if panel.invalidFilter {
+			hint = "请修正搜索条件后重试"
 		} else if panel.insert != nil {
 			hint = "没有匹配的笔记，输入 # 查找本文标题"
 			if strings.Contains(panel.query, "#") {
@@ -771,9 +797,18 @@ func (a *App) libraryResults(c *ui.Context, style workbenchStyle) {
 					if row.TabID != 0 {
 						location += "  ·  已打开"
 					}
+					start, end := row.HighlightStart, row.HighlightEnd
+					pathStart, pathEnd := 0, 0
+					if row.Kind == search.Files {
+						filename := len(row.Relative) - len(row.Preview)
+						if start < filename {
+							pathStart, pathEnd = start, end
+						}
+						start, end = start-filename, end-filename
+					}
 					ui.Column(c).Grow(1).MinWidth(0).Gap(2).Children(func() {
-						ui.Text(c, row.Preview).FontSize(13.5).FontWeight(500).SingleLine().FillWidth()
-						ui.Text(c, location).FontSize(11.5).TextColor(style.Subtle).SingleLine().FillWidth().Tooltip(row.Path)
+						libraryResultText(c, style, row.Preview, start, end).FontSize(13.5).FontWeight(500).SingleLine().FillWidth()
+						libraryResultText(c, style, location, pathStart, pathEnd).FontSize(11.5).TextColor(style.Subtle).SingleLine().FillWidth().Tooltip(row.Path)
 					})
 					ui.Text(c, row.Kind).FontSize(11.5).TextColor(style.Subtle).Background(style.Well).Padding(3, 7).Radius(6)
 				})

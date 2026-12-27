@@ -74,8 +74,8 @@ type slashTarget struct {
 func (v *View) slashDraftEligible(draft *editor.Editor) bool {
 	return draft != nil && v.draft == draft && !v.host.ReadOnly && !draft.ReadOnly &&
 		v.host.Buffer != nil && v.host.Buffer == v.editBuffer && !v.doc.Partial &&
-		v.cellEdit == nil && v.fencedDraft == nil && v.editing >= 0 && v.editing < len(v.doc.Blocks) &&
-		v.doc.Blocks[v.editing].Kind == markdown.BlockParagraph
+		v.cellEdit == nil && v.fencedDraft == nil && (v.tailDraft != nil ||
+		v.editing >= 0 && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockParagraph)
 }
 
 func (v *View) slashDraftTarget(draft *editor.Editor) slashTarget {

@@ -105,7 +105,11 @@ func (a *App) workbenchHeader(c *ui.Context) {
 	s := a.appearance()
 	width, _ := c.Size()
 	compact := width < 960
-	ui.Row(c.Key("tab-navigation")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 10, 0, 0).Gap(6).
+	gap := float32(6)
+	if compact {
+		gap = 2
+	}
+	ui.Row(c.Key("tab-navigation")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 10, 0, 0).Gap(gap).
 		Background(s.Shell).AlignItems(ui.Center).Children(func() {
 		if a.SidebarCollapsed {
 			if workbenchIconButton(c, "header-expand-sidebar", "展开侧栏", workbenchSidebarIcon, false, false, "展开侧栏 · Ctrl+B").KeyShortcuts(ui.Cmd, ui.KeyB).Margin(0, 0, 0, 8).Clicked() {
@@ -167,6 +171,7 @@ func (a *App) workbenchHeader(c *ui.Context) {
 		if saveBtn.Clicked() {
 			a.Save(a.Current(), false)
 		}
+		a.documentMenu(c, a.Current())
 		if workbenchIconButton(c, "toolbar-commands", "打开命令面板", workbenchCommandIcon, false, false, "命令面板 · Ctrl+Shift+P / F1").
 			KeyShortcuts(ui.Cmd|ui.Shift, ui.KeyP).KeyShortcuts(0, ui.KeyF1).KeepFocus().Clicked() {
 			a.openCommandPalette()

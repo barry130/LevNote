@@ -20,23 +20,23 @@ func (options htmlExportOptions) prepareHTML(ctx context.Context, snapshot text.
 	if err := ctx.Err(); err != nil {
 		return 0, err
 	}
-	if options.docx {
-		return options.prepareDOCX(ctx, snapshot, result)
+	if options.format.paginated() {
+		return options.preparePaginated(ctx, snapshot, result)
 	}
 	count := 0
 	var book *epubBook
 	var slots []markdown.HTMLImageSlot
-	if options.imageSource != "" || options.epub {
+	if options.imageSource != "" || options.format == publicationEPUB {
 		var err error
 		slots, err = markdown.VerifyHTMLImages(ctx, snapshot.String(), result.Payload)
 		if err != nil {
-			if options.epub {
+			if options.format == publicationEPUB {
 				return 0, fmt.Errorf("EPUB 需要匹配当前文档的内置排版结果：%w", err)
 			}
 			return 0, err
 		}
 	}
-	if options.epub {
+	if options.format == publicationEPUB {
 		book = &epubBook{title: options.presentation.Title, sourceName: options.sourceName}
 	}
 	if options.imageSource != "" {
@@ -67,23 +67,29 @@ func (options htmlExportOptions) prepareHTML(ctx context.Context, snapshot text.
 	return count, ctx.Err()
 }
 
-func (options htmlExportOptions) prepareDOCX(ctx context.Context, snapshot text.Snapshot, result *engineruntime.Result) (int, error) {
+func (options htmlExportOptions) preparePaginated(ctx context.Context, snapshot text.Snapshot, result *engineruntime.Result) (int, error) {
 	if err := ctx.Err(); err != nil {
 		return 0, err
 	}
 	source := snapshot.String()
 	slots, err := markdown.VerifyHTMLImages(ctx, source, result.Payload)
 	if err != nil {
-		return 0, fmt.Errorf("DOCX 需要匹配当前文档的内置排版结果：%w", err)
+		return 0, fmt.Errorf("%s 需要匹配当前文档的内置排版结果：%w", options.format.label(), err)
 	}
 	pictures := make(map[markdown.SourceRange]docxPicture)
 	if options.imageSource != "" {
-		pictures, err = loadDOCXPictures(ctx, options.imageSource, slots)
+		pictures, err = loadPublicationPictures(ctx, options.imageSource, slots)
 		if err != nil {
 			return 0, err
 		}
 	}
-	data, warnings, err := exportDOCX(ctx, source, options.presentation.Title, options.sourceName, pictures)
+	var data []byte
+	var warnings []engineipc.Warning
+	if options.format == publicationPDF {
+		data, warnings, err = exportPDF(ctx, source, options.presentation.Title, options.sourceName, pictures, options.pdf)
+	} else {
+		data, warnings, err = exportDOCX(ctx, source, options.presentation.Title, options.sourceName, pictures)
+	}
 	if err != nil {
 		return 0, err
 	}
@@ -111,7 +117,7 @@ func (options htmlExportOptions) prepareDOCX(ctx context.Context, snapshot text.
 	return len(pictures), ctx.Err()
 }
 
-func loadDOCXPictures(ctx context.Context, document string, slots []markdown.HTMLImageSlot) (map[markdown.SourceRange]docxPicture, error) {
+func loadPublicationPictures(ctx context.Context, document string, slots []markdown.HTMLImageSlot) (map[markdown.SourceRange]docxPicture, error) {
 	pictures := make(map[markdown.SourceRange]docxPicture)
 	if !filepath.IsAbs(document) || hasDoublePathRoot(document) {
 		return nil, errors.New("请先把文档保存到本机，再嵌入图片")

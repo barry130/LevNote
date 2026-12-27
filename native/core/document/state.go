@@ -25,6 +25,10 @@ func WritePrivateStateTo(path string, write func(io.Writer) error) error {
 	if err != nil {
 		return err
 	}
+	return prepared.publish()
+}
+
+func (prepared *PreparedPrivateState) publish() error {
 	commitErr := prepared.Commit(nil)
 	cleanupErr := prepared.Abort()
 	return finishPrivateStateWrite(prepared.path, prepared.committed, commitErr, cleanupErr)

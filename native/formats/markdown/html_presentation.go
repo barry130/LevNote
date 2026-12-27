@@ -2,7 +2,9 @@ package markdown
 
 import (
 	"bytes"
+	"encoding/hex"
 	"errors"
+	"fmt"
 	"html"
 	"strconv"
 	"unicode/utf8"
@@ -11,9 +13,10 @@ import (
 type HTMLTheme string
 
 const (
-	HTMLClean HTMLTheme = "clean"
-	HTMLPaper HTMLTheme = "paper"
-	HTMLNight HTMLTheme = "night"
+	HTMLClean    HTMLTheme = "clean"
+	HTMLPaper    HTMLTheme = "paper"
+	HTMLNight    HTMLTheme = "night"
+	HTMLDocument HTMLTheme = "document"
 )
 
 // HTMLPresentation is captured with the export request. The zero value keeps
@@ -23,10 +26,54 @@ type HTMLPresentation struct {
 	Title    string
 	Width    int // maximum content width in CSS pixels, zero for full width
 	FontSize int
+	Reading  HTMLReadingStyle // only for HTMLDocument
 }
 
 type HTMLColors struct {
 	Paper, Ink, Accent, Panel, Line string
+}
+
+// HTMLReadingStyle carries values, not arbitrary CSS or local font paths.
+// The same stylesheet is used in HTML and EPUB's XML document.
+type HTMLReadingStyle struct {
+	Colors                   HTMLColors
+	Heading                  string
+	Dark                     bool
+	Font, CodeFont           string
+	LineHeight, ParagraphGap int
+}
+
+func (style HTMLReadingStyle) stylesheet() (string, error) {
+	colors := style.Colors
+	for _, color := range []string{colors.Paper, colors.Ink, colors.Accent, colors.Panel, colors.Line, style.Heading} {
+		if len(color) != 7 || color[0] != '#' {
+			return "", errors.New("阅读配色无效")
+		}
+		if _, err := hex.DecodeString(color[1:]); err != nil {
+			return "", errors.New("阅读配色无效")
+		}
+	}
+	font := map[string]string{
+		"sans":  "Inter,Segoe UI,Microsoft YaHei,PingFang SC,sans-serif",
+		"serif": "Georgia,Cambria,Source Han Serif SC,Noto Serif SC,Songti SC,SimSun,serif",
+		"kai":   "Palatino Linotype,Georgia,LXGW WenKai,KaiTi,Kaiti SC,serif",
+	}[style.Font]
+	code := map[string]string{
+		"editor":   "ui-monospace,Cascadia Mono,JetBrains Mono,Consolas,monospace",
+		"consolas": "Consolas,monospace",
+		"sarasa":   "Sarasa Mono SC,Maple Mono SC NF,Cascadia Mono,Consolas,monospace",
+		"courier":  "Courier New,Courier,monospace",
+	}[style.CodeFont]
+	if font == "" || code == "" || style.LineHeight < 120 || style.LineHeight > 240 || style.ParagraphGap < 1 || style.ParagraphGap > 32 {
+		return "", errors.New("阅读字体或间距无效")
+	}
+	css := fmt.Sprintf(":root{--heading:%s}\nbody{font-family:%s;line-height:%.2f}\n"+
+		"h1,h2,h3,h4,h5,h6{color:var(--heading)}\nbody>p,body>ul,body>ol,body>pre,body>table{margin-block:%dpx}\n"+
+		"code,pre{font-family:%s}\n", style.Heading, font, float64(style.LineHeight)/100, style.ParagraphGap, code)
+	if style.Dark {
+		css += htmlNightCSS
+	}
+	return css, nil
 }
 
 func (theme HTMLTheme) Colors() (HTMLColors, bool) {
@@ -55,7 +102,22 @@ func StyleHTML(payload []byte, options HTMLPresentation, maxBytes int) ([]byte, 
 		return payload, nil
 	}
 	colors, known := options.Theme.Colors()
-	if !known || options.Width < 0 || options.Width > 4096 || options.FontSize < 12 || options.FontSize > 24 ||
+	variant := ""
+	maxSize := 24
+	switch options.Theme {
+	case HTMLNight:
+		variant = htmlNightCSS
+	case HTMLDocument:
+		var err error
+		variant, err = options.Reading.stylesheet()
+		if err != nil {
+			return nil, err
+		}
+		colors = options.Reading.Colors
+		known = options.Width == 0 || options.Width >= 360 && options.Width <= 1600
+		maxSize = 32
+	}
+	if !known || options.Width < 0 || options.Width > 4096 || options.FontSize < 12 || options.FontSize > maxSize ||
 		len(options.Title) > 4096 || !utf8.ValidString(options.Title) {
 		return nil, errors.New("HTML 排版设置无效")
 	}
@@ -66,10 +128,6 @@ func StyleHTML(payload []byte, options HTMLPresentation, maxBytes int) ([]byte, 
 	width := "none"
 	if options.Width > 0 {
 		width = strconv.Itoa(options.Width) + "px"
-	}
-	variant := ""
-	if options.Theme == HTMLNight {
-		variant = htmlNightCSS
 	}
 	addition := `<meta name="viewport" content="width=device-width, initial-scale=1">` + "\n<title>" + html.EscapeString(options.Title) + "</title>\n<style>\n" +
 		":root{--paper:" + colors.Paper + ";--ink:" + colors.Ink + ";--accent:" + colors.Accent + ";--panel:" + colors.Panel + ";--line:" + colors.Line + "}\n" +
@@ -116,7 +174,7 @@ body mark{background:#624c19;color:#fff1b8}
 `
 
 const htmlPrintCSS = `@media print{
-html{color-scheme:light;--paper:white;--ink:#111;--line:#ccc;--panel:#f5f5f5;--accent:#164875}
+:root{color-scheme:light;--paper:white;--ink:#111;--heading:#111;--line:#ccc;--panel:#f5f5f5;--accent:#164875}
 body{padding:0;max-width:none}
 body .levnote-callout{--accent:var(--light);background:var(--fill);color:#111}
 body mark{background:#ffeb9c;color:#111}

@@ -56,6 +56,10 @@ func (a *App) readingThemeButton(c *ui.Context, s workbenchStyle, tab *Tab) {
 					a.readingThemeOpen = false
 				}
 				ui.Spacer(c)
+				if workbenchButton(c, "我的排版…").FontSize(12).Height(26).KeepFocus().Clicked() {
+					a.readingThemeOpen = false
+					a.openReadingPresets()
+				}
 				if workbenchButton(c, "排版设置…").FontSize(12).Height(26).KeepFocus().TextColor(s.Theme.Focus).Clicked() {
 					a.readingThemeOpen = false
 					a.openReadingSettings()
@@ -66,6 +70,7 @@ func (a *App) readingThemeButton(c *ui.Context, s workbenchStyle, tab *Tab) {
 }
 
 func (a *App) openReadingSettings() {
+	a.readingPresets = nil
 	a.ShowPlugins = false
 	a.settingsTab, a.ShowSettings = "reading", true
 	a.readingSettingsGlobal = a.readingTab() == nil
@@ -114,6 +119,7 @@ func (a *App) readingSettings(c *ui.Context, s workbenchStyle) {
 		style = tab.readingStyle
 		reset = "跟随全局排版"
 	}
+	manager := a.readingPresets
 	ui.Row(c).Gap(12).AlignItems(ui.Center).Shrink(0).Children(func() {
 		kitSegmentTrack(c, "reading-scope", 32, s).Children(func() {
 			if workbenchSegmentButton(c, "document", "当前文档", "当前文档", !global, current == nil, s).Clicked() {
@@ -128,6 +134,15 @@ func (a *App) readingSettings(c *ui.Context, s workbenchStyle) {
 			title = tab.Name
 		}
 		ui.Text(c, title).SingleLine().Ellipsis("…").MinWidth(0).Grow(1).FontSize(12).TextColor(s.Subtle)
+		if manager != nil {
+			if kitSecondaryButton(c, "返回排版设置", s).FontSize(12).Padding(0, 10).Height(28).Clicked() {
+				a.readingPresets = nil
+			}
+			return
+		}
+		if kitSecondaryButton(c, "我的排版…", s).FontSize(12).Padding(0, 10).Height(28).Clicked() {
+			a.showReadingPresets()
+		}
 		if kitSecondaryButton(c, reset, s).FontSize(12).Padding(0, 10).Height(28).Clicked() {
 			if global {
 				a.readingWidth, a.readingFontSize, a.readingLineSpacing = "", 0, 0
@@ -136,6 +151,10 @@ func (a *App) readingSettings(c *ui.Context, s workbenchStyle) {
 			a.setReadingStyle(tab, style)
 		}
 	})
+	if manager != nil {
+		manager.draw(a, c, s, tab, a.readingSnapshot(style))
+		return
+	}
 	effective := a.effectiveReadingStyle(style)
 	if id := readingSwatches(c, s, effective); id != "" {
 		style.Theme = id
@@ -221,7 +240,7 @@ func readingColorControls(c *ui.Context, s workbenchStyle, palette session.Readi
 						background = s.Theme.Background
 					}
 					color = color.Over(background)
-					*option.value = fmt.Sprintf("#%02X%02X%02X", color.R, color.G, color.B)
+					*option.value = readingRGB(color)
 				}
 				ui.Column(c).Gap(1).Children(func() {
 					ui.Text(c, option.label).FontSize(12)

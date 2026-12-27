@@ -10,11 +10,17 @@ import (
 func (v *view) handleCanvasInput(ev ui.InputEvent) bool {
 	// Deletion captures its owner before sync can call Host.Report. The local
 	// property editor still owns its focused input before this canvas route.
-	if v.kind == kindDrawio && (ev.Kind == ui.InputCommand && ev.Text == "delete" ||
-		ev.Kind == ui.InputKeyDown && (ev.Key == ui.KeyDelete || ev.Key == ui.KeyBackspace)) {
+	deleteNode := ev.Kind == ui.InputCommand && ev.Text == "delete" ||
+		ev.Kind == ui.InputKeyDown && (ev.Key == ui.KeyDelete || ev.Key == ui.KeyBackspace)
+	duplicate := ev.Kind == ui.InputKeyDown && ev.Key == ui.KeyD && ev.Mods == ui.Cmd
+	// Page buttons keep canvas focus. Never edit the selection behind the menu.
+	if v.pageMenu.open && (deleteNode || duplicate) {
+		return true
+	}
+	if v.kind == kindDrawio && deleteNode {
 		return v.deleteKey()
 	}
-	if v.kind == kindDrawio && ev.Kind == ui.InputKeyDown && ev.Key == ui.KeyD && ev.Mods == ui.Cmd {
+	if v.kind == kindDrawio && duplicate {
 		return v.cloneDrawioCells()
 	}
 	if v.kind == kindDrawio && (ev.Kind == ui.InputPointerDown || ev.Kind == ui.InputPointerMove || ev.Kind == ui.InputPointerUp) {
@@ -90,6 +96,10 @@ func (v *view) handleCanvasInput(ev ui.InputEvent) bool {
 		}
 		switch ev.Key {
 		case ui.KeyEscape:
+			if v.pageMenu.open {
+				v.closePageMenu()
+				return true
+			}
 			active := v.panning || v.drawGesture.kind != drawioNoGesture || v.connectSource != "" || v.draggingID != "" || v.reparentSource != ""
 			v.panning = false
 			v.cancelGraphGesture()

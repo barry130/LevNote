@@ -58,6 +58,9 @@ func TestSnapshotPreflightEqualsSerializedSize(t *testing.T) {
 		snapshots := []Snapshot{
 			{Version: Version},
 			{Version: Version, Tabs: []Tab{}, Preferences: Preferences{LineNumbers: &falseValue}},
+			{Version: Version, Preferences: Preferences{KeepVersions: true}},
+			{Version: Version, Preferences: Preferences{AutoPair: true}},
+			{Version: Version, Preferences: Preferences{HideSelectionToolbar: true, AutoPair: true, KeepVersions: true, OnlyMarkdownFiles: true, HideDotEntries: true}},
 			{Version: Version, Root: root, Tabs: []Tab{{Draft: &draft, Scroll: scroll}}},
 			{Version: Version, Root: root, Active: 1, Tabs: []Tab{
 				{Path: filepath.Join(root, "<&>\"中.txt"), Title: "\b\f\n", Scroll: scroll},

@@ -3,6 +3,7 @@ package app
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/egoist/mygo/ui"
@@ -25,6 +26,32 @@ func commandHasView(a *App) bool {
 	return commandHasText(a) && a.Current().Adapter != nil && a.Current().Adapter.Create != nil
 }
 
+func (command workbenchCommand) matches(terms []string) bool {
+	haystack := strings.ToLower(command.title + " " + command.keywords + " " + command.shortcut)
+	for _, term := range terms {
+		if !strings.Contains(haystack, term) {
+			return false
+		}
+	}
+	return true
+}
+
+func (a *App) commandsWithShortcuts() []workbenchCommand {
+	if len(a.commandKeys.saved) == 0 {
+		return workbenchCommands
+	}
+	commands := slices.Clone(workbenchCommands)
+	for i, command := range commands {
+		if key := a.commandKeys.saved[command.id]; key != "" {
+			if command.shortcut != "" {
+				key = command.shortcut + " / " + key
+			}
+			commands[i].shortcut = key
+		}
+	}
+	return commands
+}
+
 // Only real application actions belong here. The command ID, never a filtered
 // row index or a captured tab, is resolved again at the point of execution.
 var workbenchCommands = []workbenchCommand{
@@ -37,8 +64,9 @@ var workbenchCommands = []workbenchCommand{
 	{"file.save", "文件：保存", "save", "Ctrl+S", func(a *App) bool { return commandHasText(a) && !a.Current().Doc.ReadOnly && !a.Current().Saving }, func(a *App) { a.Save(a.Current(), false) }},
 	{"file.saveAs", "文件：另存为", "save as", "Ctrl+Shift+S", func(a *App) bool { return commandHasText(a) && !a.Current().Saving }, func(a *App) { a.Save(a.Current(), true) }},
 	{"file.exportHTML", "文件：导出 HTML", "导出 排版 主题 网页 export html", "Ctrl+Shift+E", canExportHTML, (*App).openHTMLExport},
-	{"file.exportEPUB", "文件：导出 EPUB", "导出 电子书 目录 书籍 export ebook", "", canExportHTML, func(a *App) { a.openPublication(true) }},
-	{"file.exportDOCX", "文件：导出 DOCX", "导出 Word 文档 docx office", "", canExportHTML, (*App).openDOCXExport},
+	{"file.exportPDF", "文件：导出 PDF", "导出 打印 分页 纸张 页码 pdf print", "", canExportHTML, func(a *App) { a.openPublication(publicationPDF) }},
+	{"file.exportEPUB", "文件：导出 EPUB", "导出 电子书 目录 书籍 export ebook", "", canExportHTML, func(a *App) { a.openPublication(publicationEPUB) }},
+	{"file.exportDOCX", "文件：导出 DOCX", "导出 Word 文档 docx office", "", canExportHTML, func(a *App) { a.openPublication(publicationDOCX) }},
 	{"file.close", "文件：关闭当前文档", "close tab", "Ctrl+W", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.CloseTab(a.Active) }},
 	{"navigation.documents", "导航：搜索已打开文档", "open documents tabs switch", "", func(a *App) bool { return a.Current() != nil }, func(a *App) { a.openDocumentPicker() }},
 	{"library.files", "导航：快速打开文件", "quick open file", "Ctrl+P", nil, func(a *App) { a.quickOpen() }},
@@ -80,7 +108,9 @@ var workbenchCommands = []workbenchCommand{
 	{"view.statistics", "视图：字数统计", "words count 字符 行数 阅读时长 statistics", "", hasWritingStats, func(a *App) { a.writing.open = true }},
 	{"view.theme", "外观：切换明暗主题", "theme dark light", "", nil, func(a *App) { a.Dark = !a.Dark; a.markPersistPending() }},
 	{"view.readingStyle", "外观：阅读主题与排版", "markdown 文档主题 正文字号 行距 段落间距 宽度 typography", "", nil, (*App).openReadingSettings},
+	{"view.readingPresets", "外观：我的排版", "阅读方案 导入 导出 presets typography", "", nil, (*App).openReadingPresets},
 	{"view.wrap", "外观：切换自动换行", "word wrap", "", nil, func(a *App) { a.SoftWrap = !a.SoftWrap; a.applyEditorPreferences(); a.markPersistPending() }},
+	{"edit.autoPair", "编辑：切换源码自动配对", "自动补全 引号 括号 包裹 auto pair quotes brackets", "", nil, (*App).toggleAutoPair},
 	{"view.lineNumbers", "外观：切换行号显示", "line numbers", "", nil, func(a *App) { a.LineNumbers = !a.LineNumbers; a.applyEditorPreferences(); a.markPersistPending() }},
 	{"view.font.increase", "外观：增大编辑字号", "font zoom increase", "", nil, func(a *App) { a.font(1) }},
 	{"view.font.decrease", "外观：减小编辑字号", "font zoom decrease", "", nil, func(a *App) { a.font(-1) }},
@@ -97,6 +127,13 @@ var workbenchCommands = []workbenchCommand{
 
 type commandPaletteState struct {
 	open, composing               bool
+	commands                      []workbenchCommand
+	title, placeholder, itemName  string
+	actionLabel                   string
+	preview                       func(int) string
+	compare                       func(int)
+	pendingCompare                bool
+	previewID, previewText        string
 	generation                    uint64
 	origin                        *Tab
 	query, filteredQuery, message string
@@ -109,7 +146,7 @@ type commandPaletteState struct {
 }
 
 func (a *App) commandPaletteAllowed() error {
-	if a.shuttingDown.Load() || a.restoring || a.modalDepth > 0 {
+	if a.shuttingDown.Load() || a.restoring || a.modalDepth > 0 || a.versionComparison != nil {
 		return errors.New("请先结束当前对话框或工作区恢复，再打开命令面板")
 	}
 	// This pure input-only check also sees a first refused native preedit,
@@ -152,9 +189,36 @@ func (a *App) openCommandPalette() bool {
 	a.closeOpenDocuments()
 	a.closeCommandPalette()
 	p.open, p.origin = true, origin
+	p.commands = a.commandsWithShortcuts()
+	p.title, p.placeholder, p.itemName = "命令面板", "搜索命令、类别或快捷键", "命令"
+	p.actionLabel = "执行"
 	p.queryHandle.Focus()
 	a.refreshCommandPalette("")
 	return true
+}
+
+func (a *App) showPaletteItems(title, itemName, hint, action string, commands []workbenchCommand, preview func(int) string) {
+	p := &a.commandPalette
+	p.title, p.itemName, p.placeholder = title, itemName, hint
+	p.actionLabel = action
+	p.query, p.matches, p.commands, p.preview = "", nil, commands, preview
+	p.compare, p.pendingCompare = nil, false
+	p.previewID, p.previewText = "", ""
+	a.refreshCommandPalette("")
+}
+
+func paletteExcerpt(value string) string {
+	for offset := range value {
+		if offset >= 512 {
+			value = value[:offset] + "…"
+			break
+		}
+	}
+	preview := strings.Join(strings.Fields(value), " ")
+	if preview == "" {
+		return "空白文档"
+	}
+	return preview
 }
 
 func (a *App) closeCommandPalette() {
@@ -176,17 +240,9 @@ func (a *App) refreshCommandPalette(query string) {
 	terms := strings.Fields(strings.ToLower(strings.TrimPrefix(strings.TrimSpace(query), ">")))
 	// Replace rather than mutate the backing array: MyGo can still be laying
 	// out a list built earlier in this frame.
-	matches := make([]int, 0, len(workbenchCommands))
-	for i, command := range workbenchCommands {
-		haystack := strings.ToLower(command.title + " " + command.keywords + " " + command.shortcut)
-		match := true
-		for _, term := range terms {
-			if !strings.Contains(haystack, term) {
-				match = false
-				break
-			}
-		}
-		if match {
+	matches := make([]int, 0, len(p.commands))
+	for i, command := range p.commands {
+		if command.matches(terms) {
 			matches = append(matches, i)
 		}
 	}
@@ -196,7 +252,7 @@ func (a *App) refreshCommandPalette(query string) {
 	p.matches, p.filteredQuery, p.selected, p.selectedID = matches, query, -1, ""
 	if len(matches) > 0 {
 		p.selected = 0
-		p.selectedID = workbenchCommands[matches[0]].id
+		p.selectedID = p.commands[matches[0]].id
 	}
 	p.reveal = true
 }
@@ -220,7 +276,7 @@ func (a *App) processCommandPalette() {
 		if !allowed && a.commandPaletteCurrent(generation) && p.origin == origin {
 			// Consume this owner's refused intent only. Settlement cannot replay
 			// it automatically, and no successor queue is touched.
-			p.pendingID, p.pendingClose = "", false
+			p.pendingID, p.pendingClose, p.pendingCompare = "", false, false
 		}
 		return
 	}
@@ -240,13 +296,13 @@ func (a *App) processCommandPalette() {
 		if a.commandPaletteCurrent(p.generation) {
 			// Drop this refused action so it cannot fire automatically after the
 			// source owner later settles; keep the same open palette/list state.
-			p.pendingID, p.pendingClose = "", false
+			p.pendingID, p.pendingClose, p.pendingCompare = "", false, false
 			p.message = err.Error()
 		}
 		return
 	}
-	id, close := p.pendingID, p.pendingClose
-	p.pendingID, p.pendingClose = "", false
+	id, close, compare := p.pendingID, p.pendingClose, p.pendingCompare
+	p.pendingID, p.pendingClose, p.pendingCompare = "", false, false
 	if close {
 		a.closeCommandPalette()
 		return
@@ -254,7 +310,7 @@ func (a *App) processCommandPalette() {
 	if id == "" {
 		return
 	}
-	for _, command := range workbenchCommands {
+	for i, command := range p.commands {
 		if command.id != id {
 			continue
 		}
@@ -262,8 +318,13 @@ func (a *App) processCommandPalette() {
 			p.message = "此命令当前不可用，请先打开适用的文档"
 			return
 		}
+		showDiff := p.compare
 		a.closeCommandPalette()
-		command.run(a)
+		if compare && showDiff != nil {
+			showDiff(i)
+		} else {
+			command.run(a)
+		}
 		return
 	}
 }
@@ -276,6 +337,11 @@ func (a *App) commandPaletteKey(generation uint64, k ui.TextKey) bool {
 	if p.composing {
 		return true
 	} // only native Compose/Text may finish preedit
+	if k.Mods == ui.Cmd && k.Key == ui.KeyEnter && p.compare != nil {
+		a.refreshCommandPalette(k.Text())
+		p.pendingID, p.pendingCompare = p.selectedID, p.selectedID != ""
+		return true
+	}
 	if k.Mods != 0 {
 		return false
 	}
@@ -296,7 +362,7 @@ func (a *App) commandPaletteKey(generation uint64, k ui.TextKey) bool {
 				delta = -1
 			}
 			p.selected = max(0, min(len(p.matches)-1, p.selected+delta))
-			p.selectedID, p.reveal = workbenchCommands[p.matches[p.selected]].id, true
+			p.selectedID, p.reveal = p.commands[p.matches[p.selected]].id, true
 		}
 		return true
 	}
@@ -354,23 +420,30 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 		}
 		ui.Column(c).Fill().Padding(12).Gap(8).Children(func() {
 			ui.Row(c).Height(28).Shrink(0).Padding(0, 0, 0, 8).Gap(9).AlignItems(ui.Center).Children(func() {
-				ui.Icon(c, workbenchCommandIcon).Size(16, 16).TextColor(s.Subtle)
-				ui.Text(c, "命令面板").FontSize(14).FontWeight(600).TextColor(s.Theme.Text).Grow(1)
+				icon := workbenchCommandIcon
+				switch p.itemName {
+				case "模板":
+					icon = workbenchCollectIcon
+				case "版本":
+					icon = workbenchHistoryIcon
+				}
+				ui.Icon(c, icon).Size(16, 16).TextColor(s.Subtle)
+				ui.Text(c, p.title).FontSize(14).FontWeight(600).TextColor(s.Theme.Text).Grow(1).MinWidth(0).SingleLine()
 				if workbenchIconButton(c, "close", "关闭命令面板", workbenchCloseIcon, false, false, "关闭命令面板 · Esc").
 					Size(28, 28).KeepFocus().Clicked() {
 					cancel = true
 				}
 			})
 			input = ui.TextInput(c.Key("query"), &p.query).Label(commandPaletteQueryLabel).
-				Placeholder("搜索命令、类别或快捷键").FillWidth().Height(38).MaxLength(128).Bind(&p.queryHandle).
+				Placeholder(p.placeholder).FillWidth().Height(38).MaxLength(128).Bind(&p.queryHandle).
 				OnTextKey(func(k ui.TextKey) bool { return a.commandPaletteKey(generation, k) })
 			if p.query != p.filteredQuery {
 				a.refreshCommandPalette(p.query)
 			}
-			rows := p.matches
+			rows, commands := p.matches, p.commands
 			p.list.Selected = &p.selected
-			p.list.Key = func(i int) any { return workbenchCommands[rows[i]].id }
-			p.list.Label = func(i int) string { return workbenchCommands[rows[i]].title }
+			p.list.Key = func(i int) any { return commands[rows[i]].id }
+			p.list.Label = func(i int) string { return commands[rows[i]].title }
 			if p.reveal && p.selected >= 0 {
 				p.list.ScrollIntoView(p.selected)
 				p.reveal = false
@@ -378,10 +451,10 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 			var list ui.Element
 			ui.Themed(c, workbenchListTheme(s)).Background(ui.Transparent).Grow(1).MinHeight(0).Children(func() {
 				list = ui.List(c.Key("commands"), &p.list, len(rows), func(i int) {
-					command := workbenchCommands[rows[i]]
+					command := commands[rows[i]]
 					enabled := command.enabled == nil || command.enabled(a)
 					selected := i == p.selected
-					_, action, found := strings.Cut(command.title, "：")
+					category, action, found := strings.Cut(command.title, "：")
 					if !found || action == "" {
 						action = command.title
 					}
@@ -398,10 +471,20 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 						iconColor, titleColor = s.Theme.Focus, s.Theme.Focus
 					}
 					button.Children(func() {
-						ui.Icon(c, workbenchCommandIconFor(command.id)).Size(18, 18).Shrink(0).TextColor(iconColor)
+						icon := workbenchCommandIconFor(command.id)
+						switch p.itemName {
+						case "模板":
+							icon = workbenchMarkdownIcon
+						case "版本":
+							icon = workbenchHistoryIcon
+						}
+						ui.Icon(c, icon).Size(18, 18).Shrink(0).TextColor(iconColor)
 						title := ui.Text(c, action).SingleLine().Grow(1).MinWidth(0).FontSize(13.5).TextColor(titleColor)
 						if selected {
 							title.FontWeight(600)
+						}
+						if p.preview != nil {
+							ui.Text(c, category).SingleLine().FontSize(11.5).TextColor(s.Subtle)
 						}
 						if !enabled {
 							ui.Icon(c, workbenchLockIcon).Size(13, 13).Shrink(0).TextColor(s.Subtle)
@@ -438,14 +521,23 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 				}).Grow(1).MinHeight(0).KeepFocus()
 			})
 			if p.selected >= 0 && p.selected < len(rows) {
-				p.selectedID = workbenchCommands[rows[p.selected]].id
+				p.selectedID = commands[rows[p.selected]].id
 				if list.Submitted() && !p.composing {
 					p.pendingID = p.selectedID
 					c.Invalidate()
 				}
 			}
 			if len(rows) == 0 {
-				ui.Text(c, "没有匹配的命令，请尝试其他关键词").FontSize(12).TextColor(s.Subtle)
+				ui.Text(c, "没有匹配的"+p.itemName+"，请尝试其他关键词").FontSize(12).TextColor(s.Subtle)
+			} else if p.preview != nil && p.selected >= 0 && p.selected < len(rows) {
+				if p.previewID != p.selectedID {
+					p.previewID = p.selectedID
+					p.previewText = p.preview(rows[p.selected])
+				}
+				ui.Column(c.Key("item-preview")).FillWidth().Height(76).Shrink(0).Padding(9, 12).Radius(9).Gap(5).Background(s.Well).Children(func() {
+					ui.Text(c, p.itemName+"预览").FontSize(11.5).TextColor(s.Subtle)
+					ui.Text(c, p.previewText).FillWidth().FontSize(12.5).MaxLines(2).Ellipsis("…")
+				})
 			}
 			ui.Row(c).FillWidth().AlignItems(ui.Center).Padding(8, 6, 0, 6).Gap(6).DrawOver(func(p *ui.Painter, r ui.Rect) {
 				p.Fill(ui.Rect{X: r.X, Y: r.Y, W: r.W, H: 1}, s.SoftBorder, 0)
@@ -455,14 +547,26 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 					return
 				}
 				if p.selected >= 0 && p.selected < len(rows) {
-					category, _, _ := strings.Cut(workbenchCommands[rows[p.selected]].title, "：")
-					ui.Text(c, category).FontSize(12).TextColor(s.Subtle).SingleLine()
+					label, _, _ := strings.Cut(commands[rows[p.selected]].title, "：")
+					if p.preview != nil {
+						label = fmt.Sprintf("%d / %d", p.selected+1, len(rows))
+					}
+					ui.Text(c, label).FontSize(12).TextColor(s.Subtle).SingleLine()
 				}
 				ui.Spacer(c)
+				if p.compare != nil && p.selectedID != "" {
+					compare := workbenchButton(c.Key("compare"), "与当前内容比较").Height(26).FontSize(12).TextColor(s.Theme.Focus).
+						Label("与当前内容比较").KeyShortcuts(ui.Cmd, ui.KeyEnter).Disabled(p.composing).KeepFocus()
+					kitTooltip(c, compare, "对照历史与当前内容 · Ctrl+Enter", s)
+					if compare.Clicked() {
+						p.pendingID, p.pendingCompare = p.selectedID, true
+						c.Invalidate()
+					}
+				}
 				kitKeycap(c, "↑↓", s)
 				ui.Text(c, "选择").FontSize(11.5).TextColor(s.Subtle)
 				kitKeycap(c, "Enter", s).Margin(0, 0, 0, 6)
-				ui.Text(c, "执行").FontSize(11.5).TextColor(s.Subtle)
+				ui.Text(c, p.actionLabel).FontSize(11.5).TextColor(s.Subtle)
 				kitKeycap(c, "Esc", s).Margin(0, 0, 0, 6)
 				ui.Text(c, "关闭").FontSize(11.5).TextColor(s.Subtle)
 			})

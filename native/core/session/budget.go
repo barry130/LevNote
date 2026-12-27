@@ -203,6 +203,12 @@ func preferencesEncodedLength(p Preferences) int {
 	if p.HideSelectionToolbar {
 		total += len(`,"hideSelectionToolbar":true`)
 	}
+	if p.AutoPair {
+		total += len(`,"autoPair":true`)
+	}
+	if p.KeepVersions {
+		total += len(`,"keepVersions":true`)
+	}
 	if p.OnlyMarkdownFiles {
 		total += len(`,"onlyMarkdownFiles":true`)
 	}

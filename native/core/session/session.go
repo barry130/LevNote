@@ -41,6 +41,8 @@ type Preferences struct {
 	ReadingHistory       *[]ReadingRecord `json:"readingHistory,omitzero"`
 	Typewriter           bool             `json:"typewriter,omitempty"`
 	HideSelectionToolbar bool             `json:"hideSelectionToolbar,omitempty"`
+	AutoPair             bool             `json:"autoPair,omitempty"`
+	KeepVersions         bool             `json:"keepVersions,omitempty"`
 	OnlyMarkdownFiles    bool             `json:"onlyMarkdownFiles,omitempty"`
 	HideDotEntries       bool             `json:"hideDotEntries,omitempty"`
 }

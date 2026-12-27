@@ -532,29 +532,38 @@ func renderTable(out *htmlSink, doc Document, block Block, warnings *[]Warning) 
 		renderPre(out, block.Raw)
 		return
 	}
-	out.WriteString("<table>\n<thead>\n<tr>")
-	for i, cell := range table.Rows[0].Cells {
-		if out.err != nil {
-			return
+	writeHTMLTable(out, len(table.Rows), table.Alignments, func(row, col int) {
+		cell := table.Rows[row].Cells[col].TextRange
+		value := doc.Raw()[cell.Start:cell.End]
+		renderInline(out, TableCellInline(value), value, 0, nil)
+	})
+}
+
+// Exports and clipboard fragments share the same header, body and column
+// alignment markup. Each caller applies its own policy to the cell contents.
+func writeHTMLTable(out *htmlSink, rows int, alignments []TableAlignment, content func(row, column int)) {
+	out.WriteString("<table>\n<thead>\n")
+	tag := "th"
+	for row := 0; row < rows; row++ {
+		if row == 1 {
+			out.WriteString("<tbody>\n")
+			tag = "td"
 		}
-		writeTableCell(out, "th", table.Alignments[i], doc.Raw()[cell.TextRange.Start:cell.TextRange.End])
-	}
-	out.WriteString("</tr>\n</thead>\n")
-	if len(table.Rows) > 1 {
-		out.WriteString("<tbody>\n")
-		for _, row := range table.Rows[1:] {
+		out.WriteString("<tr>")
+		for col, alignment := range alignments {
 			if out.err != nil {
 				return
 			}
-			out.WriteString("<tr>")
-			for i, cell := range row.Cells {
-				if out.err != nil {
-					return
-				}
-				writeTableCell(out, "td", table.Alignments[i], doc.Raw()[cell.TextRange.Start:cell.TextRange.End])
-			}
-			out.WriteString("</tr>\n")
+			writeTableCellStart(out, tag, alignment)
+			content(row, col)
+			out.WriteString("</" + tag + ">")
 		}
+		out.WriteString("</tr>\n")
+		if row == 0 {
+			out.WriteString("</thead>\n")
+		}
+	}
+	if rows > 1 {
 		out.WriteString("</tbody>\n")
 	}
 	out.WriteString("</table>\n")
@@ -624,7 +633,7 @@ func validExportTable(raw string, block Block, table TableRef) bool {
 	return true
 }
 
-func writeTableCell(out *htmlSink, tag string, alignment TableAlignment, text string) {
+func writeTableCellStart(out *htmlSink, tag string, alignment TableAlignment) {
 	switch alignment {
 	case TableAlignLeft:
 		out.WriteString("<" + tag + ` style="text-align:left">`)
@@ -635,8 +644,6 @@ func writeTableCell(out *htmlSink, tag string, alignment TableAlignment, text st
 	default:
 		out.WriteString("<" + tag + ">")
 	}
-	renderInline(out, TableCellInline(text), text, 0, nil)
-	out.WriteString("</" + tag + ">")
 }
 
 func clampHeading(level int) int {

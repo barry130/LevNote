@@ -100,6 +100,8 @@ type view struct {
 	drawPress        drawioButtonPress
 	alignInfo        drawioAlignmentInfo
 	drawCloneHistory []drawioCloneHistory
+	pageMenu         drawioPageMenu
+	pageHistory      []drawioPageChange
 
 	drawGesture            drawioPointerGesture
 	shapeLibrary           drawioShapeLibrary
@@ -189,6 +191,11 @@ func newView(kind documentKind, host editor.Host) *view {
 }
 
 func (v *view) CompositionActive() bool {
+	if input := v.pageMenu.input; input != nil {
+		if _, composing := input.MarkedRange(); composing {
+			return true
+		}
+	}
 	if v.fieldSearchCompositionActive() {
 		return true
 	}
@@ -259,7 +266,7 @@ func (v *view) Draw(c *ui.Context) {
 			// The workspace also binds Escape. A focused canvas owns it while
 			// a gesture or diagram selection can actually be canceled.
 			if (v.panning || v.topicDrag != nil || v.reparentSource != "" || v.drawGesture.kind != drawioNoGesture ||
-				v.kind == kindDrawio && v.selectedID != "") && canvas.Shortcut(0, ui.KeyEscape) {
+				v.kind == kindDrawio && (v.selectedID != "" || v.pageMenu.open)) && canvas.Shortcut(0, ui.KeyEscape) {
 				v.handleCanvasInput(ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyEscape})
 			}
 			if v.kind == kindDrawio {
@@ -328,6 +335,8 @@ func (v *view) Release() {
 	v.designMenu = designMenu{}
 	v.drawPress = drawioButtonPress{}
 	v.shapeLibrary = drawioShapeLibrary{}
+	v.closePageMenu()
+	v.pageHistory = nil
 	v.cancelGraphGesture()
 	// Preserve selectedID navigation preference; only clear multi-selection internals.
 	v.drawSelection = drawioSelection{}

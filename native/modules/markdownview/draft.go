@@ -36,6 +36,9 @@ func (v *View) NoteDraft() (*editor.Editor, text.Range) {
 }
 
 func (v *View) noteDraftEligible() bool {
+	if v.tailDraft != nil {
+		return true
+	}
 	if v.cellEdit != nil || v.fencedDraft != nil || v.editing < 0 || v.editing >= len(v.doc.Blocks) {
 		return false
 	}
@@ -99,6 +102,7 @@ func (v *View) clearDraft() bool {
 	v.syncedDraft = text.ChangeStamp{}
 	v.editing, v.editBase, v.editPanelHeight, v.draftError = -1, "", 0, nil
 	v.cellEdit, v.fencedDraft = nil, nil
+	v.tailDraft, v.writingError, v.revealWriting = nil, nil, false
 	notify := v.resetCellDraftRecovery()
 	owner := v.draftOwner()
 
@@ -156,7 +160,9 @@ func (v *View) rebaseDraft() (bool, error) {
 	if v.fencedDraft != nil {
 		base = v.fencedDraft.source
 	}
-	if v.host.Buffer != nil && v.host.Buffer == v.editBuffer {
+	// A continuation owns the separators it calculated at the old EOF.
+	// Reusing them after an external edit could join two unrelated blocks.
+	if v.host.Buffer != nil && v.host.Buffer == v.editBuffer && (v.tailDraft == nil || v.editVersion == v.host.Buffer.Version()) {
 		guard, guardOK := v.host.Buffer.MapRangeSince(v.editVersion, v.editGuard)
 		if span, ok := v.host.Buffer.MapRangeSince(v.editVersion, v.editSpan); ok && guardOK {
 			if current, err := v.host.Buffer.SliceUTF16(span.Start(), span.End()); err == nil && current == base {
@@ -342,12 +348,22 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 		previousSource = v.fencedDraft.source
 	}
 	sourceChanged := source != previousSource
+	replace := v.editSpan
+	if v.tailDraft != nil {
+		// Insert or remove the separators in the same undo step as the
+		// first or last character. Ordinary typing replaces just the field.
+		if value == "" {
+			replace = v.editGuard
+		} else if v.editBase == "" {
+			source = v.tailDraft.before + value + v.tailDraft.after
+		}
+	}
 	if v.host.ReadOnly {
 		err = errors.New("文档当前只读，块草稿仍保留")
 	} else if v.host.Buffer.InGroup() {
 		err = text.ErrGroup
 	} else {
-		err = v.host.Buffer.ReplaceUTF16(v.editSpan.Start(), v.editSpan.End(), source)
+		err = v.host.Buffer.ReplaceUTF16(replace.Start(), replace.End(), source)
 	}
 	if err != nil {
 		v.setDraftError(err)
@@ -356,10 +372,13 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 	if receipt != nil && sourceChanged {
 		receipt.blockCommitted = true
 	}
-	v.editGuard.Head += text.UTF16Len(source) - (v.editSpan.End() - v.editSpan.Start())
+	v.editGuard.Head += text.UTF16Len(source) - (replace.End() - replace.Start())
 	v.editBase, v.editVersion = value, v.host.Buffer.Version()
 	v.syncedDraft = v.draft.Buffer.ChangeStamp()
-	v.editSpan.Head = v.editSpan.Start() + text.UTF16Len(source)
+	v.editSpan = text.Range{Anchor: replace.Start(), Head: replace.Start() + text.UTF16Len(source)}
+	if v.tailDraft != nil && value != "" {
+		v.editSpan = v.tailDraft.field(v.editGuard)
+	}
 	if v.fencedDraft != nil {
 		v.fencedDraft.source = source
 	}
@@ -470,19 +489,9 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	if err != nil || outerValue != raw[block.Range.Start:block.Range.End] {
 		return errDraftConflict
 	}
-	version := buffer.Version()
-	if !v.clearDraft() {
-		return errDraftSuperseded
+	if err := v.prepareDraft(index, doc, buffer); err != nil {
+		return err
 	}
-	if v.host.ReadOnly {
-		return errDraftReadOnly
-	}
-	if buffer.Version() != version {
-		return errDraftConflict
-	}
-	v.setPreview(doc)
-	v.version, v.docBuffer, v.loaded = version, buffer, true
-	v.editing, v.editVersion, v.editBuffer = index, version, buffer
 	v.editSpan = text.Range{Anchor: text.UTF16Len(raw[:field.Start]), Head: text.UTF16Len(raw[:field.End])}
 	v.editGuard = text.Range{Anchor: text.UTF16Len(raw[:block.Range.Start]), Head: text.UTF16Len(raw[:block.Range.End])}
 	v.editBase = strings.Clone(raw[field.Start:field.End])
@@ -500,8 +509,30 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 		}
 		v.fencedDraft = &fencedDraft{ending: ending, source: v.editBase}
 	}
+	v.mountDraft(block.Kind, shapeLimit, panelHeight)
+	return nil
+}
+
+func (v *View) prepareDraft(index int, doc markdown.Document, buffer *text.Buffer) error {
+	version := buffer.Version()
+	if !v.clearDraft() {
+		return errDraftSuperseded
+	}
+	if v.host.ReadOnly {
+		return errDraftReadOnly
+	}
+	if buffer.Version() != version {
+		return errDraftConflict
+	}
+	v.setPreview(doc)
+	v.version, v.docBuffer, v.loaded = version, buffer, true
+	v.editing, v.editVersion, v.editBuffer = index, version, buffer
+	return nil
+}
+
+func (v *View) mountDraft(kind markdown.BlockKind, shapeLimit int, panelHeight float32) {
 	draft := editor.New(text.New(v.editBase))
-	if block.Kind == markdown.BlockFrontMatter {
+	if kind == markdown.BlockFrontMatter {
 		draft.Label = "文档属性源码"
 	}
 	draft.ShapeLimit = shapeLimit
@@ -510,6 +541,7 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	draft.OnError = func(err error) { v.reportDraftInputError(draft, err) }
 	draft.OnChange = func() {
 		if v.draft == draft {
+			v.writingError = nil
 			_ = v.syncDraft()
 		}
 	}
@@ -517,7 +549,6 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	v.draft = draft
 	v.syncedDraft = draft.Buffer.ChangeStamp()
 	draft.Focus()
-	return nil
 }
 
 func (v *View) commit() {

@@ -188,19 +188,11 @@ func (v *view) drawDrawioToolbar(c *ui.Context, readOnly bool) {
 	disabled := readOnly || page == nil || page.ReadOnly || !page.Model.HasBaseLayer
 	width, _ := c.Size()
 	multiPage := v.diagram != nil && len(v.diagram.Pages) > 1
-	pageWidth := float32(140)
-	if width <= 900 {
-		pageWidth = 58
-	}
 	ui.Row(c).Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
 		if multiPage && graphIconButton(c, "dio-prev-page", "上一页", graphPrevPageIcon, false, v.pageIndex <= 0, "上一页").Clicked() {
 			v.changePage(v.pageIndex - 1)
 		}
-		pageName := "无页面"
-		if page != nil && page.Name != "" {
-			pageName = page.Name
-		}
-		ui.Text(c, truncate(pageName, 80)).Label("图纸页面名称").FontSize(12).TextColor(c.Theme().TextMuted).Padding(0, 4).MaxWidth(pageWidth).MaxLines(1).Ellipsis("…").Tooltip(truncate(pageName, 256))
+		v.drawPageMenu(c, page)
 		if multiPage && graphIconButton(c, "dio-next-page", "下一页", graphNextPageIcon, false, v.pageIndex+1 >= len(v.diagram.Pages), "下一页").Clicked() {
 			v.changePage(v.pageIndex + 1)
 		}

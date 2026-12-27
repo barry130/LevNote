@@ -1,13 +1,11 @@
 package app
 
 import (
-	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"unicode"
@@ -25,19 +23,25 @@ const libraryQueryLimit = search.LibraryQueryLimit
 var libraryScopes = []string{"", search.Files, search.Heading, search.Task, search.Done, search.Topic, search.Shape, search.Body, search.Tag, search.Relations}
 
 type libraryPin struct {
-	Scope     string `json:"scope"`
-	Query     string `json:"query"`
-	Direction string `json:"direction,omitempty"`
+	Scope     string               `json:"scope"`
+	Query     string               `json:"query"`
+	Direction string               `json:"direction,omitempty"`
+	Filter    search.LibraryFilter `json:"filter,omitzero"`
 }
 
 func (pin libraryPin) valid() bool {
-	return (pin.Query != "" || pin.Scope != "") && slices.Contains(libraryScopes, pin.Scope) &&
+	return (pin.Query != "" || pin.Scope != "" || pin.Filter.Paths != "") && slices.Contains(libraryScopes, pin.Scope) &&
+		utf8.ValidString(pin.Filter.Paths) && text.UTF16Len(pin.Filter.Paths) <= libraryQueryLimit &&
+		strings.IndexFunc(pin.Filter.Paths, unicode.IsControl) < 0 &&
 		(pin.Direction == "" || pin.Scope == search.Relations && (pin.Direction == search.Incoming || pin.Direction == search.Outgoing)) &&
 		utf8.ValidString(pin.Query) && text.UTF16Len(pin.Query) <= libraryQueryLimit &&
 		strings.IndexFunc(pin.Query, unicode.IsControl) < 0
 }
 
 func (pin libraryPin) label() string {
+	if detail := filterLabel(pin.Filter); detail != "" {
+		pin.Query = strings.TrimSpace(pin.Query + " 〔" + detail + "〕")
+	}
 	if pin.Direction != "" {
 		pin.Scope = pin.Direction
 	}
@@ -51,15 +55,17 @@ func (pin libraryPin) label() string {
 }
 
 func (panel *libraryPanel) currentPin() libraryPin {
-	return libraryPin{Scope: panel.scope, Query: strings.Join(strings.Fields(panel.query), " "), Direction: panel.relationDirection}
+	filter := panel.activeFilter()
+	filter.Paths = strings.TrimSpace(filter.Paths)
+	query := panel.query
+	if !filter.Regex {
+		query = strings.Join(strings.Fields(query), " ")
+	}
+	return libraryPin{Scope: panel.scope, Query: query, Direction: panel.relationDirection, Filter: filter}
 }
 
 func (a *App) pinPath() string {
-	root := filepath.Clean(a.library.root)
-	if filepath.Separator == '\\' {
-		root = strings.ToLower(root)
-	}
-	return filepath.Join(a.configDir, "searches", fmt.Sprintf("%x.json", sha256.Sum256([]byte(root))))
+	return workspaceStatePath(a.configDir, "searches", a.library.root)
 }
 
 func readLibraryPins(path string) ([]libraryPin, error) {
@@ -71,7 +77,7 @@ func readLibraryPins(path string) ([]libraryPin, error) {
 		return nil, err
 	}
 	defer file.Close()
-	const maxBytes = 8 << 10
+	const maxBytes = 12 << 10
 	data, err := io.ReadAll(io.LimitReader(file, maxBytes+1))
 	if err != nil {
 		return nil, err
@@ -113,6 +119,9 @@ func (a *App) toggleLibraryPin() {
 	if index := slices.Index(next, current); index >= 0 {
 		next = slices.Delete(next, index, index+1)
 	} else {
+		if panel.loading || panel.filtering || panel.index == nil || panel.invalidFilter {
+			return
+		}
 		if len(next) >= libraryPinLimit {
 			panel.notice = "已固定 4 项，选择已有搜索后可取消固定"
 			return
@@ -138,7 +147,7 @@ func (a *App) toggleLibraryPin() {
 	panel.pins, panel.notice = next, ""
 }
 
-func (a *App) libraryPinButton(c *ui.Context) {
+func (a *App) libraryPinButton(c *ui.Context) bool {
 	panel := &a.library
 	current := panel.currentPin()
 	active := slices.Contains(panel.pins, current)
@@ -146,17 +155,18 @@ func (a *App) libraryPinButton(c *ui.Context) {
 	disabled := panel.composing || panel.root == "" || a.configDir == "" || panel.pinError != "" || !current.valid()
 	if active {
 		icon, label = workbenchBookmarkedIcon, "取消固定搜索"
+	} else if panel.loading || panel.filtering || panel.index == nil || panel.invalidFilter {
+		disabled = true
 	}
 	hint := label
 	if panel.root == "" {
 		hint = "先打开工作区文件夹，再固定常用搜索"
+	} else if !active && panel.invalidFilter {
+		hint = "请先修正搜索条件"
 	} else if !current.valid() {
-		hint = "输入关键词或选择分类，再固定搜索"
+		hint = "输入关键词、路径或选择分类，再固定搜索"
 	}
-	if workbenchIconButton(c, "pin", label, icon, active, disabled, hint).KeepFocus().Clicked() {
-		a.toggleLibraryPin()
-		c.Invalidate()
-	}
+	return workbenchIconButton(c, "pin", label, icon, active, disabled, hint).KeepFocus().Clicked()
 }
 
 func (a *App) libraryPinnedSearches(c *ui.Context, style workbenchStyle) {
@@ -179,6 +189,8 @@ func (a *App) libraryPinnedSearches(c *ui.Context, style workbenchStyle) {
 			kitTooltip(c, button, label, style)
 			if button.Clicked() && !panel.composing {
 				panel.query, panel.scope, panel.submitAfterFilter = pin.Query, pin.Scope, false
+				panel.filter = pin.Filter
+				panel.mapView = false
 				panel.relationDirection = pin.Direction
 				panel.cancelFollow()
 				panel.input.Focus()

@@ -1,0 +1,467 @@
+package app
+
+import (
+	"bytes"
+	"errors"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/transfer"
+	"github.com/egoist/mygo/ui"
+	"levnote.local/native/core/document"
+	"levnote.local/native/core/text"
+)
+
+type richClipboardFixture struct {
+	t             *testing.T
+	data          transfer.Data
+	reads, writes int
+	read, write   func()
+	err           error
+	plainOnly     bool
+}
+
+func (f *richClipboardFixture) Read(formats ...transfer.Format) (transfer.Data, error) {
+	f.t.Helper()
+	expected := transfer.HTML
+	if f.plainOnly {
+		expected = transfer.Text
+	}
+	if !slices.Equal(formats, []transfer.Format{expected}) {
+		f.t.Fatalf("unexpected requested formats: %v", formats)
+	}
+	f.reads++
+	if f.read != nil {
+		f.read()
+	}
+	return f.data, f.err
+}
+
+func (f *richClipboardFixture) Write(data transfer.Data, options ...mygo.ClipboardOptions) error {
+	f.t.Helper()
+	expected := []transfer.Format{transfer.HTML, transfer.Text}
+	if f.plainOnly {
+		expected = []transfer.Format{transfer.Text}
+	}
+	if len(options) != 0 || len(data.Items()) != 1 || !slices.Equal(data.Formats(), expected) {
+		f.t.Fatalf("expected one %v item, got %v", expected, data.Formats())
+	}
+	f.writes++
+	if f.write != nil {
+		f.write()
+	}
+	if f.err == nil {
+		f.data = data
+	}
+	return f.err
+}
+
+func richClipboardHTML(html string) transfer.Data {
+	return transfer.New(transfer.NewItem(transfer.Bytes(transfer.HTML, []byte(html))))
+}
+
+func runRichClipboardPalette(t *testing.T, a *App, tester *ui.Tester, clipboard *richClipboardFixture, query, id string) {
+	t.Helper()
+	tester.Key(0, ui.KeyF1)
+	tester.Type(query)
+	tester.Frame()
+	p := &a.commandPalette
+	if !p.open || len(p.matches) != 1 || p.commands[p.matches[0]].id != id {
+		t.Fatalf("F1 %q: matches=%v, %s", query, p.matches, a.Message)
+	}
+	i := p.matches[0]
+	command := p.commands[i]
+	button, found := tester.AccessByRole(ui.RoleButton, "执行命令："+command.title)
+	if !found || button.Disabled || command.shortcut != "" {
+		t.Fatalf("unexpected availability or default shortcut: %+v", command)
+	}
+	// Only this one open palette gets a controlled clipboard. The production
+	// command table and all other apps retain their original closures.
+	p.commands = slices.Clone(p.commands)
+	for _, injected := range markdownClipboardCommands(clipboard) {
+		if injected.id == id {
+			p.commands[i].run = injected.run
+		}
+	}
+	tester.Key(0, ui.KeyEnter)
+	tester.Frame()
+	if p.open {
+		t.Fatalf("command not executed: %s", p.message)
+	}
+}
+
+func TestR7RichClipboardPaletteHistoryAndSave(t *testing.T) {
+	const prefix, selected, suffix = "# 前🙂\r\n\r\n", "**旧🍎**\r\n", "\r\n后🙂"
+	const replacement = "## 新🍊\r\n\r\n- 甲\r\n- **乙**\r\n"
+	const source, want = prefix + selected + suffix, prefix + replacement + suffix
+	for _, mode := range []string{"source", "split"} {
+		t.Run(mode, func(t *testing.T) {
+			a, tab, tester := markdownSourceFixture(t, source, mode == "split")
+			clip := &richClipboardFixture{t: t}
+			b := tab.Doc.Buffer
+			before := text.Range{Anchor: text.UTF16Len(prefix + selected), Head: text.UTF16Len(prefix)}
+			if err := b.SetSelection(before.Anchor, before.Head); err != nil {
+				t.Fatal(err)
+			}
+			stamp, history := b.ChangeStamp(), b.History()
+			runRichClipboardPalette(t, a, tester, clip, "复制 富文本", "edit.markdown.copyRich")
+			html, htmlErr := clip.data.Read(transfer.HTML)
+			plain, plainErr := clip.data.Read(transfer.Text)
+			if htmlErr != nil || plainErr != nil || string(html) != "<p><strong>旧🍎</strong></p>" || string(plain) != selected || clip.writes != 1 || clip.reads != 0 {
+				t.Fatalf("copy: html=%q, plain=%q, message=%q", html, plain, a.Message)
+			}
+			if b.ChangeStamp() != stamp || b.History() != history || b.Selection() != before || tab.Doc.Dirty() {
+				t.Fatal("copy mutated the document")
+			}
+			clip.data = transfer.New(transfer.NewItem(
+				transfer.Lazy(transfer.Text, func() ([]byte, error) { t.Fatal("read the plain provider"); return nil, nil }),
+				transfer.Bytes(transfer.HTML, []byte("<h2>新🍊</h2><ul><li>甲</li><li><b>乙</b></li></ul>")),
+			))
+			runRichClipboardPalette(t, a, tester, clip, "粘贴 富文本", "edit.markdown.pasteRich")
+			end := text.UTF16Len(prefix + replacement)
+			after := text.Range{Anchor: end, Head: end}
+			if clip.reads != 1 || b.String() != want || b.Selection() != after || !tab.Doc.Dirty() || b.History().UndoDepth != 1 {
+				t.Fatalf("paste: %q %+v, history=%+v, message=%s", b.String(), b.Selection(), b.History(), a.Message)
+			}
+			if !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(source)) {
+				t.Fatal("paste wrote the saved file")
+			}
+			tester.Key(ui.Cmd, ui.KeyZ)
+			if b.String() != source || b.Selection() != before || b.History().RedoDepth != 1 {
+				t.Fatal("undo lost the directed selection or original bytes")
+			}
+			tester.Key(ui.Cmd, ui.KeyY)
+			if b.String() != want || b.Selection() != after || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+				t.Fatalf("redo/save lost caret, BOM or surrounding text: %s", a.Message)
+			}
+		})
+	}
+}
+
+func TestR7ClipboardSpreadsheetAndHTMLCode(t *testing.T) {
+	const prefix = "# 采购🙂\r\n\r\n"
+	const original = prefix + "旧表格\r\n\r\n结束"
+	const table = "| 商品 | 库存 |\r\n| --- | --- |\r\n| 橙子🍊 | 25 |"
+	const final = prefix + table + "\r\n\r\n结束"
+	for _, split := range []bool{true, false} {
+		a, tab, tester := markdownSourceFixture(t, original, split)
+		clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData("商品\t库存\r\n橙子🍊\t25\r\n")}
+		b := tab.Doc.Buffer
+		start := text.UTF16Len(prefix)
+		if err := b.SetSelection(start+3, start); err != nil {
+			t.Fatal(err)
+		}
+		before := b.Selection()
+		runRichClipboardPalette(t, a, tester, clip, "直接粘贴 TSV", "edit.markdown.table.pasteTSV")
+		if b.String() != final || b.History().UndoDepth != 1 || !tab.Doc.Dirty() || clip.reads != 1 {
+			t.Fatal("spreadsheet paste failed", a.Message, b.String())
+		}
+		tester.Key(ui.Cmd, ui.KeyZ)
+		if b.String() != original || b.Selection() != before || tab.Doc.Dirty() {
+			t.Fatal("spreadsheet undo lost state", b.Selection(), b.String())
+		}
+		tester.Key(ui.Cmd, ui.KeyY)
+		if err := b.SetSelection(start, start+text.UTF16Len(table)); err != nil {
+			t.Fatal(err)
+		}
+		runRichClipboardPalette(t, a, tester, clip, "复制 HTML 代码", "edit.markdown.copyHTMLCode")
+		snippet, err := clip.data.Read(transfer.Text)
+		if err != nil || !bytes.Contains(snippet, []byte("<td>橙子🍊</td>")) || !bytes.Contains(snippet, []byte("<th>库存</th>")) || clip.writes != 1 {
+			t.Fatal("missing plain HTML", err, a.Message, string(snippet))
+		}
+		clip.plainOnly = false
+		runRichClipboardPalette(t, a, tester, clip, "复制 富文本", "edit.markdown.copyRich")
+		html, err := clip.data.Read(transfer.HTML)
+		if err != nil || !bytes.Equal(snippet, html) || clip.writes != 2 || b.History().UndoDepth != 1 {
+			t.Fatal("inconsistent HTML clipboard", err, a.Message, string(html))
+		}
+		tester.Key(ui.Cmd, ui.KeyZ)
+		runRichClipboardPalette(t, a, tester, clip, "粘贴 富文本", "edit.markdown.pasteRich")
+		if b.String() != final || b.History().UndoDepth != 1 || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(final)) {
+			t.Fatal("table round trip did not save", b.String(), a.Message)
+		}
+	}
+}
+
+func TestR7ClipboardSpreadsheetRejectsStaleAndMalformedRows(t *testing.T) {
+	for _, value := range []string{"表头\t列\n短行", "表头\t列\n数据\t内容"} {
+		a, tab, _ := markdownSourceFixture(t, "", false)
+		b := tab.Doc.Buffer
+		clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(value)}
+		if strings.Contains(value, "数据") {
+			clip.read = func() { tab.Editor.SetReadOnly(true) }
+		}
+		a.runMarkdownClipboard(clip, pasteTSV)
+		if clip.reads != 1 || b.String() != "" || b.CanUndo() || tab.Doc.Dirty() || a.Message == "" {
+			t.Fatal("refused TSV changed source", b.String(), a.Message)
+		}
+	}
+}
+
+func TestR7RichClipboardPlainShortcutsAndCaret(t *testing.T) {
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	if err := tester.Click(tab.Editor.Label); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	tester.SetClipboard("<b>源码🙂</b>")
+	tester.Key(ui.Cmd, ui.KeyV)
+	tester.Frame()
+	b := tab.Doc.Buffer
+	if b.String() != "<b>源码🙂</b>" {
+		t.Fatalf("Ctrl+V: %q", b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyA)
+	tester.SetClipboard("previous")
+	tester.Key(ui.Cmd, ui.KeyC)
+	tester.Frame()
+	if tester.Clipboard() != b.String() {
+		t.Fatalf("Ctrl+C: %q", tester.Clipboard())
+	}
+	if err := b.SetSelection(b.LenUTF16(), b.LenUTF16()); err != nil {
+		t.Fatal(err)
+	}
+	clip := &richClipboardFixture{t: t, data: richClipboardHTML("<i>新🙂</i>")}
+	a.runMarkdownClipboard(clip, copyRich)
+	if clip.writes != 0 || !strings.Contains(a.Message, "选择") {
+		t.Fatalf("empty copy touched clipboard: %q", a.Message)
+	}
+	a.runMarkdownClipboard(clip, pasteRich)
+	if b.String() != "<b>源码🙂</b>*新🙂*" || b.Selection().Head != b.LenUTF16() || clip.reads != 1 {
+		t.Fatalf("caret paste: %q, %s", b.String(), a.Message)
+	}
+}
+
+func TestR7RichClipboardReadOnlyAndErrors(t *testing.T) {
+	const source = "旧🙂"
+	a := newTestApp(t, t.TempDir())
+	doc := document.New(source)
+	doc.ReadOnly = true
+	tab := a.add(doc, "只读.md", "")
+	if !a.setMode(tab, "source") {
+		t.Fatal(a.Message)
+	}
+	b := doc.Buffer
+	if err := b.SetSelection(0, b.LenUTF16()); err != nil {
+		t.Fatal(err)
+	}
+	clip := &richClipboardFixture{t: t}
+	commands := markdownClipboardCommands(clip)
+	if !commands[0].enabled(a) || commands[1].enabled(a) {
+		t.Fatal("read-only copy/paste availability")
+	}
+	commands[1].run(a)
+	commands[0].run(a)
+	if clip.reads != 0 || clip.writes != 1 || b.String() != source || b.History().UndoDepth != 0 {
+		t.Fatalf("read-only behavior: %s", a.Message)
+	}
+	clip.err = errors.New("clipboard busy")
+	commands[0].run(a)
+	if !strings.Contains(a.Message, "clipboard busy") {
+		t.Fatal(a.Message)
+	}
+	if a.Window != nil {
+		t.Fatal("expected headless fixture")
+	}
+	markdownClipboardCommands(nil)[0].run(a)
+	if !strings.Contains(a.Message, "剪贴板不可用") {
+		t.Fatal(a.Message)
+	}
+	a, tab, _ = markdownSourceFixture(t, source, false)
+	b = tab.Doc.Buffer
+	stamp, history, selection := b.ChangeStamp(), b.History(), b.Selection()
+	item := transfer.NewItem(transfer.Bytes(transfer.HTML, []byte("x")))
+	for _, tc := range []struct {
+		data transfer.Data
+		err  error
+		want string
+	}{
+		{transfer.Data{}, errors.New("read busy"), "read busy"},
+		{transfer.Data{}, transfer.ErrFormat, "没有 HTML"},
+		{transfer.TextData("无 HTML"), nil, "没有 HTML"},
+		{transfer.New(item, item), nil, "多个项目"},
+		{richClipboardHTML("<p>片段</p><script>x</script>"), nil, "script"},
+		{transfer.New(transfer.NewItem(transfer.Lazy(transfer.HTML, func() ([]byte, error) { return nil, errors.New("provider failed") }))), nil, "provider failed"},
+	} {
+		clip.data, clip.err = tc.data, tc.err
+		a.runMarkdownClipboard(clip, pasteRich)
+		if !strings.Contains(a.Message, tc.want) || !strings.Contains(a.Message, "Ctrl+V") || b.ChangeStamp() != stamp || b.History() != history || b.Selection() != selection {
+			t.Fatalf("failed paste: want %q in %q", tc.want, a.Message)
+		}
+	}
+}
+
+func TestR7RichClipboardIMEAndAtomicRefusal(t *testing.T) {
+	const source = "a\r\nb"
+	for _, name := range []string{"composing", "first-refused", "multi", "history", "size", "group", "CRLF", "preview", "text"} {
+		t.Run(name, func(t *testing.T) {
+			a := newTestApp(t, t.TempDir())
+			doc := document.New(source)
+			if name == "size" || name == "first-refused" {
+				doc.Buffer = text.NewWithLimit(source, len(source))
+			}
+			filename := "组合.md"
+			if name == "text" {
+				filename = "other.txt"
+			}
+			tab := a.add(doc, filename, "")
+			if name == "preview" {
+				if !a.setMode(tab, "preview") {
+					t.Fatal(a.Message)
+				}
+			} else if !a.setMode(tab, "source") {
+				t.Fatal(a.Message)
+			}
+			tester := ui.NewTester(a.View, 760, 480)
+			tab.Editor.Focus()
+			tester.Frame()
+			b := doc.Buffer
+			switch name {
+			case "composing", "first-refused":
+				tester.Compose("候选", 2)
+				tester.Key(0, ui.KeyF1)
+			case "multi":
+				if err := b.SetSelectionSet(text.SelectionSet{Ranges: []text.Range{{Head: 1}, {Anchor: 3, Head: 4}}}); err != nil {
+					t.Fatal(err)
+				}
+			case "history":
+				b.SetHistoryLimits(1, 1)
+			case "group":
+				if err := b.BeginGroup(); err != nil {
+					t.Fatal(err)
+				}
+				defer b.EndGroup()
+			case "CRLF":
+				if err := b.SetSelection(0, 2); err != nil {
+					t.Fatal(err)
+				}
+			}
+			clip := &richClipboardFixture{t: t, data: richClipboardHTML("<strong>长文本</strong>")}
+			mark, marked := tab.Editor.MarkedRange()
+			stamp, history, generation := b.ChangeStamp(), b.History(), b.SelectionGeneration()
+			a.runMarkdownClipboard(clip, copyRich)
+			a.Message = ""
+			a.runMarkdownClipboard(clip, pasteRich)
+			if a.Message == "" || stamp != b.ChangeStamp() || b.History() != history || b.SelectionGeneration() != generation || clip.writes != 0 {
+				t.Fatalf("refusal changed source: %q, %s", b.String(), a.Message)
+			}
+			if name == "size" || name == "history" {
+				if clip.reads != 1 || !strings.Contains(a.Message, "无法写入") {
+					t.Fatalf("expected patch refusal: %s", a.Message)
+				}
+			} else if clip.reads != 0 {
+				t.Fatal("invalid input reached clipboard")
+			}
+			if name == "composing" || name == "first-refused" {
+				got, active := tab.Editor.MarkedRange()
+				if a.commandPalette.open || !tester.Focused(tab.Editor.Label) || marked != (name == "composing") || got != mark || active != marked || tab.Editor.InputActionError() == nil {
+					t.Fatal("disturbed retained preedit")
+				}
+				tester.Compose("", 0)
+			}
+		})
+	}
+}
+
+func TestR7RichClipboardReentry(t *testing.T) {
+	const source = "前旧后"
+	for _, name := range []string{"selection-ABA", "buffer-ABA", "readonly-ABA", "tab-ABA", "mode-ABA", "palette-ABA", "dialog", "composition", "lazy-edit", "lazy-selection", "write", "on-change"} {
+		t.Run(name, func(t *testing.T) {
+			a, tab, _ := markdownSourceFixture(t, source, false)
+			b := tab.Doc.Buffer
+			if name == "tab-ABA" {
+				a.NewDocument("text")
+				if !a.Select(0) || a.Current() != tab {
+					t.Fatal("tab fixture")
+				}
+			}
+			if err := b.SetSelection(1, 2); err != nil {
+				t.Fatal(err)
+			}
+			calls, provided := 0, 0
+			var callbackText string
+			var callbackHistory int
+			mutate := func() {
+				calls++
+				switch name {
+				case "selection-ABA", "lazy-selection":
+					if b.SetSelection(0, 0) != nil || b.SetSelection(1, 2) != nil {
+						t.Fatal("selection change")
+					}
+				case "buffer-ABA":
+					tab.Editor.SetBuffer(text.New(source))
+					tab.Editor.SetBuffer(b)
+				case "readonly-ABA":
+					tab.Editor.SetReadOnly(true)
+					tab.Editor.SetReadOnly(false)
+				case "tab-ABA":
+					if !a.Select(1) || !a.Select(0) || a.Current() != tab {
+						t.Fatal("tab change")
+					}
+				case "mode-ABA":
+					if !a.setMode(tab, "split") || !a.setMode(tab, "source") {
+						t.Fatal("mode change")
+					}
+				case "palette-ABA":
+					if !a.openCommandPalette() {
+						t.Fatal("open palette")
+					}
+					a.closeCommandPalette()
+				case "dialog":
+					a.modalDepth++
+				case "composition":
+					tab.Editor.SetMarkedText(nil, "候选", ui.TextInputRange{Start: 2, End: 2})
+					if tab.Editor.InputActionError() == nil {
+						t.Fatal("composition unavailable")
+					}
+				case "lazy-edit":
+					if err := b.ReplaceUTF16(1, 2, "新状态"); err != nil {
+						t.Fatal(err)
+					}
+				case "write", "on-change":
+					a.NewDocument("text")
+				}
+				if name == "write" || name == "on-change" || name == "lazy-edit" {
+					a.Message = "后续操作的状态"
+				}
+				callbackText, callbackHistory = b.String(), b.History().UndoDepth
+			}
+			clip := &richClipboardFixture{t: t}
+			clip.data = transfer.New(transfer.NewItem(transfer.Lazy(transfer.HTML, func() ([]byte, error) {
+				provided++
+				if strings.HasPrefix(name, "lazy-") {
+					mutate()
+				}
+				return []byte("<b>粘贴</b>"), nil
+			})))
+			wantProvided := 0
+			switch name {
+			case "write":
+				clip.write = mutate
+			case "on-change":
+				tab.Editor.OnChange = mutate
+				wantProvided = 1
+			case "lazy-edit", "lazy-selection":
+				wantProvided = 1
+			default:
+				clip.read = mutate
+			}
+			action := pasteRich
+			if name == "write" {
+				action = copyRich
+			}
+			a.runMarkdownClipboard(clip, action)
+			if calls != 1 || provided != wantProvided || b.String() != callbackText || b.History().UndoDepth != callbackHistory {
+				t.Fatalf("stale continuation: calls=%d, providers=%d, text=%q history=%+v message=%q", calls, provided, b.String(), b.History(), a.Message)
+			}
+			if (name == "write" || name == "on-change" || name == "lazy-edit") && a.Message != "后续操作的状态" {
+				t.Fatal("overwrote the successor's message")
+			}
+			if name == "on-change" && (b.String() != "前**粘贴**后" || b.History().UndoDepth != 1) {
+				t.Fatal("post-commit callback ran before the edit")
+			}
+		})
+	}
+}

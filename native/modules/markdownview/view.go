@@ -43,6 +43,9 @@ type View struct {
 	editGuard                      text.Range // enclosing syntax cannot change under the draft
 	editBase                       string
 	fencedDraft                    *fencedDraft
+	tailDraft                      *writingTail
+	writingError                   error
+	revealWriting                  bool
 	editPanelHeight                float32
 	cellEdit                       *tableCellEdit
 	draftError                     error
@@ -711,14 +714,34 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		draftBox := ui.Box(c).Height(editorHeight)
 		v.bindInlineDraftKeys(c, draftBox, draft)
 		v.bindSlashDraftKeys(c, draftBox, draft)
+		if v.ownsDraft(owner) {
+			v.bindWritingFlowKeys(c, draftBox)
+		}
 		if !v.ownsDraft(owner) {
 			return
 		}
-		if v.cellEdit != nil && !v.host.ReadOnly && draftBox.Shortcut(0, ui.KeyF6) {
-			// A local focus escape leaves Tab's text-indent behavior intact in
-			// the shared editor. MyGo unmarks on blur, so a live composition
-			// keeps focus until the user confirms it through the normal seam.
-			if _, composing := draft.MarkedRange(); !composing {
+		if v.cellEdit != nil && !v.host.ReadOnly {
+			// Scope Tab to the editor. F6 still moves to the button strip,
+			// where the toolkit owns focus traversal.
+			forward := draftBox.Shortcut(0, ui.KeyTab)
+			backward := draftBox.Shortcut(ui.Shift, ui.KeyTab)
+			actions := draftBox.Shortcut(0, ui.KeyF6)
+			_, composing := draft.MarkedRange()
+			if (forward || backward) && !composing && !c.ShortcutRepeated() {
+				step := 1
+				if backward {
+					step = -1
+				}
+				g := v.captureTableAction(tableAction{kind: tableActionStep, step: step}, v.cellEdit, draft)
+				if g.nextCellIndex() >= 0 {
+					_ = v.activateTableAction(g)
+					c.Invalidate()
+					if !v.ownsDraft(owner) {
+						return
+					}
+				}
+			}
+			if actions && !composing {
 				v.tableActionHandle.Focus()
 				revealActions = compact
 			}
@@ -731,6 +754,14 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		})
 		if !v.ownsDraft(owner) {
 			return
+		}
+		if v.revealWriting {
+			v.revealWriting = false
+			if v.tailDraft != nil {
+				v.list.ScrollToEnd()
+			} else if row := v.caretRow(v.editGuard.Start()); row >= 0 && v.rows[row].block == v.editing {
+				v.list.ScrollIntoView(row)
+			}
 		}
 		v.drawSlashDraft(c, draftBox)
 		if !v.ownsDraft(owner) {
@@ -765,10 +796,19 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 				message = "块草稿尚未写回；源码已变，可打开副本。"
 			}
 			ui.Text(c, message).MaxLines(2).Ellipsis("…").Tooltip(v.draftError.Error()).FontSize(11).TextColor(c.Theme().Warning)
+		} else if v.writingError != nil {
+			message := v.writingError.Error()
+			ui.Text(c, message).SingleLine().Tooltip(message).FontSize(11).TextColor(c.Theme().Warning)
 		} else if v.inlineActionError != nil && v.inlineActionDraft == v.draft {
 			ui.Text(c, v.inlineActionError.Error()).MaxLines(2).Ellipsis("…").Tooltip(v.inlineActionError.Error()).FontSize(11).TextColor(c.Theme().Warning)
 		} else if v.pendingDraft() {
 			ui.Text(c, "输入仍在草稿中；保存或完成编辑时写回").FontSize(11).TextColor(c.Theme().TextMuted)
+		} else if v.writingDraft() && !v.host.ReadOnly {
+			hint := "修改已同步到文档 · Ctrl+↑/↓ 切换段落或标题，文末续写"
+			if v.tailDraft != nil && v.editBase == "" {
+				hint = "在文末续写，输入后创建段落 · Ctrl+↑ 返回上一块"
+			}
+			ui.Text(c, hint).SingleLine().Tooltip(hint).FontSize(11).TextColor(c.Theme().TextMuted)
 		} else {
 			ui.Text(c, "修改已同步到文档").FontSize(11).TextColor(c.Theme().TextMuted)
 		}

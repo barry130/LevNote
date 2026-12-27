@@ -59,6 +59,9 @@ func (v *view) ensureSynced(c *ui.Context) {
 	if current == v.lastSynced && v.syncedBuffer == v.host.Buffer {
 		return
 	}
+	if v.pageMenu.open {
+		v.closePageMenu()
+	}
 	ownership := v.captureSyncOwnership()
 	gestureWarning := ""
 	if v.topicDrag != nil || v.drawGesture.kind != drawioNoGesture || v.draggingID != "" || v.connectSource != "" || v.reparentSource != "" {
@@ -69,6 +72,10 @@ func (v *view) ensureSynced(c *ui.Context) {
 			return
 		}
 		gestureWarning = err.Error()
+	}
+	var previousDiagram *drawio.Document
+	if len(v.pageHistory) != 0 && v.syncedBuffer == v.host.Buffer {
+		previousDiagram = v.diagram
 	}
 	v.lastSynced, v.syncedBuffer = current, v.host.Buffer
 	v.pendingDiagramCenter = diagramCellPosition{}
@@ -141,6 +148,9 @@ func (v *view) ensureSynced(c *ui.Context) {
 			return
 		}
 		v.diagram = document
+		if !pending && previousDiagram != nil {
+			v.replayPageSelection(previousDiagram)
+		}
 		v.warnings = drawioWarnings(issues)
 		v.addWarning(gestureWarning)
 		if v.host.ReadOnly {

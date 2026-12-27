@@ -45,6 +45,9 @@ type Clue struct {
 	TagCount, TagFiles     int
 	LinkIssue              string
 	NoteTarget             string
+	// UTF-8 byte range in Preview (in Relative for files). Start/End in
+	// FileMatch remain UTF-16 positions in the original document.
+	HighlightStart, HighlightEnd int
 }
 
 type libraryRow struct {
@@ -346,79 +349,131 @@ func buildLibrary(ctx context.Context, root string, live []LiveFile, previous *L
 }
 
 func (lib *Library) Find(ctx context.Context, query, scope string) ([]Clue, bool) {
-	if scope == Tag {
-		return lib.findTags(ctx, strings.TrimSpace(query))
+	rows, more, _ := lib.FindFiltered(ctx, query, scope, LibraryFilter{})
+	return rows, more
+}
+
+func (lib *Library) FindFiltered(ctx context.Context, query, scope string, filter LibraryFilter) ([]Clue, bool, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, false, err
 	}
-	terms := strings.Fields(strings.ToLower(query))
-	contains := func(value string) bool {
-		for _, term := range terms {
-			if !strings.Contains(value, term) {
-				return false
+	if scope == Tag {
+		rows, more := lib.findTags(ctx, strings.TrimSpace(query))
+		return rows, more, nil
+	}
+	matcher, err := filter.matcher(query)
+	if err != nil {
+		return nil, false, err
+	}
+	fileMatcher := matcher
+	if (scope == Files || scope == "") && !filter.Regex && strings.Contains(query, "\\") {
+		// A pasted Windows path should match our slash-normalized filename
+		// index without changing literal backslashes in the body query.
+		pathFilter := filter
+		pathFilter.Paths = ""
+		fileMatcher, err = pathFilter.matcher(strings.ReplaceAll(query, "\\", "/"))
+		if err != nil {
+			return nil, false, err
+		}
+	}
+	files := lib.entries
+	if filter.Paths != "" {
+		files = make([]*indexedFile, 0, len(lib.entries))
+		for _, file := range lib.entries {
+			if ctx.Err() != nil {
+				return nil, false, ctx.Err()
+			}
+			if matcher.accepts(file.relative) {
+				files = append(files, file)
 			}
 		}
-		return true
 	}
 	var matches []Clue
 	for _, kind := range []string{Files, Task, Heading, Topic, Shape, Done, Body} {
-		if scope != "" && scope != kind || scope == "" && kind != Files && len(terms) == 0 {
+		if scope != "" && scope != kind || scope == "" && kind != Files && len(matcher.terms) == 0 {
 			continue
 		}
-		for _, file := range lib.entries {
+		for _, file := range files {
 			if ctx.Err() != nil {
-				return nil, false
+				return nil, false, ctx.Err()
 			}
 			base := Clue{FileMatch: FileMatch{Path: file.path}, Relative: file.relative, Kind: kind, TabID: file.tabID}
 			if kind == Files {
-				if contains(file.folded) {
+				start, end, found, err := fileMatcher.locate(filepath.ToSlash(file.relative), file.folded)
+				if err != nil {
+					return nil, false, err
+				}
+				if found {
 					if len(matches) == resultLimit {
-						return matches, true
+						return matches, true, nil
 					}
 					base.Preview = filepath.Base(file.relative)
+					base.HighlightStart, base.HighlightEnd = start, end
 					matches = append(matches, base)
 				}
 				continue
 			}
 			for index, row := range file.rows {
 				if index%256 == 0 && ctx.Err() != nil {
-					return nil, false
+					return nil, false, ctx.Err()
 				}
-				if row.kind != kind || !contains(row.folded) {
+				if row.kind != kind {
+					continue
+				}
+				offset, end, found, err := matcher.locate(row.label, row.folded)
+				if err != nil {
+					return nil, false, err
+				}
+				if !found {
 					continue
 				}
 				if len(matches) == resultLimit {
-					return matches, true
+					return matches, true, nil
 				}
 				base.Start, base.End, base.Line, base.snapshot = row.start, row.end, row.line, file.source
 				base.NodeID, base.Page = row.nodeID, row.page
-				label := row.label
-				offset := 0
-				if len(terms) > 0 {
-					match := strings.Index(row.folded, terms[0])
-					offset = originalByteOffset(row.label, row.folded, match)
-					if row.line > 0 && len(terms) == 1 && row.end-row.start == text.UTF16Len(row.label) {
-						end := originalByteOffset(row.label, row.folded, match+len(terms[0]))
-						base.Start += text.UTF16Len(row.label[:offset])
-						base.End = base.Start + text.UTF16Len(row.label[offset:end])
-					}
+				if row.line > 0 && len(matcher.terms) == 1 && row.end-row.start == text.UTF16Len(row.label) {
+					base.Start += text.UTF16Len(row.label[:offset])
+					base.End = base.Start + text.UTF16Len(row.label[offset:end])
 				}
-				if len(label) > 512 {
-					start := max(0, min(len(label)-512, offset-80))
-					for !utf8.RuneStart(label[start]) {
-						start--
-					}
-					end := start + 512
-					for end < len(label) && !utf8.RuneStart(label[end]) {
-						end--
-					}
-					label = "…" + label[start:end] + "…"
-				}
-				base.Preview = strings.Join(strings.Fields(label), " ")
+				base.Preview, base.HighlightStart, base.HighlightEnd = libraryPreview(row.label, offset, end)
 				matches = append(matches, base)
 			}
 		}
 	}
-	return matches, false
+	return matches, false, nil
 }
+
+// Keep offsets attached to the original match, even when several snippets
+// have the same text or a regexp would match a different occurrence in a clip.
+func libraryPreview(label string, start, end int) (string, int, int) {
+	const limit = 512
+	left := max(0, min(len(label)-limit, start-80))
+	// Round inward so a zero-width $ at the very end stays in bounds.
+	for left > 0 && !utf8.RuneStart(label[left]) {
+		left++
+	}
+	right := min(len(label), left+limit)
+	for right < len(label) && !utf8.RuneStart(label[right]) {
+		right--
+	}
+	preview := label[left:right]
+	start, end = start-left, min(end, right)-left
+	if strings.ContainsAny(preview, "\r\n\t") {
+		// Single-byte replacements keep the highlighted byte range stable.
+		preview = libraryWhitespace.Replace(preview)
+	}
+	if left > 0 {
+		preview = "…" + preview
+		start, end = start+len("…"), end+len("…")
+	}
+	if right < len(label) {
+		preview += "…"
+	}
+	return preview, start, end
+}
+
+var libraryWhitespace = strings.NewReplacer("\r", " ", "\n", " ", "\t", " ")
 
 func originalByteOffset(source, folded string, offset int) int {
 	if source == folded {

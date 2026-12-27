@@ -8,14 +8,42 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/enginecatalog"
+	"levnote.local/native/core/session"
 	"levnote.local/native/core/text"
 	"levnote.local/native/formats/markdown"
 	"levnote.local/native/ui/editor"
 )
 
+// HTML is also the worker's native result. Other publication formats are
+// produced on the export lane, using the same immutable document snapshot.
+type publicationFormat string
+
+const (
+	publicationHTML publicationFormat = ""
+	publicationEPUB publicationFormat = "epub"
+	publicationDOCX publicationFormat = "docx"
+	publicationPDF  publicationFormat = "pdf"
+)
+
+func (f publicationFormat) label() string {
+	if f == publicationHTML {
+		return "HTML"
+	}
+	return strings.ToUpper(string(f))
+}
+
+func (f publicationFormat) paginated() bool {
+	return f == publicationDOCX || f == publicationPDF
+}
+
+type pdfOptions struct {
+	letter, newChapter, hidePageNumber bool
+}
+
 type htmlExportState struct {
 	panel      *htmlExportPanel
 	last       markdown.HTMLPresentation
+	lastPDF    pdfOptions
 	generation uint64
 }
 
@@ -29,10 +57,11 @@ type htmlExportPanel struct {
 	capability       editor.ExportEngine
 	engineGeneration uint64
 	options          markdown.HTMLPresentation
+	documentStyle    markdown.HTMLPresentation
 	document         string
 	embedImages      bool
-	epub             bool
-	docx             bool
+	format           publicationFormat
+	pdf              pdfOptions
 }
 
 // The permission to read attachments belongs to one invocation and path.
@@ -41,8 +70,8 @@ type htmlExportOptions struct {
 	presentation markdown.HTMLPresentation
 	imageSource  string
 	sourceName   string // local link identity only, independent of attachment access
-	epub         bool
-	docx         bool
+	format       publicationFormat
+	pdf          pdfOptions
 }
 
 func supportsHTMLExport(tab *Tab) bool {
@@ -56,18 +85,10 @@ func canExportHTML(a *App) bool {
 }
 
 func (a *App) openHTMLExport() {
-	a.openPublication(false)
+	a.openPublication(publicationHTML)
 }
 
-func (a *App) openPublication(epub bool) {
-	a.openPublicationFormat(epub, false)
-}
-
-func (a *App) openDOCXExport() {
-	a.openPublicationFormat(false, true)
-}
-
-func (a *App) openPublicationFormat(epub, docx bool) {
+func (a *App) openPublication(format publicationFormat) {
 	if !canExportHTML(a) || a.commandPalette.open || a.htmlExport.panel != nil {
 		return
 	}
@@ -86,7 +107,8 @@ func (a *App) openPublicationFormat(epub, docx bool) {
 	}
 	panel := &htmlExportPanel{
 		binding: tab.inputBinding, stamp: tab.Doc.Buffer.ChangeStamp(), capability: *tab.Adapter.ExportEngine,
-		engineGeneration: a.engineGeneration, options: a.htmlExport.last, document: tab.Doc.Path, epub: epub, docx: docx,
+		engineGeneration: a.engineGeneration, options: a.htmlExport.last, document: tab.Doc.Path,
+		format: format, pdf: a.htmlExport.lastPDF, documentStyle: a.readingPresentation(tab),
 	}
 	draft, draftSpan := noteDraftInput(tab)
 	if draft != nil {
@@ -98,19 +120,33 @@ func (a *App) openPublicationFormat(epub, docx bool) {
 	}
 	if panel.options.FontSize == 0 {
 		panel.options = markdown.HTMLPresentation{Theme: markdown.HTMLClean, Width: int(a.readingColumnWidth()), FontSize: 16}
+		if tab.readingStyle != (session.ReadingStyle{}) || a.readingDefaults != (session.ReadingStyle{}) || a.readingFontSize > 0 || a.readingLineSpacing > 0 {
+			panel.options.Theme = markdown.HTMLDocument
+		}
 	}
 	panel.options.Title = exportBaseName(tab.Name)
 	if strings.TrimSpace(panel.options.Title) == "" {
 		panel.options.Title = "未命名文档"
 	}
 	panel.preview = capturePublicationPreview(tab.Doc.Buffer, panel.draft, panel.draftSpan, panel.options.Title)
-	if epub && panel.options.Theme == "" {
+	if format == publicationEPUB && panel.options.Theme == "" {
 		panel.options.Theme = markdown.HTMLClean
 	}
 	a.readingWidthOpen = false
 	a.readingThemeOpen = false
 	a.htmlExport.generation++
 	a.htmlExport.panel = panel
+}
+
+// Keep the independent width/size controls and remember only the choice to
+// follow a document. Resolve its actual palette anew at every dialog opening.
+func (panel *htmlExportPanel) presentation() markdown.HTMLPresentation {
+	if panel.options.Theme != markdown.HTMLDocument || panel.format.paginated() {
+		return panel.options
+	}
+	style := panel.documentStyle
+	style.Title = panel.options.Title
+	return style
 }
 
 func (panel *htmlExportPanel) current(a *App) bool {
@@ -137,12 +173,8 @@ func (a *App) htmlExportDialog(c *ui.Context) {
 	}
 	s := a.appearance()
 	width, height := c.Size()
-	title, ext := "导出 HTML", ".html"
-	if panel.epub {
-		title, ext = "导出 EPUB", ".epub"
-	} else if panel.docx {
-		title, ext = "导出 DOCX", ".docx"
-	}
+	title := "导出 " + panel.format.label()
+	ext := "." + strings.ToLower(panel.format.label())
 	shown, submit, cancel := true, false, false
 	dialog := ui.DialogBase(c.Key(fmt.Sprintf("html-export-%d", a.htmlExport.generation)), &shown, func(backdrop, box ui.Element) {
 		backdrop.KeepFocus().Background(ui.RGBA(0, 0, 0, .29))
@@ -157,17 +189,15 @@ func (a *App) htmlExportDialog(c *ui.Context) {
 				name := panel.options.Title + ext
 				ui.Text(c, name).SingleLine().Ellipsis(workbenchFileEllipsis(name)).Grow(1).Basis(0).MinWidth(0).TextColor(s.Subtle).FontSize(12).Tooltip(name)
 				kitSegmentTrack(c, "导出格式", 30, s).Children(func() {
-					for _, format := range []string{"HTML", "EPUB", "DOCX"} {
-						book := format == "EPUB"
-						word := format == "DOCX"
-						selected := format == "HTML" && !panel.epub && !panel.docx || book && panel.epub || word && panel.docx
-						button := workbenchSegmentButton(c, format, format, format, selected, false, s).Height(24).Width(60)
-						if book {
+					for _, format := range []publicationFormat{publicationHTML, publicationPDF, publicationEPUB, publicationDOCX} {
+						label := format.label()
+						button := workbenchSegmentButton(c, label, label, label, panel.format == format, false, s).Height(24).Width(58)
+						if format == publicationEPUB {
 							kitTooltip(c, button, "离线电子书 · 根据标题生成目录；无法随书打开的链接保留文字并记入问题", s)
 						}
 						if button.Clicked() {
-							panel.epub, panel.docx = book, word
-							if (book || word) && panel.options.Theme == "" {
+							panel.format = format
+							if format == publicationEPUB && panel.options.Theme == "" {
 								panel.options.Theme = markdown.HTMLClean
 							}
 							c.Invalidate()
@@ -201,11 +231,14 @@ func (a *App) htmlExportDialog(c *ui.Context) {
 		a.htmlExport.panel = nil
 		a.htmlExport.last = panel.options
 		a.htmlExport.last.Title = ""
-		options := htmlExportOptions{presentation: panel.options, epub: panel.epub, docx: panel.docx}
-		if (panel.epub || panel.docx) && panel.document != "" {
+		if panel.format == publicationPDF {
+			a.htmlExport.lastPDF = panel.pdf
+		}
+		options := htmlExportOptions{presentation: panel.presentation(), format: panel.format, pdf: panel.pdf}
+		if panel.format != publicationHTML && panel.document != "" {
 			options.sourceName = filepath.Base(panel.document)
 		}
-		if panel.embedImages && (panel.options.Theme != "" || panel.docx) {
+		if panel.embedImages && (panel.options.Theme != "" || panel.format.paginated()) {
 			options.imageSource = panel.document
 		}
 		a.startEngineExport(panel.binding.tab, options)
@@ -215,7 +248,7 @@ func (a *App) htmlExportDialog(c *ui.Context) {
 func (panel *htmlExportPanel) imageControl(c *ui.Context, s workbenchStyle, enabled bool, width float32) {
 	reason := ""
 	switch {
-	case !panel.docx && panel.options.Theme == "":
+	case panel.format == publicationHTML && panel.options.Theme == "":
 		reason = "原始 HTML 保留图片引用"
 	case !enabled:
 		reason = "启用图片插件后可嵌入图片"
@@ -238,7 +271,7 @@ func (panel *htmlExportPanel) imageControl(c *ui.Context, s workbenchStyle, enab
 func (panel *htmlExportPanel) controls(c *ui.Context, s workbenchStyle) {
 	options := &panel.options
 	ui.Column(c).Width(266).Shrink(0).Gap(9).Justify(ui.Center).Children(func() {
-		if panel.docx {
+		if panel.format == publicationDOCX {
 			ui.Text(c, "DOCX 使用内置 Word 样式，保留标题层级、列表、表格和同文档锚点。公式与图表会保留源码并在导出提示中说明。").FontSize(13).TextColor(s.Theme.Text).MaxLines(6)
 			return
 		}
@@ -250,16 +283,41 @@ func (panel *htmlExportPanel) controls(c *ui.Context, s workbenchStyle) {
 			return workbenchSegmentButton(c, label, label, label, active, disabled, s).
 				Padding(0, 4).Grow(1).Basis(0).Height(28).Clicked()
 		}
+		if panel.format == publicationPDF {
+			group("纸张 · 纵向", func() {
+				if option("A4", !panel.pdf.letter, false) {
+					panel.pdf.letter = false
+				}
+				if option("Letter", panel.pdf.letter, false) {
+					panel.pdf.letter = true
+				}
+			})
+			ui.Checkbox(c, &panel.pdf.newChapter, "一级标题另起一页")
+			showNumber := !panel.pdf.hidePageNumber
+			ui.Checkbox(c, &showNumber, "显示页码")
+			panel.pdf.hidePageNumber = !showNumber
+			ui.Text(c, "按标题生成书签。公式和图表保留源码，导出后可查看提示。").FontSize(12).TextColor(s.Subtle).MaxLines(3)
+			return
+		}
 		group("主题", func() {
 			for _, theme := range []struct {
 				label string
 				value markdown.HTMLTheme
-			}{{"简洁", markdown.HTMLClean}, {"暖纸", markdown.HTMLPaper}, {"夜读", markdown.HTMLNight}, {"原始", ""}} {
-				if option(theme.label, options.Theme == theme.value, panel.epub && theme.value == "") {
+			}{{"随文档", markdown.HTMLDocument}, {"简洁", markdown.HTMLClean}, {"暖纸", markdown.HTMLPaper}, {"夜读", markdown.HTMLNight}, {"原始", ""}} {
+				if option(theme.label, options.Theme == theme.value, panel.format == publicationEPUB && theme.value == "") {
 					options.Theme = theme.value
 				}
 			}
 		})
+		if options.Theme == markdown.HTMLDocument {
+			style := panel.documentStyle
+			ui.Column(c).FillWidth().Gap(8).Padding(12, 14).Radius(10).Background(s.Well).Children(func() {
+				ui.Text(c, "使用当前文档的阅读排版").FontSize(13).FontWeight(600)
+				ui.Text(c, fmt.Sprintf("%d px  ·  行距 %d%%  ·  段距 %d px", style.FontSize, style.Reading.LineHeight, style.Reading.ParagraphGap)).FontSize(12).TextColor(s.Subtle)
+				ui.Text(c, "沿用纸张、正文、标题和链接颜色。字体取决于阅读设备的可用字库。").FontSize(12).TextColor(s.Subtle).MaxLines(3)
+			})
+			return
+		}
 		raw := options.Theme == ""
 		group("页面宽度", func() {
 			for _, width := range readingWidths {
@@ -279,14 +337,21 @@ func (panel *htmlExportPanel) controls(c *ui.Context, s workbenchStyle) {
 }
 
 func (panel *htmlExportPanel) sample(c *ui.Context, s workbenchStyle) {
-	options := panel.options
+	options := panel.presentation()
 	container := ui.Column(c).Grow(1).Basis(0).MinWidth(0).Radius(10).Border(1, s.SheetBorder).Clip()
-	if panel.docx {
+	if panel.format.paginated() {
 		preview := panel.preview
+		style := "Word 内置样式"
+		if panel.format == publicationPDF {
+			style = "A4 · 内容节选"
+			if panel.pdf.letter {
+				style = "Letter · 内容节选"
+			}
+		}
 		container.Background(s.Well).Padding(18, 18).Gap(7).Children(func() {
 			ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(6).Children(func() {
-				ui.Text(c, "Word 内置样式").FontSize(11.5).SingleLine().TextColor(s.Subtle).Grow(1).MinWidth(0)
-				ui.Text(c, "DOCX").FontSize(11.5).TextColor(s.Subtle).Shrink(0)
+				ui.Text(c, style).FontSize(11.5).SingleLine().TextColor(s.Subtle).Grow(1).MinWidth(0)
+				ui.Text(c, panel.format.label()).FontSize(11.5).TextColor(s.Subtle).Shrink(0)
 			})
 			ui.Box(c).Height(1).FillWidth().Background(s.SheetBorder)
 			ui.Text(c, preview.title).SingleLine().Ellipsis("…").FontSize(20).FontWeight(650).TextColor(s.Theme.Text)
@@ -321,6 +386,9 @@ func (panel *htmlExportPanel) sample(c *ui.Context, s workbenchStyle) {
 		return
 	}
 	colors, ok := options.Theme.Colors()
+	if options.Theme == markdown.HTMLDocument {
+		colors, ok = options.Reading.Colors, true
+	}
 	ink, accent := ui.Color{}, ui.Color{}
 	paper := s.Well
 	if !ok {
@@ -335,18 +403,25 @@ func (panel *htmlExportPanel) sample(c *ui.Context, s workbenchStyle) {
 	if !ok {
 		page = "浏览器默认"
 	} else if options.Width != 0 {
-		inset += float32(1080-options.Width) / 14
+		inset += float32(max(0, 1080-options.Width)) / 14
 		page = strconv.Itoa(options.Width) + " px"
 	}
-	size := float32(options.FontSize) * .86
+	size := min(float32(options.FontSize)*.86, 18)
+	heading := ink
+	gap := float32(7)
+	if options.Theme == markdown.HTMLDocument {
+		heading = ui.Hex(options.Reading.Heading)
+		gap = min(10, float32(options.Reading.ParagraphGap)*.6)
+		container.Font(readingFontStack(options.Reading.Font))
+	}
 	label := "HTML 预览"
-	if panel.epub {
+	if panel.format == publicationEPUB {
 		label = "EPUB 正文"
 	}
 	if preview.truncated {
 		label += " · 开头节选"
 	}
-	container.Background(paper).Padding(15, inset).Gap(7).Children(func() {
+	container.Background(paper).Padding(15, inset).Gap(gap).Children(func() {
 		ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(6).Children(func() {
 			ui.Text(c, label).FontSize(11.5).SingleLine().TextColor(ink.Alpha(.72)).Grow(1).MinWidth(0)
 			ui.Text(c, page).FontSize(11.5).TextColor(ink.Alpha(.72)).Shrink(0)
@@ -354,7 +429,7 @@ func (panel *htmlExportPanel) sample(c *ui.Context, s workbenchStyle) {
 		if ok {
 			ui.Box(c).Height(1).FillWidth().Background(ui.Hex(colors.Line))
 		}
-		ui.Text(c, preview.title).SingleLine().Ellipsis("…").FontSize(size * 1.5).FontWeight(650).TextColor(ink)
+		ui.Text(c, preview.title).SingleLine().Ellipsis("…").FontSize(size * 1.5).FontWeight(650).TextColor(heading)
 		if !ok {
 			ui.Text(c, "保留导出引擎生成的 HTML，使用浏览器默认排版。").FontSize(11).TextColor(s.Subtle).MaxLines(2)
 		}
@@ -362,20 +437,25 @@ func (panel *htmlExportPanel) sample(c *ui.Context, s workbenchStyle) {
 			ui.Text(c, "文档为空").FontSize(size).TextColor(ink.Alpha(.68))
 		}
 		lines := preview.lines
-		if preview.hasDraft {
-			lines = lines[:min(len(lines), publicationPreviewRows-1)]
+		limit := publicationPreviewRows
+		if size > 16 {
+			limit = min(limit, 4)
 		}
+		if preview.hasDraft {
+			limit--
+		}
+		lines = lines[:min(len(lines), limit)]
 		for index, line := range lines {
 			switch {
 			case line.heading:
-				ui.Text(c, line.text).SingleLine().Ellipsis("…").FontSize(size * 1.12).FontWeight(600).TextColor(ink)
+				ui.Text(c, line.text).SingleLine().Ellipsis("…").FontSize(size * 1.12).FontWeight(600).TextColor(heading)
 			case line.marker != "":
 				ui.Row(c).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
 					ui.Text(c, line.marker).FontSize(size).TextColor(accent).Shrink(0)
 					ui.Text(c, line.text).FontSize(size).TextColor(ink).SingleLine().Ellipsis("…").MinWidth(0).Grow(1)
 				})
 			case index == 0:
-				ui.Text(c, line.text).FontSize(size).TextColor(ink).MaxLines(min(4, 7-len(lines))).LineHeight(1.4)
+				ui.Text(c, line.text).FontSize(size).TextColor(ink).MaxLines(min(4, limit+1-len(lines))).LineHeight(1.4)
 			default:
 				ui.Text(c, line.text).FontSize(size).TextColor(ink).SingleLine().Ellipsis("…")
 			}
