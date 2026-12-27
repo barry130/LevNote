@@ -88,7 +88,7 @@ func TestTableGridRowsShareOneRule(t *testing.T) {
 		t.Fatalf("four-column table did not settle to grid: known=%v viewport=%v", v.tableViewportKnown, v.tableViewport)
 	}
 	button := tableAccess(t, tester)
-	if !tester.HasText("2 行数据 · 4 列") || button.Bounds.W < 24 || button.Bounds.H < 24 || button.Description == "" {
+	if !tester.HasText("表格：2 行数据 · 4 列") || button.Bounds.W < 24 || button.Bounds.H < 24 || button.Description == "" {
 		t.Fatalf("missing grid size or unobtrusive source control: %+v, %q", button, tester.Texts())
 	}
 	first, ok := tester.AccessByRole(ui.RoleCell, "数据，第 2 行，第 1 列：1")

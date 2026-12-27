@@ -1047,13 +1047,18 @@ func canonical(path string) string {
 	return filepath.Clean(path)
 }
 func (a *App) Open(path string) {
+	a.Message = "正在打开 " + filepath.Base(path) + "…"
 	a.OpenMany([]string{path})
 }
 func (a *App) OpenAt(path string, start, end int) {
+	a.Message = "正在打开 " + filepath.Base(path) + "…"
 	target := &revealTarget{Start: start, End: end}
 	a.openRequests([]openRequest{{path: path, reveal: target}})
 }
 func (a *App) OpenMany(paths []string) {
+	if len(paths) > 1 {
+		a.Message = fmt.Sprintf("正在打开 %d 个文件…", len(paths))
+	}
 	requests := make([]openRequest, 0, len(paths))
 	for _, path := range paths {
 		requests = append(requests, openRequest{path: path})

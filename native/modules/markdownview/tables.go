@@ -181,12 +181,13 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 			ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(muted).MaxLines(2).Ellipsis("…").Tooltip(tableReadonlyHint)
 			return
 		}
-		summary := fmt.Sprintf("%d 行数据 · %d 列", len(b.Table.Rows)-1, len(b.Table.Alignments))
+		summary := fmt.Sprintf("表格：%d 行数据 · %d 列", len(b.Table.Rows)-1, len(b.Table.Alignments))
 		if compact {
 			summary = "表格原文"
 		}
+		hint := "数据行数不含表头；列数为当前表格的列数"
 		ui.Text(c, summary).FontSize(11.5).TextColor(muted).SingleLine().Grow(1).MinWidth(0).
-			Description(tableLiteralHint).Tooltip(tableLiteralHint)
+			Description(hint).Tooltip(hint)
 		v.tableEditButton(c, preview, row, b)
 	})
 }
