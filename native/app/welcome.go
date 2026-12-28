@@ -21,7 +21,6 @@ func (a *App) welcome(c *ui.Context) {
 		ui.Scroll(c.Key("welcome")).FillWidth().MaxWidth(528).MinHeight(0).Children(func() {
 			content := ui.Column(c).FillWidth().Padding(12, 28).Gap(gap).Role(ui.RoleRegion)
 			if a.Root == "" {
-				// Preserve the welcome landmark without repeating the sidebar brand on paper.
 				content.Label("留一点空间给想法。").Description("新建文档或打开本地文件与文件夹")
 			} else {
 				content.Label("工作区：" + filepath.Base(a.Root)).Description(a.Root)
@@ -29,7 +28,7 @@ func (a *App) welcome(c *ui.Context) {
 			content.Children(func() {
 				if a.Root == "" {
 					ui.Row(c).FillWidth().Gap(10).AlignItems(ui.Center).Children(func() {
-						kitBrandMark(c, 32, s)
+						ui.Image(c, workbenchBrandIcon).Size(40, 40).Shrink(0)
 						ui.Column(c).Gap(1).Children(func() {
 							ui.Text(c, "LevNote").FontSize(19).FontWeight(600).TextColor(s.Theme.Text)
 							ui.Text(c, "本地工作台").FontSize(12).TextColor(s.Subtle)

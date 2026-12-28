@@ -83,6 +83,15 @@ func (v *view) resetDrawioSelection() {
 	v.drawPress, v.alignInfo = drawioButtonPress{}, drawioAlignmentInfo{}
 }
 
+// A visible inspector needs a field owner. In overview mode, start with a
+// genuinely empty selection so Delete and additive selection have no target.
+func (v *view) firstInspectorNode() string {
+	if page := v.currentPage(); !v.inspectorHidden && page != nil && len(page.Model.Nodes) > 0 {
+		return page.Model.Nodes[0].ID
+	}
+	return ""
+}
+
 func (v *view) syncDrawioSelection() {
 	page := v.currentPage()
 	if page == nil {
@@ -93,9 +102,13 @@ func (v *view) syncDrawioSelection() {
 	samePage := s.buffer == v.host.Buffer && s.page == v.pageIndex && s.pageEpoch == v.pageEpoch &&
 		s.pageID == page.ID && s.pageName == page.Name && s.pageCount == len(v.diagram.Pages)
 	if first {
+		// Only choose the initial visibility. Respect subsequent user changes.
+		if v.releaseEpoch == 0 && page.Model.Bounds.Width >= 1024 {
+			v.inspectorHidden = true
+		}
 		id := v.selectedID
-		if !v.pageHasCell(id) && len(page.Model.Nodes) > 0 {
-			id = page.Model.Nodes[0].ID
+		if !v.pageHasCell(id) {
+			id = v.firstInspectorNode()
 		}
 		v.setDrawioSingle(id)
 		return
@@ -106,12 +119,7 @@ func (v *view) syncDrawioSelection() {
 			v.resetDrawioSelection()
 			return
 		}
-		// 真实换页：与初次加载一致，选中新页第一个图形。
-		id := ""
-		if len(page.Model.Nodes) > 0 {
-			id = page.Model.Nodes[0].ID
-		}
-		v.setDrawioSingle(id)
+		v.setDrawioSingle(v.firstInspectorNode())
 		return
 	}
 	present := make(map[string]bool, len(page.Model.Nodes))

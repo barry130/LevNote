@@ -19,6 +19,7 @@ func main() {
 	mygo.App.SetName("LevNote")
 	mygo.App.WhenReady(func() {
 		s.Window = mygo.NewWindow(mygo.WindowOptions{Title: "LevNote", Width: 1180, Height: 780, MinWidth: 760, MinHeight: 480, Content: ui.View(s.View)})
+		s.SetWindowIcon()
 		s.Restore()
 		s.Window.OnClose(func(e *mygo.CloseEvent) {
 			if !s.CanClose() {

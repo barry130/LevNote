@@ -253,12 +253,14 @@ func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, valu
 	owner := block.Range
 	if row.item >= 0 {
 		owner = block.Items[row.item].Range
+	} else if block.Kind == markdown.BlockTable {
+		// The gesture belongs to the physical row. Only the reference spans
+		// within this cell should be merged into its displayed text.
+		owner = block.Table.Rows[row.tableRow].Range
 	}
 	if notes := v.notes.rows[owner]; len(notes) > 0 {
-		if block.Kind == markdown.BlockQuote && base != owner.Start {
-			notes = calloutSpans(notes, markdown.SourceRange{Start: base, End: base + len(value)})
-		}
-		merged := readingInline(p.doc.Raw(), inline, notes)
+		notes = spansWithin(notes, markdown.SourceRange{Start: base, End: base + len(value)})
+		merged := readingInline(p.doc.Raw(), inline, notes, block.Kind == markdown.BlockTable)
 		if reason := linkFallbackReason(merged); reason != "" && linkFallbackReason(inline) == "" {
 			display := value
 			if quote {

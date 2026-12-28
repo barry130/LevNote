@@ -147,7 +147,7 @@ func TestLabelCacheBoundsAndInvalidation(t *testing.T) {
 	}
 	selected, zoom, panX := v.selectedID, v.zoom, v.panX
 	v.Release()
-	if len(v.labels.layouts) != 0 || v.nodeIndex != nil || v.indexPage != nil || v.edgeScratch != nil || selected != v.selectedID || zoom != v.zoom || panX != v.panX {
+	if len(v.labels.layouts) != 0 || v.nodeIndex != nil || v.indexPage != nil || v.edgeOrder != nil || v.edgeScratch != nil || v.routeScratch != nil || selected != v.selectedID || zoom != v.zoom || panX != v.panX {
 		t.Fatal("Release retained heavy cache or lost preferences")
 	}
 }

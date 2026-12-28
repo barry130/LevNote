@@ -180,12 +180,13 @@ func (a *App) sidebar(c *ui.Context) {
 	t := c.Theme()
 	ui.Column(c.Key("sidebar")).Width(a.workbenchSidebarWidth(c)).Shrink(0).FillHeight().MinHeight(0).
 		Background(s.Shell).Children(func() {
-		// Borderless 44px brand header aligned cleanly with the right header.
-		ui.Row(c.Key("sidebar-header")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 10, 0, 14).Gap(8).AlignItems(ui.Center).Children(func() {
-			kitBrandMark(c, 16, s)
-			ui.Text(c, "LevNote").FontSize(13.5).FontWeight(600).TextColor(t.Text).Grow(1).MinWidth(0).SingleLine()
+		ui.Row(c.Key("sidebar-header")).Height(workbenchTabsHeight).Shrink(0).Padding(0, 8).Gap(3).AlignItems(ui.Center).Children(func() {
+			a.workspaceSelector(c, s)
+			if a.Root != "" && !a.ShowOutline {
+				a.treeActions(c)
+			}
 			newMenu := workbenchButton(c.Key("sidebar-new-menu"), "").Label("新建文档菜单").
-				Height(28).Padding(0, 6).Gap(2).TextColor(t.Text).Border(1, s.SheetBorder)
+				Height(28).Shrink(0).Padding(0, 5).Gap(2).TextColor(t.Text).Border(1, s.SheetBorder)
 			newMenu.Children(func() {
 				ui.Icon(c, workbenchPlusIcon).Size(15, 15)
 				ui.Icon(c, workbenchChevronDownIcon).Size(11, 11)
@@ -239,43 +240,7 @@ func (a *App) sidebar(c *ui.Context) {
 		})
 		if a.ShowOutline {
 			a.outlineSidebar(c)
-		} else if a.Root == "" {
-			folder := workbenchButton(c.Key("toolbar-folder"), "").Label("文件夹").Margin(0, 12).
-				Justify(ui.Start).Gap(8).TextColor(s.Subtle).Padding(0, 8)
-			folder.Children(func() {
-				ui.Icon(c, workbenchFolderIcon).Size(16, 16)
-				ui.Text(c, "选择工作区").FontSize(13).SingleLine()
-			})
-			kitTooltip(c, folder, "打开本地文件夹作为工作区", s)
-			if folder.Clicked() {
-				a.ChooseFolder()
-			}
-		} else {
-			ui.Row(c.Key("sidebar-workspace-bar")).Height(28).Shrink(0).Padding(0, 10, 0, 14).Gap(2).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, filepath.Base(a.Root)).FontSize(12).FontWeight(600).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Ellipsis("…").Tooltip(a.Root)
-				if workbenchIconButton(c, "toolbar-folder", "文件夹", workbenchFolderIcon, false, false, "切换工作区文件夹").Width(24).Height(24).Clicked() {
-					a.ChooseFolder()
-				}
-				filter := workbenchIconButton(c, "tree-filter", "筛选文件树", treeFilterIcon,
-					a.onlyMarkdownFiles || a.hideDotEntries, false, "筛选文件树").Size(24, 24)
-				filter.PopoverMenuButton(func(m *ui.Menu) {
-					markdown := m.Item("仅显示 Markdown 文件").Checked(a.onlyMarkdownFiles).Chosen()
-					dot := m.Item("隐藏点开头的文件和目录").Checked(a.hideDotEntries).Chosen()
-					if markdown || dot {
-						if markdown {
-							a.onlyMarkdownFiles = !a.onlyMarkdownFiles
-						}
-						if dot {
-							a.hideDotEntries = !a.hideDotEntries
-						}
-						a.refreshTree()
-						a.Persist()
-					}
-				})
-				if workbenchIconButton(c, "sidebar-refresh", "刷新文件树", workbenchRefreshIcon, false, false, "刷新文件树").Width(24).Height(24).Clicked() {
-					a.refreshTree()
-				}
-			})
+		} else if a.Root != "" {
 			if a.TreeTruncated {
 				ui.Text(c, fmt.Sprintf("文件树按目录最多显示 %d 项，总计最多 %d 项；其余内容未载入。", treeDirectoryEntryLimit, treeEntryLimit)).FontSize(11).TextColor(t.Warning).Padding(8, 12)
 			}
@@ -392,6 +357,45 @@ func (a *App) sidebar(c *ui.Context) {
 			}
 		})
 	})
+}
+
+func (a *App) workspaceSelector(c *ui.Context, s workbenchStyle) {
+	name, hint := "选择工作区", "打开本地文件夹作为工作区"
+	if a.Root != "" {
+		name, hint = filepath.Base(a.Root), "切换工作区 · "+a.Root
+	}
+	folder := workbenchButton(c.Key("toolbar-folder"), "").Label("文件夹").
+		Grow(1).MinWidth(0).Justify(ui.Start).Gap(6).Padding(0, 5).Disabled(a.outlineBrowser.composing)
+	folder.Children(func() {
+		ui.Icon(c, workbenchFolderIcon).Size(16, 16).Shrink(0).TextColor(s.Subtle)
+		ui.Text(c, name).FontSize(13).FontWeight(600).SingleLine().MinWidth(0).Ellipsis("…")
+	})
+	kitTooltip(c, folder, hint, s)
+	if folder.Clicked() {
+		a.ChooseFolder()
+	}
+}
+
+func (a *App) treeActions(c *ui.Context) {
+	filter := workbenchIconButton(c, "tree-filter", "筛选文件树", treeFilterIcon,
+		a.onlyMarkdownFiles || a.hideDotEntries, false, "筛选文件树").Size(24, 28)
+	filter.PopoverMenuButton(func(m *ui.Menu) {
+		markdown := m.Item("仅显示 Markdown 文件").Checked(a.onlyMarkdownFiles).Chosen()
+		dot := m.Item("隐藏点开头的文件和目录").Checked(a.hideDotEntries).Chosen()
+		if markdown || dot {
+			if markdown {
+				a.onlyMarkdownFiles = !a.onlyMarkdownFiles
+			}
+			if dot {
+				a.hideDotEntries = !a.hideDotEntries
+			}
+			a.refreshTree()
+			a.Persist()
+		}
+	})
+	if workbenchIconButton(c, "sidebar-refresh", "刷新文件树", workbenchRefreshIcon, false, false, "刷新文件树").Size(24, 28).Clicked() {
+		a.refreshTree()
+	}
 }
 
 type workbenchTreeFileState struct {

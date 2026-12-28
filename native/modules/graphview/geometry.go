@@ -17,7 +17,7 @@ func (v *view) worldBounds() (x, y, width, height float32) {
 		return 0, 0, 320, 200
 	}
 	r := page.Model.Bounds
-	if len(page.Model.Nodes) == 0 {
+	if len(page.Model.Nodes) == 0 && len(page.Model.Edges) == 0 {
 		return 0, 0, 320, 200
 	}
 	return float32(r.X), float32(r.Y), max32(float32(r.Width), 80), max32(float32(r.Height), 80)
@@ -28,19 +28,37 @@ func (v *view) fitCanvas() {
 		v.fitted = false
 		return
 	}
+	v.zoom, v.panX, v.panY = v.fittedTransform(v.canvasRect)
+	v.fitted = true
+}
+
+func (v *view) fittedTransform(canvas ui.Rect) (zoom, panX, panY float32) {
 	x, y, width, height := v.worldBounds()
 	if width <= 0 || height <= 0 {
 		width, height = 320, 200
 	}
-	margin := min32(64, min32(v.canvasRect.W, v.canvasRect.H)*0.09)
-	scale := min32((v.canvasRect.W-margin)/width, (v.canvasRect.H-margin)/height)
+	margin := min32(64, min32(canvas.W, canvas.H)*0.09)
+	if v.kind == kindDrawio {
+		margin = min32(margin, 32)
+	}
+	scale := min32((canvas.W-margin)/width, (canvas.H-margin)/height)
 	if scale <= 0 {
 		scale = 0.2
 	}
-	v.zoom = clamp32(scale, 0.18, 2.4)
-	v.panX = (v.canvasRect.W-width*v.zoom)/2 - x*v.zoom
-	v.panY = (v.canvasRect.H-height*v.zoom)/2 - y*v.zoom
-	v.fitted = true
+	zoom = clamp32(scale, 0.18, 2.4)
+	return zoom, (canvas.W-width*zoom)/2 - x*zoom, (canvas.H-height*zoom)/2 - y*zoom
+}
+
+// Only follow size changes while the diagram still occupies its fitted view.
+// Pan, pointer zoom and search/reveal each establish their own viewport.
+func (v *view) refitDiagramOnResize(next ui.Rect) bool {
+	prev := v.canvasRect
+	if v.kind != kindDrawio || v.panning || v.pendingDiagramCenter.id != "" ||
+		prev.W <= 1 || prev.H <= 1 || prev.W == next.W && prev.H == next.H {
+		return false
+	}
+	zoom, x, y := v.fittedTransform(prev)
+	return v.zoom == zoom && v.panX == x && v.panY == y
 }
 
 func (v *view) zoomAroundCenter(factor float32) {

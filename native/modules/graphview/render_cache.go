@@ -57,6 +57,8 @@ func (v *view) clearRenderCache() {
 	v.labels = labelCache{}
 	v.nodeIndex = nil
 	v.indexPage = nil
+	v.edgeOrder = nil
+	v.routeScratch = nil
 	v.edgeScratch = nil
 }
 
@@ -94,18 +96,24 @@ func boundedMindmapLabel(node *mindmap.Node, fallback string) string {
 }
 
 func (v *view) labelLayout(id, font string, size, width float32, value func() string) *ui.TextLayout {
-	// At overview scale the small boxes cannot show readable labels. A stable
-	// budget also prevents all-visible diagrams from churning a bounded cache.
-	if id != v.selectedID && (v.zoom < 0.45 || v.frameLabelUses >= maxGraphLabelLayouts-1) {
+	key := labelKey{id, font, size, min32(width, 1024)}
+	return v.cachedLabelLayout(key, func() *ui.TextLayout {
+		return ui.ShapeText(value(), ui.Font{Family: font, Size: size}, key.width)
+	})
+}
+
+func (v *view) cachedLabelLayout(key labelKey, shape func() *ui.TextLayout) *ui.TextLayout {
+	// Draw.io pages often have wide, readable cells even at a small zoom.
+	// Limit work by visible label count and reserve a slot for the selection.
+	if key.id != v.selectedID && (v.kind == kindMindmap && v.zoom < 0.45 || v.frameLabelUses >= maxGraphLabelLayouts-1) {
 		v.frameHiddenLabels++
 		return nil
 	}
 	v.frameLabelUses++
-	key := labelKey{id, font, size, min32(width, 1024)}
 	if layout := v.labels.get(key); layout != nil {
 		return layout
 	}
-	layout := ui.ShapeText(value(), ui.Font{Family: font, Size: size}, key.width)
+	layout := shape()
 	v.frameLabels++
 	v.labels.put(key, layout)
 	return layout
@@ -142,10 +150,8 @@ func (v *view) ensureNodeIndex(page *drawio.Page) {
 		return
 	}
 	v.indexPage = page
-	v.nodeIndex = make(map[string]int, len(page.Model.Nodes))
-	for i, node := range page.Model.Nodes {
-		v.nodeIndex[node.ID] = i
-	}
+	v.nodeIndex = page.Model.NodeIndex()
+	v.edgeOrder = page.Model.EdgeLayers(v.nodeIndex)
 }
 
 func (v *view) diagramNodeBox(node drawio.Node, canvas ui.Rect) ui.Rect {

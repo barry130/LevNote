@@ -46,7 +46,7 @@ func TestWorkbenchVisualScenarios(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			base := t.TempDir()
-			root := filepath.Join(base, "LevNote")
+			root := filepath.Join(base, "工作笔记")
 			if err := os.MkdirAll(filepath.Join(root, "notes"), 0755); err != nil {
 				t.Fatal(err)
 			}

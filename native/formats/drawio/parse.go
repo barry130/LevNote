@@ -9,11 +9,14 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"math"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 // DefaultMaxBytes is the input byte limit used by zero-valued ParseOptions.
@@ -598,8 +601,9 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 			if p.stacks != nil && len(stack) > 0 && model.ReadOnlyReason == "" {
 				p.stacks[p.pageIndex] = stack
 			}
-			model.Bounds = computeBounds(model.Nodes, model.Edges)
-			p.validateEdgeEndpoints(model)
+			nodeIndex := model.NodeIndex()
+			model.Bounds = computeBounds(model.Nodes, model.Edges, nodeIndex)
+			p.validateEdgeEndpoints(model, nodeIndex)
 			return model, modelEnd, rootClose, nil
 		}
 	}
@@ -728,11 +732,20 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 	style := attrValue(start, "style")
 	vertex := isTruthy(attrValue(start, "vertex"))
 	edgeCell := isTruthy(attrValue(start, "edge"))
+	// Many editors set html=1 even on empty connectors and plain labels.
+	// Decoding an entity is lossless. Only actual markup needs a warning.
+	plain := plainLabel(text)
+	markup := plain != text
+	htmlMode := isTruthy(styleValue(style, "html")) || markup
+	if htmlMode {
+		plain = html.UnescapeString(plain)
+	}
 	a11GeometryInvalid := false
 	node := Node{
 		ID:            id,
 		Text:          text,
-		PlainText:     plainLabel(text),
+		PlainText:     plain,
+		HTML:          htmlMode,
 		Shape:         inferShape(style, vertex),
 		Parent:        parent,
 		Style:         style,
@@ -745,7 +758,8 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 	edge := Edge{
 		ID:            id,
 		Text:          text,
-		PlainText:     plainLabel(text),
+		PlainText:     plain,
+		HTML:          htmlMode,
 		SourceID:      attrValue(start, "source"),
 		TargetID:      attrValue(start, "target"),
 		Parent:        parent,
@@ -756,14 +770,11 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 		geometryStart: -1,
 		geometryEnd:   -1,
 	}
-	html := isTruthy(styleValue(style, "html")) || looksLikeHTML(text)
-	if html {
-		node.HTML = true
-		edge.HTML = true
+	if markup {
 		message := "HTML label is preserved verbatim and rendered as escaped plain text"
 		p.addIssue(IssueHTMLLabel, message, id, p.pageIndex)
-		node.Unsupported = append(node.Unsupported, "html-label")
-		edge.Unsupported = append(edge.Unsupported, "html-label")
+		node.Unsupported = append(node.Unsupported, unsupportedHTMLLabel)
+		edge.Unsupported = append(edge.Unsupported, unsupportedHTMLLabel)
 	}
 	if isImageStyle(style) {
 		node.Image = true
@@ -841,6 +852,10 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 					edge.geometryStart, edge.geometryEnd = tokenStart, tokenEnd
 					edge.SourcePoint = geometry.sourcePoint
 					edge.TargetPoint = geometry.targetPoint
+					edge.LabelOffset = geometry.labelOffset
+					if isTruthy(attrValue(typed, "relative")) {
+						edge.LabelPosition = Point{X: geometry.x, Y: geometry.y}
+					}
 					edge.Points = append([]Point(nil), geometry.points...)
 					continue
 				}
@@ -1095,6 +1110,7 @@ type parsedGeometry struct {
 	x, y, width, height float64
 	sourcePoint         *Point
 	targetPoint         *Point
+	labelOffset         Point
 	points              []Point
 }
 
@@ -1184,6 +1200,8 @@ func (p *xmlParser) parseGeometry(start xml.StartElement, startTag, endTag, dept
 			case "targetPoint":
 				value := point
 				geometry.targetPoint = &value
+			case "offset":
+				geometry.labelOffset = point
 			default:
 				geometry.points = append(geometry.points, point)
 			}
@@ -1381,13 +1399,10 @@ func (p *xmlParser) addIssue(code IssueCode, message, cellID string, page int) {
 	})
 }
 
-func (p *xmlParser) validateEdgeEndpoints(model Model) {
-	known := make(map[string]struct{}, len(model.Nodes)+len(model.Edges))
-	for _, node := range model.Nodes {
-		known[node.ID] = struct{}{}
-	}
+func (p *xmlParser) validateEdgeEndpoints(model Model, known map[string]int) {
+	// Edges may also be referenced. Reuse the parser's temporary node index.
 	for _, edge := range model.Edges {
-		known[edge.ID] = struct{}{}
+		known[edge.ID] = -1
 	}
 	for _, edge := range model.Edges {
 		if edge.SourceID != "" {
@@ -1403,7 +1418,7 @@ func (p *xmlParser) validateEdgeEndpoints(model Model) {
 	}
 }
 
-func computeBounds(nodes []Node, edges []Edge) Rect {
+func computeBounds(nodes []Node, edges []Edge, nodeIndex map[string]int) Rect {
 	if len(nodes) == 0 && len(edges) == 0 {
 		return Rect{}
 	}
@@ -1423,10 +1438,11 @@ func computeBounds(nodes []Node, edges []Edge) Rect {
 		include(node.X+node.Width, node.Y+node.Height)
 	}
 	for _, edge := range edges {
-		if edge.SourcePoint != nil {
+		// A stored point is a fallback and can be stale after a node moves.
+		if _, attached := nodeIndex[edge.SourceID]; !attached && edge.SourcePoint != nil {
 			include(edge.SourcePoint.X, edge.SourcePoint.Y)
 		}
-		if edge.TargetPoint != nil {
+		if _, attached := nodeIndex[edge.TargetID]; !attached && edge.TargetPoint != nil {
 			include(edge.TargetPoint.X, edge.TargetPoint.Y)
 		}
 		for _, point := range edge.Points {
@@ -1466,7 +1482,7 @@ func parseFinite(value string) (float64, error) {
 }
 
 func styleValue(style, key string) string {
-	for _, part := range strings.Split(style, ";") {
+	for part := range strings.SplitSeq(style, ";") {
 		name, value, ok := strings.Cut(part, "=")
 		if ok && strings.TrimSpace(name) == key {
 			return strings.TrimSpace(value)
@@ -1476,6 +1492,20 @@ func styleValue(style, key string) string {
 		}
 	}
 	return ""
+}
+
+// StyleNumber reads bounded drawing metrics such as font sizes and padding.
+// Geometry coordinates use their own validation and may be much larger.
+func StyleNumber(style, key string, fallback float64) float64 {
+	raw := styleValue(style, key)
+	if raw == "" || len(raw) > 32 {
+		return fallback
+	}
+	value, err := strconv.ParseFloat(raw, 64)
+	if err != nil || !finite(value) || math.Abs(value) > 1024 {
+		return fallback
+	}
+	return value
 }
 
 func inferShape(style string, vertex bool) string {
@@ -1519,8 +1549,54 @@ func isStencilStyle(style string) bool {
 		strings.Contains(lower, "shape=custom")
 }
 
-func looksLikeHTML(text string) bool {
-	return strings.Contains(text, "<") && strings.Contains(text, ">")
+const unsupportedHTMLLabel = "html-label"
+
+// HasHTMLMarkup reports whether editing the displayed text will replace formatting.
+func (n Node) HasHTMLMarkup() bool {
+	return slices.Contains(n.Unsupported, unsupportedHTMLLabel)
+}
+
+// Strip tags before decoding entities so escaped text remains literal. A
+// comparison such as "x < 2, y > 3" must not consume the text in between.
+func plainLabel(value string) string {
+	var output strings.Builder
+	start := 0
+	for i := 0; i+1 < len(value); i++ {
+		if value[i] != '<' {
+			continue
+		}
+		next := value[i+1]
+		if next <= ' ' || next == '=' || next >= utf8.RuneSelf || next >= '0' && next <= '9' {
+			continue
+		}
+		end := strings.IndexByte(value[i+1:], '>')
+		if end < 0 {
+			break
+		}
+		end += i + 1
+		output.WriteString(value[start:i])
+		tag := strings.ToLower(strings.TrimSpace(value[i+1 : end]))
+		if strings.HasPrefix(tag, "br") || strings.HasPrefix(tag, "/p") || strings.HasPrefix(tag, "/div") {
+			if output.Len() > 0 && !strings.HasSuffix(output.String(), "\n") {
+				output.WriteByte('\n')
+			}
+		}
+		i, start = end, end+1
+	}
+	if start == 0 {
+		return value
+	}
+	output.WriteString(value[start:])
+	return strings.TrimSpace(output.String())
+}
+
+// EncodePlainText converts inspector input to the label value expected by
+// UpdateText. Only an explicit HTML style persists across label changes.
+func (n Node) EncodePlainText(value string) string {
+	if isTruthy(styleValue(n.Style, "html")) {
+		return html.EscapeString(value)
+	}
+	return value
 }
 
 func isSelfClosingRaw(raw []byte) bool {

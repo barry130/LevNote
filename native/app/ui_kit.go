@@ -41,10 +41,6 @@ func kitTooltip(c *ui.Context, anchor ui.Element, spec string, s workbenchStyle)
 	})
 }
 
-func kitBrandMark(c *ui.Context, size float32, s workbenchStyle) {
-	ui.Icon(c, workbenchBrandIcon).Size(size, size).Shrink(0).TextColor(s.Theme.Text)
-}
-
 // kitFileAccent returns a refined semantic tint for file type icons so tabs
 // and tree rows remain visually scannable without adding noisy text badges.
 func kitFileAccent(name string, s workbenchStyle) ui.Color {

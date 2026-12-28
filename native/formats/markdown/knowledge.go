@@ -250,6 +250,11 @@ func scanNoteLine(source string, r SourceRange, spans []InlineSpan, table, neste
 				continue
 			}
 			i += len(tag)
+			// Tables commonly use #001 as a record number. Keep those
+			// literals out of both the reader and the workspace tag index.
+			if table && strings.TrimFunc(tag[1:], unicode.IsNumber) == "" {
+				continue
+			}
 			ref.InlineSpan = InlineSpan{Kind: InlineTag, Range: rangeAt(at, r.Start+i), Text: tag, Href: tag}
 			if !visit(ref) {
 				return false

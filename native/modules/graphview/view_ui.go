@@ -471,7 +471,7 @@ func (v *view) drawInspector(c *ui.Context) {
 				ui.Text(c, "改父级模式：点击新父节点").FontSize(11).TextColor(theme.Focus)
 			}
 			if v.kind == kindDrawio {
-				if node := v.selectedDrawioNode(); node != nil && node.HTML {
+				if node := v.selectedDrawioNode(); node != nil && node.HasHTMLMarkup() {
 					ui.Text(c, "标签含 HTML；编辑文本会替换该标签的原有格式，其他属性保留。").FontSize(11).TextColor(theme.Warning)
 				}
 			}

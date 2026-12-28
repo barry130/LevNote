@@ -2,6 +2,7 @@ package markdownview
 
 import (
 	"math"
+	"strings"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
@@ -65,6 +66,18 @@ func TestTableColumnMetricsUseHeaderAndAllRows(t *testing.T) {
 		metrics[1].contentWidth <= tableDisplayWidth("字段") ||
 		metrics[3].contentWidth <= tableDisplayWidth("说明") {
 		t.Fatalf("metrics did not include header and rows: %#v", metrics)
+	}
+}
+
+func TestTableKeepsShortStatusesNarrowWithOneLongException(t *testing.T) {
+	source := "| 车次 | 路线说明 | 状态 |\n| --- | --- | --- |\n" +
+		strings.Repeat("| #001 | 到站后由工作人员引导换乘，沿站台标识前往下一班车的候车区 | ✅ |\n", 9) +
+		"| #010 | 临时停靠 | 线路检修，换乘接驳车后从北门重新进站，请保留原车票 |\n"
+	doc := markdown.Parse(source)
+	metrics := tableColumnMetrics(previewSnapshot{doc: doc}, doc.Blocks[0], 3)
+	widths := tableColumnWidths(metrics, 480)
+	if widths[1] < 2*widths[2] || widths[2] < tableColumnMinWidth || math.Abs(float64(sumTableWidths(widths)-480)) > .1 {
+		t.Fatalf("long status displaced the main text column: %v", widths)
 	}
 }
 

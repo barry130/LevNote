@@ -13,28 +13,32 @@ func TestParseGeometryPointClosuresPreserveModelAndBytes(t *testing.T) {
 		name           string
 		xml            string
 		source, target *drawio.Point
+		offset         drawio.Point
 		points         []drawio.Point
 	}{
 		{name: "source-self-closing", xml: `<mxPoint x='12.5' y="-7.25" as="sourcePoint"/>`, source: &drawio.Point{X: 12.5, Y: -7.25}},
 		{name: "source-expanded", xml: `<mxPoint x='12.5' y="-7.25" as="sourcePoint"></mxPoint>`, source: &drawio.Point{X: 12.5, Y: -7.25}},
 		{name: "target-self-closing", xml: `<mxPoint x="120" y='90' as="targetPoint" />`, target: &drawio.Point{X: 120, Y: 90}},
 		{name: "target-expanded", xml: `<mxPoint x="120" y='90' as="targetPoint"> <!-- keep --> </mxPoint>`, target: &drawio.Point{X: 120, Y: 90}},
-		{name: "offset-self-closing", xml: `<mxPoint x="-3" y="4.5" as="offset" future="0007"/>`, points: []drawio.Point{{X: -3, Y: 4.5}}},
-		{name: "offset-expanded", xml: `<mxPoint x="-3" y="4.5" as="offset" future="0007"></mxPoint>`, points: []drawio.Point{{X: -3, Y: 4.5}}},
+		{name: "offset-self-closing", xml: `<mxPoint x="-3" y="4.5" as="offset" future="0007"/>`, offset: drawio.Point{X: -3, Y: 4.5}},
+		{name: "offset-expanded", xml: `<mxPoint x="-3" y="4.5" as="offset" future="0007"></mxPoint>`, offset: drawio.Point{X: -3, Y: 4.5}},
+		{name: "offset-empty", xml: `<mxPoint as="offset"/>`},
+		{name: "direct-waypoint", xml: `<mxPoint x="4" y="9"/>`, points: []drawio.Point{{X: 4, Y: 9}}},
+		{name: "waypoints-with-offset", xml: `<mxPoint x="-3" y="4.5" as="offset"/><Array as="points"><mxPoint x="4" y="9"/><mxPoint x="8" y="9"/></Array>`, offset: drawio.Point{X: -3, Y: 4.5}, points: []drawio.Point{{X: 4, Y: 9}, {X: 8, Y: 9}}},
 		{
 			name:   "adjacent-self-closing",
 			xml:    `<mxPoint x="12.5" y="-7.25" as="sourcePoint"/><mxPoint x="120" y="90" as="targetPoint"/><mxPoint x="-3" y="4.5" as="offset"/>`,
-			source: &drawio.Point{X: 12.5, Y: -7.25}, target: &drawio.Point{X: 120, Y: 90}, points: []drawio.Point{{X: -3, Y: 4.5}},
+			source: &drawio.Point{X: 12.5, Y: -7.25}, target: &drawio.Point{X: 120, Y: 90}, offset: drawio.Point{X: -3, Y: 4.5},
 		},
 		{
 			name:   "adjacent-expanded",
 			xml:    `<mxPoint x="12.5" y="-7.25" as="sourcePoint"></mxPoint><mxPoint x="120" y="90" as="targetPoint"></mxPoint><mxPoint x="-3" y="4.5" as="offset"></mxPoint>`,
-			source: &drawio.Point{X: 12.5, Y: -7.25}, target: &drawio.Point{X: 120, Y: 90}, points: []drawio.Point{{X: -3, Y: 4.5}},
+			source: &drawio.Point{X: 12.5, Y: -7.25}, target: &drawio.Point{X: 120, Y: 90}, offset: drawio.Point{X: -3, Y: 4.5},
 		},
 		{
 			name:   "adjacent-mixed",
 			xml:    `<mxPoint x="12.5" y="-7.25" as="sourcePoint"/><mxPoint x="120" y="90" as="targetPoint"></mxPoint><mxPoint x="-3" y="4.5" as="offset"/>`,
-			source: &drawio.Point{X: 12.5, Y: -7.25}, target: &drawio.Point{X: 120, Y: 90}, points: []drawio.Point{{X: -3, Y: 4.5}},
+			source: &drawio.Point{X: 12.5, Y: -7.25}, target: &drawio.Point{X: 120, Y: 90}, offset: drawio.Point{X: -3, Y: 4.5},
 		},
 	}
 	for _, tc := range cases {
@@ -54,10 +58,8 @@ func TestParseGeometryPointClosuresPreserveModelAndBytes(t *testing.T) {
 				t.Fatalf("edges=%#v nodes=%#v", model.Edges, model.Nodes)
 			}
 			edge := model.Edges[0]
-			// Offset retains the reader's existing generic Points representation.
-			// This regression concerns element closure, not point-role semantics.
-			if edge.ID != "e" || !reflect.DeepEqual(edge.SourcePoint, tc.source) || !reflect.DeepEqual(edge.TargetPoint, tc.target) || !reflect.DeepEqual(edge.Points, tc.points) {
-				t.Fatalf("edge=%#v, want source=%#v target=%#v points=%#v", edge, tc.source, tc.target, tc.points)
+			if edge.ID != "e" || !reflect.DeepEqual(edge.SourcePoint, tc.source) || !reflect.DeepEqual(edge.TargetPoint, tc.target) || edge.LabelOffset != tc.offset || !reflect.DeepEqual(edge.Points, tc.points) {
+				t.Fatalf("edge=%#v, want source=%#v target=%#v offset=%#v points=%#v", edge, tc.source, tc.target, tc.offset, tc.points)
 			}
 			node := model.Nodes[0]
 			if node.ID != "after" || node.X != 1 || node.Y != 2 || node.Width != 3 || node.Height != 4 {

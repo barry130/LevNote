@@ -124,12 +124,6 @@ func (a *App) workbenchHeader(c *ui.Context) {
 			}
 		} else {
 			a.revealedTabID = 0
-			if a.SidebarCollapsed {
-				ui.Row(c).Gap(8).Padding(0, 6).AlignItems(ui.Center).Children(func() {
-					kitBrandMark(c, 16, s)
-					ui.Text(c, "LevNote").FontSize(13).FontWeight(600).TextColor(s.Theme.Text)
-				})
-			}
 			ui.Spacer(c)
 		}
 		searchW := float32(196)

@@ -4,8 +4,11 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"iter"
 	"math"
+	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -47,20 +50,16 @@ func (d *Document) ExportSVG(pageIndex int, options SVGOptions) ([]byte, []Issue
 type svgRender struct {
 	pageIndex int
 	model     *Model
-	byID      map[string]Node
+	byID      map[string]int
+	edges     []EdgeLayer
 	bounds    Rect
 	options   SVGOptions
 }
 
 func newSVGRender(page *Page, pageIndex int, options SVGOptions) *svgRender {
 	model := &page.Model
-	byID := make(map[string]Node, len(model.Nodes))
-	for _, node := range model.Nodes {
-		if finite(node.X) && finite(node.Y) && finite(node.Width) && finite(node.Height) {
-			byID[node.ID] = node
-		}
-	}
-	bounds := computeBounds(model.Nodes, model.Edges)
+	byID := model.NodeIndex()
+	bounds := computeBounds(model.Nodes, model.Edges, byID)
 	if bounds.Width <= 0 {
 		bounds.Width = 320
 	}
@@ -71,6 +70,7 @@ func newSVGRender(page *Page, pageIndex int, options SVGOptions) *svgRender {
 		pageIndex: pageIndex,
 		model:     model,
 		byID:      byID,
+		edges:     model.EdgeLayers(byID),
 		bounds:    bounds,
 		options:   options,
 	}
@@ -115,60 +115,20 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 	if collectIssues {
 		warningSink = &warnings
 	}
-	for _, edge := range render.model.Edges {
-		if svg.err != nil {
-			return nil, svg.err
-		}
-		points, ok := edgePathPoints(edge, render.byID)
-		if !ok {
-			addSVGWarning(warningSink, Issue{
-				Severity: SeverityWarning,
-				Code:     IssueMissingEndpoint,
-				Message:  "edge endpoint is unavailable; native SVG omitted the edge",
-				Page:     render.pageIndex,
-				CellID:   edge.ID,
-			})
-			continue
-		}
-		stroke := safeColor(styleValue(edge.Style, "strokeColor"), options.DefaultStroke)
-		svg.text("<path d=\"")
-		writeSVGPath(svg, points)
-		if svg.err != nil {
-			return nil, svg.err
-		}
-		svg.text("\" fill=\"none\" stroke=\"")
-		writeEscapedXML(svg, stroke)
-		svg.printf("\" stroke-width=\"%s\"", formatFloat(options.StrokeWidth))
-		if styleValue(edge.Style, "endArrow") != "none" {
-			svg.text(" marker-end=\"url(#levnote-arrow)\"")
-		}
-		svg.text("/>")
-		if svg.err != nil {
-			return nil, svg.err
-		}
-		if edge.PlainText != "" || edge.Text != "" {
-			mid := pathMidpoint(edge, render.byID)
-			ink := svgLabelInk(edge.Style, "none", options.Background)
-			writeSVGText(svg, mid.X, mid.Y-3, edge.PlainText, options.FontSize, ink, true)
+	var headings []svgLabel
+	next := 0
+	for i := 0; i <= len(render.model.Nodes); i++ {
+		for next < len(render.edges) && render.edges[next].BeforeNode == i {
+			render.writeEdge(svg, render.model.Edges[render.edges[next].Edge], warningSink)
 			if svg.err != nil {
 				return nil, svg.err
 			}
+			next++
 		}
-		if edge.HTML {
-			addSVGWarning(warningSink, Issue{
-				Severity: SeverityWarning,
-				Code:     IssueHTMLLabel,
-				Message:  "HTML edge label was rendered as escaped plain text",
-				Page:     render.pageIndex,
-				CellID:   edge.ID,
-			})
+		if i == len(render.model.Nodes) {
+			break
 		}
-	}
-
-	for _, node := range render.model.Nodes {
-		if svg.err != nil {
-			return nil, svg.err
-		}
+		node := render.model.Nodes[i]
 		// Rejected A11 geometry already has a disclosed rectangle fallback.
 		// Its x/y and width/height are emitted separately, with no polygon sums.
 		if !finite(node.X) || !finite(node.Y) || !finite(node.Width) || !finite(node.Height) || node.Width < 0 || node.Height < 0 ||
@@ -195,7 +155,7 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 			})
 		}
 		_, _, complex := ComplexShapePolygon(shape)
-		if node.Stencil || (!complex && shape != ShapeRectangle && shape != ShapeEllipse && shape != ShapeDiamond && shape != ShapeRounded) {
+		if node.Stencil || (!complex && shape != ShapeRectangle && shape != ShapeEllipse && shape != ShapeDiamond && shape != ShapeRounded && shape != "line") {
 			shape = ShapeRounded
 			if node.Stencil {
 				addSVGWarning(warningSink, Issue{
@@ -219,14 +179,18 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 		if svg.err != nil {
 			return nil, svg.err
 		}
-		if node.Text != "" {
-			ink := svgLabelInk(node.Style, fill, options.Background)
-			writeSVGText(svg, node.X+node.Width/2, node.Y+node.Height/2, node.PlainText, options.FontSize, ink, true)
+		if node.PlainText != "" {
+			label := svgNodeLabel(node, fill, options.Background)
+			if label.backing != "" {
+				headings = append(headings, label)
+			} else {
+				label.write(svg, options.FontSize)
+			}
 			if svg.err != nil {
 				return nil, svg.err
 			}
 		}
-		if node.HTML {
+		if node.HasHTMLMarkup() {
 			addSVGWarning(warningSink, Issue{
 				Severity: SeverityWarning,
 				Code:     IssueHTMLLabel,
@@ -236,14 +200,82 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 			})
 		}
 	}
-	if svg.err != nil {
-		return nil, svg.err
+	// As on the canvas, keep group titles readable where a route crosses
+	// their top margin. Back only the glyphs, never the entire group.
+	for _, heading := range headings {
+		heading.write(svg, options.FontSize)
+		if svg.err != nil {
+			return nil, svg.err
+		}
 	}
 	svg.text("</g></svg>\n")
 	if svg.err != nil {
 		return nil, svg.err
 	}
 	return warnings, svg.err
+}
+
+func (r *svgRender) writeEdge(svg *svgWriter, edge Edge, warnings *[]Issue) {
+	source, target := r.node(edge.SourceID), r.node(edge.TargetID)
+	points := edge.Route(nil, source, target)
+	if len(points) < 2 {
+		addSVGWarning(warnings, Issue{
+			Severity: SeverityWarning,
+			Code:     IssueMissingEndpoint,
+			Message:  "edge endpoint is unavailable; native SVG omitted the edge",
+			Page:     r.pageIndex,
+			CellID:   edge.ID,
+		})
+		return
+	}
+	stroke := safeColor(styleValue(edge.Style, "strokeColor"), r.options.DefaultStroke)
+	svg.text("<path d=\"")
+	writeSVGPath(svg, points)
+	if svg.err != nil {
+		return
+	}
+	svg.text("\" fill=\"none\"")
+	writeSVGStroke(svg, stroke, edge.Style, r.options.StrokeWidth)
+	if styleValue(edge.Style, "endArrow") != "none" {
+		svg.text(" marker-end=\"url(#levnote-arrow)\"")
+	}
+	svg.text("/>")
+	if svg.err != nil {
+		return
+	}
+	if edge.PlainText != "" {
+		mid := Point{}
+		if styleValue(edge.Style, "edgeStyle") != "" || edge.LabelPosition != (Point{}) || edge.LabelOffset != (Point{}) {
+			var ok bool
+			mid.X, mid.Y, ok = edge.LabelAnchor(len(points), func(i int) Point { return points[i] }, 1)
+			if !ok {
+				svg.err = fmt.Errorf("%w: invalid SVG label geometry", ErrInvalidGeometry)
+				return
+			}
+		} else {
+			// Plain connectors retain the original center-to-center placement.
+			start, end := endpointCenter(source, edge.SourcePoint), endpointCenter(target, edge.TargetPoint)
+			mid = Point{start.X/2 + end.X/2, start.Y/2 + end.Y/2}
+		}
+		ground := safeColor(styleValue(edge.Style, "labelBackgroundColor"), "none")
+		label := svgLabel{
+			box: Rect{X: mid.X, Y: mid.Y - 3}, text: edge.PlainText, style: edge.Style,
+			ink: svgLabelInk(edge.Style, ground, r.options.Background),
+		}
+		if edge.LabelPosition == (Point{}) && edge.LabelOffset == (Point{}) && styleValue(edge.Style, "edgeStyle") != "" {
+			label.clearShortArrow(points, r.options)
+		}
+		label.write(svg, r.options.FontSize)
+	}
+	if slices.Contains(edge.Unsupported, unsupportedHTMLLabel) {
+		addSVGWarning(warnings, Issue{
+			Severity: SeverityWarning,
+			Code:     IssueHTMLLabel,
+			Message:  "HTML edge label was rendered as escaped plain text",
+			Page:     r.pageIndex,
+			CellID:   edge.ID,
+		})
+	}
 }
 
 func addSVGWarning(sink *[]Issue, issue Issue) {
@@ -373,11 +405,26 @@ func svgEscapeChunkLength(value string, maxChunk int) int {
 	return size
 }
 
+func writeSVGStroke(dst *svgWriter, stroke, style string, defaultWidth float64) {
+	width := StyleNumber(style, "strokeWidth", defaultWidth)
+	if width <= 0 {
+		width = defaultWidth
+	}
+	dst.text(" stroke=\"")
+	writeEscapedXML(dst, stroke)
+	dst.printf("\" stroke-width=\"%s\"", formatFloat(width))
+	if isTruthy(styleValue(style, "dashed")) {
+		dst.text(" stroke-dasharray=\"5 4\"")
+	}
+}
+
 func writeShape(dst *svgWriter, node Node, shape, fill, stroke string, strokeWidth float64) {
 	if dst.err != nil {
 		return
 	}
-	if points, count, ok := ComplexShapePolygon(shape); ok {
+	points, count, complex := ComplexShapePolygon(shape)
+	switch {
+	case complex:
 		dst.text("<polygon points=\"")
 		for index, point := range points[:count] {
 			if index > 0 {
@@ -385,85 +432,208 @@ func writeShape(dst *svgWriter, node Node, shape, fill, stroke string, strokeWid
 			}
 			dst.printf("%s,%s", formatFloat(node.X+point.X*node.Width), formatFloat(node.Y+point.Y*node.Height))
 		}
-		dst.text("\" fill=\"")
-		writeEscapedXML(dst, fill)
-		dst.text("\" stroke=\"")
-		writeEscapedXML(dst, stroke)
-		dst.printf("\" stroke-width=\"%s\"/>", formatFloat(strokeWidth))
-		return
-	}
-	switch shape {
-	case ShapeEllipse:
-		dst.printf("<ellipse cx=\"%s\" cy=\"%s\" rx=\"%s\" ry=\"%s\" fill=\"",
+		dst.text("\"")
+	case shape == ShapeEllipse:
+		dst.printf("<ellipse cx=\"%s\" cy=\"%s\" rx=\"%s\" ry=\"%s\"",
 			formatFloat(node.X+node.Width/2), formatFloat(node.Y+node.Height/2),
 			formatFloat(node.Width/2), formatFloat(node.Height/2))
-		writeEscapedXML(dst, fill)
-		dst.text("\" stroke=\"")
-		writeEscapedXML(dst, stroke)
-		dst.printf("\" stroke-width=\"%s\"/>", formatFloat(strokeWidth))
-	case ShapeDiamond:
-		dst.printf("<polygon points=\"%s,%s %s,%s %s,%s %s,%s\" fill=\"",
+	case shape == ShapeDiamond:
+		dst.printf("<polygon points=\"%s,%s %s,%s %s,%s %s,%s\"",
 			formatFloat(node.X+node.Width/2), formatFloat(node.Y),
 			formatFloat(node.X+node.Width), formatFloat(node.Y+node.Height/2),
 			formatFloat(node.X+node.Width/2), formatFloat(node.Y+node.Height),
 			formatFloat(node.X), formatFloat(node.Y+node.Height/2))
-		writeEscapedXML(dst, fill)
-		dst.text("\" stroke=\"")
-		writeEscapedXML(dst, stroke)
-		dst.printf("\" stroke-width=\"%s\"/>", formatFloat(strokeWidth))
-	case ShapeRounded:
-		radius := math.Min(node.Width, node.Height) * 0.15
-		dst.printf("<rect x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\" rx=\"%s\" ry=\"%s\" fill=\"",
-			formatFloat(node.X), formatFloat(node.Y), formatFloat(node.Width), formatFloat(node.Height),
-			formatFloat(radius), formatFloat(radius))
-		writeEscapedXML(dst, fill)
-		dst.text("\" stroke=\"")
-		writeEscapedXML(dst, stroke)
-		dst.printf("\" stroke-width=\"%s\"/>", formatFloat(strokeWidth))
+	case shape == "line":
+		start, end := node.X, node.X+node.Width
+		y := node.Y + node.Height/2
+		dst.printf("<line x1=\"%s\" y1=\"%s\" x2=\"%s\" y2=\"%s\"", formatFloat(start), formatFloat(y), formatFloat(end), formatFloat(y))
+		fill = "none"
 	default:
-		dst.printf("<rect x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\" fill=\"",
-			formatFloat(node.X), formatFloat(node.Y), formatFloat(node.Width), formatFloat(node.Height),
-		)
-		writeEscapedXML(dst, fill)
-		dst.text("\" stroke=\"")
-		writeEscapedXML(dst, stroke)
-		dst.printf("\" stroke-width=\"%s\"/>", formatFloat(strokeWidth))
+		dst.printf("<rect x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\"",
+			formatFloat(node.X), formatFloat(node.Y), formatFloat(node.Width), formatFloat(node.Height))
+		if shape == ShapeRounded {
+			arc := min(50, max(0, StyleNumber(node.Style, "arcSize", 15)))
+			radius := math.Min(node.Width, node.Height) * (arc / 100)
+			dst.printf(" rx=\"%s\" ry=\"%s\"", formatFloat(radius), formatFloat(radius))
+		}
+	}
+	dst.text(" fill=\"")
+	writeEscapedXML(dst, fill)
+	dst.text("\"")
+	writeSVGStroke(dst, stroke, node.Style, strokeWidth)
+	dst.text("/>")
+}
+
+type svgLabel struct {
+	box              Rect
+	text, style, ink string
+	backing          string
+	above            bool
+}
+
+func svgNodeLabel(node Node, fill, background string) svgLabel {
+	label := svgLabel{
+		box: node.Bounds(), text: node.PlainText, style: node.Style,
+		ink: svgLabelInk(node.Style, fill, background),
+	}
+	if node.Shape == ShapeDiamond && styleValue(node.Style, "whiteSpace") == "wrap" {
+		label.box.X += node.Width * .17
+		label.box.Width = node.Width * .66
+	}
+	if styleValue(node.Style, "align") == "left" && styleValue(node.Style, "verticalAlign") == "top" {
+		if color, ok := paintRGBA(fill); ok && color.A == 255 {
+			label.backing = fill
+		}
+	}
+	return label
+}
+
+func (label svgLabel) fontSize(fallback float64) float64 {
+	size := StyleNumber(label.style, "fontSize", fallback)
+	if size <= 0 || size > 256 {
+		return fallback
+	}
+	return size
+}
+
+// Use the gap above a short horizontal route for its caption. A centered
+// label would otherwise cover the arrow or end up under the target node.
+func (label *svgLabel) clearShortArrow(points []Point, options SVGOptions) {
+	start, end := points[0], points[len(points)-1]
+	gap := math.Abs(end.X - start.X)
+	if gap <= 8 || gap >= 180 || math.Abs(end.Y-start.Y) >= 32 {
+		return
+	}
+	fontSize := label.fontSize(options.FontSize)
+	width := 0.0
+	for _, em := range svgLabelLines(label.text, 0) {
+		width = max(width, em*fontSize)
+	}
+	arrow := 0.0
+	if styleValue(label.style, "endArrow") != "none" {
+		arrow = 10 * StyleNumber(label.style, "strokeWidth", options.StrokeWidth)
+	}
+	if gap >= width+2*arrow+4 && (len(points) == 2 || gap >= width*2) {
+		return
+	}
+	label.box = Rect{X: min(start.X, end.X), Y: min(start.Y, end.Y) - 5, Width: gap}
+	label.above = true
+}
+
+// The standalone exporter has no font backend. Estimate line breaks and
+// widths in ems, streaming spans so long input respects the SVG budget.
+func svgLabelLines(text string, width float64) iter.Seq2[string, float64] {
+	return func(yield func(string, float64) bool) {
+		start, used := 0, 0.0
+		for i, ch := range text {
+			advance := 1.0
+			switch {
+			case ch == ' ':
+				advance = .35
+			case ch < 128:
+				advance = .62
+			case unicode.IsMark(ch) || ch == '\u200d':
+				advance = 0
+			}
+			if ch == '\n' || width > 0 && used+advance > width && i > start && advance > 0 {
+				if !yield(text[start:i], used) {
+					return
+				}
+				start, used = i, 0
+				if ch == '\n' {
+					start++
+					continue
+				}
+			}
+			used += advance
+		}
+		yield(text[start:], used)
 	}
 }
 
-func writeSVGText(dst *svgWriter, x, y float64, value string, fontSize float64, color string, centered bool) {
-	if dst.err != nil || value == "" {
+func (label svgLabel) write(dst *svgWriter, defaultSize float64) {
+	if dst.err != nil || label.text == "" {
 		return
 	}
-	lineCount := 1 + strings.Count(value, "\n")
+	box, style := label.box, label.style
+	fontSize := label.fontSize(defaultSize)
+	spacing := StyleNumber(style, "spacing", 2)
+	padding := func(key string, extent float64) float64 {
+		return min(extent*.4, max(0, spacing+StyleNumber(style, key, 0)))
+	}
+	left, right := padding("spacingLeft", box.Width), padding("spacingRight", box.Width)
+	top, bottom := padding("spacingTop", box.Height), padding("spacingBottom", box.Height)
+	width, height := box.Width-left-right, box.Height-top-bottom
+	wrap := 0.0
+	if label.above || styleValue(style, "whiteSpace") == "wrap" {
+		wrap = width / fontSize
+	}
+	lines := svgLabelLines(label.text, wrap)
+	lineCount := 0
+	for range lines {
+		lineCount++
+	}
 	lineHeight := fontSize * 1.25
+	x, y := box.X+left+width/2, box.Y+top+height/2
+	anchor := "middle"
+	switch styleValue(style, "align") {
+	case "left":
+		x, anchor = box.X+left, "start"
+	case "right":
+		x, anchor = box.X+box.Width-right, "end"
+	}
+	blockHeight := float64(lineCount) * lineHeight
+	switch styleValue(style, "verticalAlign") {
+	case "top":
+		y = box.Y + top + blockHeight/2
+	case "bottom":
+		y = box.Y + box.Height - bottom - blockHeight/2
+	}
+	if label.above {
+		y = box.Y - blockHeight/2
+	}
 	startY := y - float64(lineCount-1)*lineHeight/2 + fontSize*0.35
 	if !finite(x) || !finite(startY) || !finite(lineHeight) {
 		dst.err = fmt.Errorf("%w: invalid SVG text position", ErrInvalidGeometry)
 		return
 	}
-	anchor := "start"
-	if centered {
-		anchor = "middle"
+	dst.printf("<text x=\"%s\" y=\"%s\" text-anchor=\"%s\"", formatFloat(x), formatFloat(startY), anchor)
+	if fontSize != defaultSize {
+		dst.printf(" font-size=\"%s\"", formatFloat(fontSize))
 	}
-	dst.printf("<text x=\"%s\" y=\"%s\" text-anchor=\"%s\" fill=\"",
-		formatFloat(x), formatFloat(startY), anchor)
-	writeEscapedXML(dst, color)
+	if family := styleValue(style, "fontFamily"); family != "" && len(family) <= 128 {
+		dst.text(" font-family=\"")
+		writeEscapedXML(dst, family)
+		dst.text("\"")
+	}
+	flags := int(StyleNumber(style, "fontStyle", 0))
+	if flags&1 != 0 {
+		dst.text(" font-weight=\"bold\"")
+	}
+	if flags&2 != 0 {
+		dst.text(" font-style=\"italic\"")
+	}
+	if flags&12 != 0 {
+		decoration := [4]string{"", "underline", "line-through", "underline line-through"}
+		dst.printf(" text-decoration=\"%s\"", decoration[(flags>>2)&3])
+	}
+	if ground := safeColor(styleValue(style, "labelBackgroundColor"), label.backing); ground != "" && ground != "none" {
+		dst.text(" paint-order=\"stroke\" stroke=\"")
+		writeEscapedXML(dst, ground)
+		dst.text("\" stroke-width=\"4\" stroke-linejoin=\"round\"")
+	}
+	dst.text(" fill=\"")
+	writeEscapedXML(dst, label.ink)
 	dst.text("\">")
-	lineStart := 0
-	for index := 0; index < lineCount && dst.err == nil; index++ {
-		dy := "0"
-		if index > 0 {
-			dy = formatFloat(lineHeight)
-		}
-		lineEnd := len(value)
-		if relative := strings.IndexByte(value[lineStart:], '\n'); relative >= 0 {
-			lineEnd = lineStart + relative
+	dy := "0"
+	for line := range lines {
+		if dst.err != nil {
+			return
 		}
 		dst.printf("<tspan x=\"%s\" dy=\"%s\">", formatFloat(x), dy)
-		writeEscapedXML(dst, value[lineStart:lineEnd])
+		writeEscapedXML(dst, line)
 		dst.text("</tspan>")
-		lineStart = lineEnd + 1
+		dy = formatFloat(lineHeight)
 	}
 	dst.text("</text>")
 }
@@ -486,50 +656,12 @@ func writeSVGPath(dst *svgWriter, points []Point) {
 	}
 }
 
-func edgePathPoints(edge Edge, byID map[string]Node) ([]Point, bool) {
-	var start, end *Point
-	if edge.SourcePoint != nil {
-		value := *edge.SourcePoint
-		start = &value
+func (r *svgRender) node(id string) *Node {
+	index, ok := r.byID[id]
+	if !ok {
+		return nil
 	}
-	if edge.TargetPoint != nil {
-		value := *edge.TargetPoint
-		end = &value
-	}
-	sourceNode, hasSource := byID[edge.SourceID]
-	targetNode, hasTarget := byID[edge.TargetID]
-	if hasSource {
-		value := Point{X: sourceNode.X + sourceNode.Width/2, Y: sourceNode.Y + sourceNode.Height/2}
-		start = &value
-	}
-	if hasTarget {
-		value := Point{X: targetNode.X + targetNode.Width/2, Y: targetNode.Y + targetNode.Height/2}
-		end = &value
-	}
-	if start == nil || end == nil {
-		return nil, false
-	}
-	points := make([]Point, 0, len(edge.Points)+2)
-	next := *end
-	if len(edge.Points) > 0 {
-		next = edge.Points[0]
-	}
-	startValue := *start
-	if hasSource {
-		startValue = ConnectorBoundary(sourceNode.Shape, sourceNode.Bounds(), next, len(edge.Points) > 0)
-	}
-	points = append(points, startValue)
-	points = append(points, edge.Points...)
-	previous := *start
-	if len(edge.Points) > 0 {
-		previous = edge.Points[len(edge.Points)-1]
-	}
-	endValue := *end
-	if hasTarget {
-		endValue = ConnectorBoundary(targetNode.Shape, targetNode.Bounds(), previous, len(edge.Points) > 0)
-	}
-	points = append(points, endValue)
-	return points, true
+	return &r.model.Nodes[index]
 }
 
 func (node Node) Bounds() Rect {
@@ -556,52 +688,10 @@ func boxBoundary(node Rect, toward Point) Point {
 	return Point{X: cx + dx*scale, Y: cy + dy*scale}
 }
 
-func pathMidpoint(edge Edge, byID map[string]Node) Point {
-	start, end := Point{}, Point{}
-	if node, ok := byID[edge.SourceID]; ok {
-		start = Point{X: node.X + node.Width/2, Y: node.Y + node.Height/2}
-	} else if edge.SourcePoint != nil {
-		start = *edge.SourcePoint
-	}
-	if node, ok := byID[edge.TargetID]; ok {
-		end = Point{X: node.X + node.Width/2, Y: node.Y + node.Height/2}
-	} else if edge.TargetPoint != nil {
-		end = *edge.TargetPoint
-	}
-	return Point{X: start.X/2 + end.X/2, Y: start.Y/2 + end.Y/2}
-}
-
 func safeColor(value, fallback string) string {
 	value = strings.TrimSpace(value)
 	if _, ok := paintRGBA(value); !ok {
 		return fallback
 	}
 	return value
-}
-
-func plainLabel(value string) string {
-	if !looksLikeHTML(value) {
-		return value
-	}
-	var output strings.Builder
-	for index := 0; index < len(value); {
-		if value[index] != '<' {
-			output.WriteByte(value[index])
-			index++
-			continue
-		}
-		end := strings.IndexByte(value[index:], '>')
-		if end < 0 {
-			output.WriteString(value[index:])
-			break
-		}
-		tag := strings.ToLower(strings.TrimSpace(value[index+1 : index+end]))
-		if strings.HasPrefix(tag, "br") || strings.HasPrefix(tag, "/p") || strings.HasPrefix(tag, "/div") {
-			if output.Len() > 0 && !strings.HasSuffix(output.String(), "\n") {
-				output.WriteByte('\n')
-			}
-		}
-		index += end + 1
-	}
-	return strings.TrimSpace(output.String())
 }

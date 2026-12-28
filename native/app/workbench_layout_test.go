@@ -217,13 +217,13 @@ func TestWorkbenchCompactToolbarAndCreationList(t *testing.T) {
 			a := newTestApp(t, t.TempDir())
 			tester := ui.NewTester(a.View, width, 780)
 			tester.Frame()
-			for _, label := range []string{"LevNote", "新建", "保存", "搜索已打开的文档", "打开命令面板"} {
+			for _, label := range []string{"文件夹", "新建文档菜单", "收起侧栏", "新建", "保存", "搜索已打开的文档", "打开命令面板"} {
 				r, found := tester.Find(label)
 				if !found || r.W <= 0 || r.H <= 0 || r.X < 0 || r.X+r.W > float32(width) || r.Y < 0 || r.Y+r.H > workbenchTabsHeight {
 					t.Fatalf("header action %q is clipped: %+v", label, r)
 				}
 			}
-			for _, label := range []string{"打开", "最近关闭的文件", "文件夹", "查找", "插件", "设置"} {
+			for _, label := range []string{"打开", "最近关闭的文件", "查找", "插件", "设置"} {
 				r, found := tester.Find(label)
 				if !found || r.W <= 0 || r.H <= 0 || r.X < 0 || r.X+r.W > 270 || r.Y < 0 || r.Y+r.H > 780-workbenchStatusHeight {
 					t.Fatalf("sidebar action %q is clipped: %+v", label, r)
@@ -246,5 +246,40 @@ func TestWorkbenchCompactToolbarAndCreationList(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestWorkbenchHeaderUsesWorkspaceInsteadOfRepeatingWindowTitle(t *testing.T) {
+	a := newTestApp(t, t.TempDir())
+	tester := ui.NewTester(a.View, 760, 480)
+	for _, collapsed := range []bool{false, true} {
+		a.SidebarCollapsed = collapsed
+		tester.Frame()
+		if r, ok := tester.Find("LevNote"); !ok || r.Y < workbenchTabsHeight {
+			t.Fatalf("brand should appear on the welcome sheet only (collapsed=%v): %+v", collapsed, r)
+		}
+	}
+	a.SidebarCollapsed = false
+	a.NewDocument("text")
+	a.Root = filepath.Join(t.TempDir(), "非常长的工作目录名称-2026-12-notes")
+	tester.Frame()
+	if tester.HasText("LevNote") {
+		t.Fatal("the workbench duplicated the system window title")
+	}
+	var right float32
+	for _, label := range []string{"文件夹", "筛选文件树", "刷新文件树", "新建文档菜单", "收起侧栏"} {
+		role := ui.RoleButton
+		if label == "筛选文件树" || label == "新建文档菜单" {
+			role = ui.RoleMenuButton
+		}
+		button, ok := tester.AccessByRole(role, label)
+		r := button.Bounds
+		if !ok || button.Offscreen || r.W < 24 || r.H < 24 || r.X < right || r.X+r.W > 232 || r.Y < 0 || r.Y+r.H > workbenchTabsHeight {
+			t.Fatalf("workspace control %q clipped or overlapping: %+v", label, r)
+		}
+		if label == "文件夹" && !strings.Contains(button.Description, a.Root) {
+			t.Fatal("workspace selector lost the full path")
+		}
+		right = r.X + r.W
 	}
 }

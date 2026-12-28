@@ -58,7 +58,7 @@ func collectReadingNotes(doc markdown.Document) readingNotes {
 
 // Only the reader merges these spans. Keep the original parse intact for
 // editing, HTML and ordinary links. Split emphasis around a nested note.
-func readingInline(source string, inline, notes []markdown.InlineSpan) []markdown.InlineSpan {
+func readingInline(source string, inline, notes []markdown.InlineSpan, table bool) []markdown.InlineSpan {
 	if len(notes) == 0 {
 		return inline
 	}
@@ -80,11 +80,21 @@ func readingInline(source string, inline, notes []markdown.InlineSpan) []markdow
 		if notes[0].Range.Start <= span.Range.Start {
 			continue
 		}
-		padding := (span.Range.End - span.Range.Start - len(span.Text)) / 2
-		start, end := span.Range.Start+padding, span.Range.End-padding
+		contentBytes := len(span.Text)
+		if table {
+			// TableCellInline has already unescaped pipes in the displayed
+			// text, but the note and its enclosing emphasis use source bytes.
+			contentBytes += strings.Count(source[span.Range.Start:span.Range.End], "\\|")
+		}
+		start := span.Range.Start + (span.Range.End-span.Range.Start-contentBytes)/2
+		end := start + contentBytes
 		piece := func(left, right, from, to int) {
 			if left <= right && from < to {
-				result = append(result, markdown.InlineSpan{Kind: span.Kind, Text: source[left:right], Range: markdown.SourceRange{Start: from, End: to}})
+				value := source[left:right]
+				if table {
+					value = strings.ReplaceAll(value, "\\|", "|")
+				}
+				result = append(result, markdown.InlineSpan{Kind: span.Kind, Text: value, Range: markdown.SourceRange{Start: from, End: to}})
 			}
 		}
 		from := span.Range.Start
@@ -98,32 +108,6 @@ func readingInline(source string, inline, notes []markdown.InlineSpan) []markdow
 		piece(start, end, from, span.Range.End)
 	}
 	return append(result, notes...)
-}
-
-// A table cell keeps its single edit target and decorative-only inline
-// rendering. The adjacent actions belong to the same physical source row.
-func (v *View) tableNoteLinks(c *ui.Context, p previewSnapshot, row previewRow, block markdown.Block) {
-	if row.tableRow < 0 || row.tableRow >= len(block.Table.Rows) {
-		return
-	}
-	r := block.Table.Rows[row.tableRow].Range
-	notes := v.notes.rows[r]
-	if len(notes) == 0 {
-		return
-	}
-	if reason := linkFallbackReason(notes); reason != "" {
-		ui.Text(c, reason).FontSize(11).TextColor(c.Theme().TextMuted)
-		return
-	}
-	ui.RichText(c.Key("row-notes")).FontSize(13).Padding(2, 8, 5, 8).Children(func() {
-		at, units := r.Start, row.span.Start()
-		for i, note := range notes {
-			if i > 0 {
-				ui.Text(c, "   ·   ").TextColor(c.Theme().TextMuted)
-			}
-			v.referenceSpan(c.Key(note.Range.Start-r.Start), p, row, note, &at, &units)
-		}
-	})
 }
 
 // Blank lines belong to the next rendered row, except at end of file.

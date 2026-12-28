@@ -58,4 +58,5 @@ native/formats/mindmap/testdata/** -text
 # ---------------------------------------------------------------------------
 *.png  binary
 *.ico  binary
+*.syso binary
 *.icns binary

@@ -1,6 +1,11 @@
 package app
 
 import (
+	"bytes"
+	_ "embed"
+	"fmt"
+	"image/png"
+
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/ui/markdownbar"
 )
@@ -11,13 +16,23 @@ func workbenchSVG(body string) *ui.SVG {
 	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">` + body + `</svg>`))
 }
 
-// Two offset leaves share a 16-unit grid. The reverse contour cuts an L
-// through the front page so the paper shows through in either theme.
-var workbenchBrandIcon = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M2 3v10q0 1 1 1h10l-2 2H3q-3 0-3-3V5z"/>
-    <path d="M5.5 0H11v3.5Q11 5 12.5 5H16v5.5Q16 12 14.5 12h-9Q4 12 4 10.5v-9Q4 0 5.5 0z M7 3v7h6V8H9V3z"/>
-    <path d="M12 0l4 4h-3q-1 0-1-1z"/>
-</svg>`))
+//go:embed levnote.svg
+var brandSVG []byte
+
+var workbenchBrandIcon = ui.MustParseSVG(brandSVG)
+
+// SetWindowIcon lets MyGo pick separate title-bar and taskbar sizes at the
+// window's DPI. Explorer reads the same design from the executable resource.
+func (a *App) SetWindowIcon() {
+	var buf bytes.Buffer
+	err := png.Encode(&buf, workbenchBrandIcon.Image(256, 256, nil))
+	if err == nil {
+		err = a.Window.SetIcon(buf.Bytes())
+	}
+	if err != nil {
+		a.report(fmt.Errorf("设置窗口图标失败：%w", err))
+	}
+}
 
 var (
 	workbenchMoreIcon        = workbenchSVG(`<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>`)

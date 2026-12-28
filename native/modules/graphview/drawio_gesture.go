@@ -68,6 +68,8 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 	}
 	localX, localY := ev.X-v.canvasRect.X, ev.Y-v.canvasRect.Y
 	id, hit := v.drawioNodeAt(localX, localY)
+	edge, edgeHit := v.drawioEdgeAt(localX, localY, id)
+	hit = hit && !edgeHit
 	retains := hit && ev.Button == 0 && ev.Mods&ui.Cmd == 0 && ev.Clicks < 2 && v.drawSelection.members[id] && id == v.selectedID
 	if !retains {
 		var err error
@@ -87,7 +89,7 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 	}
 	v.panning = false
 	if !hit {
-		if edge, ok := v.drawioEdgeAt(localX, localY); ok {
+		if edgeHit {
 			v.cancelGraphGesture()
 			if ev.Mods&ui.Cmd != 0 {
 				v.addWarning("多选仅包含图形")

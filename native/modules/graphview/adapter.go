@@ -171,6 +171,8 @@ type view struct {
 	labels               labelCache
 	nodeIndex            map[string]int
 	indexPage            *drawio.Page
+	edgeOrder            []drawio.EdgeLayer
+	routeScratch         []drawio.Point
 	edgeScratch          [][2]float32
 	outline              *mindmapOutlineSource
 	pendingOutlineCenter string
@@ -262,7 +264,13 @@ func (v *view) Draw(c *ui.Context) {
 				Role(ui.RoleGroup).
 				Bind(&v.canvasHandle).
 				HandleInput(v.handleCanvasInput).
-				Draw(v.drawCanvas)
+				Draw(func(p *ui.Painter, rect ui.Rect) {
+					before := v.zoom
+					v.drawCanvas(p, rect)
+					if v.kind == kindDrawio && before != v.zoom {
+						c.Invalidate() // Fit happens after the toolbar displays the zoom.
+					}
+				})
 			// The workspace also binds Escape. A focused canvas owns it while
 			// a gesture or diagram selection can actually be canceled.
 			if (v.panning || v.topicDrag != nil || v.reparentSource != "" || v.drawGesture.kind != drawioNoGesture ||

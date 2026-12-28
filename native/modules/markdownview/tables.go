@@ -296,16 +296,12 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 	theme := c.Theme()
 	tracks := v.tableColumnTracks(row.tableMetrics, columns)
 	rows := preview.doc.Blocks[row.block].Table.Rows
-	// Adjacent virtual rows share one horizontal rule. A separate line of
-	// note links below a record interrupts the grid and starts a new edge.
+	// Adjacent virtual rows share one horizontal rule, including rows with notes.
 	grid := ui.Grid(c).ColumnTracks(tracks...).Gap(0).BorderColor(theme.Border).BorderWidth(0, 1, 1, 1).Clip()
-	if header || len(v.notes.rows[rows[row.tableRow-1].Range]) > 0 {
-		grid.BorderWidth(1)
-	}
 	var top, bottom float32
 	if header {
 		top = 7
-		grid.Background(theme.Surface.Mix(theme.SurfaceHover, 0.55))
+		grid.BorderWidth(1).Background(theme.Surface.Mix(theme.SurfaceHover, 0.55))
 	}
 	if row.tableRow == len(rows)-1 {
 		bottom = 7
@@ -314,10 +310,6 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 		for index, cell := range tableRow.Cells {
 			index, cell := index, cell
 			value, ok := tableCellLiteral(preview, cell)
-			tip := tableEmptyCell
-			if ok && value != "" {
-				tip = boundedTableText(value, tableTooltipBytes)
-			}
 			box := ui.Box(c).Key(index).FillWidth().MinWidth(0).Clip().Padding(7, 8)
 			if index+1 < len(tableRow.Cells) {
 				box.BorderEndWidth(1).BorderColor(theme.Border)
@@ -331,15 +323,7 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 				v.bindTableCell(c, box, preview, row, target, value, ok)
 			}
 			box.Children(func() {
-				text := v.tableCellText(c, value, ok).FontSize(13).
-					LineHeight(1.35).MaxLines(tableCellMaxLines(value, ok)).Ellipsis("…").
-					Tooltip(tip).TextAlign(tableAlignment(alignmentAt(preview, row, index)))
-				if !ok || value == "" {
-					text.TextColor(c.Theme().TextMuted)
-				}
-				if header {
-					text.Bold()
-				}
+				v.drawTableCellText(c, preview, row, index, value, ok)
 			})
 		}
 	})
@@ -362,10 +346,6 @@ func (v *View) drawStackedTableRow(c *ui.Context, preview previewSnapshot, row p
 			index, cell := index, cell
 			value, ok := tableCellLiteral(preview, cell)
 			label := tableColumnLabel(preview, row, index)
-			tip := tableEmptyCell
-			if ok && value != "" {
-				tip = boundedTableText(value, tableTooltipBytes)
-			}
 			ui.Grid(c).ColumnTracks(ui.Fixed(tableStackedLabelWidth), ui.Fr(1)).Gap(0).Children(func() {
 				ui.Box(c).Padding(3, 7).BorderEndWidth(1).BorderColor(c.Theme().Border).Children(func() {
 					ui.Text(c, label).FontSize(11).TextColor(c.Theme().TextMuted).
@@ -380,15 +360,7 @@ func (v *View) drawStackedTableRow(c *ui.Context, preview previewSnapshot, row p
 					v.bindTableCell(c, valueBox.Role(role), preview, row, target, value, ok)
 				}
 				valueBox.Children(func() {
-					text := v.tableCellText(c, value, ok).FontSize(13).
-						LineHeight(1.35).MaxLines(tableCellMaxLines(value, ok)).Ellipsis("…").Tooltip(tip).
-						TextAlign(tableAlignment(alignmentAt(preview, row, index))).IgnoreInput(true)
-					if !ok || value == "" {
-						text.TextColor(c.Theme().TextMuted)
-					}
-					if header {
-						text.Bold()
-					}
+					v.drawTableCellText(c, preview, row, index, value, ok)
 				})
 			})
 		}

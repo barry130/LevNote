@@ -20,6 +20,7 @@ const (
 type tableColumnMetric struct {
 	header       string
 	contentWidth float32
+	bodyWidth    float32
 	valueCount   int
 	numeric      bool
 }
@@ -55,7 +56,8 @@ func tableColumnMetrics(preview previewSnapshot, block markdown.Block, columns i
 				metrics[column].numeric = false
 				continue
 			}
-			metrics[column].contentWidth = max(metrics[column].contentWidth, tableDisplayWidth(value))
+			width := tableDisplayWidth(value)
+			metrics[column].contentWidth = max(metrics[column].contentWidth, width)
 			if rowIndex == 0 {
 				metrics[column].header = value
 				continue
@@ -64,6 +66,7 @@ func tableColumnMetrics(preview previewSnapshot, block markdown.Block, columns i
 				continue
 			}
 			metrics[column].valueCount++
+			metrics[column].bodyWidth += min(width, tableColumnMaxWidth)
 			if !tableNumericCell(value) {
 				metrics[column].numeric = false
 			}
@@ -86,7 +89,14 @@ func tableColumnWidths(metrics []tableColumnMetric, available float32) []float32
 			minimums[index] = tableSequenceMinWidth
 			maximums[index] = tableSequenceMaxWidth
 		}
-		widths[index] = max(minimums[index], min(maximums[index], metric.contentWidth+16))
+		// Let an occasional long exception wrap in a mostly short column.
+		// Keep the heading and allow half a line of headroom over the mean.
+		preferred := metric.contentWidth
+		if metric.bodyWidth > 0 && metric.valueCount > 1 {
+			typical := metric.bodyWidth / float32(metric.valueCount)
+			preferred = min(preferred, max(tableDisplayWidth(metric.header), typical*1.5))
+		}
+		widths[index] = max(minimums[index], min(maximums[index], preferred+16))
 	}
 	if available <= 0 {
 		return widths

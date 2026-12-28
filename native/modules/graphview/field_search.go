@@ -467,6 +467,11 @@ func (v *view) RevealFieldMatch(token editor.FieldSearchToken, index int) error 
 	}
 	input.ReadOnly = v.host.ReadOnly || field.edge || diagram != nil && diagram.Pages[v.pageIndex].ReadOnly
 	input.Reveal(hit.match.Start, hit.match.End)
+	if diagram != nil && !field.edge && v.inspectorHidden {
+		v.inspectorHidden = false
+		// The inspector changes the canvas width on its next layout.
+		v.pendingDiagramCenter = diagramCellPosition{page: v.pageIndex, id: field.id}
+	}
 	if expansion != nil {
 		if !v.sameFieldSearchReceipt(expansion) {
 			return editor.ErrFieldSearchStale

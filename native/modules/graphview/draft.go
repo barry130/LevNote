@@ -277,6 +277,7 @@ func (v *view) flushOrdinaryField() (receipt fieldFlushReceipt, result error) {
 		return receipt, err
 	}
 	raw := v.host.Buffer.String()
+	sourceValue := value
 	var serialized []byte
 	var err error
 	page := d.pageIndex
@@ -309,6 +310,8 @@ func (v *view) flushOrdinaryField() (receipt fieldFlushReceipt, result error) {
 						found = true
 						if node.Text != d.sourceBase {
 							err = ErrDraftConflict
+						} else {
+							sourceValue = node.EncodePlainText(value)
 						}
 						break
 					}
@@ -317,7 +320,7 @@ func (v *view) flushOrdinaryField() (receipt fieldFlushReceipt, result error) {
 					err = ErrDraftConflict
 				}
 				if err == nil {
-					err = candidate.UpdateText(page, d.nodeID, value)
+					err = candidate.UpdateText(page, d.nodeID, sourceValue)
 				}
 				if err == nil {
 					serialized, err = candidate.Serialize()
@@ -351,7 +354,7 @@ func (v *view) flushOrdinaryField() (receipt fieldFlushReceipt, result error) {
 	if err != nil {
 		return receipt, err
 	}
-	d.base, d.sourceBase, d.version = value, value, v.host.Buffer.Version()
+	d.base, d.sourceBase, d.version = value, sourceValue, v.host.Buffer.Version()
 	d.pendingKnown, d.pending, d.pendingVersion = true, false, d.input.Buffer.Version()
 	d.commits++
 	d.sourcePresent = d.field != fieldHyperLink || value != ""
@@ -456,12 +459,7 @@ func (v *view) changePage(index int) bool {
 		return false
 	}
 	v.setPageIndex(index)
-	// 切页沿用初次加载语义：选中新页第一个图形，保证字段面板有可写回的属主。
-	first := ""
-	if page := v.currentPage(); page != nil && len(page.Model.Nodes) > 0 {
-		first = page.Model.Nodes[0].ID
-	}
-	v.setDrawioSingle(first)
+	v.setDrawioSingle(v.firstInspectorNode())
 	v.cancelGraphGesture()
 	v.clearDraft()
 	v.fitted = false

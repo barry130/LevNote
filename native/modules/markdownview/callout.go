@@ -21,7 +21,7 @@ func calloutColors(theme *ui.Theme, style markdown.CalloutStyle) (ui.Color, ui.C
 	return ui.Hex(style.Light), ui.Hex(style.LightFill)
 }
 
-func calloutSpans(inline []markdown.InlineSpan, r markdown.SourceRange) []markdown.InlineSpan {
+func spansWithin(inline []markdown.InlineSpan, r markdown.SourceRange) []markdown.InlineSpan {
 	for len(inline) > 0 && inline[0].Range.Start < r.Start {
 		inline = inline[1:]
 	}
@@ -36,7 +36,7 @@ func (v *View) calloutBlock(c *ui.Context, preview previewSnapshot, row previewR
 	accent, fill := calloutColors(c.Theme(), style)
 	part := func(key string, r markdown.SourceRange, quote bool) ui.Element {
 		return v.inlineText(c.Key(key), preview, row, preview.doc.Raw()[r.Start:r.End], r.Start,
-			calloutSpans(block.Inline, r), quote).MinWidth(0).Selectable()
+			spansWithin(block.Inline, r), quote).MinWidth(0).Selectable()
 	}
 	ui.Column(c).Role(ui.RoleGroup).Label(style.Label+"提示块").Description(style.Hint).
 		Padding(10, 16, 11, 18).Gap(4).Background(fill).Radius(8).DrawOver(func(p *ui.Painter, r ui.Rect) {

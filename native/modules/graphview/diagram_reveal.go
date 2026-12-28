@@ -111,32 +111,20 @@ func diagramCellWorldCenter(page *drawio.Page, id string) (float64, float64, boo
 		if edge.ID != id {
 			continue
 		}
-		var source, target drawio.Point
-		var sourceOK, targetOK bool
-		for _, node := range page.Model.Nodes {
+		var source, target *drawio.Node
+		for i := range page.Model.Nodes {
+			node := &page.Model.Nodes[i]
 			if node.ID == edge.SourceID {
-				source = drawio.Point{X: node.X + node.Width/2, Y: node.Y + node.Height/2}
-				sourceOK = true
+				source = node
 			}
 			if node.ID == edge.TargetID {
-				target = drawio.Point{X: node.X + node.Width/2, Y: node.Y + node.Height/2}
-				targetOK = true
+				target = node
 			}
 		}
-		if !sourceOK && edge.SourcePoint != nil {
-			source, sourceOK = *edge.SourcePoint, true
-		}
-		if !targetOK && edge.TargetPoint != nil {
-			target, targetOK = *edge.TargetPoint, true
-		}
-		if !sourceOK || !targetOK {
-			return 0, 0, false
-		}
-		points := make([]drawio.Point, 0, len(edge.Points)+2)
-		points = append(points, source)
-		points = append(points, edge.Points...)
-		points = append(points, target)
-		return diagramPolylineMidpoint(points)
+		path := edge.Route(nil, source, target)
+		return drawio.PolylineMidpoint(len(path), func(i int) drawio.Point {
+			return path[i]
+		})
 	}
 	return 0, 0, false
 }
@@ -156,41 +144,6 @@ func diagramPageHasCell(page *drawio.Page, id string) bool {
 		}
 	}
 	return false
-}
-
-func diagramPolylineMidpoint(points []drawio.Point) (float64, float64, bool) {
-	if len(points) < 2 {
-		return 0, 0, false
-	}
-	var total float64
-	for index := 1; index < len(points); index++ {
-		dx, dy := points[index].X-points[index-1].X, points[index].Y-points[index-1].Y
-		if !finiteDiagramPosition(dx) || !finiteDiagramPosition(dy) {
-			return 0, 0, false
-		}
-		total += math.Hypot(dx, dy)
-	}
-	if !finiteDiagramPosition(total) {
-		return 0, 0, false
-	}
-	if total == 0 {
-		return points[0].X, points[0].Y, true
-	}
-	remaining := total / 2
-	for index := 1; index < len(points); index++ {
-		from, to := points[index-1], points[index]
-		length := math.Hypot(to.X-from.X, to.Y-from.Y)
-		if remaining <= length {
-			if length == 0 {
-				return from.X, from.Y, true
-			}
-			ratio := remaining / length
-			return from.X + (to.X-from.X)*ratio, from.Y + (to.Y-from.Y)*ratio, true
-		}
-		remaining -= length
-	}
-	last := points[len(points)-1]
-	return last.X, last.Y, true
 }
 
 func finiteDiagramPosition(value float64) bool {

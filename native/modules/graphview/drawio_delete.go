@@ -174,27 +174,40 @@ func drawioDeletedSource(raw string, page int, selected ...string) ([]byte, int,
 	return serialized, incident, err
 }
 
-// drawioEdgeAt follows the actual painted polyline in local canvas DIPs.
-// pointerDown checks vertices first, since vertices are painted above edges.
-func (v *view) drawioEdgeAt(localX, localY float32) (string, bool) {
+// Follow the painted polylines from front to back until the top hit vertex.
+func (v *view) drawioEdgeAt(localX, localY float32, vertex string) (string, bool) {
 	page := v.currentPage()
 	canvas := ui.Rect{W: v.canvasRect.W, H: v.canvasRect.H}
 	if page == nil || v.syncFailed || canvas.W <= 0 || canvas.H <= 0 ||
 		!(localX >= 0 && localX <= canvas.W && localY >= 0 && localY <= canvas.H) {
 		return "", false
 	}
+	v.ensureNodeIndex(page)
+	stop, hit := v.nodeIndex[vertex]
+	if len(v.edgeOrder) == 0 || hit && v.edgeOrder[len(v.edgeOrder)-1].BeforeNode <= stop {
+		return "", false
+	}
 	// Budget the whole search before selecting anything. A partial search could
 	// choose a lower edge while an unexamined later-painted edge covers it.
 	remaining := 250_000
 	for _, edge := range page.Model.Edges {
-		if len(edge.Points) >= remaining {
+		segments := len(edge.Points) + 1
+		if graphStyleValue(edge.Style, "edgeStyle") == "orthogonalEdgeStyle" {
+			// A diagonal leg adds a bend. With no authored waypoint the two
+			// terminal directions can require two bends instead of one.
+			segments = max(3, 2*segments)
+		}
+		if segments > remaining {
 			return "", false
 		}
-		remaining -= len(edge.Points) + 1
+		remaining -= segments
 	}
-	v.ensureNodeIndex(page)
-	for index := len(page.Model.Edges) - 1; index >= 0; index-- {
-		edge := page.Model.Edges[index]
+	for index := len(v.edgeOrder) - 1; index >= 0; index-- {
+		layer := v.edgeOrder[index]
+		if hit && layer.BeforeNode <= stop {
+			break
+		}
+		edge := page.Model.Edges[layer.Edge]
 		points, ok := v.diagramEdgePoints(edge, canvas)
 		if !ok || !polylineVisible(points, canvas) {
 			continue

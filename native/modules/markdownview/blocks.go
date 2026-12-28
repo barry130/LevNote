@@ -120,7 +120,6 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 		v.frontMatterBlock(c, preview, row, b)
 	case markdown.BlockTable:
 		v.tableRow(c, b, preview, row)
-		v.tableNoteLinks(c, preview, row, b)
 	default:
 		if in, ok := b.StandaloneImage(); ok && v.host.BeginInlineImage != nil && v.host.OpenReference != nil {
 			v.pictureCard(c, preview, row, b, in)

@@ -114,8 +114,11 @@ type Edge struct {
 	Points      []Point
 	SourcePoint *Point
 	TargetPoint *Point
-	HTML        bool
-	Unsupported []string
+	// Relative label coordinates and the absolute offset never bend the route.
+	LabelPosition Point
+	LabelOffset   Point
+	HTML          bool
+	Unsupported   []string
 
 	startTagStart int
 	startTagEnd   int
