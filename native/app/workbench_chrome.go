@@ -188,6 +188,39 @@ func workbenchFileIcon(name string) *ui.SVG {
 	}
 }
 
+func (a *App) sourceDisplayMenu(c *ui.Context, t *Tab, s workbenchStyle) {
+	button := workbenchStatusButton(c.Key(fmt.Sprintf("source-display-%d", t.ID)), fmt.Sprintf("Aa  %g px", a.FontSize)).
+		Label("编辑显示").TextColor(s.StatusText).Height(22).Shrink(0).KeepFocus()
+	kitTooltip(c, button, "编辑显示 · 字号、换行、行号与自动配对", s)
+	button.PopoverMenuButton(func(m *ui.Menu) {
+		if a.Current() != t {
+			return
+		}
+		a.commandMenuItem(m, "view.font.increase", "增大字号")
+		a.commandMenuItem(m, "view.font.decrease", "减小字号")
+		a.commandMenuItem(m, "view.font.reset", "恢复 16 px")
+		m.Separator()
+		if t.Mode == "split" && t.Adapter != nil && t.Adapter.ID == "markdown" {
+			m.Item("分屏始终自动换行").Checked(true).Disabled(true)
+		} else {
+			a.checkedCommandMenuItem(m, "view.wrap", "自动换行", a.SoftWrap)
+		}
+		a.checkedCommandMenuItem(m, "view.lineNumbers", "显示行号", a.LineNumbers)
+		a.checkedCommandMenuItem(m, "edit.autoPair", "自动配对括号和引号", a.autoPair)
+		if t.Mode == "split" {
+			m.Separator()
+			for _, layout := range []struct {
+				title   string
+				percent float32
+			}{{"加宽源码", 65}, {"左右均分", 50}, {"加宽预览", 35}} {
+				if m.Item(layout.title).Checked(t.sourcePercent == layout.percent).Chosen() {
+					t.sourcePercent = layout.percent
+				}
+			}
+		}
+	})
+}
+
 func (a *App) workbenchStatus(c *ui.Context) {
 	s := workbenchAppearance(a.Dark)
 	if !hasWritingStats(a) {
@@ -223,6 +256,9 @@ func (a *App) workbenchStatus(c *ui.Context) {
 			if t.isBinary() {
 				a.binaryStatus(c, t).FontSize(11.5).TextColor(s.StatusText).Shrink(0)
 			} else {
+				if width >= 680 && !t.ByteInspector && (t.Mode == "source" || t.Mode == "split" || t.Adapter == nil) {
+					a.sourceDisplayMenu(c, t, s)
+				}
 				if hasWritingStats(a) {
 					a.writingButton(c, t, s)
 				}

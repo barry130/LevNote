@@ -9,12 +9,19 @@ import (
 // The menu, keyboard preferences and F1 all invoke the same real commands.
 // A menu item must not act on the next tab if the document changes under it.
 func (a *App) commandMenuItem(m *ui.Menu, id, title string) {
+	a.checkedCommandMenuItem(m, id, title, false)
+}
+
+func (a *App) checkedCommandMenuItem(m *ui.Menu, id, title string, checked bool) {
 	for _, command := range workbenchCommands {
 		if command.id != id {
 			continue
 		}
 		disabled := command.enabled != nil && !command.enabled(a)
 		item := m.Item(title).Disabled(disabled)
+		if checked {
+			item.Checked(true)
+		}
 		name := a.commandKeys.customLabel(id)
 		if name == "" {
 			name = command.shortcut

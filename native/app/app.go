@@ -50,6 +50,7 @@ type Tab struct {
 	revealReadingCaret      bool
 	reading                 readingPosition
 	splitDraft              text.BaselineID
+	sourcePercent           float32
 	Warning                 string
 	FormatWarning           string
 	SyntaxNotice            string

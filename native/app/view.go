@@ -1278,7 +1278,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			}{
 				{"preview", "阅读", "阅读 / 编辑", "阅读 / 编辑视图", workbenchPreviewIcon},
 				{"source", "源码", "源码", "源码视图", workbenchCodeIcon},
-				{"split", "分屏", "分屏", "分屏对照视图", workbenchSplitIcon},
+				{"split", "分屏", "分屏", "拖动分隔线调整宽度，双击恢复均分", workbenchSplitIcon},
 			} {
 				shortcut := t.Adapter.ID == "markdown" && (mode.id == "source" && t.Mode != "source" || mode.id == "preview" && t.Mode == "source")
 				if shortcut {
@@ -1449,18 +1449,21 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 	// its same factory Host only; route/dispose epochs never reactivate.
 	t.formatHostActive = true
 	if t.Mode == "split" {
-		ui.Row(c.Key("document-split")).Grow(1).AlignItems(ui.Stretch).Children(func() {
-			sourcePane := ui.Column(c).WidthPercent(50)
+		if t.sourcePercent == 0 {
+			t.sourcePercent = 50
+		}
+		ui.SplitPercent(c.Key(fmt.Sprintf("document-split-%d", t.ID)), &t.sourcePercent, func() {
+			sourcePane := ui.Column(c).Fill()
 			sourcePane.Children(func() {
 				a.bindSourceLanguageShortcut(t)
 				t.Editor.View(c.Key(t.ID))
 			})
 			a.followSplitSource(sourcePane, t)
-
+		}, func() {
 			t.resumeReading()
-			ui.Column(c).Grow(1).BorderWidth(0, 0, 0, 1).BorderColor(c.Theme().Border).Children(func() { t.View.Draw(c.Key(t.ID)) })
+			ui.Column(c).Fill().Children(func() { t.View.Draw(c.Key(t.ID)) })
 			t.rememberSplitInput(c)
-		})
+		}).SplitReset(50).FillWidth().Grow(1).MinHeight(0)
 	} else {
 		// The first warning can appear while native input is composing. A
 		// conditional sibling must not change the view's identity and drop
@@ -1501,7 +1504,6 @@ func (a *App) applySourceOptions(t *Tab) {
 	markdown := t.Adapter != nil && t.Adapter.ID == "markdown"
 	t.Editor.AutoPair = a.autoPair && t.textCapable() && !t.ByteInspector
 	t.Editor.MarkdownPairs = t.Editor.AutoPair && markdown
-	// A split shares the source buffer but only has half the available width.
 	// Keep the preference for full-width source independent of this view.
 	t.Editor.SetSoftWrap(!t.isBinary() && (a.SoftWrap || markdown && t.Mode == "split"))
 }

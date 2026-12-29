@@ -114,6 +114,7 @@ var workbenchCommands = []workbenchCommand{
 	{"view.lineNumbers", "外观：切换行号显示", "line numbers", "", nil, func(a *App) { a.LineNumbers = !a.LineNumbers; a.applyEditorPreferences(); a.markPersistPending() }},
 	{"view.font.increase", "外观：增大编辑字号", "font zoom increase", "", nil, func(a *App) { a.font(1) }},
 	{"view.font.decrease", "外观：减小编辑字号", "font zoom decrease", "", nil, func(a *App) { a.font(-1) }},
+	{"view.font.reset", "外观：恢复编辑字号", "font zoom reset 16", "", nil, func(a *App) { a.font(16 - a.FontSize) }},
 	{"view.fonts", "外观：字体与排版设置", "font typography chinese english custom", "", nil, func(a *App) {
 		a.ShowPlugins = false
 		a.settingsTab = "fonts"
