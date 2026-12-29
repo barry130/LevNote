@@ -212,6 +212,7 @@ func (a *App) sidebar(c *ui.Context) {
 				if m.Item("今日笔记").Chosen() {
 					a.openDailyNote()
 				}
+				a.commandMenuItem(m, "file.calendar", "日记日历…")
 				m.Separator()
 				a.commandMenuItem(m, "file.importOPML", "从 OPML 导入思维导图…")
 			})

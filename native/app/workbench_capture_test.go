@@ -324,7 +324,7 @@ func checkWelcomeControls(t *testing.T, a *App, tester *ui.Tester, out, name str
 	tester.Key(ui.Cmd, ui.KeyB)
 	pickerClick(t, tester, "新建文档菜单")
 	tester.Frame()
-	if got := tester.Menu(); !slices.Equal(got, []string{"Markdown", "纯文本", "思维导图", "图纸", "-", "从模板新建…", "今日笔记", "-", "从 OPML 导入思维导图…"}) {
+	if got := tester.Menu(); !slices.Equal(got, []string{"Markdown", "纯文本", "思维导图", "图纸", "-", "从模板新建…", "今日笔记", "日记日历…", "-", "从 OPML 导入思维导图…"}) {
 		t.Fatalf("unexpected new document menu: %v", got)
 	}
 	capture("menu")

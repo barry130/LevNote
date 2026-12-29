@@ -126,6 +126,7 @@ var workbenchCommands = []workbenchCommand{
 }
 
 type commandPaletteState struct {
+	calendar                      *journalCalendar
 	open, composing               bool
 	commands                      []workbenchCommand
 	title, placeholder, itemName  string
@@ -380,6 +381,10 @@ func (a *App) commandPaletteDialog(c *ui.Context) {
 	}
 	if !a.commandPaletteCurrent(p.generation) {
 		a.closeCommandPalette()
+		return
+	}
+	if p.calendar != nil {
+		a.calendarDialog(c, p.calendar)
 		return
 	}
 	a.refreshCommandPalette(p.query)

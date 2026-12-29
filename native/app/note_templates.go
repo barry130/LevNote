@@ -42,6 +42,9 @@ func init() {
 		workbenchCommand{"edit.template.insert", "编辑：插入模板", "insert snippet template 片段", "", markdownSourceFormatAvailable, func(a *App) { a.chooseNoteTemplate(true) }},
 		workbenchCommand{"file.template.save", "工作区：将当前文档存为模板（UTF-8）", "save template 创建模板", "", canToggleReading, (*App).saveNoteTemplate},
 		workbenchCommand{"file.daily", "工作区：打开今日笔记", "daily note 日记 每日笔记", "", nil, (*App).openDailyNote},
+		workbenchCommand{"file.calendar", "工作区：日记日历", "calendar journal 日期", "", nil, (*App).openCalendar},
+		workbenchCommand{"file.daily.previous", "日记：前一天", "previous yesterday 昨天", "", nil, func(a *App) { a.adjacentDay(-1) }},
+		workbenchCommand{"file.daily.next", "日记：后一天", "next tomorrow 明天", "", nil, func(a *App) { a.adjacentDay(1) }},
 		workbenchCommand{"workspace.noteSettings", "工作区：模板与日记设置", "template daily note 文件夹 命名", "", nil, func(a *App) {
 			a.ShowPlugins = false
 			a.settingsTab, a.ShowSettings = "notes", true
@@ -349,19 +352,27 @@ func (a *App) openDailyNote() {
 }
 
 func (a *App) openDailyNoteAt(now time.Time) error {
+	return a.openJournalDate(now, nil)
+}
+
+func (a *App) openJournalDate(now time.Time, calendar *journalCalendar) error {
 	if err := a.commandPaletteAllowed(); err != nil {
 		return err
 	}
 	current, root := a.Current(), a.Root
-	if current != nil && (!a.flushTab(current, "打开今日笔记") || current != a.Current() || root != a.Root) {
+	if current != nil && (!a.flushTab(current, "打开日记") || current != a.Current() || root != a.Root) {
 		return nil
 	}
 	options, err := readNoteOptions(a.noteOptionsPath())
 	if err != nil {
 		return err
 	}
+	if calendar != nil && (root != calendar.root || options != calendar.options) {
+		return errors.New("工作区或日记设置已变化，请重新选择日期")
+	}
 	journal, title := options.dailyPath(now)
-	dir, err := noteFolder(root, journal, true)
+	create := calendar == nil || !calendar.existing[now.Day()]
+	dir, err := noteFolder(root, journal, create)
 	if err != nil {
 		return err
 	}
@@ -373,6 +384,9 @@ func (a *App) openDailyNoteAt(now time.Time) error {
 		return err
 	}
 	info, err := os.Lstat(path)
+	if !create && errors.Is(err, os.ErrNotExist) {
+		return errors.New("这篇日记已被移动或删除，请重新打开日历")
+	}
 	if errors.Is(err, os.ErrNotExist) {
 		name := options.Template
 		if name == "" {
@@ -398,7 +412,7 @@ func (a *App) openDailyNoteAt(now time.Time) error {
 		return err
 	}
 	if !info.Mode().IsRegular() {
-		return errors.New("今日笔记路径已被占用，请检查日记文件夹")
+		return errors.New("日记路径已被占用，请检查日记文件夹")
 	}
 	a.Open(path)
 	return nil
