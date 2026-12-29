@@ -150,6 +150,7 @@ func (v *view) drawDiagram(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 		return
 	}
 	v.ensureNodeIndex(page)
+	clear(v.edgeLabels)
 	var headings []diagramLabel
 	next := 0
 	for i := 0; i <= len(page.Model.Nodes); i++ {
@@ -194,6 +195,9 @@ func (v *view) drawDiagram(p *ui.Painter, r ui.Rect, theme *ui.Theme) {
 }
 
 func (v *view) drawDiagramEdge(p *ui.Painter, edge drawio.Edge, r ui.Rect, theme *ui.Theme) {
+	if g := &v.drawGesture; g.reconnect != nil && g.reconnect.ID == edge.ID && g.moved && !g.targetBlocked {
+		return // the dragged route is drawn above the shapes
+	}
 	points, ok := v.diagramEdgePoints(edge, r)
 	if !ok || !polylineVisible(points, r) {
 		return
@@ -279,6 +283,10 @@ func (v *view) drawNodeBox(
 func (v *view) drawNodeShape(p *ui.Painter, box ui.Rect, shape, style string, fill, stroke ui.Color, zoom float32) {
 	v.frameNodes++
 	strokeWidth := max32(1, diagramNumber(style, "strokeWidth", 1.25)*zoom)
+	paintNodeShape(p, box, shape, style, fill, stroke, strokeWidth)
+}
+
+func paintNodeShape(p *ui.Painter, box ui.Rect, shape, style string, fill, stroke ui.Color, strokeWidth float32) {
 	if points, count, ok := drawio.ComplexShapePolygon(shape); ok {
 		path := &ui.Path{}
 		for index, point := range points[:count] {
@@ -375,7 +383,7 @@ func (v *view) diagramEdgePoints(edge drawio.Edge, canvas ui.Rect) ([][2]float32
 		return node
 	}
 	var source, target drawio.Node
-	v.routeScratch = edge.Route(v.routeScratch, endpoint(edge.SourceID, &source), endpoint(edge.TargetID, &target))
+	v.routeScratch = edge.RouteOn(v.routeScratch, endpoint(edge.SourceID, &source), endpoint(edge.TargetID, &target), &page.Model)
 	if len(v.routeScratch) < 2 {
 		return nil, false
 	}

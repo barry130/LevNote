@@ -48,31 +48,74 @@ func (d *Document) ExportSVG(pageIndex int, options SVGOptions) ([]byte, []Issue
 }
 
 type svgRender struct {
-	pageIndex int
-	model     *Model
-	byID      map[string]int
-	edges     []EdgeLayer
-	bounds    Rect
-	options   SVGOptions
+	pageIndex    int
+	model        *Model
+	byID         map[string]int
+	edges        []EdgeLayer
+	wideCaptions map[int]Rect
+	bounds       Rect
+	options      SVGOptions
 }
 
 func newSVGRender(page *Page, pageIndex int, options SVGOptions) *svgRender {
 	model := &page.Model
 	byID := model.NodeIndex()
-	bounds := computeBounds(model.Nodes, model.Edges, byID)
+	bounds := model.computeBounds(byID)
 	if bounds.Width <= 0 {
 		bounds.Width = 320
 	}
 	if bounds.Height <= 0 {
 		bounds.Height = 200
 	}
-	return &svgRender{
+	render := &svgRender{
 		pageIndex: pageIndex,
 		model:     model,
 		byID:      byID,
 		edges:     model.EdgeLayers(byID),
 		bounds:    bounds,
 		options:   options,
+	}
+	render.fitWideCaptions()
+	return render
+}
+
+// A sentence on a short link can extend above both shapes, even outside the
+// page. Place it before writing the viewBox so the whole caption is exported.
+func (r *svgRender) fitWideCaptions() {
+	var scratch [6]Point
+	for i, edge := range r.model.Edges {
+		if edge.PlainText == "" || edge.LabelPosition != (Point{}) || edge.LabelOffset != (Point{}) {
+			continue
+		}
+		source, target := r.model.node(r.byID, edge.SourceID), r.model.node(r.byID, edge.TargetID)
+		if source == nil || target == nil {
+			continue
+		}
+		path := edge.RouteOn(scratch[:0], source, target, r.model)
+		start, end := path[0], path[len(path)-1]
+		gap := math.Abs(end.X - start.X)
+		if gap == 0 || gap >= 180 || math.Abs(end.Y-start.Y) >= min(gap, 32) {
+			continue
+		}
+		label := svgLabel{style: edge.Style, text: edge.PlainText, box: Rect{Width: gap}}
+		size := label.fontSize(r.options.FontSize)
+		if svgLineCount(svgLabelLines(label.text, label.contentBox().Width/size)) <= 3 {
+			continue
+		}
+		width := min(180, max(2*gap, 12*size+4))
+		label.box = Rect{X: (start.X + end.X - width) / 2, Y: min(source.Y, target.Y) - 5, Width: width}
+		if r.wideCaptions == nil {
+			r.wideCaptions = make(map[int]Rect)
+		}
+		r.wideCaptions[i] = label.box
+		lines := svgLabelLines(label.text, label.contentBox().Width/size)
+		top := label.box.Y - float64(svgLineCount(lines))*size*1.25
+		left, right := min(r.bounds.X, label.box.X), max(r.bounds.X+r.bounds.Width, label.box.X+width)
+		r.bounds.X, r.bounds.Width = left, right-left
+		if top < r.bounds.Y {
+			r.bounds.Height += r.bounds.Y - top
+			r.bounds.Y = top
+		}
 	}
 }
 
@@ -119,7 +162,7 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 	next := 0
 	for i := 0; i <= len(render.model.Nodes); i++ {
 		for next < len(render.edges) && render.edges[next].BeforeNode == i {
-			render.writeEdge(svg, render.model.Edges[render.edges[next].Edge], warningSink)
+			render.writeEdge(svg, render.edges[next].Edge, warningSink)
 			if svg.err != nil {
 				return nil, svg.err
 			}
@@ -215,9 +258,10 @@ func emitSVG(svg *svgWriter, render *svgRender, collectIssues bool) ([]Issue, er
 	return warnings, svg.err
 }
 
-func (r *svgRender) writeEdge(svg *svgWriter, edge Edge, warnings *[]Issue) {
-	source, target := r.node(edge.SourceID), r.node(edge.TargetID)
-	points := edge.Route(nil, source, target)
+func (r *svgRender) writeEdge(svg *svgWriter, index int, warnings *[]Issue) {
+	edge := r.model.Edges[index]
+	source, target := r.model.node(r.byID, edge.SourceID), r.model.node(r.byID, edge.TargetID)
+	points := edge.RouteOn(nil, source, target, r.model)
 	if len(points) < 2 {
 		addSVGWarning(warnings, Issue{
 			Severity: SeverityWarning,
@@ -262,7 +306,9 @@ func (r *svgRender) writeEdge(svg *svgWriter, edge Edge, warnings *[]Issue) {
 			box: Rect{X: mid.X, Y: mid.Y - 3}, text: edge.PlainText, style: edge.Style,
 			ink: svgLabelInk(edge.Style, ground, r.options.Background),
 		}
-		if edge.LabelPosition == (Point{}) && edge.LabelOffset == (Point{}) && styleValue(edge.Style, "edgeStyle") != "" {
+		if box, wide := r.wideCaptions[index]; wide {
+			label.box, label.above = box, true
+		} else if edge.LabelPosition == (Point{}) && edge.LabelOffset == (Point{}) && styleValue(edge.Style, "edgeStyle") != "" {
 			label.clearShortArrow(points, r.options)
 		}
 		label.write(svg, r.options.FontSize)
@@ -551,43 +597,52 @@ func svgLabelLines(text string, width float64) iter.Seq2[string, float64] {
 	}
 }
 
-func (label svgLabel) write(dst *svgWriter, defaultSize float64) {
-	if dst.err != nil || label.text == "" {
-		return
-	}
+func (label svgLabel) contentBox() Rect {
 	box, style := label.box, label.style
-	fontSize := label.fontSize(defaultSize)
 	spacing := StyleNumber(style, "spacing", 2)
 	padding := func(key string, extent float64) float64 {
 		return min(extent*.4, max(0, spacing+StyleNumber(style, key, 0)))
 	}
 	left, right := padding("spacingLeft", box.Width), padding("spacingRight", box.Width)
 	top, bottom := padding("spacingTop", box.Height), padding("spacingBottom", box.Height)
-	width, height := box.Width-left-right, box.Height-top-bottom
+	return Rect{X: box.X + left, Y: box.Y + top, Width: box.Width - left - right, Height: box.Height - top - bottom}
+}
+
+func svgLineCount(lines iter.Seq2[string, float64]) int {
+	count := 0
+	for range lines {
+		count++
+	}
+	return count
+}
+
+func (label svgLabel) write(dst *svgWriter, defaultSize float64) {
+	if dst.err != nil || label.text == "" {
+		return
+	}
+	box, style := label.contentBox(), label.style
+	fontSize := label.fontSize(defaultSize)
 	wrap := 0.0
 	if label.above || styleValue(style, "whiteSpace") == "wrap" {
-		wrap = width / fontSize
+		wrap = box.Width / fontSize
 	}
 	lines := svgLabelLines(label.text, wrap)
-	lineCount := 0
-	for range lines {
-		lineCount++
-	}
+	lineCount := svgLineCount(lines)
 	lineHeight := fontSize * 1.25
-	x, y := box.X+left+width/2, box.Y+top+height/2
+	x, y := box.X+box.Width/2, box.Y+box.Height/2
 	anchor := "middle"
 	switch styleValue(style, "align") {
 	case "left":
-		x, anchor = box.X+left, "start"
+		x, anchor = box.X, "start"
 	case "right":
-		x, anchor = box.X+box.Width-right, "end"
+		x, anchor = box.X+box.Width, "end"
 	}
 	blockHeight := float64(lineCount) * lineHeight
 	switch styleValue(style, "verticalAlign") {
 	case "top":
-		y = box.Y + top + blockHeight/2
+		y = box.Y + blockHeight/2
 	case "bottom":
-		y = box.Y + box.Height - bottom - blockHeight/2
+		y = box.Y + box.Height - blockHeight/2
 	}
 	if label.above {
 		y = box.Y - blockHeight/2
@@ -654,14 +709,6 @@ func writeSVGPath(dst *svgWriter, points []Point) {
 		}
 		dst.printf("%s %s", formatFloat(point.X), formatFloat(point.Y))
 	}
-}
-
-func (r *svgRender) node(id string) *Node {
-	index, ok := r.byID[id]
-	if !ok {
-		return nil
-	}
-	return &r.model.Nodes[index]
 }
 
 func (node Node) Bounds() Rect {

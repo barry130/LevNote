@@ -56,6 +56,9 @@ func (cache *labelCache) put(key labelKey, layout *ui.TextLayout) {
 func (v *view) clearRenderCache() {
 	v.labels = labelCache{}
 	v.nodeIndex = nil
+	v.linkTargets = nil
+	v.linkHandles = drawioHandles{}
+	v.edgeLabels = nil
 	v.indexPage = nil
 	v.edgeOrder = nil
 	v.routeScratch = nil
@@ -150,6 +153,9 @@ func (v *view) ensureNodeIndex(page *drawio.Page) {
 		return
 	}
 	v.indexPage = page
+	v.linkHandles = drawioHandles{}
+	v.linkTargets = make(map[string]connectionRole)
+	v.edgeLabels = make(map[string]ui.Rect)
 	v.nodeIndex = page.Model.NodeIndex()
 	v.edgeOrder = page.Model.EdgeLayers(v.nodeIndex)
 }

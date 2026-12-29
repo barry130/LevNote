@@ -163,6 +163,9 @@ type view struct {
 
 	reparentSource       string
 	connectSource        string
+	linkHandles          drawioHandles
+	linkTargets          map[string]connectionRole
+	edgeLabels           map[string]ui.Rect
 	frameNodes           int
 	frameLabels          int // new ShapeText calls in the most recent canvas paint
 	frameLabelUses       int
@@ -279,6 +282,18 @@ func (v *view) Draw(c *ui.Context) {
 			}
 			if v.kind == kindDrawio {
 				canvas.KeepFocus()
+				x, y, over := canvas.PointerPosition()
+				v.linkHandles = v.connectionHandles(x, y, over)
+				if v.linkHandles.hit || v.drawGesture.kind == drawioConnect {
+					canvas.Cursor(ui.CursorCrosshair)
+				}
+				if g := &v.drawGesture; g.kind == drawioConnect && !g.pressed && v.drawioGestureCurrent(*g) {
+					if over {
+						v.moveDrawioPointer(ui.InputEvent{Kind: ui.InputPointerMove, X: x + v.canvasRect.X, Y: y + v.canvasRect.Y})
+					} else {
+						g.target, g.targetBlocked, g.moved = "", false, false
+					}
+				}
 				if g := &v.drawGesture; g.kind != drawioNoGesture {
 					if canvas.Focused() {
 						g.focused = true

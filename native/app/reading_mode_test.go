@@ -103,6 +103,63 @@ func TestReadingModeDraftSelectionAndIME(t *testing.T) {
 	}
 }
 
+func TestMarkdownSplitWrapsSourceToPaneOnly(t *testing.T) {
+	root := t.TempDir()
+	line := "> " + strings.Repeat("还款流程🙂 prcUpdTaxReceiptByRpmt ", 10)
+	source := line + "\r\n| 业务 | 金额 |\r\n| --- | --- |\r\n| 核对 | 100 |\r\n"
+	path := filepath.Join(root, "分屏.md")
+	if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+		t.Fatal(err)
+	}
+	a := newTestApp(t, root)
+	a.Open(path)
+	tab := a.Current()
+	if !a.setMode(tab, "source") || tab.Editor.SoftWrap || a.SoftWrap {
+		t.Fatal("expected unwrapped source preference")
+	}
+	tester := ui.NewTester(a.View, 1200, 760)
+	tester.Frame()
+	tab.Editor.ScrollX = 150
+	pickerClick(t, tester, "分屏")
+	firstRow := func() int {
+		t.Helper()
+		tester.Frame()
+		pane, found := tester.Find("文档编辑区")
+		bounds, visible, ok := tab.Editor.BoundsForRange(ui.TextInputRange{End: text.UTF16Len(line)})
+		if !found || !ok || !tab.Editor.SoftWrap || a.SoftWrap || tab.Editor.ScrollX != 0 ||
+			visible.Start != 0 || visible.End <= 0 || visible.End >= text.UTF16Len(line) || bounds.X+bounds.W > pane.W {
+			t.Fatalf("source does not fit the split: wrap=%t scroll=%v pane=%v first=%v bounds=%v", tab.Editor.SoftWrap, tab.Editor.ScrollX, pane, visible, bounds)
+		}
+		return visible.End
+	}
+	wide := firstRow()
+	tester.SetSize(820, 560)
+	if narrow := firstRow(); narrow >= wide {
+		t.Fatalf("split did not reflow after resize: %d >= %d", narrow, wide)
+	}
+	a.applyEditorPreferences()
+	firstRow()
+	a.Persist()
+	reopened := newTestApp(t, root)
+	reopened.Restore()
+	if restored := reopened.Current(); restored == nil || restored.Mode != "split" || !restored.Editor.SoftWrap || reopened.SoftWrap {
+		t.Fatal("reopening a split did not restore pane-local wrapping")
+	}
+	if !a.setMode(tab, "source") || tab.Editor.SoftWrap || tab.Doc.Buffer.String() != source || tab.Doc.Dirty() || tab.Doc.Buffer.CanUndo() {
+		t.Fatal("split affected the original source or global wrap setting")
+	}
+	a.SoftWrap = true
+	a.applyEditorPreferences()
+	if !a.setMode(tab, "split") || !a.setMode(tab, "source") || !tab.Editor.SoftWrap {
+		t.Fatal("leaving split turned off the user's wrap preference")
+	}
+	a.SoftWrap = false
+	a.NewDocument("drawio")
+	if !a.setMode(a.Current(), "split") || a.Current().Editor.SoftWrap {
+		t.Fatal("Markdown wrapping leaked into a diagram source")
+	}
+}
+
 func TestR4SplitFollowWorkbenchTracksRepeatedHeadings(t *testing.T) {
 	const section = "## 同名章节\n\n这里的内容用于分屏滚动跟随验收🙂。\n\n"
 	for _, tc := range []struct {

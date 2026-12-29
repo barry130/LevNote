@@ -208,13 +208,13 @@ func (v *view) drawDrawioToolbar(c *ui.Context, readOnly bool) {
 		}
 	}
 	v.drawShapeLibrary(c, disabled)
-	connectLabel, connectTip := "连接两个节点", "选择起点后点击，再点击或拖至终点"
+	connectLabel, connectTip := "连接两个节点", "直线连接 · 从图形边缘的圆点拖出折线"
 	if v.connectSource != "" {
 		connectLabel = "连接两个节点（选终点…）"
 		connectTip = "松开连接至目标节点，Esc 取消"
 	}
 	selected := v.selectedDrawioNode()
-	connectDisabled := disabled || len(page.Model.Nodes) < 2 || !selected.PositionCandidate()
+	connectDisabled := disabled || len(page.Model.Nodes) < 2 || v.connectionRole(selected) != connectionNode
 	connect := graphIconButton(c, "dio-connect", connectLabel, graphConnectIcon, v.connectSource != "", connectDisabled, connectTip).KeepFocus()
 	if action, clicked := v.diagramButtonClick(connect, "dio-connect"); clicked {
 		if v.connectSource == "" {
@@ -371,7 +371,11 @@ func (v *view) drawInspector(c *ui.Context) {
 				return
 			}
 			ui.Row(c).FillWidth().AlignItems(ui.Center).Children(func() {
-				ui.Text(c, "节点属性").Bold().FontSize(13).Tooltip("ID · " + truncate(v.selectedID, 80))
+				title := "节点属性"
+				if v.draft != nil && v.draft.field == fieldDrawioEdgeLabel {
+					title = "连线属性"
+				}
+				ui.Text(c, title).Bold().FontSize(13).Tooltip("ID · " + truncate(v.selectedID, 80))
 				ui.Spacer(c)
 				if n := v.selectedMindNode(); n != nil && len(n.Children) > 0 {
 					ui.Text(c, fmt.Sprintf("%d 个子节点", len(n.Children))).FontSize(11).TextColor(theme.TextMuted).SingleLine().MinWidth(0).Ellipsis("…")
@@ -425,13 +429,21 @@ func (v *view) drawInspector(c *ui.Context) {
 				})
 			}
 			if v.draft != nil {
-				v.draft.input.ReadOnly = readOnly && !v.pendingDraft()
+				labelReadOnly := readOnly
+				if edge := v.selectedDrawioEdge(); edge != nil && edge.LabelReadOnly {
+					labelReadOnly = true
+				}
+				v.draft.input.ReadOnly = labelReadOnly && !v.pendingDraft()
 				height := float32(64)
 				_, windowHeight := c.Size()
-				if windowHeight <= 480 && v.draft.input.Buffer.LineCount() <= 2 && v.draft.input.Buffer.LenUTF16() <= 512 {
-					height = 46
-				} else if v.draft.input.Buffer.LenUTF16() > 512 {
+				field := v.draft.input.Buffer
+				switch {
+				case field.LenUTF16() > 512:
 					height = 150
+				case v.kind == kindDrawio && (field.LineCount() > 1 || field.LenUTF16() > 12):
+					height = clamp32(windowHeight/4, 72, 136)
+				case windowHeight <= 480 && field.LineCount() <= 2:
+					height = 46
 				}
 				fieldBox := ui.Column(c).Key("graph-label").Height(height).FillWidth().Clip().Radius(6).Border(1, theme.Border)
 				if v.kind == kindMindmap {
@@ -501,6 +513,17 @@ func (v *view) drawMindmapInspector(c *ui.Context, readOnly bool) {
 }
 
 func (v *view) drawDrawioInspector(c *ui.Context, readOnly bool) {
+	if edge := v.selectedDrawioEdge(); edge != nil {
+		if edge.LabelReadOnly {
+			ui.Text(c, "连线文字已锁定").FontSize(11).TextColor(c.Theme().TextMuted)
+		} else if !readOnly && edge.HasHTMLMarkup() {
+			ui.Text(c, "编辑将替换该标签的 HTML 格式。").FontSize(11).TextColor(c.Theme().Warning)
+		}
+		if !readOnly && edge.ReconnectCandidate() {
+			ui.Text(c, "拖动任一端的圆点改接连线").FontSize(11).TextColor(c.Theme().TextMuted)
+		}
+		return
+	}
 	node := v.selectedDrawioNode()
 	if node == nil {
 		return
@@ -533,6 +556,9 @@ func (v *view) drawDrawioInspector(c *ui.Context, readOnly bool) {
 		} else if !node.PositionCandidate() {
 			ui.Text(c, "移动和连接仅适用于基础图层中的独立图形。").FontSize(11).TextColor(theme.TextMuted)
 		} else {
+			if v.connectionRole(node) == connectionNode {
+				ui.Text(c, "拖动边缘圆点连线").FontSize(11).TextColor(theme.TextMuted)
+			}
 			ui.Text(c, "Ctrl 点击多选  ·  Shift 拖动框选").FontSize(11).TextColor(theme.TextMuted)
 			ui.Text(c, "Alt 拖动可临时关闭吸附").FontSize(11).TextColor(theme.TextMuted)
 		}
@@ -551,6 +577,9 @@ func (v *view) currentLabel() string {
 	if v.kind == kindDrawio {
 		if node := v.selectedDrawioNode(); node != nil {
 			return node.PlainText
+		}
+		if edge := v.selectedDrawioEdge(); edge != nil {
+			return edge.PlainText
 		}
 	}
 	return ""

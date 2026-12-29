@@ -94,11 +94,13 @@ type Node struct {
 	Stencil     bool
 	Unsupported []string
 
-	startTagStart int
-	startTagEnd   int
-	endOffset     int
-	geometryStart int
-	geometryEnd   int
+	positionDisabled bool
+	nonConnectable   bool
+	startTagStart    int
+	startTagEnd      int
+	endOffset        int
+	geometryStart    int
+	geometryEnd      int
 }
 
 // Edge is a native connector model. SourcePoint and TargetPoint are set for
@@ -118,13 +120,15 @@ type Edge struct {
 	LabelPosition Point
 	LabelOffset   Point
 	HTML          bool
+	LabelReadOnly bool
 	Unsupported   []string
 
-	startTagStart int
-	startTagEnd   int
-	endOffset     int
-	geometryStart int
-	geometryEnd   int
+	reconnectDisabled bool
+	startTagStart     int
+	startTagEnd       int
+	endOffset         int
+	geometryStart     int
+	geometryEnd       int
 }
 
 type Model struct {
@@ -215,6 +219,8 @@ type ConnectorSpec struct {
 	Parent   string
 	SourceID string
 	TargetID string
+	Exit     Port
+	Entry    Port
 }
 
 type ReadOnlyError struct {

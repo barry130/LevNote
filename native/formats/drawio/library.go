@@ -35,20 +35,21 @@ func LibraryStyle(shape string) (string, error) {
 
 // ValidateLibraryLayer checks insertion eligibility before a placement preview.
 func (d *Document) ValidateLibraryLayer(pageIndex int) error {
-	_, err := d.positionTargets(pageIndex, nil, nil)
+	_, err := d.positionTargets(pageIndex, nil, positionScan{})
 	return err
 }
 
 // PositionCandidate filters visible targets without rescanning the XML on
 // every pointer move. Edits must still check the private geometry and parentage.
 func (n *Node) PositionCandidate() bool {
-	return n != nil && n.Parent == "1" && n.Shape != "a11-unsupported" &&
+	return n != nil && !n.positionDisabled && n.Parent == "1" && n.Shape != "a11-unsupported" &&
 		validPositionBounds(n.X, n.Y, n.Width, n.Height) && validatePositionStyle(n.Style) == nil
 }
 
 func (d *Document) insertionID(pageIndex int, requested string, endpoints []string) (string, error) {
 	reserved := make(map[string]bool)
-	if _, err := d.positionTargets(pageIndex, endpoints, reserved); err != nil {
+	scan := positionScan{reserved: reserved, requireConnectable: len(endpoints) != 0}
+	if _, err := d.positionTargets(pageIndex, endpoints, scan); err != nil {
 		return "", err
 	}
 	if requested == "" {
@@ -81,6 +82,17 @@ func (d *Document) AddLibraryShape(pageIndex int, spec ShapeSpec) (string, error
 // AddStraightConnector records the actual vertex references. Endpoints follow
 // the shapes after moving, with no baked-in terminals or generated waypoints.
 func (d *Document) AddStraightConnector(pageIndex int, spec ConnectorSpec) (string, error) {
+	return d.addLibraryConnector(pageIndex, spec, false)
+}
+
+func (d *Document) AddOrthogonalConnector(pageIndex int, spec ConnectorSpec) (string, error) {
+	return d.addLibraryConnector(pageIndex, spec, true)
+}
+
+func (d *Document) addLibraryConnector(pageIndex int, spec ConnectorSpec, orthogonal bool) (string, error) {
+	if spec.Exit > PortLeft || spec.Entry > PortLeft {
+		return "", ErrInvalidGeometry
+	}
 	if spec.SourceID == spec.TargetID {
 		return "", fmt.Errorf("%w: 请选择不同的起点和终点", ErrInvalidGeometry)
 	}
@@ -92,5 +104,5 @@ func (d *Document) AddStraightConnector(pageIndex int, spec ConnectorSpec) (stri
 		return "", err
 	}
 	spec.ID = id
-	return d.insertConnector(pageIndex, spec, "edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;endArrow=classic;endFill=1;")
+	return d.insertConnector(pageIndex, spec, spec.Preview(orthogonal).Style)
 }

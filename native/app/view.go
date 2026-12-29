@@ -780,7 +780,7 @@ func (a *App) settingsGeneralTab(c *ui.Context, s workbenchStyle) {
 					if a.SoftWrap {
 						wrapLabel = "关闭换行"
 					}
-					if kitSwitch(c, "settings-soft-wrap", wrapLabel, a.SoftWrap, "长行按编辑区宽度自动折行显示", s).Clicked() {
+					if kitSwitch(c, "settings-soft-wrap", wrapLabel, a.SoftWrap, "长行按编辑区宽度折行。Markdown 分屏时源码始终自动换行", s).Clicked() {
 						a.SoftWrap = !a.SoftWrap
 						a.applyEditorPreferences()
 						a.Persist()
@@ -1449,11 +1449,13 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 	t.formatHostActive = true
 	if t.Mode == "split" {
 		ui.Row(c.Key("document-split")).Grow(1).AlignItems(ui.Stretch).Children(func() {
-			ui.Column(c).WidthPercent(50).Children(func() {
+			sourcePane := ui.Column(c).WidthPercent(50)
+			sourcePane.Children(func() {
 				a.bindSourceLanguageShortcut(t)
 				t.Editor.View(c.Key(t.ID))
 			})
-			a.followSplitSource(c, t)
+			a.followSplitSource(sourcePane, t)
+
 			t.resumeReading()
 			ui.Column(c).Grow(1).BorderWidth(0, 0, 0, 1).BorderColor(c.Theme().Border).Children(func() { t.View.Draw(c.Key(t.ID)) })
 			t.rememberSplitInput(c)
@@ -1494,15 +1496,19 @@ func (a *App) setMode(t *Tab, mode string) bool {
 	return true
 }
 
-func (a *App) applyPairing(t *Tab) {
+func (a *App) applySourceOptions(t *Tab) {
+	markdown := t.Adapter != nil && t.Adapter.ID == "markdown"
 	t.Editor.AutoPair = a.autoPair && t.textCapable() && !t.ByteInspector
-	t.Editor.MarkdownPairs = t.Editor.AutoPair && t.Adapter != nil && t.Adapter.ID == "markdown"
+	t.Editor.MarkdownPairs = t.Editor.AutoPair && markdown
+	// A split shares the source buffer but only has half the available width.
+	// Keep the preference for full-width source independent of this view.
+	t.Editor.SetSoftWrap(!t.isBinary() && (a.SoftWrap || markdown && t.Mode == "split"))
 }
 
 func (a *App) toggleAutoPair() {
 	a.autoPair = !a.autoPair
 	for _, t := range a.Tabs {
-		a.applyPairing(t)
+		a.applySourceOptions(t)
 	}
 	if a.autoPair {
 		a.Message = "已开启源码自动配对"
@@ -1515,16 +1521,10 @@ func (a *App) toggleAutoPair() {
 func (a *App) applyEditorPreferences() {
 	mono := a.resolvedMonoFont()
 	for _, t := range a.Tabs {
-		a.applyPairing(t)
+		a.applySourceOptions(t)
 		t.Editor.SetFontSize(a.FontSize)
 		t.Editor.SetFontFamily(mono)
-		if t.isBinary() {
-			t.Editor.SetSoftWrap(false)
-			t.Editor.LineNumbers = false
-			continue
-		}
-		t.Editor.SetSoftWrap(a.SoftWrap)
-		t.Editor.LineNumbers = a.LineNumbers
+		t.Editor.LineNumbers = a.LineNumbers && !t.isBinary()
 	}
 }
 

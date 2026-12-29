@@ -71,8 +71,8 @@ func (v *view) beginDrawioTool(action drawioAction, kind drawioGestureKind, shap
 		return
 	}
 	if kind == drawioConnect {
-		if v.selectedDrawioNode() == nil {
-			v.reportDrawioAction(action, errors.New("连接前请选择一个图形"))
+		if v.connectionRole(v.selectedDrawioNode()) != connectionNode {
+			v.reportDrawioAction(action, errors.New("连接前请选择一个独立图形"))
 			return
 		}
 		if err := v.diagram.ValidatePositionTargets(action.page, action.ids); err != nil {
@@ -110,7 +110,7 @@ func (v *view) previewDrawioTool(ev ui.InputEvent) {
 	g := &v.drawGesture
 	x, y := ev.X-g.canvas.X, ev.Y-g.canvas.Y
 	g.moved = x >= 0 && y >= 0 && x <= g.canvas.W && y <= g.canvas.H
-	g.target, g.targetBlocked = "", false
+	g.target, g.targetBlocked, g.entry = "", false, drawio.PortAuto
 	if !g.moved {
 		return
 	}
@@ -121,25 +121,35 @@ func (v *view) previewDrawioTool(ev ui.InputEvent) {
 	}
 	// Prefer the topmost hit, then the nearest visible perimeter within 8 DIPs.
 	// Empty corners of diamonds, ellipses and polygons are not targets.
+	fixed := g.action.primary
+	if g.reconnect != nil {
+		fixed = g.reconnect.SourceID
+		if g.changeSource {
+			fixed = g.reconnect.TargetID
+		}
+	}
 	nodes := v.currentPage().Model.Nodes
 	best := float64(8)
 	for i := len(nodes) - 1; i >= 0; i-- {
-		n := nodes[i]
+		n := &nodes[i]
 		if n.Width <= 0 || n.Height <= 0 {
 			continue
 		}
-		d := diagramContourDistance(n.Shape, v.diagramNodeBox(n, g.canvas), ev.X, ev.Y, 8)
-		if n.ID == g.action.primary {
+		d := diagramContourDistance(n.Shape, v.diagramNodeBox(*n, g.canvas), ev.X, ev.Y, 8)
+		if d > best || d == best && g.target != "" {
+			continue
+		}
+		if n.ID == fixed {
 			if d == 0 {
 				g.moved, g.target = false, ""
 				return
 			}
 			continue
 		}
-		if d > best || d == best && g.target != "" {
+		switch v.connectionRole(n) {
+		case connectionBackdrop:
 			continue
-		}
-		if !n.PositionCandidate() {
+		case connectionBlocked:
 			if d == 0 {
 				g.target, g.targetBlocked = "", true
 				return
@@ -148,7 +158,15 @@ func (v *view) previewDrawioTool(ev ui.InputEvent) {
 		}
 		best, g.target = d, n.ID
 		if d == 0 {
-			return
+			break
+		}
+	}
+	if g.target != "" && (g.exit != drawio.PortAuto || g.reconnect != nil) {
+		n := &nodes[v.nodeIndex[g.target]]
+		h := v.nodeHandles(n)
+		h.pick(x, y, min(13, float32(min(n.Width, n.Height))*v.zoom*.45))
+		if h.hit {
+			g.entry = drawio.Port(h.hot + 1)
 		}
 	}
 }
@@ -165,19 +183,37 @@ func (v *view) commitDrawioTool(g drawioPointerGesture) {
 	if g.target == "" {
 		return
 	}
-	page, source := g.action.page, g.action.primary
-	_ = v.applyDrawioMutation(page, source, func(d *drawio.Document) (string, error) {
-		_, err := d.AddStraightConnector(page, drawio.ConnectorSpec{SourceID: source, TargetID: g.target})
+	page := g.action.page
+	_ = v.applyDrawioAction(g.action, func(d *drawio.Document) (string, error) {
+		if g.reconnect != nil {
+			if err := d.Reconnect(page, g.reconnect.ID, g.changeSource, g.target, g.entry); err != nil {
+				return "", fmt.Errorf("无法改接连线：%w", err)
+			}
+			return g.reconnect.ID, nil
+		}
+		var err error
+		if g.exit == drawio.PortAuto {
+			_, err = d.AddStraightConnector(page, g.connectorSpec())
+		} else {
+			_, err = d.AddOrthogonalConnector(page, g.connectorSpec())
+		}
 		if err != nil {
 			return "", fmt.Errorf("无法连接这两个图形：%w", err)
 		}
-		return source, nil
+		return g.action.primary, nil
 	})
+}
+
+func (g *drawioPointerGesture) connectorSpec() drawio.ConnectorSpec {
+	return drawio.ConnectorSpec{SourceID: g.action.primary, TargetID: g.target, Exit: g.exit, Entry: g.entry}
 }
 
 func (v *view) drawDrawioTool(p *ui.Painter, canvas ui.Rect, theme *ui.Theme) {
 	g := &v.drawGesture
 	hint := "点击或拖至终点  ·  Esc 取消"
+	if g.reconnect != nil {
+		hint = "拖到图形或圆点改接  ·  Esc 取消"
+	}
 	if g.kind == drawioPlace {
 		hint = "点击放置" + shapeLabel(g.shape.Shape) + "  ·  Esc 取消"
 	}
@@ -194,21 +230,52 @@ func (v *view) drawDrawioTool(p *ui.Painter, canvas ui.Rect, theme *ui.Theme) {
 	if g.targetBlocked {
 		hint = "此图形无法连接  ·  Esc 取消"
 	} else if g.moved && g.kind == drawioConnect {
-		edge := drawio.Edge{SourceID: g.action.primary, TargetID: g.target}
+		edge := g.connectorSpec().Preview(g.exit != drawio.PortAuto)
+		if g.reconnect != nil {
+			edge = g.reconnect.Reconnected(g.changeSource, g.target, g.entry)
+		}
 		if g.target == "" {
 			x, y := v.screenToWorld(g.currentX-canvas.X, g.currentY-canvas.Y)
-			edge.TargetPoint = &drawio.Point{X: float64(x), Y: float64(y)}
+			point := &drawio.Point{X: float64(x), Y: float64(y)}
+			if g.changeSource {
+				edge.SourcePoint = point
+			} else {
+				edge.TargetPoint = point
+			}
 		} else if idx, ok := v.nodeIndex[g.target]; ok {
 			target := v.currentPage().Model.Nodes[idx]
-			drawSelectionRing(p, v.diagramNodeBox(target, canvas), theme.Accent, 3)
+			paintNodeShape(p, v.diagramNodeBox(target, canvas), target.Shape, target.Style, theme.Accent.Alpha(.07), theme.Accent, 2.5)
+			if g.exit != drawio.PortAuto || g.reconnect != nil {
+				h := v.nodeHandles(&target)
+				h.hot, h.hit = int(g.entry)-1, g.entry != drawio.PortAuto
+				h.draw(p, canvas, theme)
+			}
 			hint = "点击连接  ·  Esc 取消"
-			if g.pressed {
+			if g.reconnect != nil {
+				hint = "松开改接  ·  Esc 取消"
+			} else if g.pressed {
 				hint = "松开连接  ·  Esc 取消"
 			}
 		}
 		if path, ok := v.diagramEdgePoints(edge, canvas); ok {
-			p.StrokePolyline(path, 2, theme.Accent)
-			drawArrow(p, path[0], path[1], theme.Accent, max(1, v.zoom))
+			if g.target == "" || graphStyleValue(edge.Style, "dashed") == "1" {
+				drawDashedRoute(p, path, canvas, 2, theme.Accent, 1)
+			} else {
+				p.StrokePolyline(path, 2, theme.Accent)
+			}
+			if graphStyleValue(edge.Style, "endArrow") != "none" {
+				drawArrow(p, path[len(path)-2], path[len(path)-1], theme.Accent, max(1, v.zoom))
+			}
+			if edge.PlainText != "" {
+				v.drawEdgeLabel(p, edge, path, theme)
+			}
+		}
+	}
+	if g.exit != drawio.PortAuto {
+		if n := v.selectedDrawioNode(); n != nil {
+			h := v.nodeHandles(n)
+			h.hot, h.hit = int(g.exit)-1, true
+			h.draw(p, canvas, theme)
 		}
 	}
 	p.Fill(ui.Rect{X: canvas.X + 6, Y: canvas.Y + canvas.H - 30, W: min(216, canvas.W-12), H: 24}, theme.Surface, 5)

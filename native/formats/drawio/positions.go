@@ -37,7 +37,7 @@ func (d *Document) ValidatePositionTargets(pageIndex int, cellIDs []string) erro
 		}
 		return fmt.Errorf("%w: select at least one vertex", ErrUnsupported)
 	}
-	_, err := d.positionTargets(pageIndex, cellIDs, nil)
+	_, err := d.positionTargets(pageIndex, cellIDs, positionScan{})
 	return err
 }
 
@@ -50,7 +50,7 @@ func (d *Document) PlanAlignment(pageIndex int, cellIDs []string, alignment Alig
 	if len(cellIDs) < 2 {
 		return nil, fmt.Errorf("%w: alignment needs at least two vertices", ErrUnsupported)
 	}
-	targets, err := d.positionTargets(pageIndex, cellIDs, nil)
+	targets, err := d.positionTargets(pageIndex, cellIDs, positionScan{})
 	if err != nil {
 		return nil, err
 	}
@@ -173,7 +173,7 @@ func (d *Document) UpdatePositions(pageIndex int, updates []PositionUpdate) erro
 			return fmt.Errorf("%w: position of cell %q is not finite", ErrInvalidGeometry, update.CellID)
 		}
 	}
-	targets, err := d.positionTargets(pageIndex, ids, nil)
+	targets, err := d.positionTargets(pageIndex, ids, positionScan{})
 	if err != nil {
 		return err
 	}
@@ -241,12 +241,20 @@ func validPositionBounds(x, y, width, height float64) bool {
 		width > 0 && height > 0 && finite(x+width) && finite(y+height)
 }
 
+type positionScan struct {
+	reserved           map[string]bool
+	requireConnectable bool
+	reconnect          *Edge
+}
+
 // The scanner starts at the document root to retain namespace bindings inherited
 // from mxfile/diagram. Starting at a sliced model would lose default namespaces.
 // It stops at the selected model's end and never decompresses another page.
 // An empty list checks only the insertion layer. For insertions, also reserve
 // IDs referenced by unrendered wrappers, layers and dangling old connectors.
-func (d *Document) positionTargets(pageIndex int, ids []string, reserved map[string]bool) ([]positionTarget, error) {
+// For a reconnect, check the edge and both terminals in the same pass.
+func (d *Document) positionTargets(pageIndex int, ids []string, scan positionScan) ([]positionTarget, error) {
+	edge, reserved := scan.reconnect, scan.reserved
 	page, err := d.writablePage(pageIndex)
 	if err != nil {
 		return nil, err
@@ -344,13 +352,13 @@ func (d *Document) positionTargets(pageIndex int, ids []string, reserved map[str
 					// Locate any relevant local-name id first; the strict reader
 					// then rejects duplicate and namespaced aliases of that id.
 					for _, attr := range typed.Attr {
-						if attr.Name.Local == "id" && (requested[attr.Value] != nil || attr.Value == "0" || attr.Value == "1") {
+						if attr.Name.Local == "id" && (requested[attr.Value] != nil || attr.Value == "0" || attr.Value == "1" || edge != nil && attr.Value == edge.ID) {
 							id = attr.Value
 							break
 						}
 					}
 					if id != "" {
-						attrs, err := positionAttributes(typed, "id parent vertex edge style value source target collapsed visible")
+						attrs, err := positionAttributes(typed, "id parent vertex edge style value source target collapsed visible connectable disconnectable locked")
 						if err != nil {
 							return nil, err
 						}
@@ -366,9 +374,16 @@ func (d *Document) positionTargets(pageIndex int, ids []string, reserved map[str
 								return nil, fmt.Errorf("%w: noncanonical root/layer cell %q", ErrUnsupported, id)
 							}
 							containerDepth, containerID = depth, id
+						} else if edge != nil && id == edge.ID {
+							if err := edge.verifyReconnect(attrs, start, end); err != nil {
+								return nil, err
+							}
 						} else {
 							if err := validatePositionCell(id, attrs); err != nil {
 								return nil, err
+							}
+							if scan.requireConnectable && !allowsConnection(attrs["connectable"], attrs["style"]) {
+								return nil, fmt.Errorf("%w: cell %q is not connectable", ErrUnsupported, id)
 							}
 							active, targetDepth = requested[id], depth
 						}
@@ -418,6 +433,9 @@ func (d *Document) positionTargets(pageIndex int, ids []string, reserved map[str
 				if rootCount != 1 || !containers["0"] || !containers["1"] {
 					return nil, fmt.Errorf("%w: canonical root/layer pair is required", ErrUnsupported)
 				}
+				if edge != nil && !seen[edge.ID] {
+					return nil, fmt.Errorf("%w: connector %q", ErrCellNotFound, edge.ID)
+				}
 				result := make([]positionTarget, 0, len(ids))
 				for _, id := range ids {
 					target := requested[id]
@@ -466,7 +484,7 @@ func validatePositionCell(id string, attrs map[string]string) error {
 	if attrs["id"] != id || attrs["parent"] != "1" || !isTruthy(attrs["vertex"]) {
 		return fmt.Errorf("%w: cell %q is not a layer-level vertex", ErrUnsupported, id)
 	}
-	for _, name := range []string{"edge", "collapsed"} {
+	for _, name := range []string{"edge", "collapsed", "locked"} {
 		if value, ok := attrs[name]; ok && !positionFalse(value) {
 			return fmt.Errorf("%w: cell %q has %s=%q", ErrUnsupported, id, name, value)
 		}
@@ -564,7 +582,7 @@ func validatePositionStyle(style string) error {
 			if value != "rectangle" && value != "ellipse" && value != "rhombus" {
 				return fmt.Errorf("%w: shape %q", ErrInvalidShape, value)
 			}
-		case "rounded", "ellipse", "rhombus":
+		case "rounded", "ellipse", "rhombus", "connectable":
 			if !isTruthy(value) && !positionFalse(value) {
 				return fmt.Errorf("%w: shape selector %q", ErrUnsupported, key)
 			}

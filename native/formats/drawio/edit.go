@@ -42,6 +42,9 @@ func (d *Document) UpdateText(pageIndex int, cellID, text string) error {
 	}
 	for _, edge := range page.Model.Edges {
 		if edge.ID == cellID {
+			if edge.LabelReadOnly {
+				return fmt.Errorf("%w: 当前连线文字已锁定", ErrUnsupported)
+			}
 			return d.patchStartTag(edge.startTagStart, edge.startTagEnd, map[string]string{"value": text})
 		}
 	}
@@ -122,7 +125,10 @@ func (d *Document) insertShape(page *Page, spec ShapeSpec, style string) (string
 }
 
 func (d *Document) AddConnector(pageIndex int, spec ConnectorSpec) (string, error) {
-	return d.insertConnector(pageIndex, spec, "edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;endArrow=classic;endFill=1;")
+	if spec.Exit > PortLeft || spec.Entry > PortLeft {
+		return "", ErrInvalidGeometry
+	}
+	return d.insertConnector(pageIndex, spec, spec.Preview(true).Style)
 }
 
 func (d *Document) insertConnector(pageIndex int, spec ConnectorSpec, style string) (string, error) {

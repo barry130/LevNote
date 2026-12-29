@@ -94,6 +94,7 @@ type App struct {
 	// Optional save-outcome seam; production always calls Document.Save/SaveAs.
 	saveDocument                                    func(*document.Document, string) error
 	closeDialog                                     func(*Tab) (closeDecision, error)
+	closeRecoveryDialog                             func(mygo.MessageOptions) (mygo.MessageResult, error)
 	reloadDialog                                    func(mygo.MessageOptions) (mygo.MessageResult, error)
 	openDialog                                      func(mygo.OpenDialogOptions) ([]string, error)
 	markdownAssets                                  *assetCoordinator
@@ -1589,14 +1590,10 @@ func (a *App) CloseTab(index int) bool {
 	}
 	path, omission := closedFilePath(t)
 	remaining, active := tabsAfterRemoval(a.Tabs, a.Active, index)
-	removed := false
-	committedWithWarning := false
-	if !a.commitCloseWithOutcome(remaining, active, func() {
-		if index < len(a.Tabs) && a.Tabs[index] == t {
-			a.removeTab(index)
-			removed = !a.tabIsOpen(t)
-		}
-	}, &committedWithWarning) || !removed {
+	closed, committedWithWarning := a.commitClosePlan(closePlan{tabs: remaining, active: active, remove: func() bool {
+		return index < len(a.Tabs) && a.Tabs[index] == t && a.removeTab(index)
+	}})
+	if !closed {
 		return false
 	}
 	if path != "" {
@@ -1998,16 +1995,21 @@ func (a *App) disposePresentation(t *Tab) bool {
 	a.bindSourceInput(t)
 	return true
 }
-func (a *App) removeTab(index int) {
+func (a *App) removeTab(index int) bool {
 	if index < 0 || index >= len(a.Tabs) {
-		return
+		return false
 	}
 	a.closeGoToLine()
 	a.invalidateFindCache()
 	t := a.Tabs[index]
+	var stamp text.ChangeStamp
+	if t.textCapable() {
+		stamp = t.Doc.Buffer.ChangeStamp()
+	}
 	a.invalidateTabExport(t, "标签已关闭，已取消导出")
-	if !a.disposePresentation(t) {
-		return
+	if !a.disposePresentation(t) || index >= len(a.Tabs) || a.Tabs[index] != t ||
+		t.textCapable() && t.Doc.Buffer.ChangeStamp() != stamp {
+		return false
 	}
 	a.cancelTimedVersion(t)
 	a.revokeSourceInput(t)
@@ -2029,6 +2031,7 @@ func (a *App) removeTab(index int) {
 		a.Active = max(0, min(a.Active, len(a.Tabs)-1))
 		a.Current().Editor.Focus()
 	}
+	return true
 }
 func (a *App) CanClose() bool {
 	if a.modalDepth > 0 {
@@ -2067,62 +2070,21 @@ func (a *App) CanClose() bool {
 		}
 		processed = append(processed, sealSessionTab(t, true))
 	}
-	return a.closePreparedSession(discarded)
-}
-func (a *App) commitClose(remaining []*Tab, active int, remove func()) bool {
-	return a.commitCloseWithOutcome(remaining, active, remove, nil)
+	// A view's Release callback may change another tab or refuse disposal.
+	// Visit each confirmed owner at most once, even if the tab count stalls.
+	remove := func() bool {
+		a.cancelReopen()
+		for i := len(tabs) - 1; i >= 0; i-- {
+			if len(a.Tabs) != i+1 || a.Tabs[i] != tabs[i] || !processed[i]() || !a.removeTab(i) {
+				return false
+			}
+		}
+		return len(a.Tabs) == 0
+	}
+	closed, _ := a.commitClosePlan(closePlan{tabs: tabs, active: active, discarded: discarded, quit: true, remove: remove})
+	return closed
 }
 
-func (a *App) commitCloseWithOutcome(remaining []*Tab, active int, remove func(), committedWarning *bool) bool {
-	valid := a.sessionSeal(true)
-	builder, err := a.captureSessionTabs(remaining, active, nil, "关闭标签")
-	if err != nil {
-		return false
-	}
-	if !valid() {
-		a.report(errCloseOwnerChanged)
-		return false
-	}
-	snapshot, err := builder.Snapshot()
-	if err != nil {
-		a.reportPersistFailure(err)
-		return false
-	}
-	path := filepath.Join(a.configDir, "session.json")
-	prepared, err := a.prepareCloseSnapshot(path, snapshot)
-	if err != nil {
-		a.reportPersistFailure(fmt.Errorf("关闭未完成：无法准备恢复状态；现有恢复快照保持不变：%w", err))
-		return false
-	}
-	if !valid() {
-		err = closePublicationResult(path, errCloseOwnerChanged, prepared.Abort())
-		a.reportPersistFailure(err)
-		return false
-	}
-	check := func() error {
-		if !valid() {
-			return errCloseOwnerChanged
-		}
-		return nil
-	}
-	err = closePublicationResult(path, prepared.Commit(check), prepared.Abort())
-	var publication *document.StatePublicationError
-	if err != nil && (!errors.As(err, &publication) || !publication.Committed) {
-		a.reportPersistFailure(fmt.Errorf("关闭未完成：恢复状态未发布；现有恢复快照保持不变：%w", err))
-		return false
-	}
-	a.lastPersistError = ""
-	remove()
-	a.cancelAutosave()
-	a.persistPending = false
-	if err != nil {
-		a.report(fmt.Errorf("关闭已提交，恢复文件已发布：%w", err))
-		if committedWarning != nil {
-			*committedWarning = true
-		}
-	}
-	return true
-}
 func tabsAfterRemoval(tabs []*Tab, active, index int) ([]*Tab, int) {
 	remaining := make([]*Tab, 0, max(0, len(tabs)-1))
 	for i, t := range tabs {

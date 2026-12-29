@@ -6,13 +6,23 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
+	"github.com/egoist/mygo"
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/session"
 	"levnote.local/native/core/text"
 )
+
+func (a *App) commitClose(remaining []*Tab, active int, remove func()) bool {
+	closed, _ := a.commitClosePlan(closePlan{tabs: remaining, active: active, remove: func() bool {
+		remove()
+		return slices.Equal(a.Tabs, remaining)
+	}})
+	return closed
+}
 
 func closePlanFixture(t *testing.T) (*App, *Tab, *controlledExporter, string, []byte) {
 	t.Helper()
@@ -75,6 +85,134 @@ func TestClosePreparedSessionWriteFailureDoesNotCancelWork(t *testing.T) {
 	}
 	requireOldCloseRecovery(t, a, filename, before)
 	requireNoCloseTemps(t, filename)
+}
+
+func TestCloseWhenRecoveryStorageDeniesAccess(t *testing.T) {
+	for _, operation := range []string{"quit", "close-tab"} {
+		for _, phase := range []string{"prepare", "publish"} {
+			t.Run(operation+"/"+phase, func(t *testing.T) {
+				a, tab, runner, filename, before := closePlanFixture(t)
+				original := mustReadFile(t, tab.Doc.Path)
+				if operation == "close-tab" {
+					a.NewDocument("markdown")
+					a.Current().Editor.ReplaceText(nil, "keep this editor")
+				}
+				denied := &os.PathError{Op: "open", Path: filepath.Join(a.configDir, ".levnote-save-123"), Err: os.ErrPermission}
+				a.prepareSessionState = func(path string, snapshot session.Snapshot) (preparedSessionState, error) {
+					if phase == "prepare" {
+						return nil, denied
+					}
+					prepared, err := session.PrepareSave(path, snapshot)
+					if err != nil {
+						t.Fatal(err)
+					}
+					return closeCommitFault{preparedSessionState: prepared, commit: func(check func() error) error {
+						if err := check(); err != nil {
+							return err
+						}
+						return &document.StatePublicationError{Path: path, Err: denied}
+					}}, nil
+				}
+				decisions, warnings := 0, 0
+				a.closeDialog = func(target *Tab) (closeDecision, error) {
+					if target != tab {
+						t.Fatal("asked to discard a different tab")
+					}
+					decisions++
+					return closeDiscard, nil
+				}
+				a.closeRecoveryDialog = func(options mygo.MessageOptions) (mygo.MessageResult, error) {
+					warnings++
+					want := "仍然退出"
+					if operation == "close-tab" {
+						want = "仍然关闭标签"
+					}
+					if options.CancelButton != 0 || options.DefaultButton != 0 || len(options.Buttons) != 2 || options.Buttons[1] != want ||
+						!strings.Contains(options.Detail, "草稿") || !strings.Contains(options.Detail, denied.Path) {
+						t.Fatalf("missing recovery warning: %+v", options)
+					}
+					return mygo.MessageResult{Button: 1}, nil
+				}
+				if operation == "quit" {
+					if !a.CanClose() || len(a.Tabs) != 0 {
+						t.Fatalf("explicit exit refused: %s", a.Message)
+					}
+					select {
+					case <-runner.closed:
+					default:
+						t.Fatal("window closed before worker cleanup")
+					}
+				} else if !a.CloseTab(0) || len(a.Tabs) != 1 || !strings.Contains(a.Current().Doc.Buffer.String(), "keep this editor") {
+					t.Fatalf("failed to close just the discarded tab: %s", a.Message)
+				}
+				if decisions != 1 || warnings != 1 || !bytes.Equal(before, mustReadFile(t, filename)) ||
+					!bytes.Equal(original, mustReadFile(t, tab.Doc.Path)) || a.persistPending || a.lastPersistError == "" {
+					t.Fatalf("unexpected discard outcome: decisions=%d warnings=%d message=%q", decisions, warnings, a.Message)
+				}
+				requireNoCloseTemps(t, filename)
+			})
+		}
+	}
+}
+
+func TestCloseRecoveryWarningCannotOverrideCancelOrNewChanges(t *testing.T) {
+	for _, action := range []string{"cancel", "dialog-error", "edit", "worker-error", "worker-edit"} {
+		t.Run(action, func(t *testing.T) {
+			a, tab, runner, filename, before := closePlanFixture(t)
+			a.prepareSessionState = func(string, session.Snapshot) (preparedSessionState, error) {
+				return nil, os.ErrPermission
+			}
+			called := false
+			a.closeRecoveryDialog = func(mygo.MessageOptions) (mygo.MessageResult, error) {
+				called = true
+				switch action {
+				case "cancel":
+					return mygo.MessageResult{Button: 0}, nil
+				case "dialog-error":
+					return mygo.MessageResult{Button: 1}, errors.New("dialog failed")
+				case "edit":
+					tab.Editor.ReplaceText(nil, "new live data")
+				case "worker-error":
+					runner.closeErr = errors.New("worker did not stop")
+				case "worker-edit":
+					runner.onClose = func() { tab.Editor.ReplaceText(nil, "new live data") }
+				}
+				return mygo.MessageResult{Button: 1}, nil
+			}
+			if a.CanClose() || !called || !tab.Doc.Dirty() {
+				t.Fatalf("unexpected close after %s: %s", action, a.Message)
+			}
+			requireOldCloseRecovery(t, a, filename, before)
+		})
+	}
+}
+
+func TestCloseStopsWhenPresentationChangesDuringRelease(t *testing.T) {
+	for _, action := range []string{"replacement", "edit", "other-tab"} {
+		t.Run(action, func(t *testing.T) {
+			a, first, _, _, _ := closePlanFixture(t)
+			if action == "other-tab" {
+				a.NewDocument("markdown")
+			}
+			tab := a.Current()
+			replacement := &autoProbeView{}
+			view := &autoProbeView{onRelease: func() {
+				if action == "replacement" {
+					tab.View = replacement
+				} else {
+					first.Editor.ReplaceText(nil, "edit during release")
+				}
+			}}
+			tab.View = view
+			a.bindSourceInput(tab)
+			if a.CanClose() || view.releases != 1 || replacement.releases != 0 || !a.tabIsOpen(first) {
+				t.Fatalf("stale discard released a successor: old=%d new=%d tabs=%d message=%s", view.releases, replacement.releases, len(a.Tabs), a.Message)
+			}
+			if action != "replacement" && !strings.Contains(first.Doc.Buffer.String(), "edit during release") {
+				t.Fatal("lost edit made while releasing the presentation")
+			}
+		})
+	}
 }
 
 func TestClosePreparedSessionJoinFailureKeepsExactRecoveryAndStickyCauses(t *testing.T) {

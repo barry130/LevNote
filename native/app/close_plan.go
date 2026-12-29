@@ -3,9 +3,12 @@ package app
 import (
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"slices"
+	"syscall"
 
+	"github.com/egoist/mygo"
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/session"
 )
@@ -111,65 +114,126 @@ func sealSessionTab(t *Tab, full bool) func() bool {
 	}
 }
 
-// closePreparedSession is entered only after all explicit save/discard choices.
-// Its temp file is complete before any worker is stopped. Until Commit every
-// failure leaves the previous recovery bytes untouched and keeps live tabs.
-func (a *App) closePreparedSession(discarded []bool) bool {
-	valid := a.sessionSeal(true)
-	builder, err := a.captureSessionTabs(a.Tabs, a.Active, discarded, "关闭未完成：无法准备恢复状态")
-	if err != nil {
+type closePlan struct {
+	tabs      []*Tab
+	active    int
+	discarded []bool
+	quit      bool
+	remove    func() bool
+}
+
+// A file-system error can outlive the application (e.g. a read-only profile).
+// Offer an explicit exit after the document decisions, never for a rejected
+// save, draft capture, owner change or failed worker shutdown.
+func (a *App) confirmCloseWithoutRecovery(quit bool, failure error) bool {
+	var pathErr *os.PathError
+	var systemErr syscall.Errno
+	if errors.Is(failure, errCloseOwnerChanged) ||
+		!errors.Is(failure, os.ErrPermission) && !errors.As(failure, &pathErr) && !errors.As(failure, &systemErr) {
 		return false
+	}
+	show := a.closeRecoveryDialog
+	if show == nil {
+		if a.Window == nil {
+			return false
+		}
+		show = mygo.Dialog.Message
+	}
+	button := "仍然关闭标签"
+	if quit {
+		button = "仍然退出"
+	}
+	answer, err := show(mygo.MessageOptions{
+		Parent: a.Window, Type: mygo.MessageWarning, Title: "会话恢复",
+		Message: "无法更新恢复记录",
+		Detail:  "现在关闭，下次启动可能会重新打开旧标签或已放弃的草稿。你也可以返回编辑，稍后再试。\n\n" + failure.Error(),
+		Buttons: []string{"返回编辑", button}, DefaultButton: 0, CancelButton: 0, DestructiveButtons: []int{1},
+	})
+	if err != nil {
+		a.report(err)
+		return false
+	}
+	return answer.Button == 1
+}
+
+// Both window and tab close prepare the recovery update before releasing live
+// owners. A failed publication keeps the old snapshot, even on explicit exit.
+func (a *App) commitClosePlan(plan closePlan) (closed, warning bool) {
+	valid := a.sessionSeal(true)
+	action := "关闭标签"
+	if plan.quit {
+		action = "关闭未完成：无法准备恢复状态"
+	}
+	builder, err := a.captureSessionTabs(plan.tabs, plan.active, plan.discarded, action)
+	if err != nil {
+		return false, false
 	}
 	if !valid() {
 		a.report(errCloseOwnerChanged)
-		return false
+		return false, false
 	}
 	snapshot, err := builder.Snapshot()
 	if err != nil {
 		a.reportPersistFailure(err)
-		return false
+		return false, false
 	}
 	path := filepath.Join(a.configDir, "session.json")
 	prepared, err := a.prepareCloseSnapshot(path, snapshot)
+	skipped := err != nil
 	if err != nil {
-		a.reportPersistFailure(fmt.Errorf("关闭未完成：无法准备恢复状态；现有恢复快照保持不变：%w", err))
-		return false
+		if !valid() || !a.confirmCloseWithoutRecovery(plan.quit, err) {
+			a.reportPersistFailure(fmt.Errorf("关闭未完成：无法准备恢复状态；现有恢复快照保持不变：%w", err))
+			return false, false
+		}
+	}
+	abort := func() error {
+		if skipped {
+			return nil
+		}
+		return prepared.Abort()
 	}
 	if !valid() {
-		err = closePublicationResult(path, errCloseOwnerChanged, prepared.Abort())
-		a.reportPersistFailure(err)
-		return false
+		a.reportPersistFailure(closePublicationResult(path, errCloseOwnerChanged, abort()))
+		return false, false
 	}
-	if err := a.closeEngineExport(); err != nil {
-		// Retain cleanup causes even when the runner's later Close is a no-op.
-		a.enginePoison = err
-		err = closePublicationResult(path, err, prepared.Abort())
-		a.report(fmt.Errorf("关闭未完成：导出进程清理失败；现有恢复快照保持不变：%w", err))
-		return false
-	}
-	check := func() error {
-		if !valid() {
-			return errCloseOwnerChanged
+	if plan.quit {
+		if cleanupErr := a.closeEngineExport(); cleanupErr != nil {
+			a.enginePoison = cleanupErr
+			cleanupErr = closePublicationResult(path, cleanupErr, abort())
+			a.report(fmt.Errorf("关闭未完成：导出进程清理失败；现有恢复快照保持不变：%w", cleanupErr))
+			return false, false
 		}
-		return nil
 	}
-	err = closePublicationResult(path, prepared.Commit(check), prepared.Abort())
-	var published *document.StatePublicationError
-	if err != nil && (!errors.As(err, &published) || !published.Committed) {
-		a.reportPersistFailure(fmt.Errorf("关闭未完成：恢复状态未发布；现有恢复快照保持不变：%w", err))
-		return false
+	if !skipped {
+		check := func() error {
+			if !valid() {
+				return errCloseOwnerChanged
+			}
+			return nil
+		}
+		err = closePublicationResult(path, prepared.Commit(check), prepared.Abort())
+		var published *document.StatePublicationError
+		if err != nil && (!errors.As(err, &published) || !published.Committed) {
+			if !valid() || !a.confirmCloseWithoutRecovery(plan.quit, err) {
+				a.reportPersistFailure(fmt.Errorf("关闭未完成：恢复状态未发布；现有恢复快照保持不变：%w", err))
+				return false, false
+			}
+			skipped = true
+		}
 	}
-	// Publication is the close commit point. A directory-sync or temp-cleanup
-	// error cannot undo it. Complete the close and disclose the exact outcome.
+	// A native warning can run a nested event loop. The worker join can also
+	// deliver changes. Never apply a previous discard decision to new content.
+	if !valid() || !plan.remove() {
+		a.report(errors.Join(errors.New("关闭期间标签或内容已变化，请检查后重新关闭"), err))
+		return false, false
+	}
 	a.lastPersistError = ""
-	a.cancelReopen()
-	for len(a.Tabs) > 0 {
-		a.removeTab(len(a.Tabs) - 1)
-	}
 	a.cancelAutosave()
 	a.persistPending = false
-	if err != nil {
+	if skipped {
+		a.reportPersistFailure(fmt.Errorf("已关闭，恢复记录未更新；下次启动可能恢复旧草稿：%w", err))
+	} else if err != nil {
 		a.report(fmt.Errorf("关闭已提交，恢复文件已发布：%w", err))
 	}
-	return true
+	return true, err != nil
 }

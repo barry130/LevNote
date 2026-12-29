@@ -34,6 +34,9 @@ type drawioPointerGesture struct {
 	shape                              drawio.ShapeSpec
 	target                             string
 	targetBlocked                      bool
+	exit, entry                        drawio.Port
+	reconnect                          *drawio.Edge
+	changeSource, portClick            bool
 }
 
 func (g *drawioPointerGesture) tool() bool {
@@ -67,6 +70,12 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 		return v.moveDrawioPointer(ev)
 	}
 	localX, localY := ev.X-v.canvasRect.X, ev.Y-v.canvasRect.Y
+	if ev.Button == 0 && ev.Mods == 0 && ev.Clicks < 2 {
+		if handles := v.connectionHandles(localX, localY, true); handles.hit {
+			v.beginHandleDrag(ev, g, handles)
+			return true
+		}
+	}
 	id, hit := v.drawioNodeAt(localX, localY)
 	edge, edgeHit := v.drawioEdgeAt(localX, localY, id)
 	hit = hit && !edgeHit
@@ -97,6 +106,9 @@ func (v *view) drawioPointerDown(ev ui.InputEvent) bool {
 			}
 			v.setDrawioSingle(edge)
 			v.refreshLabelDraft()
+			if ev.Clicks >= 2 {
+				v.focusLabel()
+			}
 			return true
 		}
 		v.cancelGraphGesture()
@@ -152,6 +164,9 @@ func (v *view) moveDrawioPointer(ev ui.InputEvent) bool {
 	}
 	g.currentX, g.currentY = ev.X, ev.Y
 	if g.tool() {
+		if max(abs32(ev.X-g.startX), abs32(ev.Y-g.startY)) >= 4 {
+			g.portClick = false
+		}
 		v.previewDrawioTool(ev)
 		return true
 	}
@@ -227,11 +242,19 @@ func (v *view) endDrawioPointer(ev ui.InputEvent) bool {
 		v.moveDrawioPointer(ev)
 	}
 	g := v.drawGesture
+	if !ev.Canceled && g.portClick && v.drawioGestureCurrent(g) {
+		// A tap arms the same port for a second click on the target.
+		v.drawGesture.portClick, v.drawGesture.pressed = false, false
+		return true
+	}
 	v.cancelGraphGesture()
 	if ev.Canceled || !g.moved || !v.drawioGestureCurrent(g) {
 		return true
 	}
 	if g.tool() {
+		if g.reconnect != nil && max(abs32(ev.X-g.startX), abs32(ev.Y-g.startY)) < 4 {
+			return true
+		}
 		if g.pressed {
 			v.commitDrawioTool(g)
 		}
@@ -292,6 +315,9 @@ func (v *view) drawioPreviewPosition(node drawio.Node) (float64, float64, bool) 
 
 func (v *view) drawDrawioGesture(p *ui.Painter, canvas ui.Rect, theme *ui.Theme) {
 	g := v.drawGesture
+	if g.kind == drawioNoGesture && !v.panning {
+		v.linkHandles.draw(p, canvas, theme)
+	}
 	if g.tool() {
 		v.drawDrawioTool(p, canvas, theme)
 	}

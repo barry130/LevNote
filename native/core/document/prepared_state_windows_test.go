@@ -57,6 +57,83 @@ func TestPrivateStateRetryClassifierOnlyAcceptsDirectOpenSharingErrors(t *testin
 	}
 }
 
+func TestPrivateTempOpenWaitsOnlyForDirectAccessErrors(t *testing.T) {
+	deny := &os.PathError{Op: "open", Path: ".levnote-save-123", Err: syscall.ERROR_ACCESS_DENIED}
+	wait := replaceRetryWait
+	defer func() { replaceRetryWait = wait }()
+	waits := 0
+	replaceRetryWait = func(time.Duration) { waits++ }
+	if err := retryPrivateTempOpen(func() error {
+		switch waits {
+		case 0:
+			return deny
+		case 1:
+			return &privateStateFileOpenError{err: deny}
+		}
+		return nil
+	}); err != nil || waits != 2 {
+		t.Fatalf("transient access denial: waits=%d err=%v", waits, err)
+	}
+	waits = 0
+	if err := retryPrivateTempOpen(func() error { return deny }); err != deny || waits != replaceRetryAttempts-1 {
+		t.Fatalf("permanent denial: waits=%d err=%v", waits, err)
+	}
+	for _, failure := range []error{
+		errors.Join(errors.New("identity changed"), deny),
+		&os.PathError{Op: "write", Path: deny.Path, Err: syscall.ERROR_ACCESS_DENIED},
+		&os.PathError{Op: "open", Path: deny.Path, Err: syscall.ERROR_FILE_NOT_FOUND},
+	} {
+		waits = 0
+		if err := retryPrivateTempOpen(func() error { return failure }); err != failure || waits != 0 {
+			t.Fatalf("retried unrelated error: waits=%d err=%v", waits, err)
+		}
+	}
+}
+
+func TestPreparedPrivateStateRetriesTempSharingAndRejectsReplacement(t *testing.T) {
+	for _, replace := range []bool{false, true} {
+		target := filepath.Join(t.TempDir(), "session.json")
+		if err := os.WriteFile(target, []byte("old"), 0600); err != nil {
+			t.Fatal(err)
+		}
+		prepared := prepareWindowsPrivateState(t, target, "new")
+		release := denyWindowsReadAllowReplace(t, prepared.tempPath)
+		defer release()
+		wait := replaceRetryWait
+		defer func() { replaceRetryWait = wait }()
+		waits := 0
+		replaceRetryWait = func(time.Duration) {
+			waits++
+			release()
+			if replace {
+				if err := os.Rename(prepared.tempPath, prepared.tempPath+".former"); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(prepared.tempPath, []byte("new"), 0600); err != nil {
+					t.Fatal(err)
+				}
+			}
+		}
+		err := prepared.Commit(nil)
+		replaceRetryWait = wait
+		if waits != 1 || (err != nil) != replace {
+			t.Fatalf("replaced=%v waits=%d commit=%v", replace, waits, err)
+		}
+		want := "new"
+		if replace {
+			want = "old"
+			if prepared.Abort() == nil {
+				t.Fatal("accepted a replacement temporary file for cleanup")
+			}
+		} else if err := prepared.Abort(); err != nil {
+			t.Fatal(err)
+		}
+		if got, readErr := os.ReadFile(target); readErr != nil || string(got) != want {
+			t.Fatalf("target=%q err=%v", got, readErr)
+		}
+	}
+}
+
 func TestDenyReadAllowDeleteStillAllowsRealReplaceFileW(t *testing.T) {
 	dir := t.TempDir()
 	target := filepath.Join(dir, "session.json")
@@ -202,7 +279,7 @@ func TestPreparedPrivateStateRejectsIdentityOrOwnerChangeDuringReadWait(t *testi
 						t.Fatal(err)
 					}
 					if after := privateStateTestInfo(t, target); os.SameFile(prepared.targetInfo, after) {
-					t.Fatal("wait fixture did not replace target file identity")
+						t.Fatal("wait fixture did not replace target file identity")
 					}
 				case "temp":
 					if err := os.Rename(prepared.tempPath, prepared.tempPath+".old"); err != nil {

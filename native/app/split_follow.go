@@ -9,6 +9,7 @@ type splitFollowState struct {
 	initialized bool
 	enabled     bool
 	hasPosition bool
+	resuming    bool
 	tabID       int
 	inputEpoch  uint64
 	viewEpoch   uint64
@@ -30,6 +31,7 @@ func (s *splitFollowState) isEnabled() bool {
 func (s *splitFollowState) toggle() {
 	s.enabled = !s.isEnabled()
 	s.hasPosition = false
+	s.resuming = false
 }
 
 func (s *splitFollowState) remember(tab *Tab, version uint64, source, caret int) {
@@ -58,7 +60,7 @@ func (a *App) splitFollowButton(c *ui.Context, t *Tab) {
 	}
 }
 
-func (a *App) followSplitSource(c *ui.Context, t *Tab) {
+func (a *App) followSplitSource(sourcePane ui.Element, t *Tab) {
 	if t == nil || t.Mode != "split" || t.Adapter == nil || t.Adapter.ID != "markdown" ||
 		t.Doc == nil || t.Doc.Buffer == nil || t.Editor == nil || t.View == nil || t.Editor.Buffer != t.Doc.Buffer {
 		a.splitFollow.hasPosition = false
@@ -99,6 +101,22 @@ func (a *App) followSplitSource(c *ui.Context, t *Tab) {
 	pureSelection := buffer.HasSelection() && !versionChanged
 	followCaret := focused && !pureSelection && (versionChanged || caretChanged)
 	readingRestored := t.reading.valid && t.reading.stamp == buffer.ChangeStamp()
+	if readingRestored || identityChanged || versionChanged {
+		state.resuming = readingRestored
+	}
+	// The UI can build more than once before the first paint. A wrapped
+	// source pane learns its width and reveals its selection at paint time.
+	// Baseline that viewport so it cannot undo an explicit reader jump.
+	if state.resuming {
+		sourcePane.DrawOver(func(*ui.Painter, ui.Rect) {
+			if state.resuming && t == a.Current() && state.tabID == t.ID && state.inputEpoch == t.inputEpoch {
+				state.resuming = false
+				if top, ok := t.Editor.IndexForPoint(ui.Point{Y: 12}); ok {
+					state.source = top
+				}
+			}
+		})
+	}
 	if followCaret {
 		reader.FollowReadingSource(selection.Head, true)
 	} else if identityChanged && hostChanged && !readingRestored {

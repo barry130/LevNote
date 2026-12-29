@@ -111,6 +111,40 @@ func retryPrivateStateTargetRead(unchanged, owner func() error, retryable func(e
 	}
 }
 
+// Windows scanners can briefly deny access to a newly created temp. Retry
+// only that open, never the writer, the baseline capture or a failed check.
+func retryPrivateTempOpen(open func() error) error {
+	for waits := 0; ; waits++ {
+		err := open()
+		if err == nil || waits >= privateStateTargetReadWaitBudget() {
+			return err
+		}
+		cause := err
+		if read, ok := err.(*privateStateFileOpenError); ok {
+			cause = read.err
+		}
+		pathErr, ok := cause.(*os.PathError)
+		if !ok || pathErr.Op != "open" || !(errors.Is(pathErr, os.ErrPermission) || privateStateSharingViolation(pathErr)) {
+			return err
+		}
+		privateStateTargetReadWait()
+	}
+}
+
+func (p *PreparedPrivateState) inspectTemp() (os.FileInfo, [sha256.Size]byte, error) {
+	var info os.FileInfo
+	var digest [sha256.Size]byte
+	err := retryPrivateTempOpen(func() error {
+		var readErr error
+		info, digest, readErr = inspectPrivateStateFile(p.tempPath)
+		return readErr
+	})
+	if err == nil && (!os.SameFile(p.tempInfo, info) || info.Size() != p.tempInfo.Size()) {
+		err = errors.New("prepared private-state temporary file changed")
+	}
+	return info, digest, err
+}
+
 // PreparePrivateStateTo leaves the existing recovery file unchanged. A writer
 // failure is detected before the caller needs to stop an existing service.
 func PreparePrivateStateTo(path string, write func(io.Writer) error) (_ *PreparedPrivateState, err error) {
@@ -136,7 +170,12 @@ func PreparePrivateStateTo(path string, write func(io.Writer) error) (_ *Prepare
 	if err != nil {
 		return nil, err
 	}
-	temp, err := os.CreateTemp(dir, ".levnote-save-*")
+	var temp *os.File
+	err = retryPrivateTempOpen(func() error {
+		var openErr error
+		temp, openErr = os.CreateTemp(dir, ".levnote-save-*")
+		return openErr
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -167,10 +206,12 @@ func PreparePrivateStateTo(path string, write func(io.Writer) error) (_ *Prepare
 	if err != nil {
 		return nil, err
 	}
-	p.tempInfo, p.tempDigest, err = inspectPrivateStateFile(p.tempPath)
+	// Keep the original handle's identity for Abort even if reopening fails.
+	info, digest, err := p.inspectTemp()
 	if err != nil {
 		return nil, err
 	}
+	p.tempInfo, p.tempDigest = info, digest
 	return p, nil
 }
 
@@ -184,9 +225,8 @@ func (p *PreparedPrivateState) unchangedOnce() error {
 	if err != nil || !os.SameFile(p.dirInfo, dirInfo) {
 		return errors.Join(errors.New("private-state directory changed during preparation"), err)
 	}
-	tempInfo, tempDigest, err := inspectPrivateStateFile(p.tempPath)
-	if err != nil || !os.SameFile(p.tempInfo, tempInfo) ||
-		tempInfo.Size() != p.tempInfo.Size() || !tempInfo.ModTime().Equal(p.tempInfo.ModTime()) || tempDigest != p.tempDigest {
+	tempInfo, tempDigest, err := p.inspectTemp()
+	if err != nil || !tempInfo.ModTime().Equal(p.tempInfo.ModTime()) || tempDigest != p.tempDigest {
 		return errors.Join(errors.New("prepared private-state temporary file changed"), err)
 	}
 	info, digest, err := inspectPrivateStateFile(p.path)

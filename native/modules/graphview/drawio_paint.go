@@ -54,6 +54,14 @@ func (v *view) diagramTextLayout(id, style, text, family string, width, height f
 		span := ui.Span{Text: boundedLabel(text), Underline: flags&4 != 0, Strikethrough: flags&8 != 0}
 		shape := ui.TextShape{Width: width, Align: align, Balance: height == 0 && width < 180}
 		layout := ui.ShapeRichTextWith([]ui.Span{span}, font, shape)
+		// Only automatic edge captions use a narrow, height-free box. Avoid
+		// stacking a long sentence one or two glyphs at a time between nodes.
+		if shape.Balance {
+			if _, h := layout.Size(); h > 3.5*font.Size*font.LineHeight {
+				shape.Width = min(180, max(width*2, 12*font.Size))
+				layout = ui.ShapeRichTextWith([]ui.Span{span}, font, shape)
+			}
+		}
 		// At fit zoom, keep small labels larger than strict proportional
 		// scaling when the cell permits. Only refine an overflowing layout.
 		floor := max32(6, scaled)
@@ -147,7 +155,7 @@ func (v *view) drawEdgeLabel(p *ui.Painter, edge drawio.Edge, path [][2]float32,
 	gap := abs32(end[0] - start[0])
 	width := float32(180)
 	auto := edge.LabelOffset == (drawio.Point{}) && edge.LabelPosition == (drawio.Point{})
-	if auto && gap > 8 && abs32(end[1]-start[1]) < 32*v.zoom {
+	if auto && gap > 0 && abs32(end[1]-start[1]) < min(gap, 32*v.zoom) {
 		width = clamp32(float32(math.Round(float64(gap)))-3, 16, 180)
 	}
 	layout := v.diagramTextLayout(edge.ID, edge.Style, edge.PlainText, theme.Font, width, 0, ui.Start)
@@ -156,7 +164,10 @@ func (v *view) drawEdgeLabel(p *ui.Painter, edge drawio.Edge, path [][2]float32,
 	}
 	w, h := layout.Size()
 	label := ui.Rect{X: float32(x) - w/2, Y: float32(y) - h/2, W: w, H: h}
-	if width < 180 && (gap < w+16 || len(path) > 2 && gap < w*2) {
+	if width < 180 && w > gap {
+		label.X = (start[0] + end[0] - w) / 2
+		label.Y = v.wideCaptionY(edge, label, min(start[1], end[1]), max(start[1], end[1]))
+	} else if width < 180 && (gap < w+16 || len(path) > 2 && gap < w*2) {
 		// A short link may be narrower than its label plus the arrowhead.
 		label.X = (start[0] + end[0] - w) / 2
 		if w+4 > gap {
@@ -172,6 +183,40 @@ func (v *view) drawEdgeLabel(p *ui.Painter, edge drawio.Edge, path [][2]float32,
 	if !ok {
 		ground = theme.Background
 	}
-	p.Fill(ui.Rect{X: label.X - 2, Y: label.Y - 1, W: w + 4, H: h + 2}, ground, 2)
+	area := ui.Rect{X: label.X - 2, Y: label.Y - 1, W: w + 4, H: h + 2}
+	v.edgeLabels[edge.ID] = area
+	p.Fill(area, ground, 2)
 	p.TextLayout(layout, label.X, label.Y, diagramInk(edge.Style, ground.Over(theme.Background)))
+}
+
+// The edge layer is behind both of its terminals. Move a wide caption into
+// the nearest clear band so the visible text and its hit area stay together.
+func (v *view) wideCaptionY(edge drawio.Edge, label ui.Rect, top, bottom float32) float32 {
+	nodes := v.currentPage().Model.Nodes
+	for _, id := range []string{edge.SourceID, edge.TargetID} {
+		if index, ok := v.nodeIndex[id]; ok {
+			box := v.diagramNodeBox(nodes[index], v.canvasRect)
+			top, bottom = min(top, box.Y), max(bottom, box.Y+box.H)
+		}
+	}
+	above, below := top-label.H-5, bottom+5
+	clear := func(y float32) bool {
+		if y < v.canvasRect.Y || y+label.H > v.canvasRect.Y+v.canvasRect.H {
+			return false
+		}
+		label.Y = y
+		if len(nodes) <= 512 {
+			for _, node := range nodes {
+				box := v.diagramNodeBox(node, v.canvasRect)
+				if intersects(label, box) && !box.Contains(label.X+label.W/2, (top+bottom)/2) {
+					return false
+				}
+			}
+		}
+		return true
+	}
+	if !clear(above) && clear(below) {
+		return below
+	}
+	return above
 }

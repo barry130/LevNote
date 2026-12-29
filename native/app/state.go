@@ -184,6 +184,7 @@ func (a *App) Restore() {
 		if t.Mode == "" {
 			t.Mode = "source"
 		}
+		a.applySourceOptions(t)
 		if restored.ReadingPositionSet && (t.Mode == "preview" || t.Mode == "split") {
 			t.rememberReadingOffset(restored.ReadingOffset)
 		}

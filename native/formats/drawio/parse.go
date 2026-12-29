@@ -602,7 +602,7 @@ func (p *xmlParser) parseModel(start xml.StartElement, startTag, endTag, depth i
 				p.stacks[p.pageIndex] = stack
 			}
 			nodeIndex := model.NodeIndex()
-			model.Bounds = computeBounds(model.Nodes, model.Edges, nodeIndex)
+			model.Bounds = model.computeBounds(nodeIndex)
 			p.validateEdgeEndpoints(model, nodeIndex)
 			return model, modelEnd, rootClose, nil
 		}
@@ -732,6 +732,7 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 	style := attrValue(start, "style")
 	vertex := isTruthy(attrValue(start, "vertex"))
 	edgeCell := isTruthy(attrValue(start, "edge"))
+	locked := isTruthy(attrValue(start, "locked")) || !enabledByDefault(attrValue(start, "visible"))
 	// Many editors set html=1 even on empty connectors and plain labels.
 	// Decoding an entity is lossless. Only actual markup needs a warning.
 	plain := plainLabel(text)
@@ -742,18 +743,20 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 	}
 	a11GeometryInvalid := false
 	node := Node{
-		ID:            id,
-		Text:          text,
-		PlainText:     plain,
-		HTML:          htmlMode,
-		Shape:         inferShape(style, vertex),
-		Parent:        parent,
-		Style:         style,
-		startTagStart: startTag,
-		startTagEnd:   endTag,
-		endOffset:     endTag,
-		geometryStart: -1,
-		geometryEnd:   -1,
+		ID:               id,
+		Text:             text,
+		PlainText:        plain,
+		HTML:             htmlMode,
+		Shape:            inferShape(style, vertex),
+		Parent:           parent,
+		Style:            style,
+		positionDisabled: locked || isTruthy(attrValue(start, "collapsed")),
+		nonConnectable:   !enabledByDefault(attrValue(start, "connectable")),
+		startTagStart:    startTag,
+		startTagEnd:      endTag,
+		endOffset:        endTag,
+		geometryStart:    -1,
+		geometryEnd:      -1,
 	}
 	edge := Edge{
 		ID:            id,
@@ -769,6 +772,11 @@ func (p *xmlParser) parseCell(start xml.StartElement, startTag, endTag, depth in
 		endOffset:     endTag,
 		geometryStart: -1,
 		geometryEnd:   -1,
+	}
+	if edgeCell {
+		edge.reconnectDisabled = locked || !enabledByDefault(attrValue(start, "disconnectable"))
+		edge.LabelReadOnly = locked || isTruthy(styleValue(style, "locked")) ||
+			!enabledByDefault(attrValue(start, "editable")) || !enabledByDefault(styleValue(style, "editable"))
 	}
 	if markup {
 		message := "HTML label is preserved verbatim and rendered as escaped plain text"
@@ -1418,8 +1426,16 @@ func (p *xmlParser) validateEdgeEndpoints(model Model, known map[string]int) {
 	}
 }
 
-func computeBounds(nodes []Node, edges []Edge, nodeIndex map[string]int) Rect {
-	if len(nodes) == 0 && len(edges) == 0 {
+func (m *Model) node(nodeIndex map[string]int, id string) *Node {
+	index, ok := nodeIndex[id]
+	if !ok {
+		return nil
+	}
+	return &m.Nodes[index]
+}
+
+func (m *Model) computeBounds(nodeIndex map[string]int) Rect {
+	if len(m.Nodes) == 0 && len(m.Edges) == 0 {
 		return Rect{}
 	}
 	minX, minY := math.Inf(1), math.Inf(1)
@@ -1433,19 +1449,26 @@ func computeBounds(nodes []Node, edges []Edge, nodeIndex map[string]int) Rect {
 		maxX = math.Max(maxX, x)
 		maxY = math.Max(maxY, y)
 	}
-	for _, node := range nodes {
+	for _, node := range m.Nodes {
 		include(node.X, node.Y)
 		include(node.X+node.Width, node.Y+node.Height)
 	}
-	for _, edge := range edges {
+	var scratch [6]Point
+	for _, edge := range m.Edges {
+		source, target := m.node(nodeIndex, edge.SourceID), m.node(nodeIndex, edge.TargetID)
 		// A stored point is a fallback and can be stale after a node moves.
-		if _, attached := nodeIndex[edge.SourceID]; !attached && edge.SourcePoint != nil {
+		if source == nil && edge.SourcePoint != nil {
 			include(edge.SourcePoint.X, edge.SourcePoint.Y)
 		}
-		if _, attached := nodeIndex[edge.TargetID]; !attached && edge.TargetPoint != nil {
+		if target == nil && edge.TargetPoint != nil {
 			include(edge.TargetPoint.X, edge.TargetPoint.Y)
 		}
-		for _, point := range edge.Points {
+		points := edge.Points
+		// Automatic bends can extend beyond every shape on the page.
+		if len(points) == 0 && styleValue(edge.Style, "edgeStyle") == "orthogonalEdgeStyle" {
+			points = edge.RouteOn(scratch[:0], source, target, m)
+		}
+		for _, point := range points {
 			include(point.X, point.Y)
 		}
 	}
@@ -1556,6 +1579,10 @@ func (n Node) HasHTMLMarkup() bool {
 	return slices.Contains(n.Unsupported, unsupportedHTMLLabel)
 }
 
+func (e Edge) HasHTMLMarkup() bool {
+	return slices.Contains(e.Unsupported, unsupportedHTMLLabel)
+}
+
 // Strip tags before decoding entities so escaped text remains literal. A
 // comparison such as "x < 2, y > 3" must not consume the text in between.
 func plainLabel(value string) string {
@@ -1593,7 +1620,15 @@ func plainLabel(value string) string {
 // EncodePlainText converts inspector input to the label value expected by
 // UpdateText. Only an explicit HTML style persists across label changes.
 func (n Node) EncodePlainText(value string) string {
-	if isTruthy(styleValue(n.Style, "html")) {
+	return encodeLabelText(n.Style, value)
+}
+
+func (e Edge) EncodePlainText(value string) string {
+	return encodeLabelText(e.Style, value)
+}
+
+func encodeLabelText(style, value string) string {
+	if isTruthy(styleValue(style, "html")) {
 		return html.EscapeString(value)
 	}
 	return value

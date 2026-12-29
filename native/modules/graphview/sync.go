@@ -224,16 +224,25 @@ func (v *view) selectedMindNode() *mindmap.Node {
 }
 
 func (v *view) selectedDrawioNode() *drawio.Node {
-	if v.drawioMultiSelected() {
+	page := v.currentPage()
+	if v.drawioMultiSelected() || page == nil || v.selectedID == "" {
 		return nil
 	}
-	if v.diagram == nil || v.pageIndex < 0 || v.pageIndex >= len(v.diagram.Pages) {
+	v.ensureNodeIndex(page)
+	if index, ok := v.nodeIndex[v.selectedID]; ok {
+		return &page.Model.Nodes[index]
+	}
+	return nil
+}
+
+func (v *view) selectedDrawioEdge() *drawio.Edge {
+	page := v.currentPage()
+	if page == nil || v.selectedID == "" || len(v.drawSelection.ids) != 0 {
 		return nil
 	}
-	for index := range v.diagram.Pages[v.pageIndex].Model.Nodes {
-		node := &v.diagram.Pages[v.pageIndex].Model.Nodes[index]
-		if node.ID == v.selectedID {
-			return node
+	for i := range page.Model.Edges {
+		if page.Model.Edges[i].ID == v.selectedID {
+			return &page.Model.Edges[i]
 		}
 	}
 	return nil

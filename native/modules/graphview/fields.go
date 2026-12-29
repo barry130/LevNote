@@ -16,6 +16,7 @@ const (
 	fieldNote
 	fieldHyperLink
 	fieldDrawioLabel
+	fieldDrawioEdgeLabel
 )
 
 func (field nodeField) inputLabel() string {
@@ -24,6 +25,8 @@ func (field nodeField) inputLabel() string {
 		return "节点备注（纯文本）"
 	case fieldHyperLink:
 		return "节点链接（本地）"
+	case fieldDrawioEdgeLabel:
+		return "连线文字"
 	default:
 		return "节点文本"
 	}

@@ -121,7 +121,7 @@ func diagramCellWorldCenter(page *drawio.Page, id string) (float64, float64, boo
 				target = node
 			}
 		}
-		path := edge.Route(nil, source, target)
+		path := edge.RouteOn(nil, source, target, &page.Model)
 		return drawio.PolylineMidpoint(len(path), func(i int) drawio.Point {
 			return path[i]
 		})

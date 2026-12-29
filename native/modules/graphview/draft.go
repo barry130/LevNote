@@ -105,14 +105,13 @@ func (v *view) refreshDraft() {
 		}
 		value, present = mindmapField(node, field)
 		source = value
+	} else if node := v.selectedDrawioNode(); node != nil {
+		value, source, field = node.PlainText, node.Text, fieldDrawioLabel
+	} else if edge := v.selectedDrawioEdge(); edge != nil {
+		value, source, field = edge.PlainText, edge.Text, fieldDrawioEdgeLabel
 	} else {
-		node := v.selectedDrawioNode()
-		if node == nil {
-			v.clearDraft()
-			return
-		}
-		value, source = node.PlainText, node.Text
-		field = fieldDrawioLabel
+		v.clearDraft()
+		return
 	}
 	pageID, pageName, pageCount := "", "", 0
 	if page := v.currentPage(); page != nil {
@@ -127,6 +126,7 @@ func (v *view) refreshDraft() {
 	input := editor.New(text.New(value))
 	input.ShapeLimit = 512
 	input.LineNumbers = false
+	input.SoftWrap = v.kind == kindDrawio
 	input.Label, input.MinHeight, input.FontSize = field.inputLabel(), 48, 13
 	input.OnError = v.setDraftError
 	d := &fieldDraft{nodeID: v.selectedID, pageID: pageID, pageName: pageName, pageIndex: v.pageIndex, pageCount: pageCount, version: v.host.Buffer.Version(), buffer: v.host.Buffer, field: field, sourcePresent: present, base: value, sourceBase: source, input: input, pendingKnown: true, pendingVersion: input.Buffer.Version()}
@@ -170,6 +170,25 @@ func (v *view) focusTopic() {
 		return
 	}
 	v.focusLabel()
+}
+
+func (d *fieldDraft) encodedDiagramLabel(model *drawio.Model, value string) (string, error) {
+	// An external edit may reuse a cell ID for a different kind of object.
+	switch d.field {
+	case fieldDrawioLabel:
+		for _, node := range model.Nodes {
+			if node.ID == d.nodeID && node.Text == d.sourceBase {
+				return node.EncodePlainText(value), nil
+			}
+		}
+	case fieldDrawioEdgeLabel:
+		for _, edge := range model.Edges {
+			if edge.ID == d.nodeID && edge.Text == d.sourceBase {
+				return edge.EncodePlainText(value), nil
+			}
+		}
+	}
+	return "", ErrDraftConflict
 }
 
 func (v *view) draftPage(document *drawio.Document, draft *fieldDraft) (int, error) {
@@ -303,22 +322,7 @@ func (v *view) flushOrdinaryField() (receipt fieldFlushReceipt, result error) {
 		if err == nil {
 			page, err = v.draftPage(candidate, d)
 			if err == nil {
-				p := candidate.Pages[page]
-				found := false
-				for _, node := range p.Model.Nodes {
-					if node.ID == d.nodeID {
-						found = true
-						if node.Text != d.sourceBase {
-							err = ErrDraftConflict
-						} else {
-							sourceValue = node.EncodePlainText(value)
-						}
-						break
-					}
-				}
-				if !found {
-					err = ErrDraftConflict
-				}
+				sourceValue, err = d.encodedDiagramLabel(&candidate.Pages[page].Model, value)
 				if err == nil {
 					err = candidate.UpdateText(page, d.nodeID, sourceValue)
 				}

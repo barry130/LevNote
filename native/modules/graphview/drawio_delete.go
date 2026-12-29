@@ -193,9 +193,13 @@ func (v *view) drawioEdgeAt(localX, localY float32, vertex string) (string, bool
 	for _, edge := range page.Model.Edges {
 		segments := len(edge.Points) + 1
 		if graphStyleValue(edge.Style, "edgeStyle") == "orthogonalEdgeStyle" {
-			// A diagonal leg adds a bend. With no authored waypoint the two
-			// terminal directions can require two bends instead of one.
-			segments = max(3, 2*segments)
+			// Authored legs add at most one bend. Back-facing ports without
+			// waypoints can take four bends around the terminal shapes.
+			if len(edge.Points) == 0 {
+				segments = 5
+			} else {
+				segments *= 2
+			}
 		}
 		if segments > remaining {
 			return "", false
@@ -208,6 +212,9 @@ func (v *view) drawioEdgeAt(localX, localY float32, vertex string) (string, bool
 			break
 		}
 		edge := page.Model.Edges[layer.Edge]
+		if label, ok := v.edgeLabels[edge.ID]; ok && label.Contains(localX+v.canvasRect.X, localY+v.canvasRect.Y) {
+			return edge.ID, true
+		}
 		points, ok := v.diagramEdgePoints(edge, canvas)
 		if !ok || !polylineVisible(points, canvas) {
 			continue
