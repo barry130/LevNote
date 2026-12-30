@@ -114,6 +114,7 @@ func (v *View) clearDraft() bool {
 	if draft != nil {
 		draft.OnChange = nil
 		draft.OnBoundaryKey = nil
+		draft.PreviewPaste = nil
 		draft.PlanLineKey = nil
 		releaseErrors = releaseDraftView(draft)
 	}

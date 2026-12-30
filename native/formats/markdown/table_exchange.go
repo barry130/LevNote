@@ -140,6 +140,30 @@ func planTSVReplacement(source string, span SourceRange, selected string) (strin
 	return replacement, nil
 }
 
+// Read one physical row at a time. Quoted tabs fit a pipe cell but a
+// quoted line break would create another row. Return Markdown cell text.
+func readTSVRow(content string, row int) ([]string, error) {
+	if content == "" {
+		return []string{""}, nil
+	}
+	reader := csv.NewReader(strings.NewReader(content))
+	reader.Comma = '\t'
+	fields, err := reader.Read()
+	if err != nil {
+		return nil, fmt.Errorf("TSV 第 %d 行引号格式有误或单元格内有换行，请先调整为单行", row+1)
+	}
+	for col, field := range fields {
+		if strings.Trim(field, " \t") != field || strings.ContainsRune(field, 0) {
+			return nil, fmt.Errorf("第 %d 行第 %d 列含首尾空白或空字符，Markdown 表格无法保留，请先调整", row+1, col+1)
+		}
+		fields[col] = tablePipeEscapes(field, true)
+		if len(fields[col]) > maxTableCellTextBytes {
+			return nil, fmt.Errorf("第 %d 行第 %d 列转义后超过 %d 字节", row+1, col+1, maxTableCellTextBytes)
+		}
+	}
+	return fields, nil
+}
+
 func formatTSVRows(selected string, lines []line, defaultEnding string) (string, int, error) {
 	var out strings.Builder
 	columns := 0
@@ -147,13 +171,9 @@ func formatTSVRows(selected string, lines []line, defaultEnding string) (string,
 		if line.content == "" {
 			return "", 0, fmt.Errorf("TSV 第 %d 行为空，请保留各列之间的制表符", row+1)
 		}
-		// Read one physical row at a time. A quoted tab is representable in
-		// a pipe cell, but a quoted line break would create another row.
-		reader := csv.NewReader(strings.NewReader(line.content))
-		reader.Comma = '\t'
-		fields, err := reader.Read()
+		fields, err := readTSVRow(line.content, row)
 		if err != nil {
-			return "", 0, fmt.Errorf("TSV 第 %d 行引号格式有误或单元格内有换行，请先调整为单行", row+1)
+			return "", 0, err
 		}
 		if row == 0 {
 			columns = len(fields)
@@ -165,14 +185,7 @@ func formatTSVRows(selected string, lines []line, defaultEnding string) (string,
 			return "", 0, fmt.Errorf("TSV 第 %d 行有 %d 列，表头有 %d 列，请对齐列数", row+1, len(fields), columns)
 		}
 		out.WriteByte('|')
-		for col, field := range fields {
-			if strings.Trim(field, " \t") != field || strings.ContainsRune(field, 0) {
-				return "", 0, fmt.Errorf("第 %d 行第 %d 列含首尾空白或空字符，Markdown 表格无法保留，请先调整", row+1, col+1)
-			}
-			value := tablePipeEscapes(field, true)
-			if len(value) > maxTableCellTextBytes {
-				return "", 0, fmt.Errorf("第 %d 行第 %d 列转义后超过 %d 字节", row+1, col+1, maxTableCellTextBytes)
-			}
+		for _, value := range fields {
 			out.WriteByte(' ')
 			out.WriteString(value)
 			out.WriteString(" |")

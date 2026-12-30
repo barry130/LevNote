@@ -14,7 +14,7 @@ func (v *View) drawTableCellText(c *ui.Context, preview previewSnapshot, row pre
 	switch {
 	case !ok || value == "":
 		text = ui.Text(c, tableVisibleCell(value, ok)).TextColor(c.Theme().TextMuted)
-	case len(spansWithin(v.notes.rows[rowRef.Range], field)) > 0:
+	case value == preview.doc.Raw()[field.Start:field.End] && len(spansWithin(v.notes.rows[rowRef.Range], field)) > 0:
 		// Match cell-local formatting to the note scanner's source bytes.
 		// The usual line cap would hide links at the end of long cells.
 		maxLines = 0

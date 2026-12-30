@@ -65,6 +65,7 @@ type tableCellEdit struct {
 	target tableCellTarget
 	label  string
 	reveal bool
+	paste  *tablePastePreview
 }
 
 type tableCellContext struct {
@@ -383,9 +384,12 @@ func (v *View) openTableCellDraft(context tableCellContext, target tableCellTarg
 
 	draft := editor.New(text.New(v.editBase))
 	draft.ShapeLimit = tableCellMaxDraftBytes
+	draft.SetSoftWrap(true)
 	draft.MinHeight = 48
 	draft.LineNumbers = false
 	draft.Label = v.cellEdit.label
+	draft.OnBoundaryKey = func(key ui.Key) bool { return v.tableBoundaryKey(draft, key) }
+	draft.PreviewPaste = func(value string) (bool, error) { return v.previewTablePaste(draft, value) }
 	draft.OnError = func(err error) { v.reportDraftInputError(draft, err) }
 	draft.OnChange = func() {
 		if v.draft != draft {

@@ -87,6 +87,7 @@ type View struct {
 	referencePointerUpRowID        uint64
 	referenceGestureBuiltRowID     uint64
 	tableEditActivation            tableEditTarget
+	tableCopy                      *tableCopyReceipt
 	tablePointerUpBuffer           *text.Buffer
 	tablePointerUpRowID            uint64
 	tableGestureBuiltRowID         uint64
@@ -225,6 +226,7 @@ func (v *View) Release() {
 	v.linkReleased++
 	v.linkPointerUp, v.linkGestureBuilt, v.linkPointerContinuation = false, false, false
 	v.tableActionReleased++
+	v.tableCopy = nil
 	v.tableActionPress = tableActionGesture{}
 	v.tableActionPointerContinuation = false
 	v.tableActionError = nil
@@ -665,6 +667,7 @@ func (v *View) Draw(c *ui.Context) {
 			v.addParagraph()
 		}
 	})
+	v.drawTablePaste(c)
 	v.pictureZoom(c.Key("picture-zoom"))
 	// A release whose pressed row disappeared before Clicked is finished after
 	// this pass. A visible matching button consumes it above when MyGo queues
@@ -715,10 +718,13 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 	if editorHeight <= 0 {
 		editorHeight = max(48, min(80, float32(draft.Buffer.LineCount())*22+24))
 	}
-	writing := v.writingDraft()
-	maxWritingHeight := min(float32(182), max(55, v.readingHeight-275))
-	if writing {
-		editorHeight = min(maxWritingHeight, max(52, draft.ContentHeight()))
+	autoHeight := v.writingDraft() || v.cellEdit != nil
+	maxFieldHeight := min(float32(182), max(55, v.readingHeight-275))
+	if v.cellEdit != nil {
+		maxFieldHeight = min(maxFieldHeight, 110)
+	}
+	if autoHeight {
+		editorHeight = min(maxFieldHeight, max(52, draft.ContentHeight()))
 	}
 	var panel ui.Element
 	if compact {
@@ -735,7 +741,11 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 				ui.Text(c, v.tableAlignmentPanelTitle(v.cellEdit)).FontSize(11).Bold().TextColor(c.Theme().TextMuted).
 					MaxLines(1).Ellipsis("…").Tooltip(v.cellEdit.label)
 				if !compact || v.draftError == nil && v.tableActionError == nil {
-					ui.Text(c, tableCellStagedNotice).FontSize(11).TextColor(c.Theme().TextMuted).
+					notice := "Ctrl+V 粘贴表格数据"
+					if v.pendingDraft() {
+						notice = "草稿 · 换格或保存时应用"
+					}
+					ui.Text(c, notice).Label(tableCellStagedNotice).FontSize(11).TextColor(c.Theme().TextMuted).
 						SingleLine().Description(tableCellSessionHint).Tooltip(tableCellStagedNotice + "\n" + tableCellSessionHint)
 				}
 			})
@@ -743,11 +753,11 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		draft.ReadOnly = v.host.ReadOnly && !v.pendingDraft()
 		revealActions := false
 		draftBox := ui.Box(c).Height(editorHeight)
-		if writing {
+		if autoHeight {
 			draftBox.DrawOver(func(_ *ui.Painter, _ ui.Rect) {
 				// Wrapped row counts settle only after the field is painted at
 				// its current width. Resize on the next frame if needed.
-				if v.ownsDraft(owner) && editorHeight != min(maxWritingHeight, max(52, draft.ContentHeight())) {
+				if v.ownsDraft(owner) && editorHeight != min(maxFieldHeight, max(52, draft.ContentHeight())) {
 					c.Invalidate()
 				}
 			})
@@ -760,28 +770,12 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		if !v.ownsDraft(owner) {
 			return
 		}
-		if v.cellEdit != nil && !v.host.ReadOnly {
-			// Scope Tab to the editor. F6 still moves to the button strip,
-			// where the toolkit owns focus traversal.
-			forward := draftBox.Shortcut(0, ui.KeyTab)
-			backward := draftBox.Shortcut(ui.Shift, ui.KeyTab)
-			actions := draftBox.Shortcut(0, ui.KeyF6)
-			_, composing := draft.MarkedRange()
-			if (forward || backward) && !composing && !c.ShortcutRepeated() {
-				step := 1
-				if backward {
-					step = -1
-				}
-				g := v.captureTableAction(tableAction{kind: tableActionStep, step: step}, v.cellEdit, draft)
-				if g.nextCellIndex() >= 0 {
-					_ = v.activateTableAction(g)
-					c.Invalidate()
-					if !v.ownsDraft(owner) {
-						return
-					}
-				}
+		if v.cellEdit != nil && v.cellEdit.paste == nil && !v.host.ReadOnly {
+			v.bindTableEntryKeys(c, draftBox, draft)
+			if !v.ownsDraft(owner) {
+				return
 			}
-			if actions && !composing {
+			if draftBox.Shortcut(0, ui.KeyF6) && !draft.CompositionActive() {
 				v.tableActionHandle.Focus()
 				revealActions = compact
 			}
@@ -862,7 +856,8 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 			if v.cellEdit != nil {
 				finishFace, discardFace, recoverFace = "完成", "放弃", "恢复"
 			}
-			if ui.PrimaryButton(c, finishFace).Label("完成编辑").Height(26).Clicked() || c.Shortcut(ui.Cmd, ui.KeyEnter) || c.Shortcut(0, ui.KeyEscape) {
+			previewing := v.cellEdit != nil && v.cellEdit.paste != nil
+			if ui.PrimaryButton(c, finishFace).Label("完成编辑").Height(26).Clicked() || !previewing && (c.Shortcut(ui.Cmd, ui.KeyEnter) || c.Shortcut(0, ui.KeyEscape)) {
 				v.commit()
 			}
 			if !v.ownsDraft(owner) {
@@ -878,7 +873,7 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 				v.DiscardDraft()
 			}
 			if v.ownsDraft(owner) && v.cellEdit != nil {
-				v.drawTableActionHint(c, compact)
+				v.drawTableActionHint(c, compact || v.tableViewport < 520)
 			}
 		})
 		if v.ownsDraft(owner) {

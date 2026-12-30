@@ -64,10 +64,14 @@ type Editor struct {
 	Copy          func(string) error
 	// CopyThen, when supplied by a host, must call done on the UI goroutine.
 	// The default native path also waits for confirmed clipboard success.
-	CopyThen   func(string, func(error))
-	Paste      func() (string, error)
-	Highlight  func(line string) []ui.Span
-	CaretBlink bool
+	CopyThen func(string, func(error))
+	Paste    func() (string, error)
+	// PreviewPaste may claim a validated clipboard read for a host preview.
+	// Only stage the preview here. Mutations and focus changes must wait for
+	// a separate host action after this input delivery finishes.
+	PreviewPaste func(string) (bool, error)
+	Highlight    func(line string) []ui.Span
+	CaretBlink   bool
 
 	handle                       ui.Handle
 	services                     ui.Services
@@ -1220,6 +1224,17 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 		if err := e.clipboardIssue(target); err != nil {
 			a.failClipboard(err)
 			return true
+		}
+		if preview := e.PreviewPaste; preview != nil {
+			claimed, err := preview(value)
+			if err != nil {
+				a.failClipboard(err)
+				return true
+			}
+			if claimed {
+				e.services.Invalidate()
+				return true
+			}
 		}
 		e.replaceInputAction(a, nil, value)
 		return true

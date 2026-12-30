@@ -11,7 +11,7 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-const tableActionHint = "Tab 下一格，末格增行 · Shift+Tab 上一格 · F6 表格操作 · 单元格与增行可分别撤销。"
+const tableActionHint = "Tab 下一格 · Enter 下一行 · 加 Shift 反向 · 方向键在边界换格 · F6 表格操作。末格按 Tab 或末行按 Enter 增行，可单独撤销。"
 const tableActionComposingHint = "请先确认输入法组合，再按 F6 进入表格操作。"
 const tableHeaderHint = "表头不能删除；请选中数据行。"
 
@@ -25,6 +25,7 @@ const (
 	tableActionColumn
 	tableActionSort
 	tableActionStep
+	tableActionPaste
 )
 
 type tableAction struct {
@@ -34,9 +35,13 @@ type tableAction struct {
 	column    markdown.TableColumnAction
 	ascending bool
 	step      int
+	paste     *markdown.TablePastePlan
 }
 
 func (a tableAction) refusal() string {
+	if a.kind == tableActionPaste {
+		return "表格粘贴未完成"
+	}
 	if a.kind == tableActionStep {
 		return "切换单元格未完成"
 	}
@@ -123,6 +128,17 @@ func (v *View) tableActionGestureCurrent(g tableActionGesture) bool {
 		g.column >= 0 && g.column < g.edit.target.columns && g.edit.target.alignments[g.column] == g.alignment
 }
 
+// Call only after prepareTableCellDraft has validated this gesture's table.
+// Forecast the exact post-Flush source without consuming a pending draft.
+func (g tableActionGesture) sourceAfterCell(plan tableCellPlan) string {
+	source := g.buffer.String()
+	if !plan.changed {
+		return source
+	}
+	start := plan.tableRange.Start
+	return source[:start] + plan.tableSource + source[start+len(g.edit.target.tableSource):]
+}
+
 func (v *View) activateTableAction(g tableActionGesture) (err error) {
 	written := false
 	receipt := tableActionReceipt{version: g.version, selection: g.selection}
@@ -153,6 +169,14 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 		v.setDraftError(err)
 		return err
 	}
+	var patch tableActionPatch
+	if g.action.kind == tableActionStep && g.nextCellIndex() >= len(g.edit.target.rows)*g.edit.target.columns {
+		// At the table limit keep the last field open and its undo intact.
+		patch, err = planTableRowAction(g.sourceAfterCell(plan), plan, markdown.TableRowInsertAfter)
+		if err != nil {
+			return err
+		}
+	}
 	expectedVersion, expectedSelection := g.version, g.selection
 	if plan.changed {
 		expectedVersion++
@@ -179,13 +203,18 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 		source[plan.tableRange.Start:plan.tableRange.End] != plan.tableSource {
 		return errTableActionStale
 	}
-	var patch tableActionPatch
 	switch g.action.kind {
+	case tableActionPaste:
+		// The preview was planned against this exact post-Flush version
+		// and source, including the previously staged cell value.
+		if g.action.paste == nil || g.action.paste.Text == "" {
+			return errTableActionStale
+		}
+		patch.edits = []tableActionEdit{{rng: plan.tableRange, value: g.action.paste.Text}}
 	case tableActionStep:
-		if g.nextCellIndex() < len(g.edit.target.rows)*g.edit.target.columns {
+		if len(patch.edits) == 0 {
 			return v.openAdjacentCell(plan.tableRange.Start, g)
 		}
-		patch, err = planTableRowAction(source, plan, markdown.TableRowInsertAfter)
 	case tableActionAlignment:
 		patch, err = planTableAlignmentAction(source, plan, g.action.alignment)
 	case tableActionColumn:
@@ -234,6 +263,85 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 func (g tableActionGesture) nextCellIndex() int {
 	t := g.edit.target
 	return t.row*t.columns + t.column + g.action.step
+}
+
+// Entry keys select the next value for quick replacement. Only explicit Tab
+// and Enter can add a row. Arrows below are confined to the existing grid.
+func (v *View) bindTableEntryKeys(c *ui.Context, field ui.Element, draft *editor.Editor) {
+	next, prev := field.Shortcut(0, ui.KeyTab), field.Shortcut(ui.Shift, ui.KeyTab)
+	down, up := field.Shortcut(0, ui.KeyEnter), field.Shortcut(ui.Shift, ui.KeyEnter)
+	if !(next || prev || down || up) || draft.CompositionActive() || c.ShortcutRepeated() {
+		return
+	}
+	step := 1
+	if down || up {
+		step = v.cellEdit.target.columns
+	}
+	if prev || up {
+		step = -step
+	}
+	if v.stepTableCell(step) {
+		v.draft.Reveal(0, v.draft.Buffer.LenUTF16())
+	}
+	c.Invalidate()
+}
+
+func (v *View) stepTableCell(step int) bool {
+	g := v.captureTableAction(tableAction{kind: tableActionStep, step: step}, v.cellEdit, v.draft)
+	return g.nextCellIndex() >= 0 && v.activateTableAction(g) == nil
+}
+
+func (v *View) tableBoundaryKey(draft *editor.Editor, key ui.Key) bool {
+	if v.draft != draft || v.cellEdit == nil || v.host.ReadOnly {
+		return false
+	}
+	if key == ui.KeyEnter {
+		return true // The scoped shortcut handles Enter, never insert a line break.
+	}
+	t := v.cellEdit.target
+	sel, end := draft.Buffer.Selection(), draft.Buffer.LenUTF16()
+	full := sel.Start() == 0 && sel.End() == end && end > 0
+	vertical := key == ui.KeyUp || key == ui.KeyDown
+	if len(draft.Buffer.SelectionSet().Ranges) != 1 || sel.Start() != sel.End() && !(full && vertical) {
+		return false
+	}
+	var column editor.FieldColumn
+	step := 1
+	switch key {
+	case ui.KeyLeft:
+		if sel.Head != 0 || t.column == 0 {
+			return false
+		}
+		step = -1
+	case ui.KeyRight:
+		if sel.Head != end || t.column+1 >= t.columns {
+			return false
+		}
+	case ui.KeyUp, ui.KeyDown:
+		up := key == ui.KeyUp
+		var edge bool
+		column, edge = draft.EdgeColumn(up, end)
+		if !edge && !full {
+			return false
+		}
+		if up && t.row == 0 || !up && t.row+1 == len(t.rows) {
+			return true
+		}
+		step = t.columns
+		if up {
+			step = -step
+		}
+	default:
+		return false
+	}
+	if v.stepTableCell(step) {
+		if full {
+			v.draft.Reveal(0, v.draft.Buffer.LenUTF16())
+		} else {
+			v.draft.EnterField(0, v.draft.Buffer.LenUTF16(), step < 0, column)
+		}
+	}
+	return true
 }
 
 // The previous edit may have shifted every later byte in the table. Resolve
@@ -414,21 +522,31 @@ func (v *View) drawTableActionHint(c *ui.Context, compact bool) {
 	}
 	face := hint
 	if hint == tableActionHint {
-		face = "Tab 换格 · Shift+Tab 返回 · 末格增行 · F6 表格操作"
+		face = "Tab 换格 · Enter 下移 · 加 Shift 反向 · 末行回车增行 · F6 表格操作"
 	}
 	if compact {
 		switch hint {
 		case tableActionHint:
-			face = "Tab 换格 · 末格增行 · F6 表格操作"
+			face = "Tab 换格 · Enter 下移 · F6 操作"
 		case tableActionComposingHint:
 			face = "请先确认输入法组合，再按 F6"
 		default:
 			face = "F6 表格操作 · 表头不能删除"
 		}
 	}
+	if v.tableViewport < 295 {
+		switch hint {
+		case tableActionHint:
+			face = "Tab · Enter · F6"
+		case tableActionComposingHint:
+			face = "请先完成输入"
+		default:
+			face = "表头不能删除"
+		}
+	}
 	// Reserve the same space across native focus changes. The button under
 	// the pointer must stay put while an IME composition is confirmed.
-	ui.Text(c, face).Height(18).MinWidth(0).Grow(1).SingleLine().FontSize(11).Description(hint).Tooltip(hint).TextColor(c.Theme().TextMuted)
+	ui.Text(c, face).Label(hint).Height(18).MinWidth(0).Grow(1).SingleLine().FontSize(11).Description(hint).Tooltip(hint).TextColor(c.Theme().TextMuted)
 }
 
 func (v *View) drawTableActions(c *ui.Context) {

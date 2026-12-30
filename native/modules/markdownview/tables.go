@@ -75,6 +75,17 @@ func tableCellLiteral(preview previewSnapshot, cell markdown.TableCellRef) (stri
 	return raw[cell.TextRange.Start:cell.TextRange.End], true
 }
 
+// Show the last confirmed input in its own grid cell. Source targets stay
+// anchored to the committed table until the user completes the edit.
+func (v *View) visibleCell(preview previewSnapshot, row previewRow, column int, cell markdown.TableCellRef) (string, bool) {
+	if edit := v.cellEdit; edit != nil && edit.target.buffer == preview.buffer &&
+		edit.target.rowID == row.id && edit.target.column == column && v.recoveryDraft == v.draft &&
+		v.recoverySnapshotSet && !v.recoveryOverflow && v.recoverySnapshotBytes <= tableCellMaxDraftBytes {
+		return v.recoverySnapshot.String(), true
+	}
+	return tableCellLiteral(preview, cell)
+}
+
 func tableAlignment(a markdown.TableAlignment) ui.Align {
 	switch a {
 	case markdown.TableAlignCenter:
@@ -178,7 +189,8 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 		muted := c.Theme().TextMuted
 		ui.Icon(c, slashIcons["table"]).Size(14, 14).Shrink(0).TextColor(muted)
 		if v.host.ReadOnly {
-			ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(muted).MaxLines(2).Ellipsis("…").Tooltip(tableReadonlyHint)
+			ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(muted).MinWidth(0).Grow(1).MaxLines(2).Ellipsis("…").Tooltip(tableReadonlyHint)
+			v.tableCopyButton(c, preview, row, b)
 			return
 		}
 		summary := fmt.Sprintf("表格：%d 行数据 · %d 列", len(b.Table.Rows)-1, len(b.Table.Alignments))
@@ -189,7 +201,11 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 		ui.Text(c, summary).FontSize(11.5).TextColor(muted).SingleLine().Grow(1).MinWidth(0).
 			Description(hint).Tooltip(hint)
 		v.tableEditButton(c, preview, row, b)
+		v.tableCopyButton(c, preview, row, b)
 	})
+	if receipt := v.tableCopy; receipt != nil && receipt.rowID == row.id && receipt.version == preview.version && receipt.issue != "" {
+		ui.Text(c, receipt.issue).FontSize(11).TextColor(c.Theme().Warning).MaxLines(2).Ellipsis("…").Tooltip(receipt.issue)
+	}
 }
 
 func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previewRow, b markdown.Block) {
@@ -309,7 +325,7 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 	grid.Radius(top, top, bottom, bottom).Children(func() {
 		for index, cell := range tableRow.Cells {
 			index, cell := index, cell
-			value, ok := tableCellLiteral(preview, cell)
+			value, ok := v.visibleCell(preview, row, index, cell)
 			box := ui.Box(c).Key(index).FillWidth().MinWidth(0).Clip().Padding(7, 8)
 			if index+1 < len(tableRow.Cells) {
 				box.BorderEndWidth(1).BorderColor(theme.Border)
@@ -344,7 +360,7 @@ func (v *View) drawStackedTableRow(c *ui.Context, preview previewSnapshot, row p
 			Padding(3, 7).MaxLines(1).Ellipsis("…")
 		for index, cell := range tableRow.Cells {
 			index, cell := index, cell
-			value, ok := tableCellLiteral(preview, cell)
+			value, ok := v.visibleCell(preview, row, index, cell)
 			label := tableColumnLabel(preview, row, index)
 			ui.Grid(c).ColumnTracks(ui.Fixed(tableStackedLabelWidth), ui.Fr(1)).Gap(0).Children(func() {
 				ui.Box(c).Padding(3, 7).BorderEndWidth(1).BorderColor(c.Theme().Border).Children(func() {

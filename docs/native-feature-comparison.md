@@ -18,9 +18,9 @@
 | 行内代码、高亮、上标、下标 | Ctrl+E、Ctrl+M、Ctrl+Shift+=、Ctrl+=。可输入 `==重点==`、`x^2^`、`H~2~O` | 上下标简写限单个无空格片段。行内格式命令拒绝跨行、歧义或受保护内容 |
 | 换行、HTML 和键帽 | 支持换行标签以及无属性的 u、kbd、sup、sub 纯文本标签。HTML 输出对内容转义 | 原始 HTML、脚本、音视频和网页嵌入不作为可执行内容加载 |
 | 代码围栏 | 支持反引号和波浪号围栏。阅读区提供折叠、行号与复制，复制保留原始行尾 | 代码块超过 16 KiB 或 1,024 行时停用行号。语言范围见下文 |
-| 管道表格 | 双击单元格可编辑、设置列对齐、增删和移动行列。选列可稳定升降序排序。窄窗切换到逐条记录 | 上限为 8 列、256 个数据行、每格 4,096 字节、全表 32 KiB。表格中的图片和链接保留源码 |
-| 表格键盘操作 | 双击表头或数据格，Tab 和 Shift+Tab 移动，末格 Tab 增行，F6 进入操作区，Ctrl+Enter 完成编辑 | Typora 的 Ctrl+Enter 用于插入行。LevNote 可在操作区插行。拖动列宽待补 |
-| 表格互换 | 在 Markdown 源码或分屏左侧打开“更多文档操作 → 表格与 TSV”，直接粘贴、转换已选整行或复制当前表格为 TSV。首行作为表头 | 2–8 列，限矩形数据。带换行单元格和合并单元格待补 |
+| 管道表格 | 双击单元格可编辑，长文本自动折行，表格同步预览已确认的输入。支持列对齐、增删和移动行列及稳定排序。窄窗切换到逐条记录 | 上限为 8 列、256 个数据行、每格 4,096 字节、全表 32 KiB。表格中的图片和链接保留源码 |
+| 表格键盘操作 | 在单元格内按 Tab 换格、Enter 下移，加 Shift 反向。末格按 Tab 或末行按 Enter 可增行。方向键在文字边界换格，F6 进入操作区，Ctrl+Enter 完成编辑 | 参考 [Advanced Tables][advancedTables] 的键盘录入。单元格编辑和增行可分别撤销。拖动列宽待补 |
+| 表格互换 | 双击目标格按 Ctrl+V 粘贴 Excel 矩形数据，核对覆盖内容及新增行列后点“应用粘贴”。一次撤销整片粘贴。表头旁的复制图标可复制整表为 TSV。源码区“表格与 TSV”支持从选区或剪贴板建表 | 建表需要 2–8 列，首行作表头。粘入已有表格可只粘一列。带换行单元格和合并单元格待补 |
 | 脚注 | `[^利息]` 与独立定义 `[^利息]: 按日计算。` 配合使用。悬停预览，点击前往，回链返回首处 | 编号按首次引用。缺失、空值、重复等会显式提示 |
 | YAML 前言 | 文件开头的三条横线包围键值对。可折叠或双击编辑文档属性。平铺视图最多 24 项、正文 8 KiB、字段 1,024 字节 | 复杂值按源码呈现。属性不会执行标签或替用户修改应用配置 |
 | 文内目录与大纲 | 独占一行输入 `[TOC]` 或 `[toc]`。Ctrl+Shift+L 打开可搜索、折叠的大纲。拖动同级标题手柄可移动整节及其子节 | 支持文档内定位。CSS 自动标题编号待补 |
@@ -225,6 +225,7 @@
 [markArrows]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/arrowNavigation.spec.ts#L115-L307
 [markPDF]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/test/e2e/export-pdf.spec.ts#L141
 [typoTSV]: https://github.com/typora/support.typora.io/blob/c30f50a05d48395da86273764b78c517e2dcb94d/_posts/new/2021-04-20-What%27s%20New-0.10.md#L88
+[advancedTables]: https://github.com/tgrosinger/advanced-tables-obsidian/blob/e09856cd6d8ee6707ce8fe08da8aa5fda07ace03/README.md#how-to-use
 [obsTemplates]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Templates.md
 [obsDaily]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Daily%20notes.md
 [obsSearch]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Search.md
