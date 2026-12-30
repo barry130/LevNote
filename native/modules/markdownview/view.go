@@ -50,6 +50,7 @@ type View struct {
 	revealWriting                  bool
 	editPanelHeight                float32
 	cellEdit                       *tableCellEdit
+	returnToTable                  *tableReturn
 	draftError                     error
 	recoverySnapshot               text.Snapshot
 	recoverySnapshotBytes          int

@@ -16,7 +16,7 @@ type previewRow struct {
 	span             text.Range
 	tableSpan        text.Range // complete table span, for a physical table row
 	tableOffsetUnits int        // UTF-16 units from the table start to this row
-	tableMetrics     []tableColumnMetric
+	tableLayout      *tableLayout
 	kind             markdown.BlockKind
 	tocHeadings      []markdown.Heading
 	tocCount         int
@@ -43,12 +43,16 @@ type previewSnapshot struct {
 // viewport preserve the list anchor without retaining another source string.
 func (v *View) setPreview(doc markdown.Document) {
 	previous := make(map[rowIdentity]uint64, len(v.rows))
+	previousTables := make(map[uint64]*tableLayout)
 	if v.docBuffer == v.host.Buffer && v.docBuffer != nil {
 		for _, row := range v.rows {
 			if span, ok := v.docBuffer.MapRangeSince(v.version, row.span); ok {
 				previous[rowIdentity{
 					span: span, kind: row.kind, item: row.item >= 0, tableRow: row.tableRow,
 				}] = row.id
+				if row.tableRow == 0 && row.tableLayout != nil {
+					previousTables[row.id] = row.tableLayout
+				}
 			}
 		}
 	}
@@ -104,16 +108,22 @@ func (v *View) setPreview(doc markdown.Document) {
 			if block.Kind == markdown.BlockTable {
 				v.hasTables = true
 				if block.Table.Problem == "" && len(block.Table.Rows) > 0 {
-					metrics := tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments))
+					layout := &tableLayout{metrics: tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments))}
 					tableStart := unitCursor + text.UTF16Len(doc.Raw()[byteCursor:block.Range.Start])
 					tableSpan := text.Range{
 						Anchor: tableStart,
 						Head:   tableStart + text.UTF16Len(doc.Raw()[block.Range.Start:block.Range.End]),
 					}
+					var old *tableLayout
 					for tableRow, table := range block.Table.Rows {
 						appendRow(index, -1, tableRow, table.Range, tableSpan, 0)
-						rows[len(rows)-1].tableMetrics = metrics
-						rows[len(rows)-1].tableOffsetUnits = rows[len(rows)-1].span.Start() - tableSpan.Start()
+						row := &rows[len(rows)-1]
+						if tableRow == 0 {
+							old = previousTables[row.id]
+						}
+						layout.restoreRow(old, *row)
+						row.tableLayout = layout
+						row.tableOffsetUnits = row.span.Start() - tableSpan.Start()
 					}
 				} else {
 					appendRow(index, -1, -1, block.Range, text.Range{}, 0)

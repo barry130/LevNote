@@ -103,6 +103,7 @@ func (v *View) clearDraft() bool {
 	v.editing, v.editBase, v.editPanelHeight, v.draftError = -1, "", 0, nil
 	v.paragraphLimit = 0
 	v.cellEdit, v.fencedDraft = nil, nil
+	v.returnToTable = nil
 	v.tailDraft, v.writingError, v.revealWriting = nil, nil, false
 	v.inlineNotice = ""
 	v.liveWriting = nil

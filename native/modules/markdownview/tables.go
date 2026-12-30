@@ -190,6 +190,7 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 		ui.Icon(c, slashIcons["table"]).Size(14, 14).Shrink(0).TextColor(muted)
 		if v.host.ReadOnly {
 			ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(muted).MinWidth(0).Grow(1).MaxLines(2).Ellipsis("…").Tooltip(tableReadonlyHint)
+			v.tableWidthReset(c, row.tableLayout, compact)
 			v.tableCopyButton(c, preview, row, b)
 			return
 		}
@@ -198,8 +199,12 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 			summary = "表格原文"
 		}
 		hint := "数据行数不含表头；列数为当前表格的列数"
+		if !compact && len(b.Table.Alignments) > 1 {
+			hint = tableResizeHint
+		}
 		ui.Text(c, summary).FontSize(11.5).TextColor(muted).SingleLine().Grow(1).MinWidth(0).
 			Description(hint).Tooltip(hint)
+		v.tableWidthReset(c, row.tableLayout, compact)
 		v.tableEditButton(c, preview, row, b)
 		v.tableCopyButton(c, preview, row, b)
 	})
@@ -298,8 +303,12 @@ func (v *View) tableEditButton(c *ui.Context, preview previewSnapshot, row previ
 func (v *View) bindTableCell(c *ui.Context, box ui.Element, preview previewSnapshot, row previewRow, target tableCellTarget, value string, ok bool) {
 	v.noteTableCellBuilt(target)
 	active := v.cellEdit != nil && sameTableCellIdentity(v.cellEdit.target, target)
+	input := v.tableCellInput(preview, target)
+	if row.tableRow == 0 && row.tableLayout != nil && tableRowUsableForGrid(v, len(row.tableLayout.metrics)) {
+		input = row.tableLayout.headerInput(target.column, input)
+	}
 	box.Focusable().TabStop(true).Label(tableCellName(row, target.column, value, ok)).
-		Description(tableCellActionHint).AccessSelected(active).HandleInput(v.tableCellInput(preview, target))
+		Description(tableCellActionHint).AccessSelected(active).HandleInput(input)
 	if active || box.Focused() {
 		box.Background(c.Theme().Accent.Alpha(0.13))
 	} else if box.Hovered() {
@@ -310,7 +319,7 @@ func (v *View) bindTableCell(c *ui.Context, box ui.Element, preview previewSnaps
 func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row previewRow, tableRow markdown.TableRowRef, columns int) {
 	header := row.tableRow == 0
 	theme := c.Theme()
-	tracks := v.tableColumnTracks(row.tableMetrics, columns)
+	tracks := row.tableLayout.columnTracks(v.tableViewport-2, columns)
 	rows := preview.doc.Blocks[row.block].Table.Rows
 	// Adjacent virtual rows share one horizontal rule, including rows with notes.
 	grid := ui.Grid(c).ColumnTracks(tracks...).Gap(0).BorderColor(theme.Border).BorderWidth(0, 1, 1, 1).Clip()
@@ -329,6 +338,9 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 			box := ui.Box(c).Key(index).FillWidth().MinWidth(0).Clip().Padding(7, 8)
 			if index+1 < len(tableRow.Cells) {
 				box.BorderEndWidth(1).BorderColor(theme.Border)
+				if layout := row.tableLayout; layout != nil && layout.drag != nil && layout.drag.index == index {
+					box.BorderColor(theme.Accent)
+				}
 			}
 			role := ui.RoleCell
 			if header {
@@ -340,6 +352,9 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 			}
 			box.Children(func() {
 				v.drawTableCellText(c, preview, row, index, value, ok)
+				if header && index+1 < columns && row.tableLayout != nil {
+					v.drawTableGrip(c, row.tableLayout, index)
+				}
 			})
 		}
 	})

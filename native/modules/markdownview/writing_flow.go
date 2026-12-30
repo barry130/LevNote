@@ -169,6 +169,7 @@ func writingStart(block markdown.Block, last bool) int {
 
 type writingMove struct {
 	up, shortcut, belowHeading bool
+	horizontal                 bool
 	column                     editor.FieldColumn
 }
 
@@ -207,7 +208,7 @@ func (v *View) configureWriting(draft *editor.Editor, kind markdown.BlockKind) {
 		if key == ui.KeyBackspace || key == ui.KeyDelete {
 			return kind == markdown.BlockParagraph && v.boundaryDelete(draft, key == ui.KeyBackspace)
 		}
-		move := writingMove{up: key == ui.KeyUp || key == ui.KeyLeft}
+		move := writingMove{up: key == ui.KeyUp || key == ui.KeyLeft, horizontal: key == ui.KeyLeft || key == ui.KeyRight}
 		end := writingEnd(kind, v.editBase, b.LenUTF16())
 		if key == ui.KeyEnter {
 			if kind != markdown.BlockHeading || caret.Head != end || !v.paragraphBreaks() && v.editing != len(v.doc.Blocks)-1 {
@@ -354,7 +355,6 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 	if index > len(doc.Blocks) {
 		return nil // already in the empty continuation
 	}
-	start, end := 0, 0
 	if index == len(doc.Blocks) {
 		// Enter at EOF has already opened a blank line in this field. Keep
 		// that caret and history instead of stacking a second continuation.
@@ -373,6 +373,16 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 		}
 	} else {
 		block := doc.Blocks[index]
+		if !move.shortcut && block.Kind == markdown.BlockTable {
+			column := 0
+			if move.up {
+				column = len(block.Table.Alignments) - 1
+			}
+			if resume := v.returnToTable; !move.horizontal && resume != nil && resume.up == move.up {
+				column = resume.column
+			}
+			return v.enterTable(doc, index, move.up, column)
+		}
 		// Ctrl+Up/Down is the explicit paragraph/heading shortcut.
 		// Ordinary boundary arrows also enter marked-up lists and quotes.
 		if !writingBlock(block) || move.shortcut && (block.Kind == markdown.BlockList || block.Kind == markdown.BlockQuote) {
@@ -381,16 +391,25 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 			}
 			return errors.New("请用方向键从段落边缘切换，或双击目标内容编辑")
 		}
-		outer, err := g.buffer.UTF16Range(block.Range.Start, block.Range.End)
-		if err != nil {
-			return errWritingPosition
-		}
-		if err := v.openDraft(index, block, doc, g.buffer, outer, writingField(block), 2048, 0); err != nil {
-			return err
-		}
-		end = writingEnd(block.Kind, v.editBase, v.draft.Buffer.LenUTF16())
-		start = min(end, writingStart(block, move.up))
+		return v.openWritingBlock(doc, index, move)
 	}
+	v.revealWriting = true
+	v.draft.EnterField(0, 0, move.up, move.column)
+	return nil
+}
+
+func (v *View) openWritingBlock(doc markdown.Document, index int, move writingMove) error {
+	block := doc.Blocks[index]
+	buffer := v.host.Buffer
+	outer, err := buffer.UTF16Range(block.Range.Start, block.Range.End)
+	if err != nil {
+		return errWritingPosition
+	}
+	if err := v.openDraft(index, block, doc, buffer, outer, writingField(block), 2048, 0); err != nil {
+		return err
+	}
+	end := writingEnd(block.Kind, v.editBase, v.draft.Buffer.LenUTF16())
+	start := min(end, writingStart(block, move.up))
 	v.revealWriting = true
 	v.draft.EnterField(start, end, move.up, move.column)
 	return nil

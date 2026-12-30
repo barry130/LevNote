@@ -8,7 +8,7 @@
 
 | Typora 中的操作 | LevNote 的入口和结果 | 范围或待补 |
 | --- | --- | --- |
-| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表与引用间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻内容块。Shift+方向键可跨相邻普通段落选择、替换和格式化。分屏左侧自动折行，右侧可跟随光标和滚动 | 连续段落编辑范围合计限 32 KiB。跨块鼠标拖选、表格与段落间连续编辑待补 |
+| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化。分屏左侧自动折行，右侧可跟随光标和滚动 | 连续段落编辑范围合计限 32 KiB。跨块鼠标拖选待补 |
 | 编辑显示 | 拖动分屏中线调宽，双击均分。底部 Aa 可选加宽源码、加宽预览或均分，也可调整编辑字号、换行、行号与括号引号自动配对 | 分屏比例按打开的标签独立保留，重新打开恢复均分。编辑偏好全局保存，Markdown 分屏始终折行 |
 | 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选中文字。跨行时显示粗体、斜体、下划线、删除线和高亮。可在设置里开关选区工具栏 | 空间不足或正在拖选时隐藏。快捷键和命令面板也能操作 |
 | 段落、标题和水平线 | 双击正文后按 Enter 分段，Shift+Enter 换行。段首按 Backspace 或段尾按 Delete 合并相邻普通段落。标题末尾按 Enter 插入正文，输入首字时写入。源码用 Ctrl+1 至 Ctrl+6 和 Ctrl+0 | 合并会改变链接、标签或块结构时提示改用源码。“设置 → 常规 → 阅读区按 Enter 分段”可切回单行换行。井号标题和下划线式标题可进入大纲、目录与章节移动 |
@@ -19,7 +19,8 @@
 | 换行、HTML 和键帽 | 支持换行标签以及无属性的 u、kbd、sup、sub 纯文本标签。HTML 输出对内容转义 | 原始 HTML、脚本、音视频和网页嵌入不作为可执行内容加载 |
 | 代码围栏 | 支持反引号和波浪号围栏。阅读区提供折叠、行号与复制，复制保留原始行尾 | 代码块超过 16 KiB 或 1,024 行时停用行号。语言范围见下文 |
 | 管道表格 | 双击单元格可编辑，长文本自动折行，表格同步预览已确认的输入。支持列对齐、增删和移动行列及稳定排序。窄窗切换到逐条记录 | 上限为 8 列、256 个数据行、每格 4,096 字节、全表 32 KiB。表格中的图片和链接保留源码 |
-| 表格键盘操作 | 在单元格内按 Tab 换格、Enter 下移，加 Shift 反向。末格按 Tab 或末行按 Enter 可增行。方向键在文字边界换格，F6 进入操作区，Ctrl+Enter 完成编辑 | 参考 [Advanced Tables][advancedTables] 的键盘录入。单元格编辑和增行可分别撤销。拖动列宽待补 |
+| 表格阅读 | 拖动表头分隔线调整相邻两列，双击或点“恢复自动列宽”重置。Tab 选中表头后可按 ← / → 微调，Home 重置。长单元格可逐个点“展开全文”和“收起” | 只读与分屏都可用。列宽仅在当前视图生效，窄窗显示逐条记录。表头或列结构变更后重新计算 |
+| 表格键盘操作 | Tab 换格、Enter 下移，加 Shift 反向。末格按 Tab 或末行按 Enter 可增行。表头按 ↑ 返回上文，末行按 ↓ 进入下文，再按 ↑ 可回到原列。F6 进入操作区，Ctrl+Enter 完成编辑 | 参考 [Advanced Tables][advancedTables] 和 [Tiptap][tiptapGrid]。表后没有正文时，输入首字才创建段落。单元格编辑和增行可分别撤销 |
 | 表格互换 | 双击目标格按 Ctrl+V 粘贴 Excel 矩形数据，核对覆盖内容及新增行列后点“应用粘贴”。一次撤销整片粘贴。表头旁的复制图标可复制整表为 TSV。源码区“表格与 TSV”支持从选区或剪贴板建表 | 建表需要 2–8 列，首行作表头。粘入已有表格可只粘一列。带换行单元格和合并单元格待补 |
 | 脚注 | `[^利息]` 与独立定义 `[^利息]: 按日计算。` 配合使用。悬停预览，点击前往，回链返回首处 | 编号按首次引用。缺失、空值、重复等会显式提示 |
 | YAML 前言 | 文件开头的三条横线包围键值对。可折叠或双击编辑文档属性。平铺视图最多 24 项、正文 8 KiB、字段 1,024 字节 | 复杂值按源码呈现。属性不会执行标签或替用户修改应用配置 |
@@ -124,7 +125,8 @@
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找、跨文件逐项替换和改名联动更新引用 |
-| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨块鼠标选择与跨表格连续编辑 |
+| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨块鼠标选择 |
+| MarkText 和 ProseMirror 支持用方向键出入表格，ProseMirror 支持拖动分隔线。[列间移动与上下文][markTableArrows]、[边界处理][pmTableInput]、[列宽][pmTableResize] | 从正文连续向下进入表格，改一格，回到正文再按 ↑。在分屏右侧调宽、展开长文本，检查左侧原文、撤销栈及保存字节。缩窄再放宽，双击恢复自动列宽 | 中。跨格选择与区域复制待补 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
 | Obsidian 支持文件路径和大小写操作符，VS Code 支持包含及排除规则。[笔记搜索][obsSearch]、[跨文件搜索][vsSearch] | 在工作区新旧文档中搜索同一词，排除归档，固定查询。重启后复用条件，点击匹配定位，提取结果 | 高。带预览和逐项确认的跨文件替换、笔记改名联动更新引用 |
@@ -138,7 +140,7 @@
 ## 复核入口
 
 - 检查[定时版本](../native/app/timed_versions_test.go)、[版本对比与撤销](../native/app/version_compare_test.go)、[模板和日记](../native/app/note_templates_test.go)、[搜索条件](../native/app/library_filter_test.go)、[行书签](../native/app/line_bookmarks_test.go)与[快捷键](../native/app/shortcut_settings_test.go)。
-- 检查[新建与连续编辑](../native/app/markdown_writing_app_test.go)、[跨段定位与实时预览](../native/modules/markdownview/writing_navigation_test.go)、[表格导航](../native/modules/markdownview/table_navigation_test.go)、[表格交换](../native/app/table_exchange_test.go)与[富文本转换](../native/formats/markdown/clipboard_test.go)。
+- 检查[新建与连续编辑](../native/app/markdown_writing_app_test.go)、[跨段定位与实时预览](../native/modules/markdownview/writing_navigation_test.go)、[表格导航](../native/modules/markdownview/table_navigation_test.go)、[表格与正文切换](../native/app/markdown_table_flow_test.go)、[调宽与长文本](../native/modules/markdownview/table_resize_test.go)、[表格交换](../native/app/table_exchange_test.go)与[富文本转换](../native/formats/markdown/clipboard_test.go)。
 - 检查[阅读方案](../native/app/reading_presets_test.go)、[导出主题](../native/app/reading_export_test.go)、[PDF](../native/app/pdf_export_windows_test.go)、[PDF 与 DOCX 的引用和提示块](../native/app/quote_reference_export_windows_test.go)、[OPML](../native/app/opml_test.go)、[图纸页面](../native/app/drawio_pages_test.go)与[PNG](../native/app/image_export_png_test.go)。
 
 - Markdown 语法、原文范围及链接见 [解析器](../native/formats/markdown/parser.go) 与 [阅读视图](../native/modules/markdownview/view.go)。使用 [源码格式测试](../native/app/r5_app_markdown_source_format_test.go) 复核快捷键、组合输入、换行和撤销。
@@ -226,6 +228,10 @@
 [markArrows]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/arrowNavigation.spec.ts#L115-L307
 [markStyle]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/crossBlockFormat.spec.ts
 [pmJoin]: https://github.com/ProseMirror/prosemirror-commands/blob/132151215a3b22d4459e61c4b712ac3bcd88d7b9/src/commands.ts#L736-L754
+[markTableArrows]: https://github.com/marktext/marktext/blob/b1906f16616206f0aac75edd4aad2cf551ff9fe0/packages/muya/src/block/content/tableCell/__tests__/arrowHandler.spec.ts#L69-L139
+[pmTableInput]: https://github.com/ProseMirror/prosemirror-tables/blob/d1411689ef3cf5871e80ce641e916755b4c29e08/src/input.ts#L62-L93
+[pmTableResize]: https://github.com/ProseMirror/prosemirror-tables/blob/15b3ff572a87544629ae9fb77628a90b9adfce06/src/columnresizing.ts
+[tiptapGrid]: https://github.com/ueberdosis/tiptap/blob/8bcdaa33a636bdbca0793d94ae60f6b8af589342/packages/extension-table/src/table/table.ts#L584-L595
 [markPDF]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/test/e2e/export-pdf.spec.ts#L141
 [typoTSV]: https://github.com/typora/support.typora.io/blob/c30f50a05d48395da86273764b78c517e2dcb94d/_posts/new/2021-04-20-What%27s%20New-0.10.md#L88
 [advancedTables]: https://github.com/tgrosinger/advanced-tables-obsidian/blob/e09856cd6d8ee6707ce8fe08da8aa5fda07ace03/README.md#how-to-use

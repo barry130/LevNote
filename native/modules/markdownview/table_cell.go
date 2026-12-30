@@ -365,20 +365,25 @@ func (v *View) openTableCellDraft(context tableCellContext, target tableCellTarg
 	if v.host.ReadOnly {
 		return errTableCellReadOnly
 	}
-	if buffer.Version() != version || buffer.InGroup() {
+	if v.host.Buffer != buffer || buffer.Version() != version || buffer.InGroup() {
 		return errTableCellStale
 	}
 	v.tableActionError = nil
-	v.setPreview(context.doc)
-	v.version, v.docBuffer, v.loaded = version, buffer, true
+	// Step navigation already refreshed this revision in openAdjacentCell.
+	if !v.loaded || v.docBuffer != buffer || v.version != version || v.doc.Partial {
+		v.setPreview(context.doc)
+		v.version, v.docBuffer, v.loaded = version, buffer, true
+	}
 	v.editing = context.index
 	v.editVersion, v.editBuffer = version, buffer
 	v.editSpan, v.editGuard = context.cellSpan, context.tableSpan
 	v.editBase = strings.Clone(target.cellSource)
 	v.editPanelHeight = tableCellEditorHeight
+	row := v.previewTableRow(context.index, target.row)
+	target.rowID = row.id
 	v.cellEdit = &tableCellEdit{
 		target: target,
-		label:  tableCellPanelLabel(v.previewTableRow(context.index, target.row), target.column),
+		label:  tableCellPanelLabel(row, target.column),
 		reveal: true,
 	}
 

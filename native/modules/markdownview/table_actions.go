@@ -11,7 +11,7 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-const tableActionHint = "Tab 下一格 · Enter 下一行 · 加 Shift 反向 · 方向键在边界换格 · F6 表格操作。末格按 Tab 或末行按 Enter 增行，可单独撤销。"
+const tableActionHint = "Tab 下一格 · Enter 下一行 · 加 Shift 反向 · 方向键在边界换格 · F6 表格操作。表头按 ↑ 到上文，末行按 ↓ 到下文。末格按 Tab 或末行按 Enter 增行，可单独撤销。"
 const tableActionComposingHint = "请先确认输入法组合，再按 F6 进入表格操作。"
 const tableHeaderHint = "表头不能删除；请选中数据行。"
 
@@ -26,6 +26,7 @@ const (
 	tableActionSort
 	tableActionStep
 	tableActionPaste
+	tableActionLeave
 )
 
 type tableAction struct {
@@ -39,6 +40,9 @@ type tableAction struct {
 }
 
 func (a tableAction) refusal() string {
+	if a.kind == tableActionLeave {
+		return "离开表格未完成"
+	}
 	if a.kind == tableActionPaste {
 		return "表格粘贴未完成"
 	}
@@ -152,8 +156,28 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 	if !v.tableActionGestureCurrent(g) {
 		return errTableActionStale
 	}
-	if _, err := v.currentTableCellContext(g.edit.target); err != nil {
+	if g.action.kind == tableActionStep || g.action.kind == tableActionLeave {
+		if check := v.host.SourceMutationError; check != nil {
+			if err := check(v); err != nil {
+				return err
+			}
+			if !v.tableActionGestureCurrent(g) {
+				return errTableActionStale
+			}
+		}
+		if g.draft.ReadOnly {
+			return errDraftReadOnly
+		}
+		if err := g.draft.InputActionError(); err != nil {
+			return err
+		}
+	}
+	context, err := v.currentTableCellContext(g.edit.target)
+	if err != nil {
 		return err
+	}
+	if g.action.kind == tableActionLeave && !canLeaveTable(context, g.action.step) {
+		return nil
 	}
 	// Clear this owner's old action error before any callback can replace it.
 	v.tableActionError = nil
@@ -204,6 +228,8 @@ func (v *View) activateTableAction(g tableActionGesture) (err error) {
 		return errTableActionStale
 	}
 	switch g.action.kind {
+	case tableActionLeave:
+		return v.openAfterTable(plan.tableRange.Start, g)
 	case tableActionPaste:
 		// The preview was planned against this exact post-Flush version
 		// and source, including the previously staged cell value.
@@ -266,8 +292,11 @@ func (g tableActionGesture) nextCellIndex() int {
 }
 
 // Entry keys select the next value for quick replacement. Only explicit Tab
-// and Enter can add a row. Arrows below are confined to the existing grid.
+// and Enter can add a row. Arrows can leave the table without expanding it.
 func (v *View) bindTableEntryKeys(c *ui.Context, field ui.Element, draft *editor.Editor) {
+	if v.cellEdit == nil || v.cellEdit.paste != nil || draft != v.draft {
+		return
+	}
 	next, prev := field.Shortcut(0, ui.KeyTab), field.Shortcut(ui.Shift, ui.KeyTab)
 	down, up := field.Shortcut(0, ui.KeyEnter), field.Shortcut(ui.Shift, ui.KeyEnter)
 	if !(next || prev || down || up) || draft.CompositionActive() || c.ShortcutRepeated() {
@@ -295,6 +324,9 @@ func (v *View) tableBoundaryKey(draft *editor.Editor, key ui.Key) bool {
 	if v.draft != draft || v.cellEdit == nil || v.host.ReadOnly {
 		return false
 	}
+	if v.cellEdit.paste != nil {
+		return true
+	}
 	if key == ui.KeyEnter {
 		return true // The scoped shortcut handles Enter, never insert a line break.
 	}
@@ -309,11 +341,17 @@ func (v *View) tableBoundaryKey(draft *editor.Editor, key ui.Key) bool {
 	step := 1
 	switch key {
 	case ui.KeyLeft:
+		if sel.Head == 0 && t.column == 0 && t.row == 0 {
+			return v.leaveTable(true)
+		}
 		if sel.Head != 0 || t.column == 0 {
 			return false
 		}
 		step = -1
 	case ui.KeyRight:
+		if sel.Head == end && t.column+1 == t.columns && t.row+1 == len(t.rows) {
+			return v.leaveTable(false)
+		}
 		if sel.Head != end || t.column+1 >= t.columns {
 			return false
 		}
@@ -325,7 +363,7 @@ func (v *View) tableBoundaryKey(draft *editor.Editor, key ui.Key) bool {
 			return false
 		}
 		if up && t.row == 0 || !up && t.row+1 == len(t.rows) {
-			return true
+			return v.leaveTable(up)
 		}
 		step = t.columns
 		if up {
@@ -515,14 +553,14 @@ func (v *View) drawTableActionHint(c *ui.Context, compact bool) {
 	}
 	hint := tableActionHint
 	if edit.target.row == 0 {
-		hint = "F6 表格操作 · " + tableHeaderHint
+		hint = "↑ 回到上文 · F6 表格操作 · " + tableHeaderHint
 	}
 	if _, composing := draft.MarkedRange(); composing {
 		hint = tableActionComposingHint
 	}
 	face := hint
 	if hint == tableActionHint {
-		face = "Tab 换格 · Enter 下移 · 加 Shift 反向 · 末行回车增行 · F6 表格操作"
+		face = "Tab 换格 · Enter 下移 · 末行回车增行，↓ 写下文 · F6 表格操作"
 	}
 	if compact {
 		switch hint {

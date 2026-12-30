@@ -180,11 +180,11 @@ func TestWritingArrowsStayInWrappedDraft(t *testing.T) {
 }
 
 func TestWritingArrowsPreserveOtherOwners(t *testing.T) {
-	for _, scenario := range []string{"slash", "ime", "readonly", "group", "changed", "pending", "replaced", "table"} {
+	for _, scenario := range []string{"slash", "ime", "readonly", "group", "changed", "pending", "replaced", "oversized-table"} {
 		t.Run(scenario, func(t *testing.T) {
 			source := "开头\n\n末尾"
-			if scenario == "table" {
-				source = "开头\n\n| A | B |\n|---|---|\n|1|2|\n\n末尾"
+			if scenario == "oversized-table" {
+				source = "开头\n\n| A | B |\n|---|---|\n" + strings.Repeat("|"+strings.Repeat("a", 1000)+"|2|\n", 34) + "\n末尾"
 			}
 			b := text.New(source)
 			v, tester, _ := slashTester(b, 750, 520)

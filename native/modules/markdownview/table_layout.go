@@ -4,7 +4,6 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/egoist/mygo/ui"
 	"levnote.local/native/formats/markdown"
 )
 
@@ -23,22 +22,6 @@ type tableColumnMetric struct {
 	bodyWidth    float32
 	valueCount   int
 	numeric      bool
-}
-
-func (v *View) tableColumnTracks(metrics []tableColumnMetric, columns int) []ui.Track {
-	widths := tableColumnWidths(metrics, v.tableViewport)
-	if len(widths) != columns {
-		tracks := make([]ui.Track, columns)
-		for index := range tracks {
-			tracks[index] = ui.Fr(1)
-		}
-		return tracks
-	}
-	tracks := make([]ui.Track, columns)
-	for index, width := range widths {
-		tracks[index] = ui.Fr(width)
-	}
-	return tracks
 }
 
 func tableColumnMetrics(preview previewSnapshot, block markdown.Block, columns int) []tableColumnMetric {
@@ -118,6 +101,13 @@ func tableSequenceColumn(metric tableColumnMetric, index int) bool {
 		return true
 	}
 	return index == 0 && metric.numeric && metric.valueCount > 0 && metric.contentWidth <= tableSequenceMaxWidth
+}
+
+func tableMinimumWidth(metric tableColumnMetric, index int) float32 {
+	if tableSequenceColumn(metric, index) {
+		return tableSequenceMinWidth
+	}
+	return tableColumnMinWidth
 }
 
 func tableNumericCell(value string) bool {
