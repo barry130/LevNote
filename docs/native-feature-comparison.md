@@ -18,7 +18,7 @@
 | 粗体、斜体、下划线、删除线 | Ctrl+B、Ctrl+I、Ctrl+U、Alt+Shift+5。跨行单选区可一次为多段正文添加格式，重复操作可取消。保留标题、列表、引用标记、完整链接、代码块及表格 | 每次最多处理 1,024 个文字片段，每行限 64 KiB。源码空光标 Ctrl+B 切换侧栏。用 F1 搜索“Markdown 粗体”可插入空标记 |
 | 行内代码、高亮、上标、下标 | Ctrl+E、Ctrl+M、Ctrl+Shift+=、Ctrl+=。可输入 `==重点==`、`x^2^`、`H~2~O` | 高亮支持多行。行内代码和上下标限单行，上下标简写限单个无空格片段 |
 | 换行、HTML 和键帽 | 支持换行标签以及无属性的 u、kbd、sup、sub 纯文本标签。HTML 输出对内容转义 | 原始 HTML、脚本、音视频和网页嵌入不作为可执行内容加载 |
-| 代码围栏 | 支持反引号和波浪号围栏。阅读区提供折叠、行号与复制，复制保留原始行尾 | 代码块超过 16 KiB 或 1,024 行时停用行号。语言范围见下文 |
+| 代码围栏 | 点语言旁的箭头切换语言，点铅笔或双击编辑。支持行号、折叠、原文复制、自动换行和 Tab / Shift+Tab 缩进。显示 `title="标题"` 或 `[文件名]`，遇到正文里的结束围栏会自动加长外层标记 | 阅读区超过 16 KiB 或 1,024 行时停用行号。编辑时按单行高亮，多行注释可能有色差。复杂属性、缩进代码、公式与 Mermaid 可在源码中改类型 |
 | 管道表格 | 双击单元格可编辑，长文本自动折行，表格同步预览已确认的输入。支持列对齐、增删和移动行列及稳定排序。窄窗切换到逐条记录 | 上限为 8 列、256 个数据行、每格 4,096 字节、全表 32 KiB。表格中的图片和链接保留源码 |
 | 固定表头 | 含 6 行及以上数据的表格滚动时自动固定列名。表头可调宽、选区和双击编辑。原操作栏滚出后，选区的复制、粘贴和清空移至阅读区顶部 | 窄窗逐条记录会重复列名。阅读区低于 160 px 或表头高于可视区三分之一时，表头随内容滚动 |
 | 表格阅读 | 拖动表头分隔线调整相邻两列，双击或点“恢复自动列宽”重置。Tab 选中表头后可按 ← / → 微调，Home 重置。长单元格可逐个点“展开全文”和“收起” | 只读与分屏都可用。列宽仅在当前视图生效，窄窗显示逐条记录。表头或列结构变更后重新计算 |
@@ -132,6 +132,7 @@
 | ProseMirror 保留选区方向，Tiptap 按首尾范围截取各段，复制纯文本时以空行分隔段落。[锚点与终点][pmSelection]、[段间空行][pmClipboard]、[首尾裁切][tiptapBetween] | 在阅读区从第二段向第一段拖选，复制后按 Enter 替换，完成编辑后撤销。在长文档折叠一节，Ctrl+A 复制并核对首尾和隐藏内容。分屏选中标题到列表，定位原文 | 中。带格式复制、跨块直接剪切 |
 | MarkText 和 ProseMirror 支持用方向键出入表格，ProseMirror 支持拖动分隔线。[列间移动与上下文][markTableArrows]、[边界处理][pmTableInput]、[列宽][pmTableResize] | 从正文连续向下进入表格，改一格，回到正文再按 ↑。在分屏右侧调宽、展开长文本，检查左侧原文、撤销栈及保存字节。缩窄再放宽，双击恢复自动列宽 | 中。按文件记忆列宽 |
 | Lexical 支持冻结首行，TanStack Table 在虚拟列表中固定列名并测量行高。[首行样式][lexSticky]、[虚拟行布局][tanSticky] | 跳到长表第 84 行，拖动列分隔线，按 Shift+↑ 连续扩选，确认列名和焦点行同时可见。向下滚动到正文，检查旧表头和选区操作消失，再返回长表 | 中。宽表冻结首列 |
+| Lexical 可修改代码语言，Tiptap 支持多行缩进。Docusaurus 和 VitePress 在代码上方展示标题或文件名。[语言][lexLanguage]、[缩进][tipCodeIndent]、[标题][docuTitle]、[文件名][viteTitle] | 打开带标题的代码块，切到 SQL，连续输入并缩进。粘入含三反引号的示例，切回纯文本，保存后逐步撤销，核对标题、后文和换行 | 中。自定义语法和跨行着色 |
 | ProseMirror 以两角确定矩形，Lexical 按行列导出选区。[框选][pmTableArea]、[粘贴范围][pmTablePaste]、[选区文本][lexTableArea] | 反向选择两行两列复制到表格软件，改后粘回。确认前对照原值，取消后继续扩选。用单个值填充，再清空和撤销，保存核对 BOM 和行尾 | 中。带合并单元格的来源和富文本格式 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
@@ -148,6 +149,7 @@
 - [长表滚动与焦点行](../native/modules/markdownview/table_pin_test.go)检查窄窗、分节、长表头和键盘操作。[长表应用测试](../native/app/markdown_table_pin_test.go)复核分屏滚动、区域编辑、保存与撤销。
 
 - [跨段拖选与原文定位](../native/modules/markdownview/reading_selection_test.go)覆盖长文、引用、折叠、只读和剪贴板失败。[应用内选区](../native/app/markdown_reading_selection_test.go)检查分屏、窄窗、保存及撤销。
+- [代码编辑](../native/modules/markdownview/code_edit_test.go)覆盖语言菜单、嵌套围栏、只读和输入冲突。[应用内代码块](../native/app/markdown_code_edit_test.go)检查分屏切换语言、原格式保存及撤销。
 
 - 检查[定时版本](../native/app/timed_versions_test.go)、[版本对比与撤销](../native/app/version_compare_test.go)、[模板和日记](../native/app/note_templates_test.go)、[搜索条件](../native/app/library_filter_test.go)、[行书签](../native/app/line_bookmarks_test.go)与[快捷键](../native/app/shortcut_settings_test.go)。
 - 检查[新建与连续编辑](../native/app/markdown_writing_app_test.go)、[跨段定位与实时预览](../native/modules/markdownview/writing_navigation_test.go)、[表格导航](../native/modules/markdownview/table_navigation_test.go)、[表格与正文切换](../native/app/markdown_table_flow_test.go)、[调宽与长文本](../native/modules/markdownview/table_resize_test.go)、[选区复制](../native/modules/markdownview/table_selection_test.go)、[粘贴与清空](../native/modules/markdownview/table_range_edit_test.go)、[表格交换](../native/app/table_exchange_test.go)与[富文本转换](../native/formats/markdown/clipboard_test.go)。
@@ -245,6 +247,10 @@
 [pmTableInput]: https://github.com/ProseMirror/prosemirror-tables/blob/d1411689ef3cf5871e80ce641e916755b4c29e08/src/input.ts#L62-L93
 [pmTableResize]: https://github.com/ProseMirror/prosemirror-tables/blob/15b3ff572a87544629ae9fb77628a90b9adfce06/src/columnresizing.ts
 [lexSticky]: https://github.com/facebook/lexical/blob/a5536f24cd026114f9d5f3d79b13aa4b5ce692ae/packages/lexical-playground/src/themes/PlaygroundEditorTheme.css#L283-L307
+[lexLanguage]: https://github.com/facebook/lexical/blob/5e423ec505c58bc75c165b7f6ec8a75e57971adf/packages/lexical-code-core/src/CodeNode.ts#L438-L447
+[tipCodeIndent]: https://github.com/ueberdosis/tiptap/blob/f988c605362293abf96961a290852a95de79ad61/packages/extension-code-block/src/code-block.ts#L231-L278
+[docuTitle]: https://github.com/facebook/docusaurus/blob/c4a39d6c0cfd7148b818e1ddc7454cdd646817ba/packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx#L154-L156
+[viteTitle]: https://github.com/vuejs/vitepress/blob/d97abcd484c74fc05447a2d3f9604c99a8d20725/docs/en/guide/markdown.md#L831-L852
 [tanSticky]: https://github.com/TanStack/table/blob/58b1e09dfb5c28f8a0b207fa39942fb37459b683/examples/react/virtualized-rows/src/main.tsx#L145-L224
 [pmTableArea]: https://github.com/ProseMirror/prosemirror-tables/blob/15b3ff572a87544629ae9fb77628a90b9adfce06/src/cellselection.ts#L52-L85
 [pmTablePaste]: https://github.com/ProseMirror/prosemirror-tables/blob/d1411689ef3cf5871e80ce641e916755b4c29e08/src/input.ts#L138-L161

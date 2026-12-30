@@ -14,8 +14,10 @@ import (
 // fencedDraft keeps the syntax-required line ending out of the editor's input
 // history while tracking the exact source field used for conflict detection.
 type fencedDraft struct {
-	ending string
-	source string
+	ending           string
+	source           string
+	fence            markdown.CodeFence
+	opening, closing string
 }
 
 func (v *View) DraftInput() (*editor.Editor, text.Range) {
@@ -338,7 +340,7 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 		return nil
 	}
 	source := value
-	if v.fencedDraft != nil && source != "" {
+	if v.fencedDraft != nil && v.fencedDraft.ending != "" && source != "" {
 		// The final terminator separates the body from the closing fence.
 		// Keep its original style even when local Enter defaults to LF; the
 		// local input and all internal line endings remain unchanged.
@@ -357,6 +359,12 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 	}
 	sourceChanged := source != previousSource
 	replace := v.editSpan
+	var opening, closing string
+	changeFence := false
+	if f := v.fencedDraft; f != nil && f.fence.Opening != "" {
+		opening, closing = f.fence.Delimiters(source, v.draft.DefaultLineEnding)
+		changeFence = opening != f.opening || closing != f.closing
+	}
 	if v.tailDraft != nil {
 		// Insert or remove the separators in the same undo step as the
 		// first or last character. Ordinary typing replaces just the field.
@@ -370,6 +378,20 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 		err = errors.New("文档当前只读，块草稿仍保留")
 	} else if v.host.Buffer.InGroup() {
 		err = text.ErrGroup
+	} else if changeFence {
+		// Keep the syntax and the user's input in a single undo record.
+		f := v.fencedDraft
+		patch := text.PatchEdit{Start: v.editGuard.Start(), End: v.editGuard.End(),
+			OldText: f.opening + f.source + f.closing, NewText: opening + source + closing}
+		start := patch.Start + text.UTF16Len(opening)
+		end := start + text.UTF16Len(source)
+		caret := text.SelectionSet{Ranges: []text.Range{{Anchor: end, Head: end}}}
+		_, err = v.host.Buffer.ApplyPatchUTF16(v.editVersion, v.host.Buffer.SelectionGeneration(), []text.PatchEdit{patch}, caret)
+		if err == nil {
+			f.opening, f.closing = opening, closing
+			v.editGuard.Head = end + text.UTF16Len(closing)
+			v.editSpan = text.Range{Anchor: start, Head: end}
+		}
 	} else if !v.writingDraft() || !v.host.Buffer.FollowFieldHistory(v.draft.Buffer, v.syncedDraft, replace, source) {
 		err = v.host.Buffer.ReplaceUTF16(replace.Start(), replace.End(), source)
 	}
@@ -380,13 +402,16 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 	if receipt != nil && sourceChanged {
 		receipt.blockCommitted = true
 	}
-	v.editGuard.Head += text.UTF16Len(source) - (replace.End() - replace.Start())
+	if !changeFence {
+		size := text.UTF16Len(source)
+		v.editGuard.Head += size - (replace.End() - replace.Start())
+		v.editSpan = text.Range{Anchor: replace.Start(), Head: replace.Start() + size}
+	}
 	if v.tailDraft != nil && v.editBase == "" {
 		v.revealWriting = true
 	}
 	v.editBase, v.editVersion = value, v.host.Buffer.Version()
 	v.syncedDraft = v.draft.Buffer.ChangeStamp()
-	v.editSpan = text.Range{Anchor: replace.Start(), Head: replace.Start() + text.UTF16Len(source)}
 	if v.tailDraft != nil && value != "" {
 		v.editSpan = v.tailDraft.field(v.editGuard)
 	}
@@ -531,10 +556,19 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 		ending := "\n"
 		if strings.HasSuffix(raw[:field.End], "\r\n") {
 			ending = "\r\n"
-		} else if block.Kind == markdown.BlockFrontMatter && raw[field.End-1] == '\r' {
+		} else if raw[field.End-1] == '\r' {
 			ending = "\r"
 		}
 		v.fencedDraft = &fencedDraft{ending: ending, source: v.editBase}
+	}
+	if field == block.TextRange {
+		if fence, ok := block.CodeFence(); ok {
+			if v.fencedDraft == nil {
+				v.fencedDraft = &fencedDraft{source: v.editBase}
+			}
+			v.fencedDraft.fence = fence
+			v.fencedDraft.opening, v.fencedDraft.closing = fence.Opening, fence.Closing
+		}
 	}
 	v.mountDraft(block.Kind, shapeLimit, panelHeight)
 	return nil
@@ -578,6 +612,16 @@ func (v *View) mountDraft(kind markdown.BlockKind, shapeLimit int, panelHeight f
 	v.editPanelHeight = panelHeight
 	v.draft = draft
 	v.syncedDraft = draft.Buffer.ChangeStamp()
+	if kind == markdown.BlockCode {
+		block := v.doc.Blocks[v.editing]
+		draft.DefaultLineEnding = markdown.LineEndingAt(v.doc.Raw(), block.Range.Start)
+		if _, ok := v.codeDraftBlock(); ok {
+			draft.Label = "代码正文"
+			draft.SetFontSize(codeFontSize + 1)
+			draft.LineNumbers = true
+			draft.SetSoftWrap(true)
+		}
+	}
 	if v.writingDraft() {
 		v.configureWriting(draft, kind)
 	}

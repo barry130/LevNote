@@ -360,6 +360,13 @@ func (e *Editor) ReleaseView() {
 	a.finish()
 }
 
+// SetHighlight replaces the per-line styling and discards shaped text that
+// still has the old colors. Call it when the language or palette changes.
+func (e *Editor) SetHighlight(highlight func(string) []ui.Span) {
+	e.Highlight = highlight
+	e.invalidateStyle()
+}
+
 func (e *Editor) SetFontSize(size float32) {
 	e.FontSize = max(10, min(32, size))
 	e.invalidateStyle()

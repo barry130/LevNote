@@ -789,8 +789,12 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 	if editorHeight <= 0 {
 		editorHeight = max(48, min(80, float32(draft.Buffer.LineCount())*22+24))
 	}
-	autoHeight := v.writingDraft() || v.cellEdit != nil
+	codeBlock, codeDraft := v.codeDraftBlock()
+	autoHeight := v.writingDraft() || v.cellEdit != nil || codeDraft
 	maxFieldHeight := min(float32(182), max(55, v.readingHeight-275))
+	if codeDraft {
+		maxFieldHeight = min(360, max(60, v.readingHeight*0.55), max(60, v.readingHeight-190))
+	}
 	if v.cellEdit != nil {
 		maxFieldHeight = min(maxFieldHeight, 110)
 	}
@@ -807,6 +811,12 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		panel = ui.Column(c.Key("markdown-draft")).Padding(10).Gap(6)
 	}
 	panel.Background(c.Theme().Surface).Border(1, c.Theme().Focus).Radius(10).Children(func() {
+		if codeDraft {
+			v.drawCodeDraftControls(c, codeBlock, draft)
+			if !v.ownsDraft(owner) {
+				return
+			}
+		}
 		if v.cellEdit != nil {
 			ui.Row(c).Wrap().Gap(4).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, v.tableAlignmentPanelTitle(v.cellEdit)).FontSize(11).Bold().TextColor(c.Theme().TextMuted).

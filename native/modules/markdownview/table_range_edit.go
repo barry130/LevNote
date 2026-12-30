@@ -162,7 +162,7 @@ func (v *View) finishTableSelection(p *tablePastePreview, apply bool) {
 	after := b.SelectionSet()
 	inserted := text.UTF16Len(patch.NewText)
 	for i, r := range after.Ranges {
-		after.Ranges[i] = mapTableActionSelection(r, patch.Start, patch.End, inserted)
+		after.Ranges[i] = mapReplacedSelection(r, patch.Start, patch.End, inserted)
 	}
 	changed, err := b.ApplyPatchUTF16(a.table.version, a.generation, []text.PatchEdit{patch}, after)
 	if err != nil || !changed {

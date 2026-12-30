@@ -251,8 +251,8 @@ func TestFencedDraftContinuedInputAndCleanHostUndo(t *testing.T) {
 	}
 }
 
-// Enter on a replaced single-line local draft defaults to LF. That input must
-// not change the original structural line ending before a closing fence.
+// Enter follows the opening line even after replacing all local content.
+// A pasted LF stays literal inside the body, before a structural CRLF.
 func TestFencedDraftEnterPreservesClosingLineEnding(t *testing.T) {
 	for _, body := range []string{"old\r\n", ""} {
 		t.Run(map[bool]string{true: "empty", false: "replace"}[body == ""], func(t *testing.T) {
@@ -272,9 +272,15 @@ func TestFencedDraftEnterPreservesClosingLineEnding(t *testing.T) {
 			// Internal newlines still belong to the exact input; only the last
 			// separator is structural. Continued typing must keep both baselines.
 			tester.Type("next")
-			want = "```go\r\nnew\nnext\r\n```\r\n\r\nafter\r\n"
+			want = "```go\r\nnew\r\nnext\r\n```\r\n\r\nafter\r\n"
 			if err := editor.FlushView(view); err != nil || buffer.String() != want {
 				t.Fatalf("continued input lost its source span: got %q want %q (%v)", buffer.String(), want, err)
+			}
+			tester.Command("selectAll")
+			tester.Type("new\nnext\n")
+			want = "```go\r\nnew\nnext\r\n```\r\n\r\nafter\r\n"
+			if err := editor.FlushView(view); err != nil || buffer.String() != want {
+				t.Fatalf("internal LF was rewritten: got %q want %q (%v)", buffer.String(), want, err)
 			}
 			version := buffer.Version()
 			if err := tester.Click("完成编辑"); err != nil || buffer.Version() != version || buffer.String() != want {

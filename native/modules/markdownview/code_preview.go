@@ -40,6 +40,9 @@ type codePreviewKey struct {
 }
 
 type codeBlockPreviewState struct {
+	language        languageMenuState
+	opening         string
+	title           string
 	showSource      bool
 	showLineNumbers bool
 	linesLimited    bool
@@ -76,7 +79,9 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			lines-- // The closing fence is not an extra line of code.
 		}
 		limited := len(block.Text) > codeGutterBytes || lines > codeGutterLines
-		return codeBlockPreviewState{lineCount: lines, showLineNumbers: !limited, linesLimited: limited}
+		fence, _ := block.CodeFence()
+		return codeBlockPreviewState{lineCount: lines, showLineNumbers: !limited, linesLimited: limited,
+			opening: strings.Clone(fence.Opening), title: boundedReferenceCopy(fence.Title(), 240)}
 	})
 	mermaid := strings.EqualFold(block.Language, "mermaid")
 	if mermaid && block.HasMermaid() {
@@ -116,8 +121,12 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 					c.Invalidate()
 				}
 			} else {
-				ui.Text(c, codeName).Grow(1).Shrink(1).MinWidth(0).SingleLine().Ellipsis("…").
+				ui.Text(c, codeName).Shrink(1).MinWidth(0).SingleLine().Ellipsis("…").
 					FontSize(11).FontWeight(500).TextColor(theme.TextMuted)
+				if !embedded && v.draft == nil && state.opening != "" {
+					v.languageMenu(c, &state.language, state.opening, row.span.Start(), preview.version)
+				}
+				codeTitle(c, state.title)
 			}
 			if state.diagram != nil {
 				zoomLabel := "放大查看" + state.diagram.Title()
@@ -143,6 +152,15 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 				}
 			}
 			if !embedded || state.showSource {
+				if !v.host.ReadOnly && !preview.doc.Partial && !embedded {
+					if codePreviewButton(c, "edit-code", "编辑代码块", codeEditIcon, "编辑代码块 · 也可双击正文").Clicked() {
+						if !v.codePreviewCurrent(preview, row) {
+							state.issue = codePreviewStale
+						} else {
+							v.begin(row.block, block)
+						}
+					}
+				}
 				state.sourceControls(c, codeName)
 			}
 			tip, icon := "复制代码", codeCopyIcon
@@ -157,6 +175,9 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 				}
 			}
 		})
+		if state.language.issue != "" {
+			ui.Text(c, state.language.issue).Padding(5, 10, 0, 10).FontSize(11).TextColor(theme.Warning)
+		}
 		if state.issue != "" {
 			ui.Text(c, state.issue).Padding(5, 10, 0, 10).FontSize(11).TextColor(theme.Warning)
 		}

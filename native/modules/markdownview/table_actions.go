@@ -431,7 +431,7 @@ func prepareTableActionEdits(source string, patch tableActionPatch, selection te
 	}
 	for i := len(edits) - 1; i >= 0; i-- {
 		edit := edits[i]
-		selection = mapTableActionSelection(selection, edit.start, edit.end, text.UTF16Len(edit.value))
+		selection = mapReplacedSelection(selection, edit.start, edit.end, text.UTF16Len(edit.value))
 	}
 	return edits, selection, nil
 }
@@ -455,7 +455,7 @@ func applyTableActionEdits(buffer *text.Buffer, edits []tableActionUTF16Edit, se
 	return nil // no external callback may run inside the owned group
 }
 
-func mapTableActionSelection(selection text.Range, start, end, inserted int) text.Range {
+func mapReplacedSelection(selection text.Range, start, end, inserted int) text.Range {
 	mapPoint := func(point int) int {
 		if point < start {
 			return point
