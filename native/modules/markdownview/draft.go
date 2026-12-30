@@ -516,6 +516,7 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	}
 	v.editSpan = fieldSpan
 	v.editGuard = text.Range{Anchor: outer.Start(), Head: outer.End()}
+	v.revealRow(v.caretRow(outer.Start()), block.Kind == markdown.BlockList)
 	v.editBase = strings.Clone(raw[field.Start:field.End])
 	// Only a closing delimiter on its own line needs a separator. In
 	// $$x$$ even the line ending after the closing $$ is outside the field.
@@ -668,7 +669,14 @@ func (v *View) addParagraph() {
 	}
 	changed := v.host.Changed
 	v.loaded = false
-	v.clearDraft()
+	if v.clearDraft() && v.folds.visible != nil {
+		// Appending inside a folded final chapter should expose the new row
+		// while preserving unrelated folds, including a trailing list.
+		v.refresh()
+		if len(v.rows) > 0 {
+			v.list.ScrollIntoView(v.revealRow(len(v.rows)-1, false))
+		}
+	}
 	if changed != nil {
 		changed()
 	}

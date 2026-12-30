@@ -160,7 +160,7 @@ func (v *View) NavigateOutlineItem(id string) error {
 	v.refresh()
 	for i, row := range v.rows {
 		if row.kind == markdown.BlockHeading && row.span.Start() == item.Offset {
-			v.list.ScrollTo(i, ui.Start)
+			v.list.ScrollTo(v.revealRow(i, false), ui.Start)
 			v.outlineCurrent = item.ID
 			v.outlineCaret = buffer.Selection().Head
 			return nil

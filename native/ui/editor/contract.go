@@ -102,6 +102,13 @@ type NoteNavigator interface {
 	RevealNote(offset int) error
 }
 
+// ReadingFolder controls the visible outline of a mounted reader.
+// It does not change document text, selection, or undo history.
+type ReadingFolder interface {
+	ReadingFoldState() (canFold, canExpand bool)
+	SetReadingFolded(closed bool) error
+}
+
 // ReadingNavigator maps the live selection when the user switches views.
 // A caret in blank space may resolve to a nearby block. Indexed links still
 // require an exact location through NoteNavigator.

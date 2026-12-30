@@ -15,8 +15,11 @@ func (v *View) FollowReadingSource(offset int, followCaret bool) {
 	}
 	row := v.caretRow(offset)
 	if followCaret {
-		v.list.ScrollIntoView(row)
+		v.list.ScrollIntoView(v.revealRow(row, false))
 		return
 	}
-	v.list.ScrollTo(row, ui.Start)
+	// Passive scrolling follows the enclosing folded heading without
+	// expanding it. An explicit caret move above reveals the actual target.
+	position, _ := v.folds.visible.position(row)
+	v.list.ScrollTo(position, ui.Start)
 }

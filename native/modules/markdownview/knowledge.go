@@ -121,7 +121,7 @@ func (v *View) RevealReadingCaret() {
 	if v.docBuffer == nil || v.docBuffer != v.host.Buffer || v.version != v.docBuffer.Version() || len(v.rows) == 0 {
 		return
 	}
-	v.list.ScrollTo(v.caretRow(v.docBuffer.Selection().Head), ui.Start)
+	v.list.ScrollTo(v.revealRow(v.caretRow(v.docBuffer.Selection().Head), false), ui.Start)
 	v.outlineCurrent = ""
 }
 
@@ -134,7 +134,7 @@ func (v *View) RevealInsertedImage(syntax text.Range) {
 		return
 	}
 	row := v.caretRow(syntax.Start())
-	v.list.ScrollIntoView(row)
+	v.list.ScrollIntoView(v.revealRow(row, false))
 	v.list.Handle.Focus()
 	v.outlineCurrent = ""
 	block := v.doc.Blocks[v.rows[row].block]
@@ -156,9 +156,9 @@ func (v *View) ReadingSelection() text.Range {
 		return selection
 	}
 	first, last := v.list.Visible()
-	if first >= 0 && first <= last && first < len(v.rows) {
-		if row := v.caretRow(selection.Head); row < first || row > last {
-			start := v.rows[first].span.Start()
+	if first >= 0 && first <= last && first < v.folds.visible.count(len(v.rows)) {
+		if row, shown := v.folds.visible.position(v.caretRow(selection.Head)); !shown || row < first || row > last {
+			start := v.rows[v.folds.visible.source(first)].span.Start()
 			return text.Range{Anchor: start, Head: start}
 		}
 	}
@@ -184,13 +184,14 @@ func (v *View) NoteViewportForSession() (int, bool) {
 		return 0, false
 	}
 	if p := v.liveWriting; p != nil && p.version == buffer.Version() && len(p.content.rows) != 0 {
-		index, live := p.origin(first)
+		index, live := v.folds.visible.writing(p).origin(first)
 		if live {
 			return v.editGuard.Start(), true
 		}
 		first = index
 	}
-	if first >= len(v.rows) {
+	first = v.folds.visible.source(first)
+	if first < 0 || first >= len(v.rows) {
 		return 0, false
 	}
 	row := v.rows[first]
@@ -219,8 +220,8 @@ func (v *View) NoteRevealKeepsViewport(offset int) bool {
 		return false
 	}
 	first, last := v.list.Visible()
-	row := v.caretRow(offset)
-	return first >= 0 && first <= row && row <= last && (row == first || v.list.AtEnd())
+	row, shown := v.folds.visible.position(v.caretRow(offset))
+	return shown && first >= 0 && first <= row && row <= last && (row == first || v.list.AtEnd())
 }
 
 // RevealNote scrolls a freshly mounted reader to a verified source location.
@@ -243,7 +244,7 @@ func (v *View) RevealNote(offset int) error {
 	if i < 0 || offset != 0 && (offset < v.rows[i].span.Start() || offset >= v.rows[i].span.End()) {
 		return errors.New("笔记位置已变化，请重建线索")
 	}
-	v.list.ScrollTo(i, ui.Start)
+	v.list.ScrollTo(v.revealRow(i, false), ui.Start)
 	v.outlineCurrent = ""
 	return nil
 }

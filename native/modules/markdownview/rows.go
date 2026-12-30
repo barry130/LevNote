@@ -159,6 +159,9 @@ func (v *View) setPreview(doc markdown.Document) {
 		}
 	}
 	v.doc, v.rows = doc, rows
+	if v.host.Buffer != nil {
+		v.folds.rebuild(doc, rows)
+	}
 }
 
 func (v *View) proseRow(c *ui.Context) ui.Element {
@@ -216,6 +219,7 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 		return false
 	})
 	row.Children(func() {
+		v.readingFoldButton(c, preview, entry, row.Hovered())
 		inline, visibleBytes := block.Inline, len(block.Raw)
 		if entry.item >= 0 {
 			inline, visibleBytes = block.Items[entry.item].Inline, len(block.Items[entry.item].Text)

@@ -65,8 +65,8 @@ func (v *View) startPicture(syntax text.Range, source markdown.SourceRange) {
 		p.bitmap = ui.NewBitmap(result.Pixels)
 		// The decoded image makes the placeholder taller. Reveal it only
 		// if the reader hasn't already scrolled away while it was loading.
-		row := v.caretRow(syntax.Start())
-		if first, last := v.list.Visible(); row >= first && row <= last {
+		row, shown := v.folds.visible.position(v.caretRow(syntax.Start()))
+		if first, last := v.list.Visible(); shown && row >= first && row <= last {
 			v.list.ScrollIntoView(row)
 		}
 	})

@@ -22,7 +22,7 @@ var (
 	mdAddParagraphIcon = mdHistorySVG(`<path d="M4 6h16"/><path d="M4 11h11"/><path d="M4 16h10"/><path d="M18 14v7"/><path d="M14.5 17.5h7"/>`)
 )
 
-func mdGhostIconButton(c *ui.Context, key, label string, icon *ui.SVG, tip string, disabled bool) ui.Element {
+func mdGhostIconButton(c *ui.Context, key any, label string, icon *ui.SVG, tip string, disabled bool) ui.Element {
 	theme := c.Theme()
 	b := ui.Button(c.Key(key), "").Label(label).Tooltip(tip).
 		Width(24).Height(24).Padding(0).Radius(6).Shrink(0).

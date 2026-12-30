@@ -36,6 +36,8 @@ func (v *View) dropPreviewCache() {
 	v.tocPress = tocGesture{}
 	v.doc = markdown.Document{}
 	v.rows = nil
+	v.folds = readingFolds{}
+	v.tableCopy = nil
 	v.taskActivation, v.taskRow = taskTarget{}, taskTarget{}
 	v.linkActivation, v.hasLinks = linkTarget{}, false
 	v.referenceActivation = referenceTarget{}

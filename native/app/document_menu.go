@@ -60,6 +60,12 @@ func (a *App) documentMenu(c *ui.Context, tab *Tab) {
 			switch tab.Adapter.ID {
 			case "markdown":
 				menu.Separator()
+				if readingFolder(a) != nil {
+					menu.Submenu("阅读折叠", func(sub *ui.Menu) {
+						a.commandMenuItem(sub, "view.reading.foldAll", "折叠所有章节和列表")
+						a.commandMenuItem(sub, "view.reading.unfoldAll", "展开所有章节和列表")
+					})
+				}
 				a.commandMenuItem(menu, "file.template.save", "存为工作区模板（UTF-8）")
 				if tab.Mode == "source" || tab.Mode == "split" {
 					a.commandMenuItem(menu, "edit.template.insert", "插入模板…")

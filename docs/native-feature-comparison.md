@@ -24,6 +24,7 @@
 | 脚注 | `[^利息]` 与独立定义 `[^利息]: 按日计算。` 配合使用。悬停预览，点击前往，回链返回首处 | 编号按首次引用。缺失、空值、重复等会显式提示 |
 | YAML 前言 | 文件开头的三条横线包围键值对。可折叠或双击编辑文档属性。平铺视图最多 24 项、正文 8 KiB、字段 1,024 字节 | 复杂值按源码呈现。属性不会执行标签或替用户修改应用配置 |
 | 文内目录与大纲 | 独占一行输入 `[TOC]` 或 `[toc]`。Ctrl+Shift+L 打开可搜索、折叠的大纲。拖动同级标题手柄可移动整节及其子节 | 支持文档内定位。CSS 自动标题编号待补 |
+| 阅读折叠 | 阅读或分屏时，悬停标题或嵌套列表，点击左侧箭头。Shift+点击会同时收起或展开子项。工具栏、更多文档操作和 F1 可操作全文。定位到隐藏内容时会展开对应上级 | 参考 [Obsidian][readerFold] 与 [VS Code][recursiveFold]。折叠状态仅限当前阅读面板，折叠后仍可搜索和导出完整正文 |
 | 本地链接和引用定义 | 可写 `[说明](说明.md)`、`[查看][说明]`、`[说明][]` 或 `[说明]`。定义如 `[说明]: 手册.md`，可置于引用前后。阅读区可查看定义，导出隐藏可正常解析的定义 | 限单行定义。重复或不可用的目标保留原文并给出提示。网络地址遵循本地边界 |
 | 插入和查看图片 | 文档先保存到本地。阅读区导入或粘贴 PNG、JPEG 到文档旁的同名 .assets 目录。独立图片段落可展开、缩放及平移。支持直接路径和引用定义 | 混排段落保留图片引用。批量移图、剪裁、任意图文混排和尺寸编辑待补。上传和外链下载属于本地边界 |
 | 数学表达式 | 行内使用美元符号或 `\(…\)`，独立公式使用双美元、`\[…\]` 或 math 围栏。支持分数、根号、上下标及常用希腊字母。可随 HTML 导出 SVG | 自研语法子集。MathJax 4 的扩展包、化学式、自动编号与交叉引用待补 |
@@ -226,6 +227,8 @@
 [markPDF]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/test/e2e/export-pdf.spec.ts#L141
 [typoTSV]: https://github.com/typora/support.typora.io/blob/c30f50a05d48395da86273764b78c517e2dcb94d/_posts/new/2021-04-20-What%27s%20New-0.10.md#L88
 [advancedTables]: https://github.com/tgrosinger/advanced-tables-obsidian/blob/e09856cd6d8ee6707ce8fe08da8aa5fda07ace03/README.md#how-to-use
+[readerFold]: https://github.com/obsidianmd/obsidian-help/blob/7a9dfff360b586f3741fd43d1e6f04597fcc92cd/en/Editing%20and%20formatting/Folding.md
+[recursiveFold]: https://github.com/microsoft/vscode-docs/blob/fcf3d42f7eb8a9d5ff935256a3881dd97f456194/docs/editing/codebasics.md#L408-L421
 [obsTemplates]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Templates.md
 [obsDaily]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Daily%20notes.md
 [obsSearch]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Search.md

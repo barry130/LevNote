@@ -71,6 +71,7 @@ type View struct {
 	previewDraftPress              draftPreviewPress
 	previewDraftFinish             *draftPreviewFinish
 	rows                           []previewRow
+	folds                          readingFolds
 	nextRowID                      uint64
 	foldedFrontMatter              uint64
 	taskActivation                 taskTarget   // numeric identity captured by native input before rebuild
@@ -246,6 +247,7 @@ func (v *View) Release() {
 	v.clearWarningCache()
 	v.docBuffer, v.loaded = nil, false
 	v.rows = nil
+	v.folds = readingFolds{}
 	v.taskActivation, v.taskRow = taskTarget{}, taskTarget{}
 	v.linkActivation, v.hasLinks = linkTarget{}, false
 	v.referenceActivation = referenceTarget{}
@@ -429,6 +431,7 @@ func (v *View) Draw(c *ui.Context) {
 	}
 	v.linkModifiers = c.Modifiers()
 	v.refresh()
+	v.folds.blocked = len(v.folds.regions) > 0 && v.readingFoldBlocked()
 	v.refreshReadingNotes()
 	// Use the committed pane, which excludes the app toolbar, status row
 	// and any format warning. Keep the compact layout through warning changes.
@@ -526,6 +529,7 @@ func (v *View) Draw(c *ui.Context) {
 						FontSize(14).TextColor(c.Theme().TextMuted).SingleLine().Shrink(0)
 				}
 				ui.Spacer(c)
+				v.readingFoldControl(c)
 				v.drawHistoryControls(c, history)
 				c.Resolve(v.historyControls).Padding(0)
 				if !v.host.ReadOnly && !v.doc.Partial && v.host.InsertLocalImage != nil {
@@ -580,7 +584,7 @@ func (v *View) Draw(c *ui.Context) {
 			if edit := v.cellEdit; edit != nil && edit.reveal {
 				edit.reveal = false
 				if row := v.caretRow(v.editSpan.Start()); row >= 0 && v.rows[row].id == edit.target.rowID {
-					v.list.ScrollIntoView(row)
+					v.list.ScrollIntoView(v.revealRow(row, false))
 				}
 			}
 		}
@@ -612,23 +616,24 @@ func (v *View) Draw(c *ui.Context) {
 		// flush a draft and invalidate the next preview, but this pass continues
 		// to use one immutable parser/row snapshot and its original identities.
 		preview := previewSnapshot{v.doc, v.rows, v.docBuffer, v.version}
-		writing, epoch := v.writingPreviewForFrame(), v.tableActionEpoch
+		visible := v.folds.visible
+		writing, epoch := visible.writing(v.writingPreviewForFrame()), v.tableActionEpoch
 		// Keep the top inset outside the scrollport. Otherwise ScrollTo(Start)
 		// leaves a sliver of the previous row visible on each restore.
-		list := ui.List(c.Key("preview-list"), v.list, writing.count(len(preview.rows))).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
+		list := ui.List(c.Key("preview-list"), v.list, writing.count(visible.count(len(preview.rows)))).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
 			ItemKey(func(i int) any {
 				index, live := writing.origin(i)
 				if live {
 					return writingRowKey{epoch, i - index}
 				}
-				return preview.rows[index].id
+				return preview.rows[visible.source(index)].id
 			}).Rows(func(row ui.ListRow) {
 			index, live := writing.origin(row.Index)
 			if live {
 				v.drawWritingRow(row.Context, writing.content, row.Index-index)
 				return
 			}
-			v.drawPreviewRow(row.Context, preview, index)
+			v.drawPreviewRow(row.Context, preview, visible.source(index))
 		})
 		if compactCell {
 			// Give the draft its natural height first. The virtualized preview
@@ -794,7 +799,7 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 			if v.tailDraft != nil {
 				v.list.ScrollToEnd()
 			} else if row := v.caretRow(v.editGuard.Start()); row >= 0 && v.rows[row].block == v.editing {
-				v.list.ScrollIntoView(row)
+				v.list.ScrollIntoView(v.revealRow(row, false))
 			}
 		}
 		v.drawSlashDraft(c, draftBox)
