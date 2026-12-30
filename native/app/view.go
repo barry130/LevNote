@@ -1307,6 +1307,10 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 					mode.tip += " · Ctrl+/"
 				}
 				b := workbenchLabeledSegment(c, "mode-"+mode.id, mode.face, mode.label, mode.icon, mode.id == t.Mode, false, mode.tip, s).Height(24)
+				if t.Adapter.ID == "markdown" {
+					// Keep the reader's selection alive until Clicked on release.
+					b.KeepFocus()
+				}
 				if shortcut {
 					b.KeyShortcuts(ui.Cmd, ui.KeySlash)
 				}

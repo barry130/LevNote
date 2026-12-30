@@ -146,6 +146,7 @@ func (v *View) revealRow(index int, wholeList bool) int {
 		}
 	}
 	if changed {
+		v.readingSelection = readingSelection{}
 		v.folds.project(v.rows)
 		position, _ = v.folds.visible.position(index)
 	}
@@ -229,6 +230,7 @@ func (v *View) changeReadingFold(id uint64, closed, recursive bool) error {
 		v.folds.regions[id] = target
 	}
 	v.list.HoldPlace()
+	v.readingSelection = readingSelection{}
 	v.folds.project(v.rows)
 	v.outlineCurrent = ""
 	if id == 0 && closed && len(v.rows) > 0 {

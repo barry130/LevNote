@@ -177,6 +177,38 @@ func resolveFileURL(reference string) referenceResolution {
 	return referenceResolution{kind: referenceLocal, path: filepath.Clean(decoded)}
 }
 
+var errReadingSelectionStale = errors.New("选区所在文档已改变，请重新选择文字")
+
+func (a *App) revealReadingSelection(t *Tab, selection text.Range) error {
+	input, doc := t.Editor, t.Doc
+	buffer := doc.Buffer
+	version, generation := buffer.Version(), buffer.SelectionGeneration()
+	if err := input.InputActionError(); err != nil {
+		return err
+	}
+	if _, err := buffer.SliceUTF16(selection.Start(), selection.End()); err != nil {
+		return err
+	}
+	if t.Mode != "split" && !a.setMode(t, "source") {
+		return errors.New(a.Message)
+	}
+	// Switching out of reading can release the view and rebind input. Only
+	// the original source and selection generation may receive this request.
+	current := func() bool {
+		return a.Current() == t && a.tabIsOpen(t) && t.Doc == doc && t.Editor == input &&
+			(t.Mode == "source" || t.Mode == "split") && input.Buffer == buffer && doc.Buffer == buffer &&
+			buffer.Version() == version && buffer.SelectionGeneration() == generation && a.sourceInputConsumerCurrent(t.inputBinding)
+	}
+	if !current() {
+		return errReadingSelectionStale
+	}
+	target, err := input.CaptureSourceTarget()
+	if err != nil {
+		return err
+	}
+	return input.RevealSourceTargetChecked(target, selection.Anchor, selection.Head, current)
+}
+
 func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTerminalSeal, sealValid bool) (editor.Host, func(editor.View) bool) {
 	doc, input, buffer := t.Doc, t.Editor, t.Doc.Buffer
 	manager, route, adapter, generation, profile := a.pluginManager, t.sourceLanguageRoute, t.Adapter, t.OutlineFactoryGeneration, t.sourceLanguageProfile
@@ -273,6 +305,12 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 		},
 		ShowSource: func(owner editor.View) bool {
 			return t == a.Current() && a.tabIsOpen(t) && t.View == owner && a.setMode(t, "source")
+		},
+		RevealSourceRange: func(requested editor.View, selection text.Range) error {
+			if requested == nil || requested != owner || t != a.Current() || !current(t.inputBinding) {
+				return errReadingSelectionStale
+			}
+			return a.revealReadingSelection(t, selection)
 		},
 		InsertLocalImage: func(owner editor.View) { a.insertLocalMarkdownImage(t, owner) },
 		PasteImage:       func(owner editor.View, services ui.Services) { a.pasteMarkdownImage(t, owner, services) },

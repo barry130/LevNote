@@ -114,6 +114,9 @@ type ReadingFolder interface {
 // require an exact location through NoteNavigator.
 type ReadingNavigator interface {
 	ReadingSelection() text.Range
+	// ReadingTextSelection reports an exact, focused rendered range. In a
+	// split pane the reader's scroll position alone never supersedes source.
+	ReadingTextSelection() (text.Range, bool)
 	RevealReadingCaret()
 	// The first visible UTF-16 source offset is valid even at zero. A view
 	// without a current layout reports false so it cannot overwrite a bookmark.
@@ -207,6 +210,9 @@ type Host struct {
 	// is idempotent and UI-only. A stale completion drops only its pixels.
 	BeginImage func(owner View, request ImageRequest, complete func(ImageResult, error)) (cancel func(), err error)
 	ShowSource func(owner View) bool
+	// RevealSourceRange hands a selection in the mounted UTF-16 buffer to
+	// its source editor. The host keeps an existing split open.
+	RevealSourceRange func(owner View, selection text.Range) error
 	// MonoFont optionally provides the user's configured monospace font stack
 	// for code blocks and inline code. Nil or empty falls back to "monospace".
 	MonoFont func() string

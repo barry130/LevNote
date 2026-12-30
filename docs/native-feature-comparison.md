@@ -8,7 +8,8 @@
 
 | Typora 中的操作 | LevNote 的入口和结果 | 范围或待补 |
 | --- | --- | --- |
-| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化。分屏左侧自动折行，右侧可跟随光标和滚动 | 连续段落编辑范围合计限 32 KiB。跨块鼠标拖选待补 |
+| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化。分屏左侧自动折行，右侧可跟随光标和滚动 | 连续段落编辑范围合计限 32 KiB |
+| 阅读区拖选 | 在标题、正文、列表和普通引用之间拖选或用 Shift+单击扩选。Ctrl+C 复制，Ctrl+A 全选已展开内容。选中单块或连续正文后按 Enter 编辑，Ctrl+B 可直接加粗。点“在源码中选中”定位原文，分屏时保留右侧预览 | 折叠内容跳过。跨越表格和代码块时分别复制为 TSV 和代码正文。跨不同块类型可转到源码编辑。选区跨过隐藏行或切开格式标记时只提供复制 |
 | 编辑显示 | 拖动分屏中线调宽，双击均分。底部 Aa 可选加宽源码、加宽预览或均分，也可调整编辑字号、换行、行号与括号引号自动配对 | 分屏比例按打开的标签独立保留，重新打开恢复均分。编辑偏好全局保存，Markdown 分屏始终折行 |
 | 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选中文字。跨行时显示粗体、斜体、下划线、删除线和高亮。可在设置里开关选区工具栏 | 空间不足或正在拖选时隐藏。快捷键和命令面板也能操作 |
 | 段落、标题和水平线 | 双击正文后按 Enter 分段，Shift+Enter 换行。段首按 Backspace 或段尾按 Delete 合并相邻普通段落。标题末尾按 Enter 插入正文，输入首字时写入。源码用 Ctrl+1 至 Ctrl+6 和 Ctrl+0 | 合并会改变链接、标签或块结构时提示改用源码。“设置 → 常规 → 阅读区按 Enter 分段”可切回单行换行。井号标题和下划线式标题可进入大纲、目录与章节移动 |
@@ -85,7 +86,7 @@
 
 | 对照项目 | 在 LevNote 中能直接完成的操作 | 差距与取舍 |
 | --- | --- | --- |
-| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作与选择，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨不同块类型的连续选区、KaTeX 兼容性和 emoji 短码待补 |
+| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作与选择，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨不同块类型直接替换、KaTeX 兼容性和 emoji 短码待补 |
 | [QOwnNotes][qown] | 用 Ctrl+K 或 `[[` 搜索笔记。`[[笔记#标题\|别名]]` 可按标题跳转，Alt+左右方向键回退和前进。关系面板可查看来链、去链和共同标签 | 全库重命名联动、拼写与语法检查待补。远端版本和同步属于本地边界 |
 | [VNote][vnote] | 在同一窗口里打开 Markdown、代码、导图和图纸，用统一搜索进入不同格式 | AsciiDoc、Typst 和独立富文本文档待补 |
 | [Logseq][logseq] | 按任务和分层标签检索，查看当前笔记周围的关系图。可把检索结果汇成带来源的草稿 | 以文件和标题为定位单位。持久化块数据库和动态查询语言待补 |
@@ -126,7 +127,8 @@
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找、跨文件逐项替换和改名联动更新引用 |
-| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨块鼠标选择 |
+| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨标题、列表与正文的连续修改 |
+| ProseMirror 保留选区方向，Tiptap 按首尾范围截取各段，复制纯文本时以空行分隔段落。[锚点与终点][pmSelection]、[段间空行][pmClipboard]、[首尾裁切][tiptapBetween] | 在阅读区从第二段向第一段拖选，复制后按 Enter 替换，完成编辑后撤销。在长文档折叠一节，Ctrl+A 复制并核对首尾和隐藏内容。分屏选中标题到列表，定位原文 | 中。带格式复制、跨块直接剪切 |
 | MarkText 和 ProseMirror 支持用方向键出入表格，ProseMirror 支持拖动分隔线。[列间移动与上下文][markTableArrows]、[边界处理][pmTableInput]、[列宽][pmTableResize] | 从正文连续向下进入表格，改一格，回到正文再按 ↑。在分屏右侧调宽、展开长文本，检查左侧原文、撤销栈及保存字节。缩窄再放宽，双击恢复自动列宽 | 中。长表滚动时固定表头 |
 | ProseMirror 以两角确定矩形，Lexical 按行列导出选区。[框选][pmTableArea]、[粘贴范围][pmTablePaste]、[选区文本][lexTableArea] | 反向选择两行两列复制到表格软件，改后粘回。确认前对照原值，取消后继续扩选。用单个值填充，再清空和撤销，保存核对 BOM 和行尾 | 中。带合并单元格的来源和富文本格式 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
@@ -140,6 +142,8 @@
 | ImageGlass 支持旋转与另存转换。[方向][igRotate]、[另存][igSave] | 旋转有 EXIF 方向的 JPEG 或透明 PNG，按当前方向导出。核对像素方向、透明度与原图字节 | 中。裁剪、元数据选项、更多图片解码格式 |
 
 ## 复核入口
+
+- [跨段拖选与原文定位](../native/modules/markdownview/reading_selection_test.go)覆盖长文、引用、折叠、只读和剪贴板失败。[应用内选区](../native/app/markdown_reading_selection_test.go)检查分屏、窄窗、保存及撤销。
 
 - 检查[定时版本](../native/app/timed_versions_test.go)、[版本对比与撤销](../native/app/version_compare_test.go)、[模板和日记](../native/app/note_templates_test.go)、[搜索条件](../native/app/library_filter_test.go)、[行书签](../native/app/line_bookmarks_test.go)与[快捷键](../native/app/shortcut_settings_test.go)。
 - 检查[新建与连续编辑](../native/app/markdown_writing_app_test.go)、[跨段定位与实时预览](../native/modules/markdownview/writing_navigation_test.go)、[表格导航](../native/modules/markdownview/table_navigation_test.go)、[表格与正文切换](../native/app/markdown_table_flow_test.go)、[调宽与长文本](../native/modules/markdownview/table_resize_test.go)、[选区复制](../native/modules/markdownview/table_selection_test.go)、[粘贴与清空](../native/modules/markdownview/table_range_edit_test.go)、[表格交换](../native/app/table_exchange_test.go)与[富文本转换](../native/formats/markdown/clipboard_test.go)。
@@ -230,6 +234,9 @@
 [markArrows]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/arrowNavigation.spec.ts#L115-L307
 [markStyle]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/crossBlockFormat.spec.ts
 [pmJoin]: https://github.com/ProseMirror/prosemirror-commands/blob/132151215a3b22d4459e61c4b712ac3bcd88d7b9/src/commands.ts#L736-L754
+[pmSelection]: https://github.com/ProseMirror/prosemirror-view/blob/57ff41df74a62baf165894499fee6803b860ec7f/src/selection.ts#L9-L39
+[pmClipboard]: https://github.com/ProseMirror/prosemirror-view/blob/ad554442440ad451b64a7bac78b8859bffec7a8a/src/clipboard.ts#L36-L38
+[tiptapBetween]: https://github.com/ueberdosis/tiptap/blob/6ff188df2628a53ccab908a0678ff3db286abc99/packages/core/src/helpers/getTextBetween.ts#L20-L50
 [markTableArrows]: https://github.com/marktext/marktext/blob/b1906f16616206f0aac75edd4aad2cf551ff9fe0/packages/muya/src/block/content/tableCell/__tests__/arrowHandler.spec.ts#L69-L139
 [pmTableInput]: https://github.com/ProseMirror/prosemirror-tables/blob/d1411689ef3cf5871e80ce641e916755b4c29e08/src/input.ts#L62-L93
 [pmTableResize]: https://github.com/ProseMirror/prosemirror-tables/blob/15b3ff572a87544629ae9fb77628a90b9adfce06/src/columnresizing.ts

@@ -195,8 +195,11 @@ func (a *App) switchDocumentMode(tab *Tab, mode string) bool {
 	selection := buffer.Selection()
 	if reader, ok := tab.View.(editor.ReadingNavigator); ok {
 		// A reader can scroll or follow a TOC link without opening a draft.
-		// In split mode only a focused draft overrides the source selection.
-		if input, _ := noteInput(tab, nil); tab.Mode == "preview" || tab.Mode == "split" && input != nil && input != tab.Editor {
+		// In split mode retain the source selection unless the focused side
+		// has selected rendered text or owns a draft.
+		if rendered, ok := reader.ReadingTextSelection(); ok && tab.Mode != "source" {
+			selection = rendered
+		} else if input, _ := noteInput(tab, nil); tab.Mode == "preview" || tab.Mode == "split" && input != nil && input != tab.Editor {
 			selection = reader.ReadingSelection()
 		}
 	}

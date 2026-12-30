@@ -179,6 +179,38 @@ func inlineEditSpans(source string) ([]InlineSpan, error) {
 	return result, nil
 }
 
+// LiteralContentRange locates a visible run whose bytes can be edited inside
+// the existing markup. Only a literal label can be edited inside a link.
+func (span InlineSpan) LiteralContentRange(source string) (SourceRange, bool) {
+	r := span.Range
+	if r.Start < 0 || r.Start >= r.End || r.End > len(source) || span.Text == "" {
+		return SourceRange{}, false
+	}
+	var content SourceRange
+	switch span.Kind {
+	case InlineLink:
+		end := r.Start + 1 + len(span.Text)
+		if source[r.Start] != '[' || end >= r.End || source[end] != ']' {
+			return SourceRange{}, false
+		}
+		content = rangeAt(r.Start+1, end)
+	case InlineBoldItalic:
+		content = rangeAt(r.Start+3, r.End-3)
+	case InlineKeyboard:
+		content = rangeAt(r.Start+5, r.End-6)
+	default:
+		var ok bool
+		content, ok = inlineContentRange(source, span)
+		if !ok {
+			return SourceRange{}, false
+		}
+	}
+	if content.Start >= content.End || source[content.Start:content.End] != span.Text {
+		return SourceRange{}, false
+	}
+	return content, true
+}
+
 func inlineContentRange(source string, span InlineSpan) (SourceRange, bool) {
 	r := span.Range
 	n := 0

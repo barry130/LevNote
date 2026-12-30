@@ -90,7 +90,7 @@ func cleanQuoteText(value string) string {
 // the original block, while the reader removes only quote prefixes and the
 // block's terminal line ending. The boundary table maps every displayed span
 // back to its original byte coordinates.
-func projectQuote(value string, base int, inline []markdown.InlineSpan) (string, []markdown.InlineSpan, map[quoteInlineKey]markdown.InlineSpan) {
+func projectQuote(value string, base int, inline []markdown.InlineSpan) (string, []markdown.InlineSpan, map[quoteInlineKey]markdown.InlineSpan, []int) {
 	boundaries := make([]int, len(value)+1)
 	var visible strings.Builder
 	for lineStart := 0; lineStart < len(value); {
@@ -159,7 +159,7 @@ func projectQuote(value string, base int, inline []markdown.InlineSpan) (string,
 			Href:  span.Href,
 		}
 	}
-	return visible.String(), projected, original
+	return visible.String(), projected, original, boundaries
 }
 
 // A retained gesture owns only numeric source identity and a bounded cloned
@@ -253,7 +253,7 @@ func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, valu
 		// Draft projections have block-local coordinates. Render emphasis,
 		// but do not bind document links or merge unrelated note references.
 		if quote {
-			value, inline, _ = projectQuote(value, base, inline)
+			value, inline, _, _ = projectQuote(value, base, inline)
 		}
 		return ui.RichText(c, spans(value, base, inline, c.Theme(), mono)...)
 	}
@@ -272,7 +272,7 @@ func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, valu
 		if reason := linkFallbackReason(merged); reason != "" && linkFallbackReason(inline) == "" {
 			display := value
 			if quote {
-				display, _, _ = projectQuote(value, base, nil)
+				display, _, _, _ = projectQuote(value, base, nil)
 			}
 			return ui.RichText(c, ui.Span{Text: display}, ui.Span{Text: "\n" + reason, Color: c.Theme().TextMuted})
 		}
@@ -280,7 +280,7 @@ func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, valu
 	}
 	var sourceByDisplay map[quoteInlineKey]markdown.InlineSpan
 	if quote {
-		value, inline, sourceByDisplay = projectQuote(value, base, inline)
+		value, inline, sourceByDisplay, _ = projectQuote(value, base, inline)
 	}
 	count := linkCount(inline)
 	if count == 0 {

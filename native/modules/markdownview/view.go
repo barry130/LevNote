@@ -74,6 +74,7 @@ type View struct {
 	previewDraftPress              draftPreviewPress
 	previewDraftFinish             *draftPreviewFinish
 	rows                           []previewRow
+	readingSelection               readingSelection
 	folds                          readingFolds
 	nextRowID                      uint64
 	foldedFrontMatter              uint64
@@ -255,6 +256,7 @@ func (v *View) Release() {
 	v.clearWarningCache()
 	v.docBuffer, v.loaded = nil, false
 	v.rows = nil
+	v.readingSelection = readingSelection{}
 	v.folds = readingFolds{}
 	v.taskActivation, v.taskRow = taskTarget{}, taskTarget{}
 	v.linkActivation, v.hasLinks = linkTarget{}, false
@@ -535,9 +537,10 @@ func (v *View) Draw(c *ui.Context) {
 		} else if !focused {
 			insertLocalImageClicked, pasteImageClicked := false, false
 			ui.Row(c.Key("markdown-microbar")).Role(ui.RoleToolbar).Label("Markdown 预览工具栏").Padding(6, padX, 2, padX).Gap(8).AlignItems(ui.Center).Shrink(0).Children(func() {
-				if v.host.ReadOnly {
+				showSelection := v.drawReadingControls(c)
+				if !showSelection && v.host.ReadOnly {
 					ui.Text(c, "只读预览").Description(hint).Tooltip(hint).FontSize(11.5).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1)
-				} else {
+				} else if !showSelection {
 					ui.Text(c, "ⓘ").Label("预览操作提示").Description(hint).Tooltip(hint).
 						FontSize(14).TextColor(c.Theme().TextMuted).SingleLine().Shrink(0)
 				}
@@ -545,10 +548,10 @@ func (v *View) Draw(c *ui.Context) {
 				v.readingFoldControl(c)
 				v.drawHistoryControls(c, history)
 				c.Resolve(v.historyControls).Padding(0)
-				if !v.host.ReadOnly && !v.doc.Partial && v.host.InsertLocalImage != nil {
+				if !showSelection && !v.host.ReadOnly && !v.doc.Partial && v.host.InsertLocalImage != nil {
 					insertLocalImageClicked = mdGhostIconButton(c, "insert-local-image", "插入图片", mdInsertImageIcon, "插入本地图片", false).Clicked()
 				}
-				if !v.host.ReadOnly && !v.doc.Partial && v.host.PasteImage != nil {
+				if !showSelection && !v.host.ReadOnly && !v.doc.Partial && v.host.PasteImage != nil {
 					pasteImageClicked = mdGhostIconButton(c, "paste-image", "粘贴图片", mdPasteImageIcon, "在阅读视图粘贴图片 · Ctrl+V", false).
 						KeyShortcuts(ui.Cmd, ui.KeyV).KeepFocus().Clicked()
 				}
@@ -570,6 +573,9 @@ func (v *View) Draw(c *ui.Context) {
 			message := v.slash.err.Error()
 			ui.Text(c, message).Label("快速插入问题").Padding(0, padX).MaxLines(2).Ellipsis("…").
 				Tooltip(message).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
+		}
+		if copy := v.readingSelection.result; copy != nil && copy.err != nil {
+			ui.Text(c, copy.err.Error()).Padding(0, padX).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
 		}
 		if s := v.tableSelection; s != nil && s.issue != nil {
 			ui.Text(c, s.issue.Error()).Label("单元格选区提示").Padding(0, padX).MaxLines(2).Ellipsis("…").
@@ -635,9 +641,17 @@ func (v *View) Draw(c *ui.Context) {
 		preview := previewSnapshot{v.doc, v.rows, v.docBuffer, v.version}
 		visible := v.folds.visible
 		writing, epoch := visible.writing(v.writingPreviewForFrame()), v.tableActionEpoch
+		var reading *readingFrame
+		if v.draft == nil {
+			reading = &readingFrame{press: -1, rows: make(map[uint64]int)}
+		} else {
+			v.readingSelection = readingSelection{}
+		}
 		// Keep the top inset outside the scrollport. Otherwise ScrollTo(Start)
 		// leaves a sliver of the previous row visible on each restore.
-		list := ui.List(c.Key("preview-list"), v.list, writing.count(visible.count(len(preview.rows)))).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
+		list := ui.List(c.Key("preview-list"), v.list, writing.count(visible.count(len(preview.rows))))
+		v.readingSelection.keepPlace(list, &v.scroll)
+		list.Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
 			ItemKey(func(i int) any {
 				index, live := writing.origin(i)
 				if live {
@@ -650,14 +664,28 @@ func (v *View) Draw(c *ui.Context) {
 				v.drawWritingRow(row.Context, writing.content, row.Index-index)
 				return
 			}
-			v.drawPreviewRow(row.Context, preview, visible.source(index))
+			v.drawPreviewRow(row.Context, preview, visible.source(index), reading)
 		})
 		if compactCell {
 			// Give the draft its natural height first. The virtualized preview
 			// receives the rest instead of competing using all its rows' heights.
 			list.Basis(0)
 		}
-		list.ObserveInput(func(event ui.InputEvent) { v.historyCommand(history, event) })
+		list.ObserveInput(func(event ui.InputEvent) {
+			if reading != nil && event.Kind == ui.InputPointerDown {
+				reading.press = -1
+				if event.Button == 0 {
+					v.readingSelection.all = false
+				}
+			}
+			if event.Kind == ui.InputPointerUp || event.Kind == ui.InputPointerDown || event.Kind == ui.InputScroll {
+				v.readingSelection.hold = false
+			}
+			v.historyCommand(history, event)
+		})
+		if reading != nil {
+			reading.attach(c, v, list, preview, visible)
+		}
 		list.Draw(func(_ *ui.Painter, r ui.Rect) {
 			if r.W > 0 && r.W != v.readingWidth {
 				v.readingWidth = r.W
@@ -882,7 +910,11 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 			}
 			previewing := v.cellEdit != nil && v.cellEdit.paste != nil
 			if ui.PrimaryButton(c, finishFace).Label("完成编辑").Height(26).Clicked() || !previewing && (c.Shortcut(ui.Cmd, ui.KeyEnter) || c.Shortcut(0, ui.KeyEscape)) {
-				v.commit()
+				if v.commit() {
+					// The draft's input disappears. Route history shortcuts back
+					// to this document after an explicit finish.
+					v.list.Handle.Focus()
+				}
 			}
 			if !v.ownsDraft(owner) {
 				return

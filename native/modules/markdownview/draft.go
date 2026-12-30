@@ -584,13 +584,13 @@ func (v *View) mountDraft(kind markdown.BlockKind, shapeLimit int, panelHeight f
 	draft.Focus()
 }
 
-func (v *View) commit() {
+func (v *View) commit() bool {
 	if v.flushDraftAction() != nil {
-		return
+		return false
 	}
 	v.list.HoldPlace()
 	v.loaded = false
-	v.clearDraft()
+	return v.clearDraft()
 }
 
 func (v *View) RecoverDraft() error {

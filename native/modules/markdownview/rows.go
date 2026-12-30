@@ -43,6 +43,7 @@ type previewSnapshot struct {
 // viewport preserve the list anchor without retaining another source string.
 func (v *View) setPreview(doc markdown.Document) {
 	v.clearTableSelection()
+	v.readingSelection = readingSelection{}
 	previous := make(map[rowIdentity]uint64, len(v.rows))
 	previousTables := make(map[uint64]*tableLayout)
 	if v.docBuffer == v.host.Buffer && v.docBuffer != nil {
@@ -190,7 +191,7 @@ func (v *View) proseRow(c *ui.Context) ui.Element {
 	return row
 }
 
-func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int) {
+func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int, reading *readingFrame) {
 	v.frameRows++
 	entry := preview.rows[index]
 	block := preview.doc.Blocks[entry.block]
@@ -203,8 +204,8 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 	if block.Kind == markdown.BlockFrontMatter {
 		row.KeepFocus()
 	}
-	row.ObserveInput(func(event ui.InputEvent) { v.linkModifiers = event.Mods })
-	row.HandleInput(func(event ui.InputEvent) bool {
+	var body ui.Element
+	handle := func(event ui.InputEvent) bool {
 		if event.Kind == ui.InputPointerDown && event.Button == 0 && event.Clicks >= 2 && !v.host.ReadOnly {
 			if block.Kind == markdown.BlockFrontMatter {
 				v.editFrontMatter(preview, entry, block)
@@ -231,7 +232,7 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 			return true
 		}
 		return false
-	})
+	}
 	row.Children(func() {
 		v.readingFoldButton(c, preview, entry, row.Hovered())
 		inline, visibleBytes := block.Inline, len(block.Raw)
@@ -240,7 +241,7 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 		}
 		if visibleBytes <= maxPreviewBlockBytes {
 			if reason := linkFallbackReason(inline); reason != "" {
-				ui.Text(c, reason).FontSize(11).TextColor(c.Theme().TextMuted)
+				ui.Text(c, reason).FontSize(11).TextColor(c.Theme().TextMuted).Unselectable()
 			}
 		}
 		// A staged cell keeps its immutable table preview visible as editing
@@ -260,12 +261,27 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 			if len(item.Text) > maxPreviewBlockBytes && item.Task == nil {
 				ui.Text(c, "较大列表项：双击编辑，或切到源码查看完整内容").TextColor(c.Theme().Warning)
 			} else {
-				v.listItem(c, block, entry.item, preview.taskTarget(entry, item), preview, entry)
+				body = v.listItem(c, block, entry.item, preview.taskTarget(entry, item), preview, entry)
 			}
 		} else if len(block.Raw) > maxPreviewBlockBytes && block.Kind != markdown.BlockFrontMatter {
 			ui.Text(c, fmt.Sprintf("较大内容块（%d 字节）：双击分段编辑，或切到源码查看完整内容", len(block.Raw))).TextColor(c.Theme().Warning)
 		} else {
-			v.block(c, block, preview, entry)
+			body = v.block(c, block, preview, entry)
 		}
 	})
+	if reading != nil && body.Valid() {
+		// An input handler between the text and the selectable list would
+		// isolate this row. Only observe the hit here. The list receives the
+		// final click count after buttons and inline links have had priority.
+		reading.bind(v, index, body)
+		row.ObserveInput(func(event ui.InputEvent) {
+			v.linkModifiers = event.Mods
+			if event.Kind == ui.InputPointerDown {
+				reading.press = index
+			}
+		})
+	} else {
+		row.Unselectable().HandleInput(handle)
+		row.ObserveInput(func(event ui.InputEvent) { v.linkModifiers = event.Mods })
+	}
 }

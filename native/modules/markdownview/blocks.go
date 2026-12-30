@@ -37,7 +37,9 @@ func (v *View) readingLineHeight(base float32) (float32, bool) {
 	return base, false
 }
 
-func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, row previewRow) {
+// Return the paragraph that can participate in the reader's shared selection.
+// Interactive blocks such as tables and code keep their own selection.
+func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, row previewRow) ui.Element {
 	switch b.Kind {
 	case markdown.BlockReferenceDefinition:
 		theme := c.Theme()
@@ -85,6 +87,7 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 				p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, theme.Border.Alpha(0.65), 0)
 			})
 		}
+		return heading
 	case markdown.BlockCode:
 		v.codeBlock(c, b, preview, row)
 	case markdown.BlockList:
@@ -93,7 +96,7 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 	case markdown.BlockQuote:
 		if callout, ok := b.Callout(); ok {
 			v.calloutBlock(c, preview, row, b, callout)
-			return
+			return ui.Element{}
 		}
 		theme := c.Theme()
 		quoteBg := theme.SurfaceHover.Alpha(0.28)
@@ -106,7 +109,7 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 			bar = theme.Focus
 		}
 		lineHeight, _ := v.readingLineHeight(1.72)
-		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
+		return v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
 			Padding(12, 18, 12, 20).Radius(8).Background(quoteBg).
 			TextColor(theme.TextMuted).FontSize(v.readingTextSize(15)).LineHeight(lineHeight).Selectable().
 			DrawOver(func(p *ui.Painter, r ui.Rect) {
@@ -123,23 +126,21 @@ func (v *View) block(c *ui.Context, b markdown.Block, preview previewSnapshot, r
 	default:
 		if in, ok := b.StandaloneImage(); ok && v.host.BeginInlineImage != nil && v.host.OpenReference != nil {
 			v.pictureCard(c, preview, row, b, in)
-			return
+			return ui.Element{}
 		}
 		lineHeight, _ := v.readingLineHeight(1.76)
-		v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
+		return v.richText(c, preview, row, b.Text, b.TextRange.Start, b.Inline).
 			FontSize(v.readingTextSize(15.5)).LineHeight(lineHeight).Selectable()
 	}
+	return ui.Element{}
 }
 
-func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarget, preview previewSnapshot, row previewRow) {
+func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarget, preview previewSnapshot, row previewRow) ui.Element {
 	item := b.Items[i]
-	prefix := "•"
-	if item.Ordered || item.Depth == 0 && b.Ordered {
-		prefix = fmt.Sprintf("%d.", row.ordinal)
-	}
+	var body ui.Element
 	ui.Row(c).Padding(0, float32(item.Depth*18)).AlignItems(ui.Start).Gap(10).Children(func() {
 		if item.Task == nil || item.Ordered || item.Depth == 0 && b.Ordered {
-			ui.Text(c, prefix).Width(24)
+			ui.Text(c, listMarker(b, row)).Width(24).Unselectable()
 		}
 		if item.Task != nil && preview.buffer == nil {
 			checked := item.Task.Checked
@@ -152,13 +153,22 @@ func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarge
 		} else if item.Task != nil && item.Text == "" {
 			ui.Text(c, "（空任务）").Grow(1).FontSize(v.readingTextSize(16)).TextColor(c.Theme().TextMuted)
 		} else {
-			text := v.richText(c, preview, row, item.Text, item.TextRange.Start, item.Inline).
+			body = v.richText(c, preview, row, item.Text, item.TextRange.Start, item.Inline).
 				Grow(1).FontSize(v.readingTextSize(16)).Selectable()
 			if lineHeight, custom := v.readingLineHeight(1.76); custom {
-				text.LineHeight(lineHeight)
+				body.LineHeight(lineHeight)
 			}
 		}
 	})
+	return body
+}
+
+func listMarker(b markdown.Block, row previewRow) string {
+	item := b.Items[row.item]
+	if item.Ordered || item.Depth == 0 && b.Ordered {
+		return fmt.Sprintf("%d.", row.ordinal)
+	}
+	return "•"
 }
 
 func highlightSpan(span ui.Span, theme *ui.Theme) ui.Span {
