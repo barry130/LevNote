@@ -879,6 +879,7 @@ func (a *App) revokeSourceInput(t *Tab) {
 	t.inputBinding = nil
 	t.inputEpoch++
 	if b != nil && b.input.InputBindingCurrent(b.lease) {
+		b.input.ContextMenu = nil
 		b.input.BindInputTerminal(nil)
 	}
 }
@@ -906,6 +907,9 @@ func (a *App) bindSourceInput(t *Tab) {
 		view: t.View, adapter: t.Adapter, viewGeneration: t.OutlineFactoryGeneration}
 	t.inputBinding = b
 	b.lease = b.input.BindInputTerminal(func(d editor.InputDelivery) { a.consumeSourceInput(b, d) })
+	if t.textCapable() && !t.ByteInspector && t.Mode != "preview" {
+		b.input.ContextMenu = func(m *ui.Menu) { a.sourceContextMenu(m, b) }
+	}
 	b.input.OnChange = func() {
 		d, ok := b.input.LastInputDelivery() // capture before any Host effect
 		if ok && d.Binding == b.lease && d.Stamp == b.buffer.ChangeStamp() {

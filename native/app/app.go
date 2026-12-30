@@ -202,6 +202,10 @@ type App struct {
 	CaseSensitive, Regex, WholeWord                 bool
 	FindIndex                                       int
 	findNavigation                                  findNavigationCache
+	findScope                                       findSelectionScope
+	findPreview                                     findPreviewRequest
+	replaceReview                                   *replaceReview
+	sourceMenuChoice                                *sourceMenuChoice
 	nextID                                          int
 	configDir                                       string
 	statusTitle                                     string

@@ -55,29 +55,90 @@ func FindString(source string, opts Options) ([]Match, error) {
 	return findCompiled(source, opts, re, MaxMatches)
 }
 func findCompiled(source string, opts Options, re *regexp.Regexp, limit int) ([]Match, error) {
-	indices := re.FindAllStringSubmatchIndex(source, limit+1)
+	return findWindow(source, opts, re, limit, 0, len(source), 0)
+}
+
+// FindInRange treats the selected text as the regex input. Match and capture
+// coordinates still refer to the full document, as does the stale edit check.
+func FindInRange(buffer *text.Buffer, span text.Range, opts Options) ([]Match, error) {
+	_, matches, err := searchRange(buffer, span, opts)
+	return matches, err
+}
+
+// FindPositions is the live preview path. It needs neither replaceable
+// matches nor capture data (which can dwarf the document for a dense regex).
+func FindPositions(buffer *text.Buffer, span text.Range, opts Options) ([]text.Range, error) {
+	left, right, err := buffer.ByteRange(span.Start(), span.End())
+	if err != nil || opts.Query == "" {
+		return nil, err
+	}
+	re, err := compile(opts)
+	if err != nil {
+		return nil, err
+	}
+	source := buffer.String()
+	indices := re.FindAllStringIndex(source[left:right], MaxMatches+1)
+	if len(indices) > MaxMatches {
+		return nil, ErrTooManyMatches
+	}
+	ranges := make([]text.Range, 0, len(indices))
+	visitMatches(source, opts, indices, left, span.Start(), func(start, end int, _ []int) {
+		ranges = append(ranges, text.Range{Anchor: start, Head: end})
+	})
+	return ranges, nil
+}
+
+func searchRange(buffer *text.Buffer, span text.Range, opts Options) (string, []Match, error) {
+	left, right, err := buffer.ByteRange(span.Start(), span.End())
+	if err != nil || left == right || opts.Query == "" {
+		return "", nil, err
+	}
+	re, err := compile(opts)
+	if err != nil {
+		return "", nil, err
+	}
+	source := buffer.String()
+	matches, err := findWindow(source, opts, re, MaxMatches, left, right, span.Start())
+	return source, matches, err
+}
+
+func findWindow(source string, opts Options, re *regexp.Regexp, limit, left, right, startUnits int) ([]Match, error) {
+	indices := re.FindAllStringSubmatchIndex(source[left:right], limit+1)
+	// Regex scanning is bounded before filtering. Disclose unvisited candidates
+	// even when whole-word filtering discarded some of the initial matches.
+	var err error
+	if len(indices) > limit {
+		err = ErrTooManyMatches
+	}
 	hash := sha256.Sum256([]byte(source))
 	matches := make([]Match, 0, len(indices))
-	lastByte, lastUnits := 0, 0
+	visitMatches(source, opts, indices, left, startUnits, func(start, end int, pair []int) {
+		if len(matches) < limit {
+			matches = append(matches, Match{start, end, source[pair[0]:pair[1]], hash, pair, opts})
+		}
+	})
+	return matches, err
+}
+
+func visitMatches(source string, opts Options, indices [][]int, left, startUnits int, visit func(int, int, []int)) {
+	lastByte, lastUnits := left, startUnits
 	for _, pair := range indices {
+		if left != 0 {
+			for i, pos := range pair {
+				if pos >= 0 { // Unmatched optional captures use -1.
+					pair[i] += left
+				}
+			}
+		}
 		if opts.WholeWord && !whole(source, pair[0], pair[1]) {
 			continue
-		}
-		if len(matches) == limit {
-			return matches, ErrTooManyMatches
 		}
 		lastUnits += text.UTF16Len(source[lastByte:pair[0]])
 		start := lastUnits
 		lastUnits += text.UTF16Len(source[pair[0]:pair[1]])
 		lastByte = pair[1]
-		matches = append(matches, Match{start, lastUnits, source[pair[0]:pair[1]], hash, pair, opts})
+		visit(start, lastUnits, pair)
 	}
-	// Regex scanning is bounded before filtering. Disclose unvisited candidates
-	// even when whole-word filtering discarded some of the initial matches.
-	if len(indices) > limit {
-		return matches, ErrTooManyMatches
-	}
-	return matches, nil
 }
 func word(r rune) bool {
 	return unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsMark(r) || r == '_'
@@ -119,6 +180,63 @@ func ReplaceAll(buffer *text.Buffer, opts Options, replacement string) (int, err
 	if err != nil {
 		return 0, err
 	}
+	return replaceMatches(buffer, source, matches, opts, replacement)
+}
+
+func ReplaceAllInRange(buffer *text.Buffer, span text.Range, opts Options, replacement string) (int, error) {
+	source, matches, err := searchRange(buffer, span, opts)
+	if err != nil {
+		return 0, err
+	}
+	return replaceMatches(buffer, source, matches, opts, replacement)
+}
+
+// PreviewReplacements prepares a complete, bounded patch for interactive
+// review. The caller may omit edits, but must still check the buffer version
+// when applying the patch. No partial list is returned on a budget failure.
+func PreviewReplacements(buffer *text.Buffer, span text.Range, opts Options, replacement string) ([]text.PatchEdit, error) {
+	left, right, err := buffer.ByteRange(span.Start(), span.End())
+	if err != nil || opts.Query == "" {
+		return nil, err
+	}
+	const maxReviewBytes = 4 << 20
+	if buffer.LenBytes() > maxReviewBytes || len(opts.Query) > 4096 || len(replacement) > maxReviewBytes {
+		return nil, ErrReplacementLimit
+	}
+	re, err := compile(opts)
+	if err != nil {
+		return nil, err
+	}
+	source := buffer.String()
+	hits, err := findWindow(source, opts, re, text.MaxPatchEdits, left, right, span.Start())
+	if err != nil || len(hits) == 0 {
+		return nil, err
+	}
+	work := DefaultReplacementWork
+	template, err := CompileReplacementTemplate(opts, replacement, &work)
+	if err != nil {
+		return nil, err
+	}
+	bound, err := template.Bind(source, &work)
+	if err != nil {
+		return nil, err
+	}
+	remaining := maxReviewBytes
+	edits := make([]text.PatchEdit, 0, len(hits))
+	for _, hit := range hits {
+		expanded, err := bound.Expand(hit, remaining, &work)
+		if err != nil {
+			return nil, err
+		}
+		remaining -= len(expanded.Text)
+		if hit.Value != expanded.Text {
+			edits = append(edits, text.PatchEdit{Start: hit.Start, End: hit.End, OldText: hit.Value, NewText: expanded.Text})
+		}
+	}
+	return edits, nil
+}
+
+func replaceMatches(buffer *text.Buffer, source string, matches []Match, opts Options, replacement string) (int, error) {
 	if len(matches) == 0 {
 		return 0, nil
 	}

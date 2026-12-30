@@ -395,10 +395,15 @@ func (a *App) findOptions() search.Options {
 	return search.Options{Query: a.Query, Regex: a.Regex, CaseSensitive: a.CaseSensitive, WholeWord: a.WholeWord}
 }
 func (a *App) replace(all bool) {
+	if a.replaceReview != nil {
+		a.Message = "请在预览中勾选修改，或关闭预览后替换"
+		return
+	}
 	scope := a.beginFlushRefusal(flushRefusalReplace)
 	lifecycle := a.captureFlushRefusalLifecycle()
 	generation := a.findGeneration
 	query, replacement := a.Query, a.Replacement
+	findScope := a.findScope
 	showFind, focusEpoch := a.ShowFind, a.findFocusIntentEpoch
 	caseSensitive, regex, wholeWord := a.CaseSensitive, a.Regex, a.WholeWord
 	t := a.Current()
@@ -419,12 +424,16 @@ func (a *App) replace(all bool) {
 	requestCurrent := func() bool {
 		return a.currentFlushRefusalLifecycle(flushRefusalReplace, scope, lifecycle) &&
 			a.findGeneration == generation && a.ShowFind == showFind &&
-			a.Query == query && a.Replacement == replacement &&
+			a.Query == query && a.Replacement == replacement && a.findScope == findScope &&
 			a.CaseSensitive == caseSensitive && a.Regex == regex && a.WholeWord == wholeWord &&
 			!a.FindQueryComposing && !a.FindReplacementComposing &&
 			a.findFocusIntentEpoch == focusEpoch
 	}
-	if !t.textCapable() || t.Doc.ReadOnly {
+	if !t.textCapable() {
+		return
+	}
+	if t.Doc.ReadOnly || input.ReadOnly {
+		a.Message = "当前文档为只读，可查找，无法替换"
 		return
 	}
 	result := a.flushTabResult(t, "替换")
@@ -477,23 +486,43 @@ func (a *App) replace(all bool) {
 		}
 		return
 	}
-	if !a.claimFlushRefusal(flushRefusalReplace, scope) {
+	if !requestCurrent() || !a.claimFlushRefusal(flushRefusalReplace, scope) {
 		return
 	}
 	input.UnmarkText()
+	if !a.findTargetCurrent(t, doc, input, buffer) || a.findScope != findScope || !findScope.current(t) {
+		a.Message = errFindScopeChanged.Error()
+		return
+	}
 	before := buffer.ChangeStamp()
+	oldLength := buffer.LenUTF16()
 	opts := a.findOptions()
 	changed := false
 	if all {
-		count, err := search.ReplaceAll(buffer, opts, a.Replacement)
+		var count int
+		var err error
+		if findScope.tab != nil {
+			count, err = search.ReplaceAllInRange(buffer, findScope.span, opts, a.Replacement)
+		} else {
+			count, err = search.ReplaceAll(buffer, opts, a.Replacement)
+		}
 		if err != nil {
 			a.report(err)
 			return
 		}
 		changed = count > 0
 		a.Message = fmt.Sprintf("已替换 %d 处", count)
+		if findScope.tab != nil {
+			a.Message = fmt.Sprintf("选区内已替换 %d 处", count)
+		}
 	} else {
-		matches, err := search.Find(buffer.Snapshot(), opts)
+		var matches []search.Match
+		var err error
+		if findScope.tab != nil {
+			matches, err = search.FindInRange(buffer, findScope.span, opts)
+		} else {
+			matches, err = search.Find(buffer.Snapshot(), opts)
+		}
 		if err != nil {
 			a.report(err)
 			return
@@ -511,12 +540,16 @@ func (a *App) replace(all bool) {
 		}
 	}
 	if changed {
+		if findScope.tab != nil {
+			a.findScope.span.Head += buffer.LenUTF16() - oldLength
+			a.findScope.version = buffer.Version()
+		}
 		after := buffer.ChangeStamp()
 		if before.BaselineID == after.BaselineID && before.ConfirmedChangeID != after.ConfirmedChangeID {
 			a.noteTimedVersionEdit(t)
 		}
 		a.invalidateFindCache()
-		if t.View != nil {
+		if t.View != nil && t.Mode != "split" {
 			if !a.releasePresentation(t) {
 				return
 			}
@@ -526,7 +559,9 @@ func (a *App) replace(all bool) {
 		a.find(true)
 	}
 	if changed {
-		input.ReleaseView()
+		if t.Mode != "split" {
+			input.ReleaseView()
+		}
 		a.noteEdit()
 	}
 }
@@ -554,6 +589,14 @@ func (a *App) findbar(c *ui.Context) {
 	}
 	var queryInput, replacementInput ui.Element
 	s := workbenchAppearance(a.Dark)
+	width, _ := c.Size()
+	// Leave room for navigation, scope, options and the close button on
+	// the same two rows even with the sidebar open at minimum window size.
+	fieldWidth := min(float32(240), max(float32(124), width-a.workbenchSidebarWidth(c)-384))
+	placeholder := "查找文本或正则表达式"
+	if fieldWidth < 180 {
+		placeholder = "查找内容"
+	}
 	panel := ui.Column(c.Key("findbar")).Padding(10, 14).Gap(8).Background(s.Chrome).
 		DrawOver(func(p *ui.Painter, r ui.Rect) {
 			p.Fill(ui.Rect{X: r.X, Y: r.Y + r.H - 1, W: r.W, H: 1}, s.Theme.Border, 0)
@@ -562,7 +605,7 @@ func (a *App) findbar(c *ui.Context) {
 	panel.Children(func() {
 		ui.Row(c).Wrap().Gap(6).AlignItems(ui.Center).Children(func() {
 			queryInput = ui.TextInput(c.Key("find-query"), &a.Query).
-				Placeholder("查找文本或正则表达式").Label("查找内容").Width(240).Height(30).
+				Placeholder(placeholder).Label("查找内容").Width(fieldWidth).Height(30).
 				ObserveInput(func(ev ui.InputEvent) {
 					if !fieldCurrent() {
 						return
@@ -598,7 +641,7 @@ func (a *App) findbar(c *ui.Context) {
 			}
 			if prevBtn.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
-					a.find(false)
+					a.navigateFind(c, false)
 				}
 			}
 			nextBtn := workbenchIconButton(c, "find-next", "下一个", workbenchArrowDownIcon, false, false, "下一个匹配 · Enter").
@@ -609,7 +652,7 @@ func (a *App) findbar(c *ui.Context) {
 			}
 			if nextBtn.Clicked() {
 				if fieldCurrent() && a.findActionAllowedAt(generation) {
-					a.find(true)
+					a.navigateFind(c, true)
 				}
 			}
 			ui.Checkbox(c, &a.CaseSensitive, "区分大小写").KeepFocus().
@@ -626,9 +669,9 @@ func (a *App) findbar(c *ui.Context) {
 				cancel()
 			}
 		})
-		ui.Row(c).Wrap().Gap(6).AlignItems(ui.Center).Children(func() {
+		ui.Row(c).Gap(5).AlignItems(ui.Center).Children(func() {
 			replacementInput = ui.TextInput(c.Key("find-replacement"), &a.Replacement).
-				Placeholder("替换为").Label("替换内容").Width(240).Height(30).
+				Placeholder("替换为").Label("替换内容").Width(fieldWidth).Height(30).
 				ObserveInput(func(ev ui.InputEvent) {
 					if !fieldCurrent() {
 						return
@@ -661,7 +704,9 @@ func (a *App) findbar(c *ui.Context) {
 					return false
 				})
 			replacementInput.Bind(&a.findReplacementHandle)
-			repOne := workbenchIconButton(c, "find-replace-one", "替换当前", workbenchReplaceIcon, false, false, "替换当前匹配 · Enter").
+			readOnly := !fieldCurrent() || callbackDoc.ReadOnly || callbackInput.ReadOnly
+			reviewing := a.replaceReview != nil
+			repOne := workbenchIconButton(c, "find-replace-one", "替换当前", workbenchReplaceIcon, false, readOnly || reviewing, "替换当前匹配 · Enter").
 				Border(1, s.Theme.Border).KeepFocus().
 				OnShortcut(0, ui.KeyEscape, cancel)
 			if !repOne.Hovered() && !repOne.Pressed() {
@@ -672,7 +717,7 @@ func (a *App) findbar(c *ui.Context) {
 					a.replace(false)
 				}
 			}
-			repAll := workbenchIconButton(c, "find-replace-all", "全部替换", workbenchReplaceAllIcon, false, false, "替换全部匹配").
+			repAll := workbenchIconButton(c, "find-replace-all", "全部替换", workbenchReplaceAllIcon, false, readOnly || reviewing, "替换全部匹配").
 				Border(1, s.Theme.Border).KeepFocus().
 				OnShortcut(0, ui.KeyEscape, cancel)
 			if !repAll.Hovered() && !repAll.Pressed() {
@@ -683,7 +728,29 @@ func (a *App) findbar(c *ui.Context) {
 					a.replace(true)
 				}
 			}
-			ui.Spacer(c)
+			if fieldCurrent() {
+				a.findScopeControls(c, panel, callbackTab, s, cancel)
+			}
+			if fieldCurrent() && callbackTab.Mode != "preview" && !callbackTab.ByteInspector && (!readOnly || reviewing) {
+				eye := workbenchIconButton(c, "find-review", "预览替换", workbenchPreviewIcon,
+					reviewing, !reviewing && a.Query == "", "预览替换并勾选修改").
+					KeepFocus().OnShortcut(0, ui.KeyEscape, cancel)
+				if eye.Clicked() && a.findActionAllowedAt(generation) {
+					if reviewing {
+						a.replaceReview = nil
+					} else {
+						a.openReplaceReview(callbackTab)
+					}
+				}
+			}
+			if fieldCurrent() && lineBookmarksAvailable(a) {
+				addMarks := workbenchIconButton(c, "find-bookmark", "为匹配行添加书签", workbenchBookmarkIcon,
+					false, a.Query == "", "为匹配行添加书签 · 关闭查找后按 F4 跳转").
+					Border(1, s.Theme.Border).KeepFocus().OnShortcut(0, ui.KeyEscape, cancel)
+				if addMarks.Clicked() && a.findActionAllowedAt(generation) {
+					a.bookmarkFindMatches(callbackTab)
+				}
+			}
 			wsBtn := workbenchIconButton(c, "find-workspace", "搜索工作区", workbenchFolderFindIcon, false, false, "在整个工作区搜索").
 				Border(1, s.Theme.Border).KeepFocus().
 				OnShortcut(0, ui.KeyEscape, cancel)
@@ -696,6 +763,9 @@ func (a *App) findbar(c *ui.Context) {
 				}
 			}
 		})
+		if review := a.replaceReview; fieldCurrent() && review != nil {
+			a.reviewPanel(c, review, s, cancel)
+		}
 	})
 	a.reconcileFindFieldComposition(queryInput, &a.FindQueryComposing)
 	a.reconcileFindFieldComposition(replacementInput, &a.FindReplacementComposing)

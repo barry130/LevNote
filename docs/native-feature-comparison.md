@@ -1,6 +1,6 @@
 # LevNote 原生版功能对照与验收路径
 
-2026 年 12 月 27 日更新至 LevNote 原生 Windows 版 R7。对标 Typora 1.14、MarkText、Obsidian、VS Code、Notepad++、Minder、draw.io 与 ImageGlass 等产品的具体操作。能力依据来自下方公开帮助、源代码和测试。实机与自动化复核对象为 LevNote。“待补”表示用户仍无法在当前原生应用中完成相应步骤。“本地边界”表示应用只处理本地内容。
+2026 年 12 月 30 日更新至 LevNote 原生 Windows 版 R7。对标 Typora 1.14、MarkText、Obsidian、VS Code、Notepad++、Minder、draw.io 与 ImageGlass 等产品的具体操作。能力依据来自下方公开帮助、源代码和测试。实机与自动化复核对象为 LevNote。“待补”表示用户仍无法在当前原生应用中完成相应步骤。“本地边界”表示应用只处理本地内容。
 
 ## Markdown 写作
 
@@ -43,7 +43,8 @@
 | --- | --- | --- |
 | 快速打开与文件树 | Ctrl+P 查文件名或相对路径。文件树可选择只显示 Markdown、隐藏点开头的文件和目录。右键标签能定位文件 | 筛选只影响树。自定义显示规则、固定文件夹、文件树内移动和撤销文件操作待补 |
 | 标签与会话 | 拖动重排、切换和恢复标签。Ctrl+Shift+T 打开最近关闭的本地文件，最多保留 16 个路径 | 会话上限 100 个标签。跨窗口标签管理待补 |
-| 单文件查找替换 | Ctrl+F 打开查找与替换，支持区分大小写、全词、正则、逐个替换与全部替换 | 正则采用 Go 语义。跨文件批量替换待补 |
+| 单文件查找替换 | Ctrl+F 查找，Ctrl+H 输入替换内容。源码区显示匹配高亮与计数，查找栏打开时用 F3 或 Shift+F3 跳转。支持区分大小写、全词、正则与整批撤销，分屏定位保留预览。点击“预览替换”可查看每一处原文、新文和行列位置，按项勾选后一次应用 | 正则采用 Go 语义。超过 1 MiB 的文档、超过 1,024 字节的查询及阅读视图需按 Enter 查找。预览最多 1,024 处修改，文档和替换内容各限 4 MiB |
+| 仅在选区查找 | 在源码区域选中一段文字，右键选“仅在选区中查找”，或在查找框按 Alt+L。统计、跳转、替换、添加行书签均限于所选范围。替换后范围随长度调整 | 支持单个连续选区。正则锚点以选区为边界，全词判断参考两侧原文。直接改动正文后需重新选择范围或取消“仅选区” |
 | 工作区搜索 | Ctrl+Shift+F 按标题、待办、正文、标签、导图节点或图纸文字查找，含当前草稿。可选大小写、全词、正则及路径条件，如 `*.md,!**/归档/`。每个工作区可固定 4 组含条件的查询，可摘录结果生成新笔记 | 索引驻内存。单文件正文上限 4 MiB，最多展示 500 项，刷新会重新读取磁盘。跨文件替换和组合查询语言待补 |
 | 阅读与写作 | F8 专注写作，F9 源码打字机模式，状态栏查看选区、全文和预计阅读时长。正文宽度可调至 360–1600 px 或全宽，字号 12–32 px，行距 120%–240%，段距 1–32 px | 按段落实时淡化和自定义阅读速度待补 |
 | 主题和字体 | 界面与文档独立配色。设置 → 阅读 → 我的排版，可命名、预览、应用到本篇或全局、更新、删除、导入和导出 JSON。支持本地 TTF、OTF 或 TTC | 最多 32 套，名称 40 字符，方案文件限 32 KiB。任意 CSS、逐元素间距和从右到左排版待补 |
@@ -90,11 +91,11 @@
 
 | Notepad++ 中的操作 | LevNote 目前可用 | 范围或待补 |
 | --- | --- | --- |
-| 选择、缩进、行编辑 | 源码用 Alt+上下方向键移动行，加 Shift 复制行，Tab 与 Shift+Tab 控制缩进。F1 可对选中行排序、去重或删除空白行。改动可撤销 | 列编辑器、虚拟空格、宏录制待补 |
+| 选择、缩进、行编辑 | 源码区右键可剪贴、撤销、查找和执行行操作。Alt+上下方向键移动行，加 Shift 复制行，Tab 与 Shift+Tab 控制缩进。代码和纯文本可整理选中行，Markdown 可应用段落及行内格式 | 右键选区内保留选中文字，选区外定位到点击处。列编辑器、虚拟空格、宏录制待补 |
 | 行注释 | Go、JS、TS、Rust、Python 与有行注释配置的语法可按 Ctrl+/ 切换。Markdown 下该键切换阅读与源码 | JSON 没有统一行注释语法。块注释待补 |
 | 高亮与折叠 | 内置 Go、JS/JSX、TS/TSX、Python、Rust、JSON、XML。F1 搜索“折叠”可操作当前位置、展开全部或重新分析 | 可装本地声明式语法配置。与完整语言服务的语法覆盖范围有差距 |
 | 补全、导航和重命名 | F1 搜索“语言”。Go 和 JSON 有文档分析与符号入口，Go 提供本文件定义、引用、符号信息和重命名 | 工程级跨文件解析与重构待补 |
-| 查找与视图 | 支持正则、替换与 Ctrl+G 定位行列。源码按 Ctrl+F2 切换行书签、F4 或 Shift+F4 跳转，F1 可将书签行提取为草稿 | 行书签随本次打开有效。并排克隆视图、搜索结果批量打书签和跨会话书签待补 |
+| 查找与视图 | Ctrl+G 定位行列。Ctrl+F2 切换行书签，查找栏的书签图标可给所有匹配行加书签。关闭查找后按 F4 或 Shift+F4 跳转，右键“行书签”可提取到新草稿 | 每次最多标记 4,096 行，已有书签会保留，书签在本次打开期间有效。并排克隆视图和跨会话书签待补 |
 | 编码与恢复 | 支持 UTF-8、带 BOM 的 UTF-16、显式 GBK 或 GB18030 重开，保留原编码和行尾。可比较历史版本和当前版本的编码、BOM、行尾。关闭时若恢复记录写入受阻，可返回编辑或确认继续关闭 | 打开上限 128 MiB。编码往返校验失败时拒绝有损写入。跳过恢复记录更新后，重启可能恢复旧草稿 |
 
 依据见 [编辑手册][nnedit]、[搜索][nnsearch]、[补全][nnauto]、[视图][nnviews]、[会话][nnsess] 和 [备份恢复][nnbak]。
@@ -121,6 +122,7 @@
 
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
+| VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找、跨文件逐项替换和改名联动更新引用 |
 | MarkText 在块边缘用方向键跨段，Typora 支持表格末格续行。[跨段用例][markArrows]、[表格][table] | 双击标题，Ctrl+↓ 写正文，再到文末续写。双击表头，一直按 Tab 到新增行，退出后保存重开 | 高。普通方向键跨块、列表与引用的连续编辑、跨块统一选区 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
@@ -228,6 +230,7 @@
 [obsSearch]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/Search.md
 [obsRecovery]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/File%20recovery.md
 [vsSearch]: https://github.com/microsoft/vscode-docs/blob/98fd20ed40dfda56a143a4f10fa7f244e70ad07a/docs/editing/codebasics.md#search-across-files
+[vsSelection]: https://code.visualstudio.com/docs/editing/codebasics#_find-in-selection
 [vsDiff]: https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_review-changes-with-the-diff-editor
 [vsProfiles]: https://github.com/microsoft/vscode-docs/blob/98fd20ed40dfda56a143a4f10fa7f244e70ad07a/docs/configure/profiles.md
 [obsStyle]: https://github.com/mgmeyers/obsidian-style-settings

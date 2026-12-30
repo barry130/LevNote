@@ -57,6 +57,84 @@ func lineBookmarksAvailable(a *App) bool {
 	return (tab.Mode == "source" || tab.Mode == "split") && !tab.ByteInspector && !tab.Doc.Buffer.InGroup() && a.sourceInputConsumerCurrent(tab.inputBinding)
 }
 
+func (a *App) bookmarkFindMatches(tab *Tab) {
+	if !lineBookmarksAvailable(a) || a.Current() != tab || !a.admitHostFind(tab) {
+		return
+	}
+	binding, scope, options := tab.inputBinding, a.findScope, a.findOptions()
+	current := func() bool {
+		return a.ShowFind && a.Current() == tab && a.sourceInputCurrent(binding) &&
+			scope == a.findScope && options == a.findOptions() && lineBookmarksAvailable(a)
+	}
+	if !a.flushTab(tab, "为匹配行添加书签") || !current() {
+		return
+	}
+	cache, err := a.searchMatchesCurrent(tab, options)
+	if !current() {
+		return
+	}
+	if err != nil {
+		a.report(err)
+		return
+	}
+	if len(cache.matches) == 0 {
+		a.Message = "没有匹配结果"
+		return
+	}
+	lines, err := matchedSourceLines(binding.buffer, cache.matches)
+	if err != nil {
+		a.report(err)
+		return
+	}
+	added, err := binding.input.AddLineBookmarks(lines)
+	if err != nil {
+		a.report(err)
+		return
+	}
+	a.Message = fmt.Sprintf("匹配 %d 行，新增 %d 个行书签 · 仅本次打开有效", len(lines), added)
+}
+
+// Matches are sorted, non-overlapping UTF-16 intervals. Ending exactly at
+// the next line's start doesn't mark that line. An empty hit owns its caret.
+func matchedSourceLines(b *text.Buffer, matches []findMatchOffset) ([]int, error) {
+	const maxRows = 4096
+	var lines []int
+	nextStart := 0
+	for _, hit := range matches {
+		if hit.Start < nextStart && hit.End <= nextStart {
+			continue
+		}
+		first, _, err := b.LineColumn(hit.Start)
+		if err != nil {
+			return nil, err
+		}
+		last, column, err := b.LineColumn(hit.End)
+		if err != nil {
+			return nil, err
+		}
+		if last > first && column == 0 {
+			last--
+		}
+		if len(lines) > 0 {
+			first = max(first, lines[len(lines)-1]+1)
+		}
+		if len(lines)+last-first+1 > maxRows {
+			return nil, fmt.Errorf("一次最多标记 %d 行，请缩小查找范围", maxRows)
+		}
+		for line := first; line <= last; line++ {
+			lines = append(lines, line)
+		}
+		if last+1 == b.LineCount() {
+			break
+		}
+		nextStart, err = b.OffsetOfLine(last + 1)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return lines, nil
+}
+
 func (a *App) runLineBookmark(id string) {
 	if !lineBookmarksAvailable(a) {
 		a.Message = "请先完成当前输入，再在源码区使用行书签"

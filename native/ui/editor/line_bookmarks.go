@@ -171,6 +171,44 @@ func (e *Editor) ToggleLineBookmark(line int) (bool, error) {
 	return !found, nil
 }
 
+// AddLineBookmarks accepts ascending rows and publishes the whole batch once.
+// Keep existing anchors, including marks sharing a row after a line join.
+func (e *Editor) AddLineBookmarks(lines []int) (int, error) {
+	if err := e.sourceReadAdmission(); err != nil {
+		return 0, err
+	}
+	if !slices.IsSorted(lines) {
+		return 0, text.ErrRange
+	}
+	e.observeTerminalAttachment()
+	e.syncLineBookmarks()
+	s := &e.bookmarks
+	var added []lineBookmark
+	for i, line := range lines {
+		if i > 0 && line == lines[i-1] {
+			continue
+		}
+		if _, found := s.lookup(line); found {
+			continue
+		}
+		mark, err := newLineBookmark(e.Buffer, line)
+		if err != nil {
+			return 0, err
+		}
+		added = append(added, mark)
+	}
+	if len(added) == 0 {
+		return 0, nil
+	}
+	s.marks = append(s.marks, added...)
+	slices.SortStableFunc(s.marks, func(a, b lineBookmark) int { return cmp.Compare(a.line, b.line) })
+	s.attachment = e.terminalBufferEpoch
+	s.stamp, s.revision = e.Buffer.ChangeStamp(), e.Buffer.Version()
+	s.generation++
+	e.services.Invalidate()
+	return len(added), nil
+}
+
 func (e *Editor) ClearLineBookmarks() {
 	e.bookmarks = lineBookmarkState{generation: e.bookmarks.generation + 1}
 	e.services.Invalidate()

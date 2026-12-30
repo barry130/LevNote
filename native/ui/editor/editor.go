@@ -41,6 +41,7 @@ type Editor struct {
 	ScrollX, ScrollY float32
 	OnChange         func()
 	OnError          func(error)
+	ContextMenu      func(*ui.Menu)
 	// TabNavigation opts a bounded host field into toolkit Tab/Shift+Tab
 	// traversal. Nil preserves document indentation. The UI-thread callback
 	// must only check current host ownership: no input settlement, focus,
@@ -155,11 +156,17 @@ func New(buffer *text.Buffer) *Editor {
 }
 
 func (e *Editor) View(c *ui.Context) {
+	e.ViewWithSearch(c, ui.TextInputRange{}, nil)
+}
+
+// ViewWithSearch borrows sorted, disjoint UTF-16 matches for this frame.
+func (e *Editor) ViewWithSearch(c *ui.Context, scope ui.TextInputRange, matches []ui.TextInputRange) {
 	a := e.beginInputAction()
-	e.viewInputAction(a, c)
+	e.viewInputAction(a, c, scope, matches)
 	a.finish()
 }
-func (e *Editor) viewInputAction(a *inputAction, c *ui.Context) {
+func (e *Editor) viewInputAction(a *inputAction, c *ui.Context, scope ui.TextInputRange, matches []ui.TextInputRange) {
+	buffer, version := e.Buffer, e.Buffer.Version()
 	e.services, e.theme = c.Services(), c.Theme()
 	e.frameNow = c.Now()
 	if !e.AutoPair {
@@ -241,7 +248,18 @@ func (e *Editor) viewInputAction(a *inputAction, c *ui.Context) {
 	client := e.nativeTextClient()
 	box := ui.Box(c.Key("editor-input")).Grow(1).MinHeight(e.MinHeight).MinWidth(80).Clip().
 		Label(e.Label).Role(ui.RoleTextField).Focusable().
-		Bind(&e.handle).HandleInput(client.handleInput).Draw(e.Draw)
+		Bind(&e.handle).HandleInput(client.handleInput)
+	if scope.End > scope.Start || len(matches) > 0 {
+		box.Draw(func(p *ui.Painter, r ui.Rect) {
+			if buffer != e.Buffer || version != buffer.Version() {
+				e.Draw(p, r)
+				return
+			}
+			e.drawDocument(p, r, scope, matches)
+		})
+	} else {
+		box.Draw(e.Draw)
+	}
 	if !e.ReadOnly {
 		box.HandleTextInput(client)
 	}
@@ -295,6 +313,14 @@ func (e *Editor) viewInputAction(a *inputAction, c *ui.Context) {
 			}
 			return
 		}
+	}
+	if menu := e.ContextMenu; menu != nil && e.sourceReadAdmission() == nil && !a.hasCompletion() {
+		box.ContextMenu(func(m *ui.Menu) {
+			a.finish()
+			if a.attachmentCurrent() {
+				menu(m)
+			}
+		})
 	}
 }
 
@@ -1316,6 +1342,16 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 	selection := e.Buffer.Selection()
 	switch ev.Kind {
 	case ui.InputPointerDown:
+		if ev.Button == 1 && e.ContextMenu != nil && e.sourceReadAdmission() == nil {
+			// Let MyGo handle the secondary press after positioning the caret.
+			// Clicking within selected text keeps it available to menu commands.
+			if position, ok := a.point(ui.Point{X: ev.X, Y: ev.Y}); ok &&
+				(position.Index < selection.Start() || position.Index > selection.End()) {
+				e.affinity = position.Affinity
+				e.selectInputAction(a, position.Index, false)
+			}
+			return false
+		}
 		if ev.Button != 0 {
 			return false
 		}

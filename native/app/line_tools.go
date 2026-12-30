@@ -94,16 +94,18 @@ const (
 	lineRemoveBlank      lineToolAction = "remove-blank"
 )
 
+var lineTools = []struct {
+	action      lineToolAction
+	title, keys string
+}{
+	{lineSortAscending, "按行升序排序", "sort ascending"},
+	{lineSortDescending, "按行降序排序", "sort descending"},
+	{lineRemoveDuplicates, "去除重复行（保留首次）", "deduplicate unique 去重"},
+	{lineRemoveBlank, "移除空白行", "remove blank 删除空行"},
+}
+
 func init() {
-	for _, command := range []struct {
-		action      lineToolAction
-		title, keys string
-	}{
-		{lineSortAscending, "按行升序排序", "sort ascending"},
-		{lineSortDescending, "按行降序排序", "sort descending"},
-		{lineRemoveDuplicates, "去除重复行（保留首次）", "deduplicate unique 去重"},
-		{lineRemoveBlank, "移除空白行", "remove blank 删除空行"},
-	} {
+	for _, command := range lineTools {
 		workbenchCommands = append(workbenchCommands, workbenchCommand{
 			id: lineToolCommandPrefix + string(command.action), title: "编辑：" + command.title,
 			keywords: "选区 整理行 lines " + command.keys, enabled: sourceLineToolAvailable,

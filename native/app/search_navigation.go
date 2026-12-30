@@ -3,6 +3,7 @@ package app
 import (
 	"errors"
 	"fmt"
+	"unicode/utf8"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
@@ -11,9 +12,7 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-type findMatchOffset struct {
-	Start, End int
-}
+type findMatchOffset = ui.TextInputRange
 
 type findFocusTarget uint8
 
@@ -33,10 +32,17 @@ type findNavigationCache struct {
 	buffer        *text.Buffer
 	version       uint64
 	options       search.Options
+	scope         findSelectionScope
 	matches       []findMatchOffset
 	err           error
 	lastIndex     int
 	lastSelection text.Range
+}
+
+func (cache *findNavigationCache) current(t *Tab, options search.Options, scope findSelectionScope) bool {
+	return t != nil && t.Doc != nil && cache.tab == t && cache.doc == t.Doc && cache.editor == t.Editor &&
+		cache.buffer != nil && cache.buffer == t.Doc.Buffer && cache.version == cache.buffer.Version() &&
+		cache.options == options && cache.scope == scope
 }
 
 // These optional observations use existing View lifecycle state. In particular
@@ -69,8 +75,9 @@ type findIssueKey struct {
 }
 
 type findHostState struct {
-	focus  *findFocusOwner
-	issues []findIssueKey
+	focus       *findFocusOwner
+	selectField bool
+	issues      []findIssueKey
 }
 
 func captureFindOwner(t *Tab) findFocusOwner {
@@ -167,12 +174,17 @@ func (a *App) invalidateFindCache() {
 func (a *App) expireFindCache() {
 	cache := &a.findNavigation
 	t := a.Current()
+	if review := a.replaceReview; review != nil && (!a.ShowFind || review.binding.tab != t || t.Mode == "preview" || a.ShowPlugins) {
+		a.replaceReview = nil
+	}
+	if a.findScope.tab != nil && a.findScope.tab != t && !a.findCompositionActive() {
+		a.closeFind()
+		return
+	}
 	if cache.tab == nil {
 		return
 	}
-	if t == nil || t.Doc == nil || cache.tab != t || cache.doc != t.Doc || cache.editor != t.Editor ||
-		cache.buffer != t.Doc.Buffer || cache.buffer == nil || cache.version != cache.buffer.Version() ||
-		cache.options != a.findOptions() {
+	if !cache.current(t, a.findOptions(), a.findScope) {
 		a.invalidateFindCache()
 	}
 }
@@ -180,6 +192,9 @@ func (a *App) expireFindCache() {
 func (a *App) closeFind() {
 	a.findGeneration++
 	a.ShowFind = false
+	a.findScope = findSelectionScope{}
+	a.findPreview = findPreviewRequest{}
+	a.replaceReview = nil
 	a.clearFindTransient()
 	a.invalidateFindCache()
 }
@@ -194,6 +209,7 @@ func (a *App) clearFindTransient() {
 
 func (a *App) clearFindFocusRequest() {
 	a.findNavigation.host.focus = nil
+	a.findNavigation.host.selectField = false
 	a.findFocus = findFocusNone
 	a.findFocusGeneration = 0
 	a.findFocusTab = nil
@@ -233,6 +249,10 @@ func (a *App) findCompositionActive() bool {
 }
 
 func (a *App) openFind() bool {
+	return a.openFindField(findFocusQuery)
+}
+
+func (a *App) openFindField(target findFocusTarget) bool {
 	t := a.Current()
 	if !a.admitHostFind(t) {
 		return false
@@ -245,9 +265,36 @@ func (a *App) openFind() bool {
 	if !a.ShowFind {
 		a.findGeneration++
 		a.ShowFind = true
+		if a.Query == "" && !a.Regex && !a.WholeWord {
+			a.Query = selectedFindText(t)
+		}
 	}
-	a.requestFindFocusAt(a.findGeneration, findFocusQuery, t, t.Doc, t.Editor, t.Doc.Buffer)
+	if a.Query == "" || t.Doc.ReadOnly || t.Editor.ReadOnly {
+		target = findFocusQuery
+	}
+	a.requestFindFocusAt(a.findGeneration, target, t, t.Doc, t.Editor, t.Doc.Buffer)
+	a.findNavigation.host.selectField = true
 	return true
+}
+
+// Reveal focuses the source editor. Keep the field that initiated navigation
+// ready for further typing, without reselecting its contents on every step.
+func (a *App) navigateFind(c *ui.Context, next bool) {
+	t := a.Current()
+	if !a.admitHostFind(t) {
+		return
+	}
+	target := findFocusNone
+	if a.findQueryHandle.Focused(c) {
+		target = findFocusQuery
+	} else if a.findReplacementHandle.Focused(c) {
+		target = findFocusReplacement
+	}
+	generation, doc, input, buffer := a.findGeneration, t.Doc, t.Editor, t.Doc.Buffer
+	a.find(next)
+	if target != findFocusNone {
+		a.requestFindFocusAt(generation, target, t, doc, input, buffer)
+	}
 }
 
 func (a *App) cancelFind() {
@@ -308,7 +355,11 @@ func (a *App) replaceFromReplacementKeyAt(generation uint64, key ui.TextKey) boo
 	}
 	doc, input, buffer := t.Doc, t.Editor, t.Doc.Buffer
 	a.Replacement = key.Text()
-	a.replace(false)
+	if a.replaceReview != nil {
+		a.openReplaceReview(t)
+	} else {
+		a.replace(false)
+	}
 	a.requestFindFocusAt(generation, findFocusReplacement, t, doc, input, buffer)
 	return true
 }
@@ -329,6 +380,7 @@ func (a *App) requestFindFocusAt(generation uint64, target findFocusTarget, t *T
 	a.findFocusIntentEpoch++
 	owner := captureFindOwner(t)
 	a.findNavigation.host.focus = &owner
+	a.findNavigation.host.selectField = false
 	input.CancelFocus()
 	a.findFocus = target
 	a.findFocusGeneration = generation
@@ -363,13 +415,8 @@ func (a *App) applyFindFocus(c *ui.Context) {
 	}
 	generation := a.findFocusGeneration
 	owner := a.findNavigation.host.focus
-	a.findNavigation.host.focus = nil
-	a.findFocus = findFocusNone
-	a.findFocusTab = nil
-	a.findFocusDoc = nil
-	a.findFocusEditor = nil
-	a.findFocusBuffer = nil
-	a.findFocusGeneration = 0
+	selectField := a.findNavigation.host.selectField
+	a.clearFindFocusRequest()
 	if !a.ShowFind || a.findGeneration != generation ||
 		a.ShowPlugins || owner == nil || !a.findOwnerCurrent(*owner) {
 		return
@@ -379,29 +426,39 @@ func (a *App) applyFindFocus(c *ui.Context) {
 	if !a.admitHostFind(owner.tab) || !a.findOwnerCurrent(*owner) {
 		return
 	}
-	switch target {
-	case findFocusQuery:
-		a.findQueryHandle.CancelFocus()
-		c.Resolve(a.findQueryHandle).Focus()
-	case findFocusReplacement:
-		a.findReplacementHandle.CancelFocus()
-		c.Resolve(a.findReplacementHandle).Focus()
+	field, value := &a.findQueryHandle, a.Query
+	if target == findFocusReplacement {
+		field, value = &a.findReplacementHandle, a.Replacement
+	}
+	field.CancelFocus()
+	input := c.Resolve(*field).Focus()
+	if selectField && value != "" {
+		input.SetTextSelection(0, utf8.RuneCountInString(value))
 	}
 }
 
 func (a *App) searchMatchesCurrent(t *Tab, options search.Options) (*findNavigationCache, error) {
 	cache := &a.findNavigation
-	buffer := t.Doc.Buffer
-	if cache.tab == t && cache.doc == t.Doc && cache.editor == t.Editor && cache.buffer == buffer &&
-		cache.version == buffer.Version() && cache.options == options {
+	doc, input, buffer := t.Doc, t.Editor, t.Doc.Buffer
+	if !a.findScope.current(t) {
+		a.invalidateFindCache()
+		return nil, errFindScopeChanged
+	}
+	if cache.current(t, options, a.findScope) {
 		return cache, cache.err
 	}
 
 	a.invalidateFindCache()
 	version := buffer.Version()
-	snapshot := buffer.Snapshot()
-	matches, searchErr := searchNavigationFind(snapshot, options)
-	if buffer.Version() != version {
+	scope := a.findScope
+	var matches []search.Match
+	var searchErr error
+	if scope.tab != nil {
+		matches, searchErr = search.FindInRange(buffer, scope.span, options)
+	} else {
+		matches, searchErr = searchNavigationFind(buffer.Snapshot(), options)
+	}
+	if buffer.Version() != version || scope != a.findScope || !a.findTargetCurrent(t, doc, input, buffer) {
 		a.invalidateFindCache()
 		return nil, errors.New("文档在查找期间已变化；未跳转")
 	}
@@ -412,13 +469,18 @@ func (a *App) searchMatchesCurrent(t *Tab, options search.Options) (*findNavigat
 			offsets = append(offsets, findMatchOffset{Start: match.Start, End: match.End})
 		}
 	}
+	return a.cacheFindResults(t, options, offsets, searchErr), searchErr
+}
+
+func (a *App) cacheFindResults(t *Tab, options search.Options, offsets []findMatchOffset, searchErr error) *findNavigationCache {
+	buffer := t.Doc.Buffer
 	a.findNavigation = findNavigationCache{
 		host: a.findNavigation.host,
-		tab: t, doc: t.Doc, editor: t.Editor, buffer: buffer,
-		version: version, options: options, matches: offsets, err: searchErr,
+		tab:  t, doc: t.Doc, editor: t.Editor, buffer: buffer,
+		version: buffer.Version(), options: options, scope: a.findScope, matches: offsets, err: searchErr,
 		lastIndex: -1,
 	}
-	return &a.findNavigation, searchErr
+	return &a.findNavigation
 }
 
 func chooseFindIndex(matches []findMatchOffset, selection text.Range, lastIndex int, lastSelection text.Range, next bool) int {
@@ -464,11 +526,11 @@ func (a *App) find(next bool) {
 	if !t.textCapable() {
 		return
 	}
-	doc, input, buffer := t.Doc, t.Editor, t.Doc.Buffer
+	doc, input, buffer, scope := t.Doc, t.Editor, t.Doc.Buffer, a.findScope
 	if !a.flushTab(t, "查找") {
 		return
 	}
-	if !a.findTargetCurrent(t, doc, input, buffer) {
+	if !a.findTargetCurrent(t, doc, input, buffer) || a.findScope != scope {
 		a.invalidateFindCache()
 		a.Message = "查找时文档已变化；未跳转"
 		return
@@ -497,15 +559,31 @@ func (a *App) find(next bool) {
 		return
 	}
 
-	index := chooseFindIndex(cache.matches, buffer.Selection(), cache.lastIndex, cache.lastSelection, next)
+	selection := buffer.Selection()
+	if scope.tab != nil && cache.lastIndex < 0 && selection.Start() == scope.span.Start() && selection.End() == scope.span.End() {
+		// The original search interval is not itself a result. Include a
+		// zero-width match at the near boundary before wrapping to the far one.
+		if next {
+			selection.Head, selection.Anchor = scope.span.Start(), scope.span.Start()
+		} else {
+			selection.Head, selection.Anchor = scope.span.End(), scope.span.End()
+		}
+	}
+	index := chooseFindIndex(cache.matches, selection, cache.lastIndex, cache.lastSelection, next)
 	if index < 0 || index >= len(cache.matches) {
 		a.invalidateFindCache()
 		a.Message = "搜索结果位置已失效；未跳转"
 		return
 	}
 	target := cache.matches[index]
-	if !a.findTargetCurrent(t, doc, input, buffer) ||
-		!a.revealSource(t, revealTarget{Start: target.Start, End: target.End}) {
+	if !a.findTargetCurrent(t, doc, input, buffer) {
+		a.invalidateFindCache()
+		return
+	}
+	if t.Mode == "split" {
+		input.Reveal(target.Start, target.End)
+		a.markPersistPending()
+	} else if !a.revealSource(t, revealTarget{Start: target.Start, End: target.End}) {
 		a.invalidateFindCache()
 		return
 	}

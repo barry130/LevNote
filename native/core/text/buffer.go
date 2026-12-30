@@ -286,18 +286,27 @@ func (b *Buffer) SetSelection(anchor, head int) error {
 	return nil
 }
 func (b *Buffer) SliceUTF16(start, end int) (string, error) {
-	if start > end {
-		return "", ErrRange
-	}
-	left, err := b.byteOffset(start)
-	if err != nil {
-		return "", err
-	}
-	right, err := b.byteOffset(end)
+	left, right, err := b.ByteRange(start, end)
 	if err != nil {
 		return "", err
 	}
 	return b.sliceBytes(left, right), nil
+}
+
+// ByteRange converts both UTF-16 boundaries for use with the current UTF-8 text.
+func (b *Buffer) ByteRange(start, end int) (int, int, error) {
+	if start > end {
+		return 0, 0, ErrRange
+	}
+	left, err := b.byteOffset(start)
+	if err != nil {
+		return 0, 0, err
+	}
+	right, err := b.byteOffset(end)
+	if err != nil {
+		return 0, 0, err
+	}
+	return left, right, nil
 }
 
 // CheckReplaceSize preflights one edit in a caller's planned sequence. The

@@ -570,6 +570,10 @@ func (p *sourceRevealLayout) commit(e *Editor) {
 }
 
 func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
+	e.drawDocument(p, r, ui.TextInputRange{}, nil)
+}
+
+func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange, matches []ui.TextInputRange) {
 	marked, drawMarked := e.MarkedRange()
 	// Observe attachment/revision/token invalidation without settling any owner.
 	if e.compositionOwnerIssue(true) != nil {
@@ -651,19 +655,28 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 			}
 			x := r.X + e.gutter() - e.ScrollX
 			p.Clip(ui.Rect{X: r.X + e.gutter() - 4, Y: r.Y, W: max(0, r.W-e.gutter()+4), H: r.H}, 0, func() {
-				left, right := max(0, selection.Start()-l.start), min(text.UTF16Len(l.value), selection.End()-l.start)
-				if right > left {
-					for _, rect := range l.layout.SelectionRects(ui.TextInputRange{Start: left, End: right}) {
-						rect.X += x
-						rect.Y += y
-						p.Fill(rect, theme.Selection, 1)
+				units := text.UTF16Len(l.value)
+				if scope.End > scope.Start {
+					l.fillRange(p, x, y, units, scope.Start, scope.End, theme.Accent.Alpha(.10))
+				}
+				if len(matches) > 0 {
+					last := l.start + units
+					if l.windowStart+units == l.totalUnits && line+1 < e.Buffer.LineCount() {
+						// Include both halves of CRLF at the same visual line end.
+						if next, err := e.Buffer.OffsetOfLine(line + 1); err == nil {
+							last = next - 1
+						}
 					}
+					l.drawMatches(p, x, y, units, last, matches, theme.Warning)
+				}
+				if e.focused || selection.Start() != scope.Start || selection.End() != scope.End {
+					l.fillRange(p, x, y, units, selection.Start(), selection.End(), theme.Selection)
 				}
 				// Paint a paragraph once. Its retained layout already contains
 				// the vertical offsets of all its wrapped rows.
 				p.TextLayout(l.layout, x, y, theme.Text)
 				if drawMarked {
-					left, right = max(0, marked.Start-l.start), min(text.UTF16Len(l.value), marked.End-l.start)
+					left, right := max(0, marked.Start-l.start), min(units, marked.End-l.start)
 					if right > left {
 						for _, rect := range l.layout.SelectionRects(ui.TextInputRange{Start: left, End: right}) {
 							p.Fill(ui.Rect{X: x + rect.X, Y: y + rect.Y + rect.H - 1, W: rect.W, H: 1}, theme.Accent, 0)
@@ -692,6 +705,40 @@ func (e *Editor) Draw(p *ui.Painter, r ui.Rect) {
 	}
 	if e.folds != nil {
 		e.folds.painted = e.foldIdentity()
+	}
+}
+
+func (l *lineLayout) drawMatches(p *ui.Painter, x, y float32, units, last int, matches []ui.TextInputRange, color ui.Color) {
+	i := sort.Search(len(matches), func(i int) bool { return matches[i].End >= l.start })
+	for i < len(matches) && matches[i].Start <= last {
+		hit := matches[i]
+		i++
+		lineBreak := l.windowStart+units == l.totalUnits && max(l.start, hit.Start) >= l.start+units && hit.End > l.start
+		if hit.Start == hit.End || lineBreak {
+			// Empty matches and a match on just the line break have no glyphs.
+			caret := l.layout.CaretAt(ui.TextCaretPosition{Index: min(units, hit.Start-l.start)})
+			p.Fill(ui.Rect{X: x + caret.X, Y: y + caret.Y, W: 2, H: caret.H}, color, 0)
+			continue
+		}
+		// Dense matches (for example ".") share one visual range. Asking
+		// for rectangles separately would scan the same glyphs for each hit.
+		for i < len(matches) && matches[i].Start == hit.End && hit.End < l.start+units && matches[i].End > hit.End {
+			hit.End = matches[i].End
+			i++
+		}
+		l.fillRange(p, x, y, units, hit.Start, hit.End, color.Alpha(.32))
+	}
+}
+
+func (l *lineLayout) fillRange(p *ui.Painter, x, y float32, units, start, end int, color ui.Color) {
+	left, right := max(0, start-l.start), min(units, end-l.start)
+	if right <= left {
+		return
+	}
+	for _, rect := range l.layout.SelectionRects(ui.TextInputRange{Start: left, End: right}) {
+		rect.X += x
+		rect.Y += y
+		p.Fill(rect, color, 1)
 	}
 }
 

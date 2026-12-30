@@ -34,6 +34,7 @@ func (a *App) View(c *ui.Context) {
 	a.expireFindFocus()
 	a.processOpenDocuments()
 	a.processCommandPalette()
+	a.processSourceMenu()
 	a.updateNoteSuggestions(c)
 	a.processLibrary()
 	a.processSourceLanguageActions()
@@ -1155,6 +1156,15 @@ func (a *App) shortcuts(c *ui.Context) {
 	if c.Shortcut(ui.Cmd, ui.KeyF) {
 		a.openFind()
 	}
+	if c.Shortcut(ui.Cmd, ui.KeyH) && !c.ShortcutRepeated() {
+		a.openFindField(findFocusReplacement)
+	}
+	if a.ShowFind && !a.ShowPlugins && !a.commandPalette.open && !a.ShowSettings && !a.openDocuments.open && !a.ShowGoToLine {
+		next := c.Shortcut(0, ui.KeyF3)
+		if next || c.Shortcut(ui.Shift, ui.KeyF3) {
+			a.navigateFind(c, next)
+		}
+	}
 	if c.Shortcut(ui.Cmd, ui.KeyG) && !a.ShowGoToLine {
 		a.openGoToLine()
 	}
@@ -1246,8 +1256,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 					Background(c.Theme().Surface).Border(1, c.Theme().Border).Radius(4)
 			})
 		}
-		a.bindSourceLanguageShortcut(t)
-		t.Editor.View(c.Key(t.ID))
+		a.sourceEditor(c, t)
 		return
 	}
 	s := a.appearance()
@@ -1353,8 +1362,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		}
 	})
 	if t.Mode == "source" {
-		a.bindSourceLanguageShortcut(t)
-		t.Editor.View(c.Key(t.ID))
+		a.sourceEditor(c, t)
 		return
 	}
 	if t.View == nil {
@@ -1455,8 +1463,7 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 		ui.SplitPercent(c.Key(fmt.Sprintf("document-split-%d", t.ID)), &t.sourcePercent, func() {
 			sourcePane := ui.Column(c).Fill()
 			sourcePane.Children(func() {
-				a.bindSourceLanguageShortcut(t)
-				t.Editor.View(c.Key(t.ID))
+				a.sourceEditor(c, t)
 			})
 			a.followSplitSource(sourcePane, t)
 		}, func() {
