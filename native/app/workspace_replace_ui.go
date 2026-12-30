@@ -135,7 +135,7 @@ func (a *App) workspaceReplaceFooter(c *ui.Context, r *workspaceReplace, s workb
 		selected := 0
 		if r.review != nil {
 			_, selected, _ = r.review.counts()
-			status = "应用后保留为未保存的标签，可逐个撤销"
+			status = "应用后保留为未保存的标签，可按文档或整批撤销"
 			if r.review.Truncated {
 				status, color = "仅显示部分文件，请缩小查找范围", s.Theme.Warning
 			}

@@ -74,7 +74,7 @@ func (r *workspaceReplace) cancelFocus() {
 
 func (a *App) openWorkspaceReplace() {
 	p := &a.library
-	if p.composing || p.insert != nil || p.replace != nil {
+	if p.composing || p.insert != nil || p.replace != nil || p.save != nil {
 		return
 	}
 	if !p.open {
@@ -384,12 +384,14 @@ func (a *App) commitWorkspaceReview(r *workspaceReplace, changes []workspaceChan
 		return err
 	}
 	requests := make([]editor.SourcePatch, len(changes))
+	members := make([]replacementMember, len(changes))
 	for i, change := range changes {
 		target, err := change.tab.Editor.CaptureSourceTarget()
 		if err != nil {
 			return fmt.Errorf("%s 当前无法修改：%w", change.file.Relative, err)
 		}
 		requests[i] = editor.SourcePatch{Target: target, Edits: change.edits}
+		members[i] = captureReplacementMember(change)
 	}
 	// Installing brand new attachments has no host callbacks. On refusal the
 	// editor batch guarantees zero writes and zero notifications.
@@ -398,7 +400,7 @@ func (a *App) commitWorkspaceReview(r *workspaceReplace, changes []workspaceChan
 		a.Tabs = append(a.Tabs, t)
 		a.bindSourceInput(t)
 	}
-	changed, err := editor.ApplySourcePatches(requests)
+	changed, group, err := editor.ApplySourcePatchBatch(requests)
 	if err != nil {
 		for _, t := range fresh {
 			a.revokeSourceInput(t)
@@ -423,6 +425,7 @@ func (a *App) commitWorkspaceReview(r *workspaceReplace, changes []workspaceChan
 		if !changed[i] {
 			continue
 		}
+		members[files] = members[i]
 		files++
 		count += len(change.edits)
 		if focus == nil || change.tab == a.Current() {
@@ -436,12 +439,13 @@ func (a *App) commitWorkspaceReview(r *workspaceReplace, changes []workspaceChan
 		a.Message = "文档内容没有变化"
 		return nil
 	}
+	a.lastReplacement = &replacementHistory{group: group, members: members[:files]}
 	for i, t := range a.Tabs {
 		if t == focus && !a.Select(i) {
 			return nil
 		}
 	}
 	a.markPersistPending()
-	a.Message = fmt.Sprintf("已在 %d 个文档中替换 %d 处，尚未保存 · Ctrl+Z 撤销当前文档", files, count)
+	a.Message = fmt.Sprintf("已在 %d 个文档中替换 %d 处，尚未保存 · Ctrl+Alt+S 批量保存", files, count)
 	return nil
 }

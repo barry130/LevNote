@@ -8,6 +8,86 @@ import (
 	"levnote.local/native/core/text"
 )
 
+func TestSourcePatchGroupHistory(t *testing.T) {
+	first, second := New(text.New("旧")), New(text.New("草稿"))
+	if err := second.Buffer.ReplaceUTF16(2, 2, "旧"); err != nil {
+		t.Fatal(err)
+	}
+	_, group, err := ApplySourcePatchBatch([]SourcePatch{
+		{Target: captureLanguageTarget(t, first), Edits: []text.PatchEdit{{End: 1, OldText: "旧", NewText: "新版"}}},
+		{Target: captureLanguageTarget(t, second), Edits: []text.PatchEdit{{Start: 2, End: 3, OldText: "旧", NewText: "新版"}}},
+	})
+	if err != nil || group.Len() != 2 || first.Buffer.PatchGroup(false) != group || second.Buffer.PatchGroup(false) != group {
+		t.Fatalf("capture: %v, size=%d", err, group.Len())
+	}
+	targets := func() []SourceTarget {
+		return []SourceTarget{captureLanguageTarget(t, first), captureLanguageTarget(t, second)}
+	}
+	before := targets()
+	if err := second.Buffer.ReplaceUTF16(0, 0, "改"); err != nil {
+		t.Fatal(err)
+	}
+	second.OnChange = func() { t.Fatal("notified after a refused batch") }
+	for _, input := range [][]SourceTarget{before, targets(), before[:1], {before[0], before[0]}} {
+		if err := ReplaySourcePatchBatch(group, input, false); err == nil ||
+			first.Buffer.String() != "新版" || second.Buffer.String() != "改草稿新版" || first.Buffer.CanRedo() {
+			t.Fatal("replay accepted an obsolete, partial or duplicate group")
+		}
+	}
+	if !second.Buffer.Undo() || second.Buffer.PatchGroup(false) != group {
+		t.Fatal("undoing an intervening edit did not expose the original patch")
+	}
+	second.SetReadOnly(true)
+	if err := ReplaySourcePatchBatch(group, targets(), false); !errors.Is(err, ErrSourceReadOnly) || first.Buffer.CanRedo() {
+		t.Fatal("read-only replay", err)
+	}
+	second.SetReadOnly(false)
+	calls := 0
+	first.OnChange = func() {
+		calls++
+		if first.Buffer.String() != "旧" || second.Buffer.String() != "草稿旧" {
+			t.Fatal("callback saw partial undo")
+		}
+	}
+	second.OnChange = func() { calls++ }
+	if err := ReplaySourcePatchBatch(group, targets(), false); err != nil || calls != 2 || second.Buffer.PatchGroup(true) != group {
+		t.Fatalf("undo: %v calls=%d", err, calls)
+	}
+	first.OnChange = func() {
+		if first.Buffer.String() != "新版" || second.Buffer.String() != "草稿新版" {
+			t.Fatal("callback saw partial redo")
+		}
+		second.SetBuffer(text.New("另一份文件"))
+	}
+	if err := ReplaySourcePatchBatch(group, targets(), true); err != nil || calls != 2 || second.Buffer.String() != "另一份文件" {
+		t.Fatalf("stale callback delivered: %v calls=%d", err, calls)
+	}
+}
+
+func TestSourcePatchGroupIdentifiesExactHistoryEntry(t *testing.T) {
+	input := New(text.New("a"))
+	change := func() text.PatchGroup {
+		_, group, err := ApplySourcePatchBatch([]SourcePatch{{
+			Target: captureLanguageTarget(t, input), Edits: []text.PatchEdit{{End: 1, OldText: "a", NewText: "b"}},
+		}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return group
+	}
+	group := change()
+	if !input.Buffer.Undo() || group == change() {
+		t.Fatal("same text and undo depth must not recreate a batch identity")
+	}
+	if err := ReplaySourcePatchBatch(group, []SourceTarget{captureLanguageTarget(t, input)}, false); err == nil || input.Buffer.String() != "b" {
+		t.Fatal("reopened a previous history branch")
+	}
+	input.Buffer.ResetHistory()
+	if input.Buffer.PatchGroup(false).Len() != 0 || input.Buffer.PatchGroup(true).Len() != 0 {
+		t.Fatal("reset retained a batch")
+	}
+}
+
 func TestSourcePatchesCommitBeforeFirstNotification(t *testing.T) {
 	first, second := New(text.New("旧🌱旧")), New(text.New("原稿"))
 	before := setSelections(t, first.Buffer, []text.Range{{Anchor: 1, Head: 0}, {Anchor: 4, Head: 4}}, 1)

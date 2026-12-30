@@ -1156,6 +1156,10 @@ func (a *App) shortcuts(c *ui.Context) {
 	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyS) {
 		a.Save(a.Current(), true)
 	}
+	if c.Shortcut(ui.Cmd|ui.Alt, ui.KeyS) && !c.ShortcutRepeated() {
+		a.openSaveReview()
+		return
+	}
 	if c.Shortcut(ui.Cmd, ui.KeyW) {
 		a.CloseTab(a.Active)
 	}

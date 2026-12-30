@@ -74,6 +74,7 @@ type transaction struct {
 	// Exact settled byte classification; structural metadata is not part of
 	// the existing logical text/selection history-byte accounting.
 	confirmedChange bool
+	patchGroup      PatchGroup
 }
 
 // CompositionToken identifies one group in its issuing Buffer. It keeps no

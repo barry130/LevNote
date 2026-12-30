@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
 
@@ -68,21 +67,7 @@ func (file ReplacementFile) CheckDisk(ctx context.Context) error {
 	if !file.baseline.Valid() || pathKey(file.baseline.Path()) != pathKey(file.Path) {
 		return document.ErrConflict
 	}
-	info, err := os.Lstat(file.Path)
-	if err != nil || !info.Mode().IsRegular() {
-		return document.ErrConflict
-	}
-	if info.Mode().Perm()&0200 == 0 {
-		return document.ErrReadOnly
-	}
-	status, err := file.baseline.CheckDisk(ctx)
-	if err != nil {
-		return err
-	}
-	if status.Changed || status.Invalid || status.Missing {
-		return document.ErrConflict
-	}
-	return nil
+	return file.baseline.CheckWritable(ctx)
 }
 
 // PreviewWorkspaceReplacements searches original text, including headings,

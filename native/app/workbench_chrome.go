@@ -253,6 +253,13 @@ func (a *App) workbenchStatus(c *ui.Context) {
 		ui.Text(c.Key("status-message"), message).FontSize(11.5).TextColor(s.StatusText).
 			Grow(1).Shrink(1).MinWidth(0).SingleLine().Tooltip(message)
 		if t := a.Current(); t != nil {
+			if h := a.lastReplacement; width >= 810 && h.member(t) != nil && t.Doc.Buffer.PatchGroup(h.redo) == h.group {
+				button := workbenchStatusButton(c.Key("status-replace-replay"), h.label()).Height(22).Shrink(0).KeepFocus()
+				kitTooltip(c, button, fmt.Sprintf("%s · %d 个文档", h.label(), len(h.members)), s)
+				if button.Clicked() {
+					a.replayWorkspaceReplacement(h.redo)
+				}
+			}
 			if t.isBinary() {
 				a.binaryStatus(c, t).FontSize(11.5).TextColor(s.StatusText).Shrink(0)
 			} else {

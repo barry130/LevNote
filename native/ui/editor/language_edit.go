@@ -155,16 +155,23 @@ type SourcePatch struct {
 // view update before the first host notification. A callback can replace an
 // attachment or issue a new edit, so never deliver a stale action afterward.
 func ApplySourcePatches(patches []SourcePatch) ([]bool, error) {
+	changed, _, err := ApplySourcePatchBatch(patches)
+	return changed, err
+}
+
+// ApplySourcePatchBatch captures the group before any notification can add
+// history, close a tab, or move the editor to a different buffer.
+func ApplySourcePatchBatch(patches []SourcePatch) ([]bool, text.PatchGroup, error) {
 	requests := make([]text.BufferPatch, len(patches))
 	actions := make([]*inputAction, len(patches))
 	for i, p := range patches {
 		e := p.Target.editor
 		if e == nil {
-			return nil, errSourceTargetStale
+			return nil, text.PatchGroup{}, errSourceTargetStale
 		}
 		after, err := e.sourcePatchSelections(p.Target, p.Edits, PreserveMappedSelections)
 		if err != nil {
-			return nil, err
+			return nil, text.PatchGroup{}, err
 		}
 		requests[i] = text.BufferPatch{
 			Buffer: e.Buffer, Version: p.Target.stamp.version, SelectionGeneration: p.Target.stamp.selectionGen,
@@ -174,21 +181,67 @@ func ApplySourcePatches(patches []SourcePatch) ([]bool, error) {
 	}
 	changed, err := text.ApplyBufferPatches(requests)
 	if err != nil {
-		return nil, err
+		return nil, text.PatchGroup{}, err
 	}
+	var group text.PatchGroup
 	for i, action := range actions {
 		if changed[i] {
-			action.editor.afterSourcePatch()
 			action.changed = true
-			requests[i].Version = requests[i].Buffer.Version()
+			group = requests[i].Buffer.PatchGroup(false)
+		}
+	}
+	finishSourceBatch(actions)
+	return changed, group, nil
+}
+
+// ReplaySourcePatchBatch accepts exactly the original members with the same
+// patch at the top of every history. No callback can run between admission
+// and replay of the last buffer. Ordinary per-document undo stays independent.
+func ReplaySourcePatchBatch(group text.PatchGroup, targets []SourceTarget, redo bool) error {
+	if len(targets) == 0 || len(targets) != group.Len() {
+		return errSourceTargetStale
+	}
+	seen := make(map[*text.Buffer]bool, len(targets))
+	actions := make([]*inputAction, len(targets))
+	for i, target := range targets {
+		e := target.editor
+		if e == nil {
+			return errSourceTargetStale
+		}
+		if err := e.checkSourceEditTarget(target); err != nil {
+			return err
+		}
+		if seen[e.Buffer] || e.Buffer.PatchGroup(redo) != group {
+			return errSourceTargetStale
+		}
+		seen[e.Buffer] = true
+		actions[i] = e.captureInputAction()
+	}
+	for _, action := range actions {
+		if redo {
+			action.editor.Buffer.Redo()
+		} else {
+			action.editor.Buffer.Undo()
+		}
+		action.changed = true
+	}
+	finishSourceBatch(actions)
+	return nil
+}
+
+func finishSourceBatch(actions []*inputAction) {
+	versions := make([]uint64, len(actions))
+	for i, action := range actions {
+		if action.changed {
+			action.editor.afterSourcePatch()
+			versions[i] = action.editor.Buffer.Version()
 		}
 	}
 	for i, action := range actions {
-		if action.changed && action.attachmentCurrent() && requests[i].Buffer.Version() == requests[i].Version {
+		if action.changed && action.attachmentCurrent() && action.editor.Buffer.Version() == versions[i] {
 			action.finish()
 		}
 	}
-	return changed, nil
 }
 
 func sourcePatchOffset(base, offset, oldBoundary int) (int, error) {

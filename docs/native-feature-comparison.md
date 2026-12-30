@@ -52,7 +52,8 @@
 | 单文件查找替换 | Ctrl+F 查找，Ctrl+H 输入替换内容。源码区显示匹配高亮与计数，查找栏打开时用 F3 或 Shift+F3 跳转。支持区分大小写、全词、正则与整批撤销，分屏定位保留预览。点击“预览替换”可查看每一处原文、新文和行列位置，按项勾选后一次应用 | 正则采用 Go 语义。超过 1 MiB 的文档、超过 1,024 字节的查询及阅读视图需按 Enter 查找。预览最多 1,024 处修改，文档和替换内容各限 4 MiB |
 | 仅在选区查找 | 在源码区域选中一段文字，右键选“仅在选区中查找”，或在查找框按 Alt+L。统计、跳转、替换、添加行书签均限于所选范围。替换后范围随长度调整 | 支持单个连续选区。正则锚点以选区为边界，全词判断参考两侧原文。直接改动正文后需重新选择范围或取消“仅选区” |
 | 工作区搜索 | Ctrl+Shift+F 按标题、待办、正文、标签、导图节点或图纸文字查找，含当前草稿。可选大小写、全词、正则及路径条件，如 `*.md,!**/归档/`。每个工作区可固定 4 组含条件的查询，可摘录结果生成新笔记 | 索引驻内存。单文件正文上限 4 MiB，最多展示 500 项，刷新会重新读取磁盘。组合查询语言待补 |
-| 跨文件替换 | Ctrl+Shift+H 选择“工作区”或“已打开”。输入完整词句和替换值，按 Enter 预览。正则可用 `$1` 引用分组。按文件或逐处勾选，点差异展开，放大镜定位原文。应用到标签后逐个文档 Ctrl+Z 撤销、Ctrl+S 保存 | 仅文本源码。工作区限文件夹内，未命名草稿用“已打开”。跳过项可点开查看。每文件上限 4 MiB、1,024 处候选，整批预览限 500 个匹配文件、4,096 处修改、64 MiB 扫描及替换文本。应用前复查勾选的文件、标签与草稿容量 |
+| 跨文件替换 | Ctrl+Shift+H 选择“工作区”或“已打开”。输入完整词句和替换值，按 Enter 预览。正则可用 `$1` 引用分组。按文件或逐处勾选，点差异展开，放大镜定位原文。Ctrl+Z 撤销当前文档。“更多文档操作”或 F1 可撤销、重做最近整批替换 | 仅文本源码。工作区限文件夹内，未命名草稿用“已打开”。跳过项可点开查看。每文件上限 4 MiB、1,024 处候选，整批预览限 500 个匹配文件、4,096 处修改、64 MiB 扫描及替换文本。整批撤销只作用于本次会话，所有相关标签均须保留对应的下一条撤销记录 |
+| 批量保存 | Ctrl+Alt+S 或“更多文档操作 → 批量保存”。核对目录、编码和草稿，勾选后点“保存所选”或按 Ctrl+Enter。未命名文件会询问位置，Esc 停止后续保存 | 保存的是整份文件。本次替换中的原有草稿、未命名文件和其他文档默认留给用户勾选。开始前核对全部所选文件的磁盘版本和编码，随后逐个保存。途中失败保留已完成的保存和剩余草稿 |
 | 阅读与写作 | F8 专注写作，F9 源码打字机模式，状态栏查看选区、全文和预计阅读时长。正文宽度可调至 360–1600 px 或全宽，字号 12–32 px，行距 120%–240%，段距 1–32 px | 按段落实时淡化和自定义阅读速度待补 |
 | 主题和字体 | 界面与文档独立配色。设置 → 阅读 → 我的排版，可命名、预览、应用到本篇或全局、更新、删除、导入和导出 JSON。支持本地 TTF、OTF 或 TTC | 最多 32 套，名称 40 字符，方案文件限 32 KiB。任意 CSS、逐元素间距和从右到左排版待补 |
 | 快捷操作 | F1 或 Ctrl+Shift+P 筛选命令。设置 → 快捷键，按名称搜索、录入额外按键、检查冲突及重置。悬停图标看说明 | 保留内置组合。可选空闲的 Ctrl 加字母、数字或功能键组合。多段和按文档分组绑定待补 |
@@ -130,7 +131,8 @@
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找 |
-| VS Code 从文档快照生成替换差异并按文件或命中应用。Zed 在替换前检查搜索和查询状态。[逐项替换][vsReplace]、[源文快照][vsReplaceSnapshot]、[搜索有效期][zedReplace] | 在两份文稿和未保存内容中搜同一词，排除归档，取消同一行第二项。应用后逐个撤销，检查旧草稿、编码和混合行尾。预览后从外部改一个勾选文件，再应用应整批拒绝 | 中。多文件统一撤销和选择性保存 |
+| VS Code 从文档快照生成替换差异并按文件或命中应用。Zed 在替换前检查搜索和查询状态。[逐项替换][vsReplace]、[源文快照][vsReplaceSnapshot]、[搜索有效期][zedReplace] | 在两份文稿和未保存内容中搜同一词，排除归档，取消同一行第二项。应用后逐个撤销，检查旧草稿、编码和混合行尾。预览后从外部改一个勾选文件，再应用应整批拒绝 | 中。跨目录搜索结果分组 |
+| VS Code 在跨文件撤销时检查每个文件的历史栈顶，可保存选中的编辑器。Zed 逐份提交更改。[历史检查][vsUndoGroup]、[选择性保存][vsSaveSelected]、[逐份保存][zedSave] | 替换两份文档，含一份旧草稿。Ctrl+Alt+S 仅保存另一份，整批撤销、重做，检查磁盘与草稿。追加一次编辑，确认整批撤销停止。模拟第二份写入失败后重试，核对第一份的保存状态 | 中。多批历史回溯 |
 | MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨标题、列表与正文的连续修改 |
 | ProseMirror 保留选区方向，Tiptap 按首尾范围截取各段，复制纯文本时以空行分隔段落。[锚点与终点][pmSelection]、[段间空行][pmClipboard]、[首尾裁切][tiptapBetween] | 在阅读区从第二段向第一段拖选，复制后按 Enter 替换，完成编辑后撤销。在长文档折叠一节，Ctrl+A 复制并核对首尾和隐藏内容。分屏选中标题到列表，定位原文 | 中。带格式复制、跨块直接剪切 |
 | MarkText 和 ProseMirror 支持用方向键出入表格，ProseMirror 支持拖动分隔线。[列间移动与上下文][markTableArrows]、[边界处理][pmTableInput]、[列宽][pmTableResize] | 从正文连续向下进入表格，改一格，回到正文再按 ↑。在分屏右侧调宽、展开长文本，检查左侧原文、撤销栈及保存字节。缩窄再放宽，双击恢复自动列宽 | 中。按文件记忆列宽 |
@@ -279,6 +281,9 @@
 [vsReplace]: https://github.com/microsoft/vscode-docs/blob/fcf3d42f7eb8a9d5ff935256a3881dd97f456194/docs/editing/codebasics.md#L297-L303
 [vsReplaceSnapshot]: https://github.com/microsoft/vscode/blob/b0240f60656fe37fc6167eee950b95d4a526a178/src/vs/workbench/contrib/search/browser/replaceService.ts#L75-L88
 [zedReplace]: https://github.com/zed-industries/zed/blob/cb38974d3f5cce7decb41cb55cef34ee4ffad113/crates/search/src/project_search.rs#L1438-L1482
+[vsUndoGroup]: https://github.com/microsoft/vscode/blob/9e0a4779d26b5ed2873186c4be169a3cc68d0c4d/src/vs/platform/undoRedo/common/undoRedoService.ts#L853-L900
+[vsSaveSelected]: https://github.com/microsoft/vscode/blob/3679134f53290a63581c4aeb3ba9a18f47e8698b/src/vs/workbench/contrib/files/browser/fileCommands.ts#L417-L443
+[zedSave]: https://github.com/zed-industries/zed/blob/329ef4875474f3074993e546f7f64034836ef073/crates/workspace/src/workspace.rs#L4103-L4201
 [vsDiff]: https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_review-changes-with-the-diff-editor
 [vsProfiles]: https://github.com/microsoft/vscode-docs/blob/98fd20ed40dfda56a143a4f10fa7f244e70ad07a/docs/configure/profiles.md
 [obsStyle]: https://github.com/mgmeyers/obsidian-style-settings

@@ -32,6 +32,7 @@ type libraryPanel struct {
 	reading                                           *noteRequest
 	insert                                            *noteInsertion
 	replace                                           *workspaceReplace
+	save                                              *saveReview
 	bracketTyped, dismissInline                       bool
 	position                                          *noteLocation
 	trail, future                                     []noteLocation
@@ -70,27 +71,16 @@ func (a *App) startLibrary(scope string, followLink bool, request *noteRequest) 
 }
 
 func (a *App) beginLibrary(scope string, followLink bool, request *noteRequest) bool {
+	if !a.beginWorkspacePanel("搜索工作区") {
+		return false
+	}
 	panel := &a.library
-	if panel.open || a.ShowSettings || a.openDocuments.open || a.commandPalette.open {
-		return false
-	}
-	if err := a.openDocumentsAllowed(); err != nil {
-		a.report(err)
-		return false
-	}
-	origin := a.Current()
-	if origin != nil && (!a.flushTab(origin, "搜索工作区") || a.Current() != origin) {
-		return false
-	}
-	if err := a.openDocumentsAllowed(); err != nil {
-		a.report(err)
-		return false
-	}
-	if request != nil && !request.current(origin) {
+	if request != nil && !request.current(panel.origin) {
+		a.closeLibrary()
 		a.report(errNoteOwner)
 		return false
 	}
-	panel.open, panel.root, panel.scope, panel.origin = true, a.Root, scope, origin
+	panel.scope = scope
 	panel.followLink = followLink
 	if request != nil {
 		panel.query = request.tag
@@ -100,6 +90,30 @@ func (a *App) beginLibrary(scope string, followLink bool, request *noteRequest) 
 	}
 	a.loadLibraryPins()
 	panel.input.Focus()
+	return true
+}
+
+func (a *App) beginWorkspacePanel(action string) bool {
+	panel := &a.library
+	if panel.open || a.ShowSettings || a.openDocuments.open || a.commandPalette.open {
+		return false
+	}
+	if err := a.openDocumentsAllowed(); err != nil {
+		a.report(err)
+		return false
+	}
+	origin := a.Current()
+	if origin != nil && (!a.flushTab(origin, action) || a.Current() != origin) {
+		return false
+	}
+	if err := a.openDocumentsAllowed(); err != nil {
+		a.report(err)
+		return false
+	}
+	if panel.open || a.ShowSettings || a.openDocuments.open || a.commandPalette.open {
+		return false
+	}
+	panel.open, panel.root, panel.scope, panel.origin = true, a.Root, "", origin
 	return true
 }
 
@@ -116,6 +130,8 @@ func (panel *libraryPanel) stopSearch() {
 func (a *App) closeLibrary() {
 	panel := &a.library
 	panel.stopSearch()
+	save := panel.save
+	panel.save = nil
 	if panel.replace != nil {
 		panel.replace.cancelFocus()
 		panel.replace = nil
@@ -134,6 +150,9 @@ func (a *App) closeLibrary() {
 	panel.invalidFilter = false
 	panel.rows, panel.query, panel.notice = nil, "", ""
 	panel.list = ui.ListState{Handle: panel.list.Handle}
+	if save != nil && save.pendingPersist {
+		a.markPersistPending()
+	}
 }
 
 func (a *App) libraryJob(run func(context.Context) func()) {
@@ -309,6 +328,10 @@ func (a *App) processLibrary() {
 	}
 	if panel.root != a.Root || panel.origin != a.Current() || a.restoring || a.shuttingDown.Load() {
 		a.closeLibrary()
+		return
+	}
+	if panel.save != nil {
+		// The dialog consumes Stop and Escape before the next queued write.
 		return
 	}
 	if panel.replace != nil {
@@ -614,6 +637,10 @@ func (a *App) libraryKey(key ui.TextKey) bool {
 func (a *App) libraryDialog(c *ui.Context) {
 	panel := &a.library
 	if !panel.open {
+		return
+	}
+	if panel.save != nil {
+		a.saveReviewDialog(c, panel.save)
 		return
 	}
 	if panel.replace != nil {

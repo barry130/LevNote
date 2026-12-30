@@ -128,6 +128,7 @@ type App struct {
 	modalDepth                                      int
 	openDocuments                                   openDocumentPicker
 	library                                         libraryPanel
+	lastReplacement                                 *replacementHistory
 	writing                                         writingStatus
 	commandPalette                                  commandPaletteState
 	sourceLanguage                                  sourceLanguageState
@@ -1402,6 +1403,10 @@ func (a *App) resetTreeIdentity(root string) {
 	a.TreeIssues = nil
 }
 func (a *App) Save(t *Tab, as bool) bool {
+	return a.saveTab(t, as, nil)
+}
+
+func (a *App) saveTab(t *Tab, as bool, review *saveReview) bool {
 	defer a.deferExportDelivery()()
 	if t == nil || t.Saving {
 		return false
@@ -1421,7 +1426,8 @@ func (a *App) Save(t *Tab, as bool) bool {
 		return !a.shuttingDown.Load() && a.tabIsOpen(t) && a.Current() == active &&
 			t.Doc == owner && t.Doc.Buffer == buffer && t.Editor == input && t.View == view &&
 			t.Adapter == adapter && t.OutlineFactoryGeneration == generation &&
-			t.Name == name && t.Mode == mode && t.Doc.Path == sourcePath
+			t.Name == name && t.Mode == mode && t.Doc.Path == sourcePath &&
+			(review == nil || review.ownsWrite(a, t))
 	}
 	if !a.flushTab(t, "保存") {
 		return false
@@ -1513,7 +1519,14 @@ func (a *App) Save(t *Tab, as bool) bool {
 	if historyErr != nil {
 		a.report(fmt.Errorf("已保存 %s，未能保留上一版：%w", t.Name, historyErr))
 	}
-	a.Persist()
+	if review == nil {
+		a.Persist()
+	} else {
+		if historyErr != nil {
+			review.versionWarnings++
+		}
+		review.pendingPersist = true
+	}
 	return true
 }
 

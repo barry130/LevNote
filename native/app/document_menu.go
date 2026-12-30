@@ -48,6 +48,14 @@ func (a *App) documentMenu(c *ui.Context, tab *Tab) {
 			return
 		}
 		a.commandMenuItem(menu, "file.saveAs", "另存为…")
+		a.commandMenuItem(menu, "workspace.saveReview", "批量保存…")
+		if h := a.lastReplacement; h != nil {
+			id := "library.undoReplace"
+			if h.redo {
+				id = "library.redoReplace"
+			}
+			a.commandMenuItem(menu, id, h.label())
+		}
 		if versionSource(tab) {
 			a.commandMenuItem(menu, "file.version.create", "创建本地版本")
 			a.commandMenuItem(menu, "file.versions", "版本历史…")

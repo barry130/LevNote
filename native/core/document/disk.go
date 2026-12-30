@@ -7,6 +7,8 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+
+	"levnote.local/native/core/text"
 )
 
 // DiskToken is an immutable identity of the document's last verified saved
@@ -45,6 +47,60 @@ func (t DiskToken) Valid() bool { return t.valid }
 
 // Path returns the absolute immutable path captured with the token.
 func (t DiskToken) Path() string { return t.path }
+
+// CheckWritable is a cancellable preflight for a reviewed operation. The
+// document still verifies its baseline again at the final write boundary.
+func (t DiskToken) CheckWritable(ctx context.Context) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if !t.Valid() {
+		return ErrConflict
+	}
+	info, err := os.Lstat(t.path)
+	if err != nil || !info.Mode().IsRegular() {
+		return ErrConflict
+	}
+	if info.Mode().Perm()&0200 == 0 {
+		return ErrReadOnly
+	}
+	state, err := t.CheckDisk(ctx)
+	if err != nil {
+		return err
+	}
+	if state.Changed || state.Invalid || state.Missing {
+		return ErrConflict
+	}
+	return nil
+}
+
+// PrepareSaveCheck captures only immutable values. A batch checks every
+// selected file before beginning its sequence of independent saves.
+func (d *Document) PrepareSaveCheck() func(context.Context) error {
+	token, newFile := d.DiskToken(), d.IsNew
+	encoding, bom := d.Encoding, d.BOM
+	var snapshot text.Snapshot
+	if legacyEncoding(encoding) != nil {
+		snapshot = d.Buffer.Snapshot()
+	}
+	return func(ctx context.Context) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if !newFile {
+			if err := token.CheckWritable(ctx); err != nil {
+				return err
+			}
+		}
+		if encoding == UTF8 {
+			return nil
+		}
+		// Every valid UTF-8 buffer is representable in UTF-16. An empty
+		// snapshot still exercises the encoder's BOM/encoding rules.
+		_, err := encode(snapshot.String(), encoding, bom)
+		return err
+	}
+}
 
 // CheckDisk compares the captured path and baseline without touching Document
 // or Buffer. It hashes the current regular file with bounded reads and honors

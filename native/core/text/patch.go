@@ -46,6 +46,30 @@ type BufferPatch struct {
 	After                        SelectionSet
 }
 
+// PatchGroup identifies the exact history entries created by one batch. It
+// owns only their count, so remembering a group cannot pin closed documents.
+type PatchGroup struct{ count *int }
+
+func (g PatchGroup) Len() int {
+	if g.count == nil {
+		return 0
+	}
+	return *g.count
+}
+
+// PatchGroup reports the next undo or redo entry. A zero group is never
+// replayable. An intervening local edit hides the group until it is undone.
+func (b *Buffer) PatchGroup(redo bool) PatchGroup {
+	history := b.undo
+	if redo {
+		history = b.redo
+	}
+	if len(history) == 0 || b.group != nil || b.composition != nil {
+		return PatchGroup{}
+	}
+	return history[len(history)-1].patchGroup
+}
+
 // ApplyBufferPatches validates every distinct buffer before committing any
 // edits. The caller owns all buffers on the same goroutine. The returned flags
 // identify changing documents in request order, with one undo item per file.
@@ -53,6 +77,7 @@ func ApplyBufferPatches(patches []BufferPatch) ([]bool, error) {
 	seen := make(map[*Buffer]bool, len(patches))
 	plans := make([]transaction, len(patches))
 	changed := make([]bool, len(patches))
+	count := 0
 	for i, p := range patches {
 		if p.Buffer == nil || seen[p.Buffer] {
 			return nil, ErrStaleEdit
@@ -63,9 +88,13 @@ func ApplyBufferPatches(patches []BufferPatch) ([]bool, error) {
 			return nil, err
 		}
 		plans[i], changed[i] = t, len(t.edits) != 0
+		if changed[i] {
+			count++
+		}
 	}
 	for i, t := range plans {
 		if changed[i] {
+			t.patchGroup = PatchGroup{count: &count}
 			patches[i].Buffer.commitPatch(t)
 		}
 	}
