@@ -30,40 +30,83 @@ type PatchEdit struct {
 // the original complete selections and redo. A changing success retains one
 // complete undo item; older history may be trimmed to admit it.
 func (b *Buffer) ApplyPatchUTF16(version, selectionGeneration uint64, edits []PatchEdit, afterSelections SelectionSet) (bool, error) {
+	t, err := b.preparePatch(version, selectionGeneration, edits, afterSelections)
+	if err != nil || len(t.edits) == 0 {
+		return false, err
+	}
+	b.commitPatch(t)
+	return true, nil
+}
+
+// BufferPatch binds one patch to a document and its complete selection state.
+type BufferPatch struct {
+	Buffer                       *Buffer
+	Version, SelectionGeneration uint64
+	Edits                        []PatchEdit
+	After                        SelectionSet
+}
+
+// ApplyBufferPatches validates every distinct buffer before committing any
+// edits. The caller owns all buffers on the same goroutine. The returned flags
+// identify changing documents in request order, with one undo item per file.
+func ApplyBufferPatches(patches []BufferPatch) ([]bool, error) {
+	seen := make(map[*Buffer]bool, len(patches))
+	plans := make([]transaction, len(patches))
+	changed := make([]bool, len(patches))
+	for i, p := range patches {
+		if p.Buffer == nil || seen[p.Buffer] {
+			return nil, ErrStaleEdit
+		}
+		seen[p.Buffer] = true
+		t, err := p.Buffer.preparePatch(p.Version, p.SelectionGeneration, p.Edits, p.After)
+		if err != nil {
+			return nil, err
+		}
+		plans[i], changed[i] = t, len(t.edits) != 0
+	}
+	for i, t := range plans {
+		if changed[i] {
+			patches[i].Buffer.commitPatch(t)
+		}
+	}
+	return changed, nil
+}
+
+func (b *Buffer) preparePatch(version, selectionGeneration uint64, edits []PatchEdit, afterSelections SelectionSet) (transaction, error) {
 	if b.group != nil || b.composition != nil {
-		return false, ErrGroup
+		return transaction{}, ErrGroup
 	}
 	if version != b.version || selectionGeneration != b.selectionGeneration {
-		return false, ErrStaleEdit
+		return transaction{}, ErrStaleEdit
 	}
 	if len(edits) > MaxPatchEdits {
-		return false, ErrPatchLimit
+		return transaction{}, ErrPatchLimit
 	}
 	plan := make([]batchReplacement, len(edits))
 	for i, edit := range edits {
 		if !utf8.ValidString(edit.OldText) || !utf8.ValidString(edit.NewText) {
-			return false, ErrUTF8
+			return transaction{}, ErrUTF8
 		}
 		if edit.Start > edit.End {
-			return false, ErrRange
+			return transaction{}, ErrRange
 		}
 		left, err := b.byteOffset(edit.Start)
 		if err != nil {
-			return false, err
+			return transaction{}, err
 		}
 		right, err := b.byteOffset(edit.End)
 		if err != nil {
-			return false, err
+			return transaction{}, err
 		}
 		if i > 0 {
 			previous := edits[i-1]
 			if previous.Start >= edit.Start || previous.End > edit.Start ||
 				previous.End == edit.Start && (previous.Start == previous.End || edit.Start == edit.End) {
-				return false, ErrEditOrder
+				return transaction{}, ErrEditOrder
 			}
 		}
 		if len(edit.OldText) != right-left || !b.equalBytesAt(left, edit.OldText) {
-			return false, ErrPatchOldText
+			return transaction{}, ErrPatchOldText
 		}
 		plan[i] = batchReplacement{Replacement{edit.Start, edit.End, edit.NewText}, left, right}
 	}
@@ -77,7 +120,7 @@ func (b *Buffer) ApplyPatchUTF16(version, selectionGeneration uint64, edits []Pa
 		var err error
 		finalBytes, err = b.CheckReplaceSize(finalBytes, 0, len(edit.Text))
 		if err != nil {
-			return false, err
+			return transaction{}, err
 		}
 	}
 	current := b.bytes
@@ -86,7 +129,7 @@ func (b *Buffer) ApplyPatchUTF16(version, selectionGeneration uint64, edits []Pa
 		var err error
 		current, err = b.CheckReplaceSize(current, edit.right-edit.left, len(edit.Text))
 		if err != nil {
-			return false, err
+			return transaction{}, err
 		}
 	}
 	// The normalizer first checks cardinality/primary, then calls the supplied
@@ -99,10 +142,10 @@ func (b *Buffer) ApplyPatchUTF16(version, selectionGeneration uint64, edits []Pa
 		return endpoints[offset]
 	})
 	if err != nil {
-		return false, err
+		return transaction{}, err
 	}
 	if finalBytes == b.bytes && b.batchTextUnchanged(plan) {
-		return false, nil
+		return transaction{}, nil
 	}
 	// Fully own the text and complete history endpoints before the first write.
 	t := transaction{before: b.selection, beforeSelections: cloneExtra(b.selections),
@@ -117,8 +160,12 @@ func (b *Buffer) ApplyPatchUTF16(version, selectionGeneration uint64, edits []Pa
 	}
 	t.recountBytes()
 	if !b.admitsStandaloneHistory(t) {
-		return false, ErrPatchHistoryLimit
+		return transaction{}, ErrPatchHistoryLimit
 	}
+	return t, nil
+}
+
+func (b *Buffer) commitPatch(t transaction) {
 	// Admission is complete: the writes, selection publication and commit have
 	// no callbacks or error exits. Undo reverses this same admitted sequence.
 	for _, edit := range t.edits {
@@ -126,7 +173,6 @@ func (b *Buffer) ApplyPatchUTF16(version, selectionGeneration uint64, edits []Pa
 	}
 	b.setSelections(t.after, t.afterSelections, false)
 	b.commit(t)
-	return true, nil
 }
 
 // Validate at most 512 requested endpoints in one forward virtual-output scan.

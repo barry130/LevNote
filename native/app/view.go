@@ -1092,6 +1092,10 @@ func (a *App) shortcuts(c *ui.Context) {
 		a.openLibrary("")
 		return
 	}
+	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyH) && !c.ShortcutRepeated() {
+		a.openWorkspaceReplace()
+		return
+	}
 	if c.Shortcut(ui.Cmd, ui.KeyK) && !c.ShortcutRepeated() {
 		a.openNotePicker(c)
 		return

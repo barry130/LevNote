@@ -73,6 +73,7 @@ var workbenchCommands = []workbenchCommand{
 	{"navigation.line", "导航：转到行号", "go to line column", "Ctrl+G", commandHasText, func(a *App) { a.ShowPlugins = false; a.openGoToLine() }},
 	{"navigation.find", "编辑：查找与替换", "find search replace", "Ctrl+F", commandHasText, func(a *App) { a.openFind() }},
 	{"library.search", "工作区：搜索全部内容", "线索 搜索工作区 library workspace search", "Ctrl+Shift+F", nil, func(a *App) { a.openLibrary("") }},
+	{"library.replace", "工作区：跨文件替换", "批量替换 预览 搜索 workspace replace files", "Ctrl+Shift+H", nil, func(a *App) { a.openWorkspaceReplace() }},
 	{"library.tasks", "工作区：汇总待办", "task todo 任务 线索", "", nil, func(a *App) { a.openLibrary(search.Task) }},
 	{"library.tags", "工作区：浏览标签", "tags # 标签检索 线索", "", nil, func(a *App) { a.openLibrary(search.Tag) }},
 	{"library.relations", "导航：当前文档关系", "双链 反向引用 反向链接 来链 去链 线索 backlinks wikilinks", "", commandHasNote, func(a *App) { a.openLibrary(search.Relations) }},

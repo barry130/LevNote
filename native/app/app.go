@@ -863,6 +863,18 @@ func (a *App) addDocumentChecked(d *document.Document, name, warning string, byt
 }
 func (a *App) appendTab(d *document.Document, name, warning string, byteInspector, canReinterpret bool) *Tab {
 	a.invalidateDiskChecks()
+	t := a.prepareTextTab(d, name, warning, byteInspector, canReinterpret)
+	if t == nil {
+		return nil
+	}
+	a.Tabs = append(a.Tabs, t)
+	a.bindSourceInput(t)
+	return t
+}
+
+// Prepare a detached tab so a reviewed edit can validate every document
+// before publishing any new tabs or applying any changes.
+func (a *App) prepareTextTab(d *document.Document, name, warning string, byteInspector, canReinterpret bool) *Tab {
 	a.nextID++
 	ed := editor.New(d.Buffer)
 	ed.ReadOnly = d.ReadOnly
@@ -885,8 +897,6 @@ func (a *App) appendTab(d *document.Document, name, warning string, byteInspecto
 	if !a.configureTab(t) {
 		return nil
 	}
-	a.Tabs = append(a.Tabs, t)
-	a.bindSourceInput(t)
 	return t
 }
 func (a *App) NewDocument(kind string) {

@@ -199,16 +199,19 @@ func PreviewReplacements(buffer *text.Buffer, span text.Range, opts Options, rep
 	if err != nil || opts.Query == "" {
 		return nil, err
 	}
-	const maxReviewBytes = 4 << 20
-	if buffer.LenBytes() > maxReviewBytes || len(opts.Query) > 4096 || len(replacement) > maxReviewBytes {
+	if buffer.LenBytes() > LibraryFileLimit || len(opts.Query) > 4096 || len(replacement) > LibraryFileLimit {
 		return nil, ErrReplacementLimit
 	}
 	re, err := compile(opts)
 	if err != nil {
 		return nil, err
 	}
+	return previewReplacements(buffer, left, right, span.Start(), opts, re, replacement)
+}
+
+func previewReplacements(buffer *text.Buffer, left, right, startUnits int, opts Options, re *regexp.Regexp, replacement string) ([]text.PatchEdit, error) {
 	source := buffer.String()
-	hits, err := findWindow(source, opts, re, text.MaxPatchEdits, left, right, span.Start())
+	hits, err := findWindow(source, opts, re, text.MaxPatchEdits, left, right, startUnits)
 	if err != nil || len(hits) == 0 {
 		return nil, err
 	}
@@ -221,7 +224,7 @@ func PreviewReplacements(buffer *text.Buffer, span text.Range, opts Options, rep
 	if err != nil {
 		return nil, err
 	}
-	remaining := maxReviewBytes
+	remaining := LibraryFileLimit
 	edits := make([]text.PatchEdit, 0, len(hits))
 	for _, hit := range hits {
 		expanded, err := bound.Expand(hit, remaining, &work)

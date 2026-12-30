@@ -42,14 +42,22 @@ func (e *Editor) checkSourceEditTarget(target SourceTarget) error {
 // On a changing success, OnChange is the final host callback: synchronous host
 // attachment replacement or nested edits retain their exact callback exit state.
 func (e *Editor) ApplySourceEdits(target SourceTarget, edits []text.PatchEdit, policy SourceSelectionPolicy) (bool, error) {
-	if err := e.checkSourceEditTarget(target); err != nil {
+	after, err := e.sourcePatchSelections(target, edits, policy)
+	if err != nil {
 		return false, err
 	}
+	return e.commitSourceEdits(target, edits, after)
+}
+
+func (e *Editor) sourcePatchSelections(target SourceTarget, edits []text.PatchEdit, policy SourceSelectionPolicy) (text.SelectionSet, error) {
+	if err := e.checkSourceEditTarget(target); err != nil {
+		return text.SelectionSet{}, err
+	}
 	if policy != PreserveMappedSelections && policy != SingleInsertionCaret || policy == SingleInsertionCaret && len(edits) != 1 {
-		return false, ErrSourceSelectionPolicy
+		return text.SelectionSet{}, ErrSourceSelectionPolicy
 	}
 	if len(edits) > text.MaxPatchEdits {
-		return false, text.ErrPatchLimit
+		return text.SelectionSet{}, text.ErrPatchLimit
 	}
 	// Check bounds/order before mapping, and add only nonnegative gaps/lengths.
 	// Core remains the authority for exact old text, surrogate endpoints, byte
@@ -58,25 +66,25 @@ func (e *Editor) ApplySourceEdits(target SourceTarget, edits []text.PatchEdit, p
 	previous, output := 0, 0
 	for i, edit := range edits {
 		if !utf8.ValidString(edit.OldText) || !utf8.ValidString(edit.NewText) {
-			return false, text.ErrUTF8
+			return text.SelectionSet{}, text.ErrUTF8
 		}
 		if edit.Start < 0 || edit.Start > edit.End || edit.End > e.Buffer.LenUTF16() {
-			return false, text.ErrRange
+			return text.SelectionSet{}, text.ErrRange
 		}
 		if i > 0 {
 			prior := edits[i-1]
 			if prior.Start >= edit.Start || prior.End > edit.Start ||
 				prior.End == edit.Start && (prior.Start == prior.End || edit.Start == edit.End) {
-				return false, text.ErrEditOrder
+				return text.SelectionSet{}, text.ErrEditOrder
 			}
 		}
 		start, err := sourcePatchOffset(output, edit.Start, previous)
 		if err != nil {
-			return false, err
+			return text.SelectionSet{}, err
 		}
 		end, err := sourcePatchOffset(start, text.UTF16Len(edit.NewText), 0)
 		if err != nil {
-			return false, err
+			return text.SelectionSet{}, err
 		}
 		boundaries[i] = sourcePatchBoundary{start, end}
 		previous, output = edit.End, end
@@ -90,16 +98,16 @@ func (e *Editor) ApplySourceEdits(target SourceTarget, edits []text.PatchEdit, p
 		for i, r := range after.Ranges {
 			anchor, err := mapSourcePatchEndpoint(r.Anchor, edits, boundaries)
 			if err != nil {
-				return false, err
+				return text.SelectionSet{}, err
 			}
 			head, err := mapSourcePatchEndpoint(r.Head, edits, boundaries)
 			if err != nil {
-				return false, err
+				return text.SelectionSet{}, err
 			}
 			after.Ranges[i] = text.Range{Anchor: anchor, Head: head}
 		}
 	}
-	return e.commitSourceEdits(target, edits, after)
+	return after, nil
 }
 
 // ApplySourceEditsWithSelections takes directed UTF-16 ranges in the proposed
@@ -118,6 +126,13 @@ func (e *Editor) commitSourceEdits(target SourceTarget, edits []text.PatchEdit, 
 	if err != nil || !changed {
 		return changed, err
 	}
+	e.afterSourcePatch()
+	a.changed = true
+	a.finish()
+	return true, nil
+}
+
+func (e *Editor) afterSourcePatch() {
 	// These helpers invalidate stale shapes/folds without geometry queries,
 	// highlighting, error reporting or fold analysis. Ordinary drawing reveals
 	// the admitted caret later. Schedule invalidation before notifying the host.
@@ -127,9 +142,53 @@ func (e *Editor) commitSourceEdits(target SourceTarget, edits []text.PatchEdit, 
 	e.blinkStart = e.frameNow
 	e.revealCaret = true
 	e.services.Invalidate()
-	a.changed = true
-	a.finish()
-	return true, nil
+}
+
+// SourcePatch is a reviewed edit to one editor. All targets in a batch must
+// refer to distinct buffers owned by this UI thread.
+type SourcePatch struct {
+	Target SourceTarget
+	Edits  []text.PatchEdit
+}
+
+// ApplySourcePatches preserves mapped selections and completes every buffer and
+// view update before the first host notification. A callback can replace an
+// attachment or issue a new edit, so never deliver a stale action afterward.
+func ApplySourcePatches(patches []SourcePatch) ([]bool, error) {
+	requests := make([]text.BufferPatch, len(patches))
+	actions := make([]*inputAction, len(patches))
+	for i, p := range patches {
+		e := p.Target.editor
+		if e == nil {
+			return nil, errSourceTargetStale
+		}
+		after, err := e.sourcePatchSelections(p.Target, p.Edits, PreserveMappedSelections)
+		if err != nil {
+			return nil, err
+		}
+		requests[i] = text.BufferPatch{
+			Buffer: e.Buffer, Version: p.Target.stamp.version, SelectionGeneration: p.Target.stamp.selectionGen,
+			Edits: p.Edits, After: after,
+		}
+		actions[i] = e.captureInputAction()
+	}
+	changed, err := text.ApplyBufferPatches(requests)
+	if err != nil {
+		return nil, err
+	}
+	for i, action := range actions {
+		if changed[i] {
+			action.editor.afterSourcePatch()
+			action.changed = true
+			requests[i].Version = requests[i].Buffer.Version()
+		}
+	}
+	for i, action := range actions {
+		if action.changed && action.attachmentCurrent() && requests[i].Buffer.Version() == requests[i].Version {
+			action.finish()
+		}
+	}
+	return changed, nil
 }
 
 func sourcePatchOffset(base, offset, oldBoundary int) (int, error) {

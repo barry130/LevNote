@@ -31,6 +31,7 @@ type libraryPanel struct {
 	followLink                                        bool
 	reading                                           *noteRequest
 	insert                                            *noteInsertion
+	replace                                           *workspaceReplace
 	bracketTyped, dismissInline                       bool
 	position                                          *noteLocation
 	trail, future                                     []noteLocation
@@ -63,25 +64,31 @@ func (a *App) showLibrary(scope string, followLink bool) {
 }
 
 func (a *App) startLibrary(scope string, followLink bool, request *noteRequest) {
+	if a.beginLibrary(scope, followLink, request) {
+		a.indexLibrary(false)
+	}
+}
+
+func (a *App) beginLibrary(scope string, followLink bool, request *noteRequest) bool {
 	panel := &a.library
 	if panel.open || a.ShowSettings || a.openDocuments.open || a.commandPalette.open {
-		return
+		return false
 	}
 	if err := a.openDocumentsAllowed(); err != nil {
 		a.report(err)
-		return
+		return false
 	}
 	origin := a.Current()
 	if origin != nil && (!a.flushTab(origin, "搜索工作区") || a.Current() != origin) {
-		return
+		return false
 	}
 	if err := a.openDocumentsAllowed(); err != nil {
 		a.report(err)
-		return
+		return false
 	}
 	if request != nil && !request.current(origin) {
 		a.report(errNoteOwner)
-		return
+		return false
 	}
 	panel.open, panel.root, panel.scope, panel.origin = true, a.Root, scope, origin
 	panel.followLink = followLink
@@ -93,31 +100,39 @@ func (a *App) startLibrary(scope string, followLink bool, request *noteRequest) 
 	}
 	a.loadLibraryPins()
 	panel.input.Focus()
-	a.indexLibrary(false)
+	return true
 }
 
-func (a *App) closeLibrary() {
-	panel := &a.library
+func (panel *libraryPanel) stopSearch() {
 	if panel.cancel != nil {
 		panel.cancel()
 		panel.cancel = nil
 	}
 	panel.generation++
+	panel.submitAfterFilter, panel.collect, panel.loading, panel.filtering = false, false, false, false
+	panel.pending, panel.historyKey = nil, 0
+}
+
+func (a *App) closeLibrary() {
+	panel := &a.library
+	panel.stopSearch()
+	if panel.replace != nil {
+		panel.replace.cancelFocus()
+		panel.replace = nil
+	}
 	panel.input.CancelFocus()
 	panel.list.Handle.CancelFocus()
-	panel.open, panel.composing, panel.loading, panel.filtering = false, false, false, false
-	panel.submitAfterFilter, panel.index, panel.origin = false, nil, nil
-	panel.collect = false
+	panel.open, panel.composing, panel.index, panel.origin = false, false, nil, nil
 	panel.focus, panel.followLink = noteFocus{}, false
 	panel.reading = nil
 	panel.insert = nil
 	panel.bracketTyped, panel.dismissInline = false, false
-	panel.mapView, panel.historyKey, panel.neighbors = false, 0, search.NoteGraph{}
+	panel.mapView, panel.neighbors = false, search.NoteGraph{}
 	panel.relationDirection, panel.relationIncoming, panel.relationOutgoing = "", 0, 0
 	panel.pins, panel.pinError = nil, ""
 	panel.filter = search.LibraryFilter{}
 	panel.invalidFilter = false
-	panel.rows, panel.pending, panel.query, panel.notice = nil, nil, "", ""
+	panel.rows, panel.query, panel.notice = nil, "", ""
 	panel.list = ui.ListState{Handle: panel.list.Handle}
 }
 
@@ -294,6 +309,10 @@ func (a *App) processLibrary() {
 	}
 	if panel.root != a.Root || panel.origin != a.Current() || a.restoring || a.shuttingDown.Load() {
 		a.closeLibrary()
+		return
+	}
+	if panel.replace != nil {
+		a.processWorkspaceReplace(panel.replace)
 		return
 	}
 	if panel.composing || panel.loading || panel.filtering {
@@ -597,6 +616,10 @@ func (a *App) libraryDialog(c *ui.Context) {
 	if !panel.open {
 		return
 	}
+	if panel.replace != nil {
+		a.workspaceReplaceDialog(c, panel.replace)
+		return
+	}
 	if panel.insert != nil {
 		if panel.insert.inline {
 			a.noteSuggestions(c)
@@ -608,6 +631,7 @@ func (a *App) libraryDialog(c *ui.Context) {
 	style := a.appearance()
 	width, height := c.Size()
 	shown, closePanel, choose, pin := true, false, false, false
+	replace := false
 	dialog := ui.DialogBase(c.Key("library"), &shown, func(backdrop, box ui.Element) {
 		backdrop.Background(ui.RGBA(0, 0, 0, 0.27))
 		box.Width(min(float32(690), width-36)).Height(min(float32(536), height-44)).Background(style.Elevated).Border(1, style.SheetBorder).Radius(16).Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, 0.38)).Label("工作区线索面板").ObserveInput(func(event ui.InputEvent) {
@@ -622,6 +646,9 @@ func (a *App) libraryDialog(c *ui.Context) {
 				panel.submitAfterFilter, panel.collect, panel.historyKey = false, false, 0
 			}
 		})
+		if !panel.composing && box.Shortcut(ui.Cmd|ui.Shift, ui.KeyH) && !c.ShortcutRepeated() {
+			replace = true
+		}
 		if panel.showingMap() && !panel.composing && !panel.loading && !panel.filtering {
 			if box.Shortcut(ui.Alt, ui.KeyLeft) && canReturnNote(a) && !c.ShortcutRepeated() {
 				panel.historyKey = ui.KeyLeft
@@ -641,6 +668,9 @@ func (a *App) libraryDialog(c *ui.Context) {
 					name = filepath.Base(panel.root) + "  /  打开的文档与工作区"
 				}
 				ui.Text(c, name).FontSize(12).TextColor(style.Subtle).Grow(1).MinWidth(0).SingleLine()
+				if workbenchIconButton(c, "replace", "跨文件替换", workbenchReplaceAllIcon, false, panel.composing, "跨文件替换 · Ctrl+Shift+H").KeepFocus().Clicked() {
+					replace = true
+				}
 				pin = a.libraryPinButton(c)
 				if !panel.showingMap() && workbenchIconButton(c, "collect", "将搜索结果整理为草稿", workbenchCollectIcon, false, panel.composing || len(panel.rows) == 0, "将当前结果整理为 Markdown 草稿").KeepFocus().Clicked() {
 					panel.collect = true
@@ -717,7 +747,10 @@ func (a *App) libraryDialog(c *ui.Context) {
 			})
 		})
 	})
-	if !panel.composing && (dialog.Dismissed() || closePanel || choose) {
+	if !panel.composing && replace {
+		a.openWorkspaceReplace()
+		c.Invalidate()
+	} else if !panel.composing && (dialog.Dismissed() || closePanel || choose) {
 		a.closeLibrary()
 		if choose {
 			a.ChooseFolder()

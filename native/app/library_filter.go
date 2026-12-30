@@ -37,12 +37,12 @@ func filterLabel(f search.LibraryFilter) string {
 
 func (a *App) libraryFilterBar(c *ui.Context, style workbenchStyle) bool {
 	panel := &a.library
-	if panel.scope == search.Relations {
+	if panel.replace == nil && panel.scope == search.Relations {
 		return false
 	}
 	f := &panel.filter
 	composing := false
-	if panel.scope == search.Tag {
+	if panel.replace == nil && panel.scope == search.Tag {
 		ui.Row(c.Key("library-tag-path-filter")).FillWidth().Height(30).Gap(8).AlignItems(ui.Center).Children(func() {
 			field := ui.TextInput(c.Key("path-filter"), &f.Paths).Label("筛选文件路径").
 				Placeholder("路径筛选，如 *.md,!归档/").MaxLength(libraryQueryLimit).Grow(1).MinWidth(0).Height(30).

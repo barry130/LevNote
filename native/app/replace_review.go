@@ -189,9 +189,9 @@ func (a *App) reviewPanel(c *ui.Context, r *replaceReview, s workbenchStyle, can
 
 var reviewSpaces = strings.NewReplacer("\r\n", "↵", "\n", "↵", "\r", "␍", "\t", "⇥", " ", "·")
 
-func reviewExcerpt(value string) string {
+func reviewExcerpt(value string, limit int) string {
 	for pos := range value {
-		if pos >= 128 {
+		if pos >= limit {
 			value = value[:pos] + "…"
 			break
 		}
@@ -199,20 +199,20 @@ func reviewExcerpt(value string) string {
 	return reviewSpaces.Replace(value)
 }
 
-func (a *App) drawReviewRow(c *ui.Context, r *replaceReview, s workbenchStyle, index int, blocked bool, cancel func()) {
-	edit, b := r.edits[index], r.binding.buffer
-	line, col, _ := b.LineColumn(edit.Start)
-	prefixStart := edit.Start - min(col, 10)
-	prefix, err := b.SliceUTF16(prefixStart, edit.Start)
+func reviewContext(b *text.Buffer, edit text.PatchEdit, left, right, limit int) (line, col int, prefix, suffix, before, after string) {
+	line, col, _ = b.LineColumn(edit.Start)
+	prefixStart := edit.Start - min(col, left)
+	var err error
+	prefix, err = b.SliceUTF16(prefixStart, edit.Start)
 	if errors.Is(err, text.ErrSurrogate) {
 		prefix, _ = b.SliceUTF16(prefixStart+1, edit.Start)
 	}
 	prefix = strings.TrimLeft(prefix, " \t")
-	if col > 10 {
+	if col > left {
 		prefix = "…" + prefix
 	}
-	suffixEnd := min(b.LenUTF16(), edit.End+16)
-	suffix, err := b.SliceUTF16(edit.End, suffixEnd)
+	suffixEnd := min(b.LenUTF16(), edit.End+right)
+	suffix, err = b.SliceUTF16(edit.End, suffixEnd)
 	if errors.Is(err, text.ErrSurrogate) {
 		suffix, _ = b.SliceUTF16(edit.End, suffixEnd-1)
 	}
@@ -225,7 +225,12 @@ func (a *App) drawReviewRow(c *ui.Context, r *replaceReview, s workbenchStyle, i
 	if edit.NewText == "" {
 		edit.NewText = "〔删除〕"
 	}
-	before, after := reviewExcerpt(edit.OldText), reviewExcerpt(edit.NewText)
+	return line, col, prefix, suffix, reviewExcerpt(edit.OldText, limit), reviewExcerpt(edit.NewText, limit)
+}
+
+func (a *App) drawReviewRow(c *ui.Context, r *replaceReview, s workbenchStyle, index int, blocked bool, cancel func()) {
+	edit, b := r.edits[index], r.binding.buffer
+	line, col, prefix, suffix, before, after := reviewContext(b, edit, 10, 16, 128)
 	row := ui.Row(c.Key(fmt.Sprintf("review-%d", index))).Height(27).FillWidth().AlignItems(ui.Center).Gap(8).Radius(4)
 	if index == r.selected {
 		row.Background(s.AccentMarkdownBg)
