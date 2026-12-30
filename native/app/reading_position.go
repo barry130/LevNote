@@ -12,6 +12,7 @@ type readingPosition struct {
 	stamp  text.ChangeStamp
 	offset int
 	valid  bool
+	linked bool // live split tab whose panes were following each other
 }
 
 func (t *Tab) readingOffset() int {

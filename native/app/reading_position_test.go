@@ -51,8 +51,16 @@ func TestReadingPositionSplitAtTop(t *testing.T) {
 	if _, ok := tester.Find("山顶终点"); !ok || tab.Mode != "split" || selection.Head != text.UTF16Len(source) || reader.NoteViewport() < selection.Head/2 {
 		t.Fatalf("first split did not follow the source caret: %v, offset %d, %v", selection, reader.NoteViewport(), tester.Texts())
 	}
+	// Exercise independent viewports. With bidirectional follow enabled
+	// the reader scroll itself now deliberately moves the source to zero.
+	pickerClick(t, tester, "分屏滚动跟随")
+	tester.Frame()
+	before := tab.Editor.ScrollY
 	tester.Scroll(710, 335, 0, -10000)
 	checkReadingStart(t, tester, tab, 0, "山脚起点")
+	if before <= 0 || tab.Editor.ScrollY != before {
+		t.Fatal("independent source scroll was lost", before, tab.Editor.ScrollY)
+	}
 	checkReturn := func(tester *ui.Tester, a *App) {
 		t.Helper()
 		tab := a.Current()

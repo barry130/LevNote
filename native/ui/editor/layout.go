@@ -967,6 +967,88 @@ func (e *Editor) ReadingFollowInputState() (focused, composing, selecting bool) 
 	return e.focused, e.composing || e.CompositionActive(), e.dragging
 }
 
+// ReadingAtEnd distinguishes a scrolled last page from a document which
+// happens to fit entirely in the source pane.
+func (e *Editor) ReadingAtEnd() bool {
+	return e.ScrollY > 0 && e.height > 0 && e.ScrollY+e.height >= e.scrollHeight()-0.5
+}
+
+// ScrollReadingTo places a rendered paragraph's source at the top without
+// moving the selection, expanding folds or asking for keyboard focus.
+func (e *Editor) ScrollReadingTo(offset int, atEnd bool) bool {
+	if e.InputActionError() != nil || e.dragging || e.revealCaret || e.width <= 0 || e.height <= 0 {
+		return false
+	}
+	line, column, err := e.Buffer.LineColumn(offset)
+	if err != nil {
+		return false
+	}
+	if parent := e.nextVisible(line, -1); parent != line {
+		line, column = parent, 0
+	}
+	if line < 0 {
+		return false
+	}
+	before := e.ScrollY
+	if atEnd {
+		// Unvisited lines initially count as one row. Measure one screen
+		// backwards so wrapping on the first paint cannot hide the last lines.
+		if e.SoftWrap {
+			// A highlighter or long-line warning can reenter the host. Stage
+			// the geometry until every such callback has returned.
+			guard := e.sourceRevealGuard(nil)
+			plan := newSourceRevealLayout(e)
+			remaining := e.height
+			for n := e.Buffer.LineCount() - 1; n >= 0 && remaining > 0; n-- {
+				n = e.nextVisible(n, -1)
+				if n < 0 {
+					break
+				}
+				layout, err := plan.prepareLine(e, guard, n, e.cache[n].windowStart)
+				if err != nil {
+					return false
+				}
+				remaining -= float32(layout.rows) * e.rowHeight()
+			}
+			if !guard.matches(e) {
+				return false
+			}
+			plan.commit(e)
+			e.revealCaret = false // preserve a passive scroll even in typewriter mode
+		}
+		e.ScrollY = max(0, e.scrollHeight()-e.height)
+	} else {
+		// Start exactly at this row so lazy measurement of an offscreen
+		// predecessor cannot push the requested line down on its first paint.
+		visual := e.visualBase(line)
+		if e.SoftWrap && column > 0 {
+			// Very long source lines have an explicit editable window. Do
+			// not switch that window away from the caret on a reader scroll.
+			span, err := e.Buffer.LineRange(line)
+			if err != nil {
+				return false
+			}
+			if span.End()-span.Start() > e.shapingLimit() {
+				window, ok := e.cache[line]
+				if !ok || column < window.windowStart || column >= window.windowStart+text.UTF16Len(window.value) {
+					return false
+				}
+			}
+			layout, ok := e.captureInputAction().line(line, column)
+			if !ok {
+				return false
+			}
+			visual += layout.rowAt(column - layout.windowStart)
+		}
+		e.ScrollY = 0
+		if visual > 0 {
+			e.ScrollY = 12 + float32(visual)*e.rowHeight()
+		}
+		e.clampScroll()
+	}
+	return before != e.ScrollY
+}
+
 func (e *Editor) moveVertical(delta int, extend bool) {
 	head := e.Buffer.Selection().Head
 	if e.hiddenLineMustReject(head) {

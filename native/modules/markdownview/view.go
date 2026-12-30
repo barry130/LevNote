@@ -69,6 +69,7 @@ type View struct {
 	inlineActionDraft              *editor.Editor
 	slash                          slashState
 	scroll                         ui.ScrollState
+	readScroll                     readingScroll
 	frameRows                      int // rows built in the most recent pass; resource acceptance
 	list                           *ui.ListState
 	previewDraftPress              draftPreviewPress
@@ -217,6 +218,7 @@ func (v *View) refresh() {
 		// independent draft to a new row index. The fixed draft panel remains.
 		v.editing = -1
 	}
+	v.readScroll = readingScroll{}
 	v.setPreview(markdown.Parse(v.host.Buffer.String()))
 	v.version, v.docBuffer, v.loaded = v.host.Buffer.Version(), v.host.Buffer, true
 }
@@ -259,6 +261,7 @@ func (v *View) Release() {
 	v.clearWarningCache()
 	v.docBuffer, v.loaded = nil, false
 	v.rows = nil
+	v.readScroll = readingScroll{}
 	v.readingSelection = readingSelection{}
 	v.folds = readingFolds{}
 	v.taskActivation, v.taskRow = taskTarget{}, taskTarget{}
@@ -706,6 +709,7 @@ func (v *View) Draw(c *ui.Context) {
 			list.DrawOver(func(_ *ui.Painter, _ ui.Rect) { v.checkTableSelectionViewport(c, listState) })
 		}
 		list.Draw(func(_ *ui.Painter, r ui.Rect) {
+			v.readScroll.begin(r)
 			if r.W > 0 && r.W != v.readingWidth {
 				v.readingWidth = r.W
 				c.Invalidate()

@@ -8,7 +8,8 @@
 
 | Typora 中的操作 | LevNote 的入口和结果 | 范围或待补 |
 | --- | --- | --- |
-| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化。分屏左侧自动折行，右侧可跟随光标和滚动 | 连续段落编辑范围合计限 32 KiB |
+| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化 | 连续段落编辑范围合计限 32 KiB |
+| 分屏跟随 | 左侧源码自动折行。滚动任一侧，另一侧跟到对应段落、表格记录或代码行。右侧阅读保持左侧光标和选区。点双向箭头可分别浏览，重新开启从源码位置跟随 | 跨屏普通正文与代码按折行定位。带交互链接的段落按块跟随。输入法组字、拖选及右侧草稿编辑期间暂停。超长源码行保留当前可编辑分段 |
 | 阅读区拖选 | 在标题、正文、列表和普通引用之间拖选或用 Shift+单击扩选。Ctrl+C 复制，Ctrl+A 全选已展开内容。选中单块或连续正文后按 Enter 编辑，Ctrl+B 可直接加粗。点“在源码中选中”定位原文，分屏时保留右侧预览 | 折叠内容跳过。跨越表格和代码块时分别复制为 TSV 和代码正文。跨不同块类型可转到源码编辑。选区跨过隐藏行或切开格式标记时只提供复制 |
 | 编辑显示 | 拖动分屏中线调宽，双击均分。底部 Aa 可选加宽源码、加宽预览或均分，也可调整编辑字号、换行、行号与括号引号自动配对 | 分屏比例按打开的标签独立保留，重新打开恢复均分。编辑偏好全局保存，Markdown 分屏始终折行 |
 | 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选中文字。跨行时显示粗体、斜体、下划线、删除线和高亮。可在设置里开关选区工具栏 | 空间不足或正在拖选时隐藏。快捷键和命令面板也能操作 |
@@ -133,6 +134,7 @@
 | MarkText 和 ProseMirror 支持用方向键出入表格，ProseMirror 支持拖动分隔线。[列间移动与上下文][markTableArrows]、[边界处理][pmTableInput]、[列宽][pmTableResize] | 从正文连续向下进入表格，改一格，回到正文再按 ↑。在分屏右侧调宽、展开长文本，检查左侧原文、撤销栈及保存字节。缩窄再放宽，双击恢复自动列宽 | 中。按文件记忆列宽 |
 | Lexical 支持冻结首行，TanStack Table 在虚拟列表中固定列名并测量行高。[首行样式][lexSticky]、[虚拟行布局][tanSticky] | 跳到长表第 84 行，拖动列分隔线，按 Shift+↑ 连续扩选，确认列名和焦点行同时可见。向下滚动到正文，检查旧表头和选区操作消失，再返回长表 | 中。宽表冻结首列 |
 | Lexical 可修改代码语言，Tiptap 支持多行缩进。Docusaurus 和 VitePress 在代码上方展示标题或文件名。[语言][lexLanguage]、[缩进][tipCodeIndent]、[标题][docuTitle]、[文件名][viteTitle] | 打开带标题的代码块，切到 SQL，连续输入并缩进。粘入含三反引号的示例，切回纯文本，保存后逐步撤销，核对标题、后文和换行 | 中。自定义语法和跨行着色 |
+| Joplin 用文档位置换算两侧视口。VS Code 区分滚动方向并单独处理跨屏代码块。[同步规范][joplinSplit]、[预览带动源码][vsReader]、[代码块内定位][vsBlock] | 在右侧滚到长表中段，核对左侧首行。切到跨屏代码块，交替滚动两边、隐藏行号、拖动分屏中线，再关掉跟随分别浏览。检查原始选区、文档字节与撤销记录 | 中。含图片、交互链接的复合段落仍按块定位 |
 | ProseMirror 以两角确定矩形，Lexical 按行列导出选区。[框选][pmTableArea]、[粘贴范围][pmTablePaste]、[选区文本][lexTableArea] | 反向选择两行两列复制到表格软件，改后粘回。确认前对照原值，取消后继续扩选。用单个值填充，再清空和撤销，保存核对 BOM 和行尾 | 中。带合并单元格的来源和富文本格式 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
@@ -145,6 +147,8 @@
 | ImageGlass 支持旋转与另存转换。[方向][igRotate]、[另存][igSave] | 旋转有 EXIF 方向的 JPEG 或透明 PNG，按当前方向导出。核对像素方向、透明度与原图字节 | 中。裁剪、元数据选项、更多图片解码格式 |
 
 ## 复核入口
+
+- [分屏双向跟随](../native/app/split_reader_follow_test.go)覆盖多选区、组合输入、长表、代码、正文、切换标签和调宽。[阅读视口](../native/modules/markdownview/split_follow_test.go)核对可选择的实际代码行、跨屏跳转和位置恢复。
 
 - [长表滚动与焦点行](../native/modules/markdownview/table_pin_test.go)检查窄窗、分节、长表头和键盘操作。[长表应用测试](../native/app/markdown_table_pin_test.go)复核分屏滚动、区域编辑、保存与撤销。
 
@@ -248,6 +252,9 @@
 [pmTableResize]: https://github.com/ProseMirror/prosemirror-tables/blob/15b3ff572a87544629ae9fb77628a90b9adfce06/src/columnresizing.ts
 [lexSticky]: https://github.com/facebook/lexical/blob/a5536f24cd026114f9d5f3d79b13aa4b5ce692ae/packages/lexical-playground/src/themes/PlaygroundEditorTheme.css#L283-L307
 [lexLanguage]: https://github.com/facebook/lexical/blob/5e423ec505c58bc75c165b7f6ec8a75e57971adf/packages/lexical-code-core/src/CodeNode.ts#L438-L447
+[joplinSplit]: https://github.com/laurent22/joplin/blob/adab482fb19a5454debc3b0e177a35f0be549e42/readme/dev/spec/sync_scroll.md#L17-L65
+[vsReader]: https://github.com/microsoft/vscode/blob/4014fa0c874a1db8ba2661ff441a66a432ac5977/extensions/markdown-language-features/src/preview/preview.ts#L387-L409
+[vsBlock]: https://github.com/microsoft/vscode/blob/d1ae414e0aadcf01eedd318eff9f8f001bbf1d88/extensions/markdown-language-features/preview-src/scroll-sync.ts#L212-L265
 [tipCodeIndent]: https://github.com/ueberdosis/tiptap/blob/f988c605362293abf96961a290852a95de79ad61/packages/extension-code-block/src/code-block.ts#L231-L278
 [docuTitle]: https://github.com/facebook/docusaurus/blob/c4a39d6c0cfd7148b818e1ddc7454cdd646817ba/packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx#L154-L156
 [viteTitle]: https://github.com/vuejs/vitepress/blob/d97abcd484c74fc05447a2d3f9604c99a8d20725/docs/en/guide/markdown.md#L831-L852

@@ -284,7 +284,12 @@ func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, valu
 	}
 	count := linkCount(inline)
 	if count == 0 {
-		return ui.RichText(c, spans(value, base, inline, c.Theme(), mono)...)
+		runs := spans(value, base, inline, c.Theme(), mono)
+		body := ui.RichText(c, runs...)
+		if block.Kind == markdown.BlockParagraph && row.id != 0 {
+			v.watchParagraph(c, body, row, readingProse{value: value, base: base, inline: inline}, runs, mono)
+		}
+		return body
 	}
 	if linkFallbackReason(inline) != "" {
 		readable := spans(value, base, inline, c.Theme(), mono)

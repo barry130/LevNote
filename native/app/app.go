@@ -1977,6 +1977,9 @@ func (a *App) releaseTabPresentation(t *Tab, keepBinarySnapshot bool) bool {
 			}
 			if known {
 				t.rememberReadingOffset(offset)
+				follow := &a.splitFollow
+				t.reading.linked = t.reading.valid && mode == "split" && follow.enabled && follow.hasPosition && follow.readerKnown &&
+					follow.tabID == t.ID && follow.version == t.Doc.Buffer.Version() && follow.reader == offset
 			}
 		}
 		view0.Release()

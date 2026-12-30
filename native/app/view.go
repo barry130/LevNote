@@ -1494,7 +1494,9 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			a.followSplitSource(sourcePane, t)
 		}, func() {
 			t.resumeReading()
-			ui.Column(c).Fill().Children(func() { t.View.Draw(c.Key(t.ID)) })
+			readerPane := ui.Column(c).Fill()
+			readerPane.Children(func() { t.View.Draw(c.Key(t.ID)) })
+			a.followSplitReader(c, readerPane, t)
 			t.rememberSplitInput(c)
 		}).SplitReset(50).FillWidth().Grow(1).MinHeight(0)
 	} else {

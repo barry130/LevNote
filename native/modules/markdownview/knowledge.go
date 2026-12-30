@@ -196,7 +196,7 @@ func (v *View) NoteViewportForSession() (int, bool) {
 	}
 	row := v.rows[first]
 	if v.version == buffer.Version() {
-		return row.span.Start(), true
+		return v.readScroll.topOffset(row), true
 	}
 	if v.draft == nil || v.editBuffer != buffer || v.editVersion != buffer.Version() || v.draftError != nil {
 		return 0, false

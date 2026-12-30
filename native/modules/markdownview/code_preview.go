@@ -209,7 +209,7 @@ func (v *View) codeBlock(c *ui.Context, block markdown.Block, preview previewSna
 			ui.Text(c, message).Padding(6, 10, 0, 10).
 				FontSize(11).TextColor(theme.Warning)
 		}
-		v.codeBlockText(c, block, state, !embedded || state.showSource)
+		v.codeBlockText(c, block, row, state, !embedded || state.showSource)
 	})
 	if state.zoom.open {
 		if state.diagram == nil || preview.buffer != v.host.Buffer || preview.buffer.Version() != state.zoom.version {
@@ -286,7 +286,7 @@ func (state *codeBlockPreviewState) sourceControls(c *ui.Context, name string) {
 	}
 }
 
-func (v *View) codeBlockText(c *ui.Context, block markdown.Block, state *codeBlockPreviewState, controls bool) {
+func (v *View) codeBlockText(c *ui.Context, block markdown.Block, row previewRow, state *codeBlockPreviewState, controls bool) {
 	if !state.tokensReady {
 		state.plain = len(block.Text) > codePreviewBytes || state.lineCount > codePreviewLines
 		if !state.plain {
@@ -313,25 +313,29 @@ func (v *View) codeBlockText(c *ui.Context, block markdown.Block, state *codeBlo
 			body = ui.RichText(c, codePreviewSpans(block.Text, state.tokens, c.Theme())...)
 		}
 		body.MinWidth(0).Font(mono).FontSize(codeFontSize).LineHeight(codeLineHeight).Selectable()
-		if controls && state.showLineNumbers {
-			state.gutter.attach(body, block.Text, state.lineCount, mono, c.Theme())
-		}
+		start := row.span.Start() + text.UTF16Len(block.Raw[:block.TextRange.Start-block.Range.Start])
+		v.attachCodeLayout(c, body, state, block.Text, mono, row.id, start, controls && state.showLineNumbers)
 	})
 }
 
 // Selectable RichText isn't a TextArea. TrackLines doesn't include its soft
-// wraps. Cache only the first row of each source line for this mounted block.
+// wraps. Share one layout for the line numbers and split-pane scrolling.
 type codeGutter struct {
 	width float32
 	mono  string
-	rows  []ui.Rect
+	lines []ui.TextLine
+	rows  []int
 }
 
-func (g *codeGutter) attach(body ui.Element, source string, count int, mono string, theme *ui.Theme) {
-	gutter := max(float32(34), float32(20+8*len(strconv.Itoa(count))))
+func (v *View) attachCodeLayout(c *ui.Context, body ui.Element, state *codeBlockPreviewState, source, mono string, rowID uint64, start int, numbered bool) {
+	g, theme := &state.gutter, c.Theme()
+	var gutter float32
+	if numbered {
+		gutter = max(float32(34), float32(20+8*len(strconv.Itoa(state.lineCount))))
+	}
 	body.Padding(0, 0, 0, gutter).DrawOver(func(p *ui.Painter, r ui.Rect) {
 		width := r.W - gutter
-		if width <= 0 || source == "" {
+		if width <= 0 || source == "" || !numbered && r.H <= v.readScroll.viewport.H {
 			return
 		}
 		if g.width != width || g.mono != mono {
@@ -341,18 +345,26 @@ func (g *codeGutter) attach(body ui.Element, source string, count int, mono stri
 			// Highlighting changes colors only. Contiguous UTF-16 offsets mean
 			// the next row continues this line, including across a wrapped emoji.
 			end := -1
-			for _, row := range ui.ShapeText(source, font, width).Lines() {
-				if row.Start > end && len(g.rows) < count {
-					g.rows = append(g.rows, row.Rect)
+			g.lines = ui.ShapeText(source, font, width).Lines()
+			for i, row := range g.lines {
+				if row.Start > end && len(g.rows) < state.lineCount {
+					g.rows = append(g.rows, i)
 				}
 				end = row.End
 			}
 		}
+		v.paintedReadingText(c, readingTextBox{rowID: rowID, start: start, bounds: r, lines: g.lines})
+		if !numbered {
+			return
+		}
 		visible := p.Visible()
-		first := sort.Search(len(g.rows), func(i int) bool { return r.Y+g.rows[i].Y+g.rows[i].H > visible.Y })
+		first := sort.Search(len(g.rows), func(i int) bool {
+			row := g.lines[g.rows[i]].Rect
+			return r.Y+row.Y+row.H > visible.Y
+		})
 		p.Fill(ui.Rect{X: r.X + gutter - 10, Y: r.Y, W: 1, H: r.H}, theme.Border.Alpha(0.6), 0)
 		for i := first; i < len(g.rows); i++ {
-			row := g.rows[i]
+			row := g.lines[g.rows[i]].Rect
 			if r.Y+row.Y >= visible.Y+visible.H {
 				break
 			}

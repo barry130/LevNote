@@ -123,6 +123,9 @@ type ReadingNavigator interface {
 	NoteViewportForSession() (int, bool)
 	// FollowReadingSource scrolls the reader without changing selection or focus.
 	FollowReadingSource(offset int, followCaret bool)
+	// ReadingScrollPosition maps the painted reading pane back to a source
+	// offset. The last page aligns both ends even at different wrap widths.
+	ReadingScrollPosition() (offset int, atEnd bool, known bool)
 	// RevealInsertedImage focuses the reader for undo and previews only the
 	// exact, just-published reference if it occupies a paragraph of its own.
 	RevealInsertedImage(syntax text.Range)
