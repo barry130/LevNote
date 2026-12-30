@@ -108,6 +108,9 @@ type View struct {
 	tableActionHandle              ui.Handle
 	tableActionPointerContinuation bool
 	tableViewport                  float32
+	tableViewportHeight            float32
+	tableViewportTop               float32
+	firstTableRecord               int
 	tableViewportKnown             bool
 	readingWidth                   float32
 	readingHeight                  float32
@@ -537,15 +540,20 @@ func (v *View) Draw(c *ui.Context) {
 		} else if !focused {
 			insertLocalImageClicked, pasteImageClicked := false, false
 			ui.Row(c.Key("markdown-microbar")).Role(ui.RoleToolbar).Label("Markdown 预览工具栏").Padding(6, padX, 2, padX).Gap(8).AlignItems(ui.Center).Shrink(0).Children(func() {
-				showSelection := v.drawReadingControls(c)
+				tableTools := v.drawScrolledTableSelection(c)
+				showSelection := tableTools || v.drawReadingControls(c)
 				if !showSelection && v.host.ReadOnly {
 					ui.Text(c, "只读预览").Description(hint).Tooltip(hint).FontSize(11.5).TextColor(c.Theme().TextMuted).SingleLine().MinWidth(0).Shrink(1)
 				} else if !showSelection {
 					ui.Text(c, "ⓘ").Label("预览操作提示").Description(hint).Tooltip(hint).
 						FontSize(14).TextColor(c.Theme().TextMuted).SingleLine().Shrink(0)
 				}
-				ui.Spacer(c)
-				v.readingFoldControl(c)
+				if !tableTools {
+					ui.Spacer(c)
+				}
+				if !tableTools || v.tableViewport >= 320 {
+					v.readingFoldControl(c)
+				}
 				v.drawHistoryControls(c, history)
 				c.Resolve(v.historyControls).Padding(0)
 				if !showSelection && !v.host.ReadOnly && !v.doc.Partial && v.host.InsertLocalImage != nil {
@@ -580,6 +588,12 @@ func (v *View) Draw(c *ui.Context) {
 		if s := v.tableSelection; s != nil && s.issue != nil {
 			ui.Text(c, s.issue.Error()).Label("单元格选区提示").Padding(0, padX).MaxLines(2).Ellipsis("…").
 				Tooltip(s.issue.Error()).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
+		}
+		if s := v.tableSelection; s != nil && s.active(s.table) {
+			if r := v.tableCopy; r != nil && r.issue != "" && r.version == v.version && s.table.firstRow < len(v.rows) && r.rowID == v.rows[s.table.firstRow].id {
+				ui.Text(c, r.issue).Padding(0, padX).MaxLines(2).Ellipsis("…").Tooltip(r.issue).
+					FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
+			}
 		}
 		if v.tableActionError != nil && v.cellEdit == nil {
 			ui.Text(c, v.tableActionError.Error()).Label("表格操作问题").Padding(0, padX).MaxLines(2).Ellipsis("…").
@@ -649,6 +663,7 @@ func (v *View) Draw(c *ui.Context) {
 		}
 		// Keep the top inset outside the scrollport. Otherwise ScrollTo(Start)
 		// leaves a sliver of the previous row visible on each restore.
+		v.configureTableHeadings(preview.rows, visible, writing)
 		list := ui.List(c.Key("preview-list"), v.list, writing.count(visible.count(len(preview.rows))))
 		v.readingSelection.keepPlace(list, &v.scroll)
 		list.Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
@@ -686,6 +701,10 @@ func (v *View) Draw(c *ui.Context) {
 		if reading != nil {
 			reading.attach(c, v, list, preview, visible)
 		}
+		if v.tableSelection != nil {
+			listState := v.list
+			list.DrawOver(func(_ *ui.Painter, _ ui.Rect) { v.checkTableSelectionViewport(c, listState) })
+		}
 		list.Draw(func(_ *ui.Painter, r ui.Rect) {
 			if r.W > 0 && r.W != v.readingWidth {
 				v.readingWidth = r.W
@@ -694,11 +713,13 @@ func (v *View) Draw(c *ui.Context) {
 			if !v.hasTables {
 				return
 			}
+			v.tableViewportTop, v.firstTableRecord = r.Y, 0
 			usable := r.W - v.readingPadX()*2 - previewRowHorizontalPadding
 			if usable < 0 {
 				usable = 0
 			}
-			if !v.tableViewportKnown || usable != v.tableViewport {
+			if !v.tableViewportKnown || usable != v.tableViewport || r.H != v.tableViewportHeight {
+				v.tableViewportHeight = r.H
 				v.tableViewport, v.tableViewportKnown = usable, true
 				c.Invalidate() // one settle frame after a first layout or resize
 			}

@@ -14,6 +14,8 @@ var tableResetWidthIcon = mdHistorySVG(`<rect x="3" y="4" width="18" height="16"
 // the last adjusted viewport. They never become part of the source or history.
 type tableLayout struct {
 	firstRow, rowCount int
+	separateHeader     bool
+	headerHeight       float32
 	metrics            []tableColumnMetric
 	custom             []float32
 	drag               *tableColumnDrag

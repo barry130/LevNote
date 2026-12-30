@@ -113,7 +113,7 @@ func (f *readingFrame) copyText(preview previewSnapshot, visible readingRows, no
 		index := visible.source(i)
 		row := preview.rows[index]
 		b := preview.doc.Blocks[row.block]
-		if row.tableRow > 0 {
+		if row.tableRow > 0 || row.tableRow < -1 {
 			continue // the header serializes this table once
 		}
 		var value string

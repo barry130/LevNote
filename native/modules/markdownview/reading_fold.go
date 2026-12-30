@@ -131,6 +131,7 @@ func (f *readingFolds) project(rows []previewRow) {
 // Reveal only the ancestors of the requested row. Opening an editor for a
 // list additionally exposes the complete list replaced by its live preview.
 func (v *View) revealRow(index int, wholeList bool) int {
+	index = v.tableScrollTarget(index)
 	position, visible := v.folds.visible.position(index)
 	if v.folds.visible == nil || index < 0 || index >= len(v.rows) || visible && !wholeList {
 		return position

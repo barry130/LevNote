@@ -20,6 +20,6 @@ func (v *View) FollowReadingSource(offset int, followCaret bool) {
 	}
 	// Passive scrolling follows the enclosing folded heading without
 	// expanding it. An explicit caret move above reveals the actual target.
-	position, _ := v.folds.visible.position(row)
+	position, _ := v.folds.visible.position(v.tableScrollTarget(row))
 	v.list.ScrollTo(position, ui.Start)
 }

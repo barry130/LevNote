@@ -158,7 +158,7 @@ func (v *View) ReadingSelection() text.Range {
 	first, last := v.list.Visible()
 	if first >= 0 && first <= last && first < v.folds.visible.count(len(v.rows)) {
 		if row, shown := v.folds.visible.position(v.caretRow(selection.Head)); !shown || row < first || row > last {
-			start := v.rows[v.folds.visible.source(first)].span.Start()
+			start := v.rows[v.topReadingRow(v.folds.visible.source(first))].span.Start()
 			return text.Range{Anchor: start, Head: start}
 		}
 	}
@@ -190,7 +190,7 @@ func (v *View) NoteViewportForSession() (int, bool) {
 		}
 		first = index
 	}
-	first = v.folds.visible.source(first)
+	first = v.topReadingRow(v.folds.visible.source(first))
 	if first < 0 || first >= len(v.rows) {
 		return 0, false
 	}

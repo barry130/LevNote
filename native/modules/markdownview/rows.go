@@ -12,7 +12,7 @@ type previewRow struct {
 	id               uint64
 	block, item      int // item -1 means a whole block
 	ordinal          int // logical ordered-list number, independent of the source marker
-	tableRow         int // -1 means this row is not one physical table row
+	tableRow         int // physical index, -1 for ordinary content, or a table boundary
 	span             text.Range
 	tableSpan        text.Range // complete table span, for a physical table row
 	tableOffsetUnits int        // UTF-16 units from the table start to this row
@@ -43,6 +43,7 @@ type previewSnapshot struct {
 // viewport preserve the list anchor without retaining another source string.
 func (v *View) setPreview(doc markdown.Document) {
 	v.clearTableSelection()
+	v.firstTableRecord = 0
 	v.readingSelection = readingSelection{}
 	previous := make(map[rowIdentity]uint64, len(v.rows))
 	previousTables := make(map[uint64]*tableLayout)
@@ -110,9 +111,19 @@ func (v *View) setPreview(doc markdown.Document) {
 			if block.Kind == markdown.BlockTable {
 				v.hasTables = true
 				if block.Table.Problem == "" && len(block.Table.Rows) > 0 {
+					// Keep the toolbar outside the sticky heading and let the next
+					// section push it away without pinning the following prose.
+					separateHeader := len(block.Table.Rows) >= longTableRows && len(block.Raw) <= maxPreviewBlockBytes
+					boundary := func(kind, at int) {
+						appendRow(index, -1, kind, markdown.SourceRange{Start: at, End: at}, text.Range{}, 0)
+					}
+					if separateHeader {
+						boundary(tableToolsRow, block.Range.Start)
+					}
 					layout := &tableLayout{
 						firstRow: len(rows), rowCount: len(block.Table.Rows),
-						metrics: tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments)),
+						separateHeader: separateHeader,
+						metrics:        tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments)),
 					}
 					tableStart := unitCursor + text.UTF16Len(doc.Raw()[byteCursor:block.Range.Start])
 					tableSpan := text.Range{
@@ -129,6 +140,9 @@ func (v *View) setPreview(doc markdown.Document) {
 						layout.restoreRow(old, *row)
 						row.tableLayout = layout
 						row.tableOffsetUnits = row.span.Start() - tableSpan.Start()
+					}
+					if separateHeader {
+						boundary(tableEndRow, block.Range.End)
 					}
 				} else {
 					appendRow(index, -1, -1, block.Range, text.Range{}, 0)
@@ -194,6 +208,15 @@ func (v *View) proseRow(c *ui.Context) ui.Element {
 func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int, reading *readingFrame) {
 	v.frameRows++
 	entry := preview.rows[index]
+	if entry.tableRow == tableToolsRow || entry.tableRow == tableEndRow {
+		v.drawTableBoundary(c, preview, index)
+		return
+	}
+	if entry.tableRow == 0 && entry.tableLayout != nil && entry.tableLayout.separateHeader &&
+		!v.pinTableHeading(entry.tableLayout) && (v.cellEdit != nil || !v.draftCoversBlock(entry.block)) {
+		ui.Box(c).Height(0).Unselectable()
+		return
+	}
 	block := preview.doc.Blocks[entry.block]
 	row := v.proseRow(c)
 	// Grid rows meet without a strip of document background between them.

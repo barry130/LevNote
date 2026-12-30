@@ -171,7 +171,7 @@ func (v *View) tableRow(c *ui.Context, b markdown.Block, preview previewSnapshot
 
 	grid := tableRowUsableForGrid(v, columns)
 	ui.Column(c).Gap(3).Children(func() {
-		if row.tableRow == 0 {
+		if row.tableRow == 0 && (row.tableLayout == nil || !row.tableLayout.separateHeader) {
 			// Stacked records already repeat each column's name. Keep their
 			// header compact so the first data record fits beside app chrome.
 			v.tableHeaderControls(c, b, preview, row, !grid)
@@ -212,7 +212,7 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 		v.tableEditButton(c, preview, row, b)
 		v.tableCopyButton(c, preview, row, b)
 	})
-	if receipt := v.tableCopy; receipt != nil && receipt.rowID == row.id && receipt.version == preview.version && receipt.issue != "" {
+	if receipt := v.tableCopy; receipt != nil && receipt.rowID == row.id && receipt.version == preview.version && receipt.issue != "" && !v.tableSelection.active(row.tableLayout) {
 		ui.Text(c, receipt.issue).FontSize(11).TextColor(c.Theme().Warning).MaxLines(2).Ellipsis("…").Tooltip(receipt.issue)
 	}
 }
@@ -335,6 +335,22 @@ func (v *View) drawTableGrid(c *ui.Context, preview previewSnapshot, row preview
 	if header {
 		top = 7
 		grid.BorderWidth(1).Background(theme.Surface.Mix(theme.SurfaceHover, 0.55))
+	}
+	if layout := row.tableLayout; layout != nil && layout.separateHeader {
+		grid.Draw(func(_ *ui.Painter, r ui.Rect) {
+			if header {
+				wasPinned := v.pinTableHeading(layout)
+				layout.headerHeight = r.H
+				if wasPinned != v.pinTableHeading(layout) {
+					c.Invalidate()
+				}
+				return
+			}
+			top := v.tableViewportTop + layout.headerHeight
+			if r.Y <= top+1 && r.Y+r.H > top+1 && v.pinTableHeading(layout) {
+				v.firstTableRecord = layout.firstRow + row.tableRow
+			}
+		})
 	}
 	if row.tableRow == len(rows)-1 {
 		bottom = 7
