@@ -66,7 +66,15 @@ func (v *View) prepareWritingPreview(p *writingPreview) {
 		p.end = p.first // this field inserts new rows before the following block
 		return
 	}
-	p.end = sort.Search(len(v.rows), func(i int) bool { return v.rows[i].block > v.editing })
+	p.end = sort.Search(len(v.rows), func(i int) bool { return v.rows[i].block >= v.editingEnd() })
+}
+
+func (v *View) editingEnd() int {
+	return max(v.editing+1, v.paragraphLimit)
+}
+
+func (v *View) draftCoversBlock(index int) bool {
+	return v.draft != nil && v.tailDraft == nil && index >= v.editing && index < v.editingEnd()
 }
 
 func (p *writingPreview) count(total int) int {

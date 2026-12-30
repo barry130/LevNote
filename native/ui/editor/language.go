@@ -160,8 +160,9 @@ func (e *Editor) InputFocused(c *ui.Context) bool {
 	return e != nil && e.handle.Focused(c)
 }
 
-// SelectionBounds returns a settled, visible single-row selection and the
-// editor viewport, in window coordinates. Never obscure a drag in progress.
+// SelectionBounds returns a settled, visible selection and the editor
+// viewport, in window coordinates. A wrapped or multiline selection reserves
+// the whole row band between its endpoints so overlays cannot cover its text.
 func (e *Editor) SelectionBounds(c *ui.Context) (ui.Rect, ui.Rect, bool) {
 	if !e.InputFocused(c) || e.Buffer == nil || e.dragging || e.CompositionActive() {
 		return ui.Rect{}, ui.Rect{}, false
@@ -173,9 +174,21 @@ func (e *Editor) SelectionBounds(c *ui.Context) (ui.Rect, ui.Rect, bool) {
 	request := ui.TextInputRange{Start: selection.Start(), End: selection.End()}
 	row, actual, visible := e.BoundsForRange(request)
 	box := e.handle.Bounds(c)
+	if !visible || actual.Start != request.Start {
+		return ui.Rect{}, box, false
+	}
+	if actual.End < request.End {
+		tail := ui.TextInputRange{Start: request.End, End: request.End}
+		last, measured, ok := e.BoundsForRange(tail)
+		if !ok || measured != tail || last.Y < row.Y {
+			return ui.Rect{}, box, false
+		}
+		row.X, row.W = 0, box.W
+		row.H = last.Y + last.H - row.Y
+	}
 	row.X += box.X
 	row.Y += box.Y
-	return row, box, visible && actual == request
+	return row, box, true
 }
 
 // CaretBounds returns the visible insertion caret in window coordinates.

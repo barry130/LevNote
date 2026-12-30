@@ -286,7 +286,8 @@ func TestR5AppMarkdownSourceRefusalsKeepHistoryAndSelections(t *testing.T) {
 		span   text.Range
 		format markdownSourceFormat
 	}{
-		{"multiline", "甲\r\n乙", text.Range{Anchor: 0, Head: 4}, bold},
+		{"multiline-code", "甲\r\n乙", text.Range{Anchor: 0, Head: 4}, markdownSourceFormat{inline: markdown.InlineCode}},
+		{"partial-link", "[资料](a.md)\n\n乙", text.Range{Anchor: 1, Head: 13}, bold},
 		{"CRLF-interior", "甲\r\n乙", text.Range{Anchor: 2, Head: 2}, heading},
 		{"unclosed-fence", "~~~go\ncode\n", text.Range{Anchor: 11, Head: 11}, heading},
 		{"long-line-bytes", strings.Repeat("汉", 22000), text.Range{Anchor: 1, Head: 0}, bold},
@@ -318,7 +319,7 @@ func TestR5AppMarkdownSourceRefusalsKeepHistoryAndSelections(t *testing.T) {
 			input := editor.New(b)
 			input.OnChange = func() { t.Fatal("rejected patch published a change") }
 			stamp, history, generation := b.ChangeStamp(), b.History(), b.SelectionGeneration()
-			err := tc.format.apply(input)
+			_, err := tc.format.apply(input)
 			if err == nil || b.ChangeStamp() != stamp || b.History() != history || b.SelectionGeneration() != generation ||
 				b.String() != tc.value || !reflect.DeepEqual(b.SelectionSet(), set) {
 				t.Fatalf("expected an atomic refusal, got %v, %+v, %+v", err, b.SelectionSet(), b.History())

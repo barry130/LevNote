@@ -272,17 +272,24 @@ type FieldColumn struct {
 // terminal separator. Use only previously measured geometry on this input
 // path so probing a key cannot report a layout error or change the client.
 func (e *Editor) EdgeColumn(first bool, end int) (FieldColumn, bool) {
+	return e.RangeEdgeColumn(first, 0, end)
+}
+
+// RangeEdgeColumn applies the same visual test to a paragraph inside a field.
+func (e *Editor) RangeEdgeColumn(first bool, start, end int) (FieldColumn, bool) {
 	at := e.Buffer.Selection().Head
-	atEdge := first && at == 0 || !first && at >= end
+	atEdge := first && at == start || !first && at >= end
 	line, column, err := e.Buffer.LineColumn(at)
-	if err != nil || first && line != 0 {
+	if err != nil {
 		return FieldColumn{}, false
 	}
-	if !first {
-		last, _, err := e.Buffer.LineColumn(end)
-		if err != nil || line != last {
-			return FieldColumn{}, atEdge
-		}
+	edge := end
+	if first {
+		edge = start
+	}
+	boundary, _, err := e.Buffer.LineColumn(edge)
+	if err != nil || line != boundary {
+		return FieldColumn{}, atEdge
 	}
 	layout, ok := e.cache[line]
 	if !ok || e.cachedBuffer != e.Buffer || e.version != e.Buffer.Version() {
@@ -310,14 +317,31 @@ func (e *Editor) EdgeColumn(first bool, end int) (FieldColumn, bool) {
 // quote prefixes outside the landing area. Long segmented lines use the
 // normal boundary reveal and are shaped only by their first paint.
 func (e *Editor) EnterField(start, end int, last bool, column FieldColumn) {
+	e.positionField(start, end, last, column, false)
+}
+
+// ExtendField preserves the original directed anchor when extending into a
+// new paragraph. The landing range excludes its paragraph separators.
+func (e *Editor) ExtendField(start, end int, last bool, column FieldColumn) {
+	e.positionField(start, end, last, column, true)
+}
+
+func (e *Editor) positionField(start, end int, last bool, column FieldColumn, extend bool) {
 	at := start
 	if last {
 		at = end
 	}
+	reveal := func(head int) {
+		anchor := head
+		if extend {
+			anchor = e.Buffer.Selection().Anchor
+		}
+		e.Reveal(anchor, head)
+	}
 	line, offset, err := e.Buffer.LineColumn(at)
 	span, spanErr := e.Buffer.LineRange(line)
 	if column.width == 0 || err != nil || spanErr != nil || span.End()-span.Start() > e.shapingLimit() {
-		e.Reveal(at, at)
+		reveal(at)
 		return
 	}
 	e.width = column.width
@@ -325,7 +349,7 @@ func (e *Editor) EnterField(start, end int, last bool, column FieldColumn) {
 	row := layout.lines[layout.rowAt(offset)].Rect
 	position := layout.layout.PositionAt(ui.Point{X: column.x, Y: row.Y + row.H/2})
 	at = max(start, min(end, span.Start()+position.Index))
-	e.Reveal(at, at)
+	reveal(at)
 	e.affinity, e.desiredX, e.hasDesiredX = position.Affinity, column.x, true
 }
 

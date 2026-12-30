@@ -96,9 +96,10 @@ func (a *App) markdownSelectionToolbar(c *ui.Context) {
 		return
 	}
 	endLine, _, err := buffer.LineColumn(selection.End())
-	if err != nil || line != endLine {
+	if err != nil || line != endLine && len(buffer.SelectionSet().Ranges) != 1 {
 		return
 	}
+	actions := markdownbar.ForSelection(line != endLine)
 	lineSpan, err := buffer.LineRange(line)
 	if err != nil {
 		return
@@ -133,11 +134,11 @@ func (a *App) markdownSelectionToolbar(c *ui.Context) {
 		W: min(window.X+window.W, box.X+box.W) - max(window.X, box.X),
 		H: min(window.Y+window.H, box.Y+box.H) - max(window.Y, box.Y),
 	}
-	size := min(float32(28), (viewport.W-20)/float32(len(markdownbar.Actions)))
+	size := min(float32(28), (viewport.W-20)/float32(len(actions)))
 	if size < minimumActionSize {
 		return
 	}
-	width := float32(len(markdownbar.Actions))*size + 8
+	width := float32(len(actions))*size + 8
 	placement, ok := markdownToolbarPlacementFor(row, viewport, lineStart, lineEnd, contentEnd,
 		startsLine, lineEndMeasured, width, markdownToolbarHeight, markdownToolbarGap)
 	if !ok {
@@ -151,7 +152,7 @@ func (a *App) markdownSelectionToolbar(c *ui.Context) {
 			Role(ui.RoleGroup).Label("选区格式").KeepFocus().Background(style.Elevated).
 			Border(1, style.SheetBorder).Radius(10).Shadow(0, 4, 16, -3, ui.RGBA(0, 0, 0, .24)).
 			Children(func() {
-				for _, action := range markdownbar.Actions {
+				for _, action := range actions {
 					button := workbenchIconButton(c, action.ID, action.Label, action.Icon, false, false, action.Tooltip()).
 						KeepFocus().Size(size, 28).KeyShortcuts(action.Mods, action.Key)
 					if button.Clicked() {

@@ -52,8 +52,11 @@ type Editor struct {
 	// false leaves single-selection editing to the ordinary key handler.
 	PlanLineKey func(ui.InputEvent) (text.LineEditPlanSet, bool, error)
 	// OnBoundaryKey lets a focused field move to a neighbouring field on
-	// arrows or Enter. A handled key may retire the active input client.
+	// arrows/Enter, or join paragraphs on Backspace/Delete. A handled key
+	// may retire the active input client.
 	OnBoundaryKey func(ui.Key) bool
+	// OnExtendKey can continue a Shift+arrow selection across adjacent fields.
+	OnExtendKey func(ui.Key) bool
 	// Detached fields may have no local separator. The enclosing document
 	// provides its nearest one until a line ending exists in the field.
 	DefaultLineEnding string
@@ -1318,15 +1321,25 @@ func (e *Editor) HandleInput(ev ui.InputEvent) bool {
 		e.dispatchSourceAction(e.sourceActionBinding, action, ev.Repeat)
 		return true
 	}
-	if e.OnBoundaryKey != nil && ev.Kind == ui.InputKeyDown && ev.Mods == 0 {
+	if ev.Kind == ui.InputKeyDown {
+		var boundary func(ui.Key) bool
 		switch ev.Key {
-		case ui.KeyUp, ui.KeyDown, ui.KeyLeft, ui.KeyRight, ui.KeyEnter:
-			// Candidate selection belongs to the IME. Dispatch before opening
-			// an input action so retiring this client cannot publish a late edit.
-			if e.CompositionActive() || e.OnBoundaryKey(ev.Key) {
-				e.services.Invalidate()
-				return true
+		case ui.KeyUp, ui.KeyDown, ui.KeyLeft, ui.KeyRight:
+			if ev.Mods == ui.Shift {
+				boundary = e.OnExtendKey
+			} else if ev.Mods == 0 {
+				boundary = e.OnBoundaryKey
 			}
+		case ui.KeyEnter, ui.KeyBackspace, ui.KeyDelete:
+			if ev.Mods == 0 {
+				boundary = e.OnBoundaryKey
+			}
+		}
+		// Candidate selection belongs to the IME. Dispatch before opening
+		// an input action so retiring this client cannot publish a late edit.
+		if boundary != nil && (e.CompositionActive() || boundary(ev.Key)) {
+			e.services.Invalidate()
+			return true
 		}
 	}
 	a := e.beginInputAction()

@@ -35,6 +35,7 @@ type View struct {
 	historyReleased                uint64
 	historyControls                ui.Handle
 	editing                        int
+	paragraphLimit                 int // exclusive end of a multi-paragraph field in the frozen preview
 	draft                          *editor.Editor
 	editBuffer                     *text.Buffer
 	editVersion                    uint64
@@ -63,6 +64,7 @@ type View struct {
 	recoveryOverflow               bool
 	inlineActionPress              inlineActionGesture
 	inlineActionError              error
+	inlineNotice                   string
 	inlineActionDraft              *editor.Editor
 	slash                          slashState
 	scroll                         ui.ScrollState
@@ -220,6 +222,7 @@ func (v *View) Release() {
 	referenceRefusal := v.referenceClickRefusal
 	v.inlineActionPress = inlineActionGesture{}
 	v.inlineActionDraft, v.inlineActionError = nil, nil
+	v.inlineNotice = ""
 	v.historyReleased++
 	v.historyError = nil
 	v.list.Handle.CancelFocus()
@@ -842,6 +845,8 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 			ui.Text(c, v.inlineActionError.Error()).MaxLines(2).Ellipsis("…").Tooltip(v.inlineActionError.Error()).FontSize(11).TextColor(c.Theme().Warning)
 		} else if v.pendingDraft() {
 			ui.Text(c, "输入仍在草稿中；保存或完成编辑时写回").FontSize(11).TextColor(c.Theme().TextMuted)
+		} else if v.inlineNotice != "" {
+			ui.Text(c, v.inlineNotice).SingleLine().Tooltip(v.inlineNotice).FontSize(11).TextColor(c.Theme().TextMuted)
 		} else if v.writingDraft() && !v.host.ReadOnly {
 			hint := v.writingHint()
 			ui.Text(c, hint).SingleLine().Tooltip(hint).FontSize(11).TextColor(c.Theme().TextMuted)

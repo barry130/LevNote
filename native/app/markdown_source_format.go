@@ -104,8 +104,12 @@ func (a *App) runMarkdownSourceFormat(format markdownSourceFormat) {
 		a.report(errors.New("请在可编辑的 Markdown 源码区完成当前输入后再设置格式"))
 		return
 	}
-	if err := format.apply(a.Current().Editor); err != nil {
+	tab := a.Current()
+	notice, err := format.apply(tab.Editor)
+	if err != nil {
 		a.report(err)
+	} else if notice != "" && a.Current() == tab {
+		a.Message = notice
 	}
 }
 
@@ -114,44 +118,73 @@ var (
 	errMarkdownLineLimit   = errors.New("选中行超过 64 KiB，请分行后再设置格式")
 )
 
-func (format markdownSourceFormat) apply(input *editor.Editor) error {
+func (format markdownSourceFormat) apply(input *editor.Editor) (string, error) {
 	target, err := input.CaptureSourceTarget()
 	if err != nil {
-		return err
+		return "", err
 	}
 	buffer := input.Buffer
 	if buffer.LenBytes() > markdown.MaxParseBytes {
-		return errMarkdownSourceLimit
+		return "", errMarkdownSourceLimit
 	}
 	selections := buffer.SelectionSet()
+	source := buffer.String()
+	if format.inline != "" && len(selections.Ranges) == 1 && buffer.HasSelection() {
+		selection := selections.Ranges[0]
+		start, end, err := buffer.ByteRange(selection.Start(), selection.End())
+		if err != nil {
+			return "", err
+		}
+		if strings.ContainsAny(source[start:end], "\r\n") {
+			return format.applyMultiline(input, target, source, markdown.SourceRange{Start: start, End: end}, selections)
+		}
+	}
 	lines, err := markdownSourceLines(buffer, selections, format.inline != "")
 	if err != nil {
-		return err
+		return "", err
 	}
-	source := buffer.String()
 	if err := readMarkdownSourceLines(source, lines, format.inline != ""); err != nil {
-		return err
+		return "", err
 	}
 	if format.inline != "" {
 		edits, err := markdownSourceInlineEdits(lines, selections.Ranges, format.inline)
 		if err != nil {
-			return err
+			return "", err
 		}
 		size := len(source)
 		for _, edit := range edits {
 			size += len(edit.NewText) - len(edit.OldText)
 		}
 		if size > markdown.MaxParseBytes {
-			return errMarkdownSourceLimit
+			return "", errMarkdownSourceLimit
 		}
 		_, err = input.ApplySourceEditsWithSelections(target, edits, selections)
-		return err
+		return "", err
 	}
 	edits, err := markdownSourceBlockEdits(source, lines, format.prefix)
 	if err == nil && len(edits) > 0 {
 		_, err = input.ApplySourceEdits(target, edits, editor.PreserveMappedSelections)
 	}
-	return err
+	return "", err
+}
+
+func (format markdownSourceFormat) applyMultiline(input *editor.Editor, target editor.SourceTarget, source string, selected markdown.SourceRange, selections text.SelectionSet) (string, error) {
+	plan, err := markdown.PlanSelectionStyle(source, selected, format.inline)
+	if err != nil {
+		return "", err
+	}
+	span, err := input.Buffer.UTF16Range(plan.Range.Start, plan.Range.End)
+	if err != nil {
+		return "", err
+	}
+	edit := text.PatchEdit{Start: span.Start(), End: span.End(), OldText: source[plan.Range.Start:plan.Range.End], NewText: plan.Text}
+	left, right := span.Start(), span.Start()+text.UTF16Len(plan.Text)
+	if selections.Ranges[0].Anchor > selections.Ranges[0].Head {
+		left, right = right, left
+	}
+	selections.Ranges[0] = text.Range{Anchor: left, Head: right}
+	_, err = input.ApplySourceEditsWithSelections(target, []text.PatchEdit{edit}, selections)
+	return plan.Notice, err
 }
 
 type markdownSourceLine struct {

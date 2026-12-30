@@ -181,6 +181,9 @@ func (v *View) configureWriting(draft *editor.Editor, kind markdown.BlockKind) {
 		start = v.doc.Blocks[v.editing-1].Range.Start
 	}
 	draft.DefaultLineEnding = markdown.LineEndingAt(v.doc.Raw(), start)
+	if kind == markdown.BlockParagraph {
+		draft.OnExtendKey = func(key ui.Key) bool { return v.extendWritingSelection(draft, key) }
+	}
 	lists := markdown.NewListEditor(draft.Buffer)
 	draft.PlanLineKey = func(ev ui.InputEvent) (text.LineEditPlanSet, bool, error) {
 		if ev.Key == ui.KeyEnter {
@@ -200,6 +203,9 @@ func (v *View) configureWriting(draft *editor.Editor, kind markdown.BlockKind) {
 		caret := b.Selection()
 		if caret.Start() != caret.End() || len(b.SelectionSet().Ranges) != 1 {
 			return false
+		}
+		if key == ui.KeyBackspace || key == ui.KeyDelete {
+			return kind == markdown.BlockParagraph && v.boundaryDelete(draft, key == ui.KeyBackspace)
 		}
 		move := writingMove{up: key == ui.KeyUp || key == ui.KeyLeft}
 		end := writingEnd(kind, v.editBase, b.LenUTF16())
@@ -309,7 +315,7 @@ func (v *View) writingReady(g inlineActionGesture) error {
 	return nil
 }
 
-func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draftActionReport) error {
+func (v *View) prepareWritingAction(g inlineActionGesture, report *draftActionReport) error {
 	if err := v.writingReady(g); err != nil {
 		return err
 	}
@@ -324,7 +330,11 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 	if err := report.flush(v); err != nil {
 		return err
 	}
-	if err := v.writingReady(g); err != nil {
+	return v.writingReady(g)
+}
+
+func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draftActionReport) error {
+	if err := v.prepareWritingAction(g, report); err != nil {
 		return err
 	}
 	doc, err := v.currentCompleteDocument()
@@ -405,7 +415,7 @@ func (v *View) nextWritingBlock(doc markdown.Document) (int, bool) {
 	if err != nil {
 		return 0, false
 	}
-	if v.paragraphBreaks() && v.paragraphDraft() {
+	if (v.paragraphBreaks() || v.paragraphLimit != 0) && v.paragraphDraft() {
 		if v.tailDraft == nil && v.editSpan != v.editGuard {
 			return 0, false
 		}

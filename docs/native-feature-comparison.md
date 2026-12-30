@@ -8,14 +8,14 @@
 
 | Typora 中的操作 | LevNote 的入口和结果 | 范围或待补 |
 | --- | --- | --- |
-| 即时排版与源码切换 | 阅读区边界方向键可在段落、标题、列表与引用间移动。上下键按折行后的位置移动，Ctrl+↑/↓ 直达相邻段落或标题。文末续写时输入首字才创建段落。分屏左侧自动折行，右侧可跟随光标和滚动 | 当前块按已确认的输入预览，限 32 KiB 内的普通写作内容。跨块富文本选区、表格与段落间连续编辑待补 |
+| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表与引用间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻内容块。Shift+方向键可跨相邻普通段落选择、替换和格式化。分屏左侧自动折行，右侧可跟随光标和滚动 | 连续段落编辑范围合计限 32 KiB。跨块鼠标拖选、表格与段落间连续编辑待补 |
 | 编辑显示 | 拖动分屏中线调宽，双击均分。底部 Aa 可选加宽源码、加宽预览或均分，也可调整编辑字号、换行、行号与括号引号自动配对 | 分屏比例按打开的标签独立保留，重新打开恢复均分。编辑偏好全局保存，Markdown 分屏始终折行 |
-| 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选择单行文字。可在设置里开关选区工具栏 | 位置与可见区域相关，命令面板也能操作 |
-| 段落、标题和水平线 | 双击正文后按 Enter 分段，Shift+Enter 换行。在标题末尾按 Enter 可在原文前插入一段，输入首字时写入。支持井号标题、下划线式标题和分隔线。源码用 Ctrl+1 至 Ctrl+6 和 Ctrl+0 | “设置 → 常规 → 阅读区按 Enter 分段”可切回单行换行。支持的标题会进入大纲、目录与章节移动 |
+| 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选中文字。跨行时显示粗体、斜体、下划线、删除线和高亮。可在设置里开关选区工具栏 | 空间不足或正在拖选时隐藏。快捷键和命令面板也能操作 |
+| 段落、标题和水平线 | 双击正文后按 Enter 分段，Shift+Enter 换行。段首按 Backspace 或段尾按 Delete 合并相邻普通段落。标题末尾按 Enter 插入正文，输入首字时写入。源码用 Ctrl+1 至 Ctrl+6 和 Ctrl+0 | 合并会改变链接、标签或块结构时提示改用源码。“设置 → 常规 → 阅读区按 Enter 分段”可切回单行换行。井号标题和下划线式标题可进入大纲、目录与章节移动 |
 | 引用与提示块 | Ctrl+Shift+Q 可设引用。行首引用用 Enter 续写，空行再按 Enter 退出一级。用 `> [!TIP]` 等创建 NOTE、TIP、IMPORTANT、WARNING、CAUTION | 多层嵌套引用按源码复核 |
 | 有序、无序和任务列表 | Ctrl+Shift+7 或 8 切换列表样式。双击列表项定位到该项末尾。Enter 续写，空项退级，Tab 与 Shift+Tab 调整层级。点击复选框或用工作区汇总待办 | 单篇最多 4,096 项，嵌套最多 8 层 |
-| 粗体、斜体、下划线、删除线 | Ctrl+B、Ctrl+I、Ctrl+U、Alt+Shift+5。重复操作可取消。段落、标题、列表和引用草稿共用按钮 | 源码空光标 Ctrl+B 切换侧栏。用 F1 搜索“Markdown 粗体”可插入空标记 |
-| 行内代码、高亮、上标、下标 | Ctrl+E、Ctrl+M、Ctrl+Shift+=、Ctrl+=。可输入 `==重点==`、`x^2^`、`H~2~O` | 上下标简写限单个无空格片段。行内格式命令拒绝跨行、歧义或受保护内容 |
+| 粗体、斜体、下划线、删除线 | Ctrl+B、Ctrl+I、Ctrl+U、Alt+Shift+5。跨行单选区可一次为多段正文添加格式，重复操作可取消。保留标题、列表、引用标记、完整链接、代码块及表格 | 每次最多处理 1,024 个文字片段，每行限 64 KiB。源码空光标 Ctrl+B 切换侧栏。用 F1 搜索“Markdown 粗体”可插入空标记 |
+| 行内代码、高亮、上标、下标 | Ctrl+E、Ctrl+M、Ctrl+Shift+=、Ctrl+=。可输入 `==重点==`、`x^2^`、`H~2~O` | 高亮支持多行。行内代码和上下标限单行，上下标简写限单个无空格片段 |
 | 换行、HTML 和键帽 | 支持换行标签以及无属性的 u、kbd、sup、sub 纯文本标签。HTML 输出对内容转义 | 原始 HTML、脚本、音视频和网页嵌入不作为可执行内容加载 |
 | 代码围栏 | 支持反引号和波浪号围栏。阅读区提供折叠、行号与复制，复制保留原始行尾 | 代码块超过 16 KiB 或 1,024 行时停用行号。语言范围见下文 |
 | 管道表格 | 双击单元格可编辑，长文本自动折行，表格同步预览已确认的输入。支持列对齐、增删和移动行列及稳定排序。窄窗切换到逐条记录 | 上限为 8 列、256 个数据行、每格 4,096 字节、全表 32 KiB。表格中的图片和链接保留源码 |
@@ -83,7 +83,7 @@
 
 | 对照项目 | 在 LevNote 中能直接完成的操作 | 差距与取舍 |
 | --- | --- | --- |
-| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨块富文本选区、KaTeX 兼容性和 emoji 短码待补 |
+| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作与选择，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨不同块类型的连续选区、KaTeX 兼容性和 emoji 短码待补 |
 | [QOwnNotes][qown] | 用 Ctrl+K 或 `[[` 搜索笔记。`[[笔记#标题\|别名]]` 可按标题跳转，Alt+左右方向键回退和前进。关系面板可查看来链、去链和共同标签 | 全库重命名联动、拼写与语法检查待补。远端版本和同步属于本地边界 |
 | [VNote][vnote] | 在同一窗口里打开 Markdown、代码、导图和图纸，用统一搜索进入不同格式 | AsciiDoc、Typst 和独立富文本文档待补 |
 | [Logseq][logseq] | 按任务和分层标签检索，查看当前笔记周围的关系图。可把检索结果汇成带来源的草稿 | 以文件和标题为定位单位。持久化块数据库和动态查询语言待补 |
@@ -124,7 +124,7 @@
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找、跨文件逐项替换和改名联动更新引用 |
-| MarkText 在块边缘用方向键跨段，Typora 支持正文分段和表格末格续行。[跨段用例][markArrows]、[换行][linebreak]、[表格][table] | 双击已有标题，在末尾按 Enter 写正文。用 Enter 分段、Shift+Enter 换行后输入中文。用方向键进入下一段，保存后撤销，检查原始换行。双击表头，一直按 Tab 到新增行，退出后保存重开 | 高。跨块统一选区、段落合并 |
+| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨块鼠标选择与跨表格连续编辑 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
 | Obsidian 支持文件路径和大小写操作符，VS Code 支持包含及排除规则。[笔记搜索][obsSearch]、[跨文件搜索][vsSearch] | 在工作区新旧文档中搜索同一词，排除归档，固定查询。重启后复用条件，点击匹配定位，提取结果 | 高。带预览和逐项确认的跨文件替换、笔记改名联动更新引用 |
@@ -224,6 +224,8 @@
 [pandocuser]: https://github.com/jgm/pandoc/blob/26e2f66c0d55546217e5278600dd9b6e482481a5/MANUAL.txt
 [common]: https://github.com/commonmark/commonmark-spec/blob/8a5f7646e9f67c3004f023d262b3e6b596afc2ed/spec.txt
 [markArrows]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/arrowNavigation.spec.ts#L115-L307
+[markStyle]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/crossBlockFormat.spec.ts
+[pmJoin]: https://github.com/ProseMirror/prosemirror-commands/blob/132151215a3b22d4459e61c4b712ac3bcd88d7b9/src/commands.ts#L736-L754
 [markPDF]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/test/e2e/export-pdf.spec.ts#L141
 [typoTSV]: https://github.com/typora/support.typora.io/blob/c30f50a05d48395da86273764b78c517e2dcb94d/_posts/new/2021-04-20-What%27s%20New-0.10.md#L88
 [advancedTables]: https://github.com/tgrosinger/advanced-tables-obsidian/blob/e09856cd6d8ee6707ce8fe08da8aa5fda07ace03/README.md#how-to-use

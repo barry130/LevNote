@@ -101,8 +101,10 @@ func (v *View) clearDraft() bool {
 	v.draft, v.editBuffer = nil, nil
 	v.syncedDraft = text.ChangeStamp{}
 	v.editing, v.editBase, v.editPanelHeight, v.draftError = -1, "", 0, nil
+	v.paragraphLimit = 0
 	v.cellEdit, v.fencedDraft = nil, nil
 	v.tailDraft, v.writingError, v.revealWriting = nil, nil, false
+	v.inlineNotice = ""
 	v.liveWriting = nil
 	notify := v.resetCellDraftRecovery()
 	owner := v.draftOwner()
@@ -114,6 +116,7 @@ func (v *View) clearDraft() bool {
 	if draft != nil {
 		draft.OnChange = nil
 		draft.OnBoundaryKey = nil
+		draft.OnExtendKey = nil
 		draft.PreviewPaste = nil
 		draft.PlanLineKey = nil
 		releaseErrors = releaseDraftView(draft)
@@ -567,6 +570,7 @@ func (v *View) mountDraft(kind markdown.BlockKind, shapeLimit int, panelHeight f
 	draft.OnChange = func() {
 		if v.draft == draft {
 			v.writingError = nil
+			v.inlineNotice, v.inlineActionError = "", nil
 			_ = v.syncDraft()
 		}
 	}

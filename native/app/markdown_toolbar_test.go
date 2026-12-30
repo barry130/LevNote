@@ -60,6 +60,48 @@ func TestMarkdownSelectionToolbar(t *testing.T) {
 	}
 }
 
+func TestMarkdownSelectionToolbarAcrossParagraphs(t *testing.T) {
+	const source = "周会要点\r\n\r\n下周计划\r\n\r\n附件"
+	const styled = "周会==要点==\r\n\r\n==下周==计划\r\n\r\n附件"
+	for _, split := range []bool{false, true} {
+		a, tab, tester := markdownSourceFixture(t, source, split)
+		tester.SetSize(850, 560)
+		tab.Editor.Reveal(10, 2)
+		tester.Frame()
+		tester.Frame()
+		tool, ok := tester.Access("选区格式")
+		if !ok || tool.Offscreen {
+			t.Fatalf("multiline toolbar not visible, split=%v: %v", split, tester.Texts())
+		}
+		checkToolbarSourceRows(t, tester, tab, tool.Bounds, 0, 2, 4)
+		for _, name := range []string{"行内代码", "上标", "下标"} {
+			if _, ok := tester.AccessByRole(ui.RoleButton, name); ok {
+				t.Fatalf("offered %q on multiline range", name)
+			}
+		}
+		name := "multiline-source"
+		if split {
+			name = "multiline-split"
+		}
+		knowledgeCapture(t, tester, name, "选区格式", "粗体", "斜体", "下划线", "删除线", "高亮")
+		pickerClick(t, tester, "高亮")
+		tester.Frame()
+		buffer := tab.Doc.Buffer
+		if buffer.String() != styled || buffer.Selection() != (text.Range{Anchor: 18, Head: 2}) || !tester.Focused(tab.Editor.Label) {
+			t.Fatal("highlight", split, buffer.String(), buffer.Selection(), a.Message)
+		}
+		pickerClick(t, tester, "高亮")
+		if buffer.String() != source || buffer.Selection() != (text.Range{Anchor: 10, Head: 2}) {
+			t.Fatal("remove highlight", buffer.String(), buffer.Selection(), a.Message)
+		}
+		a.hideSelectionToolbar = true
+		tester.Frame()
+		if _, ok := tester.Access("选区格式"); ok {
+			t.Fatal("toolbar preference ignored")
+		}
+	}
+}
+
 func TestMarkdownSelectionToolbarFirstLineStaysInsideCompactSplit(t *testing.T) {
 	const source = "首行选中\r\n第二行正文\r\n第三行正文"
 	a, tab, tester, _ := openMarkdownAlignmentApp(t, source, 760, 480, true, false)

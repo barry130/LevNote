@@ -2,6 +2,7 @@ package markdownview
 
 import (
 	"errors"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
@@ -57,6 +58,40 @@ func (v *View) inlineActionCurrent(g inlineActionGesture) bool {
 		g.epoch == v.tableActionEpoch && g.released == v.tableActionReleased
 }
 
+// A field can omit the owning heading marker, paragraph separators or
+// definitions below it. Resolve multiline structure in the complete document
+// and only translate the validated edit back into the writable field.
+func (v *View) planInlineAction(g inlineActionGesture, source string) (markdown.SelectionStyle, error) {
+	start, end, err := g.draftBuffer.ByteRange(g.selection.Start(), g.selection.End())
+	if err != nil {
+		return markdown.SelectionStyle{}, err
+	}
+	if !strings.ContainsAny(source[start:end], "\r\n") {
+		edit, err := markdown.PlanInlineEdit(source, markdown.SourceRange{Start: start, End: end}, g.kind)
+		return markdown.SelectionStyle{InlineEdit: edit}, err
+	}
+	if g.buffer.LenBytes() > markdown.MaxParseBytes {
+		return markdown.SelectionStyle{}, errors.New(partialSourceGuidance)
+	}
+	base, limit, err := g.buffer.ByteRange(v.editSpan.Start(), v.editSpan.End())
+	if err != nil || limit-base != len(source) {
+		return markdown.SelectionStyle{}, errInlineStale
+	}
+	plan, err := markdown.PlanSelectionStyle(g.buffer.String(), markdown.SourceRange{Start: base + start, End: base + end}, g.kind)
+	if err != nil {
+		return markdown.SelectionStyle{}, err
+	}
+	if plan.Range.Start < base || plan.Range.End > limit || plan.Selection.Start < base ||
+		plan.Selection.End > limit+len(plan.Text)-(plan.Range.End-plan.Range.Start) {
+		return markdown.SelectionStyle{}, errInlineStale
+	}
+	plan.Range.Start -= base
+	plan.Range.End -= base
+	plan.Selection.Start -= base
+	plan.Selection.End -= base
+	return plan, nil
+}
+
 func (v *View) activateInlineAction(g inlineActionGesture) (err error) {
 	defer func() {
 		// A callback may replace/release the view. Do not put an error or focus
@@ -86,6 +121,26 @@ func (v *View) activateInlineAction(g inlineActionGesture) (err error) {
 	if !v.inlineActionCurrent(g) {
 		return errInlineStale
 	}
+	if check := v.host.SourceMutationError; check != nil {
+		if err := check(v); err != nil {
+			return err
+		}
+		if !v.inlineActionCurrent(g) {
+			return errInlineStale
+		}
+	}
+	if v.host.ReadOnly || g.draft.ReadOnly {
+		return errDraftReadOnly
+	}
+	if err := g.draft.InputActionError(); err != nil {
+		return err
+	}
+	if g.buffer.InGroup() {
+		return text.ErrGroup
+	}
+	if len(g.draftBuffer.SelectionSet().Ranges) != 1 {
+		return errors.New("请保留一处选区后设置格式")
+	}
 	if ok, err := v.rebaseDraft(); err != nil {
 		return err
 	} else if !ok {
@@ -95,15 +150,7 @@ func (v *View) activateInlineAction(g inlineActionGesture) (err error) {
 		return errors.New("草稿尚未写回；请先完成编辑或解决当前草稿问题，再设置格式")
 	}
 	source := g.draftBuffer.String()
-	left, err := g.draftBuffer.SliceUTF16(0, g.selection.Start())
-	if err != nil {
-		return err
-	}
-	selected, err := g.draftBuffer.SliceUTF16(g.selection.Start(), g.selection.End())
-	if err != nil {
-		return err
-	}
-	plan, err := markdown.PlanInlineEdit(source, markdown.SourceRange{Start: len(left), End: len(left) + len(selected)}, g.kind)
+	plan, err := v.planInlineAction(g, source)
 	if err != nil {
 		return err
 	}
@@ -139,7 +186,8 @@ func (v *View) activateInlineAction(g inlineActionGesture) (err error) {
 	if onChange != nil {
 		onChange()
 	}
-	if v.draft == g.draft && v.host.Buffer == g.buffer {
+	if v.draft == g.draft && v.host.Buffer == g.buffer && v.tableActionReleased == g.released {
+		v.inlineNotice = plan.Notice
 		return v.draftError
 	}
 	return nil
@@ -185,7 +233,10 @@ func (v *View) drawInlineActions(c *ui.Context) {
 		return
 	}
 	draft := v.draft
-	for _, action := range markdownbar.Actions {
+	selection := draft.Buffer.Selection()
+	start, _, _ := draft.Buffer.LineColumn(selection.Start())
+	end, _, _ := draft.Buffer.LineColumn(selection.End())
+	for _, action := range markdownbar.ForSelection(start != end) {
 		button := mdGhostIconButton(c, string(action.Kind), action.Label, action.Icon, action.Tooltip(),
 			v.host.ReadOnly || draft.ReadOnly).KeepFocus().KeyShortcuts(action.Mods, action.Key)
 		button.HandleInput(func(event ui.InputEvent) bool {

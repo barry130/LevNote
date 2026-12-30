@@ -7,16 +7,33 @@ import (
 )
 
 type Action struct {
-	Kind markdown.InlineKind
+	Kind                markdown.InlineKind
 	ID, Label, Keywords string
-	Mods ui.Modifiers
-	Key ui.Key
-	Shortcut string
-	Icon *ui.SVG
+	Mods                ui.Modifiers
+	Key                 ui.Key
+	Shortcut            string
+	Icon                *ui.SVG
 }
 
 func (a Action) Tooltip() string {
 	return a.Label + " / 取消" + a.Label + " · " + a.Shortcut
+}
+
+var multilineActions = func() []Action {
+	var result []Action
+	for _, action := range Actions {
+		if action.Kind.SupportsMultilineStyle() {
+			result = append(result, action)
+		}
+	}
+	return result
+}()
+
+func ForSelection(multiline bool) []Action {
+	if multiline {
+		return multilineActions
+	}
+	return Actions[:]
 }
 
 func symbol(body string) *ui.SVG {
