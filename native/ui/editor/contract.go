@@ -212,6 +212,9 @@ type Host struct {
 	MonoFont func() string
 	// FocusWriting hides auxiliary reading controls without remounting the view.
 	FocusWriting func() bool
+	// ParagraphBreaks opts a reader into paragraph separators on Enter.
+	// Shift+Enter still inserts a single newline in the native field.
+	ParagraphBreaks func() bool
 	// ReadingWidth returns the preferred column width in logical pixels. Zero
 	// fills the pane and a nil callback lets the view use its default.
 	ReadingWidth func() float32

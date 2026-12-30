@@ -168,14 +168,23 @@ func (v *View) readingFoldBlocked() bool {
 // Keep the active field (including its local undo stack) while the user
 // inspects a different section. A list editor projects its entire block.
 func (v *View) foldHidesEditor(id uint64) bool {
-	if id == 0 || v.editing < 0 || v.tailDraft != nil {
+	if id == 0 || v.editing < 0 {
 		return true
 	}
 	section, ok := v.folds.regions[id]
 	if !ok || section.end > len(v.rows) {
 		return true
 	}
-	return v.rows[section.start].block <= v.editing && v.editing <= v.rows[section.end-1].block
+	block := v.editing
+	if v.tailDraft != nil {
+		// A new paragraph belongs to the preceding heading and sits outside
+		// the list even when the last block before the insertion is a list.
+		if v.rows[section.start].item >= 0 {
+			return false
+		}
+		block--
+	}
+	return v.rows[section.start].block <= block && block <= v.rows[section.end-1].block
 }
 
 func (v *View) changeReadingFold(id uint64, closed, recursive bool) error {

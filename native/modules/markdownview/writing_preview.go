@@ -25,7 +25,7 @@ func (v *View) writingPreviewForFrame() *writingPreview {
 		v.liveWriting = nil
 		return nil
 	}
-	if v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockList && v.version == v.editVersion {
+	if v.tailDraft == nil && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockList && v.version == v.editVersion {
 		// Before the first keystroke the original rows and task actions are current.
 		return nil
 	}
@@ -62,6 +62,10 @@ func (v *View) prepareWritingPreview(p *writingPreview) {
 	local.setPreview(doc)
 	p.content = previewSnapshot{doc: doc, rows: local.rows}
 	p.first = sort.Search(len(v.rows), func(i int) bool { return v.rows[i].block >= v.editing })
+	if v.tailDraft != nil {
+		p.end = p.first // this field inserts new rows before the following block
+		return
+	}
 	p.end = sort.Search(len(v.rows), func(i int) bool { return v.rows[i].block > v.editing })
 }
 

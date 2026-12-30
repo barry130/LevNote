@@ -52,7 +52,7 @@ func (v *View) currentTableTSV(preview previewSnapshot, row previewRow, b markdo
 		return "", errTableCellStale
 	}
 	value := target.source
-	if v.editing == row.block && v.draft != nil {
+	if v.editing == row.block && v.draft != nil && v.tailDraft == nil {
 		if v.cellEdit == nil || v.draft.InputActionError() != nil {
 			return "", errors.New("请先完成表格编辑")
 		}

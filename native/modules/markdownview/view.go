@@ -796,7 +796,7 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		}
 		if v.revealWriting {
 			v.revealWriting = false
-			if v.tailDraft != nil {
+			if v.tailDraft != nil && v.editing == len(v.doc.Blocks) {
 				v.list.ScrollToEnd()
 			} else if row := v.caretRow(v.editGuard.Start()); row >= 0 && v.rows[row].block == v.editing {
 				v.list.ScrollIntoView(v.revealRow(row, false))

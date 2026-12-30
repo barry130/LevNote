@@ -278,6 +278,7 @@ func (a *App) editorHostForMount(t *Tab, observer0 func(), terminalSeal editorTe
 		PasteImage:       func(owner editor.View, services ui.Services) { a.pasteMarkdownImage(t, owner, services) },
 		MonoFont:         a.resolvedMonoFont,
 		FocusWriting:     func() bool { return a.focusWriting },
+		ParagraphBreaks:  func() bool { return !a.enterLineBreak },
 		ReadingWidth: func() float32 {
 			return float32(max(0, a.effectiveReadingStyle(t.readingStyle).Width))
 		},

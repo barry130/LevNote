@@ -813,6 +813,17 @@ func (a *App) settingsGeneralTab(c *ui.Context, s workbenchStyle) {
 						a.Persist()
 					}
 				})
+				ui.Row(c).Height(1).FillWidth().Background(s.SoftBorder)
+				ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+					ui.Column(c).Grow(1).Gap(2).Children(func() {
+						ui.Text(c, "阅读区按 Enter 分段").FontSize(13.5).FontWeight(500).TextColor(s.Theme.Text)
+						ui.Text(c, "编辑正文时用 Shift+Enter 换行，列表和引用可继续逐行输入").FontSize(11.5).TextColor(s.Subtle)
+					})
+					if kitSwitch(c, "settings-enter-paragraph", "按 Enter 新建段落", !a.enterLineBreak, "关闭后，正文按 Enter 换行", s).Clicked() {
+						a.enterLineBreak = !a.enterLineBreak
+						a.Persist()
+					}
+				})
 			})
 			kitSectionCard(c, s).Padding(10, 16).Gap(8).Children(func() {
 				ui.Text(c, "版本历史").FontSize(11).FontWeight(600).TextColor(s.Subtle)

@@ -160,6 +160,7 @@ type App struct {
 	SoftWrap, LineNumbers                           bool
 	hideSelectionToolbar                            bool
 	autoPair                                        bool
+	enterLineBreak                                  bool
 	keepVersions                                    bool
 	timedVersions                                   bool
 	versionComparison                               *versionComparison

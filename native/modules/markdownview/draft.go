@@ -164,7 +164,7 @@ func (v *View) rebaseDraft() (bool, error) {
 	if v.fencedDraft != nil {
 		base = v.fencedDraft.source
 	}
-	// A continuation owns the separators it calculated at the old EOF.
+	// A continuation owns the separators it calculated at its insertion point.
 	// Reusing them after an external edit could join two unrelated blocks.
 	if v.host.Buffer != nil && v.host.Buffer == v.editBuffer && (v.tailDraft == nil || v.editVersion == v.host.Buffer.Version()) {
 		guard, guardOK := v.host.Buffer.MapRangeSince(v.editVersion, v.editGuard)

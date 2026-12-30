@@ -10,7 +10,7 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-// An empty continuation is a local field at EOF, outside the parser's blocks.
+// An empty continuation is a local field at EOF or below a heading.
 // Its guard includes only bytes that arrived with the first input. The field
 // itself always maps exactly to the draft, including after local undo/redo.
 type writingTail struct {
@@ -66,13 +66,19 @@ func (v *View) EditTemplate() {
 }
 
 func (v *View) openWritingTail(doc markdown.Document, buffer *text.Buffer) error {
-	if err := v.prepareDraft(len(doc.Blocks), doc, buffer); err != nil {
+	return v.openWritingSpace(doc, buffer, len(doc.Blocks), buffer.LenUTF16(), newWritingTail(doc.Raw()))
+}
+
+func (v *View) openWritingSpace(doc markdown.Document, buffer *text.Buffer, index, at int, space *writingTail) error {
+	if err := v.prepareDraft(index, doc, buffer); err != nil {
 		return err
 	}
-	end := buffer.LenUTF16()
-	v.editSpan = text.Range{Anchor: end, Head: end}
+	v.editSpan = text.Range{Anchor: at, Head: at}
 	v.editGuard = v.editSpan
-	v.tailDraft = newWritingTail(doc.Raw())
+	v.tailDraft = space
+	if index < len(doc.Blocks) {
+		v.revealRow(v.caretRow(at), false)
+	}
 	v.mountDraft(markdown.BlockParagraph, 2048, 0)
 	return nil
 }
@@ -162,8 +168,8 @@ func writingStart(block markdown.Block, last bool) int {
 }
 
 type writingMove struct {
-	up, shortcut bool
-	column       editor.FieldColumn
+	up, shortcut, belowHeading bool
+	column                     editor.FieldColumn
 }
 
 func (v *View) configureWriting(draft *editor.Editor, kind markdown.BlockKind) {
@@ -171,12 +177,18 @@ func (v *View) configureWriting(draft *editor.Editor, kind markdown.BlockKind) {
 	start := len(v.doc.Raw())
 	if v.tailDraft == nil {
 		start = v.doc.Blocks[v.editing].Range.Start
+	} else if v.editing > 0 && v.editing < len(v.doc.Blocks) {
+		start = v.doc.Blocks[v.editing-1].Range.Start
 	}
 	draft.DefaultLineEnding = markdown.LineEndingAt(v.doc.Raw(), start)
 	lists := markdown.NewListEditor(draft.Buffer)
 	draft.PlanLineKey = func(ev ui.InputEvent) (text.LineEditPlanSet, bool, error) {
 		if ev.Key == ui.KeyEnter {
-			return lists.PlanMarkdownEnter(draft.DefaultLineEnding)
+			plan, handled, err := lists.PlanMarkdownEnter(draft.DefaultLineEnding)
+			if handled || err != nil || kind != markdown.BlockParagraph || !v.paragraphBreaks() {
+				return plan, handled, err
+			}
+			return planParagraphBreak(draft)
 		}
 		return lists.PlanIndent(ev.Mods == ui.Shift)
 	}
@@ -191,8 +203,11 @@ func (v *View) configureWriting(draft *editor.Editor, kind markdown.BlockKind) {
 		}
 		move := writingMove{up: key == ui.KeyUp || key == ui.KeyLeft}
 		end := writingEnd(kind, v.editBase, b.LenUTF16())
-		if key == ui.KeyEnter && (kind != markdown.BlockHeading || v.editing != len(v.doc.Blocks)-1 || caret.Head != end) {
-			return false
+		if key == ui.KeyEnter {
+			if kind != markdown.BlockHeading || caret.Head != end || !v.paragraphBreaks() && v.editing != len(v.doc.Blocks)-1 {
+				return false
+			}
+			move.belowHeading = true
 		}
 		if key == ui.KeyLeft && caret.Head != 0 || key == ui.KeyRight && caret.Head < end {
 			return false
@@ -229,10 +244,13 @@ func (v *View) writingHint() string {
 		case markdown.BlockQuote:
 			return "Enter 续写引用 · 空行再按 Enter 退出一级"
 		case markdown.BlockHeading:
-			if v.editing == len(v.doc.Blocks)-1 {
+			if v.editing == len(v.doc.Blocks)-1 || v.paragraphBreaks() {
 				return "标题末尾按 Enter 开始正文"
 			}
 		}
+	}
+	if v.paragraphBreaks() && v.paragraphDraft() {
+		return "Enter 分段 · Shift+Enter 换行 · Ctrl+Enter 完成"
 	}
 	return "方向键跨段 · Ctrl+Enter 完成"
 }
@@ -313,10 +331,10 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 	if err != nil {
 		return errors.New(partialSourceGuidance)
 	}
-	if !v.writingPositionMatches(doc) {
+	index, ok := v.nextWritingBlock(doc)
+	if !ok {
 		return errWritingPosition
 	}
-	index := v.editing + 1
 	if move.up {
 		index = v.editing - 1
 	}
@@ -328,7 +346,19 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 	}
 	start, end := 0, 0
 	if index == len(doc.Blocks) {
+		// Enter at EOF has already opened a blank line in this field. Keep
+		// that caret and history instead of stacking a second continuation.
+		if v.paragraphDraft() {
+			line := v.editBase[strings.LastIndexAny(v.editBase, "\r\n")+1:]
+			if strings.Trim(line, " \t") == "" {
+				return nil
+			}
+		}
 		if err := v.openWritingTail(doc, g.buffer); err != nil {
+			return err
+		}
+	} else if move.belowHeading {
+		if err := v.openBelowHeading(doc, g.buffer, index); err != nil {
 			return err
 		}
 	} else {
@@ -356,28 +386,45 @@ func (v *View) stepWriting(g inlineActionGesture, move writingMove, report *draf
 	return nil
 }
 
+func (v *View) paragraphDraft() bool {
+	return v.tailDraft != nil || v.editing >= 0 && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockParagraph
+}
+
 // Preview source identities stay frozen while typing. Revalidate both the
 // block and its editable field against the new parse before following an index.
-func (v *View) writingPositionMatches(doc markdown.Document) bool {
+func (v *View) nextWritingBlock(doc markdown.Document) (int, bool) {
 	index := v.editing
 	if v.tailDraft != nil && v.editBase == "" {
-		return index == len(doc.Blocks) && v.editSpan.Start() == v.editBuffer.LenUTF16()
+		if index == len(doc.Blocks) {
+			return index + 1, v.editSpan.Start() == v.editBuffer.LenUTF16()
+		}
+		at, _, err := v.editBuffer.ByteRange(v.editSpan.Start(), v.editSpan.End())
+		return index, err == nil && index > 0 && index < len(doc.Blocks) && doc.Blocks[index-1].Range.End == at
+	}
+	start, end, err := v.editBuffer.ByteRange(v.editSpan.Start(), v.editSpan.End())
+	if err != nil {
+		return 0, false
+	}
+	if v.paragraphBreaks() && v.paragraphDraft() {
+		if v.tailDraft == nil && v.editSpan != v.editGuard {
+			return 0, false
+		}
+		return followingParagraph(doc, index, start, end)
 	}
 	if index < 0 || index >= len(doc.Blocks) {
-		return false
+		return 0, false
 	}
 	block := doc.Blocks[index]
 	if !writingBlock(block) {
-		return false
+		return 0, false
 	}
 	field := writingField(block)
-	start, end, err := v.editBuffer.ByteRange(v.editSpan.Start(), v.editSpan.End())
-	if err != nil || start != field.Start || end != field.End {
-		return false
+	if start != field.Start || end != field.End {
+		return 0, false
 	}
 	if v.tailDraft != nil {
-		return index == len(doc.Blocks)-1 && block.Kind == markdown.BlockParagraph
+		return index + 1, block.Kind == markdown.BlockParagraph
 	}
 	start, end, err = v.editBuffer.ByteRange(v.editGuard.Start(), v.editGuard.End())
-	return err == nil && block.Kind == v.doc.Blocks[index].Kind && start == block.Range.Start && end == block.Range.End
+	return index + 1, err == nil && block.Kind == v.doc.Blocks[index].Kind && start == block.Range.Start && end == block.Range.End
 }

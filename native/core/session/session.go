@@ -42,6 +42,7 @@ type Preferences struct {
 	Typewriter           bool             `json:"typewriter,omitempty"`
 	HideSelectionToolbar bool             `json:"hideSelectionToolbar,omitempty"`
 	AutoPair             bool             `json:"autoPair,omitempty"`
+	EnterLineBreak       bool             `json:"enterLineBreak,omitempty"`
 	KeepVersions         bool             `json:"keepVersions,omitempty"`
 	TimedVersions        bool             `json:"timedVersions,omitempty"`
 	OnlyMarkdownFiles    bool             `json:"onlyMarkdownFiles,omitempty"`

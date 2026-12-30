@@ -232,11 +232,11 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 		// A staged cell keeps its immutable table preview visible as editing
 		// context. Only ordinary/whole-table drafts replace their block because
 		// their one editor already contains the complete source.
-		if v.draft != nil && v.cellEdit == nil && v.editing == entry.block && entry.item < 0 {
+		if v.draft != nil && v.tailDraft == nil && v.cellEdit == nil && v.editing == entry.block && entry.item < 0 {
 			ui.Text(c, "正在编辑此块").FontSize(11).TextColor(c.Theme().TextMuted)
 			return
 		}
-		if v.draft != nil && v.editing == entry.block && entry.item == 0 {
+		if v.draft != nil && v.tailDraft == nil && v.editing == entry.block && entry.item == 0 {
 			ui.Text(c, "列表草稿在上方；此处保留原文预览").FontSize(11).TextColor(c.Theme().TextMuted)
 		}
 		if entry.item >= 0 {

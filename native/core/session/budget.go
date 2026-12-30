@@ -206,6 +206,9 @@ func preferencesEncodedLength(p Preferences) int {
 	if p.AutoPair {
 		total += len(`,"autoPair":true`)
 	}
+	if p.EnterLineBreak {
+		total += len(`,"enterLineBreak":true`)
+	}
 	if p.KeepVersions {
 		total += len(`,"keepVersions":true`)
 	}

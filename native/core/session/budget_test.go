@@ -61,6 +61,7 @@ func TestSnapshotPreflightEqualsSerializedSize(t *testing.T) {
 			{Version: Version, Preferences: Preferences{KeepVersions: true}},
 			{Version: Version, Preferences: Preferences{TimedVersions: true}},
 			{Version: Version, Preferences: Preferences{AutoPair: true}},
+			{Version: Version, Preferences: Preferences{EnterLineBreak: true}},
 			{Version: Version, Preferences: Preferences{HideSelectionToolbar: true, AutoPair: true, KeepVersions: true, TimedVersions: true, OnlyMarkdownFiles: true, HideDotEntries: true}},
 			{Version: Version, Root: root, Tabs: []Tab{{Draft: &draft, Scroll: scroll}}},
 			{Version: Version, Root: root, Active: 1, Tabs: []Tab{

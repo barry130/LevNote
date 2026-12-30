@@ -104,6 +104,7 @@ func (a *App) Restore() {
 	}
 	a.hideSelectionToolbar = snapshot.Preferences.HideSelectionToolbar
 	a.autoPair = snapshot.Preferences.AutoPair
+	a.enterLineBreak = snapshot.Preferences.EnterLineBreak
 	a.keepVersions = snapshot.Preferences.KeepVersions
 	a.timedVersions = snapshot.Preferences.TimedVersions
 	a.onlyMarkdownFiles = snapshot.Preferences.OnlyMarkdownFiles
@@ -281,6 +282,7 @@ func (a *App) captureSessionTabs(tabs []*Tab, active int, discarded []bool, acti
 		Typewriter:           a.typewriter,
 		HideSelectionToolbar: a.hideSelectionToolbar,
 		AutoPair:             a.autoPair,
+		EnterLineBreak:       a.enterLineBreak,
 		KeepVersions:         a.keepVersions,
 		TimedVersions:        a.timedVersions,
 		OnlyMarkdownFiles:    a.onlyMarkdownFiles,

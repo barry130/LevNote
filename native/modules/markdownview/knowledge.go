@@ -206,7 +206,7 @@ func (v *View) NoteViewportForSession() (int, bool) {
 	}
 	// The edited block overlaps its own replacement. Its guard tracks the
 	// whole block, including syntax outside the editable text field.
-	if row.block == v.editing {
+	if row.block == v.editing && v.tailDraft == nil {
 		return v.editGuard.Start(), true
 	}
 	return 0, false
