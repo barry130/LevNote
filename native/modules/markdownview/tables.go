@@ -188,6 +188,10 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 	ui.Row(c).Gap(6).AlignItems(ui.Center).MinHeight(28).Children(func() {
 		muted := c.Theme().TextMuted
 		ui.Icon(c, slashIcons["table"]).Size(14, 14).Shrink(0).TextColor(muted)
+		if s := v.tableSelection; s.active(row.tableLayout) {
+			v.tableSelectionControls(c, preview, row, s)
+			return
+		}
 		if v.host.ReadOnly {
 			ui.Text(c, tableReadonlyHint).FontSize(11).TextColor(muted).MinWidth(0).Grow(1).MaxLines(2).Ellipsis("…").Tooltip(tableReadonlyHint)
 			v.tableWidthReset(c, row.tableLayout, compact)
@@ -198,9 +202,9 @@ func (v *View) tableHeaderControls(c *ui.Context, b markdown.Block, preview prev
 		if compact {
 			summary = "表格原文"
 		}
-		hint := "数据行数不含表头；列数为当前表格的列数"
+		hint := "拖选或用 Shift 扩选单元格，Ctrl+C 复制，Ctrl+V 粘贴。"
 		if !compact && len(b.Table.Alignments) > 1 {
-			hint = tableResizeHint
+			hint += "\n" + tableResizeHint
 		}
 		ui.Text(c, summary).FontSize(11.5).TextColor(muted).SingleLine().Grow(1).MinWidth(0).
 			Description(hint).Tooltip(hint)
@@ -306,6 +310,10 @@ func (v *View) bindTableCell(c *ui.Context, box ui.Element, preview previewSnaps
 	input := v.tableCellInput(preview, target)
 	if row.tableRow == 0 && row.tableLayout != nil && tableRowUsableForGrid(v, len(row.tableLayout.metrics)) {
 		input = row.tableLayout.headerInput(target.column, input)
+	}
+	if row.tableLayout != nil {
+		input = v.tableSelectionInput(row, target, input)
+		active = v.bindTableSelection(c, box, row, target.column) || active
 	}
 	box.Focusable().TabStop(true).Label(tableCellName(row, target.column, value, ok)).
 		Description(tableCellActionHint).AccessSelected(active).HandleInput(input)

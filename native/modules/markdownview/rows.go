@@ -42,6 +42,7 @@ type previewSnapshot struct {
 // unchanged rows through the edit journal, so source insertions above the
 // viewport preserve the list anchor without retaining another source string.
 func (v *View) setPreview(doc markdown.Document) {
+	v.clearTableSelection()
 	previous := make(map[rowIdentity]uint64, len(v.rows))
 	previousTables := make(map[uint64]*tableLayout)
 	if v.docBuffer == v.host.Buffer && v.docBuffer != nil {
@@ -108,7 +109,10 @@ func (v *View) setPreview(doc markdown.Document) {
 			if block.Kind == markdown.BlockTable {
 				v.hasTables = true
 				if block.Table.Problem == "" && len(block.Table.Rows) > 0 {
-					layout := &tableLayout{metrics: tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments))}
+					layout := &tableLayout{
+						firstRow: len(rows), rowCount: len(block.Table.Rows),
+						metrics: tableColumnMetrics(previewSnapshot{doc: doc}, block, len(block.Table.Alignments)),
+					}
 					tableStart := unitCursor + text.UTF16Len(doc.Raw()[byteCursor:block.Range.Start])
 					tableSpan := text.Range{
 						Anchor: tableStart,

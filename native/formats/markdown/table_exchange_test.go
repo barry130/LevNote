@@ -112,6 +112,37 @@ func TestR7DirectTSVPaste(t *testing.T) {
 	}
 }
 
+func TestTableRangeTSV(t *testing.T) {
+	const source = "| 序号 | 名称 | 备注 | 进度 |\r\n|---|:---|---:|---|\r\n" +
+		"| 1 | 早班车 | 特快\\|直达 | 3 |\r\n| 2 | **末班车** | \"西湖\" |  |\r\n| 3 | 支线 | 一\t二 |  |\r\n"
+	for _, tc := range []struct {
+		row1, col1, row2, col2 int
+		want                   string
+	}{
+		{1, 1, 2, 2, "早班车\t特快|直达\r\n**末班车**\t\"\"\"西湖\"\"\""},
+		{2, 2, 1, 1, "早班车\t特快|直达\r\n**末班车**\t\"\"\"西湖\"\"\""},
+		{0, 2, 1, 1, "名称\t备注\r\n早班车\t特快|直达"},
+		{1, 3, 3, 3, "3\r\n\"\"\r\n\"\""},
+		{3, 2, 3, 2, "\"一\t二\""},
+		{3, 1, 3, 3, "支线\t\"一\t二\"\t"},
+	} {
+		got, err := TableRangeTSV(source, tc.row1, tc.col1, tc.row2, tc.col2)
+		if err != nil || got != tc.want {
+			t.Errorf("selection %+v: %q (%v)", tc, got, err)
+		}
+	}
+	for _, tc := range [][4]int{{-1, 1, 2, 2}, {0, 0, 4, 0}, {0, 0, 1, 4}, {0, 0, 0, -1}, {0, 0, int(^uint(0) >> 1), 0}} {
+		if got, err := TableRangeTSV(source, tc[0], tc[1], tc[2], tc[3]); err == nil || got != "" {
+			t.Fatal("invalid area was copied", tc, got)
+		}
+	}
+	for _, invalid := range []string{"", "plain", source + "\nother", source + "\n" + source, strings.Replace(source, "早班车", "坏\x00值", 1)} {
+		if got, err := TableRangeTSV(invalid, 1, 1, 1, 2); err == nil || got != "" {
+			t.Fatal("invalid table was copied", got)
+		}
+	}
+}
+
 func TestR7TableExchangeCopyAtCaret(t *testing.T) {
 	const prefix = "前言🙂\n\n"
 	const table = "姓名 | 备注\n:--- | ---:\n甲 | **粗体**\\|[链接](a.md)\r\n"

@@ -266,12 +266,39 @@ func checkTSVTableContext(source, candidate string, span, target SourceRange, ro
 // It omits padding, pipe escapes and the alignment row, keeps other inline
 // Markdown, and uses Windows newlines for the clipboard.
 func TableTSV(source string, span SourceRange) (string, error) {
-	if err := checkExchangeRange(source, span); err != nil {
+	rows, err := tableRowsForCopy(source, span)
+	if err != nil {
 		return "", err
+	}
+	return tableRowsTSV(source, rows)
+}
+
+// TableRangeTSV copies an inclusive rectangle from one complete Markdown
+// table. Row zero is the header. Either corner can be the starting cell.
+func TableRangeTSV(table string, row1, col1, row2, col2 int) (string, error) {
+	rows, err := tableRowsForCopy(table, SourceRange{End: len(table)})
+	if err != nil {
+		return "", err
+	}
+	top, bottom := min(row1, row2), max(row1, row2)
+	left, right := min(col1, col2), max(col1, col2)
+	if top < 0 || bottom >= len(rows) || left < 0 || right >= len(rows[0].Cells) {
+		return "", errors.New("所选单元格已超出表格范围，请重新选择")
+	}
+	selection := make([]TableRowRef, bottom-top+1)
+	for i, row := range rows[top : bottom+1] {
+		selection[i].Cells = row.Cells[left : right+1]
+	}
+	return tableRowsTSV(table, selection)
+}
+
+func tableRowsForCopy(source string, span SourceRange) ([]TableRowRef, error) {
+	if err := checkExchangeRange(source, span); err != nil {
+		return nil, err
 	}
 	doc := Parse(source)
 	if doc.Partial {
-		return "", errExchangeLimit
+		return nil, errExchangeLimit
 	}
 	for _, block := range doc.Blocks {
 		if block.Kind != BlockTable || span.Start < block.Range.Start || span.End > block.Range.End {
@@ -281,11 +308,11 @@ func TableTSV(source string, span SourceRange) (string, error) {
 			continue
 		}
 		if block.Table.Problem != "" {
-			return "", errors.New("当前表格格式有误或超过大小限制，请检查列数和分隔行")
+			return nil, errors.New("当前表格格式有误或超过大小限制，请检查列数和分隔行")
 		}
-		return tableRowsTSV(source, block.Table.Rows)
+		return block.Table.Rows, nil
 	}
-	return "", errors.New("请把光标放在 Markdown 表格内，或只选中同一张表格")
+	return nil, errors.New("请把光标放在 Markdown 表格内，或只选中同一张表格")
 }
 
 func tableRowsTSV(source string, rows []TableRowRef) (string, error) {

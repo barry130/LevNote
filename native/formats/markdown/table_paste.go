@@ -28,6 +28,25 @@ var errPasteTableTarget = errors.New("表格或起始单元格已变化，请重
 var errPasteTableContext = errors.New("粘贴会改变表格结构或相邻内容，请检查分隔符和单元格格式")
 
 func PlanTableRangePaste(source string, span SourceRange, row, column int, data string) (TablePastePlan, error) {
+	return planTablePaste(source, span, pasteDestination{top: row, left: column, bottom: row, right: column}, data)
+}
+
+// PlanTableSelectionPaste confines a paste to an inclusive rectangle. A
+// single value fills every cell. A matrix must exactly match the selection.
+func PlanTableSelectionPaste(source string, span SourceRange, row1, col1, row2, col2 int, data string) (TablePastePlan, error) {
+	target := pasteDestination{
+		top: min(row1, row2), left: min(col1, col2),
+		bottom: max(row1, row2), right: max(col1, col2), fixed: true,
+	}
+	return planTablePaste(source, span, target, data)
+}
+
+type pasteDestination struct {
+	top, left, bottom, right int
+	fixed                    bool
+}
+
+func planTablePaste(source string, span SourceRange, target pasteDestination, data string) (TablePastePlan, error) {
 	if err := checkExchangeRange(source, span); err != nil {
 		return TablePastePlan{}, err
 	}
@@ -45,10 +64,10 @@ func PlanTableRangePaste(source string, span SourceRange, row, column int, data 
 		if b.Kind != BlockTable || b.Range != span || b.Table.Problem != "" {
 			continue
 		}
-		if row < 0 || row >= len(b.Table.Rows) || column < 0 || column >= len(b.Table.Alignments) {
+		if target.top < 0 || target.bottom >= len(b.Table.Rows) || target.left < 0 || target.right >= len(b.Table.Alignments) {
 			break
 		}
-		grid, plan, err := pasteTableGrid(source, b, row, column, data)
+		grid, plan, err := pasteTableGrid(source, b, target, data)
 		if err != nil {
 			return TablePastePlan{}, err
 		}
@@ -70,7 +89,8 @@ func PlanTableRangePaste(source string, span SourceRange, row, column int, data 
 	return TablePastePlan{}, errPasteTableTarget
 }
 
-func pasteTableGrid(source string, b Block, row, column int, data string) ([][]string, TablePastePlan, error) {
+func pasteTableGrid(source string, b Block, target pasteDestination, data string) ([][]string, TablePastePlan, error) {
+	row, column := target.top, target.left
 	lines, complete := splitLines(data)
 	if !complete || row+len(lines) > maxTableBodyRows+1 {
 		return nil, TablePastePlan{}, fmt.Errorf("从当前行粘贴后将超过 %d 行数据，请分批粘贴", maxTableBodyRows)
@@ -92,6 +112,20 @@ func pasteTableGrid(source string, b Block, row, column int, data string) ([][]s
 			return nil, TablePastePlan{}, fmt.Errorf("第 %d 行有 %d 列，首行有 %d 列，请复制矩形区域", i+1, len(fields), plan.Columns)
 		}
 		entries[i] = fields
+	}
+	if target.fixed {
+		rows, cols := target.bottom-row+1, target.right-column+1
+		switch {
+		case plan.Rows == 1 && plan.Columns == 1:
+			if len(entries[0][0])*rows*cols > maxTableRawBytes {
+				return nil, TablePastePlan{}, errExchangeSize
+			}
+			// Entries are immutable. Share one row for a repeated value.
+			entries = slices.Repeat([][]string{slices.Repeat(entries[0], cols)}, rows)
+			plan.Rows, plan.Columns = rows, cols
+		case plan.Rows != rows || plan.Columns != cols:
+			return nil, TablePastePlan{}, fmt.Errorf("已选 %d 行 × %d 列，剪贴板为 %d 行 × %d 列。请复制相同大小的区域，或用一个值填满选区", rows, cols, plan.Rows, plan.Columns)
+		}
 	}
 	plan.AddedRows = max(0, row+plan.Rows-len(b.Table.Rows))
 	plan.AddedColumns = max(0, column+plan.Columns-len(b.Table.Alignments))

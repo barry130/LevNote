@@ -138,3 +138,74 @@ func TestMarkdownTableReadingControls(t *testing.T) {
 		})
 	}
 }
+
+func TestMarkdownTableRangeApp(t *testing.T) {
+	const source = "# 城市漫步 · 现场计划\r\n\r\n集合前核对站点与物料，按下表更新进度。\r\n\r\n" +
+		"| 时间 | 站点 | 负责人 | 进展 |\r\n| :--- | --- | --- | :---: |\r\n" +
+		"| 09:00 | 北门服务台 | 郑文 | 已确认 |\r\n| 10:30 | 艺术街区 | 周沐 | 待复核 |\r\n" +
+		"| 13:30 | 江滨步道 | 陈宁 | 待分配 |\r\n| 16:00 | 游客中心 | 王佳 | 已确认 |\r\n\r\n" +
+		"## 集合提醒\r\n\r\n步行约 3 公里，雨天改走滨江长廊。\r\n"
+	for _, tc := range []struct {
+		width, height int
+		split, dark   bool
+	}{
+		{1200, 780, false, false}, {1540, 900, true, true}, {790, 640, false, false},
+	} {
+		id := fmt.Sprintf("table-range-%d", tc.width)
+		t.Run(id, func(t *testing.T) {
+			a, tab, tester, path := openMarkdownAlignmentApp(t, source, tc.width, tc.height, tc.split, tc.dark)
+			b := tab.Doc.Buffer
+			from := requireMarkdownCellAccess(t, tester, ui.RoleCell, "数据，第 3 行，第 3 列：周沐").Bounds
+			to := requireMarkdownCellAccess(t, tester, ui.RoleCell, "数据，第 4 行，第 4 列：待分配").Bounds
+			tester.Press(from.X+12, from.Y+12)
+			tester.Move(to.X+to.W/2, to.Y+12)
+			tester.Frame()
+			tester.Release(to.X+to.W/2, to.Y+12)
+			tester.Frame()
+			if !tester.HasText("已选 2 行 × 2 列") {
+				t.Fatal(tester.Texts())
+			}
+			tester.Move(float32(tc.width)-24, float32(tc.height)-42)
+			for _, label := range []string{"复制所选单元格", "粘贴到所选单元格", "清空所选单元格", "取消选择单元格"} {
+				control, ok := tester.AccessByRole(ui.RoleButton, label)
+				if !ok || control.Offscreen || control.Bounds.W < 20 || control.Bounds.X+control.Bounds.W > float32(tc.width) {
+					t.Fatalf("%s clipped: %+v", label, control)
+				}
+			}
+			knowledgeCapture(t, tester, id+"-selection")
+			tester.Key(ui.Cmd, ui.KeyC)
+			tester.Frame()
+			if got := tester.Clipboard(); got != "周沐\t待复核\r\n陈宁\t待分配" {
+				t.Fatal(got, tester.Texts())
+			}
+			tester.SetClipboard("肖林\t确认|备选\r\n许悦\t已到岗\r\n")
+			tester.Key(ui.Cmd, ui.KeyV)
+			tester.Frame()
+			if !tester.HasText("应用粘贴") || !tester.HasText("覆盖 4 格") || b.CanUndo() || tab.Doc.Dirty() || b.String() != source {
+				t.Fatal("paste shortcut did not preview", a.Message, tester.Texts())
+			}
+			knowledgeCapture(t, tester, id+"-preview")
+			pickerClick(t, tester, "取消")
+			tester.Frame()
+			if tester.HasText("应用粘贴") || !tester.HasText("已选 2 行 × 2 列") || b.CanUndo() || tab.Doc.Dirty() ||
+				!bytes.Equal(mustReadFile(t, path), alignmentDisk(source)) {
+				t.Fatal("cancel", tester.Texts())
+			}
+			pickerClick(t, tester, "粘贴到所选单元格")
+			tester.Frame()
+			pickerClick(t, tester, "应用粘贴")
+			tester.Frame()
+			want := strings.NewReplacer("周沐", "肖林", "待复核", "确认\\|备选", "陈宁", "许悦", "待分配", "已到岗").Replace(source)
+			if tab.Doc.Buffer.String() != want || !tab.Doc.Dirty() || b.History().UndoDepth != 1 || !tester.HasText("已到岗") ||
+				!a.Save(tab, false) || !bytes.Equal(mustReadFile(t, path), alignmentDisk(want)) {
+				t.Fatal("saved replacement", a.Message, b.String(), tester.Texts())
+			}
+			knowledgeCapture(t, tester, id+"-applied")
+			tester.Key(ui.Cmd, ui.KeyZ)
+			tester.Frame()
+			if b.String() != source || b.CanUndo() || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, path), alignmentDisk(source)) {
+				t.Fatal("undo after range paste", a.Message, b.String(), tester.Texts())
+			}
+		})
+	}
+}

@@ -38,6 +38,8 @@ func (v *View) dropPreviewCache() {
 	v.rows = nil
 	v.folds = readingFolds{}
 	v.tableCopy = nil
+	v.tableSelection = nil
+	v.tableRangePaste = nil
 	v.taskActivation, v.taskRow = taskTarget{}, taskTarget{}
 	v.linkActivation, v.hasLinks = linkTarget{}, false
 	v.referenceActivation = referenceTarget{}

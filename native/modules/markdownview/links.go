@@ -407,6 +407,11 @@ func (v *View) inlineLink(c *ui.Context, label, alt string, target linkTarget, u
 	if unavailable == "" {
 		link.Focusable()
 	}
+	if s := v.tableSelection; target.kind == markdown.BlockTable && s != nil && s.dragging && s.childPress {
+		if _, _, held := link.Dragged(); held {
+			s.linkHeld = true
+		}
+	}
 	accepts := func(mods ui.Modifiers) bool { return direct && mods == 0 || mods&ui.Cmd != 0 }
 	link.HitTest(func(x, y float32, bounds ui.Rect) bool { return unavailable == "" && accepts(v.linkModifiers) })
 	link.HandleInput(func(event ui.InputEvent) bool {

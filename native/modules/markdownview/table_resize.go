@@ -13,12 +13,13 @@ var tableResetWidthIcon = mdHistorySVG(`<rect x="3" y="4" width="18" height="16"
 // All virtual rows of a table share this layout. Custom widths are weights in
 // the last adjusted viewport. They never become part of the source or history.
 type tableLayout struct {
-	metrics   []tableColumnMetric
-	custom    []float32
-	drag      *tableColumnDrag
-	available float32
-	tracks    []ui.Track
-	expanded  map[uint64]uint8 // up to eight columns, keyed by verified preview row ID
+	firstRow, rowCount int
+	metrics            []tableColumnMetric
+	custom             []float32
+	drag               *tableColumnDrag
+	available          float32
+	tracks             []ui.Track
+	expanded           map[uint64]uint8 // up to eight columns, keyed by verified preview row ID
 }
 
 type tableColumnDrag struct {
@@ -43,6 +44,9 @@ func (l *tableLayout) restoreRow(old *tableLayout, row previewRow) {
 
 func (v *View) tableReadingInput(event ui.InputEvent) bool {
 	if event.Kind == ui.InputPointerDown {
+		if s := v.tableSelection; s != nil && s.dragging && s.childPress {
+			v.clearTableSelection()
+		}
 		v.cancelDraftPreviewFinish()
 	}
 	return false

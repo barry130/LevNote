@@ -92,6 +92,8 @@ type View struct {
 	referenceGestureBuiltRowID     uint64
 	tableEditActivation            tableEditTarget
 	tableCopy                      *tableCopyReceipt
+	tableSelection                 *tableSelection
+	tableRangePaste                *tablePastePreview
 	tablePointerUpBuffer           *text.Buffer
 	tablePointerUpRowID            uint64
 	tableGestureBuiltRowID         uint64
@@ -232,6 +234,8 @@ func (v *View) Release() {
 	v.linkPointerUp, v.linkGestureBuilt, v.linkPointerContinuation = false, false, false
 	v.tableActionReleased++
 	v.tableCopy = nil
+	v.tableSelection = nil
+	v.tableRangePaste = nil
 	v.tableActionPress = tableActionGesture{}
 	v.tableActionPointerContinuation = false
 	v.tableActionError = nil
@@ -455,6 +459,10 @@ func (v *View) Draw(c *ui.Context) {
 	pane := ui.Themed(c, v.appearance.Theme).Grow(1).MinHeight(0).Clip().Gap(gap).ObserveInput(func(event ui.InputEvent) {
 		v.observeInlineReferenceInput(event)
 		v.observeTableActionInput(event)
+		if event.Kind == ui.InputPointerDown && v.tableSelection != nil {
+			// A cell or one of the selection actions claims this press below.
+			v.tableSelection.outside = true
+		}
 		// Include the gap, gutters and footer below the editor. The observer
 		// never consumes a click destined for the row or an action button.
 		if previewStart > 0 && event.Y >= previewStart {
@@ -468,6 +476,7 @@ func (v *View) Draw(c *ui.Context) {
 		}
 		return v.handleTableActionNavigation(event)
 	})
+	v.runTableSelection(c, pane)
 	if v.previewDraftPress.active {
 		// MyGo routes motion to the pressed child, not to ObserveInput.
 		x, y, over := pane.PointerPosition()
@@ -561,6 +570,10 @@ func (v *View) Draw(c *ui.Context) {
 			message := v.slash.err.Error()
 			ui.Text(c, message).Label("快速插入问题").Padding(0, padX).MaxLines(2).Ellipsis("…").
 				Tooltip(message).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
+		}
+		if s := v.tableSelection; s != nil && s.issue != nil {
+			ui.Text(c, s.issue.Error()).Label("单元格选区提示").Padding(0, padX).MaxLines(2).Ellipsis("…").
+				Tooltip(s.issue.Error()).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
 		}
 		if v.tableActionError != nil && v.cellEdit == nil {
 			ui.Text(c, v.tableActionError.Error()).Label("表格操作问题").Padding(0, padX).MaxLines(2).Ellipsis("…").

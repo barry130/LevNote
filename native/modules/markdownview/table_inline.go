@@ -46,6 +46,7 @@ func (v *View) drawTableCellText(c *ui.Context, preview previewSnapshot, row pre
 	if row.tableRow == 0 {
 		text.Bold()
 	}
+	v.tableTextDrag(c, text, row, column)
 	if long && !open {
 		v.tableExpandButton(c, row, column, false)
 	}

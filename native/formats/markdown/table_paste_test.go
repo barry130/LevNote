@@ -5,6 +5,62 @@ import (
 	"testing"
 )
 
+func TestTableSelectionPaste(t *testing.T) {
+	const table = "| A | B | C |\r\n|:---|:----:|---:|\r\n| 甲 | 乙  | 丙 |\n| 🔖 | 一 | 二 |\r\n"
+	source := "# 目录 🙂\r\n\r\n" + table + "\n结尾。\n"
+	span := Parse(source).Blocks[1].Range
+	for _, tc := range []struct {
+		name, data, want string
+		changes          int
+	}{
+		{"rectangle", "a|b\t丙\r\n\"一\t一\"\t二\r\n", "| 甲 | a\\|b  | 丙 |\n| 🔖 | 一\t一 | 二 |\r\n", 2},
+		{"fill", "🚆|已核\r\n", "| 甲 | 🚆\\|已核  | 🚆\\|已核 |\n| 🔖 | 🚆\\|已核 | 🚆\\|已核 |\r\n", 4},
+		{"clear", "\"\"", "| 甲 |   |  |\n| 🔖 |  |  |\r\n", 4},
+		{"same", "乙\t丙\n一\t二", "| 甲 | 乙  | 丙 |\n| 🔖 | 一 | 二 |\r\n", 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			p, err := PlanTableSelectionPaste(source, span, 2, 2, 1, 1, tc.data)
+			if err != nil || p.Text != "| A | B | C |\r\n|:---|:----:|---:|\r\n"+tc.want ||
+				p.Rows != 2 || p.Columns != 2 || p.Overwrites != tc.changes || len(p.Changes) != tc.changes ||
+				p.AddedRows != 0 || p.AddedColumns != 0 {
+				t.Fatalf("unexpected plan: %+v err=%v", p, err)
+			}
+			if tc.changes != 0 && (p.Changes[0].Row != 1 || p.Changes[0].Column != 1 || p.Changes[0].Before != "乙") {
+				t.Fatal("wrong change origin", p.Changes)
+			}
+		})
+	}
+	p, err := PlanTableSelectionPaste(source, span, 0, 0, 1, 0, "标题\n内容")
+	if err != nil || p.Text != strings.NewReplacer(" A ", " 标题 ", " 甲 ", " 内容 ").Replace(table) {
+		t.Fatal(p, err)
+	}
+}
+
+func TestTableSelectionPasteRequiresExactDestination(t *testing.T) {
+	table := "| A | B |\n|---|---|\n" + strings.Repeat("| 甲 | 乙 |\n", 20)
+	span := SourceRange{End: len(table)}
+	for _, tc := range []struct {
+		row1, col1, row2, col2 int
+		data, issue            string
+	}{
+		{2, 1, 1, 0, "a\tb", "2 行 × 2 列"},
+		{1, 1, 2, 0, "a\nb\nc", "2 行 × 2 列"},
+		{0, 0, 1, 0, "a\tb\nc\td", "2 行 × 1 列"},
+		{0, 0, 3, 1, "a\nb\tc", "矩形"},
+		{0, 0, 3, 1, "", "有效"},
+		{0, 0, 20, 1, strings.Repeat("a", 950), "32 KiB"},
+		{0, 0, 21, 1, "a", "变化"},
+		{-1, 0, 2, 1, "a", "变化"},
+		{0, 0, 0, -1, "a", "变化"},
+		{0, 1 << 30, 1, 0, "a", "变化"},
+	} {
+		p, err := PlanTableSelectionPaste(table, span, tc.row1, tc.col1, tc.row2, tc.col2, tc.data)
+		if err == nil || !strings.Contains(err.Error(), tc.issue) || p.Text != "" || len(p.Changes) > 0 {
+			t.Fatalf("unexpected refusal for %d,%d - %d,%d, %d bytes: %v", tc.row1, tc.col1, tc.row2, tc.col2, len(tc.data), err)
+		}
+	}
+}
+
 func TestTablePasteRangePreservesUnrelatedBytes(t *testing.T) {
 	first := "| 项目 | 备注 |\r\n| :----- | ---: |\r\n| 甲  | 旧值 |\r\n| 第二 | 保留 |\r\n"
 	source := "# 周报🙂\r\n\r\n" + first + "\r\n| A | B |\r\n|---|---|\r\n| a | b |\r\n"

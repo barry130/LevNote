@@ -17,13 +17,24 @@ type tableCopyReceipt struct {
 }
 
 func (v *View) tableCopyButton(c *ui.Context, preview previewSnapshot, row previewRow, b markdown.Block) {
+	key, label := "copy-table", "复制表格为 TSV"
 	tip, icon := "复制为 TSV，可粘贴到 Excel", codeCopyIcon
+	if v.tableSelection.active(row.tableLayout) {
+		key, label = "copy-cells", "复制所选单元格"
+		tip = "复制所选单元格 · Ctrl+C"
+	}
 	if r := v.tableCopy; r != nil && r.rowID == row.id && r.version == preview.version && r.copied {
 		tip, icon = "已复制表格", codeDoneIcon
+		if v.tableSelection.active(row.tableLayout) {
+			tip = "已复制所选单元格"
+		}
 	}
-	if !codePreviewButton(c, "copy-table", "复制表格为 TSV", icon, tip).Size(28, 28).Clicked() {
-		return
+	if codePreviewButton(c, key, label, icon, tip).Size(28, 28).HandleInput(v.tableSelectionControlInput(row.tableLayout)).Clicked() {
+		v.copyTable(c, preview, row, b)
 	}
+}
+
+func (v *View) copyTable(c *ui.Context, preview previewSnapshot, row previewRow, b markdown.Block) {
 	receipt := &tableCopyReceipt{rowID: row.id, version: preview.version}
 	v.tableCopy = receipt
 	value, err := v.currentTableTSV(preview, row, b)
@@ -62,12 +73,19 @@ func (v *View) currentTableTSV(preview previewSnapshot, row previewRow, b markdo
 		}
 		value = plan.tableSource
 	}
+	if s := v.tableSelection; s.active(row.tableLayout) {
+		return markdown.TableRangeTSV(value, s.anchor.row, s.anchor.col, s.head.row, s.head.col)
+	}
 	return markdown.TableTSV(value, markdown.SourceRange{})
 }
 
 type tablePastePreview struct {
 	open    bool
 	gesture tableActionGesture
+	area    *tableRangeTarget
+	plan    *markdown.TablePastePlan
+	start   tablePoint
+	clear   bool
 	list    ui.ListState
 	issue   error
 }
@@ -86,7 +104,8 @@ func (v *View) previewTablePaste(draft *editor.Editor, value string) (bool, erro
 	p := &tablePastePreview{open: true, gesture: g, issue: g.err}
 	v.cellEdit.paste = p
 	if p.issue == nil {
-		p.gesture.action.paste, p.issue = v.planTablePaste(g, value)
+		p.plan, p.issue = v.planTablePaste(g, value)
+		p.start = tablePoint{g.edit.target.row, g.edit.target.column}
 	}
 	return true, nil
 }
@@ -111,23 +130,30 @@ func (v *View) planTablePaste(g tableActionGesture, value string) (*markdown.Tab
 }
 
 func (v *View) drawTablePaste(c *ui.Context) {
-	if v.cellEdit == nil || v.cellEdit.paste == nil {
+	p := v.tableRangePaste
+	if p == nil && v.cellEdit != nil {
+		p = v.cellEdit.paste
+	}
+	if p == nil {
 		return
 	}
-	p := v.cellEdit.paste
-	if p.issue == nil && (!v.tableActionGestureCurrent(p.gesture) || v.draft.InputActionError() != nil) {
+	if p.issue == nil && !p.current(v) {
 		p.issue = errTableActionStale
+	}
+	title, confirm := "粘贴到表格", "应用粘贴"
+	if p.clear {
+		title, confirm = "清空所选单元格", "确认清空"
 	}
 	width, height := c.Size()
 	w := min(float32(620), max(1, width-32))
 	h := float32(152)
 	if p.issue == nil {
-		h = 184 + float32(min(10, len(p.gesture.action.paste.Changes)))*32
+		h = 184 + float32(min(10, len(p.plan.Changes)))*32
 	}
 	h = min(h, max(1, height-32))
 	apply := false
 	panel := ui.Modal(c.Key("table-paste"), &p.open, func() {
-		ui.Text(c, "粘贴到表格").Bold().FontSize(16)
+		ui.Text(c, title).Bold().FontSize(16)
 		if p.issue != nil {
 			ui.Text(c, p.issue.Error()).FontSize(13).Grow(1).MinHeight(0).MaxLines(3).Tooltip(p.issue.Error())
 		} else {
@@ -141,18 +167,33 @@ func (v *View) drawTablePaste(c *ui.Context) {
 				}
 				return
 			}
-			if ui.Button(c, "取消").Clicked() {
+			cancel := ui.Button(c, "取消")
+			if p.clear {
+				cancel.AutoFocus()
+			}
+			if cancel.Clicked() {
 				p.open = false
 			}
-			if ui.PrimaryButton(c, "应用粘贴").AutoFocus().Clicked() && p.open {
+			accept := ui.PrimaryButton(c, confirm)
+			if !p.clear {
+				accept.AutoFocus()
+			}
+			if accept.Clicked() && p.open {
 				apply, p.open = true, false
 			}
 		})
 	})
 	panel.Label("表格粘贴预览").Padding(16).Gap(10).MaxWidth(w).MaxHeight(h).Size(w, h)
-	if !p.open && v.cellEdit == p.gesture.edit && v.cellEdit.paste == p {
+	if p.open {
+		return
+	}
+	if p.area != nil && v.tableRangePaste == p {
+		v.finishTableSelection(p, apply)
+		c.Invalidate()
+	} else if v.cellEdit != nil && v.cellEdit == p.gesture.edit && v.cellEdit.paste == p {
 		v.cellEdit.paste = nil
 		if apply {
+			p.gesture.action.paste = p.plan
 			_ = v.activateTableAction(p.gesture)
 		} else if v.draft == p.gesture.draft {
 			v.draft.Focus()
@@ -161,9 +202,16 @@ func (v *View) drawTablePaste(c *ui.Context) {
 	}
 }
 
+func (p *tablePastePreview) current(v *View) bool {
+	if p.area != nil {
+		return p.area.current(v)
+	}
+	return v.tableActionGestureCurrent(p.gesture) && v.draft.InputActionError() == nil
+}
+
 func (p *tablePastePreview) drawChanges(c *ui.Context) {
-	plan, anchor := p.gesture.action.paste, p.gesture.edit.target
-	details := []string{fmt.Sprintf("从第 %d 行第 %d 列起", anchor.row+1, anchor.column+1),
+	plan, anchor := p.plan, p.start
+	details := []string{fmt.Sprintf("从第 %d 行第 %d 列起", anchor.row+1, anchor.col+1),
 		fmt.Sprintf("%d 行 × %d 列", plan.Rows, plan.Columns)}
 	if plan.Overwrites > 0 {
 		details = append(details, fmt.Sprintf("覆盖 %d 格", plan.Overwrites))
@@ -181,7 +229,11 @@ func (p *tablePastePreview) drawChanges(c *ui.Context) {
 	}
 	ui.Row(c).FillWidth().Padding(0, 8).Gap(10).Children(func() {
 		ui.Text(c, "位置").Width(80).FontSize(12).TextColor(c.Theme().TextMuted)
-		for _, title := range []string{"原内容", "粘贴后"} {
+		after := "粘贴后"
+		if p.clear {
+			after = "清空后"
+		}
+		for _, title := range []string{"原内容", after} {
 			ui.Text(c, title).Grow(1).Width(0).FontSize(12).TextColor(c.Theme().TextMuted)
 		}
 	})
