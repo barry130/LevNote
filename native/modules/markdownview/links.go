@@ -249,6 +249,14 @@ func (v *View) richText(c *ui.Context, p previewSnapshot, row previewRow, value 
 
 func (v *View) inlineText(c *ui.Context, p previewSnapshot, row previewRow, value string, base int, inline []markdown.InlineSpan, quote bool) ui.Element {
 	mono := v.monoFont()
+	if p.buffer == nil {
+		// Draft projections have block-local coordinates. Render emphasis,
+		// but do not bind document links or merge unrelated note references.
+		if quote {
+			value, inline, _ = projectQuote(value, base, inline)
+		}
+		return ui.RichText(c, spans(value, base, inline, c.Theme(), mono)...)
+	}
 	block := p.doc.Blocks[row.block]
 	owner := block.Range
 	if row.item >= 0 {

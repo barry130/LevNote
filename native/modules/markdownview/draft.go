@@ -103,6 +103,7 @@ func (v *View) clearDraft() bool {
 	v.editing, v.editBase, v.editPanelHeight, v.draftError = -1, "", 0, nil
 	v.cellEdit, v.fencedDraft = nil, nil
 	v.tailDraft, v.writingError, v.revealWriting = nil, nil, false
+	v.liveWriting = nil
 	notify := v.resetCellDraftRecovery()
 	owner := v.draftOwner()
 
@@ -112,6 +113,8 @@ func (v *View) clearDraft() bool {
 	var releaseErrors []error
 	if draft != nil {
 		draft.OnChange = nil
+		draft.OnBoundaryKey = nil
+		draft.PlanLineKey = nil
 		releaseErrors = releaseDraftView(draft)
 	}
 	if notify != nil {
@@ -362,7 +365,7 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 		err = errors.New("文档当前只读，块草稿仍保留")
 	} else if v.host.Buffer.InGroup() {
 		err = text.ErrGroup
-	} else {
+	} else if !v.writingDraft() || !v.host.Buffer.FollowFieldHistory(v.draft.Buffer, v.syncedDraft, replace, source) {
 		err = v.host.Buffer.ReplaceUTF16(replace.Start(), replace.End(), source)
 	}
 	if err != nil {
@@ -373,6 +376,9 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 		receipt.blockCommitted = true
 	}
 	v.editGuard.Head += text.UTF16Len(source) - (replace.End() - replace.Start())
+	if v.tailDraft != nil && v.editBase == "" {
+		v.revealWriting = true
+	}
 	v.editBase, v.editVersion = value, v.host.Buffer.Version()
 	v.syncedDraft = v.draft.Buffer.ChangeStamp()
 	v.editSpan = text.Range{Anchor: replace.Start(), Head: replace.Start() + text.UTF16Len(source)}
@@ -390,6 +396,10 @@ func (v *View) syncDraftWithReceipt(receipt *draftFlushReceipt) error {
 }
 
 func (v *View) begin(_ int, block markdown.Block) {
+	v.beginAtItem(block, -1)
+}
+
+func (v *View) beginAtItem(block markdown.Block, item int) {
 	if v.host.ReadOnly || v.host.Buffer == nil {
 		return
 	}
@@ -421,22 +431,22 @@ func (v *View) begin(_ int, block markdown.Block) {
 		v.report(errDraftConflict)
 		return
 	}
-	prefix, err := buffer.SliceUTF16(0, span.Start())
+	start, end, err := buffer.ByteRange(span.Start(), span.End())
 	if err != nil {
 		v.report(err)
 		return
 	}
-	doc := markdown.Parse(buffer.String())
-	if doc.Partial {
+	doc, err := v.currentCompleteDocument()
+	if err != nil {
 		v.report(errors.New(partialSourceGuidance))
 		return
 	}
 	for index, candidate := range doc.Blocks {
-		if candidate.Kind != block.Kind || candidate.Range.Start != len(prefix) || candidate.Range.End != len(prefix)+len(current) {
+		if candidate.Kind != block.Kind || candidate.Range.Start != start || candidate.Range.End != end {
 			continue
 		}
-		field := candidate.TextRange
-		if candidate.Kind == markdown.BlockDocBlock || candidate.Kind == markdown.BlockDivider || candidate.Kind == markdown.BlockList {
+		field := writingField(candidate)
+		if candidate.Kind == markdown.BlockDocBlock || candidate.Kind == markdown.BlockDivider {
 			field = candidate.Range
 		}
 		if field.Start < candidate.Range.Start || field.End > candidate.Range.End || field.Start > field.End {
@@ -445,6 +455,9 @@ func (v *View) begin(_ int, block markdown.Block) {
 		}
 		if err := v.openDraft(index, candidate, doc, buffer, span, field, 2048, 0); err != nil {
 			v.report(err)
+		} else if candidate.Kind == markdown.BlockList && item >= 0 && item < len(candidate.Items) {
+			at := text.UTF16Len(doc.Raw()[field.Start:candidate.Items[item].TextRange.End])
+			v.draft.Reveal(at, at)
 		}
 		return
 	}
@@ -489,11 +502,19 @@ func (v *View) openDraft(index int, block markdown.Block, doc markdown.Document,
 	if err != nil || outerValue != raw[block.Range.Start:block.Range.End] {
 		return errDraftConflict
 	}
+	start, end, err := buffer.ByteRange(outer.Start(), outer.End())
+	if err != nil || start != block.Range.Start || end != block.Range.End {
+		return errDraftConflict
+	}
+	fieldSpan, err := buffer.UTF16Range(field.Start, field.End)
+	if err != nil {
+		return errDraftConflict
+	}
 	if err := v.prepareDraft(index, doc, buffer); err != nil {
 		return err
 	}
-	v.editSpan = text.Range{Anchor: text.UTF16Len(raw[:field.Start]), Head: text.UTF16Len(raw[:field.End])}
-	v.editGuard = text.Range{Anchor: text.UTF16Len(raw[:block.Range.Start]), Head: text.UTF16Len(raw[:block.Range.End])}
+	v.editSpan = fieldSpan
+	v.editGuard = text.Range{Anchor: outer.Start(), Head: outer.End()}
 	v.editBase = strings.Clone(raw[field.Start:field.End])
 	// Only a closing delimiter on its own line needs a separator. In
 	// $$x$$ even the line ending after the closing $$ is outside the field.
@@ -524,7 +545,9 @@ func (v *View) prepareDraft(index int, doc markdown.Document, buffer *text.Buffe
 	if buffer.Version() != version {
 		return errDraftConflict
 	}
-	v.setPreview(doc)
+	if !v.loaded || v.docBuffer != buffer || v.version != version || v.doc.Partial {
+		v.setPreview(doc)
+	}
 	v.version, v.docBuffer, v.loaded = version, buffer, true
 	v.editing, v.editVersion, v.editBuffer = index, version, buffer
 	return nil
@@ -548,6 +571,9 @@ func (v *View) mountDraft(kind markdown.BlockKind, shapeLimit int, panelHeight f
 	v.editPanelHeight = panelHeight
 	v.draft = draft
 	v.syncedDraft = draft.Buffer.ChangeStamp()
+	if v.writingDraft() {
+		v.configureWriting(draft, kind)
+	}
 	draft.Focus()
 }
 

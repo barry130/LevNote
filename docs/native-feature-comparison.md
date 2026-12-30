@@ -1,20 +1,20 @@
 # LevNote 原生版功能对照与验收路径
 
-2026 年 12 月 30 日更新至 LevNote 原生 Windows 版 R7。对标 Typora 1.14、MarkText、Obsidian、VS Code、Notepad++、Minder、draw.io 与 ImageGlass 等产品的具体操作。能力依据来自下方公开帮助、源代码和测试。实机与自动化复核对象为 LevNote。“待补”表示用户仍无法在当前原生应用中完成相应步骤。“本地边界”表示应用只处理本地内容。
+2026 年 12 月 31 日更新至 LevNote 原生 Windows 版 R7。对标 Typora 1.14、MarkText、Obsidian、VS Code、Notepad++、Minder、draw.io 与 ImageGlass 等产品的具体操作。能力依据来自下方公开帮助、源代码和测试。实机与自动化复核对象为 LevNote。“待补”表示用户仍无法在当前原生应用中完成相应步骤。“本地边界”表示应用只处理本地内容。
 
 ## Markdown 写作
 
-从 `Ctrl+N` 新建笔记。阅读视图中双击段落进入局部编辑，单击下方预览或按 `Ctrl+Enter` 结束。双击另一段可切换编辑目标。需要连续修改多个块、检查标记或处理未识别的语法时，按 `Ctrl+/` 打开源码。分屏让左侧源码与右侧渲染内容同时可见。快捷键以下按 Windows 表示。
+按 `Ctrl+N` 新建笔记后直接输入标题，在标题末尾按 Enter 写正文。打开空文件可点“开始书写”。双击已有段落即可编辑，在段首或段尾用方向键接着写，单击下方预览或按 `Ctrl+Enter` 结束。按 `Ctrl+/` 打开源码，可跨块选择文字或检查标记。分屏同时显示源码和阅读视图。快捷键以下按 Windows 表示。
 
 | Typora 中的操作 | LevNote 的入口和结果 | 范围或待补 |
 | --- | --- | --- |
-| 即时排版与源码切换 | 阅读区双击段落或标题，Ctrl+↑/↓ 切换到相邻段落或标题。到文末可续写，空草稿退出时原文不变。分屏时左侧源码按栏宽自动折行，右侧可跟随光标和滚动。回到单栏后沿用原换行设置 | 表格、列表等异类块之间的连续所见即所得编辑、跨块富文本选区待补 |
+| 即时排版与源码切换 | 阅读区边界方向键可在段落、标题、列表与引用间移动。上下键按折行后的位置移动，Ctrl+↑/↓ 直达相邻段落或标题。文末续写时输入首字才创建段落。分屏左侧自动折行，右侧可跟随光标和滚动 | 当前块按已确认的输入预览，限 32 KiB 内的普通写作内容。跨块富文本选区、表格与段落间连续编辑待补 |
 | 编辑显示 | 拖动分屏中线调宽，双击均分。底部 Aa 可选加宽源码、加宽预览或均分，也可调整编辑字号、换行、行号与括号引号自动配对 | 分屏比例按打开的标签独立保留，重新打开恢复均分。编辑偏好全局保存，Markdown 分屏始终折行 |
 | 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选择单行文字。可在设置里开关选区工具栏 | 位置与可见区域相关，命令面板也能操作 |
 | 段落、标题和水平线 | 支持井号标题、文字下方用等号或横线标记的两级标题、普通段落和分隔线。源码用 Ctrl+1 至 Ctrl+6 和 Ctrl+0 | 支持的标题会进入大纲、目录与章节移动 |
-| 引用与提示块 | Ctrl+Shift+Q 可设引用。用 `> [!TIP]` 等创建 NOTE、TIP、IMPORTANT、WARNING、CAUTION | 多层嵌套引用按源码复核 |
-| 有序、无序和任务列表 | Ctrl+Shift+7 或 8 切换列表样式。Enter 续写，空项退级，Tab 与 Shift+Tab 调整层级。点击复选框或用工作区汇总待办 | 单篇最多 4,096 项，嵌套最多 8 层 |
-| 粗体、斜体、下划线、删除线 | Ctrl+B、Ctrl+I、Ctrl+U、Alt+Shift+5。重复操作可取消。段落、标题和引用草稿共用按钮 | 源码空光标 Ctrl+B 切换侧栏。用 F1 搜索“Markdown 粗体”可插入空标记 |
+| 引用与提示块 | Ctrl+Shift+Q 可设引用。行首引用用 Enter 续写，空行再按 Enter 退出一级。用 `> [!TIP]` 等创建 NOTE、TIP、IMPORTANT、WARNING、CAUTION | 多层嵌套引用按源码复核 |
+| 有序、无序和任务列表 | Ctrl+Shift+7 或 8 切换列表样式。双击列表项定位到该项末尾。Enter 续写，空项退级，Tab 与 Shift+Tab 调整层级。点击复选框或用工作区汇总待办 | 单篇最多 4,096 项，嵌套最多 8 层 |
+| 粗体、斜体、下划线、删除线 | Ctrl+B、Ctrl+I、Ctrl+U、Alt+Shift+5。重复操作可取消。段落、标题、列表和引用草稿共用按钮 | 源码空光标 Ctrl+B 切换侧栏。用 F1 搜索“Markdown 粗体”可插入空标记 |
 | 行内代码、高亮、上标、下标 | Ctrl+E、Ctrl+M、Ctrl+Shift+=、Ctrl+=。可输入 `==重点==`、`x^2^`、`H~2~O` | 上下标简写限单个无空格片段。行内格式命令拒绝跨行、歧义或受保护内容 |
 | 换行、HTML 和键帽 | 支持换行标签以及无属性的 u、kbd、sup、sub 纯文本标签。HTML 输出对内容转义 | 原始 HTML、脚本、音视频和网页嵌入不作为可执行内容加载 |
 | 代码围栏 | 支持反引号和波浪号围栏。阅读区提供折叠、行号与复制，复制保留原始行尾 | 代码块超过 16 KiB 或 1,024 行时停用行号。语言范围见下文 |
@@ -82,7 +82,7 @@
 
 | 对照项目 | 在 LevNote 中能直接完成的操作 | 差距与取舍 |
 | --- | --- | --- |
-| [MarkText][marktext] | 编辑和预览 Markdown，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨块即时编辑、KaTeX 兼容性和 emoji 短码待补 |
+| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨块富文本选区、KaTeX 兼容性和 emoji 短码待补 |
 | [QOwnNotes][qown] | 用 Ctrl+K 或 `[[` 搜索笔记。`[[笔记#标题\|别名]]` 可按标题跳转，Alt+左右方向键回退和前进。关系面板可查看来链、去链和共同标签 | 全库重命名联动、拼写与语法检查待补。远端版本和同步属于本地边界 |
 | [VNote][vnote] | 在同一窗口里打开 Markdown、代码、导图和图纸，用统一搜索进入不同格式 | AsciiDoc、Typst 和独立富文本文档待补 |
 | [Logseq][logseq] | 按任务和分层标签检索，查看当前笔记周围的关系图。可把检索结果汇成带来源的草稿 | 以文件和标题为定位单位。持久化块数据库和动态查询语言待补 |
@@ -123,7 +123,7 @@
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找、跨文件逐项替换和改名联动更新引用 |
-| MarkText 在块边缘用方向键跨段，Typora 支持表格末格续行。[跨段用例][markArrows]、[表格][table] | 双击标题，Ctrl+↓ 写正文，再到文末续写。双击表头，一直按 Tab 到新增行，退出后保存重开 | 高。普通方向键跨块、列表与引用的连续编辑、跨块统一选区 |
+| MarkText 在块边缘用方向键跨段，Typora 支持表格末格续行。[跨段用例][markArrows]、[表格][table] | 新建后输入标题，按 Enter 写正文。双击任务列表续行，按右键进入引用，保存后撤销，检查原始换行。双击表头，一直按 Tab 到新增行，退出后保存重开 | 高。跨块统一选区、段落拆分与合并 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
 | Obsidian 支持文件路径和大小写操作符，VS Code 支持包含及排除规则。[笔记搜索][obsSearch]、[跨文件搜索][vsSearch] | 在工作区新旧文档中搜索同一词，排除归档，固定查询。重启后复用条件，点击匹配定位，提取结果 | 高。带预览和逐项确认的跨文件替换、笔记改名联动更新引用 |
@@ -137,7 +137,7 @@
 ## 复核入口
 
 - 检查[定时版本](../native/app/timed_versions_test.go)、[版本对比与撤销](../native/app/version_compare_test.go)、[模板和日记](../native/app/note_templates_test.go)、[搜索条件](../native/app/library_filter_test.go)、[行书签](../native/app/line_bookmarks_test.go)与[快捷键](../native/app/shortcut_settings_test.go)。
-- 检查[跨段写作](../native/app/markdown_writing_flow_test.go)、[表格导航](../native/modules/markdownview/table_navigation_test.go)、[表格交换](../native/app/table_exchange_test.go)与[富文本转换](../native/formats/markdown/clipboard_test.go)。
+- 检查[新建与连续编辑](../native/app/markdown_writing_app_test.go)、[跨段定位与实时预览](../native/modules/markdownview/writing_navigation_test.go)、[表格导航](../native/modules/markdownview/table_navigation_test.go)、[表格交换](../native/app/table_exchange_test.go)与[富文本转换](../native/formats/markdown/clipboard_test.go)。
 - 检查[阅读方案](../native/app/reading_presets_test.go)、[导出主题](../native/app/reading_export_test.go)、[PDF](../native/app/pdf_export_windows_test.go)、[PDF 与 DOCX 的引用和提示块](../native/app/quote_reference_export_windows_test.go)、[OPML](../native/app/opml_test.go)、[图纸页面](../native/app/drawio_pages_test.go)与[PNG](../native/app/image_export_png_test.go)。
 
 - Markdown 语法、原文范围及链接见 [解析器](../native/formats/markdown/parser.go) 与 [阅读视图](../native/modules/markdownview/view.go)。使用 [源码格式测试](../native/app/r5_app_markdown_source_format_test.go) 复核快捷键、组合输入、换行和撤销。

@@ -102,7 +102,7 @@ const listPrefixWindow = 1024
 
 // The text model indexes LF. Lexical line starts also include bare CR, and
 // the separator on the current line takes precedence over the preceding one.
-func (e *ListEditor) row(start int) (listRow, bool) {
+func (e *ListEditor) row(start int, quotes bool) (listRow, bool) {
 	end := min(e.buffer.LenUTF16(), start+listPrefixWindow)
 	value, err := e.buffer.SliceUTF16(start, end)
 	if err == text.ErrSurrogate {
@@ -135,6 +135,22 @@ func (e *ListEditor) row(start int) (listRow, bool) {
 		}
 	} else {
 		row.eol = "\n"
+	}
+	if quotes && strings.HasPrefix(value, ">") {
+		// Preserve each quote level and its original gap. A blank marker
+		// steps out one level, including the compact ">>" spelling.
+		endPrefix := 0
+		for endPrefix < len(value) && value[endPrefix] == '>' {
+			endPrefix++
+			for endPrefix < len(value) && (value[endPrefix] == ' ' || value[endPrefix] == '\t') {
+				endPrefix++
+			}
+		}
+		if endPrefix == len(value) && row.next < 0 && end < e.buffer.LenUTF16() {
+			return listRow{}, false
+		}
+		row.listPrefix = listPrefix{marker: value[:endPrefix], number: -1, empty: endPrefix == len(value)}
+		return row, true
 	}
 	prefix, ok := readListPrefix(value)
 	// A cut at the prefix boundary cannot prove an empty item or task.
@@ -192,6 +208,16 @@ func (e *ListEditor) insideCRLF(pos int) bool {
 // PlanEnter replaces only selected label text, or the entire prefix of a
 // genuinely empty item. A suffix to the right of the caret is never discarded.
 func (e *ListEditor) PlanEnter() (text.LineEditPlanSet, bool, error) {
+	return e.planEnter(false, "")
+}
+
+// PlanMarkdownEnter continues ordinary quotes in addition to list items.
+// Both use the same fence checkpoints, CRLF checks and atomic selection plan.
+func (e *ListEditor) PlanMarkdownEnter(defaultEnding string) (text.LineEditPlanSet, bool, error) {
+	return e.planEnter(true, defaultEnding)
+}
+
+func (e *ListEditor) planEnter(quotes bool, defaultEnding string) (text.LineEditPlanSet, bool, error) {
 	e.sync()
 	set := e.buffer.SelectionSet()
 	plan := text.LineEditPlanSet{After: set}
@@ -210,13 +236,17 @@ func (e *ListEditor) PlanEnter() (text.LineEditPlanSet, bool, error) {
 				return text.LineEditPlanSet{}, false, nil
 			}
 		}
-		row, ok := e.row(s.start)
+		row, ok := e.row(s.start, quotes)
 		if !ok {
 			return text.LineEditPlanSet{}, false, nil
 		}
+		if row.start == 0 && row.next < 0 && (defaultEnding == "\r\n" || defaultEnding == "\r") {
+			row.eol = defaultEnding
+		}
 		prefixEnd := s.start + row.length()
 		minimum := prefixEnd
-		if row.empty {
+		quote := strings.HasPrefix(row.marker, ">")
+		if row.empty && !quote {
 			// A caret in trailing whitespace still ends the empty item. Keep
 			// the marker and the checkbox themselves protected from splitting.
 			minimum = s.start + len(row.indent) + len(row.marker) + 1
@@ -230,7 +260,9 @@ func (e *ListEditor) PlanEnter() (text.LineEditPlanSet, bool, error) {
 		edit := text.Replacement{Start: r.Start(), End: r.End()}
 		if row.empty {
 			edit.Start, edit.End = s.start, prefixEnd
-			if row.indent != "" {
+			if quote {
+				edit.Text = row.marker[:strings.LastIndexByte(row.marker, '>')]
+			} else if row.indent != "" {
 				step := e.step(row, true)
 				edit.Text = strings.TrimSuffix(row.indent, step) + row.marker + row.gap + row.task
 			}
@@ -267,7 +299,7 @@ func (e *ListEditor) PlanIndent(outdent bool) (text.LineEditPlanSet, bool, error
 		}
 		var step string
 		for start := s.start; ; {
-			row, ok := e.row(start)
+			row, ok := e.row(start, false)
 			if !ok || rows >= text.MaxSelections {
 				return text.LineEditPlanSet{}, false, nil
 			}

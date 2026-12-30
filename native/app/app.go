@@ -49,6 +49,7 @@ type Tab struct {
 	readingStyle            session.ReadingStyle
 	revealReadingCaret      bool
 	reading                 readingPosition
+	startTemplate           text.ChangeStamp
 	splitDraft              text.BaselineID
 	sourcePercent           float32
 	Warning                 string
@@ -904,7 +905,10 @@ func (a *App) NewDocument(kind string) {
 			value = adapter.Template()
 		}
 	}
-	a.add(document.New(value), name, "")
+	tab := a.add(document.New(value), name, "")
+	if kind == "markdown" && tab != nil && tab.Mode == "preview" {
+		tab.startTemplate = tab.Doc.Buffer.ChangeStamp()
+	}
 }
 
 // NewFromPlugin creates from a shipped template under the currently enabled

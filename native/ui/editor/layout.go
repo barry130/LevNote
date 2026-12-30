@@ -253,6 +253,82 @@ func (e *Editor) visualLineOf(line, column int) int {
 	return e.visualBase(line) + l.caretRow(column-l.windowStart, e.affinity)
 }
 
+// ContentHeight uses measured wraps and a single row for lines that have
+// not been laid out yet. A small host field can cap this at its viewport.
+func (e *Editor) ContentHeight() float32 {
+	if e.cachedBuffer != e.Buffer || e.version != e.Buffer.Version() {
+		return float32(e.Buffer.LineCount())*e.rowHeight() + 24
+	}
+	return e.scrollHeight()
+}
+
+// FieldColumn holds only visual coordinates, never a reference to the
+// retiring editor. A zero value requests ordinary start/end positioning.
+type FieldColumn struct {
+	width, x float32
+}
+
+// EdgeColumn tests the first/last wrapped row. The caller may exclude a
+// terminal separator. Use only previously measured geometry on this input
+// path so probing a key cannot report a layout error or change the client.
+func (e *Editor) EdgeColumn(first bool, end int) (FieldColumn, bool) {
+	at := e.Buffer.Selection().Head
+	atEdge := first && at == 0 || !first && at >= end
+	line, column, err := e.Buffer.LineColumn(at)
+	if err != nil || first && line != 0 {
+		return FieldColumn{}, false
+	}
+	if !first {
+		last, _, err := e.Buffer.LineColumn(end)
+		if err != nil || line != last {
+			return FieldColumn{}, atEdge
+		}
+	}
+	layout, ok := e.cache[line]
+	if !ok || e.cachedBuffer != e.Buffer || e.version != e.Buffer.Version() {
+		return FieldColumn{}, atEdge
+	}
+	local := column - layout.windowStart
+	units := text.UTF16Len(layout.value)
+	if local < 0 || local > units {
+		return FieldColumn{}, atEdge
+	}
+	row := layout.caretRow(local, e.affinity)
+	if first && (layout.windowStart != 0 || row != 0) ||
+		!first && (layout.windowStart+units != layout.totalUnits || row != layout.rows-1) {
+		return FieldColumn{}, false
+	}
+	x := e.desiredX
+	if !e.hasDesiredX {
+		x = layout.layout.CaretAt(ui.TextCaretPosition{Index: local, Affinity: e.affinity}).X
+	}
+	return FieldColumn{width: e.width, x: x}, true
+}
+
+// EnterField positions a newly mounted plain-text field in the same pane.
+// Keep the desired pixel column across short rows, while keeping list and
+// quote prefixes outside the landing area. Long segmented lines use the
+// normal boundary reveal and are shaped only by their first paint.
+func (e *Editor) EnterField(start, end int, last bool, column FieldColumn) {
+	at := start
+	if last {
+		at = end
+	}
+	line, offset, err := e.Buffer.LineColumn(at)
+	span, spanErr := e.Buffer.LineRange(line)
+	if column.width == 0 || err != nil || spanErr != nil || span.End()-span.Start() > e.shapingLimit() {
+		e.Reveal(at, at)
+		return
+	}
+	e.width = column.width
+	layout := e.lineAt(line, offset)
+	row := layout.lines[layout.rowAt(offset)].Rect
+	position := layout.layout.PositionAt(ui.Point{X: column.x, Y: row.Y + row.H/2})
+	at = max(start, min(end, span.Start()+position.Index))
+	e.Reveal(at, at)
+	e.affinity, e.desiredX, e.hasDesiredX = position.Affinity, column.x, true
+}
+
 // sourceRevealLayout prepares navigation geometry for one fixed Buffer. Shape
 // and fold state are detached. Compatible row maps are read-only bases until
 // callback-free commit; only the revealed line and O(log N) Fenwick delta nodes

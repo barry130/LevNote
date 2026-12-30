@@ -51,6 +51,12 @@ type Editor struct {
 	// must only plan against the current buffer on the UI thread. Returning
 	// false leaves single-selection editing to the ordinary key handler.
 	PlanLineKey func(ui.InputEvent) (text.LineEditPlanSet, bool, error)
+	// OnBoundaryKey lets a focused field move to a neighbouring field on
+	// arrows or Enter. A handled key may retire the active input client.
+	OnBoundaryKey func(ui.Key) bool
+	// Detached fields may have no local separator. The enclosing document
+	// provides its nearest one until a line ending exists in the field.
+	DefaultLineEnding string
 	// AutoPair opts a source editor into paired native typing. MarkdownPairs
 	// adds Markdown selection wrappers when AutoPair is enabled.
 	AutoPair      bool
@@ -1025,6 +1031,8 @@ func (e *Editor) newlineInputAction(a *inputAction) {
 	} else if line > 0 {
 		previous, _ := e.Buffer.LineRange(line - 1)
 		newline, _ = e.Buffer.SliceUTF16(previous.End(), span.Start())
+	} else if e.DefaultLineEnding == "\r\n" || e.DefaultLineEnding == "\r" {
+		newline = e.DefaultLineEnding
 	}
 	value := newline + indentation.String()
 	if e.composing {
@@ -1294,6 +1302,17 @@ func (e *Editor) HandleInput(ev ui.InputEvent) bool {
 	if action, recognized := sourceActionKey(ev); recognized && e.sourceActionHandler != nil {
 		e.dispatchSourceAction(e.sourceActionBinding, action, ev.Repeat)
 		return true
+	}
+	if e.OnBoundaryKey != nil && ev.Kind == ui.InputKeyDown && ev.Mods == 0 {
+		switch ev.Key {
+		case ui.KeyUp, ui.KeyDown, ui.KeyLeft, ui.KeyRight, ui.KeyEnter:
+			// Candidate selection belongs to the IME. Dispatch before opening
+			// an input action so retiring this client cannot publish a late edit.
+			if e.CompositionActive() || e.OnBoundaryKey(ev.Key) {
+				e.services.Invalidate()
+				return true
+			}
+		}
 	}
 	a := e.beginInputAction()
 	handled := e.handleInputAction(a, ev)

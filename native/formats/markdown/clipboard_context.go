@@ -25,7 +25,10 @@ func CheckClipboardRange(source string, span SourceRange, paste bool) error {
 	return checkExchangeRange(source, span)
 }
 
-func clipboardLineEnding(source string, start int) string {
+// LineEndingAt prefers the separator on the line containing the UTF-8
+// position, then the preceding one for a final unterminated line.
+func LineEndingAt(source string, start int) string {
+	start = max(0, min(start, len(source)))
 	if i := strings.IndexAny(source[start:], "\r\n"); i >= 0 {
 		at := start + i
 		if strings.HasPrefix(source[at:], "\r\n") {
@@ -46,7 +49,7 @@ func PlanClipboardPaste(source string, span SourceRange, fragment []byte) (strin
 	if err := CheckClipboardRange(source, span, true); err != nil {
 		return "", err
 	}
-	value, err := ClipboardMarkdown(fragment, clipboardLineEnding(source, span.Start))
+	value, err := ClipboardMarkdown(fragment, LineEndingAt(source, span.Start))
 	if err != nil {
 		return "", err
 	}

@@ -1185,6 +1185,8 @@ func (a *App) shortcuts(c *ui.Context) {
 	}
 }
 func (a *App) documentView(c *ui.Context, t *Tab) {
+	template := t.startTemplate
+	t.startTemplate = text.ChangeStamp{}
 	if t.isBinary() {
 		a.binaryDocumentView(c, t)
 		return
@@ -1414,6 +1416,15 @@ func (a *App) documentView(c *ui.Context, t *Tab) {
 			bindingAfter.stamp != mountDocBuffer.ChangeStamp() ||
 			!mountEntryAfterBindCurrent() {
 			return
+		}
+		if template != (text.ChangeStamp{}) && template == mountStamp && mountMode == "preview" &&
+			t.Mode == mountMode && t.Doc.Path == "" && !t.Doc.ReadOnly && !t.Editor.ReadOnly {
+			if starter, ok := createdView.(editor.TemplateEditor); ok {
+				starter.EditTemplate()
+				if !mountEntryAfterBindCurrent() {
+					return
+				}
+			}
 		}
 	}
 	if a.library.position != nil || t.revealReadingCaret {

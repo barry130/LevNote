@@ -83,7 +83,7 @@ func PlanTSVPaste(source string, span SourceRange, data []byte) (string, error) 
 	}
 	value := string(data)
 	value = strings.TrimSuffix(value, tableRowEnding(value))
-	ending := clipboardLineEnding(source, span.Start)
+	ending := LineEndingAt(source, span.Start)
 	value = strings.NewReplacer("\r\n", ending, "\r", ending, "\n", ending).Replace(value)
 	if tableRowEnding(value) != "" {
 		return "", errors.New("TSV 末行为空，请只复制有数据的区域")

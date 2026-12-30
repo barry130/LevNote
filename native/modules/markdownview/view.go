@@ -44,6 +44,7 @@ type View struct {
 	editBase                       string
 	fencedDraft                    *fencedDraft
 	tailDraft                      *writingTail
+	liveWriting                    *writingPreview
 	writingError                   error
 	revealWriting                  bool
 	editPanelHeight                float32
@@ -101,6 +102,7 @@ type View struct {
 	tableViewport                  float32
 	tableViewportKnown             bool
 	readingWidth                   float32
+	readingHeight                  float32
 	tableWindowWidth               float32
 	tableWindowHeight              float32
 	tableWindowKnown               bool
@@ -467,6 +469,10 @@ func (v *View) Draw(c *ui.Context) {
 	if v.hasTables || v.draft != nil {
 		pane.Draw(func(_ *ui.Painter, r ui.Rect) {
 			paneY = r.Y
+			if v.readingHeight != r.H {
+				v.readingHeight = r.H
+				c.Invalidate()
+			}
 			if compact := r.H > 0 && r.H <= 360; v.hasTables && compact != v.tablePaneCompact {
 				v.tablePaneCompact = compact
 				c.Invalidate()
@@ -585,23 +591,43 @@ func (v *View) Draw(c *ui.Context) {
 			return
 		}
 		if len(v.doc.Blocks) == 0 && v.draft == nil {
-			message := "文档为空。用下方的 / 快速插入，或切到源码开始书写。"
-			if v.host.ReadOnly {
-				message = "文档为空。"
+			if !v.host.ReadOnly && v.host.Buffer.LenBytes() == 0 {
+				ui.Row(c).Padding(16, padX).Children(func() {
+					if ui.Button(c, "开始书写").Height(32).Radius(7).Clicked() {
+						v.startEmptyDocument()
+						c.Invalidate()
+					}
+				})
+			} else {
+				message := "文档为空。"
+				if v.host.Buffer.LenBytes() > 0 {
+					message = "没有可预览的内容块。完整原文仍保留，请切到源码视图查看。"
+				}
+				ui.Text(c, message).Padding(16, padX).FontSize(14).TextColor(c.Theme().TextMuted)
 			}
-			if v.host.Buffer.LenBytes() > 0 {
-				message = "没有可预览的内容块。完整原文仍保留，请切到源码视图查看。"
-			}
-			ui.Text(c, message).Padding(16, padX).FontSize(14).TextColor(c.Theme().TextMuted)
 		}
 		// Input is applied during widget construction. A task activation may
 		// flush a draft and invalidate the next preview, but this pass continues
 		// to use one immutable parser/row snapshot and its original identities.
 		preview := previewSnapshot{v.doc, v.rows, v.docBuffer, v.version}
+		writing, epoch := v.writingPreviewForFrame(), v.tableActionEpoch
 		// Keep the top inset outside the scrollport. Otherwise ScrollTo(Start)
 		// leaves a sliver of the previous row visible on each restore.
-		list := ui.List(c.Key("preview-list"), v.list, len(preview.rows)).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
-			ItemKey(func(i int) any { return preview.rows[i].id }).Rows(func(row ui.ListRow) { v.drawPreviewRow(row.Context, preview, row.Index) })
+		list := ui.List(c.Key("preview-list"), v.list, writing.count(len(preview.rows))).Grow(1).MinHeight(0).Clip().TrackScroll(&v.scroll).Margin(9, 0, 0, 0).Padding(0, padX, 13, padX).Gap(0).
+			ItemKey(func(i int) any {
+				index, live := writing.origin(i)
+				if live {
+					return writingRowKey{epoch, i - index}
+				}
+				return preview.rows[index].id
+			}).Rows(func(row ui.ListRow) {
+			index, live := writing.origin(row.Index)
+			if live {
+				v.drawWritingRow(row.Context, writing.content, row.Index-index)
+				return
+			}
+			v.drawPreviewRow(row.Context, preview, index)
+		})
 		if compactCell {
 			// Give the draft its natural height first. The virtualized preview
 			// receives the rest instead of competing using all its rows' heights.
@@ -689,6 +715,11 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 	if editorHeight <= 0 {
 		editorHeight = max(48, min(80, float32(draft.Buffer.LineCount())*22+24))
 	}
+	writing := v.writingDraft()
+	maxWritingHeight := min(float32(182), max(55, v.readingHeight-275))
+	if writing {
+		editorHeight = min(maxWritingHeight, max(52, draft.ContentHeight()))
+	}
 	var panel ui.Element
 	if compact {
 		// A short pane still shows a full-height field and full-size actions.
@@ -712,6 +743,15 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		draft.ReadOnly = v.host.ReadOnly && !v.pendingDraft()
 		revealActions := false
 		draftBox := ui.Box(c).Height(editorHeight)
+		if writing {
+			draftBox.DrawOver(func(_ *ui.Painter, _ ui.Rect) {
+				// Wrapped row counts settle only after the field is painted at
+				// its current width. Resize on the next frame if needed.
+				if v.ownsDraft(owner) && editorHeight != min(maxWritingHeight, max(52, draft.ContentHeight())) {
+					c.Invalidate()
+				}
+			})
+		}
 		v.bindInlineDraftKeys(c, draftBox, draft)
 		v.bindSlashDraftKeys(c, draftBox, draft)
 		if v.ownsDraft(owner) {
@@ -804,10 +844,7 @@ func (v *View) drawDraft(c *ui.Context, compact bool) {
 		} else if v.pendingDraft() {
 			ui.Text(c, "输入仍在草稿中；保存或完成编辑时写回").FontSize(11).TextColor(c.Theme().TextMuted)
 		} else if v.writingDraft() && !v.host.ReadOnly {
-			hint := "修改已同步到文档 · Ctrl+↑/↓ 切换段落或标题，文末续写"
-			if v.tailDraft != nil && v.editBase == "" {
-				hint = "在文末续写，输入后创建段落 · Ctrl+↑ 返回上一块"
-			}
+			hint := v.writingHint()
 			ui.Text(c, hint).SingleLine().Tooltip(hint).FontSize(11).TextColor(c.Theme().TextMuted)
 		} else {
 			ui.Text(c, "修改已同步到文档").FontSize(11).TextColor(c.Theme().TextMuted)

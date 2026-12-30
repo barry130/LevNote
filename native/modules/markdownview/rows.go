@@ -161,23 +161,27 @@ func (v *View) setPreview(doc markdown.Document) {
 	v.doc, v.rows = doc, rows
 }
 
-func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int) {
-	v.frameRows++
-	entry := preview.rows[index]
-	block := preview.doc.Blocks[entry.block]
-	// Keep spacing on the individual blocks so grid rows can meet without
-	// a strip of document background between them.
+func (v *View) proseRow(c *ui.Context) ui.Element {
 	paddingY := float32(6)
 	if v.appearance.ParagraphGap > 0 {
 		paddingY = v.appearance.ParagraphGap / 2
 	}
-	if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" &&
-		tableRowUsableForGrid(v, len(block.Table.Alignments)) {
-		paddingY = 0
-	}
 	row := ui.Column(c).Padding(paddingY, 8).Gap(4)
 	if v.appearance.ProseFont != "" {
 		row.Font(v.appearance.ProseFont)
+	}
+	return row
+}
+
+func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int) {
+	v.frameRows++
+	entry := preview.rows[index]
+	block := preview.doc.Blocks[entry.block]
+	row := v.proseRow(c)
+	// Grid rows meet without a strip of document background between them.
+	if entry.tableRow >= 0 && block.Kind == markdown.BlockTable && block.Table.Problem == "" &&
+		tableRowUsableForGrid(v, len(block.Table.Alignments)) {
+		row.Padding(0, 8)
 	}
 	if block.Kind == markdown.BlockFrontMatter {
 		row.KeepFocus()
@@ -205,7 +209,7 @@ func (v *View) drawPreviewRow(c *ui.Context, preview previewSnapshot, index int)
 					v.report(err)
 				}
 			} else {
-				v.begin(entry.block, block)
+				v.beginAtItem(block, entry.item)
 			}
 			return true
 		}

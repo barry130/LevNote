@@ -180,7 +180,17 @@ func (v *View) NoteViewportForSession() (int, bool) {
 		return 0, false
 	}
 	first, last := v.list.Visible()
-	if first < 0 || first > last || first >= len(v.rows) {
+	if first < 0 || first > last {
+		return 0, false
+	}
+	if p := v.liveWriting; p != nil && p.version == buffer.Version() && len(p.content.rows) != 0 {
+		index, live := p.origin(first)
+		if live {
+			return v.editGuard.Start(), true
+		}
+		first = index
+	}
+	if first >= len(v.rows) {
 		return 0, false
 	}
 	row := v.rows[first]

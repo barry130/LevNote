@@ -141,7 +141,10 @@ func (v *View) listItem(c *ui.Context, b markdown.Block, i int, target taskTarge
 		if item.Task == nil || item.Ordered || item.Depth == 0 && b.Ordered {
 			ui.Text(c, prefix).Width(24)
 		}
-		if item.Task != nil {
+		if item.Task != nil && preview.buffer == nil {
+			checked := item.Task.Checked
+			ui.Checkbox(c.Key("draft-task"), &checked, "").Label(taskName(item)).Disabled(true)
+		} else if item.Task != nil {
 			v.taskCheckbox(c, item, target)
 		}
 		if len(item.Text) > maxPreviewBlockBytes {

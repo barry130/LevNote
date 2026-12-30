@@ -68,6 +68,44 @@ func TestListEditKeys(t *testing.T) {
 	}
 }
 
+func TestMarkdownEnterContinuesAndExitsQuotes(t *testing.T) {
+	for _, tc := range []struct{ before, after string }{
+		{"> 甲🙂|乙", "> 甲🙂\n> |乙"},
+		{"序\r\n> > 引用|", "序\r\n> > 引用\r\n> > |"},
+		{">>无间隔|\r末尾", ">>无间隔\r>>|\r末尾"},
+		{">\t>  |\r\n末尾", ">\t|\r\n末尾"},
+		{">> |", ">|"},
+		{"> |\n末尾", "|\n末尾"},
+		{"> [!NOTE] 标签|", "> [!NOTE] 标签\n> |"},
+		{"- [x] 处理|", "- [x] 处理\n- [ ] |"},
+	} {
+		before, pos := listCaret(t, tc.before)
+		want, caret := listCaret(t, tc.after)
+		b := text.New(before)
+		if err := b.SetSelection(pos, pos); err != nil {
+			t.Fatal(err)
+		}
+		plan, ok, err := NewListEditor(b).PlanMarkdownEnter("")
+		if err != nil || !ok || !plan.Changed {
+			t.Fatalf("Enter declined %q: %v", before, err)
+		}
+		applyListPlan(t, b, plan, want)
+		if b.Selection() != (text.Range{Anchor: caret, Head: caret}) {
+			t.Fatalf("after %q: caret %v, expected %d", before, b.Selection(), caret)
+		}
+	}
+	for _, marked := range []string{"~~~markdown\n> 代码|", "普通文字|", "    > 缩进代码|", ">| 引用", "> " + strings.Repeat(" ", listPrefixWindow) + "|文字"} {
+		before, pos := listCaret(t, marked)
+		b := text.New(before)
+		if err := b.SetSelection(pos, pos); err != nil {
+			t.Fatal(err)
+		}
+		if _, ok, err := NewListEditor(b).PlanMarkdownEnter(""); ok || err != nil {
+			t.Fatalf("unexpected quote continuation %q: %v", marked, err)
+		}
+	}
+}
+
 func TestListEditLongLabelLocalSeparators(t *testing.T) {
 	for _, eol := range []string{"\n", "\r", "\r\n"} {
 		label := "🙂\n- a" + strings.Repeat("🙂", 40000)

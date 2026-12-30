@@ -27,6 +27,10 @@ type Flusher interface{ Flush() error }
 // input is composing text in a rich view.
 type Composer interface{ CompositionActive() bool }
 
+// TemplateEditor starts input on the first presentation of a newly created
+// template. Opening a file or restoring a session never requests this focus.
+type TemplateEditor interface{ EditTemplate() }
+
 // HostFindFocusGuard is an optional, UI-thread-only View admission check for
 // host Find focus. It must be a pure, repeatable observation: it must not flush
 // or settle input, move/cancel focus, mutate drafts, or establish source target

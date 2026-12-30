@@ -123,6 +123,8 @@ type Buffer struct {
 	selectionGeneration          uint64
 	version                      uint64
 	changeStamp                  ChangeStamp
+	replayFrom                   ChangeStamp
+	replayedRedo                 bool
 	hash                         uint64
 	undo, redo                   []transaction
 	group                        *transaction
@@ -307,6 +309,36 @@ func (b *Buffer) ByteRange(start, end int) (int, int, error) {
 		return 0, 0, err
 	}
 	return left, right, nil
+}
+
+// UTF16Range maps current UTF-8 parser offsets back to editor positions.
+// Prefix counts cover all preceding pieces, so even navigation near EOF
+// only scans the pieces containing the two endpoints.
+func (b *Buffer) UTF16Range(start, end int) (Range, error) {
+	if start < 0 || start > end || end > b.bytes {
+		return Range{}, ErrRange
+	}
+	position := func(offset int) (int, bool) {
+		if offset == b.bytes {
+			return b.units, true
+		}
+		index := b.pieceAtByte(offset)
+		p, prefix := b.pieces[index], b.prefix[index]
+		at := p.start + offset - prefix.bytes
+		if !utf8.RuneStart(p.data.value[at]) {
+			return 0, false
+		}
+		return prefix.units + UTF16Len(p.data.value[p.start:at]), true
+	}
+	left, ok := position(start)
+	if !ok {
+		return Range{}, ErrUTF8
+	}
+	right, ok := position(end)
+	if !ok {
+		return Range{}, ErrUTF8
+	}
+	return Range{Anchor: left, Head: right}, nil
 }
 
 // CheckReplaceSize preflights one edit in a caller's planned sequence. The
@@ -560,6 +592,36 @@ func (b *Buffer) CancelGroup() bool {
 }
 func (b *Buffer) CanUndo() bool { return b.group == nil && len(b.undo) > 0 }
 func (b *Buffer) CanRedo() bool { return b.group == nil && len(b.redo) > 0 }
+
+// FollowFieldHistory keeps a live, independently edited field in step with
+// its document. A local undo/redo must correspond to precisely one host
+// replacement; otherwise the caller must use the ordinary edit path.
+func (b *Buffer) FollowFieldHistory(field *Buffer, since ChangeStamp, span Range, value string) bool {
+	if field == nil || field == b || field.InGroup() || b.InGroup() ||
+		since == (ChangeStamp{}) || field.replayFrom != since {
+		return false
+	}
+	stack := b.undo
+	if field.replayedRedo {
+		stack = b.redo
+	}
+	if len(stack) == 0 || len(stack[len(stack)-1].edits) != 1 {
+		return false
+	}
+	edit := stack[len(stack)-1].edits[0]
+	from, to := edit.next, edit.old
+	if field.replayedRedo {
+		from, to = edit.old, edit.next
+	}
+	if edit.start != span.Start() || edit.start+UTF16Len(from) != span.End() || value != to {
+		return false
+	}
+	if field.replayedRedo {
+		return b.Redo()
+	}
+	return b.Undo()
+}
+
 func (b *Buffer) Undo() bool {
 	if !b.CanUndo() {
 		return false
@@ -575,7 +637,9 @@ func (b *Buffer) Undo() bool {
 	b.setSelections(t.before, t.beforeSelections, true)
 	b.redo = append(b.redo, t)
 	if t.confirmedChange {
+		before := b.changeStamp
 		b.advanceConfirmedChange()
+		b.replayFrom, b.replayedRedo = before, false
 	}
 	return true
 }
@@ -593,11 +657,14 @@ func (b *Buffer) Redo() bool {
 	b.setSelections(t.after, t.afterSelections, true)
 	b.undo = append(b.undo, t)
 	if t.confirmedChange {
+		before := b.changeStamp
 		b.advanceConfirmedChange()
+		b.replayFrom, b.replayedRedo = before, true
 	}
 	return true
 }
 func (b *Buffer) ResetHistory() {
+	b.replayFrom = ChangeStamp{}
 	if b.group != nil || b.composition != nil {
 		b.invalidateChangeBaseline()
 	}
@@ -642,6 +709,7 @@ func (b *Buffer) retainedHistoryBytes() (int, bool) {
 	return n, false
 }
 func (b *Buffer) commit(t transaction) {
+	b.replayFrom = ChangeStamp{}
 	t.confirmedChange = b.transactionChangesBytes(t, nil)
 	if t.confirmedChange {
 		b.advanceConfirmedChange()

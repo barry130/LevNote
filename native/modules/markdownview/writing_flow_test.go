@@ -26,7 +26,7 @@ func TestWritingFlowHeadingAndParagraph(t *testing.T) {
 	b := text.New(initial)
 	v, tester, changes := slashTester(b, 880, 560)
 	beginDraft(t, v, tester, "标题🙂")
-	if !tester.HasText("修改已同步到文档 · Ctrl+↑/↓ 切换段落或标题，文末续写") {
+	if !tester.HasText("方向键跨段 · Ctrl+Enter 完成") {
 		t.Fatal(tester.Texts())
 	}
 	tester.Command("selectAll")

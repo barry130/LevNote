@@ -32,6 +32,8 @@ func (v *View) inlineDraftEligible() bool {
 	switch v.doc.Blocks[v.editing].Kind {
 	case markdown.BlockHeading, markdown.BlockParagraph, markdown.BlockQuote:
 		return true
+	case markdown.BlockList:
+		return v.writingDraft()
 	}
 	return false
 }

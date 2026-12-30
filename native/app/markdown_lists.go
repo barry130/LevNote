@@ -30,7 +30,7 @@ func configureMarkdownLists(t *Tab) {
 			return text.LineEditPlanSet{}, true, nil
 		}
 		if ev.Key == ui.KeyEnter {
-			return lists.PlanEnter()
+			return lists.PlanMarkdownEnter(input.DefaultLineEnding)
 		}
 		return lists.PlanIndent(ev.Mods == ui.Shift)
 	}
