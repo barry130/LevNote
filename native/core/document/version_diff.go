@@ -29,35 +29,99 @@ type VersionRestore struct {
 	Edit                              text.PatchEdit
 }
 
+// VersionLineSelection contains zero-based, half-open ranges within the
+// original and current lines of one change. Either side may be empty.
+type VersionLineSelection struct {
+	OriginalStart, OriginalEnd int
+	CurrentStart, CurrentEnd   int
+}
+
 func (d VersionDiff) PlanRestore(change int) (VersionRestore, error) {
+	return d.planRestore(change, nil)
+}
+
+// PlanRestoreLines restricts the same restore transaction to selected lines.
+// Offsets, line counts and bytes come from the immutable comparison, never
+// from the potentially folded, wrapped or whitespace-expanded screen rows.
+func (d VersionDiff) PlanRestoreLines(change int, part VersionLineSelection) (VersionRestore, error) {
+	return d.planRestore(change, &part)
+}
+
+func (d VersionDiff) planRestore(change int, part *VersionLineSelection) (VersionRestore, error) {
 	if d.Grouped || change < 0 || change >= len(d.Changes) {
 		return VersionRestore{}, errors.New("无法单独还原这处差异，请打开独立副本")
 	}
 	first := d.Changes[change]
-	plan := VersionRestore{Line: 1}
-	for _, line := range d.Lines[:first] {
+	original, current := d.ChangeLines(change)
+	if part == nil {
+		part = &VersionLineSelection{OriginalEnd: len(original), CurrentEnd: len(current)}
+	}
+	if part.OriginalStart < 0 || part.OriginalEnd < part.OriginalStart || part.OriginalEnd > len(original) ||
+		part.CurrentStart < 0 || part.CurrentEnd < part.CurrentStart || part.CurrentEnd > len(current) {
+		return VersionRestore{}, errors.New("选中的行已变化，请重新比较")
+	}
+	plan := VersionRestore{Line: 1, OriginalLines: part.OriginalEnd - part.OriginalStart, CurrentLines: part.CurrentEnd - part.CurrentStart}
+	var previous string
+	start := first + len(original) + part.CurrentStart
+	for _, line := range d.Lines[:start] {
 		if line.After != 0 {
 			plan.Edit.Start += text.UTF16Len(line.Text)
 			plan.Line++
+			previous = line.Text
 		}
 	}
-	var current, original strings.Builder
-	for _, line := range d.Lines[first:] {
-		if line.Before != 0 && line.After != 0 {
-			break
+	join := func(lines []DiffLine) string {
+		var content strings.Builder
+		for _, line := range lines {
+			content.WriteString(line.Text)
 		}
-		if line.Before == 0 {
-			current.WriteString(line.Text)
-			plan.CurrentLines++
-		} else {
-			original.WriteString(line.Text)
-			plan.OriginalLines++
-		}
+		return content.String()
 	}
-	plan.Edit.OldText = current.String()
-	plan.Edit.NewText = original.String()
-	plan.Edit.End = plan.Edit.Start + text.UTF16Len(plan.Edit.OldText)
+	edit := &plan.Edit
+	edit.OldText = join(current[part.CurrentStart:part.CurrentEnd])
+	edit.NewText = join(original[part.OriginalStart:part.OriginalEnd])
+	if edit.OldText == edit.NewText {
+		return VersionRestore{}, errors.New("所选行没有可还原的差异")
+	}
+	var following string
+	if end := start + plan.CurrentLines; end < len(d.Lines) {
+		following = d.Lines[end].Text
+	}
+	// A partial selection at EOF can leave a line without a terminator next
+	// to a retained line. A bare CR followed by a blank LF line can likewise
+	// collapse into a single CRLF. Never synthesize a separator or join rows.
+	firstRetained := edit.NewText
+	if firstRetained == "" {
+		firstRetained = following
+	}
+	if !separateVersionLines(previous, firstRetained) || !separateVersionLines(edit.NewText, following) {
+		return VersionRestore{}, errors.New("还原会合并相邻行，请扩大选区或还原整处")
+	}
+	edit.End = edit.Start + text.UTF16Len(edit.OldText)
 	return plan, nil
+}
+
+func separateVersionLines(left, right string) bool {
+	return left == "" || right == "" || strings.HasSuffix(left, "\n") ||
+		strings.HasSuffix(left, "\r") && !strings.HasPrefix(right, "\n")
+}
+
+// ChangeLines returns the original and current lines in order, including
+// their terminators. These slices reference the read-only diff.
+func (d VersionDiff) ChangeLines(change int) (original, current []DiffLine) {
+	if change < 0 || change >= len(d.Changes) {
+		return nil, nil
+	}
+	first := d.Changes[change]
+	middle := first
+	for middle < len(d.Lines) && d.Lines[middle].After == 0 {
+		middle++
+	}
+	end := middle
+	for end < len(d.Lines) && d.Lines[end].Before == 0 {
+		end++
+	}
+	return d.Lines[first:middle], d.Lines[middle:end]
 }
 
 // SavedVersion snapshots the exact baseline used by Dirty. In particular, a

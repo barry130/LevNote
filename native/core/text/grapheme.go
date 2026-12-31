@@ -32,43 +32,9 @@ func (b *Buffer) GraphemeBoundary(offset, direction int) (int, error) {
 		if err != nil {
 			return offset, err
 		}
-		var seg segmenter.Segmenter
-		if err := seg.InitWithString(value); err != nil {
+		boundaries, err := graphemeOffsets(value, start, false)
+		if err != nil {
 			return offset, err
-		}
-		boundaries := []int{start}
-		iter := seg.GraphemeIterator()
-		at := start
-		clusterStart := 0
-		for iter.Next() {
-			cluster := iter.Grapheme()
-			// go-text v0.3.5 loses GB11's pictograph state when one emoji
-			// immediately follows another (🙂👨‍👩). Re-evaluate only a
-			// candidate ZWJ boundary from the preceding accepted cluster's
-			// true start. This preserves UAX behavior without copying or
-			// modifying the toolkit or treating every ZWJ as an emoji join.
-			if cluster.OffsetInBytes > 0 && len(boundaries) > 1 {
-				previous, _ := utf8.DecodeLastRuneInString(value[:cluster.OffsetInBytes])
-				if previous == '\u200d' {
-					var check segmenter.Segmenter
-					_ = check.InitWithString(value[clusterStart : cluster.OffsetInBytes+cluster.LengthInBytes])
-					joined := check.GraphemeIterator()
-					if joined.Next() && joined.Grapheme().LengthInBytes > cluster.OffsetInBytes-clusterStart {
-						boundaries = boundaries[:len(boundaries)-1]
-					} else {
-						clusterStart = cluster.OffsetInBytes
-					}
-				} else {
-					clusterStart = cluster.OffsetInBytes
-				}
-			}
-			for _, r := range cluster.Text {
-				at++
-				if r > 0xffff {
-					at++
-				}
-			}
-			boundaries = append(boundaries, at)
 		}
 		i := sort.SearchInts(boundaries, offset)
 		if direction < 0 {
@@ -90,4 +56,57 @@ func (b *Buffer) GraphemeBoundary(offset, direction int) (int, error) {
 		}
 		context *= 2
 	}
+}
+
+// GraphemeByteOffsets returns the byte boundaries of whole visible characters,
+// including 0 and len(value), for slicing display strings without splitting a
+// combining sequence. Buffer edit coordinates remain UTF-16 units.
+func GraphemeByteOffsets(value string) ([]int, error) {
+	return graphemeOffsets(value, 0, true)
+}
+
+func graphemeOffsets(value string, start int, asBytes bool) ([]int, error) {
+	var seg segmenter.Segmenter
+	if err := seg.InitWithString(value); err != nil {
+		return nil, err
+	}
+	boundaries := []int{start}
+	iter := seg.GraphemeIterator()
+	at := start
+	clusterStart := 0
+	for iter.Next() {
+		cluster := iter.Grapheme()
+		// go-text v0.3.5 loses GB11's pictograph state when one emoji
+		// immediately follows another (🙂👨‍👩). Re-evaluate only a
+		// candidate ZWJ boundary from the preceding accepted cluster's
+		// true start. This preserves UAX behavior without copying or
+		// modifying the toolkit or treating every ZWJ as an emoji join.
+		if cluster.OffsetInBytes > 0 && len(boundaries) > 1 {
+			previous, _ := utf8.DecodeLastRuneInString(value[:cluster.OffsetInBytes])
+			if previous == '\u200d' {
+				var check segmenter.Segmenter
+				_ = check.InitWithString(value[clusterStart : cluster.OffsetInBytes+cluster.LengthInBytes])
+				joined := check.GraphemeIterator()
+				if joined.Next() && joined.Grapheme().LengthInBytes > cluster.OffsetInBytes-clusterStart {
+					boundaries = boundaries[:len(boundaries)-1]
+				} else {
+					clusterStart = cluster.OffsetInBytes
+				}
+			} else {
+				clusterStart = cluster.OffsetInBytes
+			}
+		}
+		if asBytes {
+			at = cluster.OffsetInBytes + cluster.LengthInBytes
+		} else {
+			for _, r := range cluster.Text {
+				at++
+				if r > 0xffff {
+					at++
+				}
+			}
+		}
+		boundaries = append(boundaries, at)
+	}
+	return boundaries, nil
 }

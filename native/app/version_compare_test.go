@@ -214,6 +214,160 @@ func TestVersionCompareRestoreSelectedChange(t *testing.T) {
 	}
 }
 
+func TestVersionCompareWideAndCompactRestore(t *testing.T) {
+	const before = "集合时间：周五 09:00，地点在北门。"
+	const after = "集合时间：周六 09:30，地点在南门。"
+	const end = "\r\n- [ ] 确认路线\r\n- [ ] 联系领队\r\n\r\n## 行李\r\n\r\n地图\r\n雨具\r\n饮用水\r\n\r\n## 回程\r\n\r\n"
+	const oldReturn = "乘坐 16:30 的列车返程。"
+	const newReturn = "乘坐 18:10 的列车返程。"
+	const title = "# 周末徒步计划\r\n\r\n"
+	const original = title + before + end + oldReturn + "\r\n"
+	const current = title + "集合前请先签到。\n" + after + end + newReturn
+	a, tab, tester, path := openMarkdownAlignmentApp(t, original, 1320, 780, false, false)
+	if !a.setMode(tab, "source") {
+		t.Fatal(a.Message)
+	}
+	tab.Editor.Focus()
+	tester.Frame()
+	b := tab.Doc.Buffer
+	if err := b.ReplaceUTF16(0, b.LenUTF16(), current); err != nil {
+		t.Fatal(err)
+	}
+	paletteRun(t, a, tester, "与上次保存比较")
+	tester.Advance(time.Second)
+	p := a.versionComparison
+	if p == nil || len(p.changes) != 2 {
+		t.Fatal(a.Message, tester.Texts())
+	}
+	check := func(left, right string, split bool) {
+		t.Helper()
+		tester.Advance(time.Second)
+		l, lok := tester.Find(left)
+		r, rok := tester.Find(right)
+		if !lok || !rok || split && (l.X+l.W > r.X || l.Y != r.Y) || !split && l.Y >= r.Y {
+			t.Fatalf("split %v, old %+v, current %+v, %v", split, l, r, tester.Texts())
+		}
+	}
+	check(before, after, true)
+	knowledgeCapture(t, tester, "compare-side-light")
+	pickerClick(t, tester, "并排显示")
+	check(before, after, false)
+	pickerClick(t, tester, "并排显示")
+	pickerClick(t, tester, "折叠相同行")
+	pickerClick(t, tester, "下一处差异")
+	check(oldReturn, newReturn, true)
+	pickerClick(t, tester, "还原此处")
+	tester.SetSize(760, 480)
+	check(oldReturn, newReturn, false)
+	if p.selected != 1 || p.pending == nil || p.pending.Edit.OldText != newReturn {
+		t.Fatal("resize changed the target", p.selected, p.pending)
+	}
+	tester.SetSize(1060, 620)
+	a.Dark = true
+	check(oldReturn, newReturn, true)
+	knowledgeCapture(t, tester, "compare-side-dark")
+	pickerClick(t, tester, "确认还原")
+	if b.String() != title+"集合前请先签到。\n"+after+end+oldReturn+"\r\n" || b.History().UndoDepth != 2 {
+		t.Fatal("the wrong change was restored", b.String(), a.Message)
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != current || string(mustReadFile(t, path)) != "\ufeff"+original {
+		t.Fatal("restore/undo affected disk or a different edit")
+	}
+}
+
+func TestVersionComparePickLines(t *testing.T) {
+	const title = "# 旅行清单🙂\r\n\r\n"
+	const before = title + "船票 3 张\r\n车票 4 张\r\n早餐 2 份\r\n雨具 3 套\r\n\r\n周五到达\r\n"
+	const current = title + "船票 5 张\n车票 6 张\r\n早餐 4 份\n雨具 1 套\r\n\r\n周六到达\r\n"
+	a, tab, tester, path := openMarkdownAlignmentApp(t, before, 1100, 650, false, false)
+	if !a.setMode(tab, "source") {
+		t.Fatal(a.Message)
+	}
+	tab.Editor.Focus()
+	tester.Frame()
+	b := tab.Doc.Buffer
+	if err := b.ReplaceUTF16(0, b.LenUTF16(), current); err != nil {
+		t.Fatal(err)
+	}
+	paletteRun(t, a, tester, "与上次保存比较")
+	p := a.versionComparison
+	pickerClick(t, tester, "按行选择还原范围")
+	pickerClick(t, tester, "选择当前第 5 行")
+	if err := tester.ClickWith(ui.Shift, "选择原文第 4 行"); err != nil {
+		t.Fatal(err)
+	}
+	knowledgeCapture(t, tester, "compare-rows")
+	pickerClick(t, tester, "还原所选行")
+	if p.pending == nil || p.pending.Line != 4 || p.pending.CurrentLines != 2 || p.pending.OriginalLines != 2 || p.pending.Edit.NewText != "车票 4 张\r\n早餐 2 份\r\n" {
+		t.Fatalf("wrong paired lines %+v", p.pending)
+	}
+	pickerClick(t, tester, "取消")
+	tester.SetSize(760, 480)
+	tester.Advance(time.Second)
+	tester.Key(0, ui.KeyDown)
+	tester.Key(ui.Shift, ui.KeyDown)
+	pickerClick(t, tester, "还原所选行")
+	if p.pending == nil || p.pending.Line != 5 || p.pending.CurrentLines != 2 {
+		t.Fatalf("keyboard chose %+v", p.pending)
+	}
+	tester.Key(0, ui.KeyF7)
+	tester.Frame()
+	if p.pending != nil || p.selected != 1 {
+		t.Fatal("navigation retained stale confirmation")
+	}
+	tester.Key(ui.Shift, ui.KeyF7)
+	pickerClick(t, tester, "选择原文第 4 行")
+	tester.Key(ui.Shift, ui.KeyDown)
+	knowledgeCapture(t, tester, "compare-rows-inline", "还原所选行", "按行选择还原范围")
+	pickerClick(t, tester, "还原所选行")
+	pickerClick(t, tester, "确认还原")
+	want := title + "船票 5 张\n车票 4 张\r\n早餐 2 份\r\n雨具 1 套\r\n\r\n周六到达\r\n"
+	if b.String() != want || b.History().UndoDepth != 2 || string(mustReadFile(t, path)) != "\ufeff"+before {
+		t.Fatal("restore changed a neighbour, a line ending or disk", b.String(), a.Message)
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != current {
+		t.Fatal("undo failed", b.String())
+	}
+}
+
+func TestVersionComparePartialRestoreKeepsAdjacentLines(t *testing.T) {
+	const original = "原来没有行尾"
+	const current = "新内容\n这一行仍需保留"
+	a, tab, tester, path := openMarkdownAlignmentApp(t, original, 1260, 720, false, false)
+	if !a.setMode(tab, "source") {
+		t.Fatal(a.Message)
+	}
+	tab.Editor.Focus()
+	tester.Frame()
+	b := tab.Doc.Buffer
+	if err := b.ReplaceUTF16(0, b.LenUTF16(), current); err != nil {
+		t.Fatal(err)
+	}
+	paletteRun(t, a, tester, "与上次保存比较")
+	pickerClick(t, tester, "按行选择还原范围")
+	pickerClick(t, tester, "选择当前第 1 行")
+	pickerClick(t, tester, "还原所选行")
+	tester.Frame()
+	if a.versionComparison == nil || a.versionComparison.pending != nil || !tester.HasText("还原会合并相邻行") || b.String() != current {
+		t.Fatal("unsafe line restore was accepted or not explained", tester.Texts())
+	}
+	pickerClick(t, tester, "选择当前第 2 行")
+	pickerClick(t, tester, "还原所选行")
+	pickerClick(t, tester, "确认还原")
+	if b.String() != "新内容\n" || string(mustReadFile(t, path)) != "\ufeff"+original {
+		t.Fatal("unexpected adjacent line change", b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	tab.Doc.ReadOnly = true
+	paletteRun(t, a, tester, "与上次保存比较")
+	tester.Advance(time.Second)
+	if !tester.HasText("并排显示") || tester.HasText("还原此处") || tester.HasText("按行选择还原范围") || b.String() != current {
+		t.Fatal("bad read-only comparison", tester.Texts(), b.String())
+	}
+}
+
 func TestVersionCompareInvalidatesRestoreOnSelectionOrBindingChange(t *testing.T) {
 	a, tab, tester := markdownSourceFixture(t, "原文", false)
 	b := tab.Doc.Buffer

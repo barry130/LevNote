@@ -105,6 +105,58 @@ func TestVersionComparisonPreservesLinesAndEndings(t *testing.T) {
 	}
 }
 
+func TestVersionComparisonRestoreLines(t *testing.T) {
+	const before = "头🙂\r\n红\r\n旧\r黄\n尾"
+	const current = "头🙂\r\n蓝\n新\r\n另一行\r紫\n尾"
+	d := verifyComparison(t, before, current)
+	for _, tc := range []struct {
+		part      VersionLineSelection
+		old, next string
+		line      int
+	}{
+		{VersionLineSelection{1, 2, 1, 3}, "新\r\n另一行\r", "旧\r", 3},
+		{VersionLineSelection{1, 1, 1, 2}, "新\r\n", "", 3},
+		{VersionLineSelection{2, 3, 3, 3}, "", "黄\n", 5},
+		{VersionLineSelection{0, 3, 0, 4}, "蓝\n新\r\n另一行\r紫\n", "红\r\n旧\r黄\n", 2},
+	} {
+		p, err := d.PlanRestoreLines(0, tc.part)
+		if err != nil || p.Edit.OldText != tc.old || p.Edit.NewText != tc.next || p.Line != tc.line || p.CurrentLines != tc.part.CurrentEnd-tc.part.CurrentStart || p.OriginalLines != tc.part.OriginalEnd-tc.part.OriginalStart {
+			t.Fatalf("part %+v became %+v: %v", tc.part, p, err)
+		}
+		original := strings.Index(current, tc.old)
+		if tc.old == "" {
+			original = strings.Index(current, "紫")
+		}
+		if p.Edit.Start != text.UTF16Len(current[:original]) || p.Edit.End != p.Edit.Start+text.UTF16Len(tc.old) {
+			t.Fatal("invalid UTF-16 range", p)
+		}
+	}
+	for _, bad := range []VersionLineSelection{{}, {-1, 2, 0, 1}, {1, 4, 1, 2}, {0, 1, 3, 2}, {2, 3, 4, 5}} {
+		if _, err := d.PlanRestoreLines(0, bad); err == nil {
+			t.Errorf("accepted invalid range %+v", bad)
+		}
+	}
+	for _, tc := range []struct {
+		a, b string
+		part VersionLineSelection
+	}{
+		{"原末行", "新末行\n保留这一行", VersionLineSelection{0, 1, 0, 1}},
+		{"老\n原末行", "新", VersionLineSelection{1, 2, 1, 1}},
+		{"旧\r", "新\n\n尾", VersionLineSelection{0, 1, 0, 1}},
+		{"\n尾", "首\r新\n尾", VersionLineSelection{0, 1, 1, 2}},
+		{"头\n尾", "头\r新\n\n尾", VersionLineSelection{0, 0, 1, 2}},
+	} {
+		d := verifyComparison(t, tc.a, tc.b)
+		if _, err := d.PlanRestoreLines(0, tc.part); err == nil {
+			t.Errorf("partial restore joined unselected lines in %q -> %q", tc.b, tc.a)
+		}
+	}
+	d.Grouped = true
+	if _, err := d.PlanRestoreLines(0, VersionLineSelection{0, 1, 0, 1}); err == nil {
+		t.Error("grouped diff must not allow partial restore")
+	}
+}
+
 func TestVersionComparisonBounds(t *testing.T) {
 	many := strings.Repeat("重复行\r\n", 6000)
 	d := verifyComparison(t, "起\n"+many+"锚点\n甲", "始\n"+many+"锚点\n乙")

@@ -59,7 +59,7 @@
 | 主题和字体 | 界面与文档独立配色。设置 → 阅读 → 我的排版，可命名、预览、应用到本篇或全局、更新、删除、导入和导出 JSON。支持本地 TTF、OTF 或 TTC | 最多 32 套，名称 40 字符，方案文件限 32 KiB。任意 CSS、逐元素间距和从右到左排版待补 |
 | 快捷操作 | F1 或 Ctrl+Shift+P 筛选命令。设置 → 快捷键，按名称搜索、录入额外按键、检查冲突及重置。悬停图标看说明 | 保留内置组合。可选空闲的 Ctrl 加字母、数字或功能键组合。多段和按文档分组绑定待补 |
 | 恢复与版本 | 停止编辑约 900 毫秒后保存本地会话，重启用副本恢复未保存修改。F1 可创建本地版本，也可开启“保存时保留上一版”或“定时保存版本”。定时版本在首次确认修改后约 5 分钟归档，普通保存成功后的下一次编辑重新计时。版本历史支持筛选、比较和打开独立副本 | 恢复 v2 的独立草稿单份、草稿总量和清单各限 16 MiB，旧版内嵌草稿单份限 4 MiB。历史按路径保存，每版 2 MiB，最多 12 版、正文共 6 MiB。按日期保留、跨路径追溯与批量清理待补 |
-| 差异与单处还原 | “与上次保存比较”使用本次打开或保存的基线。历史列表按 Ctrl+Enter 比较。可显示空白符、精简相同行、按 F7 或 Shift+F7 跳转。可编辑源码中点行号再选“还原此处”，确认后可撤销，Ctrl+S 才保存到原文件 | 每份 2 MiB、65,536 行。高重复文本按段比较时仅能打开整份副本。任意行片段还原和并排视图待补 |
+| 差异与按行还原 | “与上次保存比较”使用本次打开或保存的基线。历史列表按 Ctrl+Enter 比较。宽窗自动并排，点“并排”切回单栏。可显示空白符、精简相同行，F7 或 Shift+F7 跳转。在可编辑源码中点“还原此处”，或开启“按行”后点行号、按住 Shift 连选，再点“还原所选行”。确认后可撤销，Ctrl+S 才保存到原文件 | 每份 2 MiB、65,536 行。高重复文本按段比较时可打开整份副本。长行或密集改动用行或片段着色。按行限同一处连续的对应行，若行尾会合并相邻行则提示扩大范围 |
 | HTML | Ctrl+Shift+E 打开导出，选简洁、暖纸、夜读、原始样式或“随文档”。后者读取本篇颜色、字号、行距、段距、宽度与字体预设。可选嵌图 | 同名 .assets 直属的独立 PNG/JPEG 按出现次数累计最多 32 MiB。任意 CSS、页眉页脚和脚本待补 |
 | EPUB | 导出面板选择 EPUB，或 F1 搜索“导出 EPUB”。支持“随文档”、多级目录、脚注和离线 SVG | 单篇电子书。阅读器可覆盖样式。自定义封面、分章和作者元数据待补 |
 | Word DOCX | 在导出面板选择 DOCX，或在 F1 搜索“导出 DOCX”。保留标题层级、段落、列表、表格、引用和提示块。有效引用式链接可跳到文内锚点。可嵌入同名 `.assets` 目录的独立 PNG/JPEG | 公式、图表和不可用的引用定义等保留源码并提示。Word 导入待补 |
@@ -144,7 +144,8 @@
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 高。含样式的办公软件 HTML、合并单元格、复制图片与链接组合 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
 | Obsidian 支持文件路径和大小写操作符，VS Code 支持包含及排除规则。[笔记搜索][obsSearch]、[跨文件搜索][vsSearch] | 在工作区新旧文档中搜索同一词，排除归档，固定查询。重启后复用条件，点击匹配定位，提取结果 | 高。笔记改名联动更新引用 |
-| Obsidian 默认快照间隔至少 5 分钟、保留 7 天，可显示差异。VS Code 支持精简、定位和局部还原。[文件恢复][obsRecovery]、[差异编辑器][vsDiff] | 开启定时保存版本，对已保存文件改两段。约 5 分钟后在版本历史打开定时副本，核对内容、编码及 BOM。与上次保存比较，精简后点第二处行号，还原并撤销。确认磁盘仍是上次保存内容 | 高。并排对照、按任意选区还原、按日期保留 |
+| Obsidian 默认快照间隔至少 5 分钟、保留 7 天。VS Code 支持精简、定位和局部还原。[文件恢复][obsRecovery]、[差异编辑器][vsDiff] | 开启定时保存版本，对已保存文件改两段。约 5 分钟后在版本历史打开定时副本，核对内容、编码及 BOM。精简后点第二处行号，还原并撤销，检查磁盘字节 | 中。按日期保留和清理 |
+| VS Code 随宽度切换布局并细化行内改动，CodeMirror Merge 对齐双栏，按块接受或撤销。[布局][vsDiffLayout]、[行内改动][vsDiffText]、[所选范围][vsDiffRange]、[对齐][cmMerge]、[还原][cmRevert] | 源码中给一段增一行、改日期和金额。打开比较检查两边对齐和变化字符。选“按行”，点行号并用 Shift+↑ 反向扩选，收窄窗口，核对选区后确认还原。检查前后行、行尾和撤销 | 中。跨处选择、行内局部还原和移动段落识别 |
 | Typora 的 HTML 默认采用当前主题。VS Code 可导出配置文件，Obsidian Style Settings 可编辑颜色等变量。[导出][export]、[配置文件][vsProfiles]、[样式选项][obsStyle] | 为两篇笔记设不同纸色。保存和导入方案，按篇使用“随文档”导出 HTML 与 EPUB，比较标题色与行距 | 中。更细粒度的样式变量与排版预览 |
 | Typora 和 MarkText 可直接输出 PDF。[导出选项][export]、[PDF 用例][markPDF] | 选择 A4 或 Letter，勾选图片、一级标题另起一页。导出后检查中文文本、书签、跨页表头、图片、提示块和引用式跳转。再导出 DOCX，确认不可用的引用定义可见并有提示 | 高。公式与图表的矢量排版、复杂字形和分页预览 |
 | Notepad++ 支持自动补对、行书签导航和提取标记行。[自动补全][nnauto]、[书签][nnbm] | 开启自动配对，嵌套输入和退格。在不同代码行按 Ctrl+F2，循环定位，再提取为草稿 | 中。按搜索结果批量标记、按文件保留书签 |
@@ -288,6 +289,11 @@
 [vsSaveSelected]: https://github.com/microsoft/vscode/blob/3679134f53290a63581c4aeb3ba9a18f47e8698b/src/vs/workbench/contrib/files/browser/fileCommands.ts#L417-L443
 [zedSave]: https://github.com/zed-industries/zed/blob/329ef4875474f3074993e546f7f64034836ef073/crates/workspace/src/workspace.rs#L4103-L4201
 [vsDiff]: https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_review-changes-with-the-diff-editor
+[vsDiffLayout]: https://github.com/microsoft/vscode/blob/d994de31431a21bfc5513c7691c35cc433998713/src/vs/editor/browser/widget/diffEditor/diffEditorOptions.ts#L33-L53
+[vsDiffText]: https://github.com/microsoft/vscode/blob/d87ba7d428102e7d9ec9da041586452781aa8e56/src/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.ts#L116-L158
+[vsDiffRange]: https://github.com/microsoft/vscode/blob/11fe9df7788629c0da1f8619c7d37d37bebfa0bc/extensions/git/src/commands.ts#L2033-L2048
+[cmMerge]: https://github.com/codemirror/merge/blob/c3e7939dc9aa35196329f5128459b187aeb0cb0b/src/mergeview.ts#L21-L55
+[cmRevert]: https://github.com/codemirror/merge/blob/d259d74f2a6b7db6112343c08d84525875b46278/src/unified.ts#L239-L249
 [vsProfiles]: https://github.com/microsoft/vscode-docs/blob/98fd20ed40dfda56a143a4f10fa7f244e70ad07a/docs/configure/profiles.md
 [obsStyle]: https://github.com/mgmeyers/obsidian-style-settings
 [nnbm]: https://npp-user-manual.org/docs/searching/#manipulating-bookmarks
