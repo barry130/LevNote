@@ -1015,6 +1015,32 @@ func (e *Editor) newlineInputAction(a *inputAction) {
 	if a.rejectedMulti() {
 		return
 	}
+	if e.MultiCursor && e.Buffer.SelectionCount() > 1 {
+		if err := e.sourceReadAdmission(); err != nil {
+			a.fail(err)
+			return
+		}
+		set := e.Buffer.SelectionSet()
+		values := make([]string, len(set.Ranges))
+		// Several carets may share a very long whitespace prefix. Bound
+		// the combined scan before allocating the batch or changing text.
+		budget := 1 << 20
+		for i, span := range set.Ranges {
+			position := span.Start()
+			line, _, _ := e.Buffer.LineColumn(position)
+			row, _ := e.Buffer.LineRange(line)
+			limit := min(position, row.End(), row.Start()+budget+1)
+			indent := e.lineIndent(row.Start(), limit)
+			if len(indent) > budget {
+				a.fail(errors.New("多处换行的缩进总量超过 1 MiB，请减少光标数量"))
+				return
+			}
+			budget -= len(indent)
+			values[i] = e.lineEnding(line, row) + indent
+		}
+		e.replaceMultipleInput(a, "", values)
+		return
+	}
 	selection := e.Buffer.Selection()
 	position := selection.Start()
 	line, _, _ := e.Buffer.LineColumn(position)

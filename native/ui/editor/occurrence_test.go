@@ -67,6 +67,28 @@ func TestOccurrenceManualSubstringAndUnicode(t *testing.T) {
 	}
 }
 
+func TestOccurrenceEnterMixedIndentAndEndings(t *testing.T) {
+	const source = "  abc\r\n\tx🙂y\nz"
+	b := text.New(source)
+	e := New(b)
+	e.MultiCursor = true
+	tester := multiTester(t, e)
+	start := setSelections(t, b, []text.Range{
+		{Anchor: 3, Head: 3},
+		{Anchor: 11, Head: 9},
+		{Anchor: 14, Head: 14},
+	}, 1)
+	tester.Key(0, ui.KeyEnter)
+	if b.String() != "  a\r\n  bc\r\n\tx\n\ty\nz\n" || b.SelectionCount() != 3 || b.Selection().Head != 15 {
+		t.Fatalf("after Enter %q %+v", b.String(), b.SelectionSet())
+	}
+	tester.Command("undo")
+	requireSelections(t, b, start)
+	if b.String() != source || b.CanUndo() {
+		t.Fatalf("undo %q", b.String())
+	}
+}
+
 func TestOccurrencePasteTerminalNewline(t *testing.T) {
 	for _, ending := range []string{"\n", "\r\n"} {
 		if rows := pasteRows("A"+ending, 2); rows != nil {
