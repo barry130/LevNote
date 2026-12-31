@@ -6,8 +6,10 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 func preparedLiteral(t *testing.T, target, value string) *PreparedPrivateState {
@@ -255,6 +257,22 @@ func TestPreparedPrivateStateRejectsNewTargetFileIDWithSameMetadata(t *testing.T
 	}
 }
 
+// A Windows directory rename can be briefly denied while a newly written
+// child is open. Only retry fixture setup, never the Commit under test.
+func renameStateDirectory(t *testing.T, from, to string) {
+	t.Helper()
+	for attempt := 0; ; attempt++ {
+		err := os.Rename(from, to)
+		if err == nil {
+			return
+		}
+		if runtime.GOOS != "windows" || !errors.Is(err, os.ErrPermission) || attempt >= 5 {
+			t.Fatal(err)
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
+}
+
 func TestPreparedPrivateStateRejectsNewDirectoryFileID(t *testing.T) {
 	parent := t.TempDir()
 	dir := filepath.Join(parent, "state")
@@ -268,9 +286,7 @@ func TestPreparedPrivateStateRejectsNewDirectoryFileID(t *testing.T) {
 	p := preparedLiteral(t, target, "new recovery")
 	oldDirInfo := p.dirInfo
 	oldDir := dir + ".old"
-	if err := os.Rename(dir, oldDir); err != nil {
-		t.Fatal(err)
-	}
+	renameStateDirectory(t, dir, oldDir)
 	if err := os.Mkdir(dir, 0700); err != nil {
 		t.Fatal(err)
 	}

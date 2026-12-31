@@ -90,6 +90,18 @@ func TestPrivateTempOpenWaitsOnlyForDirectAccessErrors(t *testing.T) {
 	}
 }
 
+// Target/temp reads and ReplaceFileW share the wait hook. Stop injecting
+// read failures once the first guard has passed, before publication starts.
+func commitWithReadWait(prepared *PreparedPrivateState, onWait func(time.Duration)) error {
+	wait := replaceRetryWait
+	defer func() { replaceRetryWait = wait }()
+	replaceRetryWait = onWait
+	return prepared.Commit(func() error {
+		replaceRetryWait = wait
+		return nil
+	})
+}
+
 func TestPreparedPrivateStateRetriesTempSharingAndRejectsReplacement(t *testing.T) {
 	for _, replace := range []bool{false, true} {
 		target := filepath.Join(t.TempDir(), "session.json")
@@ -99,10 +111,8 @@ func TestPreparedPrivateStateRetriesTempSharingAndRejectsReplacement(t *testing.
 		prepared := prepareWindowsPrivateState(t, target, "new")
 		release := denyWindowsReadAllowReplace(t, prepared.tempPath)
 		defer release()
-		wait := replaceRetryWait
-		defer func() { replaceRetryWait = wait }()
 		waits := 0
-		replaceRetryWait = func(time.Duration) {
+		err := commitWithReadWait(prepared, func(time.Duration) {
 			waits++
 			release()
 			if replace {
@@ -113,9 +123,7 @@ func TestPreparedPrivateStateRetriesTempSharingAndRejectsReplacement(t *testing.
 					t.Fatal(err)
 				}
 			}
-		}
-		err := prepared.Commit(nil)
-		replaceRetryWait = wait
+		})
 		if waits != 1 || (err != nil) != replace {
 			t.Fatalf("replaced=%v waits=%d commit=%v", replace, waits, err)
 		}
@@ -183,21 +191,18 @@ func TestPreparedPrivateStateWaitsForTargetIdentityReadThenRechecks(t *testing.T
 	}
 	prepared := prepareWindowsPrivateState(t, target, "new recovery")
 	release := denyWindowsReadAllowReplace(t, target)
-	wait := replaceRetryWait
-	defer func() { replaceRetryWait = wait }()
+	defer release()
 	waits := 0
-	replaceRetryWait = func(delay time.Duration) {
+	err := commitWithReadWait(prepared, func(delay time.Duration) {
 		if delay != replaceRetryDelay {
 			t.Errorf("identity retry delay=%v, want %v", delay, replaceRetryDelay)
 		}
 		waits++
 		release()
-	}
-	if err := prepared.Commit(nil); err != nil {
-		release()
+	})
+	if err != nil {
 		t.Fatalf("transient target-read lock prevented publication: %v", err)
 	}
-	release()
 	if waits != 1 {
 		t.Fatalf("target identity read did not use one existing retry wait: waits=%d", waits)
 	}
@@ -289,9 +294,7 @@ func TestPreparedPrivateStateRejectsIdentityOrOwnerChangeDuringReadWait(t *testi
 						t.Fatal(err)
 					}
 				case "directory":
-					if err := os.Rename(dir, dir+".old"); err != nil {
-						t.Fatal(err)
-					}
+					renameStateDirectory(t, dir, dir+".old")
 					if err := os.Mkdir(dir, 0700); err != nil {
 						t.Fatal(err)
 					}

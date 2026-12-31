@@ -3,7 +3,6 @@
 package document
 
 import (
-	"io"
 	"os"
 	"path/filepath"
 	"syscall"
@@ -29,7 +28,9 @@ func lockExclusive(t *testing.T, path string) (release func()) {
 	return func() {
 		if !closed {
 			closed = true
-			_ = syscall.CloseHandle(h)
+			if err := syscall.CloseHandle(h); err != nil {
+				t.Fatal(err)
+			}
 		}
 	}
 }
@@ -39,35 +40,34 @@ func TestPreparedPrivateStateWaitsOutTransientWindowsReplaceLock(t *testing.T) {
 	if err := os.WriteFile(path, []byte("old recovery"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	prepared, err := PreparePrivateStateTo(path, func(w io.Writer) error {
-		_, err := io.WriteString(w, "new recovery")
-		return err
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer func() {
-		if err := prepared.Abort(); err != nil {
-			t.Error(err)
-		}
-	}()
-	release := lockExclusive(t, path)
+	prepared := preparedLiteral(t, path, "new recovery")
+	// Allow the target identity check to finish. An exclusive lock would
+	// trigger a read retry before ReplaceFileW is ever attempted.
+	release := denyWindowsReplacement(t, path)
 	defer release()
 	wait := replaceRetryWait
 	defer func() { replaceRetryWait = wait }()
-	waits := 0
+	waits, checks := 0, 0
 	replaceRetryWait = func(delay time.Duration) {
-		wait(delay)
 		waits++
+		if checks != waits || delay != replaceRetryDelay {
+			t.Fatalf("unexpected retry: waits=%d checks=%d delay=%v", waits, checks, delay)
+		}
 		if waits == 1 {
 			release()
 		}
+		wait(delay)
 	}
-	if err := prepared.Commit(nil); err != nil {
+	if err := prepared.Commit(func() error {
+		checks++
+		return nil
+	}); err != nil {
 		t.Fatalf("a transient Windows ReplaceFile lock failed prepared state: %v", err)
 	}
-	if waits != 1 {
-		t.Fatalf("prepared state did not use the bounded ReplaceFile retry: waits=%d", waits)
+	// Other handles can keep the destination busy after our release. Every
+	// attempt, including the successful one, must pass the owner check.
+	if waits < 1 || waits >= replaceRetryAttempts || checks != waits+1 {
+		t.Fatalf("prepared state did not recheck before retry: waits=%d checks=%d", waits, checks)
 	}
 	got, err := os.ReadFile(path)
 	if err != nil || string(got) != "new recovery" {
@@ -81,14 +81,23 @@ func TestSaveWaitsOutTransientWindowsReplaceLock(t *testing.T) {
 		t.Fatal(err)
 	}
 	release := lockExclusive(t, path)
-	go func() {
-		time.Sleep(80 * time.Millisecond)
-		release()
-	}()
 	defer release()
+	wait := replaceRetryWait
+	defer func() { replaceRetryWait = wait }()
+	waits := 0
+	replaceRetryWait = func(delay time.Duration) {
+		waits++
+		if waits == 2 {
+			release()
+		}
+		wait(delay)
+	}
 
 	if err := writeAtomic(path, []byte("new"), 0600, false, nil); err != nil {
 		t.Fatalf("a transient external lock failed the save: %v", err)
+	}
+	if waits < 2 || waits >= replaceRetryAttempts {
+		t.Fatalf("unexpected retries under an exclusive lock: %d", waits)
 	}
 	got, err := os.ReadFile(path)
 	if err != nil {

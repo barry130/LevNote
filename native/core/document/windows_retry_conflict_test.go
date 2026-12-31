@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 	"time"
@@ -37,6 +38,42 @@ func denyWindowsReplacement(t *testing.T, path string) func() {
 	}
 }
 
+// Closing the test handle cannot guarantee the very next OS call succeeds.
+// Drive the exact last-attempt boundary separately from the real file locks.
+func TestWindowsReplaceLastAttempt(t *testing.T) {
+	wait := replaceRetryWait
+	defer func() { replaceRetryWait = wait }()
+	for _, tc := range []struct {
+		attempts int
+		final    error
+	}{{6, nil}, {6, errorUnableToRemoveReplaced}, {1, syscall.ERROR_ACCESS_DENIED}} {
+		trace := ""
+		replaceRetryWait = func(delay time.Duration) {
+			if delay != 25*time.Millisecond {
+				t.Fatalf("retry delay changed: %v", delay)
+			}
+			trace += " wait"
+		}
+		check := func() error {
+			trace += " check"
+			return nil
+		}
+		attempts := 0
+		err := retryWindowsReplace(check, func() error {
+			trace += " replace"
+			attempts++
+			if attempts < tc.attempts {
+				return errorUnableToRemoveReplaced
+			}
+			return tc.final
+		})
+		want := " replace" + strings.Repeat(" wait check replace", tc.attempts-1)
+		if err != tc.final || trace != want {
+			t.Fatalf("got %q, %v, want %q, %v", trace, err, want, tc.final)
+		}
+	}
+}
+
 func TestDocumentSaveWindowsLateRetryAndBudget(t *testing.T) {
 	for _, mode := range []string{"late-change", "late-release", "persistent"} {
 		t.Run(mode, func(t *testing.T) {
@@ -59,19 +96,21 @@ func TestDocumentSaveWindowsLateRetryAndBudget(t *testing.T) {
 				if delay != 25*time.Millisecond {
 					t.Fatalf("retry delay changed: %v", delay)
 				}
-				wait(delay)
 				waits++
-				if waits == 5 && mode != "persistent" {
+				if mode == "late-release" && waits == 3 {
+					// Leave room for unrelated handles to delay replacement.
 					release()
-					if mode == "late-change" {
-						put(t, path, []byte("out"))
-					}
+				}
+				wait(delay)
+				if mode == "late-change" && waits == 5 {
+					release()
+					put(t, path, []byte("out"))
 				}
 			}
 			err = doc.Save()
 			release()
-			if waits != 5 {
-				t.Fatalf("real transient OS retries exceeded six-attempt/five-delay budget: waits=%d err=%v", waits, err)
+			if waits > 5 || mode != "late-release" && waits != 5 {
+				t.Fatalf("unexpected real lock retry count: waits=%d err=%v", waits, err)
 			}
 			switch mode {
 			case "late-change":
@@ -79,8 +118,8 @@ func TestDocumentSaveWindowsLateRetryAndBudget(t *testing.T) {
 					t.Fatalf("last delayed attempt overwrote changed bytes: %v", err)
 				}
 			case "late-release":
-				if err != nil || string(read(t, path)) != "draft" || doc.Dirty() {
-					t.Fatalf("sixth attempt could not save unchanged target after lock release: %v", err)
+				if waits < 3 || err != nil || string(read(t, path)) != "draft" || doc.Dirty() || doc.SameBaseline(baseline) {
+					t.Fatalf("save after lock release: waits=%d err=%v", waits, err)
 				}
 			case "persistent":
 				if err == nil || !isTransientReplaceError(err) || string(read(t, path)) != "old" || !doc.Dirty() || !doc.SameBaseline(baseline) {
@@ -156,8 +195,8 @@ func TestDocumentSaveWindowsRetryIdentityAndMtime(t *testing.T) {
 				}
 			}
 			err = doc.Save()
-			if waits != 1 {
-				t.Fatal("real ReplaceFileW did not enter the delayed attempt")
+			if waits < 1 || waits >= replaceRetryAttempts || replacement && waits != 1 {
+				t.Fatalf("unexpected retry count after identity check: waits=%d err=%v", waits, err)
 			}
 			if replacement {
 				if !errors.Is(err, ErrConflict) || string(read(t, path)) != "old" || !doc.Dirty() || !doc.SameBaseline(baseline) {

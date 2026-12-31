@@ -49,30 +49,32 @@ func replaceExisting(from, to string, check func() error) error {
 	}
 	// ReplaceFile preserves the destination ACL and attributes. No DELETE+MOVE
 	// fallback: a failed replacement must never destroy the original document.
-	var callErr error
-	for attempt := 0; attempt < replaceRetryAttempts; attempt++ {
-		if attempt > 0 {
-			replaceRetryWait(replaceRetryDelay)
-			// Reuse the caller's original expectations after every wait. Never
-			// adopt a changed destination as a new baseline. The immediate
-			// check-to-ReplaceFileW interval still is not an OS-level CAS.
-			if check != nil {
-				if err := check(); err != nil {
-					return err
-				}
-			}
-		}
-		var ok uintptr
-		ok, _, callErr = replaceFileW.Call(uintptr(unsafe.Pointer(dst)), uintptr(unsafe.Pointer(src)), 0, 0, 0, 0)
+	return retryWindowsReplace(check, func() error {
+		ok, _, callErr := replaceFileW.Call(uintptr(unsafe.Pointer(dst)), uintptr(unsafe.Pointer(src)), 0, 0, 0, 0)
 		if ok != 0 {
 			return nil
 		}
-		if !isTransientReplaceError(callErr) {
-			return callErr
-		}
-	}
-	return callErr
+		return callErr
+	})
 }
+
+func retryWindowsReplace(check, replace func() error) error {
+	err := replace()
+	for attempt := 1; attempt < replaceRetryAttempts && isTransientReplaceError(err); attempt++ {
+		replaceRetryWait(replaceRetryDelay)
+		// Reuse the caller's original expectations after every wait. Never
+		// adopt a changed destination as a new baseline. The immediate
+		// check-to-ReplaceFileW interval still is not an OS-level CAS.
+		if check != nil {
+			if err := check(); err != nil {
+				return err
+			}
+		}
+		err = replace()
+	}
+	return err
+}
+
 func publishNew(from, to string) error {
 	src, err := syscall.UTF16PtrFromString(from)
 	if err != nil {
