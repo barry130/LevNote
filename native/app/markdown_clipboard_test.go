@@ -545,6 +545,141 @@ func TestR7DelimitedNarrowChangeAndStaleSelection(t *testing.T) {
 	}
 }
 
+func TestR7DelimitedClipboardStartLine(t *testing.T) {
+	const raw = "报表,2026年12月\r\n\r\n编号；商品；金额\r\n001；纸张；1,200.00\r\n002；彩笔；15.00\r\n"
+	const want = "| 编号 | 商品 | 金额 |\n| --- | --- | --- |\n| 001 | 纸张 | 1,200.00 |\n| 002 | 彩笔 | 15.00 |"
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	runRichClipboardPalette(t, a, tester, clip, "粘贴 CSV", "edit.markdown.table.pasteDelimited")
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" {
+		t.Fatal("preamble prevented choosing a start line", a.Message, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-preamble", "起始行号", "剪贴板原文", "从第 3 行开始", "编号；商品；金额", "插入表格")
+	clip.data = transfer.TextData("后来,复制的内容")
+	pickerClick(t, tester, "从第 3 行开始")
+	tester.Frame()
+	if a.officeTable.plan.Text != want || a.officeTable.custom != "；" || clip.reads != 1 || b.CanUndo() {
+		t.Fatal("start line did not re-detect the table", a.officeTable, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-start", "起始行号", "将跳过前 2 行", "001", "1,200.00", "插入表格")
+	pickerClick(t, tester, "起始行号")
+	for _, bad := range []string{"0", "6", "1.5", ""} {
+		tester.Key(ui.Cmd, ui.KeyA)
+		if bad == "" {
+			tester.Key(0, ui.KeyBackspace)
+		} else {
+			tester.Type(bad)
+		}
+		tester.Frame()
+		tester.Key(ui.Cmd, ui.KeyEnter)
+		if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" || b.CanUndo() || slices.Contains(tester.Texts(), "001") {
+			t.Fatalf("invalid starting line %q retained a paste: %v", bad, tester.Texts())
+		}
+	}
+	tester.Type("3")
+	tester.Frame()
+	tester.Compose("yi", 2)
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || b.CanUndo() {
+		t.Fatal("applied while composing a start line")
+	}
+	tester.Compose("", 0)
+	tester.Frame()
+	pickerClick(t, tester, "插入表格")
+	if a.officeTable != nil || b.String() != want || clip.reads != 1 || b.History().UndoDepth != 1 {
+		t.Fatal("starting line was ignored at commit", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != "" || tab.Doc.Dirty() {
+		t.Fatal("one undo should remove only the imported records")
+	}
+}
+
+func TestR7DelimitedClipboardCombinesOptions(t *testing.T) {
+	const raw = "2026,12\n仓库##备注\n01###\"加急##处理\"\n02##夜班"
+	a, tab, tester := markdownSourceFixture(t, "原文", false)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 2, 0)
+	before := b.Selection()
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	pickerClick(t, tester, "自定义分隔符")
+	tester.Type("#")
+	tester.Frame()
+	pickerClick(t, tester, "从第 2 行开始")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.custom != "#" || b.CanUndo() {
+		t.Fatal("a manual separator must persist when skipping a preamble", tester.Texts())
+	}
+	pickerClick(t, tester, "合并连续分隔符")
+	tester.Frame()
+	pickerClick(t, tester, "新增表头")
+	tester.Frame()
+	const want = "| 列 1 | 列 2 |\n| --- | --- |\n| 仓库 | 备注 |\n| 01 | 加急##处理 |\n| 02 | 夜班 |"
+	if a.officeTable.plan.Text != want || clip.reads != 1 || b.String() != "原文" || b.CanUndo() {
+		t.Fatal("combined choices produced a stale preview", a.officeTable.plan.Text, tester.Texts())
+	}
+	tester.Key(0, ui.KeyEscape)
+	tester.Frame()
+	if a.officeTable != nil || b.Selection() != before || b.CanUndo() || tab.Doc.Dirty() {
+		t.Fatal("cancel should restore the selected source")
+	}
+	clip.data = transfer.TextData("编号,,备注\n001,,送达")
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.startLine != "1" || a.officeTable.custom != "" ||
+		len(a.officeTable.plan.Alignments) != 3 || len(a.officeTable.plan.Cells) != 2 || clip.reads != 2 {
+		t.Fatal("previous choices leaked into a new clipboard preview", tester.Texts())
+	}
+}
+
+func TestR7DelimitedMergePreview(t *testing.T) {
+	const raw = "编号       收件人   城市\r\n001  \"张   三\"     上海\r\n002   \"\"  杭州\r\n"
+	const want = "| 编号 | 收件人 | 城市 |\r\n| --- | --- | --- |\r\n| 001 | 张   三 | 上海 |\r\n| 002 |  | 杭州 |\r\n"
+	a, tab, tester := markdownSourceFixture(t, raw, true)
+	a.Dark = true
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, b.LenUTF16(), 0)
+	before := b.Selection()
+	a.previewSelectedTable()
+	tester.Frame()
+	if _, present := tester.Find("起始行号"); present {
+		t.Fatal("a source conversion must use the whole selection")
+	}
+	pickerClick(t, tester, "空格")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.issue == nil || b.CanUndo() {
+		t.Fatal("merged repeated spaces by default", tester.Texts())
+	}
+	pickerClick(t, tester, "合并连续分隔符")
+	tester.Frame()
+	if a.officeTable.plan.Text != want || b.CanUndo() {
+		t.Fatal("merge damaged quoted fields", a.officeTable.issue, a.officeTable.plan.Text)
+	}
+	knowledgeCapture(t, tester, "delimited-merge", "合并连续分隔符", "张   三", "上海", "杭州", "替换选区")
+	pickerClick(t, tester, "合并连续分隔符")
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.plan.Text != "" || b.String() != raw || b.CanUndo() {
+		t.Fatal("disabled merge left a stale table")
+	}
+	pickerClick(t, tester, "合并连续分隔符")
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if b.String() != want || b.History().UndoDepth != 1 || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+		t.Fatal("saved table differed from preview", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != raw || b.Selection() != before || !tab.Doc.Dirty() {
+		t.Fatal("undo lost the aligned input or reverse selection")
+	}
+}
+
 func TestR7DelimitedClipboardRefusal(t *testing.T) {
 	a, tab, tester := markdownSourceFixture(t, "原文", false)
 	b := tab.Doc.Buffer
@@ -554,9 +689,18 @@ func TestR7DelimitedClipboardRefusal(t *testing.T) {
 		t.Fatal("source menu did not route to the clipboard", a.Message)
 	}
 	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData("项目,金额\n缺少金额")}
+	before := b.Selection()
 	a.runMarkdownClipboard(clip, pasteDelimited)
-	if a.officeTable != nil || !strings.Contains(a.Message, "第 2 行") || b.CanUndo() {
-		t.Fatal("malformed input changed the document", a.Message)
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.issue == nil || !strings.Contains(a.officeTable.issue.Error(), "第 2 行") ||
+		!slices.Contains(tester.Texts(), a.officeTable.issue.Error()) || a.officeTable.plan.Text != "" || b.CanUndo() || b.String() != "原文" {
+		t.Fatal("malformed input must show the offending line and prevent replacement", a.Message, tester.Texts())
+	}
+	pickerClick(t, tester, "取消")
+	tester.Frame()
+	if a.officeTable != nil || b.Selection() != before || b.String() != "原文" || b.CanUndo() || tab.Doc.Dirty() {
+		t.Fatal("cancelled import changed the document or selection", a.Message)
 	}
 	clip.data = transfer.TextData("项目,金额\n纸张,15")
 	clip.read = func() { tab.Editor.SetReadOnly(true) }

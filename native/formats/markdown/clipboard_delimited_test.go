@@ -84,6 +84,66 @@ func TestDelimitedTableCustomSeparatorValidation(t *testing.T) {
 	}
 }
 
+func TestDelimitedTableStartLineAndDiagnostics(t *testing.T) {
+	for _, preamble := range []string{"\x00", "\xff", strings.Repeat("X", 2*maxTableRawBytes)} {
+		if _, err := NewDelimitedText([]byte(preamble + "\nA,B\n1,2")); err == nil {
+			t.Fatal("skipping a preamble must not bypass input validation")
+		}
+	}
+	raw := []byte("\ufeff华东门店\r\n\r编号；备注\n001；\"一楼\r\n前台\"\r\n002；自取\r\n")
+	input, err := NewDelimitedText(raw)
+	if err != nil || input.LineCount() != 6 || input.Line(1) != "华东门店" || input.Line(3) != "编号；备注" {
+		t.Fatal("physical lines", err, input)
+	}
+	clear(raw)
+	options := DelimitedTableOptions{StartLine: 3}
+	plan, err := input.Plan("", SourceRange{}, options)
+	const want = "| 编号 | 备注 |\n| --- | --- |\n| 001 | 一楼<br>前台 |\n| 002 | 自取 |"
+	if err != nil || plan.Delimiter != '；' || plan.Text != want {
+		t.Fatal("starting line or clipboard snapshot lost", err, plan)
+	}
+	for _, start := range []int{-1, 0, 2, 5, 7, 100000} {
+		options.StartLine = start
+		if plan, err := input.Plan("", SourceRange{}, options); err == nil || plan.Text != "" || plan.Cells != nil {
+			t.Errorf("accepted invalid starting line %d: %+v", start, plan)
+		}
+	}
+	for _, tc := range []struct{ last, want string }{
+		{"002", "第 6 行有 1 列"}, {"\n002;自取", "第 6 行为空"},
+		{"002;\"待\n确定\"x", "第 7 行引号格式有误"},
+	} {
+		input, err := NewDelimitedText([]byte("报表\r\n\r\n编号;备注\r\n001;\"一楼\n前台\"\n" + tc.last))
+		if err != nil {
+			t.Fatal(err)
+		}
+		options.StartLine = 3
+		if plan, err := input.Plan("", SourceRange{}, options); err == nil || !strings.Contains(err.Error(), tc.want) || plan.Text != "" {
+			t.Errorf("unexpected diagnostic %v, want %s", err, tc.want)
+		}
+	}
+}
+
+func TestDelimitedTableMergeOnlyAdjacentSeparators(t *testing.T) {
+	for _, sep := range []rune{' ', '\t', ',', '；', '🔹'} {
+		raw := strings.ReplaceAll("A:::::::::B::C\n001::\"张  三::甲\":::上海\n002:\"\":杭州\n::中间::\n003::\"多行\n::文字\"::末尾", ":", string(sep))
+		input, err := NewDelimitedText([]byte(raw))
+		if err != nil {
+			t.Fatal(err)
+		}
+		options := DelimitedTableOptions{StartLine: 1, Delimiter: sep}
+		if plan, err := input.Plan("", SourceRange{}, options); err == nil || plan.Text != "" {
+			t.Errorf("merged %q by default: %+v", sep, plan)
+		}
+		options.MergeDelimiters = true
+		plan, err := input.Plan("", SourceRange{}, options)
+		pair := strings.Repeat(string(sep), 2)
+		if err != nil || len(plan.Cells) != 5 || len(plan.Alignments) != 3 || plan.Cells[1][1] != "张  三"+pair+"甲" ||
+			plan.Cells[2][1] != "" || plan.Cells[3][0] != "" || plan.Cells[3][2] != "" || plan.Cells[4][1] != "多行<br>"+pair+"文字" {
+			t.Errorf("%q damaged quoted or edge fields: %+v, %v", sep, plan, err)
+		}
+	}
+}
+
 func TestDelimitedTableRefusesLoss(t *testing.T) {
 	for _, raw := range []string{
 		"", "无分隔符", "a,b\n1", "a,b\n1,2,3", "a,b\n\n1,2", "a,b\n\n", "\na,b", "a,b\n\"oops,2",
