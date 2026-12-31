@@ -48,6 +48,21 @@ func TestDelimitedTableSeparatorAndHeader(t *testing.T) {
 	}
 }
 
+func TestDelimitedTableErrorUsesSourceLine(t *testing.T) {
+	const prefix = "编号;金额;备注\r\n001;1,20;\"仓库\r\n签收\"\r\n"
+	for _, tc := range []struct{ tail, want string }{
+		{"002;2,30", "第 4 行有 2 列"},
+		{"\r\n002;2,30;已送达", "第 4 行为空"},
+		{"002;2,30;错\"误", "第 4 行引号格式有误"},
+		{"002;2,30;\"请在\r\n周五\"签收", "第 5 行引号格式有误"},
+	} {
+		plan, err := PlanDelimitedTablePaste("", SourceRange{}, []byte(prefix+tc.tail), 0, false)
+		if err == nil || !strings.Contains(err.Error(), tc.want) || plan.Text != "" || plan.Cells != nil {
+			t.Errorf("%q: got %+v, %v, want %q", tc.tail, plan, err, tc.want)
+		}
+	}
+}
+
 func TestDelimitedTableRefusesLoss(t *testing.T) {
 	for _, raw := range []string{
 		"", "无分隔符", "a,b\n1", "a,b\n1,2,3", "a,b\n\n1,2", "a,b\n\n", "\na,b", "a,b\n\"oops,2",

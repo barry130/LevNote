@@ -46,7 +46,8 @@ func PlanDelimitedTablePaste(source string, span SourceRange, data []byte, delim
 }
 
 func delimitedRows(value string, delimiter rune) ([][]string, rune, error) {
-	var firstErr error
+	var bestErr error
+	mostRows := -1
 	for _, candidate := range "\t,;|" {
 		if (delimiter != 0 && delimiter != candidate) || !strings.ContainsRune(value, candidate) {
 			continue
@@ -55,16 +56,20 @@ func delimitedRows(value string, delimiter rune) ([][]string, rune, error) {
 		if err == nil {
 			return rows, candidate, nil
 		}
-		if firstErr == nil {
-			firstErr = err
+		// A decimal comma can fail on the header of a semicolon-separated
+		// table. Report the error after the longest run of consistent rows.
+		if len(rows) > mostRows {
+			mostRows, bestErr = len(rows), err
 		}
 	}
-	if firstErr == nil {
-		firstErr = errors.New("请检查分隔符，表格需要至少两列")
+	if bestErr == nil {
+		bestErr = errors.New("请检查分隔符，表格需要至少两列")
 	}
-	return nil, 0, firstErr
+	return nil, 0, bestErr
 }
 
+// On error the complete prefix is used only to rank diagnostics. Physical
+// line numbers include the embedded newlines of earlier quoted fields.
 func readDelimitedRows(value string, delimiter rune) ([][]string, error) {
 	r := csv.NewReader(strings.NewReader(value))
 	r.Comma = delimiter
@@ -74,21 +79,26 @@ func readDelimitedRows(value string, delimiter rune) ([][]string, error) {
 		// encoding/csv skips empty lines. Check only at record boundaries,
 		// since even a completely blank line inside quotes belongs to a cell.
 		if value[r.InputOffset()] == '\n' {
-			return nil, fmt.Errorf("第 %d 行为空，请保留分隔符或移除空行", len(rows)+1)
+			line := 1 + strings.Count(value[:r.InputOffset()], "\n")
+			return rows, fmt.Errorf("第 %d 行为空，请保留分隔符或移除空行", line)
 		}
 		if len(rows) > maxTableBodyRows {
-			return nil, errOfficeSize
+			return rows, errOfficeSize
 		}
 		record, err := r.Read()
 		if err != nil {
-			return nil, fmt.Errorf("第 %d 行引号格式有误，请检查分隔符和成对双引号", len(rows)+1)
+			if parse, ok := err.(*csv.ParseError); ok {
+				return rows, fmt.Errorf("第 %d 行引号格式有误，请检查分隔符和成对双引号", parse.Line)
+			}
+			return rows, err
 		}
 		if len(rows) == 0 {
 			if len(record) < 2 || len(record) > maxTableColumns {
 				return nil, fmt.Errorf("请检查分隔符，表格需要 2 至 %d 列", maxTableColumns)
 			}
 		} else if len(record) != len(rows[0]) {
-			return nil, fmt.Errorf("第 %d 行有 %d 列，首行有 %d 列，请检查分隔符", len(rows)+1, len(record), len(rows[0]))
+			line, _ := r.FieldPos(0)
+			return rows, fmt.Errorf("第 %d 行有 %d 列，首行有 %d 列，请检查分隔符", line, len(record), len(rows[0]))
 		}
 		rows = append(rows, record)
 	}
