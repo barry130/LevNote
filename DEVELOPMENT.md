@@ -85,4 +85,8 @@ native/
 
 `native/scripts/go.ps1` 在仓库根的 `.localtools/levnote-go/` 下使用 `build/`（`GOCACHE`）、`mod/`（`GOMODCACHE`）、`path/`（`GOPATH`）和 `telemetry/`（遥测关闭）。`GOTMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 共用短路径 `t/`，由 Go 为并发构建和测试分配各自的工作目录。构建命令的相对 `-o` 路径仍从 `native/` 解析。旧的 `native/build-cache/` 保留在原处。
 
+通过封装执行 `build`、`test`、`vet`、`install` 或 `run` 成功后，脚本最多每 30 分钟检查一次本项目的 `build/`。普通 Go 缓存文件合计超过 2 GiB 时，按修改时间从旧到新清理，目标为 1 GiB。Go 对同一条目的使用时间最多每小时更新一次。脚本保留最近两小时内更新的条目，密集构建时缓存可能暂时超过目标。
+
+并发命令共用 `build-cache.lock`，清理需要独占访问。如需手动清空构建缓存，等构建结束后运行 `& .\native\scripts\go.ps1 clean -cache`。
+
 封装固定使用本地工具链、离线代理设置和仓库的 vendor 补丁检查，命令结束后恢复调用方的环境与工作目录。脚本不声明 PowerShell 的通用参数，直接写在脚本名后的 Go 参数会原样转发。显式缓存维护使用 `-GoArguments @('mod', ...) -RefreshModuleCache <path>`，仅在已审查的临时检出中运行 `native/dependency-patches/refresh.ps1` 时使用。模块预检和 `mod vendor` 使用指定的离线缓存，最后的补丁测试使用临时检出自己的仓库缓存。

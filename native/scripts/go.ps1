@@ -155,6 +155,72 @@ if (-not [IO.File]::Exists($modePath)) {
 }
 if ([IO.File]::ReadAllText($modePath).Trim() -cne 'off') { throw "Go telemetry must be off in $modePath" }
 
+# Go ages out entries after five days. Repeated edits to large packages can
+# produce many gigabytes of obsolete objects well before then. Share a lease
+# across concurrent Go invocations and only prune between builds.
+$leasePath = Join-Path $cacheRoot 'build-cache.lock'
+function Open-CacheLease {
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    while ($true) {
+        if ([IO.File]::Exists($leasePath) -and ([IO.File]::GetAttributes($leasePath) -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Go cache lease must be a local file.'
+        }
+        try {
+            return [IO.File]::Open($leasePath, 'OpenOrCreate', 'ReadWrite', 'ReadWrite')
+        } catch [IO.IOException] {
+            # Another wrapper may already be trimming the cache.
+            if (($_.Exception.HResult -band 0xffff) -ne 32 -or $timer.Elapsed.TotalMinutes -ge 1) { throw }
+            Start-Sleep -Milliseconds 50
+        }
+    }
+}
+
+function Optimize-BuildCache {
+    try {
+        $exclusive = [IO.File]::Open($leasePath, 'Open', 'ReadWrite', 'None')
+    } catch [IO.IOException] {
+        return # The last concurrent build will perform the check.
+    }
+    try {
+        # A new lease is empty, including when upgrading an existing checkout.
+        # Check and stamp it under the same lock so concurrent exits scan once.
+        $now = [DateTime]::UtcNow
+        $lastCheck = [IO.File]::GetLastWriteTimeUtc($leasePath)
+        if ($exclusive.Length -gt 0 -and $lastCheck -le $now -and $lastCheck -gt $now.AddMinutes(-30)) { return }
+        $build = [IO.DirectoryInfo]::new($goEnvironment.GOCACHE)
+        foreach ($dir in @($build, $build.Parent, $build.Parent.Parent)) {
+            if ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) { return }
+        }
+        # Go updates each entry's mtime at most once per hour. Keep a second
+        # hour of headroom and leave executable directories to Go's own trim.
+        $cutoff = $now.AddHours(-2)
+        $bytes = 0L
+        $cold = foreach ($bucket in $build.GetDirectories()) {
+            if ($bucket.Name -cnotmatch '^[0-9a-f]{2}$' -or ($bucket.Attributes -band [IO.FileAttributes]::ReparsePoint)) { continue }
+            foreach ($file in $bucket.GetFiles()) {
+                if ($file.Name -cnotmatch '^[0-9a-f]{64}-[ad]$' -or !$file.Name.StartsWith($bucket.Name) -or
+                    ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) { continue }
+                $bytes += $file.Length
+                if ($file.LastWriteTimeUtc -lt $cutoff) { $file }
+            }
+        }
+        if ($bytes -gt 2GB) {
+            foreach ($file in ($cold | Sort-Object LastWriteTimeUtc)) {
+                if ($bytes -le 1GB) { break }
+                $file.Refresh()
+                if (!$file.Exists -or $file.LastWriteTimeUtc -ge $cutoff -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) { continue }
+                $size = $file.Length
+                # An external reader may have the entry open without delete sharing.
+                try { $file.Delete() } catch [IO.IOException] { continue }
+                $bytes -= $size
+            }
+        }
+        $exclusive.WriteByte(1) # Refresh mtime on close, keeping the marker one byte long.
+    } finally {
+        $exclusive.Dispose()
+    }
+}
+
 # Runspaces in one PowerShell process share its environment. Separate pwsh
 # processes can build concurrently using Go's shared disk cache.
 $environmentLock = [string]::Intern('LevNote.go.ps1.process-environment')
@@ -167,12 +233,20 @@ try {
         if ($null -eq $previous[$entry.Key]) { $previous[$entry.Key] = [NullString]::Value }
         [Environment]::SetEnvironmentVariable($entry.Key, $entry.Value, 'Process')
     }
-    Push-Location -LiteralPath $nativeRoot
+    $lease = Open-CacheLease
     try {
-        & $goBinary @GoArguments
-        $taskExitCode = $LASTEXITCODE
+        Push-Location -LiteralPath $nativeRoot
+        try {
+            & $goBinary @GoArguments
+            $taskExitCode = $LASTEXITCODE
+        } finally {
+            Pop-Location
+        }
     } finally {
-        Pop-Location
+        $lease.Dispose()
+    }
+    if ($taskExitCode -eq 0 -and $GoArguments[0] -cin @('build', 'test', 'vet', 'install', 'run')) {
+        try { Optimize-BuildCache } catch { Write-Warning "Go cache maintenance skipped: $($_.Exception.Message)" }
     }
 } finally {
     try {

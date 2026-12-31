@@ -262,6 +262,41 @@ try {
     Invoke-GuardProbe 'go-error-restores-environment' @('env','-json','-u') $true $ambient -RejectMessage 'cannot use -json with -u'
     if ($CaseSet -eq 'All') {
         Invoke-GuardProbe 'test-temp-directory' @('test','-count=1','.') $false $ambient
+
+        # Cross the real size threshold without reserving gigabytes on disk.
+        $leasePath = Join-Path $cacheRoot 'build-cache.lock'
+        $bucket = Join-Path $cacheRoot 'build/00'
+        $large = Join-Path $bucket (('0' * 64) + '-d')
+        $recent = Join-Path $bucket (('0' * 63) + '1-a')
+        $newer = Join-Path $bucket (('0' * 63) + '2-d')
+        $unrelated = Join-Path $bucket 'keep.txt'
+        $now = [DateTime]::UtcNow
+        foreach ($path in @($large, $recent, $newer, $unrelated)) {
+            New-Item -ItemType File -Path $path | Out-Null
+        }
+        fsutil.exe sparse setflag $large | Out-Null
+        if ($LASTEXITCODE -ne 0 -or !([IO.File]::GetAttributes($large) -band [IO.FileAttributes]::SparseFile)) {
+            throw 'Cache fixture requires sparse file support.'
+        }
+        $stream = [IO.File]::OpenWrite($large)
+        try { $stream.SetLength(2GB) } finally { $stream.Dispose() }
+        [IO.File]::SetLastWriteTimeUtc($large, $now.AddHours(-4))
+        [IO.File]::SetLastWriteTimeUtc($newer, $now.AddHours(-3))
+        [IO.File]::SetLastWriteTimeUtc($unrelated, $now.AddHours(-5))
+        $cacheTest = @('test','-count=1','.')
+        Invoke-GuardProbe 'cache-throttled' $cacheTest $false
+        if (![IO.File]::Exists($large)) { throw 'Repeated cache check within 30 minutes.' }
+        [IO.File]::SetLastWriteTimeUtc($leasePath, $now.AddHours(-1))
+        $otherBuild = [IO.File]::Open($leasePath, 'Open', 'ReadWrite', 'ReadWrite')
+        try {
+            Invoke-GuardProbe 'cache-shared' $cacheTest $false
+            if (![IO.File]::Exists($large)) { throw 'Trim ran during a concurrent build.' }
+        } finally { $otherBuild.Dispose() }
+        Invoke-GuardProbe 'cache-trim' $cacheTest $false
+        if ([IO.File]::Exists($large)) { throw 'Old cache object survived trimming.' }
+        foreach ($path in @($recent, $newer, $unrelated)) {
+            if (![IO.File]::Exists($path)) { throw "Unexpected cache deletion: $path" }
+        }
     }
     if (Test-Path -LiteralPath $foreign) { throw 'A command created the caller cache.' }
     [IO.File]::WriteAllText($probeSource, 'package mygo')
