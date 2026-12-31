@@ -191,6 +191,82 @@ func TestDelimitedTableMergeOnlyAdjacentSeparators(t *testing.T) {
 	}
 }
 
+func TestDelimitedTableChooseReportColumns(t *testing.T) {
+	const raw = "标题\r\n编号；备注；型号；备注；金额；标签；仓库；地址；备注\r\n001； 隐藏 ；A；\"一楼\r\n签收\"；1,200.00；<br>；西；东； 确认 \r\n合计"
+	input, err := NewDelimitedText([]byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	options := DelimitedTableOptions{StartLine: 2, EndLine: 4}
+	records, err := input.Records(options)
+	if err != nil || records.ColumnCount() != 9 || records.Delimiter != '；' {
+		t.Fatal("wide report", err, records)
+	}
+	if header, sample := records.ColumnSample(3); header != "备注" || sample != "一楼\n签收" {
+		t.Fatal("quoted column", header, sample)
+	}
+	keep := []bool{true, false, false, true, true, false, false, false, true}
+	plan, err := records.Plan("", SourceRange{}, false, keep)
+	const want = "| 编号 | 备注 | 金额 | 备注 |\n| --- | --- | --- | --- |\n| 001 | 一楼<br>签收 | 1,200.00 | 确认 |"
+	if err != nil || plan.Text != want || plan.Trimmed != 1 {
+		t.Fatalf("wrong columns, order or trimming count: %+v, %v", plan, err)
+	}
+	for _, invalid := range [][]bool{
+		nil, {}, keep[:4], make([]bool, 9),
+		{true, false, false, false, false, false, false, false, false},
+		{true, true, true, true, true, true, true, true, true},
+		{true, false, false, false, false, true, false, false, false}, // Includes literal <br>.
+	} {
+		if plan, err := records.Plan("", SourceRange{}, false, invalid); err == nil || plan.Text != "" || plan.Cells != nil {
+			t.Fatalf("accepted invalid selection or unsupported field %v: %+v", invalid, plan)
+		}
+	}
+	if plan, err := records.Plan("前后", rangeAt(3, 3), true, keep); err == nil || plan.Text != "" {
+		t.Fatal("projection bypassed destination validation")
+	}
+}
+
+func TestDelimitedTableColumnLimitsAndShape(t *testing.T) {
+	for _, width := range []int{maxReportColumns, maxReportColumns + 1} {
+		input, err := NewDelimitedText([]byte("001" + strings.Repeat(",", width-1) + "末列"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		records, err := input.Records(DelimitedTableOptions{StartLine: 1})
+		if width > maxReportColumns {
+			if err == nil || records.ColumnCount() != 0 {
+				t.Fatal("too many fields", err)
+			}
+			continue
+		}
+		if err != nil || records.ColumnCount() != width {
+			t.Fatal("last column missing", err)
+		}
+		keep := make([]bool, width)
+		keep[0], keep[width-1] = true, true
+		plan, err := records.Plan("", SourceRange{}, true, keep)
+		if err != nil || plan.Text != "| 列 1 | 列 2 |\n| --- | --- |\n| 001 | 末列 |" {
+			t.Fatal("generated header", err, plan)
+		}
+	}
+	for _, last := range []string{"1,2,3,4,5,6,7,8", "1,2,3,4,5,6,7,8,\"broken"} {
+		input, err := NewDelimitedText([]byte("标题\nA,B,C,D,E,F,G,H,I\n" + last))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, sep := range []rune{0, ','} {
+			records, err := input.Records(DelimitedTableOptions{StartLine: 2, Delimiter: sep})
+			if err == nil || !strings.Contains(err.Error(), "第 3 行") || records.ColumnCount() != 0 {
+				t.Fatal("partial rows available after failed parse", records, err)
+			}
+		}
+	}
+	plan, err := PlanDelimitedTablePaste("", SourceRange{}, []byte("a,b,c,d,e,f,g,h,i;备注\n1,2,3,4,5,6,7,8,9;确认"), 0, false)
+	if err != nil || plan.Delimiter != ';' || len(plan.Alignments) != 2 {
+		t.Fatal("wide candidate displaced a previously valid delimiter", plan, err)
+	}
+}
+
 func TestDelimitedTableRefusesLoss(t *testing.T) {
 	for _, raw := range []string{
 		"", "无分隔符", "a,b\n1", "a,b\n1,2,3", "a,b\n\n1,2", "a,b\n\n", "\na,b", "a,b\n\"oops,2",

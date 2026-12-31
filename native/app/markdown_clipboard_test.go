@@ -837,6 +837,221 @@ func TestR7DelimitedMergePreview(t *testing.T) {
 	}
 }
 
+func TestR7DelimitedClipboardWideColumns(t *testing.T) {
+	const source = "原文\r\n"
+	const raw = "编号；商品；仓库；金额；经办人；日期；内部编号；地址；备注\r\n001；纸张；西；1,200.00；小王；周一；隐藏；东；\"一楼\r\n签收\""
+	const want = "| 编号 | 金额 | 备注 |\r\n| --- | --- | --- |\r\n| 001 | 1,200.00 | 一楼<br>签收 |\r\n"
+	a, tab, tester := markdownSourceFixture(t, source, true)
+	a.Dark = false
+	tester.SetSize(760, 480)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, b.LenUTF16(), 0)
+	before := b.Selection()
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	runRichClipboardPalette(t, a, tester, clip, "粘贴 CSV", "edit.markdown.table.pasteDelimited")
+	knowledgeCapture(t, tester, "delimited-columns", "已选 0 / 9 列", "保留第 1 列", "商品", "纸张", "预览表格")
+	clip.data = transfer.TextData("后来,复制")
+	pickerClick(t, tester, "保留第 4 列")
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" || b.CanUndo() {
+		t.Fatal("one selected column allowed a paste", tester.Texts())
+	}
+	pickerClick(t, tester, "切换第 1 列")
+	list, ok := tester.Find("选择要保留的列")
+	if !ok {
+		t.Fatal("missing column list")
+	}
+	tester.Scroll(list.X+list.W/2, list.Y+list.H/2, 0, 800)
+	tester.Frame()
+	pickerClick(t, tester, "保留第 9 列")
+	pickerClick(t, tester, "查看原文")
+	pickerClick(t, tester, "选择列")
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Text != want || b.CanUndo() || clip.reads != 1 || slices.Contains(tester.Texts(), "隐藏") {
+		t.Fatal("chooser failed to return to a filtered preview", a.Message, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-projected", "原文 9 列，已跳过 6 列", "选择列", "001", "1,200.00", "一楼 ↵ 签收", "替换选区")
+	pickerClick(t, tester, "替换选区")
+	if a.officeTable != nil || b.String() != want || b.History().UndoDepth != 1 || clip.reads != 1 {
+		t.Fatal("wrong selection pasted", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != source || b.Selection() != before || tab.Doc.Dirty() {
+		t.Fatal("undo lost the original selection")
+	}
+	tester.Key(ui.Cmd, ui.KeyY)
+	if !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+		t.Fatal("save lost filtered data, BOM or CRLF", a.Message)
+	}
+	reopened := newTestApp(t, t.TempDir())
+	reopened.Open(tab.Doc.Path)
+	if current := reopened.Current(); current == nil || !current.Doc.BOM || current.Doc.Buffer.String() != want {
+		t.Fatal("saved columns did not reopen", reopened.Message)
+	}
+}
+
+func TestR7DelimitedClipboardColumnsAndRange(t *testing.T) {
+	const raw = "报表\n编号,名称,单价,数量\n001,钢笔,12,5\n合计,全部,60,5"
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	a.Dark = true
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	pickerClick(t, tester, "从第 2 行开始")
+	pickerClick(t, tester, "选择列")
+	pickerClick(t, tester, "清空勾选")
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.plan.Text != "" || b.CanUndo() {
+		t.Fatal("empty selection included all columns")
+	}
+	pickerClick(t, tester, "全选")
+	pickerClick(t, tester, "保留第 2 列")
+	pickerClick(t, tester, "切换第 3 列")
+	knowledgeCapture(t, tester, "delimited-columns-dark", "已选 2 / 4 列", "全选", "清空勾选", "编号", "001", "预览表格")
+	pickerClick(t, tester, "预览表格")
+	pickerClick(t, tester, "查看原文")
+	pickerClick(t, tester, "到第 3 行结束")
+	pickerClick(t, tester, "预览表格")
+	pickerClick(t, tester, "结束行号")
+	tester.Key(ui.Cmd, ui.KeyA)
+	tester.Type("1")
+	tester.Frame()
+	if a.officeTable.issue == nil || a.officeTable.plan.Text != "" {
+		t.Fatal("reversed range retained a stale edit")
+	}
+	tester.Key(ui.Cmd, ui.KeyA)
+	tester.Type("3")
+	tester.Frame()
+	pickerClick(t, tester, "新增表头")
+	tester.Frame()
+	const want = "| 列 1 | 列 2 |\n| --- | --- |\n| 编号 | 数量 |\n| 001 | 5 |"
+	if a.officeTable == nil || a.officeTable.plan.Text != want || b.CanUndo() || clip.reads != 1 {
+		t.Fatal("header or end line reset chosen columns", a.Message, tester.Texts())
+	}
+	pickerClick(t, tester, "选择列")
+	tester.Key(0, ui.KeyEscape)
+	if a.officeTable != nil || b.CanUndo() || tab.Doc.Dirty() || b.String() != "" {
+		t.Fatal("cancelling from the chooser edited the document")
+	}
+}
+
+func TestR7DelimitedClipboardSearchColumns(t *testing.T) {
+	raw := "编号" + strings.Repeat(",忽略", 254) + ",目的地\n001" + strings.Repeat(",私有", 254) + ",HangZhou"
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	tester.SetSize(540, 420)
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	pickerClick(t, tester, "保留第 1 列")
+	search := func(query string) {
+		t.Helper()
+		pickerClick(t, tester, "搜索列")
+		tester.Key(ui.Cmd, ui.KeyA)
+		tester.Type(query)
+		tester.Frame()
+	}
+	search("不存在")
+	if !tester.HasText("没有匹配的列") || a.officeTable.keptCount() != 1 {
+		t.Fatal(tester.Texts())
+	}
+	for _, query := range []string{"256", "目的地", "hangzhou"} {
+		search(query)
+		if _, ok := tester.Find("保留第 256 列"); !ok || tester.HasText("私有") {
+			t.Fatal("filter did not preserve original column numbers", tester.Texts())
+		}
+	}
+	pickerClick(t, tester, "保留第 256 列")
+	knowledgeCapture(t, tester, "delimited-columns-search", "搜索列", "已选 2 / 256 列", "目的地", "HangZhou", "清空勾选", "预览表格")
+	pickerClick(t, tester, "搜索列")
+	tester.Compose("mu", 2)
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || !a.officeTable.choose || tab.Doc.Buffer.CanUndo() {
+		t.Fatal("applied a filter during composition")
+	}
+	tester.Compose("", 0)
+	tester.Frame()
+	pickerClick(t, tester, "预览表格")
+	tester.Frame()
+	const want = "| 编号 | 目的地 |\n| --- | --- |\n| 001 | HangZhou |"
+	if a.officeTable == nil || a.officeTable.plan.Text != want || a.officeTable.choose || clip.reads != 1 || tab.Doc.Dirty() {
+		t.Fatal("search lost a hidden selection or committed the paste", tester.Texts())
+	}
+	pickerClick(t, tester, "插入表格")
+	if tab.Doc.Buffer.String() != want || tab.Doc.Buffer.History().UndoDepth != 1 {
+		t.Fatal("wrong filtered paste", tab.Doc.Buffer.String())
+	}
+}
+
+func TestR7DelimitedColumnsRespectSourceAndLayout(t *testing.T) {
+	const raw = "编号,项目,金额;城市;备注\n001,纸张,15.00;上海;签收"
+	a, tab, tester := markdownSourceFixture(t, raw, false)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 0, b.LenUTF16())
+	a.previewSelectedTable()
+	tester.Frame()
+	if a.officeTable == nil || tester.HasText("选择列") || !strings.Contains(a.officeTable.plan.Text, "纸张") {
+		t.Fatal("existing selection must include all source fields", tester.Texts())
+	}
+	pickerClick(t, tester, "取消")
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	pickerClick(t, tester, "选择列")
+	pickerClick(t, tester, "保留第 2 列")
+	pickerClick(t, tester, "预览表格")
+	pickerClick(t, tester, "分号")
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || !tester.HasText("已选 0 / 3 列") || a.officeTable.plan.Text != "" || b.CanUndo() {
+		t.Fatal("different separator reused stale column positions", tester.Texts())
+	}
+	pickerClick(t, tester, "全选")
+	setSearchSelection(t, tab, 0, 0)
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable != nil || b.String() != raw || b.CanUndo() || !strings.Contains(a.Message, "选区") {
+		t.Fatal("column picker overwrote a stale selection", a.Message)
+	}
+}
+
+func TestR7DelimitedClipboardColumnLimit(t *testing.T) {
+	const raw = "A,B,C,D,E,F,G,H,I\n1,2,3,4,5,6,7,8,9"
+	a, tab, tester := markdownSourceFixture(t, raw, false)
+	tester.SetSize(860, 720)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 0, b.LenUTF16())
+	a.previewSelectedTable()
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || !tester.HasText("选区超过 8 列") || a.officeTable.choose || b.CanUndo() {
+		t.Fatal("wide source selection must stay intact", tester.Texts())
+	}
+	pickerClick(t, tester, "取消")
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	for _, n := range []string{"1", "2", "3", "4", "5", "6", "7", "8"} {
+		pickerClick(t, tester, "保留第 "+n+" 列")
+	}
+	tester.Frame()
+	last, ok := tester.AccessByRole(ui.RoleButton, "切换第 9 列")
+	if !ok || !last.Disabled || !tester.HasText("已选 8 / 9 列") {
+		t.Fatal("ninth choice should be disabled", last, tester.Texts())
+	}
+	pickerClick(t, tester, "切换第 1 列")
+	pickerClick(t, tester, "切换第 9 列")
+	pickerClick(t, tester, "预览表格")
+	if a.officeTable == nil || !strings.HasPrefix(a.officeTable.plan.Text, "| B | C | D | E | F | G | H | I |") || b.CanUndo() {
+		t.Fatal("could not substitute a column at the limit", tester.Texts())
+	}
+	pickerClick(t, tester, "取消")
+	if b.String() != raw || b.CanUndo() || tab.Doc.Dirty() {
+		t.Fatal("cancelled preview changed the document")
+	}
+}
+
 func TestR7DelimitedClipboardRefusal(t *testing.T) {
 	a, tab, tester := markdownSourceFixture(t, "原文", false)
 	b := tab.Doc.Buffer

@@ -14,20 +14,26 @@ import (
 )
 
 type officeTablePreview struct {
-	binding     *sourceInputBinding
-	selection   markdownSourceSelection
-	fragment    []byte
-	action      markdownTransfer
-	plan        markdown.OfficeTablePaste
-	input       markdown.DelimitedText
-	options     markdown.DelimitedTableOptions
-	startLine   string
-	endLine     string
-	showSource  bool // Keep an explicitly opened source view while adjusting both endpoints.
-	custom      string
-	firstColumn int
-	list        ui.ListState
-	issue       error
+	binding       *sourceInputBinding
+	selection     markdownSourceSelection
+	fragment      []byte
+	action        markdownTransfer
+	plan          markdown.OfficeTablePaste
+	input         markdown.DelimitedText
+	options       markdown.DelimitedTableOptions
+	records       markdown.DelimitedRecords
+	keep          []bool
+	keepDelimiter rune
+	choose        bool
+	columnList    ui.ListState
+	columnQuery   string
+	startLine     string
+	endLine       string
+	showSource    bool // Keep an explicitly opened source view while adjusting both endpoints.
+	custom        string
+	firstColumn   int
+	list          ui.ListState
+	issue         error
 }
 
 func (a *App) previewSelectedTable() {
@@ -89,13 +95,23 @@ func (p *officeTablePreview) hasStartLine() bool {
 
 func (p *officeTablePreview) setOptions(options markdown.DelimitedTableOptions) {
 	startChanged := options.StartLine != p.options.StartLine
+	if startChanged || options.MergeDelimiters != p.options.MergeDelimiters {
+		p.keepDelimiter = 0
+	}
 	p.options = options
 	if p.action == pasteOffice {
 		p.plan, p.issue = markdown.PlanOfficeTablePaste(p.selection.text, p.selection.bytes, p.fragment, options.AddHeader)
 	} else {
-		p.plan, p.issue = p.input.Plan(p.selection.text, p.selection.bytes, options)
-		if p.issue != nil {
-			p.plan.Delimiter = options.Delimiter
+		p.records, p.issue = p.input.Records(options)
+		if p.issue == nil {
+			// While typing an end line, intermediate inputs can be invalid.
+			// Compare with the last valid layout, not the intermediate parse.
+			if p.action == pasteDelimited && (p.keepDelimiter != p.records.Delimiter || len(p.keep) != p.records.ColumnCount()) {
+				p.resetColumns()
+			}
+			p.planColumns()
+		} else {
+			p.plan = markdown.OfficeTablePaste{Delimiter: options.Delimiter}
 		}
 		if options.Delimiter == 0 {
 			p.custom = ""
@@ -110,6 +126,44 @@ func (p *officeTablePreview) setOptions(options markdown.DelimitedTableOptions) 
 	} else if p.hasStartLine() && (startChanged || !p.showSource) {
 		p.list.ScrollTo(options.StartLine-1, ui.Start)
 	}
+}
+
+func (p *officeTablePreview) resetColumns() {
+	count := p.records.ColumnCount()
+	// A different field layout invalidates positional choices. Make a
+	// previous subset explicit again before offering a paste.
+	p.choose = count > markdown.MaxImportColumns || count > 2 && p.keptCount() < len(p.keep)
+	p.keepDelimiter = p.records.Delimiter
+	p.columnQuery = ""
+	p.keep = make([]bool, count)
+	if !p.choose {
+		for i := range p.keep {
+			p.keep[i] = true
+		}
+	}
+	p.columnList.ScrollTo(0, ui.Start)
+}
+
+func (p *officeTablePreview) keptCount() int {
+	count := 0
+	for _, keep := range p.keep {
+		if keep {
+			count++
+		}
+	}
+	return count
+}
+
+func (p *officeTablePreview) planColumns() {
+	p.plan, p.issue = p.records.Plan(p.selection.text, p.selection.bytes, p.options.AddHeader, p.keep)
+	if p.issue != nil {
+		p.plan.Delimiter = p.records.Delimiter
+		p.choose = p.action == pasteDelimited && len(p.keep) > 2
+		if p.action == fromDelimited && p.records.ColumnCount() > markdown.MaxImportColumns {
+			p.issue = errors.New("选区超过 8 列。可复制后用“粘贴 CSV”选择要保留的列")
+		}
+	}
+	p.firstColumn = 0
 }
 
 func (p *officeTablePreview) details() string {
@@ -142,16 +196,23 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 	s := a.appearance()
 	width, height := c.Size()
 	columns := len(p.plan.Alignments)
+	choosing := p.choose && !p.showSource && p.records.ColumnCount() > 0
+	sourceLines := p.action == pasteDelimited && !choosing && (p.issue != nil || p.showSource)
 	panelWidth := min(width-32, float32(1020), max(float32(672), float32(columns)*176+90))
+	if choosing || sourceLines {
+		// Keep checkboxes and line numbers fixed while the preview changes.
+		panelWidth = min(width-32, float32(672))
+	}
 	visible := min(columns, max(2, int(panelWidth-90)/100))
 	p.firstColumn = min(p.firstColumn, columns-visible)
-	sourceLines := p.action == pasteDelimited && (p.issue != nil || p.showSource)
 	details := ""
 	panelHeight := float32(162)
 	if p.action != pasteOffice {
 		panelHeight += 84
 	}
-	if sourceLines {
+	if choosing {
+		panelHeight += float32(min(9, len(p.keep)) * 36)
+	} else if sourceLines {
 		panelHeight += float32(min(8, max(2, p.input.LineCount())) * 30)
 	} else {
 		details = p.details()
@@ -164,7 +225,7 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 		}
 	}
 	shown, cancel, apply := true, false, false
-	inspect := false
+	inspect, choose, columnsChanged := false, false, false
 	composing := false
 	options := p.options
 	title, hint := "粘贴表格", "仅粘贴显示值，忽略公式、列宽和配色"
@@ -176,6 +237,13 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 	}
 	if sourceLines {
 		hint = "点击行设置起点，点“到此行”设置终点"
+	} else if choosing {
+		hint = "按原文顺序保留 2 至 8 列"
+		if p.issue != nil && p.keptCount() >= 2 {
+			hint = p.issue.Error()
+		}
+	} else if len(p.keep) > columns {
+		hint = fmt.Sprintf("原文 %d 列，已跳过 %d 列", len(p.keep), len(p.keep)-columns)
 	}
 	panel := ui.DialogBase(c.Key("office-table"), &shown, func(backdrop, box ui.Element) {
 		backdrop.Background(ui.RGBA(0, 0, 0, .3))
@@ -206,27 +274,34 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 				lineComposing := p.drawImportOptions(c, s, &options)
 				composing = composing || lineComposing
 			}
-			if sourceLines {
+			if choosing {
+				columnsChanged, composing = p.drawColumnChoices(c, s, composing)
+			} else if sourceLines {
 				p.drawSourceLines(c, s, composing, &options)
 			} else if p.issue != nil {
 				ui.Text(c, p.issue.Error()).FillWidth().FontSize(13).TextColor(s.Theme.Warning).Grow(1)
 			} else {
-				p.drawGrid(c, s, columns, visible)
+				choose = p.drawGrid(c, s, columns, visible)
 			}
 			if details != "" {
 				ui.Text(c, details).FillWidth().TextColor(s.Theme.Warning).FontSize(12).Tooltip(details)
 			}
 			ui.Row(c).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
-				ui.Text(c, hint).FontSize(12).TextColor(s.Subtle).Grow(1).MinWidth(0).Tooltip(hint)
+				ui.Text(c, hint).FontSize(12).TextColor(s.Subtle).Grow(1).MinWidth(0).SingleLine().Ellipsis("…").Tooltip(hint)
 				cancel = kitSecondaryButton(c, "取消", s).Clicked()
 				label := "插入表格"
 				if p.selection.bytes.Start != p.selection.bytes.End {
 					label = "替换选区"
 				}
-				if p.showSource {
+				returnToColumns := p.showSource && p.choose && p.records.ColumnCount() > 0
+				if returnToColumns {
+					label = "选择列"
+				} else if p.showSource || choosing {
 					label = "预览表格"
 				}
-				apply = kitPrimaryButton(c, label, s).Disabled(p.issue != nil || composing).Tooltip(label+" · Ctrl+Enter").Clicked() || box.Shortcut(ui.Cmd, ui.KeyEnter)
+				enabled := !composing && (p.issue == nil || returnToColumns)
+				button := kitPrimaryButton(c, label, s).Disabled(!enabled).Tooltip(label + " · Ctrl+Enter")
+				apply = enabled && (button.Clicked() || box.Shortcut(ui.Cmd, ui.KeyEnter))
 			})
 		})
 	})
@@ -247,19 +322,33 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 		c.Invalidate()
 		return
 	}
+	if columnsChanged {
+		p.planColumns()
+		c.Invalidate()
+		return
+	}
+	if choose {
+		p.choose = true
+		c.Invalidate()
+		return
+	}
 	if inspect {
 		p.showSource = true
 		p.list.ScrollTo(options.StartLine-1, ui.Start)
 		c.Invalidate()
 		return
 	}
-	if apply && p.issue == nil {
+	if apply && (p.showSource || choosing) {
 		if p.showSource {
 			p.showSource = false
-			p.list.ScrollTo(0, ui.Start)
-			c.Invalidate()
-			return
+		} else {
+			p.choose = false
 		}
+		p.list.ScrollTo(0, ui.Start)
+		c.Invalidate()
+		return
+	}
+	if apply && p.issue == nil {
 		a.officeTable = nil
 		if !p.current(a) || !markdownSourceFormatAvailable(a) || !p.current(a) {
 			a.report(errors.New("请确认源码区可编辑且选区未变，再重新预览表格"))
@@ -388,9 +477,93 @@ func (p *officeTablePreview) drawSourceLines(c *ui.Context, s workbenchStyle, co
 	})
 }
 
-func (p *officeTablePreview) drawGrid(c *ui.Context, s workbenchStyle, columns, visible int) {
+func (p *officeTablePreview) matchingColumns() []int {
+	query := strings.ToLower(strings.TrimSpace(p.columnQuery))
+	indices := make([]int, 0, len(p.keep))
+	for i := range p.keep {
+		if query != "" && query != strconv.Itoa(i+1) {
+			first, second := p.records.ColumnSample(i)
+			if !strings.Contains(strings.ToLower(first), query) && !strings.Contains(strings.ToLower(second), query) {
+				continue
+			}
+		}
+		indices = append(indices, i)
+	}
+	return indices
+}
+
+func (p *officeTablePreview) drawColumnChoices(c *ui.Context, s workbenchStyle, composing bool) (bool, bool) {
+	changed := false
+	count := p.keptCount()
+	ui.Row(c).FillWidth().Height(30).Gap(8).AlignItems(ui.Center).Children(func() {
+		ui.Text(c, fmt.Sprintf("已选 %d / %d 列", count, len(p.keep))).FontSize(13).TextColor(s.Subtle)
+		ui.Spacer(c)
+		if len(p.keep) > markdown.MaxImportColumns {
+			search := ui.TextInput(c.Key("filter-columns"), &p.columnQuery).Label("搜索列").
+				Width(192).Height(30).Placeholder("搜索列号、列名或示例").MaxLength(128)
+			composing = composing || search.Composing()
+			if search.Changed() {
+				p.columnList.ScrollTo(0, ui.Start)
+			}
+		} else if workbenchStatusButton(c.Key("all"), "全选").Disabled(composing || count == len(p.keep)).Clicked() {
+			for i := range p.keep {
+				p.keep[i] = true
+			}
+			changed = true
+		}
+		if workbenchStatusButton(c.Key("none"), "清空勾选").Disabled(composing || count == 0).Clicked() {
+			clear(p.keep)
+			changed = true
+		}
+	})
+	indices := p.matchingColumns()
+	ui.Themed(c, workbenchListTheme(s)).Background(s.Card).Border(1, s.SoftBorder).Radius(9).Grow(1).MinHeight(0).Children(func() {
+		if len(indices) == 0 {
+			ui.Text(c, "没有匹配的列").FillWidth().Padding(16).TextAlign(ui.Center).TextColor(s.Subtle)
+			return
+		}
+		ui.List(c.Key("columns"), &p.columnList, len(indices), func(row int) {
+			i := indices[row]
+			disabled := composing || count >= markdown.MaxImportColumns && !p.keep[i]
+			if p.drawColumnChoice(c.Key(i), s, i, disabled) {
+				changed = true
+			}
+		}).Label("选择要保留的列").Grow(1).MinHeight(0)
+	})
+	return changed, composing
+}
+
+func (p *officeTablePreview) drawColumnChoice(c *ui.Context, s workbenchStyle, i int, disabled bool) bool {
+	before := p.keep[i]
+	row := ui.Row(c).FillWidth().Height(36).AlignItems(ui.Center).Padding(0, 10).Gap(10)
+	if before {
+		row.Background(s.AccentMarkdownBg)
+	}
+	row.Children(func() {
+		name := fmt.Sprintf("第 %d 列", i+1)
+		ui.Checkbox(c, &p.keep[i], name).Width(100).Label("保留" + name).Disabled(disabled)
+		values := ui.ButtonBase(c).Role(ui.RoleButton).Label("切换" + name).Disabled(disabled).Grow(1).MinWidth(0).Height(36)
+		if values.Clicked() {
+			p.keep[i] = !p.keep[i]
+		}
+		values.Children(func() {
+			first, second := p.records.ColumnSample(i)
+			ui.Row(c).Fill().Gap(12).AlignItems(ui.Center).Children(func() {
+				ui.Text(c, reviewExcerpt(first, 180)).Grow(1).Basis(0).MinWidth(0).SingleLine().Ellipsis("…").FontSize(13).TextColor(s.Theme.Text).Tooltip(first)
+				ui.Text(c, reviewExcerpt(second, 180)).Grow(1).Basis(0).MinWidth(0).SingleLine().Ellipsis("…").FontSize(13).TextColor(s.Subtle).Tooltip(second)
+			})
+		})
+	})
+	return before != p.keep[i]
+}
+
+func (p *officeTablePreview) drawGrid(c *ui.Context, s workbenchStyle, columns, visible int) bool {
+	choose := false
 	ui.Row(c).FillWidth().Height(24).Gap(6).AlignItems(ui.Center).Children(func() {
 		ui.Text(c, fmt.Sprintf("%d 行数据  ·  %d 列", len(p.plan.Cells)-1, columns)).FontSize(13).TextColor(s.Subtle)
+		if len(p.keep) > 2 {
+			choose = workbenchStatusButton(c.Key("choose"), "选择列").Tooltip("只粘贴勾选的列").Clicked()
+		}
 		ui.Spacer(c)
 		if visible < columns {
 			if workbenchIconButton(c, "left", "上一组列", workbenchBackIcon, false, p.firstColumn == 0, "上一组列").Clicked() {
@@ -408,6 +581,7 @@ func (p *officeTablePreview) drawGrid(c *ui.Context, s workbenchStyle, columns, 
 			p.drawRow(c, s, row+1, visible)
 		}).Label("表格数据").Grow(1).MinHeight(0)
 	})
+	return choose
 }
 
 func (p *officeTablePreview) drawRow(c *ui.Context, s workbenchStyle, row, visible int) {

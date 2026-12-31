@@ -28,6 +28,36 @@ type DelimitedTableOptions struct {
 	AddHeader       bool
 }
 
+// DelimitedRecords keeps the complete rectangular input until the user has
+// chosen columns. Only selected fields need to fit in a Markdown cell.
+type DelimitedRecords struct {
+	Delimiter rune
+	rows      [][]string
+}
+
+const (
+	maxReportColumns = 256
+	MaxImportColumns = maxTableColumns
+)
+
+func (r DelimitedRecords) ColumnCount() int {
+	if len(r.rows) == 0 {
+		return 0
+	}
+	return len(r.rows[0])
+}
+
+// ColumnSample returns the first two original values, including an optional header.
+func (r DelimitedRecords) ColumnSample(column int) (first, second string) {
+	if column < 0 || column >= r.ColumnCount() {
+		return "", ""
+	}
+	if len(r.rows) > 1 {
+		second = r.rows[1][column]
+	}
+	return r.rows[0][column], second
+}
+
 func NewDelimitedText(data []byte) (DelimitedText, error) {
 	if len(data) > 2*maxTableRawBytes {
 		return DelimitedText{}, errExchangeSize
@@ -69,18 +99,24 @@ func PlanDelimitedTablePaste(source string, span SourceRange, data []byte, delim
 }
 
 func (d DelimitedText) Plan(source string, span SourceRange, options DelimitedTableOptions) (OfficeTablePaste, error) {
-	if err := CheckClipboardRange(source, span, true); err != nil {
+	records, err := d.Records(options)
+	if err != nil {
 		return OfficeTablePaste{}, err
 	}
+	return records.Plan(source, span, options.AddHeader, nil)
+}
+
+// Records validates every field and row boundary before allowing a projection.
+func (d DelimitedText) Records(options DelimitedTableOptions) (DelimitedRecords, error) {
 	if options.StartLine < 1 || options.StartLine > d.LineCount() {
-		return OfficeTablePaste{}, fmt.Errorf("起始行号应为 1 至 %d 的整数", d.LineCount())
+		return DelimitedRecords{}, fmt.Errorf("起始行号应为 1 至 %d 的整数", d.LineCount())
 	}
 	end := options.EndLine
 	if end == 0 {
 		end = d.LineCount()
 	}
 	if end < options.StartLine || end > d.LineCount() {
-		return OfficeTablePaste{}, fmt.Errorf("结束行号应为 %d 至 %d 的整数", options.StartLine, d.LineCount())
+		return DelimitedRecords{}, fmt.Errorf("结束行号应为 %d 至 %d 的整数", options.StartLine, d.LineCount())
 	}
 	// Keep the selected last line's terminator. An empty line at the end
 	// of a range must be diagnosed just as it is in the complete input.
@@ -88,15 +124,33 @@ func (d DelimitedText) Plan(source string, span SourceRange, options DelimitedTa
 	if end < d.LineCount() {
 		limit = d.starts[end]
 	}
-	rows, separator, err := delimitedRows(d.value[d.starts[options.StartLine-1]:limit], options)
-	if err != nil {
+	return delimitedRows(d.value[d.starts[options.StartLine-1]:limit], options)
+}
+
+// Plan retains checked columns in source order. Only a nil selection means
+// all columns, so clearing every checkbox can never insert the whole report.
+func (r DelimitedRecords) Plan(source string, span SourceRange, addHeader bool, keep []bool) (OfficeTablePaste, error) {
+	if err := CheckClipboardRange(source, span, true); err != nil {
 		return OfficeTablePaste{}, err
 	}
-	plan := OfficeTablePaste{Delimiter: separator}
+	if keep != nil && len(keep) != r.ColumnCount() {
+		return OfficeTablePaste{}, errors.New("原文列数已变化，请重新选择列")
+	}
+	var columns []int
+	for i := range r.ColumnCount() {
+		if keep == nil || keep[i] {
+			columns = append(columns, i)
+		}
+	}
+	if len(columns) < 2 || len(columns) > maxTableColumns {
+		return OfficeTablePaste{}, fmt.Errorf("请保留 2 至 %d 列", maxTableColumns)
+	}
+	plan := OfficeTablePaste{Delimiter: r.Delimiter}
 	table := &clipboardNode{tag: "table"}
-	for _, record := range rows {
+	for _, record := range r.rows {
 		row := &clipboardNode{tag: "tr"}
-		for _, field := range record {
+		for _, column := range columns {
+			field := record[column]
 			// Markdown ignores this padding. Count it for the confirmation
 			// dialog, including fields that become entirely empty.
 			trimmed := strings.Trim(field, " \t")
@@ -108,21 +162,25 @@ func (d DelimitedText) Plan(source string, span SourceRange, options DelimitedTa
 		}
 		table.children = append(table.children, row)
 	}
-	return plan.prepare(source, span, table, options.AddHeader)
+	return plan.prepare(source, span, table, addHeader)
 }
 
-func delimitedRows(value string, options DelimitedTableOptions) ([][]string, rune, error) {
+func delimitedRows(value string, options DelimitedTableOptions) (DelimitedRecords, error) {
 	if delimiter := options.Delimiter; delimiter != 0 {
 		if delimiter == '"' || delimiter == utf8.RuneError || delimiter != '\t' && !unicode.IsPrint(delimiter) {
-			return nil, 0, errors.New("请使用单个可打印字符作为分隔符，双引号用于包裹文本")
+			return DelimitedRecords{}, errors.New("请使用单个可打印字符作为分隔符，双引号用于包裹文本")
 		}
 		if !strings.ContainsRune(value, delimiter) {
-			return nil, 0, errors.New("原文中没有这个分隔符，请换一个字符")
+			return DelimitedRecords{}, errors.New("原文中没有这个分隔符，请换一个字符")
 		}
 		rows, err := readDelimitedRows(value, options)
-		return rows, delimiter, err
+		if err != nil {
+			return DelimitedRecords{}, err
+		}
+		return DelimitedRecords{Delimiter: delimiter, rows: rows}, nil
 	}
 	var bestErr error
+	var wide DelimitedRecords
 	mostRows := -1
 	for _, candidate := range "\t,;|，；、" {
 		if !strings.ContainsRune(value, candidate) {
@@ -131,7 +189,16 @@ func delimitedRows(value string, options DelimitedTableOptions) ([][]string, run
 		options.Delimiter = candidate
 		rows, err := readDelimitedRows(value, options)
 		if err == nil {
-			return rows, candidate, nil
+			// Prefer the same ready-to-insert table as earlier versions when
+			// more than one separator produces a rectangular grid.
+			records := DelimitedRecords{Delimiter: candidate, rows: rows}
+			if records.ColumnCount() <= maxTableColumns {
+				return records, nil
+			}
+			if wide.rows == nil {
+				wide = records
+			}
+			continue
 		}
 		// A decimal comma can fail on the header of a semicolon-separated
 		// table. Report the error after the longest run of consistent rows.
@@ -139,10 +206,13 @@ func delimitedRows(value string, options DelimitedTableOptions) ([][]string, run
 			mostRows, bestErr = len(rows), err
 		}
 	}
+	if wide.rows != nil {
+		return wide, nil
+	}
 	if bestErr == nil {
 		bestErr = ErrNoTableDelimiter
 	}
-	return nil, 0, bestErr
+	return DelimitedRecords{}, bestErr
 }
 
 // On error the complete prefix is used only to rank diagnostics. Physical
@@ -182,8 +252,8 @@ func readDelimitedRows(value string, options DelimitedTableOptions) ([][]string,
 			if len(record) < 2 {
 				return nil, ErrNoTableDelimiter
 			}
-			if len(record) > maxTableColumns {
-				return nil, fmt.Errorf("请检查分隔符，表格需要 2 至 %d 列", maxTableColumns)
+			if len(record) > maxReportColumns {
+				return nil, fmt.Errorf("原文最多支持 %d 列，请检查分隔符或分批复制", maxReportColumns)
 			}
 		} else if len(record) != len(rows[0]) {
 			line, _ := r.FieldPos(0)
