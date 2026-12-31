@@ -86,6 +86,7 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 	single := buffer.SelectionCount() == 1
 	selected := single && buffer.HasSelection()
 	line := b.input.CanCopyCurrentLine()
+	canCopy := buffer.HasSelection() || line
 	cutLabel, copyLabel := "剪切", "复制"
 	if line {
 		cutLabel, copyLabel = "剪切当前行", "复制当前行"
@@ -96,11 +97,11 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 		item(m, "undo", "撤销", buffer.CanUndo(), ui.Cmd, ui.KeyZ)
 		item(m, "redo", "重做", buffer.CanRedo(), ui.Cmd, ui.KeyY)
 		m.Separator()
-		item(m, "cut", cutLabel, selected || line, ui.Cmd, ui.KeyX)
+		item(m, "cut", cutLabel, canCopy, ui.Cmd, ui.KeyX)
 	}
-	item(m, "copy", copyLabel, selected || line, ui.Cmd, ui.KeyC)
+	item(m, "copy", copyLabel, canCopy, ui.Cmd, ui.KeyC)
 	if write {
-		item(m, "paste", "粘贴", single, ui.Cmd, ui.KeyV)
+		item(m, "paste", "粘贴", true, ui.Cmd, ui.KeyV)
 		if markdown {
 			m.Submenu("选择性粘贴", func(sub *ui.Menu) {
 				item(sub, "edit.markdown.table.pasteOffice", "从办公软件粘贴表格…", single, 0, ui.KeyUnknown)

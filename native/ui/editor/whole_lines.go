@@ -40,6 +40,23 @@ func (e *Editor) lineEnding(line int, span text.Range) string {
 }
 
 func (e *Editor) clipboardText(selection text.Range) (string, error) {
+	if e.MultiCursor && e.Buffer.SelectionCount() > 1 {
+		var parts []string
+		for _, span := range e.Buffer.SelectionSet().Ranges {
+			if span.Start() == span.End() {
+				continue
+			}
+			part, err := e.Buffer.SliceUTF16(span.Start(), span.End())
+			if err != nil {
+				return "", err
+			}
+			if strings.ContainsRune(part, 0) {
+				return "", errors.New("选区含空字符，无法完整复制到系统剪贴板")
+			}
+			parts = append(parts, part)
+		}
+		return strings.Join(parts, "\n"), nil
+	}
 	if selection.Anchor != selection.Head {
 		return e.Buffer.SliceUTF16(selection.Start(), selection.End())
 	}
@@ -62,6 +79,26 @@ func (e *Editor) clipboardText(selection text.Range) (string, error) {
 		return "", errors.New("当前行含独立回车符，请先选中需要复制或剪切的文字")
 	}
 	return body + e.lineEnding(line, span), nil
+}
+
+// Distribute an exact row count, including an optional final line ending.
+// In every other case repeat the original clipboard bytes at each caret.
+func pasteRows(value string, count int) []string {
+	if !strings.Contains(value, "\n") {
+		return nil
+	}
+	// A terminal newline closes the last row. Treating it as another
+	// empty row could silently erase the last selection.
+	rows := strings.SplitN(strings.TrimSuffix(value, "\n"), "\n", count+1)
+	if len(rows) != count {
+		return nil
+	}
+	for i, row := range rows {
+		if i+1 < count || strings.HasSuffix(value, "\n") {
+			rows[i] = strings.TrimSuffix(row, "\r")
+		}
+	}
+	return rows
 }
 
 func (e *Editor) pasteLineInput(a *inputAction, value string) error {

@@ -146,6 +146,7 @@ type Editor struct {
 type clipboardRequest struct {
 	value      string
 	cut        bool
+	multiple   bool
 	wholeLine  bool
 	dispatched bool
 	completed  bool
@@ -1102,6 +1103,12 @@ func (e *Editor) finishClipboardInput(a *inputAction, request *clipboardRequest,
 		}
 		return
 	}
+	if request.multiple {
+		if e.MultiCursor && a.notificationCurrent() {
+			e.replaceMultipleInput(a, "", nil)
+		}
+		return
+	}
 	e.replaceInputAction(a, nil, "")
 }
 
@@ -1147,7 +1154,11 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 		e.prepareInputSelection()
 		return true
 	case "copy", "cut":
-		wholeLine := selection.Anchor == selection.Head
+		multiple := e.MultiCursor && e.Buffer.SelectionCount() > 1
+		if multiple && !e.Buffer.HasSelection() {
+			return true
+		}
+		wholeLine := !multiple && selection.Anchor == selection.Head
 		if wholeLine && (!e.CanCopyCurrentLine() || command == "cut" && e.ReadOnly) {
 			return true
 		}
@@ -1169,7 +1180,8 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 			return true
 		}
 		request := &clipboardRequest{
-			value: value, cut: command == "cut" && !e.ReadOnly, wholeLine: wholeLine, target: e.clipboardTarget(),
+			multiple: multiple,
+			value:    value, cut: command == "cut" && !e.ReadOnly, wholeLine: wholeLine, target: e.clipboardTarget(),
 			origin: a.origin, onChange: a.onChange, onError: a.onError,
 		}
 		if e.folds != nil && e.folds.provider != nil {
@@ -1228,6 +1240,7 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 			return true
 		}
 		target, delivery := e.clipboardTarget(), e.inputDeliveryID
+		multiple := e.MultiCursor && len(target.selections.Ranges) > 1
 		var value string
 		var wholeLine bool
 		var err error
@@ -1266,6 +1279,16 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 				e.services.Invalidate()
 				return true
 			}
+			if err := e.clipboardIssue(target); err != nil {
+				a.failClipboard(err)
+				return true
+			}
+		}
+		if multiple {
+			if e.MultiCursor && a.notificationCurrent() && value != "" {
+				e.replaceMultipleInput(a, value, pasteRows(value, len(target.selections.Ranges)))
+			}
+			return true
 		}
 		e.replaceInputAction(a, nil, value)
 		return true

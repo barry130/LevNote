@@ -373,7 +373,7 @@ func (e *Editor) nativeInputAction(a *inputAction, r *ui.TextInputRange, value s
 	// composition owns its final text even without a mark.
 	if r == nil && e.compositionBuffer == nil {
 		if e.Buffer.SelectionCount() > 1 {
-			e.replaceMultipleInput(a, value)
+			e.replaceMultipleInput(a, value, nil)
 			return
 		}
 		if e.AutoPair && e.typePair(a, value) {
@@ -383,10 +383,16 @@ func (e *Editor) nativeInputAction(a *inputAction, r *ui.TextInputRange, value s
 	e.replaceInputAction(a, r, value)
 }
 
-func (e *Editor) replaceMultipleInput(a *inputAction, value string) {
+func (e *Editor) replaceMultipleInput(a *inputAction, value string, values []string) {
 	b := e.Buffer
 	version := b.Version()
-	if err := b.ReplaceSelections(value); err != nil {
+	var err error
+	if values != nil {
+		err = b.ReplaceSelectionValues(values)
+	} else {
+		err = b.ReplaceSelections(value)
+	}
+	if err != nil {
 		if err == text.ErrPatchHistoryLimit {
 			err = fmt.Errorf("多处输入超过单次撤销上限，请缩短内容或减少选区：%w", err)
 		}

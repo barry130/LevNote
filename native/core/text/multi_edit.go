@@ -42,9 +42,25 @@ func (b *Buffer) ReplaceBatchUTF16(version, selectionGeneration uint64, edits []
 // ReplaceSelections applies one input to every current range. Interactive
 // multi-point input must fit a complete undo record, like IME confirmation.
 func (b *Buffer) ReplaceSelections(value string) error {
+	return b.replaceSelectionValues(value, nil)
+}
+
+// ReplaceSelectionValues distributes one value per selection in document
+// order. The same size and complete undo checks apply to every destination.
+func (b *Buffer) ReplaceSelectionValues(values []string) error {
+	if len(values) != b.SelectionCount() {
+		return ErrSelectionSet
+	}
+	return b.replaceSelectionValues("", values)
+}
+
+func (b *Buffer) replaceSelectionValues(value string, values []string) error {
 	set := b.SelectionSet()
 	edits := make([]Replacement, len(set.Ranges))
 	for i, span := range set.Ranges {
+		if values != nil {
+			value = values[i]
+		}
 		edits[i] = Replacement{Start: span.Start(), End: span.End(), Text: value}
 	}
 	return b.replaceBatchUTF16(b.version, b.selectionGeneration, edits, set.Primary, true)

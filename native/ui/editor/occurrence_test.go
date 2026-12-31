@@ -67,6 +67,60 @@ func TestOccurrenceManualSubstringAndUnicode(t *testing.T) {
 	}
 }
 
+func TestOccurrencePasteTerminalNewline(t *testing.T) {
+	for _, ending := range []string{"\n", "\r\n"} {
+		if rows := pasteRows("A"+ending, 2); rows != nil {
+			t.Fatalf("single terminated row distributed as %q", rows)
+		}
+		rows := pasteRows("A"+ending+"B"+ending, 2)
+		if len(rows) != 2 || rows[0] != "A" || rows[1] != "B" {
+			t.Fatalf("terminated rows = %q", rows)
+		}
+	}
+}
+
+func TestOccurrenceClipboardStaleCompletion(t *testing.T) {
+	b := text.New("one two")
+	e := New(b)
+	e.MultiCursor = true
+	tester := multiTester(t, e)
+	start := setSelections(t, b, []text.Range{{Anchor: 0, Head: 3}, {Anchor: 4, Head: 7}}, 1)
+	var done func(error)
+	var reported error
+	e.OnError = func(err error) { reported = err }
+	e.CopyThen = func(value string, complete func(error)) {
+		if value != "one\ntwo" {
+			t.Fatal(value)
+		}
+		done = complete
+	}
+	tester.Command("cut")
+	if done == nil || b.String() != "one two" {
+		t.Fatal("cut did not wait")
+	}
+	setSelections(t, b, []text.Range{{Anchor: 1, Head: 3}, {Anchor: 4, Head: 7}}, 1)
+	before := currentEditState(b)
+	done(nil)
+	done(nil)
+	requireEditState(t, b, before)
+	if reported == nil {
+		t.Fatal("stale cut not reported")
+	}
+	reported = nil
+	e.Paste = func() (string, error) { return "1\n2", nil }
+	e.PreviewPaste = func(string) (bool, error) {
+		if err := b.SetSelectionSet(start); err != nil {
+			t.Fatal(err)
+		}
+		return false, nil
+	}
+	tester.Command("paste")
+	requireSelections(t, b, start)
+	if b.String() != "one two" || b.CanUndo() || reported == nil {
+		t.Fatal("paste missed a selection change during preview", reported)
+	}
+}
+
 func TestOccurrencePendingAndLimits(t *testing.T) {
 	b := text.New(strings.Repeat("a ", text.MaxSelections+1))
 	e := New(b)

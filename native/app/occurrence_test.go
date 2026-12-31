@@ -58,6 +58,44 @@ func TestSourceOccurrenceSplitSaveAndUndo(t *testing.T) {
 	}
 }
 
+func TestSourceOccurrenceClipboard(t *testing.T) {
+	a, tab := newSearchTextApp(t, "one | two")
+	tester := ui.NewTester(a.View, 980, 640)
+	tester.Frame()
+	pickerClick(t, tester, tab.Editor.Label)
+	b := tab.Doc.Buffer
+	b.ResetHistory()
+	set := text.SelectionSet{Ranges: []text.Range{{Anchor: 3, Head: 0}, {Anchor: 6, Head: 9}}, Primary: 1}
+	if err := b.SetSelectionSet(set); err != nil {
+		t.Fatal(err)
+	}
+	sourceRightClick(t, tester, tab, 1, "复制")
+	if tester.Clipboard() != "one\ntwo" || b.CanUndo() {
+		t.Fatal("copy", tester.Clipboard(), b.SelectionSet())
+	}
+	sourceRightClick(t, tester, tab, 7, "剪切")
+	if b.String() != " | " || b.History().UndoDepth != 1 {
+		t.Fatal("cut", b.String(), a.Message)
+	}
+	tester.Key(ui.Cmd, ui.KeyV)
+	if b.String() != "one | two" || b.SelectionCount() != 2 {
+		t.Fatal("paste back", b.String(), a.Message)
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	tester.Key(ui.Cmd, ui.KeyZ)
+	tester.SetClipboard("甲\r\n乙🙂\r\n")
+	sourceRightClick(t, tester, tab, 2, "粘贴")
+	if b.String() != "甲 | 乙🙂" || b.History().UndoDepth != 1 {
+		t.Fatal("paste rows", b.String(), a.Message)
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	tester.SetClipboard("A\nB\nC")
+	tester.Key(ui.Cmd, ui.KeyV)
+	if b.String() != "A\nB\nC | A\nB\nC" || b.History().UndoDepth != 1 {
+		t.Fatal("repeat", b.String(), a.Message)
+	}
+}
+
 func TestSourceOccurrencePointerAndMenu(t *testing.T) {
 	a, tab := newSearchTextApp(t, "alpha beta alpha")
 	tester := ui.NewTester(a.View, 760, 480)
