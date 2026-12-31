@@ -727,7 +727,11 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 			}
 			if e.LineNumbers {
 				numColor := theme.TextMuted
-				if line == caretLine {
+				start := l.start - l.windowStart
+				if selection.Start() <= start && selection.End() > start && selection.End() >= start+l.totalUnits {
+					p.Fill(ui.Rect{X: r.X, Y: y, W: e.gutter() - 10, H: float32(l.rows) * e.rowHeight()}, theme.Accent.Alpha(.12), 0)
+					numColor = theme.Accent
+				} else if line == caretLine {
 					numColor = theme.Text
 				}
 				p.Text(r.X+16, y+2, fmt.Sprint(line+1), e.FontSize-2, numColor)
@@ -771,6 +775,13 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 				}
 				if e.focused || selection.Start() != scope.Start || selection.End() != scope.End {
 					l.fillRange(p, x, y, units, selection.Start(), selection.End(), theme.Selection)
+					// The layout omits line breaks. Give a selected break a visible
+					// cell, including on empty lines with the gutter turned off.
+					end := l.start + units
+					if l.windowStart+units == l.totalUnits && selection.Start() <= end && selection.End() > end {
+						caret := l.layout.CaretAt(ui.TextCaretPosition{Index: units})
+						p.Fill(ui.Rect{X: x + caret.X, Y: y + caret.Y, W: e.FontSize / 2, H: caret.H}, theme.Selection, 1)
+					}
 				}
 				// Paint a paragraph once. Its retained layout already contains
 				// the vertical offsets of all its wrapped rows.

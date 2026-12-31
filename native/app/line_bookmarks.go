@@ -50,11 +50,7 @@ func (a *App) lineBookmarkShortcut(c *ui.Context) bool {
 }
 
 func lineBookmarksAvailable(a *App) bool {
-	if !commandHasText(a) || a.ShowSettings || a.openDocuments.open || a.library.open || a.htmlExport.panel != nil || a.commandPaletteAllowed() != nil {
-		return false
-	}
-	tab := a.Current()
-	return (tab.Mode == "source" || tab.Mode == "split") && !tab.ByteInspector && !tab.Doc.Buffer.InGroup() && a.sourceInputConsumerCurrent(tab.inputBinding)
+	return !a.ShowSettings && !a.openDocuments.open && !a.library.open && sourceLineSurfaceAvailable(a) && !a.Current().Doc.Buffer.InGroup()
 }
 
 func (a *App) bookmarkFindMatches(tab *Tab) {

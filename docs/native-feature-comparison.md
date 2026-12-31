@@ -106,6 +106,7 @@
 | Notepad++ 中的操作 | LevNote 目前可用 | 范围或待补 |
 | --- | --- | --- |
 | 选择、缩进、行编辑 | 源码区右键可剪贴、撤销、查找和执行行操作。Alt+上下方向键移动行，加 Shift 复制行，Tab 与 Shift+Tab 控制缩进。代码和纯文本可整理选中行，Markdown 可应用段落及行内格式 | 右键选区内保留选中文字，选区外定位到点击处。列编辑器、虚拟空格、宏录制待补 |
+| 选中和删除整行 | 点行号选中整行，拖动或按住 Shift 点击另一行可连续选择。Ctrl+L 扩选到整行，再按可多选下一行。Ctrl+Shift+K 删除当前行或所选行。右键和 F1 也可操作 | 源码区和分屏左侧支持单选区。长行折行后仍算一行。只读时可以选择和复制。选区止于下一行行首时，删除保留该行 |
 | 行注释 | Go、JS、TS、Rust、Python 与有行注释配置的语法可按 Ctrl+/ 切换。Markdown 下该键切换阅读与源码 | JSON 没有统一行注释语法。块注释待补 |
 | 高亮与折叠 | 内置 Go、JS/JSX、TS/TSX、Python、Rust、JSON、XML。F1 搜索“折叠”可操作当前位置、展开全部或重新分析 | 可装本地声明式语法配置。与完整语言服务的语法覆盖范围有差距 |
 | 补全、导航和重命名 | F1 搜索“语言”。Go 和 JSON 有文档分析与符号入口，Go 提供本文件定义、引用、符号信息和重命名 | 工程级跨文件解析与重构待补 |
@@ -136,6 +137,7 @@
 
 | 对照工作流与资料 | LevNote 可重复的验收步骤 | 仍需改进 |
 | --- | --- | --- |
+| VS Code 支持[拖选行号][vsGutter]、[逐行扩选][vsExpandLine]和[整行删除][vsDeleteLine] | 在分屏左侧从空行向上拖选两条清单，复制后确认包含换行。按 Ctrl+Shift+K，检查预览与剪贴板。撤销后右键下一行行首，删除该行并保存重开，核对相邻内容与行尾 | 中。多光标整行操作 |
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找 |
 | VS Code 从文档快照生成替换差异并按文件或命中应用。Zed 在替换前检查搜索和查询状态。[逐项替换][vsReplace]、[源文快照][vsReplaceSnapshot]、[搜索有效期][zedReplace] | 在两份文稿和未保存内容中搜同一词，排除归档，取消同一行第二项。应用后逐个撤销，检查旧草稿、编码和混合行尾。预览后从外部改一个勾选文件，再应用应整批拒绝 | 中。跨目录搜索结果分组 |
 | VS Code 在跨文件撤销时检查每个文件的历史栈顶，可保存选中的编辑器。Zed 逐份提交更改。[历史检查][vsUndoGroup]、[选择性保存][vsSaveSelected]、[逐份保存][zedSave] | 替换两份文档，含一份旧草稿。Ctrl+Alt+S 仅保存另一份，整批撤销、重做，检查磁盘与草稿。追加一次编辑，确认整批撤销停止。模拟第二份写入失败后重试，核对第一份的保存状态 | 中。多批历史回溯 |
@@ -161,6 +163,8 @@
 | ImageGlass 支持旋转与另存转换。[方向][igRotate]、[另存][igSave] | 旋转有 EXIF 方向的 JPEG 或透明 PNG，按当前方向导出。核对像素方向、透明度与原图字节 | 中。裁剪、元数据选项、更多图片解码格式 |
 
 ## 复核入口
+
+- [整行选择与删除](../native/ui/editor/line_commands_test.go)覆盖折行、空行、组合字符、拖选失效和撤销。[整行命令入口](../native/app/line_tools_test.go)核对右键、快捷键、分屏预览、只读复制及保存重开。
 
 - [分屏双向跟随](../native/app/split_reader_follow_test.go)覆盖多选区、组合输入、长表、代码、正文、切换标签和调宽。[阅读视口](../native/modules/markdownview/split_follow_test.go)核对可选择的实际代码行、跨屏跳转和位置恢复。
 
@@ -295,6 +299,9 @@
 [obsRecovery]: https://github.com/obsidianmd/obsidian-help/blob/746bc2a1b2e9cb329038b9b2805ebc1ddf412bd7/en/Plugins/File%20recovery.md
 [vsSearch]: https://github.com/microsoft/vscode-docs/blob/98fd20ed40dfda56a143a4f10fa7f244e70ad07a/docs/editing/codebasics.md#search-across-files
 [vsSelection]: https://code.visualstudio.com/docs/editing/codebasics#_find-in-selection
+[vsGutter]: https://github.com/microsoft/vscode/blob/4014fa0c874a1db8ba2661ff441a66a432ac5977/src/vs/editor/browser/controller/mouseHandler.ts#L315-L334
+[vsExpandLine]: https://github.com/microsoft/vscode/blob/4014fa0c874a1db8ba2661ff441a66a432ac5977/src/vs/editor/contrib/lineSelection/browser/lineSelection.ts#L19-L46
+[vsDeleteLine]: https://github.com/microsoft/vscode/blob/4014fa0c874a1db8ba2661ff441a66a432ac5977/src/vs/editor/contrib/linesOperations/browser/linesOperations.ts#L508-L581
 [vsReplace]: https://github.com/microsoft/vscode-docs/blob/fcf3d42f7eb8a9d5ff935256a3881dd97f456194/docs/editing/codebasics.md#L297-L303
 [vsReplaceSnapshot]: https://github.com/microsoft/vscode/blob/b0240f60656fe37fc6167eee950b95d4a526a178/src/vs/workbench/contrib/search/browser/replaceService.ts#L75-L88
 [zedReplace]: https://github.com/zed-industries/zed/blob/cb38974d3f5cce7decb41cb55cef34ee4ffad113/crates/search/src/project_search.rs#L1438-L1482

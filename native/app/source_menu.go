@@ -81,6 +81,11 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 		}
 	}
 	item(m, "selectAll", "全选", true, ui.Cmd, ui.KeyA)
+	for _, cmd := range wholeLineCommands {
+		if !cmd.write {
+			item(m, cmd.id, cmd.title, cmd.available(a), cmd.key.mods, cmd.key.key)
+		}
+	}
 	m.Separator()
 	if selectedFindText(b.tab) != "" {
 		item(m, "findText", "查找所选文本", true, 0, ui.KeyUnknown)
@@ -103,6 +108,11 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 			item(sub, "moveLinesDown", "下移一行", single, ui.Alt, ui.KeyDown)
 			item(sub, "copyLinesUp", "向上复制行", single, ui.Alt|ui.Shift, ui.KeyUp)
 			item(sub, "copyLinesDown", "向下复制行", single, ui.Alt|ui.Shift, ui.KeyDown)
+			for _, cmd := range wholeLineCommands {
+				if cmd.write {
+					item(sub, cmd.id, cmd.title, cmd.available(a), cmd.key.mods, cmd.key.key)
+				}
+			}
 			sub.Separator()
 			item(sub, "indent", "增加缩进", single, 0, ui.KeyTab)
 			item(sub, "outdent", "减少缩进", single, ui.Shift, ui.KeyTab)

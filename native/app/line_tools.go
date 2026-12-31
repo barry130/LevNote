@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/search"
 	"levnote.local/native/core/text"
 	"levnote.local/native/ui/editor"
@@ -104,7 +105,72 @@ var lineTools = []struct {
 	{lineRemoveBlank, "移除空白行", "remove blank 删除空行"},
 }
 
+type wholeLineCommand struct {
+	id, title, keywords string
+	key                 commandKey
+	write               bool
+	apply               func(*editor.Editor) error
+}
+
+var wholeLineCommands = []wholeLineCommand{
+	{"edit.lines.select", "选中整行", "选择整行 扩选 当前行 select line", commandKey{ui.Cmd, ui.KeyL}, false, (*editor.Editor).ExpandLineSelection},
+	{"edit.lines.delete", "删除整行", "删除当前行 删除选中行 delete lines", commandKey{ui.Cmd | ui.Shift, ui.KeyK}, true, (*editor.Editor).DeleteLines},
+}
+
+func (cmd wholeLineCommand) available(a *App) bool {
+	if !sourceLineSurfaceAvailable(a) || a.ShowSettings || a.ShowPlugins || a.ShowGoToLine || a.openDocuments.open || a.library.open {
+		return false
+	}
+	tab := a.Current()
+	if tab.Doc.Buffer.InGroup() || len(tab.Doc.Buffer.SelectionSet().Ranges) != 1 {
+		return false
+	}
+	if !cmd.write {
+		return true
+	}
+	if tab.Doc.ReadOnly || tab.Editor.ReadOnly {
+		return false
+	}
+	if view, ok := tab.View.(interface{ SourceMutationReadinessError() error }); ok {
+		return view.SourceMutationReadinessError() == nil
+	}
+	return true
+}
+
+func (cmd wholeLineCommand) run(a *App) {
+	if !cmd.available(a) {
+		return
+	}
+	input := a.Current().Editor
+	input.Focus()
+	if err := cmd.apply(input); err != nil {
+		a.report(err)
+	}
+}
+
+func (a *App) wholeLineShortcut(c *ui.Context) bool {
+	tab := a.Current()
+	if a.commandPalette.open || tab == nil || tab.Editor == nil || !tab.Editor.InputFocused(c) {
+		return false
+	}
+	for _, cmd := range wholeLineCommands {
+		if c.Shortcut(cmd.key.mods, cmd.key.key) {
+			if !c.ShortcutRepeated() {
+				cmd.run(a)
+			}
+			return true
+		}
+	}
+	return false
+}
+
 func init() {
+	for _, cmd := range wholeLineCommands {
+		workbenchCommands = append(workbenchCommands, workbenchCommand{
+			id: cmd.id, title: "编辑：" + cmd.title, keywords: cmd.keywords,
+			shortcut: cmd.key.label(), enabled: cmd.available, run: cmd.run,
+		})
+	}
 	for _, command := range lineTools {
 		workbenchCommands = append(workbenchCommands, workbenchCommand{
 			id: lineToolCommandPrefix + string(command.action), title: "编辑：" + command.title,
@@ -114,13 +180,20 @@ func init() {
 	}
 }
 
-func sourceLineToolAvailable(a *App) bool {
+func sourceLineSurfaceAvailable(a *App) bool {
 	if !commandHasText(a) || a.commandPaletteAllowed() != nil || a.htmlExport.panel != nil {
 		return false
 	}
 	tab := a.Current()
-	if tab.Mode != "source" || tab.ByteInspector || tab.Doc.ReadOnly || tab.Editor.ReadOnly ||
-		tab.Adapter != nil || !a.sourceInputConsumerCurrent(tab.inputBinding) || search.IsNotePath(tab.Name) {
+	return (tab.Mode == "source" || tab.Mode == "split") && !tab.ByteInspector && a.sourceInputConsumerCurrent(tab.inputBinding)
+}
+
+func sourceLineToolAvailable(a *App) bool {
+	if !sourceLineSurfaceAvailable(a) {
+		return false
+	}
+	tab := a.Current()
+	if tab.Mode != "source" || tab.Doc.ReadOnly || tab.Editor.ReadOnly || tab.Adapter != nil || search.IsNotePath(tab.Name) {
 		return false
 	}
 	// A disabled native adapter can leave a structured file in text fallback.

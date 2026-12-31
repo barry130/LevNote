@@ -93,6 +93,7 @@ type Editor struct {
 	hasDesiredX                  bool
 	marked                       ui.TextInputRange
 	composing, dragging, focused bool
+	lineDrag                     *lineNumberDrag
 	compositionBuffer            *text.Buffer
 	compositionToken             text.CompositionToken
 	compositionError             error
@@ -353,6 +354,7 @@ func (e *Editor) CancelFocus() {
 
 func (e *Editor) ReleaseView() {
 	a := e.beginInputAction()
+	e.lineDrag = nil
 	if e.composing && !e.compositionMulti && e.compositionIssue() == nil {
 		a.fail(e.settleSingleInput(a))
 	}
@@ -1390,7 +1392,7 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			return true
 		}
 	}
-	if e.foldPointer(ev) {
+	if e.foldPointer(ev) || e.lineNumberPointer(a, ev) {
 		return true
 	}
 	selection := e.Buffer.Selection()
@@ -1399,10 +1401,18 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		if ev.Button == 1 && e.ContextMenu != nil && e.sourceReadAdmission() == nil {
 			// Let MyGo handle the secondary press after positioning the caret.
 			// Clicking within selected text keeps it available to menu commands.
-			if position, ok := a.point(ui.Point{X: ev.X, Y: ev.Y}); ok &&
-				(position.Index < selection.Start() || position.Index > selection.End()) {
-				e.affinity = position.Affinity
-				e.selectInputAction(a, position.Index, false)
+			if position, ok := a.point(ui.Point{X: ev.X, Y: ev.Y}); ok {
+				outside := position.Index < selection.Start() || position.Index > selection.End()
+				if position.Index == selection.End() && selection.Start() < selection.End() {
+					// After a selected line break the next row is outside, even
+					// when it is empty and has just one possible hit position.
+					_, column, err := e.Buffer.LineColumn(position.Index)
+					outside = err == nil && column == 0
+				}
+				if outside {
+					e.affinity = position.Affinity
+					e.selectInputAction(a, position.Index, false)
+				}
 			}
 			return false
 		}

@@ -1082,7 +1082,7 @@ func (a *App) shortcuts(c *ui.Context) {
 	if a.customShortcut(c) {
 		return
 	}
-	if a.lineBookmarkShortcut(c) {
+	if a.lineBookmarkShortcut(c) || a.wholeLineShortcut(c) {
 		return
 	}
 	if c.Shortcut(ui.Cmd|ui.Shift, ui.KeyE) && canExportHTML(a) && !c.ShortcutRepeated() {

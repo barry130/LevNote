@@ -4,6 +4,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
@@ -307,5 +308,254 @@ func TestNativeLineCommandsCapacityPreservesRedo(t *testing.T) {
 	e.Command("copyLinesDown")
 	if !errors.Is(reported, text.ErrSizeLimit) || b.Version() != version || b.History() != history || b.Selection() != selection || !b.EqualSnapshot(snapshot) || calls != 0 || b.InGroup() {
 		t.Fatal("rejected copy damaged redo/source")
+	}
+}
+
+func TestWholeLineDeleteAndUndo(t *testing.T) {
+	for _, tc := range []struct {
+		name, source string
+		before       text.Range
+		want         string
+		caret        int
+	}{
+		{"first", "abc\r\nDEF\n尾", text.Range{Anchor: 2, Head: 2}, "DEF\n尾", 2},
+		{"middle", "头\r\nabc\n尾", text.Range{Anchor: 6, Head: 6}, "头\r\n尾", 4},
+		{"reverse", "x\n甲乙\r\n🙂\nEND", text.Range{Anchor: 9, Head: 3}, "x\nEND", 3},
+		{"ends-at-next-zero", "甲\r\n乙\n留", text.Range{Anchor: 0, Head: 5}, "留", 0},
+		{"last", "甲乙\r\n丙", text.Range{Anchor: 5, Head: 5}, "甲乙", 1},
+		{"trailing-empty", "甲\r\n", text.Range{Anchor: 3, Head: 3}, "甲", 0},
+		{"empty-middle", "甲\n\r\n乙", text.Range{Anchor: 2, Head: 2}, "甲\n乙", 2},
+		{"surrogate", "A\n🙂a", text.Range{Anchor: 1, Head: 1}, "🙂a", 0},
+		{"combining", "一\ne\u0301了", text.Range{Anchor: 1, Head: 1}, "e\u0301了", 0},
+		{"joined-emoji", "abc\r\n前👩‍💻后", text.Range{Anchor: 3, Head: 3}, "前👩‍💻后", 1},
+		{"after-emoji", "前🙂后\n1234", text.Range{Anchor: 8, Head: 8}, "前🙂后", 3},
+		{"only", "🙂", text.Range{Anchor: 2, Head: 2}, "", 0},
+		{"all", "甲\r\n🙂\n", text.Range{Anchor: 6, Head: 0}, "", 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			b := text.New(tc.source)
+			e := New(b)
+			if err := b.SetSelection(tc.before.Anchor, tc.before.Head); err != nil {
+				t.Fatal(err)
+			}
+			calls := 0
+			e.OnChange = func() { calls++ }
+			if err := e.DeleteLines(); err != nil {
+				t.Fatal(err)
+			}
+			after := text.Range{Anchor: tc.caret, Head: tc.caret}
+			if b.String() != tc.want || b.Selection() != after || b.History().UndoDepth != 1 || calls != 1 {
+				t.Fatalf("got %q %v %v changes=%d", b.String(), b.Selection(), b.History(), calls)
+			}
+			if !e.Command("undo") || b.String() != tc.source || b.Selection() != tc.before || calls != 2 {
+				t.Fatal("undo", b.String(), b.Selection(), calls)
+			}
+			if !e.Command("redo") || b.String() != tc.want || b.Selection() != after || calls != 3 {
+				t.Fatal("redo", b.String(), b.Selection(), calls)
+			}
+		})
+	}
+}
+
+func TestWholeLineGutterDragAndShift(t *testing.T) {
+	b := text.New("首\r\n中🙂\n\r\n末行")
+	e := New(b)
+	e.ReadOnly = true
+	tester := ui.NewTester(e.View, 460, 220)
+	box, ok := tester.Find(e.Label)
+	if !ok {
+		t.Fatal("missing editor")
+	}
+	x := box.X + 20
+	y := func(line int) float32 { return box.Y + 12 + (float32(line)+0.5)*e.rowHeight() }
+	check := func(anchor, head int) {
+		t.Helper()
+		if b.Selection() != (text.Range{Anchor: anchor, Head: head}) || b.CanUndo() {
+			t.Fatal("line selection", b.Selection(), b.History())
+		}
+	}
+	tester.Press(x, y(1))
+	check(3, 7)
+	tester.Move(x+120, y(2))
+	check(3, 9)
+	tester.Move(x, y(3))
+	check(3, 11)
+	tester.Move(x, y(0))
+	check(7, 0)
+	tester.Release(x, y(0))
+	tester.Move(x, y(2))
+	check(7, 0)
+	e.HandleInput(ui.InputEvent{Kind: ui.InputPointerDown, X: 22, Y: y(3) - box.Y, Mods: ui.Shift})
+	e.HandleInput(ui.InputEvent{Kind: ui.InputPointerUp})
+	check(3, 11)
+	tester.ClickAt(x, y(2))
+	check(7, 9)
+	tester.Key(ui.Cmd, ui.KeyC)
+	if tester.Clipboard() != "\r\n" {
+		t.Fatalf("empty row copied %q", tester.Clipboard())
+	}
+	if err := e.DeleteLines(); !errors.Is(err, ErrSourceReadOnly) {
+		t.Fatal(err)
+	}
+	check(7, 9)
+}
+
+func TestWholeLineWrappedAndFoldedGutter(t *testing.T) {
+	long := strings.Repeat("长文 编辑 ", 8)
+	b := text.New("{\n折叠的行\n}\n" + long + "\r\n尾")
+	e := New(b)
+	e.SoftWrap = true
+	tester := ui.NewTester(e.View, 280, 430)
+	if err := installBraceProvider(e); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	box, ok := tester.Find(e.Label)
+	if !ok {
+		t.Fatal("missing editor")
+	}
+	tester.ClickAt(box.X+8, box.Y+12+e.rowHeight()/2)
+	if !e.FoldCandidates()[0].Collapsed || b.HasSelection() {
+		t.Fatal("fold arrow conflicted with gutter selection")
+	}
+	start, _ := b.OffsetOfLine(3)
+	end, _ := b.OffsetOfLine(4)
+	if e.visualBase(4)-e.visualBase(3) < 2 {
+		t.Fatal("expected wrapped line")
+	}
+	tester.ClickAt(box.X+20, box.Y+12+(float32(e.visualBase(3))+1.5)*e.rowHeight())
+	if b.Selection() != (text.Range{Anchor: start, Head: end}) || !e.FoldCandidates()[0].Collapsed {
+		t.Fatal("wrapped row or fold selection", b.Selection(), e.FoldCandidates())
+	}
+	if err := e.DeleteLines(); err != nil || b.String() != "{\n折叠的行\n}\n尾" {
+		t.Fatal(err, b.String())
+	}
+}
+
+func TestWholeLineSelectionWithoutLineNumbers(t *testing.T) {
+	b := text.New("首\r\n\r\n末")
+	e := New(b)
+	e.LineNumbers = false
+	tester := ui.NewTester(e.View, 420, 220)
+	box, _ := tester.Find(e.Label)
+	x := int(box.X + e.gutter() + 3)
+	y := int(box.Y + 12 + 1.5*e.rowHeight())
+	before := tester.Image().RGBAAt(x, y)
+	if err := b.SetSelection(3, 3); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.ExpandLineSelection(); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	if b.Selection() != (text.Range{Anchor: 3, Head: 5}) || tester.Image().RGBAAt(x, y) == before {
+		t.Fatal("selected blank row is invisible with line numbers off", b.Selection())
+	}
+}
+
+func TestWholeLineScrolledTypewriterDrag(t *testing.T) {
+	e, tester := typewriterFixture(t, strings.Repeat("中文🙂\r\n", 90))
+	e.SetTypewriter(true)
+	if err := e.SetPosition(40, 2); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	box, _ := tester.Find(e.Label)
+	scroll := e.ScrollY
+	x := box.X + 21
+	y := func(line int) float32 { return box.Y + 12 + (float32(line)+0.5)*e.rowHeight() - scroll }
+	tester.Press(x, y(38))
+	tester.Move(x, y(42))
+	tester.Release(x, y(42))
+	tester.Frame()
+	start, _ := e.Buffer.OffsetOfLine(38)
+	end, _ := e.Buffer.OffsetOfLine(43)
+	if e.ScrollY != scroll || e.Buffer.Selection() != (text.Range{Anchor: start, Head: end}) {
+		t.Fatal("gutter drag moved the viewport", scroll, e.ScrollY, e.Buffer.Selection())
+	}
+	tester.Press(x, y(40))
+	e.ReleaseView()
+	if e.lineDrag != nil || e.dragging {
+		t.Fatal("released view retained a drag and its buffer")
+	}
+}
+
+func TestWholeLineStaleDragAndAdmission(t *testing.T) {
+	b := text.New("one\ntwo\nthree")
+	e := New(b)
+	tester := ui.NewTester(e.View, 420, 220)
+	box, _ := tester.Find(e.Label)
+	x, y := box.X+20, box.Y+20
+	tester.Press(x, y)
+	if b.Selection() != (text.Range{Head: 4}) {
+		t.Fatal(b.Selection())
+	}
+	if err := b.SetSelection(5, 6); err != nil {
+		t.Fatal(err)
+	}
+	tester.Move(x, y+2*e.rowHeight())
+	tester.Release(x, y+2*e.rowHeight())
+	before := b.Selection()
+	if before != (text.Range{Anchor: 5, Head: 6}) || e.dragging {
+		t.Fatal("stale drag replaced a newer selection", before)
+	}
+	tester.Press(x, y)
+	if err := b.ReplaceUTF16(0, 3, "new"); err != nil || !b.Undo() {
+		t.Fatal(err)
+	}
+	tester.Move(x, y+2*e.rowHeight())
+	tester.Release(x, y+2*e.rowHeight())
+	if b.Selection() != (text.Range{Head: 4}) || b.String() != "one\ntwo\nthree" {
+		t.Fatal("drag survived a change and undo", b.Selection())
+	}
+	if err := b.SetSelection(before.Anchor, before.Head); err != nil {
+		t.Fatal(err)
+	}
+	b.SetHistoryLimits(1, 1)
+	if err := e.DeleteLines(); err == nil || b.String() != "one\ntwo\nthree" || b.CanUndo() || b.Selection() != before {
+		t.Fatal("oversize undo record", err, b.Selection(), b.String())
+	}
+	if err := b.BeginGroup(); err != nil {
+		t.Fatal(err)
+	}
+	if !errors.Is(e.ExpandLineSelection(), text.ErrGroup) || !errors.Is(e.DeleteLines(), text.ErrGroup) || b.Selection() != before {
+		t.Fatal("accepted foreign transaction")
+	}
+	b.CancelGroup()
+	e.LineNumbers = false
+	// A second press at the same point must be a single click in the text.
+	tester.Advance(time.Second)
+	tester.Frame()
+	tester.ClickAt(x, y)
+	if b.Selection() != (text.Range{}) {
+		t.Fatal("hidden gutter still active", b.Selection())
+	}
+	e.SetBuffer(text.New(""))
+	if err := e.DeleteLines(); err != nil || e.Buffer.CanUndo() {
+		t.Fatal("empty buffer", err, e.Buffer.History())
+	}
+}
+
+func TestWholeLineSegmentedSelectionAndMultipleCarets(t *testing.T) {
+	long := strings.Repeat("甲🙂", 6000)
+	b := text.New("A\r\n" + long + "\nB")
+	e := New(b)
+	e.ShapeLimit = 256
+	if err := b.SetSelection(15003, 15003); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.ExpandLineSelection(); err != nil || b.Selection() != (text.Range{Anchor: 3, Head: 18004}) {
+		t.Fatal(err, b.Selection())
+	}
+	if err := e.DeleteLines(); err != nil || b.String() != "A\r\nB" || !b.Undo() {
+		t.Fatal(err, b.Selection())
+	}
+	set := text.SelectionSet{Ranges: []text.Range{{}, {Anchor: 3, Head: 3}}, Primary: 1}
+	if err := b.SetSelectionSet(set); err != nil {
+		t.Fatal(err)
+	}
+	generation, version := b.SelectionGeneration(), b.Version()
+	if e.ExpandLineSelection() == nil || e.DeleteLines() == nil || b.SelectionGeneration() != generation || b.Version() != version || !b.CanRedo() {
+		t.Fatal("single-selection command changed multiple carets or redo history")
 	}
 }
