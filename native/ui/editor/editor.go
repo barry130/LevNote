@@ -1345,6 +1345,54 @@ func (e *Editor) deleteInputAction(a *inputAction, dir int) {
 	}
 }
 
+func (e *Editor) deleteWordInput(a *inputAction, dir int) error {
+	target, err := e.CaptureSourceTarget()
+	if err != nil {
+		return err
+	}
+	// A selection wins over extending to a word boundary. Carets in the
+	// same identifier can produce overlapping deletions, so merge first.
+	deletions := cloneSourceSelectionSet(target.selections)
+	for i, selection := range deletions.Ranges {
+		if selection.Anchor == selection.Head {
+			deletions.Ranges[i], err = e.Buffer.WordDeleteRange(selection.Head, dir)
+			if err != nil {
+				return err
+			}
+		}
+	}
+	deletions, err = e.Buffer.NormalizeSelectionSet(deletions)
+	if err != nil {
+		return err
+	}
+	edits := make([]text.PatchEdit, 0, len(deletions.Ranges))
+	for _, span := range deletions.Ranges {
+		if span.Anchor == span.Head {
+			continue
+		}
+		old, err := e.Buffer.SliceUTF16(span.Start(), span.End())
+		if err != nil {
+			return err
+		}
+		edits = append(edits, text.PatchEdit{Start: span.Start(), End: span.End(), OldText: old})
+	}
+	if len(edits) == 0 {
+		return nil
+	}
+	after, err := e.sourcePatchSelections(target, edits, PreserveMappedSelections)
+	if err != nil {
+		return err
+	}
+	changed, err := e.Buffer.ApplyPatchUTF16(target.stamp.version, target.stamp.selectionGen, edits, after)
+	if errors.Is(err, text.ErrPatchHistoryLimit) {
+		return errors.New("删除内容超过单次撤销上限，请分段删除")
+	}
+	if changed {
+		a.preparedChange()
+	}
+	return err
+}
+
 func (e *Editor) HandleInput(ev ui.InputEvent) bool {
 	// The installed native client reaches this same path. A claimed element
 	// shortcut bypasses raw input, so one key can dispatch through only one.
@@ -1514,6 +1562,17 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			}
 		}
 		cmd, extend := ev.Mods&ui.Cmd != 0, ev.Mods&ui.Shift != 0
+		if ev.Mods == ui.Cmd && (ev.Key == ui.KeyBackspace || ev.Key == ui.KeyDelete) {
+			if e.ReadOnly || e.CompositionActive() {
+				return true
+			}
+			dir := 1
+			if ev.Key == ui.KeyBackspace {
+				dir = -1
+			}
+			a.fail(e.deleteWordInput(a, dir))
+			return true
+		}
 		if cmd {
 			switch ev.Key {
 			case ui.KeyA:
