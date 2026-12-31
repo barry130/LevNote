@@ -22,6 +22,7 @@ type DelimitedText struct {
 
 type DelimitedTableOptions struct {
 	StartLine       int  // one-based physical line in the original input
+	EndLine         int  // inclusive physical line, zero includes the rest of the input
 	Delimiter       rune // zero for automatic detection
 	MergeDelimiters bool
 	AddHeader       bool
@@ -74,7 +75,20 @@ func (d DelimitedText) Plan(source string, span SourceRange, options DelimitedTa
 	if options.StartLine < 1 || options.StartLine > d.LineCount() {
 		return OfficeTablePaste{}, fmt.Errorf("起始行号应为 1 至 %d 的整数", d.LineCount())
 	}
-	rows, separator, err := delimitedRows(d.value[d.starts[options.StartLine-1]:], options)
+	end := options.EndLine
+	if end == 0 {
+		end = d.LineCount()
+	}
+	if end < options.StartLine || end > d.LineCount() {
+		return OfficeTablePaste{}, fmt.Errorf("结束行号应为 %d 至 %d 的整数", options.StartLine, d.LineCount())
+	}
+	// Keep the selected last line's terminator. An empty line at the end
+	// of a range must be diagnosed just as it is in the complete input.
+	limit := len(d.value)
+	if end < d.LineCount() {
+		limit = d.starts[end]
+	}
+	rows, separator, err := delimitedRows(d.value[d.starts[options.StartLine-1]:limit], options)
 	if err != nil {
 		return OfficeTablePaste{}, err
 	}

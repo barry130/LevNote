@@ -29,7 +29,8 @@
 | 表格互换 | 双击目标格按 Ctrl+V 粘贴 Excel 矩形数据，核对覆盖内容及新增行列后点“应用粘贴”。一次撤销整片粘贴。表头旁的复制图标可复制整表为 TSV。源码区“表格与 TSV”支持从选区或剪贴板建表 | TSV 建表需要 2–8 列，首行作表头。粘入已有表格可只粘一列。含合并单元格或格内换行的表格可在源码区单独建表 |
 | 从办公软件粘贴表格 | 在 Markdown 源码区或分屏左侧右键选“选择性粘贴 → 从办公软件粘贴表格…”。预览中可用首行作表头，或新增列名保留首行数据。Ctrl+Enter 确认，Esc 取消，Ctrl+Z 一次撤销。文首和文末可自动补空行 | 读取单张 HTML 表格，按显示值粘贴。合并内容放在左上格，列对齐冲突时提示。保留基本强调和格内换行。公式、列宽、配色不写入 Markdown。图片、嵌套表格和表外正文需单独处理 |
 | CSV 与分隔文本 | 在源码区或分屏左侧按 F1 搜索“粘贴 CSV”或“选中 CSV”。预览可识别制表符、英文逗号和分号、竖线、中文逗号和分号、顿号。也可点“空格”或在“自定义”里输入单个字符。切换表头后按 Ctrl+Enter 确认，Esc 取消，Ctrl+Z 一次撤销 | 2–8 列。编号和小数保留原文。双引号可包住分隔符和换行，连续两个双引号表示一个引号。首尾空格或制表符会在确认前提示移除数量。遇到空行或列数不齐时按原文行号提示 |
-| 带标题的报表和空格对齐的文本 | 粘贴时在“起始行”输入表头所在的原文行号。无法分列时可直接点击下方原文中的表头行。复制了用多个空格对齐的文本时，点“空格”并勾选“合并连续分隔符” | 起始行从 1 开始计数，包含空行和引号内的换行。转换已有选区时处理整个选区。默认保留空列，勾选合并后仍保留首尾空列、双引号包住的空字段和引号内的连续分隔符 |
+| 只粘贴报表中的一段 | 填写“起始行”和“结束行”，结束行留空时读到末尾。也可点“查看原文”，点击表头所在行，再点最后一条记录右侧的“到此行”，按“预览表格”核对。无法分列时会直接显示原文 | 首尾两行都包含在内。从 1 开始计数，空行和引号内的换行也计入行号。转换文档中的已有选区时始终处理整个选区 |
+| 空格对齐的文本 | 点“空格”并勾选“合并连续分隔符” | 默认保留空列。勾选合并后仍保留首尾空列、双引号包住的空字段和引号内的连续分隔符 |
 | 脚注 | `[^利息]` 与独立定义 `[^利息]: 按日计算。` 配合使用。悬停预览，点击前往，回链返回首处 | 编号按首次引用。缺失、空值、重复等会显式提示 |
 | YAML 前言 | 文件开头的三条横线包围键值对。可折叠或双击编辑文档属性。平铺视图最多 24 项、正文 8 KiB、字段 1,024 字节 | 复杂值按源码呈现。属性不会执行标签或替用户修改应用配置 |
 | 文内目录与大纲 | 独占一行输入 `[TOC]` 或 `[toc]`。Ctrl+Shift+L 打开可搜索、折叠的大纲。拖动同级标题手柄可移动整节及其子节 | 支持文档内定位。CSS 自动标题编号待补 |
@@ -146,7 +147,7 @@
 | ProseMirror 以两角确定矩形，Lexical 按行列导出选区。[框选][pmTableArea]、[粘贴范围][pmTablePaste]、[选区文本][lexTableArea] | 反向选择两行两列复制到表格软件，改后粘回。确认前对照原值，取消后继续扩选。用单个值填充，再清空和撤销，保存核对 BOM 和行尾 | 中。带合并单元格的来源和富文本格式 |
 | Typora 在源码中使用纯文本，提供复制 HTML 代码和表格导入。[复制粘贴][clipboard]、[TSV][typoTSV] | 把两列 TSV 粘贴成表格，复制回 TSV。选中整表复制为富文本，再粘贴到空段，核对列对齐和转义竖线，按 Ctrl+Z | 中。复制图片与链接组合 |
 | CKEditor 5 分别识别 Google 表格包装和 Word 表格整体对齐。[Google 表格][ckSheets]、[Word 表格][ckWordTable] | 复制带合并标题、前导零编号和金额的 Excel 表格，预览时切换表头。再复制带多段文字的 Word 表格，核对换行、取消、撤销及保存重开。[转换用例](../native/formats/markdown/clipboard_office_test.go)、[原生界面用例](../native/app/markdown_clipboard_test.go) | 中。将 HTML 表格覆盖到已有表格的选区 |
-| LibreOffice Calc 支持设置导入起始行、选择分隔符、合并连续分隔符并预览列。[文本导入][calcImport] | 复制带标题和空行的报表，点第 3 行开始导入。用 # 分列，切换表头和合并选项。反向选中空格对齐的正文，核对引号内空格、撤销与重做后的选区方向及保存字节。[解析用例](../native/formats/markdown/clipboard_delimited_test.go)、[原生界面用例](../native/app/markdown_clipboard_test.go) | 中。按固定字符宽度分列 |
+| LibreOffice Calc 可设置起始行并合并分隔符。OpenRefine 可跳过前几行并限制导入行数。[文本导入][calcImport]、[选择记录范围][openRefineImport] | 复制含标题、跨行备注、合计和页尾说明的报表，指定起止行后核对预览。用 # 分列，切换表头和合并选项。反向选中空格对齐的正文，核对引号内空格、撤销与重做后的选区方向及保存字节。[解析用例](../native/formats/markdown/clipboard_delimited_test.go)、[原生界面用例](../native/app/markdown_clipboard_test.go) | 中。按固定字符宽度分列 |
 | Obsidian 模板展开变量，日记按日期复用路径。[模板][obsTemplates]、[每日笔记][obsDaily] | 将带日期与选区变量的文档存为模板，插入摘录。修改日记目录，连续两次打开今日笔记，检查编辑内容和标签数量 | 中。日期导航与前后日串联 |
 | Obsidian 支持文件路径和大小写操作符，VS Code 支持包含及排除规则。[笔记搜索][obsSearch]、[跨文件搜索][vsSearch] | 在工作区新旧文档中搜索同一词，排除归档，固定查询。重启后复用条件，点击匹配定位，提取结果 | 高。笔记改名联动更新引用 |
 | Obsidian 默认快照间隔至少 5 分钟、保留 7 天。VS Code 支持精简、定位和局部还原。[文件恢复][obsRecovery]、[差异编辑器][vsDiff] | 开启定时保存版本，对已保存文件改两段。约 5 分钟后在版本历史打开定时副本，核对内容、编码及 BOM。精简后点第二处行号，还原并撤销，检查磁盘字节 | 中。按日期保留和清理 |
@@ -281,6 +282,7 @@
 [markPDF]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/test/e2e/export-pdf.spec.ts#L141
 [typoTSV]: https://github.com/typora/support.typora.io/blob/c30f50a05d48395da86273764b78c517e2dcb94d/_posts/new/2021-04-20-What%27s%20New-0.10.md#L88
 [calcImport]: https://help.libreoffice.org/latest/zh-CN/text/shared/00/00000208.html
+[openRefineImport]: https://openrefine.org/docs/manual/starting
 [advancedTables]: https://github.com/tgrosinger/advanced-tables-obsidian/blob/e09856cd6d8ee6707ce8fe08da8aa5fda07ace03/README.md#how-to-use
 [readerFold]: https://github.com/obsidianmd/obsidian-help/blob/7a9dfff360b586f3741fd43d1e6f04597fcc92cd/en/Editing%20and%20formatting/Folding.md
 [recursiveFold]: https://github.com/microsoft/vscode-docs/blob/fcf3d42f7eb8a9d5ff935256a3881dd97f456194/docs/editing/codebasics.md#L408-L421

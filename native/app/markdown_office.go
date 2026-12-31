@@ -22,6 +22,8 @@ type officeTablePreview struct {
 	input       markdown.DelimitedText
 	options     markdown.DelimitedTableOptions
 	startLine   string
+	endLine     string
+	showSource  bool // Keep an explicitly opened source view while adjusting both endpoints.
 	custom      string
 	firstColumn int
 	list        ui.ListState
@@ -86,6 +88,7 @@ func (p *officeTablePreview) hasStartLine() bool {
 }
 
 func (p *officeTablePreview) setOptions(options markdown.DelimitedTableOptions) {
+	startChanged := options.StartLine != p.options.StartLine
 	p.options = options
 	if p.action == pasteOffice {
 		p.plan, p.issue = markdown.PlanOfficeTablePaste(p.selection.text, p.selection.bytes, p.fragment, options.AddHeader)
@@ -102,10 +105,10 @@ func (p *officeTablePreview) setOptions(options markdown.DelimitedTableOptions) 
 		}
 	}
 	p.firstColumn = 0
-	if p.issue != nil && p.hasStartLine() {
-		p.list.ScrollTo(options.StartLine-1, ui.Start)
-	} else {
+	if !p.showSource && p.issue == nil {
 		p.list.ScrollTo(0, ui.Start)
+	} else if p.hasStartLine() && (startChanged || !p.showSource) {
+		p.list.ScrollTo(options.StartLine-1, ui.Start)
 	}
 }
 
@@ -142,10 +145,17 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 	panelWidth := min(width-32, float32(1020), max(float32(672), float32(columns)*176+90))
 	visible := min(columns, max(2, int(panelWidth-90)/100))
 	p.firstColumn = min(p.firstColumn, columns-visible)
-	details := p.details()
-	panelHeight := float32(162 + min(11, max(2, len(p.plan.Cells)))*36)
+	sourceLines := p.action == pasteDelimited && (p.issue != nil || p.showSource)
+	details := ""
+	panelHeight := float32(162)
 	if p.action != pasteOffice {
 		panelHeight += 84
+	}
+	if sourceLines {
+		panelHeight += float32(min(8, max(2, p.input.LineCount())) * 30)
+	} else {
+		details = p.details()
+		panelHeight += float32(min(11, max(2, len(p.plan.Cells))) * 36)
 	}
 	if details != "" {
 		panelHeight += 30
@@ -154,6 +164,7 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 		}
 	}
 	shown, cancel, apply := true, false, false
+	inspect := false
 	composing := false
 	options := p.options
 	title, hint := "粘贴表格", "仅粘贴显示值，忽略公式、列宽和配色"
@@ -163,9 +174,8 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 	if p.action == fromDelimited {
 		title = "选区转为表格"
 	}
-	if p.action == pasteDelimited && p.issue != nil {
-		panelHeight += float32(min(5, p.input.LineCount()) * 22)
-		hint = "点击原文行，从该行开始粘贴"
+	if sourceLines {
+		hint = "点击行设置起点，点“到此行”设置终点"
 	}
 	panel := ui.DialogBase(c.Key("office-table"), &shown, func(backdrop, box ui.Element) {
 		backdrop.Background(ui.RGBA(0, 0, 0, .3))
@@ -178,6 +188,9 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 			ui.Row(c).FillWidth().Height(30).AlignItems(ui.Center).Gap(8).Children(func() {
 				ui.Icon(c, workbenchCollectIcon).Size(17, 17).TextColor(s.Subtle)
 				ui.Text(c, title).FontSize(16).FontWeight(600).TextColor(s.Theme.Text)
+				if p.action == pasteDelimited && !sourceLines {
+					inspect = workbenchStatusButton(c.Key("inspect"), "查看原文").Tooltip("按剪贴板原文选择起始行和结束行").Clicked()
+				}
 				ui.Spacer(c)
 				kitSegmentTrack(c, "office-header", 32, s).Children(func() {
 					if workbenchSegmentButton(c, "existing", "首行作表头", "首行作表头", !p.options.AddHeader, false, s).Clicked() {
@@ -193,15 +206,12 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 				lineComposing := p.drawImportOptions(c, s, &options)
 				composing = composing || lineComposing
 			}
-			if p.issue == nil {
-				p.drawGrid(c, s, columns, visible)
+			if sourceLines {
+				p.drawSourceLines(c, s, composing, &options)
+			} else if p.issue != nil {
+				ui.Text(c, p.issue.Error()).FillWidth().FontSize(13).TextColor(s.Theme.Warning).Grow(1)
 			} else {
-				warning := ui.Text(c, p.issue.Error()).FillWidth().FontSize(13).TextColor(s.Theme.Warning)
-				if p.action == pasteDelimited {
-					p.drawSourceLines(c, s, composing)
-				} else {
-					warning.Grow(1)
-				}
+				p.drawGrid(c, s, columns, visible)
 			}
 			if details != "" {
 				ui.Text(c, details).FillWidth().TextColor(s.Theme.Warning).FontSize(12).Tooltip(details)
@@ -212,6 +222,9 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 				label := "插入表格"
 				if p.selection.bytes.Start != p.selection.bytes.End {
 					label = "替换选区"
+				}
+				if p.showSource {
+					label = "预览表格"
 				}
 				apply = kitPrimaryButton(c, label, s).Disabled(p.issue != nil || composing).Tooltip(label+" · Ctrl+Enter").Clicked() || box.Shortcut(ui.Cmd, ui.KeyEnter)
 			})
@@ -234,7 +247,19 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 		c.Invalidate()
 		return
 	}
+	if inspect {
+		p.showSource = true
+		p.list.ScrollTo(options.StartLine-1, ui.Start)
+		c.Invalidate()
+		return
+	}
 	if apply && p.issue == nil {
+		if p.showSource {
+			p.showSource = false
+			p.list.ScrollTo(0, ui.Start)
+			c.Invalidate()
+			return
+		}
 		a.officeTable = nil
 		if !p.current(a) || !markdownSourceFormatAvailable(a) || !p.current(a) {
 			a.report(errors.New("请确认源码区可编辑且选区未变，再重新预览表格"))
@@ -288,53 +313,77 @@ func (p *officeTablePreview) drawDelimiter(c *ui.Context, s workbenchStyle) (run
 
 func (p *officeTablePreview) drawImportOptions(c *ui.Context, s workbenchStyle, options *markdown.DelimitedTableOptions) bool {
 	composing := false
-	ui.Row(c).FillWidth().Height(30).Gap(10).AlignItems(ui.Center).Children(func() {
+	ui.Row(c).FillWidth().Height(30).Gap(6).AlignItems(ui.Center).Children(func() {
 		// Converting a selection always includes its full range. Only clipboard
 		// imports can skip a preamble without erasing existing source text.
 		if p.action == pasteDelimited {
 			ui.Text(c, "起始行").FontSize(13).TextColor(s.Subtle)
-			field := ui.TextInput(c.Key("start-line"), &p.startLine).Label("起始行号").Width(68).Height(30).
+			start := ui.TextInput(c.Key("start-line"), &p.startLine).Label("起始行号").Width(64).Height(30).
 				Tooltip(fmt.Sprintf("按剪贴板原文行号导入，共 %d 行", p.input.LineCount()))
-			composing = field.Composing()
+			ui.Text(c, "结束行").FontSize(13).TextColor(s.Subtle)
+			end := ui.TextInput(c.Key("end-line"), &p.endLine).Label("结束行号").Width(64).Height(30).
+				Placeholder("末行").Tooltip("包含此行，留空导入到原文末尾")
+			composing = start.Composing() || end.Composing()
 			if !composing {
 				options.StartLine, _ = strconv.Atoi(p.startLine)
+				options.EndLine, _ = strconv.Atoi(p.endLine)
+				// Only a blank field can mean the rest of the clipboard.
+				if p.endLine != "" && options.EndLine == 0 {
+					options.EndLine = -1
+				}
 			}
 		}
 		ui.Checkbox(c.Key("merge-separators"), &options.MergeDelimiters, "合并连续分隔符").
 			Tooltip("将相邻分隔符视为一个，保留引号内的内容和首尾空列")
 		if p.hasStartLine() {
-			ui.Spacer(c)
 			line := p.options.StartLine
 			label := fmt.Sprintf("原文共 %d 行", p.input.LineCount())
-			if line > 1 {
+			if end := p.options.EndLine; end >= line && end <= p.input.LineCount() {
+				label = fmt.Sprintf("第 %d–%d 行", line, end)
+			} else if line > 1 {
 				label = fmt.Sprintf("将跳过前 %d 行", line-1)
 			}
-			ui.Text(c, label).FontSize(12).TextColor(s.Subtle).Tooltip(reviewExcerpt(p.input.Line(line), 180))
+			ui.Text(c, label).Grow(1).MinWidth(0).SingleLine().Ellipsis("…").TextAlign(ui.End).
+				FontSize(12).TextColor(s.Subtle).Tooltip(reviewExcerpt(p.input.Line(line), 180))
 		}
 	})
 	return composing
 }
 
-func (p *officeTablePreview) drawSourceLines(c *ui.Context, s workbenchStyle, composing bool) {
+func (p *officeTablePreview) drawSourceLines(c *ui.Context, s workbenchStyle, composing bool, options *markdown.DelimitedTableOptions) {
+	if p.issue != nil {
+		ui.Text(c, p.issue.Error()).FillWidth().FontSize(13).TextColor(s.Theme.Warning)
+	} else {
+		ui.Text(c, "剪贴板原文").FontSize(13).TextColor(s.Subtle)
+	}
 	ui.Themed(c, workbenchListTheme(s)).Background(s.Card).Border(1, s.SoftBorder).Radius(9).Grow(1).MinHeight(0).Children(func() {
 		ui.List(c.Key("source-lines"), &p.list, p.input.LineCount(), func(i int) {
 			line := i + 1
 			value := reviewExcerpt(p.input.Line(line), 300)
-			row := ui.ButtonBase(c).Role(ui.RoleButton).Label(fmt.Sprintf("从第 %d 行开始", line)).
-				FillWidth().Height(30).Padding(0, 8).Gap(8).AlignItems(ui.Center).Disabled(composing || value == "")
-			if row.Hovered() {
-				row.Background(s.Theme.SurfaceHover)
-			} else if line == p.options.StartLine {
-				row.Background(s.AccentMarkdownBg)
+			item := ui.Row(c).FillWidth().Height(30).AlignItems(ui.Center).Padding(0, 6)
+			if line == p.options.StartLine || line == p.options.EndLine {
+				item.Background(s.AccentMarkdownBg)
 			}
-			row.Children(func() {
-				ui.Text(c, strconv.Itoa(line)).Width(46).TextAlign(ui.Center).FontSize(12).TextColor(s.Subtle)
-				ui.Text(c, value).Grow(1).MinWidth(0).SingleLine().Ellipsis("…").FontSize(13).TextColor(s.Theme.Text)
+			item.Children(func() {
+				row := ui.ButtonBase(c).Role(ui.RoleButton).Label(fmt.Sprintf("从第 %d 行开始", line)).
+					Grow(1).MinWidth(0).Height(30).Gap(8).AlignItems(ui.Center).Disabled(composing || value == "")
+				if row.Hovered() {
+					row.Background(s.Theme.SurfaceHover)
+				}
+				row.Children(func() {
+					ui.Text(c, strconv.Itoa(line)).Width(46).TextAlign(ui.Center).FontSize(12).TextColor(s.Subtle)
+					ui.Text(c, value).Grow(1).MinWidth(0).SingleLine().Ellipsis("…").FontSize(13).TextColor(s.Theme.Text)
+				})
+				if row.Clicked() {
+					p.startLine = strconv.Itoa(line)
+					options.StartLine = line
+				}
+				if workbenchStatusButton(c.Key("end"), "到此行").Label(fmt.Sprintf("到第 %d 行结束", line)).
+					Disabled(composing || value == "").Clicked() {
+					p.endLine = strconv.Itoa(line)
+					options.EndLine = line
+				}
 			})
-			if row.Clicked() {
-				p.startLine = strconv.Itoa(line)
-				c.Invalidate()
-			}
 		}).Label("剪贴板原文").Grow(1).MinHeight(0)
 	})
 }

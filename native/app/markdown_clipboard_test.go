@@ -597,6 +597,160 @@ func TestR7DelimitedClipboardStartLine(t *testing.T) {
 	}
 }
 
+func TestR7DelimitedClipboardReportRange(t *testing.T) {
+	const raw = "十二月报表\r\n编号；备注\r\n001；\"一楼\r\n前台\"\r\n制表人：小李\r\n"
+	const want = "| 编号 | 备注 |\n| --- | --- |\n| 001 | 一楼<br>前台 |"
+	a, tab, tester := markdownSourceFixture(t, "原文", false)
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 2, 0)
+	before := b.Selection()
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	runRichClipboardPalette(t, a, tester, clip, "粘贴 CSV", "edit.markdown.table.pasteDelimited")
+	pickerClick(t, tester, "从第 2 行开始")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.issue == nil || !strings.Contains(a.officeTable.issue.Error(), "第 5 行") {
+		t.Fatal("footer should require an explicit range", tester.Texts())
+	}
+	clip.data = transfer.TextData("另外,一份")
+	pickerClick(t, tester, "到第 4 行结束")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Text != want || b.CanUndo() || clip.reads != 1 {
+		t.Fatal("range did not preserve the original multiline record", tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-range", "起始行号", "结束行号", "第 2–4 行", "查看原文", "一楼 ↵ 前台", "替换选区")
+	pickerClick(t, tester, "结束行号")
+	for _, bad := range []string{"1", "0", "-1", "6", "3", "2.5", "9999999999999999999999999", ""} {
+		tester.Key(ui.Cmd, ui.KeyA)
+		if bad == "" {
+			tester.Key(0, ui.KeyBackspace)
+		} else {
+			tester.Type(bad)
+		}
+		tester.Frame()
+		tester.Key(ui.Cmd, ui.KeyEnter)
+		if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" || b.CanUndo() || b.String() != "原文" {
+			t.Fatalf("invalid range ending at %q allowed a paste: %v", bad, tester.Texts())
+		}
+	}
+	tester.Type("4")
+	tester.Frame()
+	tester.Compose("si", 2)
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || b.CanUndo() {
+		t.Fatal("pasted during composition")
+	}
+	tester.Compose("", 0)
+	tester.Frame()
+	pickerClick(t, tester, "替换选区")
+	if a.officeTable != nil || b.String() != want || b.History().UndoDepth != 1 || clip.reads != 1 {
+		t.Fatal("the selected report range was not the sole edit", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != "原文" || b.Selection() != before || tab.Doc.Dirty() {
+		t.Fatal("undo lost the original selection or text")
+	}
+}
+
+func TestR7DelimitedClipboardInspectSource(t *testing.T) {
+	const raw = "报表,十二月\n编号,金额\n001,15.00\n002,35.00\n合计,50.00"
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	a.Dark = true
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	pickerClick(t, tester, "查看原文")
+	knowledgeCapture(t, tester, "delimited-original", "从第 2 行开始", "到第 4 行结束", "合计,50.00", "预览表格")
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if a.officeTable == nil || !slices.Contains(tester.Texts(), "合计") || b.CanUndo() {
+		t.Fatal("raw view must return to the grid before inserting", tester.Texts())
+	}
+	pickerClick(t, tester, "查看原文")
+	pickerClick(t, tester, "从第 2 行开始")
+	pickerClick(t, tester, "到第 4 行结束")
+	pickerClick(t, tester, "预览表格")
+	tester.Frame()
+	if !slices.Contains(tester.Texts(), "002") || slices.Contains(tester.Texts(), "合计") || slices.Contains(tester.Texts(), "报表") || b.CanUndo() {
+		t.Fatal("failed to exclude the title and total in a single visit to the source", tester.Texts())
+	}
+	pickerClick(t, tester, "结束行号")
+	tester.Key(ui.Cmd, ui.KeyA)
+	tester.Key(0, ui.KeyBackspace)
+	tester.Frame()
+	if !slices.Contains(tester.Texts(), "合计") || clip.reads != 1 {
+		t.Fatal("clearing the end line should restore the full table", tester.Texts())
+	}
+	tester.Type("0")
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.issue == nil || b.CanUndo() {
+		t.Fatal("an explicit zero must not import the whole table")
+	}
+	tester.Key(0, ui.KeyBackspace)
+	tester.Frame()
+	pickerClick(t, tester, "查看原文")
+	tester.Key(0, ui.KeyEscape)
+	tester.Frame()
+	if a.officeTable != nil || b.CanUndo() || tab.Doc.Dirty() {
+		t.Fatal("cancel from source must leave no edit")
+	}
+}
+
+func TestR7DelimitedClipboardLongReport(t *testing.T) {
+	const source = "原始记录\r\n"
+	const want = "| 编号 | 商品 | 金额 |\r\n| --- | --- | --- |\r\n| 001 | 纸张 | 1,200.00 |\r\n"
+	a, tab, tester := markdownSourceFixture(t, source, true)
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, b.LenUTF16(), 0)
+	before := b.Selection()
+	raw := strings.Repeat("0,0\n", 10000) + "编号；商品；金额\n001；纸张；1,200.00\n制表人：小李"
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" {
+		t.Fatal("oversize report did not ask for a smaller range")
+	}
+	pickerClick(t, tester, "起始行号")
+	tester.Key(ui.Cmd, ui.KeyA)
+	tester.Type("10001")
+	tester.Frame()
+	pickerClick(t, tester, "到第 10002 行结束")
+	tester.Frame()
+	knowledgeCapture(t, tester, "delimited-long", "第 10001–10002 行", "合并连续分隔符", "001", "1,200.00", "替换选区")
+	pickerClick(t, tester, "查看原文")
+	tester.Frame()
+	if _, ok := tester.Find("从第 10001 行开始"); !ok {
+		t.Fatal("source did not return to the chosen range", tester.Texts())
+	}
+	pickerClick(t, tester, "预览表格")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Text != want || b.CanUndo() || clip.reads != 1 {
+		t.Fatal("grid lost the chosen range or edited the document", tester.Texts())
+	}
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if b.String() != want || b.History().UndoDepth != 1 || !tab.Doc.Dirty() {
+		t.Fatal("did not commit the selected rows once", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != source || b.Selection() != before || tab.Doc.Dirty() {
+		t.Fatal("undo did not restore the source and reverse selection")
+	}
+	tester.Key(ui.Cmd, ui.KeyY)
+	if !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+		t.Fatal("redo/save lost the selected rows, BOM or CRLF", a.Message)
+	}
+	reopened := newTestApp(t, t.TempDir())
+	reopened.Open(tab.Doc.Path)
+	if current := reopened.Current(); current == nil || !current.Doc.BOM || current.Doc.Buffer.String() != want {
+		t.Fatal("saved range did not reopen", reopened.Message)
+	}
+}
+
 func TestR7DelimitedClipboardCombinesOptions(t *testing.T) {
 	const raw = "2026,12\n仓库##备注\n01###\"加急##处理\"\n02##夜班"
 	a, tab, tester := markdownSourceFixture(t, "原文", false)
@@ -649,6 +803,9 @@ func TestR7DelimitedMergePreview(t *testing.T) {
 	tester.Frame()
 	if _, present := tester.Find("起始行号"); present {
 		t.Fatal("a source conversion must use the whole selection")
+	}
+	if _, present := tester.Find("结束行号"); present {
+		t.Fatal("a source conversion must not discard trailing lines")
 	}
 	pickerClick(t, tester, "空格")
 	tester.Frame()

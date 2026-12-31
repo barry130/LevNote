@@ -123,6 +123,53 @@ func TestDelimitedTableStartLineAndDiagnostics(t *testing.T) {
 	}
 }
 
+func TestDelimitedTableReportRange(t *testing.T) {
+	for _, eol := range []string{"\r\n", "\r", "\n"} {
+		raw := strings.Join([]string{"\ufeff月结", "", "编号##备注", "001##\"一楼", "前台\"", "", "制表人：王", ""}, eol)
+		input, err := NewDelimitedText([]byte(raw))
+		if err != nil {
+			t.Fatal(err)
+		}
+		options := DelimitedTableOptions{StartLine: 3, EndLine: 5, Delimiter: '#', MergeDelimiters: true}
+		plan, err := input.Plan("", SourceRange{}, options)
+		if err != nil || plan.Text != "| 编号 | 备注 |\n| --- | --- |\n| 001 | 一楼<br>前台 |" {
+			t.Fatal("inclusive range", eol, err, plan)
+		}
+		for _, end := range []int{-1, 2, 4, 6, 7, 8, 0} {
+			options.EndLine = end
+			plan, err := input.Plan("", SourceRange{}, options)
+			if err == nil || plan.Text != "" || plan.Cells != nil {
+				t.Fatalf("end line %d allowed a partial or invalid table: %+v", end, plan)
+			}
+			if end == 4 && !strings.Contains(err.Error(), "第 4 行") || end == 6 && !strings.Contains(err.Error(), "第 6 行为空") {
+				t.Errorf("end line %d lost physical diagnostics: %v", end, err)
+			}
+		}
+		options.StartLine, options.EndLine, options.AddHeader = 4, 5, true
+		plan, err = input.Plan("", SourceRange{}, options)
+		if err != nil || plan.Text != "| 列 1 | 列 2 |\n| --- | --- |\n| 001 | 一楼<br>前台 |" {
+			t.Fatal("single multiline record", err, plan)
+		}
+	}
+}
+
+func TestDelimitedTableRangeDetection(t *testing.T) {
+	input, err := NewDelimitedText([]byte("报表,标题\n名称；金额\n笔；1,234.00\n合计,尾注"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	options := DelimitedTableOptions{StartLine: 2, EndLine: 3}
+	plan, err := input.Plan("", SourceRange{}, options)
+	if err != nil || plan.Delimiter != '；' || plan.Text != "| 名称 | 金额 |\n| --- | --- |\n| 笔 | 1,234.00 |" {
+		t.Fatal("preamble or footer affected automatic detection", err, plan)
+	}
+	options.StartLine, options.EndLine, options.AddHeader = 4, 4, true
+	plan, err = input.Plan("", SourceRange{}, options)
+	if err != nil || plan.Delimiter != ',' || plan.Text != "| 列 1 | 列 2 |\n| --- | --- |\n| 合计 | 尾注 |" {
+		t.Fatal("single last line without a terminator", err, plan)
+	}
+}
+
 func TestDelimitedTableMergeOnlyAdjacentSeparators(t *testing.T) {
 	for _, sep := range []rune{' ', '\t', ',', '；', '🔹'} {
 		raw := strings.ReplaceAll("A:::::::::B::C\n001::\"张  三::甲\":::上海\n002:\"\":杭州\n::中间::\n003::\"多行\n::文字\"::末尾", ":", string(sep))
