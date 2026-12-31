@@ -71,9 +71,13 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 		if markdown {
 			m.Submenu("选择性粘贴", func(sub *ui.Menu) {
 				item(sub, "edit.markdown.table.pasteOffice", "从办公软件粘贴表格…", single, 0, ui.KeyUnknown)
+				item(sub, "edit.markdown.table.pasteDelimited", "粘贴 CSV 或分隔文本为表格…", single, 0, ui.KeyUnknown)
 				item(sub, "edit.markdown.table.pasteTSV", "直接粘贴 TSV 为表格", single, 0, ui.KeyUnknown)
 				item(sub, "edit.markdown.pasteRich", "将富文本粘贴为 Markdown", single, 0, ui.KeyUnknown)
 			})
+			if selected {
+				item(m, "edit.markdown.table.fromDelimited", "将选中 CSV 或分隔文本转为表格…", true, 0, ui.KeyUnknown)
+			}
 		}
 	}
 	item(m, "selectAll", "全选", true, ui.Cmd, ui.KeyA)

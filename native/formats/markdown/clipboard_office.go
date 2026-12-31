@@ -13,6 +13,8 @@ type OfficeTablePaste struct {
 	Cells                    [][]string
 	Alignments               []TableAlignment
 	Merged, Conflicts, Links int
+	Delimiter                rune // zero for an HTML table
+	Trimmed                  int  // fields with outer padding removed
 }
 
 var (
@@ -35,11 +37,14 @@ func PlanOfficeTablePaste(source string, span SourceRange, fragment []byte, addH
 	if err != nil {
 		return OfficeTablePaste{}, err
 	}
-	var plan OfficeTablePaste
+	return OfficeTablePaste{}.prepare(source, span, table, addHeader)
+}
+
+func (plan OfficeTablePaste) prepare(source string, span SourceRange, table *clipboardNode, addHeader bool) (OfficeTablePaste, error) {
 	if err := plan.normalize(table, addHeader); err != nil {
 		return OfficeTablePaste{}, err
 	}
-	root.children = []*clipboardNode{table}
+	root := &clipboardNode{children: []*clipboardNode{table}}
 	ending := LineEndingAt(source, span.Start)
 	value, err := clipboardNodesMarkdown(root, ending, &plan)
 	if err != nil {

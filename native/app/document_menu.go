@@ -84,6 +84,8 @@ func (a *App) documentMenu(c *ui.Context, tab *Tab) {
 					})
 					menu.Submenu("表格与 TSV", func(sub *ui.Menu) {
 						a.commandMenuItem(sub, "edit.markdown.table.pasteOffice", "从办公软件粘贴表格…")
+						a.commandMenuItem(sub, "edit.markdown.table.pasteDelimited", "粘贴 CSV 或分隔文本为表格…")
+						a.commandMenuItem(sub, "edit.markdown.table.fromDelimited", "将选中 CSV 或分隔文本转为表格…")
 						a.commandMenuItem(sub, "edit.markdown.table.pasteTSV", "直接粘贴 TSV 为表格")
 						a.commandMenuItem(sub, "edit.markdown.table.fromTSV", "将选中 TSV 转为表格")
 						a.commandMenuItem(sub, "edit.markdown.table.copyTSV", "复制表格为 TSV")

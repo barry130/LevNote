@@ -25,6 +25,8 @@ const (
 	copyHTMLCode
 	pasteTSV
 	pasteOffice
+	pasteDelimited
+	fromDelimited
 )
 
 func init() {
@@ -68,11 +70,25 @@ func markdownClipboardCommands(clipboard markdownClipboard) []workbenchCommand {
 			enabled:  markdownSourceFormatAvailable,
 			run:      func(a *App) { a.runMarkdownClipboard(clipboard, pasteOffice) },
 		},
+		{
+			id:       "edit.markdown.table.pasteDelimited",
+			title:    "编辑：粘贴 CSV 或分隔文本为表格…",
+			keywords: "剪贴板 预览 逗号 制表符 分号 竖线 paste delimited text",
+			enabled:  markdownSourceFormatAvailable,
+			run:      func(a *App) { a.runMarkdownClipboard(clipboard, pasteDelimited) },
+		},
+		{
+			id:       "edit.markdown.table.fromDelimited",
+			title:    "编辑：将选中 CSV 或分隔文本转为表格…",
+			keywords: "分列 预览 逗号 制表符 分号 竖线 convert selected delimited text",
+			enabled:  func(a *App) bool { return markdownSourceFormatAvailable(a) && a.Current().Doc.Buffer.HasSelection() },
+			run:      (*App).previewSelectedTable,
+		},
 	}
 }
 
 func (a *App) runMarkdownClipboard(clipboard markdownClipboard, action markdownTransfer) {
-	paste := action == pasteRich || action == pasteTSV || action == pasteOffice
+	paste := action == pasteRich || action == pasteTSV || action == pasteOffice || action == pasteDelimited
 	available := markdownSourceCopyAvailable
 	if paste {
 		available = markdownSourceFormatAvailable
@@ -114,7 +130,7 @@ func (a *App) runMarkdownClipboard(clipboard markdownClipboard, action markdownT
 	if !ready() {
 		return
 	}
-	if err := markdown.CheckClipboardRange(selection.text, selection.bytes, action == pasteRich || action == pasteOffice); err != nil {
+	if err := markdown.CheckClipboardRange(selection.text, selection.bytes, paste && action != pasteTSV); err != nil {
 		if paste {
 			err = fmt.Errorf("%w，可按 Ctrl+V 粘贴纯文本", err)
 		}
@@ -168,6 +184,8 @@ func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdown
 		plan = markdown.PlanTSVPaste
 	} else if action == pasteOffice {
 		label = "HTML 表格"
+	} else if action == pasteDelimited {
+		format, label = transfer.Text, "分隔文本"
 	}
 	data, err := clipboard.Read(format)
 	if !ready() {
@@ -188,16 +206,15 @@ func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdown
 		err = errors.New("剪贴板中没有 " + label)
 	}
 	var value string
-	if err == nil {
-		if action != pasteOffice {
-			value, err = plan(selection.text, selection.bytes, fragment)
+	if err == nil && (action == pasteOffice || action == pasteDelimited) {
+		err = a.previewTable(selection, fragment, action)
+		if err == nil {
+			return
 		}
-		if action == pasteOffice || action == pasteRich && err != nil {
-			if previewErr := a.previewOfficeTable(selection, fragment); previewErr == nil {
-				return
-			} else if action == pasteOffice {
-				err = previewErr
-			}
+	} else if err == nil {
+		value, err = plan(selection.text, selection.bytes, fragment)
+		if action == pasteRich && err != nil && a.previewTable(selection, fragment, pasteOffice) == nil {
+			return
 		}
 	}
 	if err != nil {
@@ -212,15 +229,15 @@ func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdown
 	} else if bytes.Contains(bytes.ToLower(fragment), []byte("<table")) {
 		a.Message = "已粘贴正文与基本格式，表格首行作为表头"
 	}
-	a.applyMarkdownPaste(input, selection, value)
+	a.applyMarkdownPaste(input, selection, value, editor.SingleInsertionCaret)
 }
 
-func (a *App) applyMarkdownPaste(input *editor.Editor, selection markdownSourceSelection, value string) {
+func (a *App) applyMarkdownPaste(input *editor.Editor, selection markdownSourceSelection, value string, policy editor.SourceSelectionPolicy) {
 	patch := text.PatchEdit{
 		Start: selection.units.Start(), End: selection.units.End(),
 		OldText: selection.text[selection.bytes.Start:selection.bytes.End], NewText: value,
 	}
-	if _, err := input.ApplySourceEdits(selection.target, []text.PatchEdit{patch}, editor.SingleInsertionCaret); err != nil {
+	if _, err := input.ApplySourceEdits(selection.target, []text.PatchEdit{patch}, policy); err != nil {
 		a.report(fmt.Errorf("无法写入 Markdown 选区：%w", err))
 	}
 }

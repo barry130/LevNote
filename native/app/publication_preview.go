@@ -214,15 +214,20 @@ func publicationProperties(source string, block markdown.Block) (string, []publi
 }
 
 func publicationInlineText(source string, base int, spans []markdown.InlineSpan) string {
+	return strings.TrimSpace(previewInlineText(source, base, spans))
+}
+
+// A table import needs to show leading and trailing breaks as well.
+func previewInlineText(source string, base int, spans []markdown.InlineSpan) string {
 	if len(spans) == 0 || base < 0 {
-		return strings.TrimSpace(source)
+		return source
 	}
 	var result strings.Builder
 	cursor := 0
 	for _, span := range spans {
 		start, end := span.Range.Start-base, span.Range.End-base
 		if start < cursor || end < start || end > len(source) {
-			return strings.TrimSpace(source)
+			return source
 		}
 		result.WriteString(source[cursor:start])
 		if span.Kind == markdown.InlineImage {
@@ -237,5 +242,5 @@ func publicationInlineText(source string, base int, spans []markdown.InlineSpan)
 		cursor = end
 	}
 	result.WriteString(source[cursor:])
-	return strings.TrimSpace(result.String())
+	return result.String()
 }

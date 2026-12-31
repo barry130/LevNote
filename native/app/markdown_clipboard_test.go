@@ -319,6 +319,151 @@ func TestR7OfficeTableStaleSelectionAndNarrowColumns(t *testing.T) {
 	}
 }
 
+func TestR7DelimitedClipboardPreview(t *testing.T) {
+	const csv = "编号,物品,交付安排,金额\r\n001,\"纸张, A4\",\"周五送达\r\n前台签收\",15.00\r\n002,彩笔, 预约自取 ,28.00\r\n"
+	const want = "| 列 1 | 列 2 | 列 3 | 列 4 |\n| --- | --- | --- | --- |\n| 编号 | 物品 | 交付安排 | 金额 |\n" +
+		"| 001 | 纸张, A4 | 周五送达<br>前台签收 | 15.00 |\n| 002 | 彩笔 | 预约自取 | 28.00 |"
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	tester.SetSize(760, 480)
+	b := tab.Doc.Buffer
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(csv)}
+	runRichClipboardPalette(t, a, tester, clip, "粘贴 CSV", "edit.markdown.table.pasteDelimited")
+	if a.officeTable == nil || a.officeTable.plan.Delimiter != ',' || tab.Doc.Dirty() {
+		t.Fatal("missing preview", a.Message, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-light", "分隔符", "逗号", "首行作表头", "插入表格", "001", "纸张, A4", "周五送达 ↵ 前台签收", "将移除 1 个单元格首尾的空格或制表符")
+	clip.data = transfer.TextData("后来,复制的内容")
+	pickerClick(t, tester, "制表符")
+	tester.Frame()
+	if a.officeTable.issue == nil || slices.Contains(tester.Texts(), "001") || a.officeTable.plan.Text != "" {
+		t.Fatal("invalid separator left a stale preview", tester.Texts())
+	}
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || b.CanUndo() || b.String() != "" {
+		t.Fatal("invalid options still committed", a.Message)
+	}
+	pickerClick(t, tester, "逗号")
+	pickerClick(t, tester, "新增表头")
+	if a.officeTable == nil || a.officeTable.plan.Text != want || clip.reads != 1 || b.CanUndo() {
+		t.Fatal("options changed the source or clipboard snapshot", a.Message, tester.Texts())
+	}
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if a.officeTable != nil || b.String() != want || b.History().UndoDepth != 1 || b.Selection().Head != b.LenUTF16() {
+		t.Fatal("did not commit exact preview", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != "" || tab.Doc.Dirty() {
+		t.Fatal("one undo should remove the entire table")
+	}
+}
+
+func TestR7DelimitedSelectionPreviewAndSave(t *testing.T) {
+	const prefix, suffix = "# 差旅清单🙂\r\n\r\n", "\r\n备注"
+	const records = "地点;车次;出发时间\r\n杭州;G001;08:20\r\n上海;G002;10:35\r\n"
+	const table = "| 地点 | 车次 | 出发时间 |\r\n| --- | --- | --- |\r\n| 杭州 | G001 | 08:20 |\r\n| 上海 | G002 | 10:35 |\r\n"
+	const source, want = prefix + records + suffix, prefix + table + suffix
+	a, tab, tester := markdownSourceFixture(t, source, true)
+	a.Dark = true
+	tester.SetSize(760, 480)
+	b := tab.Doc.Buffer
+	if err := b.SetSelection(text.UTF16Len(prefix+records), text.UTF16Len(prefix)); err != nil {
+		t.Fatal(err)
+	}
+	before, stamp := b.Selection(), b.ChangeStamp()
+	const label = "将选中 CSV 或分隔文本转为表格…"
+	runTableExchangeCommand(t, a, tester, "选中 CSV", label)
+	if a.officeTable == nil || a.officeTable.plan.Delimiter != ';' || a.officeTable.plan.Text != table {
+		t.Fatal("selection not used", a.Message, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-dark", "选区转为表格", "分号", "G001", "出发时间", "替换选区")
+	tester.Key(0, ui.KeyEscape)
+	tester.Frame()
+	if b.ChangeStamp() != stamp || b.Selection() != before || tab.Doc.Dirty() || a.officeTable != nil {
+		t.Fatal("cancel modified selection", b.Selection(), a.Message)
+	}
+	sourceRightClick(t, tester, tab, before.Head+1, label)
+	pickerClick(t, tester, "替换选区")
+	after := text.Range{Anchor: text.UTF16Len(prefix + table), Head: before.Head}
+	if b.String() != want || b.Selection() != after || b.History().UndoDepth != 1 || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(source)) {
+		t.Fatal("conversion changed selection direction, history or disk", b.String(), b.Selection(), a.Message)
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != source || b.Selection() != before || tab.Doc.Dirty() {
+		t.Fatal("undo lost the original selection")
+	}
+	tester.Key(ui.Cmd, ui.KeyY)
+	if b.String() != want || b.Selection() != after || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+		t.Fatal("redo/save lost BOM or CRLF", a.Message)
+	}
+}
+
+func TestR7DelimitedNarrowChangeAndStaleSelection(t *testing.T) {
+	const records = "日期,时间,城市,住宿,用餐,交通,合计,备注;经办人\n周一,上午,上海,500,80,60,640,已付;小李"
+	a, tab, tester := markdownSourceFixture(t, records, false)
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 0, b.LenUTF16())
+	a.previewSelectedTable()
+	tester.Frame()
+	pickerClick(t, tester, "下一组列")
+	if a.officeTable == nil || a.officeTable.firstColumn == 0 {
+		t.Fatal("missing last columns", tester.Texts())
+	}
+	pickerClick(t, tester, "分号")
+	tester.Frame()
+	if a.officeTable.firstColumn != 0 || len(a.officeTable.plan.Alignments) != 2 || !slices.Contains(tester.Texts(), "小李") {
+		t.Fatal("narrower grid kept the previous column page", tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-narrow", "经办人", "小李", "替换选区", "竖线")
+	setSearchSelection(t, tab, 0, 0)
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if a.officeTable != nil || b.String() != records || b.CanUndo() || !strings.Contains(a.Message, "选区") {
+		t.Fatal("stale preview overwrote source", a.Message)
+	}
+}
+
+func TestR7DelimitedClipboardRefusal(t *testing.T) {
+	a, tab, tester := markdownSourceFixture(t, "原文", false)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 0, 2)
+	sourceRightClick(t, tester, tab, 1, "选择性粘贴", "粘贴 CSV 或分隔文本为表格…")
+	if a.Message != "系统剪贴板不可用" {
+		t.Fatal("source menu did not route to the clipboard", a.Message)
+	}
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData("项目,金额\n缺少金额")}
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	if a.officeTable != nil || !strings.Contains(a.Message, "第 2 行") || b.CanUndo() {
+		t.Fatal("malformed input changed the document", a.Message)
+	}
+	clip.data = transfer.TextData("项目,金额\n纸张,15")
+	clip.read = func() { tab.Editor.SetReadOnly(true) }
+	a.runMarkdownClipboard(clip, pasteDelimited)
+	if a.officeTable != nil || b.String() != "原文" || b.CanUndo() || tab.Doc.Dirty() || clip.reads != 2 {
+		t.Fatal("read-only change during clipboard read was ignored", a.Message)
+	}
+}
+
+func TestR7DelimitedDocumentMenuAndOuterLineBreaks(t *testing.T) {
+	const source = "步骤,安排\n复核,\"\n签收\n\""
+	a, tab, tester := markdownSourceFixture(t, source, false)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 0, b.LenUTF16())
+	pickerClick(t, tester, "更多文档操作")
+	if err := tester.ChooseMenuItem("表格与 TSV", "将选中 CSV 或分隔文本转为表格…"); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	if a.officeTable == nil || !slices.Contains(tester.Texts(), "↵ 签收 ↵") || !strings.Contains(a.officeTable.plan.Text, "<br>签收<br>") {
+		t.Fatal("cell preview lost a break", a.Message, tester.Texts())
+	}
+	pickerClick(t, tester, "取消")
+	if a.officeTable != nil || b.CanUndo() || b.String() != source {
+		t.Fatal("cancelled conversion changed the document")
+	}
+}
+
 func TestR7ClipboardSpreadsheetRejectsStaleAndMalformedRows(t *testing.T) {
 	for _, value := range []string{"表头\t列\n短行", "表头\t列\n数据\t内容"} {
 		a, tab, _ := markdownSourceFixture(t, "", false)

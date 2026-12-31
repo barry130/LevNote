@@ -1,0 +1,109 @@
+package markdown
+
+import (
+	"encoding/csv"
+	"errors"
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
+
+// PlanDelimitedTablePaste previews a clipboard or source selection. With a
+// zero delimiter, only a complete rectangular parse can select a separator.
+func PlanDelimitedTablePaste(source string, span SourceRange, data []byte, delimiter rune, addHeader bool) (OfficeTablePaste, error) {
+	if err := CheckClipboardRange(source, span, true); err != nil {
+		return OfficeTablePaste{}, err
+	}
+	if len(data) > 2*maxTableRawBytes {
+		return OfficeTablePaste{}, errExchangeSize
+	}
+	value := strings.TrimPrefix(string(data), "\uFEFF")
+	if !utf8.ValidString(value) || strings.IndexByte(value, 0) >= 0 {
+		return OfficeTablePaste{}, errors.New("请使用有效的 UTF-8 文本并移除空字符")
+	}
+	value = strings.NewReplacer("\r\n", "\n", "\r", "\n").Replace(value)
+	rows, separator, err := delimitedRows(value, delimiter)
+	if err != nil {
+		return OfficeTablePaste{}, err
+	}
+	plan := OfficeTablePaste{Delimiter: separator}
+	table := &clipboardNode{tag: "table"}
+	for _, record := range rows {
+		row := &clipboardNode{tag: "tr"}
+		for _, field := range record {
+			// Markdown ignores this padding. Count it for the confirmation
+			// dialog, including fields that become entirely empty.
+			trimmed := strings.Trim(field, " \t")
+			if trimmed != field {
+				plan.Trimmed++
+			}
+			cell := &clipboardNode{tag: "td", children: []*clipboardNode{{value: trimmed}}}
+			row.children = append(row.children, cell)
+		}
+		table.children = append(table.children, row)
+	}
+	return plan.prepare(source, span, table, addHeader)
+}
+
+func delimitedRows(value string, delimiter rune) ([][]string, rune, error) {
+	var firstErr error
+	for _, candidate := range "\t,;|" {
+		if (delimiter != 0 && delimiter != candidate) || !strings.ContainsRune(value, candidate) {
+			continue
+		}
+		rows, err := readDelimitedRows(value, candidate)
+		if err == nil {
+			return rows, candidate, nil
+		}
+		if firstErr == nil {
+			firstErr = err
+		}
+	}
+	if firstErr == nil {
+		firstErr = errors.New("请检查分隔符，表格需要至少两列")
+	}
+	return nil, 0, firstErr
+}
+
+func readDelimitedRows(value string, delimiter rune) ([][]string, error) {
+	r := csv.NewReader(strings.NewReader(value))
+	r.Comma = delimiter
+	r.FieldsPerRecord = -1
+	var rows [][]string
+	for r.InputOffset() < int64(len(value)) {
+		// encoding/csv skips empty lines. Check only at record boundaries,
+		// since even a completely blank line inside quotes belongs to a cell.
+		if value[r.InputOffset()] == '\n' {
+			return nil, fmt.Errorf("第 %d 行为空，请保留分隔符或移除空行", len(rows)+1)
+		}
+		if len(rows) > maxTableBodyRows {
+			return nil, errOfficeSize
+		}
+		record, err := r.Read()
+		if err != nil {
+			return nil, fmt.Errorf("第 %d 行引号格式有误，请检查分隔符和成对双引号", len(rows)+1)
+		}
+		if len(rows) == 0 {
+			if len(record) < 2 || len(record) > maxTableColumns {
+				return nil, fmt.Errorf("请检查分隔符，表格需要 2 至 %d 列", maxTableColumns)
+			}
+		} else if len(record) != len(rows[0]) {
+			return nil, fmt.Errorf("第 %d 行有 %d 列，首行有 %d 列，请检查分隔符", len(rows)+1, len(record), len(rows[0]))
+		}
+		rows = append(rows, record)
+	}
+	return rows, nil
+}
+
+// Fields are already decoded by encoding/csv. Preserve runs of spaces and
+// distinguish real line breaks from text that happens to look like markup.
+func (p *clipboardPaste) delimitedCell(value string) {
+	for i, line := range strings.Split(value, "\n") {
+		if i > 0 {
+			p.markdown.WriteString("<br>")
+			p.html.WriteString("<br>")
+		}
+		p.markdown.WriteString(clipboardEscapes.Replace(line))
+		p.html.escaped(line)
+	}
+}

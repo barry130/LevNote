@@ -443,6 +443,10 @@ func (p *clipboardPaste) lineContent(node *clipboardNode) error {
 	}
 	for i, child := range children {
 		if child.tag == "" {
+			if p.office != nil && p.office.Delimiter != 0 {
+				p.delimitedCell(child.value)
+				continue
+			}
 			if i == 0 {
 				child.value = strings.TrimLeft(child.value, " \t\n\r")
 			}
