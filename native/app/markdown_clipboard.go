@@ -24,6 +24,7 @@ const (
 	pasteRich
 	copyHTMLCode
 	pasteTSV
+	pasteOffice
 )
 
 func init() {
@@ -60,11 +61,18 @@ func markdownClipboardCommands(clipboard markdownClipboard) []workbenchCommand {
 			enabled:  markdownSourceFormatAvailable,
 			run:      func(a *App) { a.runMarkdownClipboard(clipboard, pasteTSV) },
 		},
+		{
+			id:       "edit.markdown.table.pasteOffice",
+			title:    "编辑：从办公软件粘贴表格…",
+			keywords: "剪贴板 网页 合并单元格 Excel Word WPS Google Sheets paste office table",
+			enabled:  markdownSourceFormatAvailable,
+			run:      func(a *App) { a.runMarkdownClipboard(clipboard, pasteOffice) },
+		},
 	}
 }
 
 func (a *App) runMarkdownClipboard(clipboard markdownClipboard, action markdownTransfer) {
-	paste := action == pasteRich || action == pasteTSV
+	paste := action == pasteRich || action == pasteTSV || action == pasteOffice
 	available := markdownSourceCopyAvailable
 	if paste {
 		available = markdownSourceFormatAvailable
@@ -106,7 +114,7 @@ func (a *App) runMarkdownClipboard(clipboard markdownClipboard, action markdownT
 	if !ready() {
 		return
 	}
-	if err := markdown.CheckClipboardRange(selection.text, selection.bytes, action == pasteRich); err != nil {
+	if err := markdown.CheckClipboardRange(selection.text, selection.bytes, action == pasteRich || action == pasteOffice); err != nil {
 		if paste {
 			err = fmt.Errorf("%w，可按 Ctrl+V 粘贴纯文本", err)
 		}
@@ -158,6 +166,8 @@ func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdown
 	if action == pasteTSV {
 		format, label = transfer.Text, "TSV 文本"
 		plan = markdown.PlanTSVPaste
+	} else if action == pasteOffice {
+		label = "HTML 表格"
 	}
 	data, err := clipboard.Read(format)
 	if !ready() {
@@ -179,15 +189,20 @@ func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdown
 	}
 	var value string
 	if err == nil {
-		value, err = plan(selection.text, selection.bytes, fragment)
+		if action != pasteOffice {
+			value, err = plan(selection.text, selection.bytes, fragment)
+		}
+		if action == pasteOffice || action == pasteRich && err != nil {
+			if previewErr := a.previewOfficeTable(selection, fragment); previewErr == nil {
+				return
+			} else if action == pasteOffice {
+				err = previewErr
+			}
+		}
 	}
 	if err != nil {
 		a.report(fmt.Errorf("%s粘贴失败：%w，可按 Ctrl+V 粘贴纯文本", label, err))
 		return
-	}
-	patch := text.PatchEdit{
-		Start: selection.units.Start(), End: selection.units.End(),
-		OldText: selection.text[selection.bytes.Start:selection.bytes.End], NewText: value,
 	}
 	// A successful commit calls OnChange last. Leave any status or new owner
 	// installed by that callback intact.
@@ -196,6 +211,14 @@ func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdown
 		a.Message = "已将 TSV 粘贴为表格，首行作为表头"
 	} else if bytes.Contains(bytes.ToLower(fragment), []byte("<table")) {
 		a.Message = "已粘贴正文与基本格式，表格首行作为表头"
+	}
+	a.applyMarkdownPaste(input, selection, value)
+}
+
+func (a *App) applyMarkdownPaste(input *editor.Editor, selection markdownSourceSelection, value string) {
+	patch := text.PatchEdit{
+		Start: selection.units.Start(), End: selection.units.End(),
+		OldText: selection.text[selection.bytes.Start:selection.bytes.End], NewText: value,
 	}
 	if _, err := input.ApplySourceEdits(selection.target, []text.PatchEdit{patch}, editor.SingleInsertionCaret); err != nil {
 		a.report(fmt.Errorf("无法写入 Markdown 选区：%w", err))

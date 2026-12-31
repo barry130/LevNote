@@ -152,7 +152,7 @@ type commandPaletteState struct {
 }
 
 func (a *App) commandPaletteAllowed() error {
-	if a.shuttingDown.Load() || a.restoring || a.modalDepth > 0 || a.versionComparison != nil {
+	if a.shuttingDown.Load() || a.restoring || a.modalDepth > 0 || a.versionComparison != nil || a.officeTable != nil {
 		return errors.New("请先结束当前对话框或工作区恢复，再打开命令面板")
 	}
 	// This pure input-only check also sees a first refused native preedit,

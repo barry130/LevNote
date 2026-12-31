@@ -172,6 +172,7 @@ func (a *App) View(c *ui.Context) {
 	a.libraryDialog(c)
 	a.htmlExportDialog(c)
 	a.drawVersionComparison(c)
+	a.drawOfficeTable(c)
 }
 func (a *App) sidebar(c *ui.Context) {
 	if a.SidebarCollapsed {
@@ -1075,7 +1076,7 @@ func (a *App) issues(c *ui.Context) {
 	})
 }
 func (a *App) shortcuts(c *ui.Context) {
-	if a.library.open || a.outlineBrowser.composing || a.htmlExport.panel != nil || a.versionComparison != nil {
+	if a.library.open || a.outlineBrowser.composing || a.htmlExport.panel != nil || a.versionComparison != nil || a.officeTable != nil {
 		return
 	}
 	if a.customShortcut(c) {

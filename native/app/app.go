@@ -165,6 +165,7 @@ type App struct {
 	keepVersions                                    bool
 	timedVersions                                   bool
 	versionComparison                               *versionComparison
+	officeTable                                     *officeTablePreview
 	timedVersionState                               timedVersionState
 	timedVersionHooks                               *autosaveHooks
 	SidebarWidth                                    float32

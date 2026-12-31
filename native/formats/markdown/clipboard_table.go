@@ -109,6 +109,10 @@ func (p *clipboardPaste) table(node *clipboardNode) error {
 	}
 	start := p.markdown.Len()
 	p.inTable = true
+	if p.office != nil {
+		p.office.Cells = make([][]string, len(table.rows))
+		p.office.Alignments = table.alignments
+	}
 	writeHTMLTable(&p.html, len(table.rows), table.alignments, func(row, col int) {
 		if col == 0 {
 			if row != 0 {
@@ -125,6 +129,9 @@ func (p *clipboardPaste) table(node *clipboardNode) error {
 		if p.markdown.Len()-cellStart > maxTableCellTextBytes {
 			p.html.err = errors.New("表格单元格转换后超过 4 KiB")
 			return
+		}
+		if p.office != nil {
+			p.office.Cells[row] = append(p.office.Cells[row], p.markdown.String()[cellStart:])
 		}
 		p.markdown.WriteString(" |")
 		if row == 0 && col == len(table.alignments)-1 {

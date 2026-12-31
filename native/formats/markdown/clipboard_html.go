@@ -13,10 +13,11 @@ import (
 )
 
 type clipboardNode struct {
-	tag, value   string
-	children     []*clipboardNode
-	bold, italic bool
-	align        TableAlignment
+	tag, value       string
+	children         []*clipboardNode
+	bold, italic     bool
+	align            TableAlignment
+	rowspan, colspan int
 }
 
 // ClipboardHTML emits paired tags of at least seven bytes or four-byte void
@@ -39,6 +40,10 @@ var (
 // while keeping strict entity decoding. Never repair mismatched containers,
 // expand a DTD, follow a URL, or silently omit an unknown element.
 func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
+	return readClipboardNodes(fragment, false)
+}
+
+func readClipboardNodes(fragment []byte, office bool) (*clipboardNode, error) {
 	if len(fragment) > clipboardHTMLLimit {
 		return nil, errClipboardSize
 	}
@@ -46,6 +51,9 @@ func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
 		return nil, errClipboardSyntax
 	}
 	fragment = bytes.TrimPrefix(fragment, []byte("\xef\xbb\xbf"))
+	if office {
+		fragment = quoteOfficeAttributes(fragment)
+	}
 	d := xml.NewDecoder(bytes.NewReader(fragment))
 	d.Entity = xml.HTMLEntity
 	root := &clipboardNode{tag: "body"}
@@ -76,14 +84,14 @@ func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
 			}
 			parent.children = append(parent.children, &clipboardNode{value: string(tok)})
 		case xml.StartElement:
-			node := &clipboardNode{tag: strings.ToLower(tok.Name.Local)}
+			node := &clipboardNode{tag: clipboardTag(tok.Name, office)}
 			if len(tok.Attr) > 16 {
 				return nil, errClipboardAttributes
 			}
-			if tok.Name.Space != "" {
+			if node.tag == "" {
 				return nil, errClipboardStyle
 			}
-			if err := node.attributes(tok.Attr); err != nil {
+			if err := node.attributes(tok.Attr, office); err != nil {
 				return nil, err
 			}
 			if node.tag == "meta" {
@@ -93,18 +101,20 @@ func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
 				continue
 			}
 			parent.children = append(parent.children, node)
-			if node.tag != "br" && node.tag != "hr" {
+			if node.tag != "br" && node.tag != "hr" && !(office && node.tag == "col") {
 				stack = append(stack, node)
 			}
 		case xml.EndElement:
-			tag := strings.ToLower(tok.Name.Local)
+			tag := clipboardTag(tok.Name, office)
 			if before == d.InputOffset() {
-				if tag == "br" || tag == "hr" || tag == "meta" {
+				if tag == "br" || tag == "hr" || tag == "meta" || office && tag == "col" {
 					continue // RawToken's synthetic close for <br/>, etc.
 				}
-				return nil, errClipboardSyntax
+				if !office {
+					return nil, errClipboardSyntax
+				}
 			}
-			if tok.Name.Space != "" || len(stack) == 1 || parent.tag != tag {
+			if tag == "" || len(stack) == 1 || parent.tag != tag {
 				return nil, errClipboardSyntax
 			}
 			stack = stack[:len(stack)-1]
@@ -118,14 +128,38 @@ func readClipboardHTML(fragment []byte) (*clipboardNode, error) {
 	}
 }
 
-func (n *clipboardNode) attributes(attributes []xml.Attr) error {
+func clipboardTag(name xml.Name, office bool) string {
+	if name.Space == "" {
+		return strings.ToLower(name.Local)
+	}
+	if office && strings.EqualFold(name.Space, "o") && strings.EqualFold(name.Local, "p") {
+		return "o:p"
+	}
+	return ""
+}
+
+func (n *clipboardNode) attributes(attributes []xml.Attr, office bool) error {
 	seen := make(map[string]bool, len(attributes))
 	for _, attr := range attributes {
 		key := strings.ToLower(attr.Name.Local)
-		if attr.Name.Space != "" || seen[key] {
+		if attr.Name.Space != "" {
+			if !office {
+				return errClipboardStyle
+			}
+			key = strings.ToLower(attr.Name.Space) + ":" + key
+		}
+		if seen[key] {
 			return errClipboardStyle
 		}
 		seen[key] = true
+		if office {
+			if handled, err := n.officeAttribute(key, attr.Value); handled {
+				if err != nil {
+					return err
+				}
+				continue
+			}
+		}
 		switch {
 		case key == "id" || key == "lang" || key == "class" && n.tag != "code":
 			continue // presentation only, never copied into generated markup
@@ -245,6 +279,7 @@ type clipboardPaste struct {
 	markdown strings.Builder
 	html     htmlSink
 	inTable  bool
+	office   *OfficeTablePaste
 }
 
 func ClipboardMarkdown(fragment []byte, ending string) (string, error) {
@@ -255,8 +290,12 @@ func ClipboardMarkdown(fragment []byte, ending string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	return clipboardNodesMarkdown(root, ending, nil)
+}
+
+func clipboardNodesMarkdown(root *clipboardNode, ending string, office *OfficeTablePaste) (string, error) {
 	var reference strings.Builder
-	paste := clipboardPaste{html: htmlSink{limit: clipboardHTMLLimit, text: &reference}}
+	paste := clipboardPaste{html: htmlSink{limit: clipboardHTMLLimit, text: &reference}, office: office}
 	if err := paste.blocks(root.children); err != nil {
 		return "", err
 	}
@@ -536,7 +575,16 @@ func (p *clipboardPaste) literal(n *clipboardNode) error {
 		if strings.ContainsAny(value, "[]\\<>") || isBlank(value) {
 			return errClipboardShape
 		}
-		p.markdown.WriteString("[" + value + "](" + n.value + ")")
+		link := "[" + value + "](" + n.value + ")"
+		if p.office != nil && p.inTable {
+			// TableCellInline shows links as literal Markdown. Compare that
+			// representation too, including any escaped delimiter in the link.
+			p.markdown.WriteString(tablePipeEscapes(link, true))
+			p.html.escaped(link)
+			p.office.Links++
+			return nil
+		}
+		p.markdown.WriteString(link)
 		p.html.WriteString("<a href=\"")
 		p.html.escaped(n.value)
 		p.html.WriteString("\">")

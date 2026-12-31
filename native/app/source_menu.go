@@ -58,6 +58,7 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 	single := len(buffer.SelectionSet().Ranges) == 1
 	selected := single && buffer.HasSelection()
 	write := !b.docReadOnly && !b.readOnly
+	markdown := markdownSourceFormatAvailable(a)
 	if write {
 		item(m, "undo", "撤销", buffer.CanUndo(), ui.Cmd, ui.KeyZ)
 		item(m, "redo", "重做", buffer.CanRedo(), ui.Cmd, ui.KeyY)
@@ -67,6 +68,13 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 	item(m, "copy", "复制", selected, ui.Cmd, ui.KeyC)
 	if write {
 		item(m, "paste", "粘贴", single, ui.Cmd, ui.KeyV)
+		if markdown {
+			m.Submenu("选择性粘贴", func(sub *ui.Menu) {
+				item(sub, "edit.markdown.table.pasteOffice", "从办公软件粘贴表格…", single, 0, ui.KeyUnknown)
+				item(sub, "edit.markdown.table.pasteTSV", "直接粘贴 TSV 为表格", single, 0, ui.KeyUnknown)
+				item(sub, "edit.markdown.pasteRich", "将富文本粘贴为 Markdown", single, 0, ui.KeyUnknown)
+			})
+		}
 	}
 	item(m, "selectAll", "全选", true, ui.Cmd, ui.KeyA)
 	m.Separator()
@@ -102,7 +110,7 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 			}
 		})
 	}
-	if markdownSourceFormatAvailable(a) {
+	if markdown {
 		m.Submenu("Markdown 格式", func(sub *ui.Menu) {
 			for _, format := range markdownSourceFormats {
 				if format.id == "paragraph" || format.id == "bold" {

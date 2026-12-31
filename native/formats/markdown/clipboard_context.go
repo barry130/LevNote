@@ -53,6 +53,10 @@ func PlanClipboardPaste(source string, span SourceRange, fragment []byte) (strin
 	if err != nil {
 		return "", err
 	}
+	return checkedClipboardReplacement(source, span, value)
+}
+
+func checkedClipboardReplacement(source string, span SourceRange, value string) (string, error) {
 	replacement := value + tableRowEnding(source[span.Start:span.End])
 	delta := len(replacement) - (span.End - span.Start)
 	if len(source)+delta > clipboardDocumentLimit {

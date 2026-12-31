@@ -185,6 +185,140 @@ func TestR7ClipboardSpreadsheetAndHTMLCode(t *testing.T) {
 	}
 }
 
+func TestR7OfficeTablePreviewAndHistory(t *testing.T) {
+	const html = "<table><colgroup><col width=80><col width=144><col width=76></colgroup>" +
+		"<tr><td>批次</td><td>材料</td><td align=center>金额</td></tr>" +
+		"<tr><td rowspan=2>周五</td><td>纸张 | A4</td><td align=right x:num=15>15.00</td></tr>" +
+		"<tr><td>彩笔</td><td align=right>28.00</td></tr></table>"
+	const prefix, selected, tail = "# 采购清单🙂\r\n\r\n", "原清单\r\n", "\r\n备注"
+	const source = prefix + selected + tail
+	const added = "| 列 1 | 列 2 | 列 3 |\r\n| --- | --- | --- |\r\n| 批次 | 材料 | 金额 |\r\n" +
+		"| 周五 | 纸张 \\| A4 | 15.00 |\r\n|  | 彩笔 | 28.00 |\r\n"
+	for _, split := range []bool{false, true} {
+		a, tab, tester := markdownSourceFixture(t, source, split)
+		tester.SetSize(760, 480)
+		a.Dark = split
+		clip := &richClipboardFixture{t: t, data: richClipboardHTML(html)}
+		b := tab.Doc.Buffer
+		if err := b.SetSelection(text.UTF16Len(prefix+selected), text.UTF16Len(prefix)); err != nil {
+			t.Fatal(err)
+		}
+		before, stamp := b.Selection(), b.ChangeStamp()
+		query, command := "办公软件", "edit.markdown.table.pasteOffice"
+		if split {
+			query, command = "粘贴 富文本", "edit.markdown.pasteRich"
+		}
+		runRichClipboardPalette(t, a, tester, clip, query, command)
+		if a.officeTable == nil || a.officeTable.plan.Merged != 1 || a.officeTable.plan.Conflicts != 1 {
+			t.Fatalf("no preview: %s %v", a.Message, tester.Texts())
+		}
+		if !split {
+			knowledgeCapture(t, tester, "office-table-light", "首行作表头", "新增表头", "替换选区", "批次", "纸张 | A4", "彩笔")
+		}
+		tester.Key(ui.Cmd, ui.KeyN)
+		tester.Key(0, ui.KeyF1)
+		if a.commandPalette.open || a.Current() != tab || len(a.Tabs) != 1 {
+			t.Fatal("action escaped preview")
+		}
+		tester.Key(0, ui.KeyEscape)
+		tester.Frame()
+		if a.officeTable != nil || b.ChangeStamp() != stamp || b.Selection() != before || tab.Doc.Dirty() {
+			t.Fatal("cancel changed selection or source", a.Message)
+		}
+		runRichClipboardPalette(t, a, tester, clip, query, command)
+		clip.data = richClipboardHTML("<table><tr><th>后来复制的内容</th></tr></table>")
+		pickerClick(t, tester, "新增表头")
+		if a.officeTable == nil || a.officeTable.plan.Text != added || b.ChangeStamp() != stamp || clip.reads != 2 {
+			t.Fatal("header switched clipboard or committed early", a.Message, tester.Texts())
+		}
+		if split {
+			knowledgeCapture(t, tester, "office-table-dark", "新增表头", "替换选区", "列 1", "批次", "彩笔")
+			tester.Key(ui.Cmd, ui.KeyEnter)
+		} else {
+			pickerClick(t, tester, "替换选区")
+		}
+		tester.Frame()
+		want := prefix + added + tail
+		if a.officeTable != nil || b.String() != want || b.History().UndoDepth != 1 || !tab.Doc.Dirty() ||
+			!bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(source)) {
+			t.Fatal("preview commit or disk changed", a.Message, b.String())
+		}
+		tester.Key(ui.Cmd, ui.KeyZ)
+		if b.String() != source || b.Selection() != before || tab.Doc.Dirty() {
+			t.Fatal("undo lost selection", a.Message, b.String(), b.Selection())
+		}
+		tester.Key(ui.Cmd, ui.KeyY)
+		if b.String() != want || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+			t.Fatal("redo/save lost BOM or CRLF", a.Message)
+		}
+		reopened := newTestApp(t, t.TempDir())
+		reopened.Open(tab.Doc.Path)
+		if current := reopened.Current(); current == nil || !current.Doc.BOM || current.Doc.Buffer.String() != want {
+			t.Fatal("table did not reopen", reopened.Message)
+		}
+	}
+}
+
+func TestR7OfficeTableSourceMenuAndVisibleText(t *testing.T) {
+	a, tab, tester := markdownSourceFixture(t, "原文", false)
+	setSearchSelection(t, tab, 0, 2)
+	sourceRightClick(t, tester, tab, 1, "选择性粘贴", "从办公软件粘贴表格…")
+	// The test window has no OS clipboard. Check the real command route
+	// before supplying a fragment through its clipboard seam.
+	if a.Message != "系统剪贴板不可用" || tab.Doc.Dirty() {
+		t.Fatal("menu did not reach the guarded clipboard command", a.Message)
+	}
+	const html = `<table><tr><td><b>项目</b></td><td>安排</td></tr>
+	<tr><td>采访</td><td><p>预约</p><p>录音</p></td></tr></table>`
+	a.runMarkdownClipboard(&richClipboardFixture{t: t, data: richClipboardHTML(html)}, pasteOffice)
+	tester.Frame()
+	if a.officeTable == nil || !slices.Contains(tester.Texts(), "项目") || !slices.Contains(tester.Texts(), "预约 ↵ 录音") {
+		t.Fatal("preview should show readable cell values", a.Message, tester.Texts())
+	}
+	pickerClick(t, tester, "替换选区")
+	if got := tab.Doc.Buffer.String(); got != "| **项目** | 安排 |\n| --- | --- |\n| 采访 | 预约<br>录音 |" {
+		t.Fatalf("display formatting changed the inserted Markdown: %q", got)
+	}
+}
+
+func TestR7OfficeTableStaleSelectionAndNarrowColumns(t *testing.T) {
+	const row = "<tr><td>类别</td><td>单号</td><td>内容</td><td>日期</td><td>数量</td><td>单位</td><td>价格</td><td>负责人</td></tr>"
+	a, tab, tester := markdownSourceFixture(t, "计划\n\n", false)
+	b := tab.Doc.Buffer
+	if err := b.SetSelection(b.LenUTF16(), b.LenUTF16()); err != nil {
+		t.Fatal(err)
+	}
+	tester.SetSize(540, 420)
+	clip := &richClipboardFixture{t: t, data: richClipboardHTML("<table>" + row + strings.Repeat(row, 20) + "</table>")}
+	a.runMarkdownClipboard(clip, pasteOffice)
+	tester.Frame()
+	pickerClick(t, tester, "下一组列")
+	if a.officeTable == nil || a.officeTable.firstColumn == 0 {
+		t.Fatal("hidden columns unreachable", a.Message)
+	}
+	pickerClick(t, tester, "下一组列")
+	knowledgeCapture(t, tester, "office-table-narrow", "负责人", "插入表格", "上一组列")
+	if err := b.SetSelection(0, 0); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.SetSelection(b.LenUTF16(), b.LenUTF16()); err != nil {
+		t.Fatal(err)
+	}
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if a.officeTable != nil || b.History().UndoDepth != 0 || tab.Doc.Dirty() || !strings.Contains(a.Message, "选区") {
+		t.Fatal("stale target was applied", a.Message)
+	}
+	a.runMarkdownClipboard(clip, pasteOffice)
+	if err := b.ReplaceUTF16(0, 2, "更新"); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	if a.officeTable != nil || b.String() != "更新\n\n" || b.History().UndoDepth != 1 {
+		t.Fatal("preview replaced newer text", a.Message)
+	}
+}
+
 func TestR7ClipboardSpreadsheetRejectsStaleAndMalformedRows(t *testing.T) {
 	for _, value := range []string{"表头\t列\n短行", "表头\t列\n数据\t内容"} {
 		a, tab, _ := markdownSourceFixture(t, "", false)

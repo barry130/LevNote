@@ -132,7 +132,7 @@ func workbenchCommandIconFor(id string) *ui.SVG {
 		return workbenchExportIcon
 	case "drawio.unpack":
 		return workbenchShapesIcon
-	case "edit.markdown.table.fromTSV", "edit.markdown.table.copyTSV", "edit.markdown.table.pasteTSV":
+	case "edit.markdown.table.fromTSV", "edit.markdown.table.copyTSV", "edit.markdown.table.pasteTSV", "edit.markdown.table.pasteOffice":
 		return workbenchCollectIcon
 	case "outline.markdownToMindmap":
 		return workbenchDiagramIcon
