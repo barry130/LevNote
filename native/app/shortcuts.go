@@ -37,6 +37,8 @@ func (k commandKey) label() string {
 		name = "F" + strconv.Itoa(int(k.key-ui.KeyF1)+1)
 	case k.mods&ui.Cmd == 0:
 		return ""
+	case k.key == ui.KeyEnter && k.mods&ui.Alt == 0:
+		name = "Enter"
 	case k.key >= ui.KeyA && k.key <= ui.KeyZ:
 		name = string(rune('A' + k.key - ui.KeyA))
 	case k.key >= ui.Key0 && k.key <= ui.Key9:
@@ -69,6 +71,8 @@ func parseCommandKey(name string) (commandKey, error) {
 		}
 	}
 	switch {
+	case base == "Enter":
+		k.key = ui.KeyEnter
 	case len(base) == 1 && base[0] >= 'A' && base[0] <= 'Z':
 		k.key = ui.KeyA + ui.Key(base[0]-'A')
 	case len(base) == 1 && base[0] >= '0' && base[0] <= '9':

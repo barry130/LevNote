@@ -4,9 +4,37 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/egoist/mygo/transfer"
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/ui/editor"
 )
+
+const sourceLineFormat transfer.Format = "application/x-levnote-source-line"
+
+// A line copied from LevNote remains plain text in other applications. Only
+// a marker from the same clipboard snapshot gives it line-paste semantics.
+func sourceLineClipboard(clipboard documentClipboard) *editor.LineClipboard {
+	return &editor.LineClipboard{
+		Write: func(value string) error {
+			return clipboard.Write(transfer.New(transfer.NewItem(
+				transfer.Bytes(transfer.Text, []byte(value)),
+				transfer.Bytes(sourceLineFormat, []byte("1")),
+			)))
+		},
+		Read: func() (string, bool, error) {
+			data, err := clipboard.Read(transfer.Text, sourceLineFormat)
+			if err != nil {
+				return "", false, err
+			}
+			value, err := data.Read(transfer.Text)
+			if err != nil {
+				return "", false, err
+			}
+			marker, _ := data.Read(sourceLineFormat)
+			return string(value), len(data.Items()) == 1 && string(marker) == "1", nil
+		},
+	}
+}
 
 // Dispatch before building the next frame's find bar and source surface.
 // A menu choice must still refer to the same attachment and selection.
@@ -57,15 +85,20 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 	}
 	single := len(buffer.SelectionSet().Ranges) == 1
 	selected := single && buffer.HasSelection()
+	line := b.input.CanCopyCurrentLine()
+	cutLabel, copyLabel := "剪切", "复制"
+	if line {
+		cutLabel, copyLabel = "剪切当前行", "复制当前行"
+	}
 	write := !b.docReadOnly && !b.readOnly
 	markdown := markdownSourceFormatAvailable(a)
 	if write {
 		item(m, "undo", "撤销", buffer.CanUndo(), ui.Cmd, ui.KeyZ)
 		item(m, "redo", "重做", buffer.CanRedo(), ui.Cmd, ui.KeyY)
 		m.Separator()
-		item(m, "cut", "剪切", selected, ui.Cmd, ui.KeyX)
+		item(m, "cut", cutLabel, selected || line, ui.Cmd, ui.KeyX)
 	}
-	item(m, "copy", "复制", selected, ui.Cmd, ui.KeyC)
+	item(m, "copy", copyLabel, selected || line, ui.Cmd, ui.KeyC)
 	if write {
 		item(m, "paste", "粘贴", single, ui.Cmd, ui.KeyV)
 		if markdown {

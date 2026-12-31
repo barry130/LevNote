@@ -12,7 +12,7 @@ import (
 	"levnote.local/native/ui/editor"
 )
 
-type markdownClipboard interface {
+type documentClipboard interface {
 	Read(...transfer.Format) (transfer.Data, error)
 	Write(transfer.Data, ...mygo.ClipboardOptions) error
 }
@@ -33,7 +33,7 @@ func init() {
 	workbenchCommands = append(workbenchCommands, markdownClipboardCommands(nil)...)
 }
 
-func markdownClipboardCommands(clipboard markdownClipboard) []workbenchCommand {
+func markdownClipboardCommands(clipboard documentClipboard) []workbenchCommand {
 	return []workbenchCommand{
 		{
 			id:       "edit.markdown.copyRich",
@@ -87,7 +87,7 @@ func markdownClipboardCommands(clipboard markdownClipboard) []workbenchCommand {
 	}
 }
 
-func (a *App) runMarkdownClipboard(clipboard markdownClipboard, action markdownTransfer) {
+func (a *App) runMarkdownClipboard(clipboard documentClipboard, action markdownTransfer) {
 	paste := action == pasteRich || action == pasteTSV || action == pasteOffice || action == pasteDelimited
 	available := markdownSourceCopyAvailable
 	if paste {
@@ -151,7 +151,7 @@ func (a *App) runMarkdownClipboard(clipboard markdownClipboard, action markdownT
 	a.pasteMarkdownFragment(clipboard, action, selection, input, ready)
 }
 
-func (a *App) copyMarkdownFragment(clipboard markdownClipboard, action markdownTransfer, selected string, valid func() bool) {
+func (a *App) copyMarkdownFragment(clipboard documentClipboard, action markdownTransfer, selected string, valid func() bool) {
 	fragment, err := markdown.ClipboardHTML(selected)
 	if err != nil {
 		a.report(fmt.Errorf("转换为 HTML 失败：%w，可按 Ctrl+C 复制源码", err))
@@ -176,7 +176,7 @@ func (a *App) copyMarkdownFragment(clipboard markdownClipboard, action markdownT
 	a.Message = message
 }
 
-func (a *App) pasteMarkdownFragment(clipboard markdownClipboard, action markdownTransfer, selection markdownSourceSelection, input *editor.Editor, ready func() bool) {
+func (a *App) pasteMarkdownFragment(clipboard documentClipboard, action markdownTransfer, selection markdownSourceSelection, input *editor.Editor, ready func() bool) {
 	format, label := transfer.HTML, "HTML 富文本"
 	plan := markdown.PlanClipboardPaste
 	if action == pasteTSV {

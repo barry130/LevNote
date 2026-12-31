@@ -69,6 +69,9 @@ type Editor struct {
 	// The default native path also waits for confirmed clipboard success.
 	CopyThen func(string, func(error))
 	Paste    func() (string, error)
+	// LineClipboard opts document sources into whole-line copy and cut at a
+	// single caret. Embedded fields keep their selection-only behavior.
+	LineClipboard *LineClipboard
 	// PreviewPaste may claim a validated clipboard read for a host preview.
 	// Only stage the preview here. Mutations and focus changes must wait for
 	// a separate host action after this input delivery finishes.
@@ -140,6 +143,7 @@ type Editor struct {
 type clipboardRequest struct {
 	value      string
 	cut        bool
+	wholeLine  bool
 	dispatched bool
 	completed  bool
 	target     clipboardTarget
@@ -189,6 +193,10 @@ func (e *Editor) viewInputAction(a *inputAction, c *ui.Context, scope ui.TextInp
 	if request := e.pendingClipboard; request != nil && !request.dispatched {
 		// This frame admits the queued write. Any pre-dispatch failure belongs
 		// to the current View action. A transport result retains request origin.
+		if request.wholeLine && request.origin.registration != e.terminalRegistration {
+			e.pendingClipboard = nil
+			return
+		}
 		if err := e.clipboardIssue(request.target); err != nil {
 			e.pendingClipboard = nil
 			a.fail(err)
@@ -1023,11 +1031,26 @@ func (e *Editor) newlineInputAction(a *inputAction) {
 	position := selection.Start()
 	line, _, _ := e.Buffer.LineColumn(position)
 	span, _ := e.Buffer.LineRange(line)
+	value := e.lineEnding(line, span) + e.lineIndent(span.Start(), min(position, span.End()))
+	if e.composing {
+		if err := e.Buffer.CheckReplaceUTF16(selection.Start(), selection.End(), value); err != nil {
+			a.fail(err)
+			return
+		}
+	}
+	if err := e.settleSingleInput(a); err != nil {
+		a.fail(err)
+		return
+	}
+	e.replaceInputAction(a, nil, value)
+}
+
+func (e *Editor) lineIndent(start, limit int) string {
 	// Copy only leading spaces/tabs before the insertion point. Inspect bounded
 	// chunks so pressing Enter near the start of a huge line never copies it.
 	var indentation strings.Builder
-	for at := span.Start(); at < min(position, span.End()); {
-		end := min(at+256, min(position, span.End()))
+	for at := start; at < limit; {
+		end := min(at+256, limit)
 		r := e.normalized(ui.TextInputRange{Start: at, End: end})
 		value, _ := e.Buffer.SliceUTF16(r.Start, r.End)
 		n := 0
@@ -1040,28 +1063,7 @@ func (e *Editor) newlineInputAction(a *inputAction) {
 		}
 		at = r.End
 	}
-	newline := "\n"
-	if line+1 < e.Buffer.LineCount() {
-		next, _ := e.Buffer.OffsetOfLine(line + 1)
-		newline, _ = e.Buffer.SliceUTF16(span.End(), next)
-	} else if line > 0 {
-		previous, _ := e.Buffer.LineRange(line - 1)
-		newline, _ = e.Buffer.SliceUTF16(previous.End(), span.Start())
-	} else if e.DefaultLineEnding == "\r\n" || e.DefaultLineEnding == "\r" {
-		newline = e.DefaultLineEnding
-	}
-	value := newline + indentation.String()
-	if e.composing {
-		if err := e.Buffer.CheckReplaceUTF16(selection.Start(), selection.End(), value); err != nil {
-			a.fail(err)
-			return
-		}
-	}
-	if err := e.settleSingleInput(a); err != nil {
-		a.fail(err)
-		return
-	}
-	e.replaceInputAction(a, nil, value)
+	return indentation.String()
 }
 
 func (e *Editor) clipboardIssue(target clipboardTarget) error {
@@ -1107,6 +1109,12 @@ func (e *Editor) finishClipboardInput(a *inputAction, request *clipboardRequest,
 		a.failClipboard(ErrFoldStale)
 		return
 	}
+	if request.wholeLine {
+		if a.notificationCurrent() {
+			a.failClipboard(e.deleteLinesInput(a))
+		}
+		return
+	}
 	e.replaceInputAction(a, nil, "")
 }
 
@@ -1142,7 +1150,8 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 		e.prepareInputSelection()
 		return true
 	case "copy", "cut":
-		if selection.Start() == selection.End() {
+		wholeLine := selection.Anchor == selection.Head
+		if wholeLine && (!e.CanCopyCurrentLine() || command == "cut" && e.ReadOnly) {
 			return true
 		}
 		if e.pendingClipboard != nil {
@@ -1153,7 +1162,7 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 			a.fail(text.ErrGroup)
 			return true
 		}
-		value, err := e.Buffer.SliceUTF16(selection.Start(), selection.End())
+		value, err := e.clipboardText(selection)
 		if err != nil {
 			a.fail(err)
 			return true
@@ -1163,7 +1172,7 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 			return true
 		}
 		request := &clipboardRequest{
-			value: value, cut: command == "cut" && !e.ReadOnly, target: e.clipboardTarget(),
+			value: value, cut: command == "cut" && !e.ReadOnly, wholeLine: wholeLine, target: e.clipboardTarget(),
 			origin: a.origin, onChange: a.onChange, onError: a.onError,
 		}
 		if e.folds != nil && e.folds.provider != nil {
@@ -1171,6 +1180,9 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 		}
 		e.pendingClipboard = request
 		copy, copyThen := e.Copy, e.CopyThen
+		if wholeLine && e.LineClipboard.Write != nil {
+			copy = e.LineClipboard.Write
+		}
 		delivery := e.inputDeliveryID
 		if copy != nil {
 			err := copy(value)
@@ -1220,8 +1232,12 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 		}
 		target, delivery := e.clipboardTarget(), e.inputDeliveryID
 		var value string
+		var wholeLine bool
 		var err error
-		if paste := e.Paste; paste != nil {
+		if command == "paste" && e.LineClipboard != nil && e.LineClipboard.Read != nil &&
+			selection.Anchor == selection.Head && len(target.selections.Ranges) == 1 && !e.composing {
+			value, wholeLine, err = e.LineClipboard.Read()
+		} else if paste := e.Paste; paste != nil {
 			value, err = paste()
 		} else {
 			value = e.services.ReadClipboard()
@@ -1235,6 +1251,12 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 		}
 		if err := e.clipboardIssue(target); err != nil {
 			a.failClipboard(err)
+			return true
+		}
+		if wholeLine && len(value) > 0 && strings.IndexByte(value, '\n') == len(value)-1 {
+			if a.notificationCurrent() {
+				a.failClipboard(e.pasteLineInput(a, value))
+			}
 			return true
 		}
 		if preview := e.PreviewPaste; preview != nil {
@@ -1497,8 +1519,14 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			case ui.KeyA:
 				return e.commandInputAction(a, "selectAll")
 			case ui.KeyC:
+				if ev.Mods != ui.Cmd && !e.Buffer.HasSelection() {
+					return true
+				}
 				return e.commandInputAction(a, "copy")
 			case ui.KeyX:
+				if (ev.Mods != ui.Cmd || ev.Repeat) && !e.Buffer.HasSelection() {
+					return true
+				}
 				return e.commandInputAction(a, "cut")
 			case ui.KeyV:
 				return e.commandInputAction(a, "paste")

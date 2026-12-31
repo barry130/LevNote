@@ -7,6 +7,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/document"
 	"levnote.local/native/core/plugins"
@@ -880,6 +881,7 @@ func (a *App) revokeSourceInput(t *Tab) {
 	t.inputEpoch++
 	if b != nil && b.input.InputBindingCurrent(b.lease) {
 		b.input.ContextMenu = nil
+		b.input.LineClipboard = nil
 		b.input.BindInputTerminal(nil)
 	}
 }
@@ -909,6 +911,11 @@ func (a *App) bindSourceInput(t *Tab) {
 	b.lease = b.input.BindInputTerminal(func(d editor.InputDelivery) { a.consumeSourceInput(b, d) })
 	if t.textCapable() && !t.ByteInspector && t.Mode != "preview" {
 		b.input.ContextMenu = func(m *ui.Menu) { a.sourceContextMenu(m, b) }
+		if a.Window != nil {
+			b.input.LineClipboard = sourceLineClipboard(mygo.Clipboard)
+		} else {
+			b.input.LineClipboard = &editor.LineClipboard{}
+		}
 	}
 	b.input.OnChange = func() {
 		d, ok := b.input.LastInputDelivery() // capture before any Host effect

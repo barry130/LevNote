@@ -114,6 +114,8 @@ type wholeLineCommand struct {
 
 var wholeLineCommands = []wholeLineCommand{
 	{"edit.lines.select", "选中整行", "选择整行 扩选 当前行 select line", commandKey{ui.Cmd, ui.KeyL}, false, (*editor.Editor).ExpandLineSelection},
+	{"edit.lines.insertAbove", "在上方插入新行", "向上插入空行 insert line above", commandKey{ui.Cmd | ui.Shift, ui.KeyEnter}, true, (*editor.Editor).InsertLineAbove},
+	{"edit.lines.insertBelow", "在下方插入新行", "向下插入空行 insert line below", commandKey{ui.Cmd, ui.KeyEnter}, true, (*editor.Editor).InsertLineBelow},
 	{"edit.lines.delete", "删除整行", "删除当前行 删除选中行 delete lines", commandKey{ui.Cmd | ui.Shift, ui.KeyK}, true, (*editor.Editor).DeleteLines},
 }
 
