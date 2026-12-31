@@ -80,6 +80,10 @@ func (b *Buffer) setSelections(primary Range, extra selectionExtra, invalidate b
 func (b *Buffer) SelectionSet() SelectionSet  { return selectionSet(b.selection, b.selections) }
 func (s Snapshot) SelectionSet() SelectionSet { return selectionSet(s.selection, s.selections) }
 
+// SelectionCount includes empty carets and avoids copying the ranges on
+// every keystroke and paint in the usual single-caret case.
+func (b *Buffer) SelectionCount() int { return 1 + len(b.selections.secondary) }
+
 // HasSelection checks all ranges without copying them on every UI frame.
 func (b *Buffer) HasSelection() bool {
 	if b.selection.Anchor != b.selection.Head {

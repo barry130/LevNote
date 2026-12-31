@@ -7,6 +7,22 @@ import (
 	"github.com/go-text/typesetting/segmenter"
 )
 
+// GraphemeRange returns the adjacent whole grapheme, oriented in the
+// requested direction. A restored offset inside a cluster includes both
+// sides, so extending or deleting cannot leave half a CRLF or emoji.
+func (b *Buffer) GraphemeRange(offset, direction int) (Range, error) {
+	step := 1
+	if direction < 0 {
+		step = -1
+	}
+	next, err := b.GraphemeBoundary(offset, step)
+	if err != nil || next == offset {
+		return Range{offset, offset}, err
+	}
+	anchor, err := b.GraphemeBoundary(next, -step)
+	return Range{anchor, next}, err
+}
+
 // GraphemeBoundary returns the adjacent logical grapheme boundary. Unicode
 // segmentation, unlike font shaping, is part of editing the text itself. Small
 // context windows keep ordinary movement/deletion independent of line length;

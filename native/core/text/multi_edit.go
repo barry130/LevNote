@@ -36,6 +36,21 @@ type batchReplacement struct {
 // group. A batch whose final bytes equal the original only updates selections,
 // preserving the text revision, invalidation journal, history and redo.
 func (b *Buffer) ReplaceBatchUTF16(version, selectionGeneration uint64, edits []Replacement, primary int) error {
+	return b.replaceBatchUTF16(version, selectionGeneration, edits, primary, false)
+}
+
+// ReplaceSelections applies one input to every current range. Interactive
+// multi-point input must fit a complete undo record, like IME confirmation.
+func (b *Buffer) ReplaceSelections(value string) error {
+	set := b.SelectionSet()
+	edits := make([]Replacement, len(set.Ranges))
+	for i, span := range set.Ranges {
+		edits[i] = Replacement{Start: span.Start(), End: span.End(), Text: value}
+	}
+	return b.replaceBatchUTF16(b.version, b.selectionGeneration, edits, set.Primary, true)
+}
+
+func (b *Buffer) replaceBatchUTF16(version, selectionGeneration uint64, edits []Replacement, primary int, requireUndo bool) error {
 	if b.group != nil || b.composition != nil {
 		return ErrGroup
 	}
@@ -134,6 +149,9 @@ func (b *Buffer) ReplaceBatchUTF16(version, selectionGeneration uint64, edits []
 		}
 	}
 	t.recountBytes()
+	if requireUndo && !b.admitsStandaloneHistory(t) {
+		return ErrPatchHistoryLimit
+	}
 	for _, edit := range t.edits {
 		b.replace(edit.start, edit.start+UTF16Len(edit.old), edit.next)
 	}

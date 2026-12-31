@@ -693,6 +693,13 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 	}
 	p.Fill(r, theme.Background, 0)
 	selection := e.Buffer.Selection()
+	selections := []text.Range{selection}
+	if e.Buffer.SelectionCount() > 1 {
+		selections = e.Buffer.SelectionSet().Ranges
+	}
+	phase := max(0, e.frameNow.Sub(e.blinkStart))
+	showCarets := !e.CaretBlink || (phase/caretBlink)%2 == 0 || e.dragging
+	hasVisibleCaret := false
 	caretLine, caretColumn, _ := e.Buffer.LineColumn(selection.Head)
 	if !e.hiddenLine(caretLine) {
 		e.lineAt(caretLine, caretColumn)
@@ -721,6 +728,24 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 				break
 			}
 			l := e.line(line)
+			units := text.UTF16Len(l.value)
+			end := l.start + units
+			last := end
+			atLineEnd := l.windowStart+units == l.totalUnits
+			if atLineEnd && line+1 < e.Buffer.LineCount() && (len(matches) > 0 || len(selections) > 1 || line == caretLine && caretColumn > l.totalUnits) {
+				// Both halves of CRLF occupy the same visual cell.
+				if next, err := e.Buffer.OffsetOfLine(line + 1); err == nil {
+					last = next - 1
+				}
+			}
+			spans := selections
+			if len(spans) > 1 {
+				// Selection sets are sorted and disjoint. Skip folded rows and
+				// offscreen segments without visiting every caret on each line.
+				first := sort.Search(len(spans), func(i int) bool { return spans[i].End() >= l.start })
+				spans = spans[first:]
+				spans = spans[:sort.Search(len(spans), func(i int) bool { return spans[i].Start() > last })]
+			}
 			if line == caretLine {
 				caret := l.layout.CaretAt(ui.TextCaretPosition{Index: caretColumn - l.windowStart, Affinity: e.affinity})
 				p.Fill(ui.Rect{X: r.X, Y: y + caret.Y, W: r.W, H: e.rowHeight()}, theme.SurfaceHover.Alpha(.42), 0)
@@ -728,7 +753,7 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 			if e.LineNumbers {
 				numColor := theme.TextMuted
 				start := l.start - l.windowStart
-				if selection.Start() <= start && selection.End() > start && selection.End() >= start+l.totalUnits {
+				if len(spans) > 0 && spans[0].Start() <= start && spans[0].End() > start && spans[0].End() >= start+l.totalUnits {
 					p.Fill(ui.Rect{X: r.X, Y: y, W: e.gutter() - 10, H: float32(l.rows) * e.rowHeight()}, theme.Accent.Alpha(.12), 0)
 					numColor = theme.Accent
 				} else if line == caretLine {
@@ -759,26 +784,20 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 			}
 			x := r.X + e.gutter() - e.ScrollX
 			p.Clip(ui.Rect{X: r.X + e.gutter() - 4, Y: r.Y, W: max(0, r.W-e.gutter()+4), H: r.H}, 0, func() {
-				units := text.UTF16Len(l.value)
 				if scope.End > scope.Start {
 					l.fillRange(p, x, y, units, scope.Start, scope.End, theme.Accent.Alpha(.10))
 				}
 				if len(matches) > 0 {
-					last := l.start + units
-					if l.windowStart+units == l.totalUnits && line+1 < e.Buffer.LineCount() {
-						// Include both halves of CRLF at the same visual line end.
-						if next, err := e.Buffer.OffsetOfLine(line + 1); err == nil {
-							last = next - 1
-						}
-					}
 					l.drawMatches(p, x, y, units, last, matches, theme.Warning)
 				}
-				if e.focused || selection.Start() != scope.Start || selection.End() != scope.End {
-					l.fillRange(p, x, y, units, selection.Start(), selection.End(), theme.Selection)
+				for _, span := range spans {
+					if span.Anchor == span.Head || !e.focused && span.Start() == scope.Start && span.End() == scope.End {
+						continue
+					}
+					l.fillRange(p, x, y, units, span.Start(), span.End(), theme.Selection)
 					// The layout omits line breaks. Give a selected break a visible
 					// cell, including on empty lines with the gutter turned off.
-					end := l.start + units
-					if l.windowStart+units == l.totalUnits && selection.Start() <= end && selection.End() > end {
+					if atLineEnd && span.Start() <= last && span.End() > end {
 						caret := l.layout.CaretAt(ui.TextCaretPosition{Index: units})
 						p.Fill(ui.Rect{X: x + caret.X, Y: y + caret.Y, W: e.FontSize / 2, H: caret.H}, theme.Selection, 1)
 					}
@@ -794,20 +813,30 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 						}
 					}
 				}
-				if e.focused && line == caretLine {
-					phase := max(0, e.frameNow.Sub(e.blinkStart))
-					if !e.CaretBlink || (phase/caretBlink)%2 == 0 || e.dragging {
-						caret := l.layout.CaretAt(ui.TextCaretPosition{Index: caretColumn - l.windowStart, Affinity: e.affinity})
+				if e.focused {
+					for _, span := range spans {
+						if span.Head < l.start || span.Head > last {
+							continue
+						}
+						hasVisibleCaret = true
+						if !showCarets {
+							continue
+						}
+						affinity := ui.TextDownstream
+						if span == selection {
+							affinity = e.affinity
+						}
+						caret := l.layout.CaretAt(ui.TextCaretPosition{Index: min(units, span.Head-l.start), Affinity: affinity})
 						p.Fill(ui.Rect{X: x + caret.X, Y: y + caret.Y, W: 1.5, H: max(e.FontSize, caret.H)}, theme.Accent, 0)
-					}
-					if e.CaretBlink {
-						p.After(caretBlink - phase%caretBlink)
 					}
 				}
 			})
 			line++
 		}
 	})
+	if hasVisibleCaret && e.CaretBlink {
+		p.After(caretBlink - phase%caretBlink)
+	}
 	height := e.scrollHeight()
 	if height > r.H {
 		thumb := max(24, r.H*r.H/height)

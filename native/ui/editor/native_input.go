@@ -368,12 +368,35 @@ func (e *Editor) nativeInputAction(a *inputAction, r *ui.TextInputRange, value s
 		a.fail(text.ErrGroup)
 		return
 	}
-	// Only ordinary typing without an explicit replacement range may pair.
-	// A pending/refused composition owns its final text even without a mark.
-	if e.AutoPair && r == nil && e.compositionBuffer == nil && e.typePair(a, value) {
-		return
+	// An explicit native range has a single target. A pending/refused
+	// composition owns its final text even without a mark.
+	if r == nil && e.compositionBuffer == nil {
+		if e.Buffer.SelectionCount() > 1 {
+			e.replaceMultipleInput(a, value)
+			return
+		}
+		if e.AutoPair && e.typePair(a, value) {
+			return
+		}
 	}
 	e.replaceInputAction(a, r, value)
+}
+
+func (e *Editor) replaceMultipleInput(a *inputAction, value string) {
+	b := e.Buffer
+	version := b.Version()
+	if err := b.ReplaceSelections(value); err != nil {
+		if err == text.ErrPatchHistoryLimit {
+			err = fmt.Errorf("多处输入超过单次撤销上限，请缩短内容或减少选区：%w", err)
+		}
+		a.fail(err)
+		return
+	}
+	if b.Version() != version {
+		a.preparedChange()
+	} else {
+		e.prepareInputSelection()
+	}
 }
 
 func (e *Editor) compositionOwnerIssue(checkRevision bool) error {

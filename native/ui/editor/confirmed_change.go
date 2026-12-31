@@ -2,7 +2,6 @@ package editor
 
 import (
 	"sort"
-	"strings"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
@@ -505,44 +504,7 @@ func (a *inputAction) boundary(pos, dir int) int {
 	}
 	return next
 }
-func (a *inputAction) word(pos, dir int, stopBefore bool) int {
-	for n := 0; n < 4096; n++ {
-		next := a.boundary(pos, dir)
-		if next == pos {
-			break
-		}
-		value, err := a.origin.buffer.SliceUTF16(min(pos, next), max(pos, next))
-		if err != nil {
-			a.fail(err)
-			break
-		}
-		if strings.ContainsAny(value, " \t\r\n.,;:()[]{}") {
-			if !stopBefore {
-				pos = next
-			}
-			break
-		}
-		pos = next
-	}
-	return pos
-}
-func (a *inputAction) insideWord(pos int) bool {
-	for _, dir := range []int{-1, 1} {
-		next := a.boundary(pos, dir)
-		if next == pos {
-			return false
-		}
-		value, err := a.origin.buffer.SliceUTF16(min(pos, next), max(pos, next))
-		if err != nil {
-			a.fail(err)
-			return false
-		}
-		if strings.ContainsAny(value, " \t\r\n.,;:()[]{}") {
-			return false
-		}
-	}
-	return true
-}
+
 func (a *inputAction) point(point ui.Point) (ui.TextCaretPosition, bool) {
 	p := a.geometryPlan()
 	guard := a.geometryGuard()

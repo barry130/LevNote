@@ -729,7 +729,7 @@ func (e *Editor) markedInputAction(a *inputAction, r *ui.TextInputRange, value s
 			a.fail(text.ErrGroup)
 			return
 		}
-		if len(e.Buffer.SelectionSet().Ranges) > 1 {
+		if e.Buffer.SelectionCount() > 1 {
 			if !native {
 				a.fail(text.ErrComposition)
 				return
@@ -856,62 +856,42 @@ func (e *Editor) selectInputAction(a *inputAction, pos int, extend bool) {
 	e.prepareInputSelection()
 }
 
-func (e *Editor) boundary(pos, dir int) int {
-	next, err := e.Buffer.GraphemeBoundary(pos, dir)
-	e.fail(err)
-	if err != nil {
-		return pos
+func (e *Editor) moveHorizontalInput(dir int, extend bool, adjacent func(int, int) (text.Range, error)) error {
+	if err := e.sourceReadAdmission(); err != nil {
+		return err
 	}
-	return next
-}
-
-func (e *Editor) word(pos, dir int) int {
-	for n := 0; n < 4096; n++ {
-		next := e.boundary(pos, dir)
-		if next == pos {
-			break
+	set := e.Buffer.SelectionSet()
+	for i, selection := range set.Ranges {
+		if !extend && selection.Anchor != selection.Head {
+			pos := selection.Start()
+			if dir > 0 {
+				pos = selection.End()
+			}
+			set.Ranges[i] = text.Range{Anchor: pos, Head: pos}
+			continue
 		}
-		value, _ := e.Buffer.SliceUTF16(min(pos, next), max(pos, next))
-		pos = next
-		if strings.ContainsAny(value, " \t\r\n.,;:()[]{}") {
-			break
+		span, err := adjacent(selection.Head, dir)
+		if err != nil {
+			return err
 		}
+		if !extend {
+			span.Anchor = span.Head
+		} else if selection.Anchor != selection.Head {
+			span.Anchor = selection.Anchor
+		}
+		set.Ranges[i] = span
 	}
-	return pos
-}
-
-// selectionWordBoundary stops before the delimiter; navigation word deliberately
-// consumes it. Keep the same grapheme stepping and bounded work as navigation.
-func (e *Editor) selectionWordBoundary(pos, dir int) int {
-	for n := 0; n < 4096; n++ {
-		next := e.boundary(pos, dir)
-		if next == pos {
-			break
-		}
-		value, _ := e.Buffer.SliceUTF16(min(pos, next), max(pos, next))
-		if strings.ContainsAny(value, " \t\r\n.,;:()[]{}") {
-			break
-		}
-		pos = next
+	// Apply all destinations together so overlapping selections keep the
+	// primary range's direction and coincident carets are merged.
+	if err := e.Buffer.SetSelectionSet(set); err != nil {
+		return err
 	}
-	return pos
-}
-
-// A pointer query reports an insertion point, not the glyph side clicked.
-// Limit the new selection rule to points surrounded by word graphemes; retain
-// the existing interpretation at delimiters, word edges and document edges.
-func (e *Editor) insideSelectionWord(pos int) bool {
-	for _, dir := range []int{-1, 1} {
-		next := e.boundary(pos, dir)
-		if next == pos {
-			return false
-		}
-		value, _ := e.Buffer.SliceUTF16(min(pos, next), max(pos, next))
-		if strings.ContainsAny(value, " \t\r\n.,;:()[]{}") {
-			return false
-		}
+	e.hasDesiredX, e.affinity = false, ui.TextDownstream
+	for _, selection := range set.Ranges {
+		e.revealFolds(selection.Head, selection.Head, false)
 	}
-	return true
+	e.prepareInputSelection()
+	return nil
 }
 
 func (e *Editor) selectedLines() (int, int) {
@@ -1334,6 +1314,12 @@ func (e *Editor) deleteInputAction(a *inputAction, dir int) {
 		a.fail(err)
 		return
 	}
+	if e.Buffer.SelectionCount() > 1 {
+		if !e.ReadOnly {
+			a.fail(e.deleteRangesInput(a, dir, e.Buffer.GraphemeRange))
+		}
+		return
+	}
 	selection := e.Buffer.Selection()
 	r := ui.TextInputRange{Start: selection.Start(), End: selection.End()}
 	if r.Start == r.End {
@@ -1345,17 +1331,17 @@ func (e *Editor) deleteInputAction(a *inputAction, dir int) {
 	}
 }
 
-func (e *Editor) deleteWordInput(a *inputAction, dir int) error {
+func (e *Editor) deleteRangesInput(a *inputAction, dir int, adjacent func(int, int) (text.Range, error)) error {
 	target, err := e.CaptureSourceTarget()
 	if err != nil {
 		return err
 	}
-	// A selection wins over extending to a word boundary. Carets in the
-	// same identifier can produce overlapping deletions, so merge first.
+	// Existing selections take precedence. Carets inside the same grapheme
+	// or identifier can produce overlapping deletions, so merge first.
 	deletions := cloneSourceSelectionSet(target.selections)
 	for i, selection := range deletions.Ranges {
 		if selection.Anchor == selection.Head {
-			deletions.Ranges[i], err = e.Buffer.WordDeleteRange(selection.Head, dir)
+			deletions.Ranges[i], err = adjacent(selection.Head, dir)
 			if err != nil {
 				return err
 			}
@@ -1506,10 +1492,13 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		pos := position.Index
 		e.dragging = true
 		e.selectInputAction(a, pos, ev.Mods&ui.Shift != 0)
-		if ev.Clicks == 2 && a.insideWord(pos) {
-			a.fail(e.Buffer.SetSelection(a.word(pos, -1, true), a.word(pos, 1, true)))
-		} else if ev.Clicks >= 2 {
-			a.fail(e.Buffer.SetSelection(a.word(pos, -1, false), a.word(pos, 1, false)))
+		if ev.Clicks >= 2 && a.errorCount == 0 {
+			span, err := e.Buffer.PointerWordRange(pos, ev.Clicks == 2)
+			if err != nil {
+				a.fail(err)
+				return true
+			}
+			a.fail(e.Buffer.SetSelection(span.Anchor, span.Head))
 		}
 		return true
 	case ui.InputPointerMove:
@@ -1570,7 +1559,7 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			if ev.Key == ui.KeyBackspace {
 				dir = -1
 			}
-			a.fail(e.deleteWordInput(a, dir))
+			a.fail(e.deleteRangesInput(a, dir, e.Buffer.WordDeleteRange))
 			return true
 		}
 		if cmd {
@@ -1600,15 +1589,25 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		}
 		switch ev.Key {
 		case ui.KeyLeft, ui.KeyRight:
+			dir := 1
+			if ev.Key == ui.KeyLeft {
+				dir = -1
+			}
+			if cmd || e.Buffer.SelectionCount() > 1 {
+				if !e.CompositionActive() {
+					adjacent := e.Buffer.GraphemeRange
+					if cmd {
+						adjacent = e.Buffer.WordNavigationRange
+					}
+					a.fail(e.moveHorizontalInput(dir, extend, adjacent))
+				}
+				return true
+			}
 			if err := e.settleSingleInput(a); err != nil {
 				a.fail(err)
 				return true
 			}
 			e.hasDesiredX, e.affinity = false, ui.TextDownstream
-			dir := 1
-			if ev.Key == ui.KeyLeft {
-				dir = -1
-			}
 			next := a.boundary(selection.Head, dir)
 			if !extend && selection.Start() != selection.End() {
 				if dir < 0 {
@@ -1616,8 +1615,6 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 				} else {
 					next = selection.End()
 				}
-			} else if cmd {
-				next = a.word(selection.Head, dir, false)
 			}
 			if a.errorCount == 0 {
 				e.selectInputAction(a, next, extend)
