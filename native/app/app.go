@@ -261,6 +261,7 @@ type App struct {
 	diskWorker                                      *coalescedWorker[diskCheckTask]
 	treeRoot                                        string
 	treeGeneration                                  uint64
+	treeLoading                                     bool
 	diskGeneration                                  uint64
 	updateWaitTimeout                               time.Duration
 	shuttingDown                                    atomic.Bool
@@ -1366,8 +1367,10 @@ func (a *App) refreshTreeRevealing(path string) {
 		return
 	}
 	task := a.newTreeScan(path)
-	if task.root != "" {
-		a.treeWorker.submit(task)
+	// A headless dispatcher can apply the result before submit returns.
+	a.treeLoading = task.root != ""
+	if a.treeLoading && !a.treeWorker.submit(task) {
+		a.treeLoading = false
 	}
 }
 

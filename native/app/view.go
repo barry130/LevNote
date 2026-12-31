@@ -244,14 +244,16 @@ func (a *App) sidebar(c *ui.Context) {
 		if a.ShowOutline {
 			a.outlineSidebar(c)
 		} else if a.Root != "" {
-			if a.TreeTruncated {
+			entries := a.Entries
+			if a.TreeTruncated && (len(entries) > 0 || !a.treeLoading) {
 				ui.Text(c, fmt.Sprintf("文件树按目录最多显示 %d 项，总计最多 %d 项；其余内容未载入。", treeDirectoryEntryLimit, treeEntryLimit)).FontSize(11).TextColor(t.Warning).Padding(8, 12)
 			}
-			entries := a.Entries
 			if len(entries) == 0 {
 				a.TreeList.Handle.CancelFocus()
 				emptyText := "此文件夹为空。"
 				switch {
+				case a.treeLoading:
+					emptyText = "正在读取文件夹…"
 				case len(a.TreeIssues) > 0:
 					emptyText = "文件夹读取失败，请刷新重试。"
 				case a.TreeTruncated:

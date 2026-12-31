@@ -324,6 +324,7 @@ func (a *App) applyTreeScan(task treeScanTask, result treeScanResult) bool {
 	if a.shuttingDown.Load() || task.generation != a.treeGeneration || task.root != a.Root {
 		return false
 	}
+	a.treeLoading = false
 	// The user may have moved the selection while the worker was scanning.
 	selected := a.selectedTreePath()
 	a.TreeSelected = -1

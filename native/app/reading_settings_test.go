@@ -97,12 +97,20 @@ func TestReadingSettingsLocalAndGlobal(t *testing.T) {
 	knowledgeCapture(t, tester, "reading-split-night")
 	a.Persist()
 	restored := newTestApp(t, a.configDir)
+	queue := queueTreeUpdates(restored)
 	restored.Restore()
 	if restored.Current() == nil || restored.Current().readingStyle != style || restored.readingDefaults.Theme != "forest" {
 		t.Fatalf("missing saved style, issues=%v", restored.Issues)
 	}
 	tester = ui.NewTester(restored.View, 760, 480)
 	tester.Frame()
+	if !tester.HasText("正在读取文件夹…") || tester.HasText("此文件夹为空。") {
+		t.Fatal("restore announced an empty folder before the scan", tester.Texts())
+	}
+	drainListUIUntil(t, queue, func() bool { return !restored.treeLoading })
+	if len(restored.Entries) != 1 || restored.Entries[0].Name != "alignment.md" {
+		t.Fatal("restored workspace tree missing its document", restored.Entries)
+	}
 	knowledgeCapture(t, tester, "reading-narrow-split", "文档主题", "阅读宽度", "分屏")
 	pickerClick(t, tester, "文档主题")
 	knowledgeCapture(t, tester, "reading-themes", "主题：暖纸", "主题：夜读", "排版设置…")

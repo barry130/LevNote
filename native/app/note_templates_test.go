@@ -97,15 +97,17 @@ func TestTemplateInsertCurrentSelectionAndUndo(t *testing.T) {
 
 func TestDailyNoteFromNewMenuAndInvalidTemplate(t *testing.T) {
 	a := libraryFixture(t)
+	queue := queueTreeUpdates(a)
 	tester := ui.NewTester(a.View, 760, 480)
 	tester.Frame()
 	pickerClick(t, tester, "新建文档菜单")
 	pickerClick(t, tester, "今日笔记")
+	drainListUIUntil(t, queue, func() bool { return a.Current() != nil && !a.treeLoading })
 	tester.Frame()
 	if a.Current() == nil || !strings.Contains(a.Current().Doc.Buffer.String(), "## 今日待办") {
 		t.Fatal("menu failed", a.Message, tester.Texts())
 	}
-	knowledgeCapture(t, tester, "daily-note", "今日待办")
+	knowledgeCapture(t, tester, "daily-note", "今日待办", dailyFolder)
 	dir, err := noteFolder(a.Root, templateFolder, true)
 	if err != nil {
 		t.Fatal(err)
