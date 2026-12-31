@@ -72,6 +72,9 @@ type Editor struct {
 	// LineClipboard opts document sources into whole-line copy and cut at a
 	// single caret. Embedded fields keep their selection-only behavior.
 	LineClipboard *LineClipboard
+	// MultiCursor enables source-only selection shortcuts on this surface.
+	MultiCursor bool
+	occurrence  occurrenceSession
 	// PreviewPaste may claim a validated clipboard read for a host preview.
 	// Only stage the preview here. Mutations and focus changes must wait for
 	// a separate host action after this input delivery finishes.
@@ -288,8 +291,12 @@ func (e *Editor) viewInputAction(a *inputAction, c *ui.Context, scope ui.TextInp
 	// A focused editor owns cancellation while input is pending. Register on
 	// the element so a host's window Escape shortcut cannot swallow it, even
 	// when the first refused preedit has no marked range yet.
-	if (e.composing || e.compositionIssue() != nil) && box.Shortcut(0, ui.KeyEscape) {
-		e.cancelInputAction(a)
+	if e.composing || e.compositionIssue() != nil {
+		if box.Shortcut(0, ui.KeyEscape) {
+			e.cancelInputAction(a)
+		}
+	} else if e.MultiCursor && e.Buffer.SelectionCount() > 1 && box.Shortcut(0, ui.KeyEscape) {
+		a.fail(e.keepPrimary())
 	}
 	e.focused = box.Focused()
 	if e.focused {
@@ -1111,6 +1118,16 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 	}
 	selection := e.Buffer.Selection()
 	switch command {
+	case "selectNextOccurrence", "keepPrimary":
+		if !e.MultiCursor {
+			return false
+		}
+		if command == "keepPrimary" {
+			a.fail(e.keepPrimary())
+		} else {
+			a.fail(e.selectNextOccurrence())
+		}
+		return true
 	case "selectAll":
 		client := e.nativeClient
 		var beforeReceipt inputStamp
@@ -1427,6 +1444,16 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		if ev.Key == ui.KeyEscape && ev.Mods == 0 && e.cancelInputAction(a) {
 			return true
 		}
+		if e.MultiCursor && ev.Mods == 0 && ev.Key == ui.KeyEscape && e.Buffer.SelectionCount() > 1 {
+			a.fail(e.keepPrimary())
+			return true
+		}
+		if e.MultiCursor && ev.Mods == ui.Cmd && ev.Key == ui.KeyD {
+			if !ev.Repeat && !e.CompositionActive() {
+				a.fail(e.selectNextOccurrence())
+			}
+			return true
+		}
 		if navigate := e.TabNavigation; navigate != nil && ev.Key == ui.KeyTab && (ev.Mods == 0 || ev.Mods == ui.Shift) {
 			if err := e.InputActionError(); err != nil {
 				a.fail(err)
@@ -1458,6 +1485,13 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			// Let MyGo handle the secondary press after positioning the caret.
 			// Clicking within selected text keeps it available to menu commands.
 			if position, ok := a.point(ui.Point{X: ev.X, Y: ev.Y}); ok {
+				if e.MultiCursor && e.Buffer.SelectionCount() > 1 {
+					for _, span := range e.Buffer.SelectionSet().Ranges {
+						if position.Index >= span.Start() && position.Index <= span.End() {
+							return false
+						}
+					}
+				}
 				outside := position.Index < selection.Start() || position.Index > selection.End()
 				if position.Index == selection.End() && selection.Start() < selection.End() {
 					// After a selected line break the next row is outside, even
@@ -1474,6 +1508,14 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		}
 		if ev.Button != 0 {
 			return false
+		}
+		if e.MultiCursor && ev.Mods == ui.Alt {
+			if !e.CompositionActive() {
+				if position, ok := a.point(ui.Point{X: ev.X, Y: ev.Y}); ok {
+					a.fail(e.toggleCaret(position.Index))
+				}
+			}
+			return true
 		}
 		if err := e.compositionIssue(); err != nil {
 			a.fail(err)

@@ -83,7 +83,7 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 			chosen = id
 		}
 	}
-	single := len(buffer.SelectionSet().Ranges) == 1
+	single := buffer.SelectionCount() == 1
 	selected := single && buffer.HasSelection()
 	line := b.input.CanCopyCurrentLine()
 	cutLabel, copyLabel := "剪切", "复制"
@@ -114,6 +114,10 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 		}
 	}
 	item(m, "selectAll", "全选", true, ui.Cmd, ui.KeyA)
+	item(m, "selectNextOccurrence", "选中下一处相同文本", buffer.LenUTF16() > 0, ui.Cmd, ui.KeyD)
+	if !single {
+		item(m, "keepPrimary", "仅保留主选区", true, 0, ui.KeyEscape)
+	}
 	for _, cmd := range wholeLineCommands {
 		if !cmd.write {
 			item(m, cmd.id, cmd.title, cmd.available(a), cmd.key.mods, cmd.key.key)

@@ -269,7 +269,17 @@ func (a *App) workbenchStatus(c *ui.Context) {
 				if hasWritingStats(a) {
 					a.writingButton(c, t, s)
 				}
-				if width >= 900 || a.Message == "" {
+				if count := t.Doc.Buffer.SelectionCount(); count > 1 && t.Editor != nil && t.Editor.MultiCursor && (t.Mode == "source" || t.Mode == "split" || t.Adapter == nil) {
+					countLabel := fmt.Sprintf("%d 处选区", count)
+					if !t.Doc.Buffer.HasSelection() {
+						countLabel = fmt.Sprintf("%d 个光标", count)
+					}
+					button := workbenchStatusButton(c.Key("status-multiple"), countLabel).KeepFocus().Height(22).Shrink(0)
+					kitTooltip(c, button, "仅保留主选区 · Esc\n选中下一处 · Ctrl+D\n添加或移除光标 · Alt+单击", s)
+					if button.Clicked() {
+						t.Editor.Command("keepPrimary")
+					}
+				} else if width >= 900 || a.Message == "" {
 					line, col, _ := t.Doc.Buffer.LineColumn(t.Doc.Buffer.Selection().Head)
 					position := fmt.Sprintf("第 %d 行，第 %d 列", line+1, col+1)
 					posBtn := workbenchStatusButton(c.Key("status-position"), position).Label("转到源码行；当前"+position).

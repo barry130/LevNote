@@ -23,6 +23,7 @@ type inputOwner struct {
 func (e *Editor) observeInputOwner() inputOwner {
 	e.observeTerminalAttachment()
 	if e.inputOwner.buffer != e.Buffer {
+		e.occurrence = occurrenceSession{}
 		e.inputOwner.buffer = e.Buffer
 		e.inputOwner.bufferEpoch++
 	}

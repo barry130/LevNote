@@ -881,6 +881,7 @@ func (a *App) revokeSourceInput(t *Tab) {
 	t.inputEpoch++
 	if b != nil && b.input.InputBindingCurrent(b.lease) {
 		b.input.ContextMenu = nil
+		b.input.MultiCursor = false
 		b.input.LineClipboard = nil
 		b.input.BindInputTerminal(nil)
 	}
@@ -911,6 +912,7 @@ func (a *App) bindSourceInput(t *Tab) {
 	b.lease = b.input.BindInputTerminal(func(d editor.InputDelivery) { a.consumeSourceInput(b, d) })
 	if t.textCapable() && !t.ByteInspector && t.Mode != "preview" {
 		b.input.ContextMenu = func(m *ui.Menu) { a.sourceContextMenu(m, b) }
+		b.input.MultiCursor = true
 		if a.Window != nil {
 			b.input.LineClipboard = sourceLineClipboard(mygo.Clipboard)
 		} else {

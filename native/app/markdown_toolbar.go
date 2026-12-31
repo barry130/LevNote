@@ -82,7 +82,8 @@ func (a *App) markdownSelectionToolbar(c *ui.Context) {
 		return
 	}
 	input := t.Editor
-	if input == nil || !input.InputFocused(c) || input.Buffer != t.Doc.Buffer {
+	// A toolbar anchored to only the primary range can cover other edits.
+	if !input.InputFocused(c) || input.Buffer != t.Doc.Buffer || input.Buffer.SelectionCount() != 1 {
 		return
 	}
 	row, box, ok := input.SelectionBounds(c)
@@ -96,7 +97,7 @@ func (a *App) markdownSelectionToolbar(c *ui.Context) {
 		return
 	}
 	endLine, _, err := buffer.LineColumn(selection.End())
-	if err != nil || line != endLine && len(buffer.SelectionSet().Ranges) != 1 {
+	if err != nil {
 		return
 	}
 	actions := markdownbar.ForSelection(line != endLine)
