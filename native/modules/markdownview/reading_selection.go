@@ -1,6 +1,7 @@
 package markdownview
 
 import (
+	"errors"
 	"sort"
 	"strings"
 
@@ -59,8 +60,15 @@ func (f *readingFrame) bind(v *View, index int, body ui.Element) {
 				v.readingSelection.all = false
 			}
 		case ui.InputCommand:
-			if event.Text == "selectAll" {
+			switch event.Text {
+			case "selectAll":
 				v.readingSelection.all = true
+			case "cut":
+				v.readingSelection.action = cutReading
+			case "paste", "pasteAndMatchStyle":
+				v.readingSelection.action = pasteReading
+			case "delete":
+				v.readingSelection.action = deleteReading
 			}
 		}
 	})
@@ -83,7 +91,16 @@ func (f *readingFrame) attach(c *ui.Context, v *View, list ui.Element, preview p
 		v.beginAtItem(preview.doc.Blocks[row.block], row.item)
 		return true
 	}).CopyData(func(parts []ui.SelectedText) transfer.Data {
-		return transfer.TextData(f.copyText(preview, visible, v.notes, parts, v.readingSelection.all))
+		pick := f.pick(v, preview, visible, parts)
+		plain := f.copyText(preview, visible, v.notes, parts, v.readingSelection.all)
+		v.readingSelection.result = nil
+		if plain != "" && pick.bounds.End > pick.bounds.Start && !v.notes.overlaps(pick.bounds) {
+			if rich, err := markdown.ReadingClipboardHTML(preview.doc, pick.bounds); err == nil {
+				return transfer.New(transfer.NewItem(transfer.Bytes(transfer.HTML, rich), transfer.Bytes(transfer.Text, []byte(plain))))
+			}
+		}
+		v.readingSelection.result = &readingCopy{err: errors.New("所选内容无法完整保留格式，仅提供纯文本")}
+		return transfer.TextData(plain)
 	})
 	f.actions(c, v, list, preview, visible)
 }

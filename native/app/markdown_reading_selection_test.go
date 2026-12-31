@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/egoist/mygo/transfer"
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
 )
@@ -46,7 +47,7 @@ func TestMarkdownReadingSelectionApp(t *testing.T) {
 			a, tab, tester, path := openMarkdownAlignmentApp(t, readingSelectionArticle, tc.w, tc.h, tc.split, tc.dark)
 			b := tab.Doc.Buffer
 			dragReadingText(t, tester, start, end)
-			for _, name := range []string{"复制所选文字", "编辑所选文字", "在源码中选中"} {
+			for _, name := range []string{"复制所选文字", "剪切所选文字", "粘贴替换所选文字", "编辑所选文字", "在源码中选中"} {
 				button, ok := tester.AccessByRole(ui.RoleButton, name)
 				if !ok || button.Offscreen || button.Bounds.W < 20 || button.Bounds.X+button.Bounds.W > float32(tc.w) {
 					t.Fatalf("missing or clipped %q %+v %v", name, button, tester.Texts())
@@ -56,6 +57,9 @@ func TestMarkdownReadingSelectionApp(t *testing.T) {
 			tester.Key(ui.Cmd, ui.KeyC)
 			if got := tester.Clipboard(); got != start+"\n\n"+end || b.CanUndo() || tab.Doc.Dirty() {
 				t.Fatal(got, a.Message, b.History())
+			}
+			if got, err := tester.ClipboardData().Read(transfer.HTML); err != nil || string(got) != "<p>"+start+"</p><p>"+end+"</p>" {
+				t.Fatalf("rich clipboard: %q %v", got, err)
 			}
 			if tc.split {
 				tester.Key(ui.Cmd, ui.KeyB)
@@ -110,6 +114,123 @@ func TestMarkdownReadingSelectionToSource(t *testing.T) {
 			}
 			knowledgeCapture(t, tester, "reading-range-source-"+mode)
 		})
+	}
+}
+
+func TestMarkdownReadingMixedEditingApp(t *testing.T) {
+	const start = "行前准备"
+	const end = "返程可以在东门乘车。"
+	for _, tc := range []struct {
+		w, h        int
+		split, dark bool
+	}{
+		{840, 840, false, false}, {1510, 920, true, true},
+	} {
+		id := fmt.Sprintf("reading-mixed-%d", tc.w)
+		t.Run(id, func(t *testing.T) {
+			a, tab, tester, path := openMarkdownAlignmentApp(t, readingSelectionArticle, tc.w, tc.h, tc.split, tc.dark)
+			b := tab.Doc.Buffer
+			dragReadingText(t, tester, start, end)
+			for _, label := range []string{"复制所选文字", "剪切所选文字", "编辑所选文字", "在源码中选中"} {
+				button, ok := tester.AccessByRole(ui.RoleButton, label)
+				if !ok || button.Offscreen || button.Bounds.W < 20 || button.Bounds.X+button.Bounds.W > float32(tc.w) {
+					t.Fatalf("missing %q %+v %v", label, button, tester.Texts())
+				}
+			}
+			knowledgeCapture(t, tester, id+"-drag")
+			if tc.split {
+				tester.Key(ui.Cmd, ui.KeyX)
+			} else {
+				tester.Key(ui.Cmd, ui.KeyB)
+			}
+			tester.Frame()
+			tester.Frame()
+			left := strings.Index(readingSelectionArticle, start)
+			right := strings.Index(readingSelectionArticle, end) + len(end)
+			expected := strings.NewReplacer(start, "**"+start+"**", "确认集合地点", "**确认集合地点**",
+				"备好雨具", "**备好雨具**", end, "**"+end+"**").Replace(readingSelectionArticle)
+			if tc.split {
+				left -= len("## ")
+				expected = readingSelectionArticle[:left] + readingSelectionArticle[right:]
+				if tester.Clipboard() != readingSelectionArticle[left:right] {
+					t.Fatalf("lost source markup in cut: %q", tester.Clipboard())
+				}
+			}
+			if b.String() != expected || b.History().UndoDepth != 1 || !tab.Doc.Dirty() {
+				t.Fatal("unexpected edit", b.String(), a.Message, tester.Texts())
+			}
+			knowledgeCapture(t, tester, id+"-changed")
+			tester.Key(ui.Cmd, ui.KeyEnter)
+			tester.Frame()
+			if !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, path), alignmentDisk(expected)) {
+				t.Fatal("save", a.Message)
+			}
+			tester.Key(ui.Cmd, ui.KeyZ)
+			tester.Frame()
+			if b.String() != readingSelectionArticle || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, path), alignmentDisk(readingSelectionArticle)) {
+				t.Fatal("undo", b.String(), a.Message)
+			}
+		})
+	}
+}
+
+func TestMarkdownReadingMixedPasteApp(t *testing.T) {
+	const start = "确认集合地点"
+	const end = "返程可以在东门乘车。"
+	for _, split := range []bool{false, true} {
+		t.Run(fmt.Sprint(split), func(t *testing.T) {
+			a, tab, tester, path := openMarkdownAlignmentApp(t, readingSelectionArticle, 1220, 920, split, split)
+			b := tab.Doc.Buffer
+			dragReadingText(t, tester, start, end)
+			const value = "江边集合\r\n- [ ] 携带雨具☔"
+			left := strings.Index(readingSelectionArticle, start)
+			right := strings.Index(readingSelectionArticle, end) + len(end)
+			want := readingSelectionArticle[:left] + value + readingSelectionArticle[right:]
+			tester.SetClipboardData(transfer.New(transfer.NewItem(transfer.Bytes(transfer.Text, []byte(value)),
+				transfer.Lazy(transfer.PNG, func() ([]byte, error) {
+					t.Error("reading text paste requested a screenshot")
+					return nil, transfer.ErrFormat
+				}))))
+			tester.Key(ui.Cmd, ui.KeyV)
+			tester.Frame()
+			tester.Frame()
+			if b.String() != want || b.History().UndoDepth != 1 || !tab.Doc.Dirty() || strings.Contains(a.Message, "图片") {
+				t.Fatal("text paste", b.String(), a.Message, tester.Texts())
+			}
+			knowledgeCapture(t, tester, fmt.Sprintf("reading-paste-split-%t", split))
+			tester.Key(ui.Cmd, ui.KeyEnter)
+			tester.Frame()
+			if !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, path), alignmentDisk(want)) {
+				t.Fatal("save", a.Message)
+			}
+			tester.Key(ui.Cmd, ui.KeyZ)
+			tester.Frame()
+			if b.String() != readingSelectionArticle || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, path), alignmentDisk(readingSelectionArticle)) {
+				t.Fatal("undo", b.String(), a.Message)
+			}
+		})
+	}
+}
+
+func TestMarkdownReadingMixedPasteProtectedSelection(t *testing.T) {
+	const raw = "开头\n\n| 早晨 | 下午 |\n|---|---|\n| 集合 | 返程 |\n\n结尾"
+	a, tab, tester, path := openMarkdownAlignmentApp(t, raw, 900, 660, false, false)
+	dragReadingText(t, tester, "开头", "结尾")
+	tester.Key(ui.Cmd, ui.KeyC)
+	tester.Frame()
+	if html, err := tester.ClipboardData().Read(transfer.HTML); err != nil || !bytes.Contains(html, []byte("<table")) || !bytes.Contains(html, []byte(">返程</td>")) {
+		t.Fatalf("missing formatted table: %q %v", html, err)
+	}
+	tester.SetClipboardData(transfer.New(transfer.NewItem(transfer.Lazy(transfer.PNG, func() ([]byte, error) {
+		t.Error("protected selection must not import an image")
+		return nil, transfer.ErrFormat
+	}))))
+	tester.Key(ui.Cmd, ui.KeyV)
+	tester.Frame()
+	tester.Frame()
+	if !tester.HasText("所选范围无法直接替换，请在源码中粘贴") || tab.Doc.Dirty() || tab.Doc.Buffer.CanUndo() ||
+		tab.Doc.Buffer.String() != raw || !bytes.Equal(mustReadFile(t, path), alignmentDisk(raw)) {
+		t.Fatalf("paste intercepted or changed the file: %q %v", a.Message, tester.Texts())
 	}
 }
 

@@ -68,9 +68,20 @@ func ClipboardHTML(source string) ([]byte, error) {
 }
 
 func clipboardBlocksHTML(blocks []Block) ([]byte, error) {
+	return clipboardFragmentHTML(blocks, nil)
+}
+
+func clipboardFragmentHTML(blocks []Block, selection *SourceRange) ([]byte, error) {
 	var html strings.Builder
 	out := htmlSink{limit: clipboardHTMLLimit, text: &html}
 	for _, block := range blocks {
+		if selection != nil && (block.Range.End <= selection.Start || block.Range.Start >= selection.End) {
+			continue
+		}
+		if selection != nil && (block.Kind == BlockCode || block.Kind == BlockTable || block.Kind == BlockDivider) &&
+			(selection.Start > block.Range.Start || selection.End < block.Range.End-len(tableRowEnding(block.Raw))) {
+			return nil, errClipboardShape
+		}
 		switch block.Kind {
 		case BlockHeading, BlockParagraph:
 			tag := "p"
@@ -78,9 +89,13 @@ func clipboardBlocksHTML(blocks []Block) ([]byte, error) {
 				tag = "h" + strconv.Itoa(block.Level)
 			}
 			out.WriteString("<" + tag + ">")
-			clipboardInline(&out, block.Text, block.TextRange.Start, block.Inline)
+			clipboardSelectedInline(&out, block.Text, block.TextRange.Start, block.Inline, selection)
 			out.WriteString("</" + tag + ">")
 		case BlockQuote:
+			if selection != nil {
+				clipboardQuote(&out, block, *selection)
+				break
+			}
 			line := strings.TrimSuffix(block.Raw, tableRowEnding(block.Raw))
 			if _, callout := block.Callout(); callout || strings.ContainsAny(line, "\r\n") {
 				return nil, errClipboardShape
@@ -90,6 +105,10 @@ func clipboardBlocksHTML(blocks []Block) ([]byte, error) {
 			clipboardInline(&out, value, block.Range.Start+len(line)-len(value), block.Inline)
 			out.WriteString("</blockquote>")
 		case BlockList:
+			if selection != nil {
+				clipboardList(&out, block.Items, *selection)
+				break
+			}
 			tag := listTag(block.Ordered)
 			out.WriteString("<" + tag)
 			if block.Ordered && block.Start != 1 {
@@ -146,6 +165,9 @@ func clipboardBlocksHTML(blocks []Block) ([]byte, error) {
 		if out.err != nil {
 			return nil, out.err
 		}
+	}
+	if html.Len() == 0 {
+		return nil, errClipboardShape
 	}
 	return []byte(html.String()), nil
 }

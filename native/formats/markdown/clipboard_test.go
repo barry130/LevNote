@@ -62,6 +62,37 @@ func TestClipboardHTMLSelection(t *testing.T) {
 	}
 }
 
+func TestClipboardReadingHTML(t *testing.T) {
+	for _, tc := range []struct{ source, selected, want string }{
+		{"## 甲乙🙂丙丁\r\n\r\n下文", "乙🙂丙", "<h2>乙🙂丙</h2>"},
+		{"前缀 **粗体** 后缀", "缀 **粗体** 后", "<p>缀 <strong>粗体</strong> 后</p>"},
+		{"**甲乙丙**", "乙", "<p><strong>乙</strong></p>"},
+		{"[一二三](https://example.org?a=1&b=2)", "二", "<p><a href=\"https://example.org?a=1&amp;b=2\">二</a></p>"},
+		{"前 ==红**蓝**绿== 后", "红**蓝**绿", "<p><mark>红<strong>蓝</strong>绿</mark></p>"},
+		{"> 甲\r\n> **乙**\r\n> 丙\r\n", "乙", "<blockquote><strong>乙</strong></blockquote>"},
+		{"- [x] **甲乙丙**\n- [ ] 其他", "乙", "<p><strong>乙</strong></p>"},
+		{"3. 甲\n4. 乙\n5. 丙", "乙\n5. 丙", "<ol start=\"4\"><li>乙</li><li>丙</li></ol>"},
+		{"上\n\n~~~go\nvalue < 2\n~~~\n\n下", "value", ""},
+		{"| 列 |\n| --- |\n| 内容 |", "内容", ""},
+		{"[文件](local.txt)", "文件", ""},
+		{"正文\n\n> [!NOTE]\n> 说明", "说明", ""},
+	} {
+		t.Run(tc.source, func(t *testing.T) {
+			start := strings.Index(tc.source, tc.selected)
+			doc := Parse(tc.source)
+			got, err := ReadingClipboardHTML(doc, rangeAt(start, start+len(tc.selected)))
+			if strings.ReplaceAll(string(got), "\n", "") != tc.want || (err != nil) != (tc.want == "") {
+				t.Fatalf("copied %q, want %q, error %v", got, tc.want, err)
+			}
+		})
+	}
+	for _, raw := range []string{strings.Repeat("a", clipboardMarkdownLimit+1), strings.Repeat("&", clipboardHTMLLimit/5+1), "A\x00B"} {
+		if data, err := ReadingClipboardHTML(Parse(raw), rangeAt(0, len(raw))); err == nil || data != nil {
+			t.Fatalf("copied an invalid or oversized selection of %d bytes", len(raw))
+		}
+	}
+}
+
 func TestClipboardLargeTableRoundTrip(t *testing.T) {
 	for _, tc := range []struct {
 		name, headerCells, divider, bodyCells string

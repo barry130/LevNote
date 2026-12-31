@@ -76,14 +76,16 @@ func planParagraphBreak(draft *editor.Editor) (text.LineEditPlanSet, bool, error
 
 // A live paragraph can split into several blocks or become completely blank.
 // A gap may contain indentation and empty lines, never an unparsed marker.
-func followingParagraph(doc markdown.Document, index, start, end int) (int, bool) {
-	if index < 0 || index > len(doc.Blocks) || index > 0 && doc.Blocks[index-1].Range.End > start {
+func followingWritingRange(doc markdown.Document, first, start, end int, mixed bool) (int, bool) {
+	index := first
+	if index < 0 || index > len(doc.Blocks) || index > 0 && doc.Blocks[index-1].Range.End > start ||
+		start < 0 || end < start || end > len(doc.Raw()) {
 		return 0, false
 	}
 	raw := doc.Raw()
 	for index < len(doc.Blocks) && doc.Blocks[index].Range.Start < end {
 		block := doc.Blocks[index]
-		if block.Kind != markdown.BlockParagraph || !writingBlock(block) || block.Range.Start < start ||
+		if !mixed && block.Kind != markdown.BlockParagraph || !writingRangeBlock(block, index == first) || block.Range.Start < start ||
 			block.Range.End > end || strings.Trim(raw[start:block.Range.Start], " \t\r\n") != "" {
 			return 0, false
 		}

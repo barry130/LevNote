@@ -126,7 +126,7 @@ func (v *View) extendParagraphField(g inlineActionGesture, back bool, column edi
 		return errWritingPosition
 	}
 	selection := text.Range{Anchor: v.editSpan.Start() + g.selection.Anchor, Head: v.editSpan.Start() + g.selection.Head}
-	if err := v.openParagraphField(doc, first, limit, selection); err != nil {
+	if err := v.openWritingRange(doc, first, limit, selection); err != nil {
 		return err
 	}
 	base := v.editSpan.Start()

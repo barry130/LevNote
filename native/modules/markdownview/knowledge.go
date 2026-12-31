@@ -19,6 +19,22 @@ type readingNotes struct {
 	limited bool
 }
 
+// Wiki links and tags are projected by the reader, outside the ordinary
+// inline parse. Do not expose their original spelling in the HTML flavor.
+func (notes readingNotes) overlaps(span markdown.SourceRange) bool {
+	for row, refs := range notes.rows {
+		if row.End <= span.Start || row.Start >= span.End {
+			continue
+		}
+		for _, ref := range refs {
+			if ref.Range.End > span.Start && ref.Range.Start < span.End {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // Opening a block or a cell draft can install a new immutable preview
 // without going through the normal refresh parse. Bind to that snapshot.
 func (v *View) refreshReadingNotes() {
@@ -183,7 +199,7 @@ func (v *View) NoteViewportForSession() (int, bool) {
 	if first < 0 || first > last {
 		return 0, false
 	}
-	if p := v.liveWriting; p != nil && p.version == buffer.Version() && len(p.content.rows) != 0 {
+	if p := v.liveWriting; p != nil && p.version == buffer.Version() && (len(p.content.rows) != 0 || p.end > p.first) {
 		index, live := v.folds.visible.writing(p).origin(first)
 		if live {
 			return v.editGuard.Start(), true

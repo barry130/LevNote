@@ -468,9 +468,25 @@ func renderList(out *htmlSink, block Block, warnings *[]Warning) {
 		previousDepth = item.Depth
 	}
 
-	frames := make([]htmlListFrame, 0, min(maxListDepth+1, len(block.Items)))
-	previousDepth = -1
-	for _, item := range block.Items {
+	renderListItems(out, block.Items, func(item ListItem) {
+		if item.Task != nil {
+			out.WriteString(`<input type="checkbox" disabled`)
+			if item.Task.Checked {
+				out.WriteString(" checked")
+			}
+			out.WriteString(">")
+			if item.Text != "" {
+				out.WriteString(" ")
+			}
+		}
+		renderInline(out, item.Inline, item.Text, item.TextRange.Start, warnings)
+	})
+}
+
+func renderListItems(out *htmlSink, items []ListItem, writeItem func(ListItem)) {
+	frames := make([]htmlListFrame, 0, min(maxListDepth+1, len(items)))
+	previousDepth := -1
+	for _, item := range items {
 		depth := item.Depth
 		if len(frames) == 0 {
 			frames = append(frames, openHTMLList(out, item))
@@ -492,17 +508,7 @@ func renderList(out *htmlSink, block Block, warnings *[]Warning) {
 			}
 		}
 		out.WriteString("<li>")
-		if item.Task != nil {
-			out.WriteString(`<input type="checkbox" disabled`)
-			if item.Task.Checked {
-				out.WriteString(" checked")
-			}
-			out.WriteString(">")
-			if item.Text != "" {
-				out.WriteString(" ")
-			}
-		}
-		renderInline(out, item.Inline, item.Text, item.TextRange.Start, warnings)
+		writeItem(item)
 		previousDepth = depth
 		if out.err != nil {
 			return

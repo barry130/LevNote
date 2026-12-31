@@ -244,7 +244,7 @@ func (v *View) writingHint() string {
 		if v.editBase == "" && v.editing > 0 {
 			return "输入正文 · ↑ 返回上一块"
 		}
-	} else {
+	} else if v.paragraphLimit == 0 {
 		switch v.doc.Blocks[v.editing].Kind {
 		case markdown.BlockList:
 			return "Enter 续写列表 · Tab 缩进 · Shift+Tab 减少缩进"
@@ -416,7 +416,8 @@ func (v *View) openWritingBlock(doc markdown.Document, index int, move writingMo
 }
 
 func (v *View) paragraphDraft() bool {
-	return v.tailDraft != nil || v.editing >= 0 && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockParagraph
+	return v.tailDraft != nil || v.paragraphLimit != 0 ||
+		v.editing >= 0 && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockParagraph
 }
 
 // Preview source identities stay frozen while typing. Revalidate both the
@@ -438,7 +439,7 @@ func (v *View) nextWritingBlock(doc markdown.Document) (int, bool) {
 		if v.tailDraft == nil && v.editSpan != v.editGuard {
 			return 0, false
 		}
-		return followingParagraph(doc, index, start, end)
+		return followingWritingRange(doc, index, start, end, v.paragraphLimit != 0)
 	}
 	if index < 0 || index >= len(doc.Blocks) {
 		return 0, false

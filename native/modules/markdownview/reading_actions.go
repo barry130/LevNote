@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/core/text"
@@ -23,13 +24,22 @@ type readingAction uint8
 
 const (
 	copyReading readingAction = iota + 1
+	cutReading
+	pasteReading
+	deleteReading
 	editReading
 	sourceReading
 )
 
+var readingCutIcon = mdHistorySVG(`<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/>`)
+
 type readingCopy struct {
-	done bool
-	err  error
+	done                bool
+	err                 error
+	cut                 bool
+	owner               draftOwner
+	removal             markdown.SourceRange
+	version, generation uint64
 }
 
 func (f *readingFrame) pick(v *View, p previewSnapshot, visible readingRows, parts []ui.SelectedText) readingPick {
@@ -74,22 +84,13 @@ func (f *readingFrame) pick(v *View, p previewSnapshot, visible readingRows, par
 		return pick
 	}
 	pick.bounds = markdown.SourceRange{Start: lo.Start, End: hi.End}
-	pick.editable = v.host.SourceMutationError != nil && pick.canOpenField(p)
+	pick.editable = v.host.SourceMutationError != nil && !v.folds.regions[p.rows[last].id].closed && pick.canOpenField(p)
 	return pick
 }
 
 func (s readingPick) canOpenField(p previewSnapshot) bool {
 	start, end := p.rows[s.first].block, p.rows[s.last].block
-	blocks := p.doc.Blocks[start : end+1]
-	if blocks[len(blocks)-1].Range.End-blocks[0].Range.Start > maxPreviewBlockBytes {
-		return false
-	}
-	for _, block := range blocks {
-		if !writingBlock(block) || start != end && block.Kind != markdown.BlockParagraph {
-			return false
-		}
-	}
-	return true
+	return checkWritingRange(p.doc, start, end+1) == nil
 }
 
 // A rendered index is a rune offset. Resolve both ends against the same
@@ -177,12 +178,14 @@ func (v *View) drawReadingControls(c *ui.Context) bool {
 			s.action = action
 		}
 	}
-	icon, tip := codeCopyIcon, "复制所选文字 · Ctrl+C"
-	if r := s.result; r != nil && r.done {
+	icon, tip := codeCopyIcon, "复制纯文本 · Ctrl+C 可同时保留格式"
+	if r := s.result; r != nil && r.done && !r.cut {
 		icon, tip = codeDoneIcon, "已复制所选文字"
 	}
 	button(copyReading, icon, "复制所选文字", tip)
 	if pick.editable && !v.host.ReadOnly {
+		button(cutReading, readingCutIcon, "剪切所选文字", "剪切对应 Markdown 原文 · Ctrl+X")
+		button(pasteReading, tablePasteIcon, "粘贴替换所选文字", "粘贴纯文本替换选区 · Ctrl+V")
 		button(editReading, editPropertiesIcon, "编辑所选文字", "保留选区进入编辑 · Enter")
 	}
 	if pick.bounds.End > 0 && v.host.RevealSourceRange != nil {
@@ -196,13 +199,19 @@ func (v *View) drawReadingControls(c *ui.Context) bool {
 		} else if v.doc.Partial {
 			message = "已选预览内容"
 		}
-	} else if pick.first != pick.last {
+	} else if pick.first != pick.last && (s.result == nil || s.result.err == nil) {
 		left, _ := v.folds.visible.position(pick.first)
 		right, _ := v.folds.visible.position(pick.last)
 		message = fmt.Sprintf("已选 %d 段", right-left+1)
 	}
 	if message != "" {
 		ui.Text(c, message).MinWidth(0).Shrink(1).SingleLine().Ellipsis("…").TextColor(c.Theme().TextMuted).FontSize(11.5)
+	}
+	if r := s.result; r != nil && r.err != nil {
+		// A separate warning row moves the link beneath the pointer when
+		// the selection clears between a press and its release.
+		ui.Text(c, r.err.Error()).MinWidth(0).Shrink(1).SingleLine().Ellipsis("…").
+			Tooltip(r.err.Error()).TextColor(c.Theme().Warning).FontSize(11.5)
 	}
 	return true
 }
@@ -230,22 +239,26 @@ func (f *readingFrame) actions(c *ui.Context, v *View, list ui.Element, p previe
 		c.Invalidate()
 		return
 	}
-	if action == copyReading {
-		receipt := &readingCopy{}
-		s.result = receipt
-		c.WriteClipboardThen(f.copyText(p, visible, v.notes, parts, pick.all), func(err error) {
-			if err != nil {
-				receipt.err = errors.New("复制所选文字失败，无法写入剪贴板")
-				return
-			}
-			receipt.done = true
-		})
-		return
-	}
 	var style markdown.InlineKind
+	// Claim paste even for a protected selection. Otherwise the application
+	// shortcut could insert a screenshot at an unrelated source caret.
+	if list.Shortcut(ui.Cmd, ui.KeyV) && !c.ShortcutRepeated() {
+		action = pasteReading
+	}
 	if pick.editable && !v.host.ReadOnly {
-		if list.Shortcut(0, ui.KeyEnter) && !c.ShortcutRepeated() {
-			action = editReading
+		switch {
+		case list.Shortcut(ui.Cmd, ui.KeyX):
+			if !c.ShortcutRepeated() {
+				action = cutReading
+			}
+		case list.Shortcut(0, ui.KeyDelete), list.Shortcut(0, ui.KeyBackspace):
+			if !c.ShortcutRepeated() {
+				action = deleteReading
+			}
+		case list.Shortcut(0, ui.KeyEnter):
+			if !c.ShortcutRepeated() {
+				action = editReading
+			}
 		}
 		for _, item := range markdownbar.ForSelection(pick.first != pick.last) {
 			if list.Shortcut(item.Mods, item.Key) && !c.ShortcutRepeated() {
@@ -253,15 +266,164 @@ func (f *readingFrame) actions(c *ui.Context, v *View, list ui.Element, p previe
 			}
 		}
 	}
-	if action == 0 {
+	if action == copyReading || action == cutReading {
+		f.writeSelection(c, v, p, visible, parts, action == cutReading)
 		return
 	}
-	if err := v.openReadingPick(p, pick, action); err != nil {
-		v.report(err)
-	} else if style != "" && v.draft != nil {
-		_ = v.activateInlineAction(v.captureInlineAction(style, v.draft))
+	// Clipboard completion may arrive after a selection change, source edit
+	// or tab switch. Only consume it once, on its original focused view.
+	var removal markdown.SourceRange
+	if action == deleteReading {
+		removal = pick.removal(p, v.notes, parts)
+	}
+	if receipt := s.result; receipt != nil && receipt.cut && receipt.done {
+		s.result = nil
+		if action == 0 && v.ownsDraft(receipt.owner) && receipt.version == p.version &&
+			receipt.generation == p.buffer.SelectionGeneration() {
+			action, removal = deleteReading, receipt.removal
+		}
+	}
+	switch action {
+	case 0:
+		return
+	case pasteReading:
+		if err := v.pasteReadingSelection(c, p, pick); err != nil && s.pick == pick {
+			s.result = &readingCopy{err: err}
+		}
+	case deleteReading:
+		if err := v.deleteReadingSelection(p, pick, removal); err != nil {
+			v.report(err)
+		}
+	default:
+		if err := v.openReadingPick(p, pick, action); err != nil {
+			v.report(err)
+		} else if style != "" && v.draft != nil {
+			_ = v.activateInlineAction(v.captureInlineAction(style, v.draft))
+		}
 	}
 	c.Invalidate()
+}
+
+// Editing a word should keep its style. Removing a complete formatted run
+// should take its paired delimiters too. A whole heading, quote or list row
+// includes the marker that is drawn separately from its selectable text.
+func (pick readingPick) removal(p previewSnapshot, notes readingNotes, parts []ui.SelectedText) markdown.SourceRange {
+	span := pick.bounds
+	if pick.first == pick.last {
+		if full, ok := readingSourcePart(p, notes, pick.first, parts[0], true, true); ok {
+			span = full
+		}
+	}
+	lastPart := parts[len(parts)-1]
+	_, end := readingByteRange(lastPart)
+	if pick.from != 0 || end != len(lastPart.Text) {
+		return span
+	}
+	first, last := p.rows[pick.first], p.rows[pick.last]
+	block := p.doc.Blocks[first.block]
+	switch block.Kind {
+	case markdown.BlockHeading:
+		span.Start = block.Range.Start
+		if first.block == last.block {
+			span.End = span.Start + len(strings.TrimRight(block.Raw, "\r\n"))
+		}
+	case markdown.BlockList:
+		if first.item >= 0 && first.item < len(block.Items) {
+			span.Start = block.Items[first.item].Range.Start
+		}
+	case markdown.BlockQuote:
+		span.Start = block.Range.Start
+	}
+	if last.item >= 0 {
+		list := p.doc.Blocks[last.block]
+		// Avoid splitting the surviving list in two with an empty row.
+		if last.item+1 < len(list.Items) {
+			span.End = list.Items[last.item].Range.End
+		}
+	}
+	return span
+}
+
+func (f *readingFrame) writeSelection(c *ui.Context, v *View, p previewSnapshot, visible readingRows, parts []ui.SelectedText, cut bool) {
+	s := &v.readingSelection
+	pick := s.pick
+	receipt := &readingCopy{cut: cut}
+	var value string
+	if cut {
+		if _, err := v.validateReadingPick(p, pick, editReading); err != nil {
+			v.report(err)
+			return
+		}
+		receipt.owner, receipt.version, receipt.generation = v.draftOwner(), p.version, p.buffer.SelectionGeneration()
+		receipt.removal = pick.removal(p, v.notes, parts)
+		value = p.doc.Raw()[receipt.removal.Start:receipt.removal.End]
+	} else {
+		value = f.copyText(p, visible, v.notes, parts, pick.all)
+	}
+	s.result = receipt
+	c.WriteClipboardThen(value, func(err error) {
+		if err == nil {
+			receipt.done = true
+		} else if cut {
+			receipt.err = errors.New("剪切失败，无法写入剪贴板")
+		} else {
+			receipt.err = errors.New("复制所选文字失败，无法写入剪贴板")
+		}
+	})
+}
+
+func (v *View) pasteReadingSelection(c *ui.Context, p previewSnapshot, pick readingPick) error {
+	if v.host.ReadOnly {
+		return errDraftReadOnly
+	}
+	if !pick.editable {
+		return errors.New("所选范围无法直接替换，请在源码中粘贴")
+	}
+	selection, err := v.validateReadingPick(p, pick, editReading)
+	if err != nil {
+		return err
+	}
+	// A clipboard provider may run callbacks before it returns. Revalidate
+	// both the original lease and the input state before opening a field.
+	owner, generation := v.draftOwner(), p.buffer.SelectionGeneration()
+	value := c.ReadClipboard()
+	if !v.ownsDraft(owner) || p.buffer.SelectionGeneration() != generation || p.buffer.Version() != p.version {
+		return errInlineStale
+	}
+	first, last := p.rows[pick.first].block, p.rows[pick.last].block
+	size := p.doc.Blocks[last].Range.End - p.doc.Blocks[first].Range.Start
+	if len(value) > maxPreviewBlockBytes-size+(pick.bounds.End-pick.bounds.Start) {
+		return errParagraphLength
+	}
+	if value == "" || !utf8.ValidString(value) || strings.IndexByte(value, 0) >= 0 {
+		return errors.New("剪贴板中没有有效文本，已保留所选内容")
+	}
+	if err := p.buffer.CheckReplaceUTF16(selection.Start(), selection.End(), value); err != nil {
+		return err
+	}
+	if err := v.openReadingPick(p, pick, editReading); err != nil {
+		return err
+	}
+	v.draft.ReplaceText(nil, value)
+	return nil
+}
+
+func (v *View) deleteReadingSelection(p previewSnapshot, pick readingPick, span markdown.SourceRange) error {
+	selection, err := v.validateReadingPick(p, pick, editReading)
+	if err != nil {
+		return err
+	}
+	erase, err := p.buffer.UTF16Range(span.Start, span.End)
+	if err != nil || span.Start > pick.bounds.Start || span.End < pick.bounds.End {
+		return errInlineStale
+	}
+	first, last := p.rows[pick.first].block, p.rows[pick.last].block
+	if err := v.openWritingRange(p.doc, first, last+1, selection); err != nil {
+		return err
+	}
+	// Undo restores the selected words, even if the edit removed markers.
+	base := v.editSpan.Start()
+	return deleteWritingRange(v.draft, erase.Start()-base, erase.End()-base)
 }
 
 func (v *View) ReadingTextSelection() (text.Range, bool) {
@@ -280,36 +442,44 @@ func (v *View) ReadingTextSelection() (text.Range, bool) {
 	return selection, true
 }
 
-func (v *View) openReadingPick(p previewSnapshot, pick readingPick, action readingAction) error {
+func (v *View) validateReadingPick(p previewSnapshot, pick readingPick, action readingAction) (text.Range, error) {
 	owner := v.draftOwner()
 	if v.draft != nil || p.buffer == nil || p.buffer != v.host.Buffer || pick.bounds.Start >= pick.bounds.End {
-		return errInlineStale
+		return text.Range{}, errInlineStale
 	}
 	generation := p.buffer.SelectionGeneration()
 	if check := v.host.SourceMutationError; check != nil {
 		if err := check(v); err != nil {
-			return err
+			return text.Range{}, err
 		}
 	} else if action == editReading {
-		return errInlineStale
+		return text.Range{}, errInlineStale
 	}
 	if !v.ownsDraft(owner) || v.readingSelection.pick != pick || p.buffer.Version() != p.version ||
 		generation != p.buffer.SelectionGeneration() || p.buffer.InGroup() || v.docBuffer != p.buffer || v.version != p.version {
-		return errInlineStale
+		return text.Range{}, errInlineStale
 	}
 	selection, ok := v.ReadingTextSelection()
-	if !ok {
-		return errInlineStale
+	if !ok || action == editReading && (!pick.editable || v.host.ReadOnly || v.host.SourceMutationError == nil) {
+		return text.Range{}, errInlineStale
+	}
+	return selection, nil
+}
+
+func (v *View) openReadingPick(p previewSnapshot, pick readingPick, action readingAction) error {
+	selection, err := v.validateReadingPick(p, pick, action)
+	if err != nil {
+		return err
 	}
 	if action == sourceReading && v.host.RevealSourceRange != nil {
 		return v.host.RevealSourceRange(v, selection)
 	}
-	if action != editReading || !pick.editable || v.host.ReadOnly {
+	if action != editReading {
 		return errInlineStale
 	}
 	first, last := p.rows[pick.first].block, p.rows[pick.last].block
 	if first != last {
-		return v.openParagraphField(p.doc, first, last+1, selection)
+		return v.openWritingRange(p.doc, first, last+1, selection)
 	}
 	block := p.doc.Blocks[first]
 	outer, err := p.buffer.UTF16Range(block.Range.Start, block.Range.End)

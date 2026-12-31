@@ -8,9 +8,10 @@
 
 | Typora 中的操作 | LevNote 的入口和结果 | 范围或待补 |
 | --- | --- | --- |
-| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化 | 连续段落编辑范围合计限 32 KiB |
+| 即时排版与源码切换 | 阅读区方向键可在段落、标题、列表、引用和表格间移动。上下键按折行位置移动，Ctrl+↑/↓ 直达相邻段落或标题。Shift+方向键可跨相邻普通段落选择、替换和格式化 | 连续编辑范围合计限 32 KiB。混合拖选可从本节井号标题开始，跨到下节时可在源码中编辑 |
 | 分屏跟随 | 左侧源码自动折行。滚动任一侧，另一侧跟到对应段落、表格记录或代码行。右侧阅读保持左侧光标和选区。点双向箭头可分别浏览，重新开启从源码位置跟随 | 跨屏普通正文与代码按折行定位。带交互链接的段落按块跟随。输入法组字、拖选及右侧草稿编辑期间暂停。超长源码行保留当前可编辑分段 |
-| 阅读区拖选 | 在标题、正文、列表和普通引用之间拖选或用 Shift+单击扩选。Ctrl+C 复制，Ctrl+A 全选已展开内容。选中单块或连续正文后按 Enter 编辑，Ctrl+B 可直接加粗。点“在源码中选中”定位原文，分屏时保留右侧预览 | 折叠内容跳过。跨越表格和代码块时分别复制为 TSV 和代码正文。跨不同块类型可转到源码编辑。选区跨过隐藏行或切开格式标记时只提供复制 |
+| 阅读区拖选 | 在同一节的标题、正文、列表和普通引用之间拖选或用 Shift+单击扩选。Enter 编辑，Ctrl+B 加粗，Ctrl+V 用纯文本替换。Ctrl+X 先复制 Markdown 原文，成功后再删除。Delete 或 Backspace 删除，Ctrl+Z 还原。点“在源码中选中”定位原文 | 完整剪切或删除会带走成对标记和整行的任务框。直接替换保留起始行前缀和选区外格式。遇到表格、代码、隐藏行、提示块或不完整格式时，按可定位范围提供复制与源码入口 |
+| 阅读区复制 | Ctrl+C 同时提供所见纯文本与 HTML，保留标题、局部强调、列表层级、任务状态、普通引用、代码和基础表格。工具栏复制按钮只复制纯文本。Ctrl+A 全选已展开内容 | 跨过折叠区、本地链接、图片、双链等内容或超出格式上限时提示仅提供纯文本。表格纯文本使用 TSV。任务在富文本中使用静态方框 |
 | 编辑显示 | 拖动分屏中线调宽，双击均分。底部 Aa 可选加宽源码、加宽预览或均分，也可调整编辑字号、换行、行号与括号引号自动配对 | 分屏比例按打开的标签独立保留，重新打开恢复均分。编辑偏好全局保存，Markdown 分屏始终折行 |
 | 浮动格式栏 | 在可编辑的 Markdown 源码或分屏左侧选中文字。跨行时显示粗体、斜体、下划线、删除线和高亮。可在设置里开关选区工具栏 | 空间不足或正在拖选时隐藏。快捷键和命令面板也能操作 |
 | 段落、标题和水平线 | 双击正文后按 Enter 分段，Shift+Enter 换行。段首按 Backspace 或段尾按 Delete 合并相邻普通段落。标题末尾按 Enter 插入正文，输入首字时写入。源码用 Ctrl+1 至 Ctrl+6 和 Ctrl+0 | 合并会改变链接、标签或块结构时提示改用源码。“设置 → 常规 → 阅读区按 Enter 分段”可切回单行换行。井号标题和下划线式标题可进入大纲、目录与章节移动 |
@@ -36,7 +37,7 @@
 | 图表 | mermaid 围栏可写 TD、TB、LR 流程图与时序图。支持回路、参与者、消息、激活、注释、自动编号和有界分组，也支持带标题和数值的饼图。可放大、平移与查看源码 | 单图 16 KiB，48 个节点或参与者，96 条连线或事件。甘特图、类图、状态图、C4、时间线、桑基图、XY 图和 ZenUML 等待补 |
 | Unicode、表情和输入法 | 可直接输入中文和 emoji。格式操作按文本坐标映射，组合输入期间会阻止可能丢失输入的切换 | emoji 短码词典、系统拼写检查和用户词典待补 |
 | 智能标点和配对 | 设置 → 常规 → 自动配对。中英文引号、括号可成对输入、跳过已补的闭合符、成对退格。Markdown 选区还可用 `*`、`_`、`=` 等包裹 | 默认关闭。自动替换直引号、破折号等智能标点待补 |
-| 复制与粘贴 | 源码区“更多文档操作 → 复制与粘贴”可复制富文本或 HTML 代码、将富文本粘贴为 Markdown。支持基础段落、标题、引用、单层列表、行内格式、代码、链接和基础表格 | 普通 Ctrl+C/V 走纯文本。HTML 片段 256 KiB，Markdown 片段 128 KiB。复杂样式、图片、嵌套列表、按主题复制待补 |
+| 复制与粘贴 | 源码区“更多文档操作 → 复制与粘贴”可复制富文本或 HTML 代码、将富文本粘贴为 Markdown。支持基础段落、标题、引用、单层列表、行内格式、代码、链接和基础表格 | 源码区 Ctrl+C/V 走纯文本。HTML 片段 256 KiB，Markdown 片段 128 KiB。复杂样式、图片、嵌套列表导入、按主题复制待补 |
 | 语法兼容性 | 完整解析上限为 8 MiB、65,536 行、8,192 块。超限时可继续查看完整源码 | 自研 Markdown 子集。完整 CommonMark、GFM 一致性及严格模式切换待补 |
 
 语法与阅读依据见 [Markdown 参考][md]、[快速上手][quick]、[严格模式][strict]、[换行][linebreak]、[表格][table]、[链接][links]、[图片][images]、[代码围栏][fences]、[文档属性][yaml]、[目录][toc]、[大纲][outline]、[自动编号][autoNumber]、[HTML][html]、[公式][math]、[图表][diagrams] 和 [1.13 更新][news13]。
@@ -90,7 +91,7 @@
 
 | 对照项目 | 在 LevNote 中能直接完成的操作 | 差距与取舍 |
 | --- | --- | --- |
-| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作与选择，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨不同块类型直接替换、KaTeX 兼容性和 emoji 短码待补 |
+| [MarkText][marktext] | 编辑和预览 Markdown，用方向键跨段写作与选择，在阅读区跨列表、引用和段落替换，使用前言、数学公式、专注与打字机模式、粘贴图片、导出 HTML 与 PDF | 跨章节键盘选择、KaTeX 兼容性和 emoji 短码待补 |
 | [QOwnNotes][qown] | 用 Ctrl+K 或 `[[` 搜索笔记。`[[笔记#标题\|别名]]` 可按标题跳转，Alt+左右方向键回退和前进。关系面板可查看来链、去链和共同标签 | 全库重命名联动、拼写与语法检查待补。远端版本和同步属于本地边界 |
 | [VNote][vnote] | 在同一窗口里打开 Markdown、代码、导图和图纸，用统一搜索进入不同格式 | AsciiDoc、Typst 和独立富文本文档待补 |
 | [Logseq][logseq] | 按任务和分层标签检索，查看当前笔记周围的关系图。可把检索结果汇成带来源的草稿 | 以文件和标题为定位单位。持久化块数据库和动态查询语言待补 |
@@ -133,8 +134,8 @@
 | VS Code 支持选区查找与替换差异预览，Notepad++ 可对匹配行加书签。[选区查找][vsSelection]、[匹配行][nnsearch] | 在分屏左侧选中一节，右键限定查找，给匹配行加书签后关闭查找。按 F4 复核并提取书签行。返回原文限定同一节，打开替换预览，取消其中一项后应用，核对右侧预览及节外原文，按 Ctrl+Z 撤销 | 中。多选区查找 |
 | VS Code 从文档快照生成替换差异并按文件或命中应用。Zed 在替换前检查搜索和查询状态。[逐项替换][vsReplace]、[源文快照][vsReplaceSnapshot]、[搜索有效期][zedReplace] | 在两份文稿和未保存内容中搜同一词，排除归档，取消同一行第二项。应用后逐个撤销，检查旧草稿、编码和混合行尾。预览后从外部改一个勾选文件，再应用应整批拒绝 | 中。跨目录搜索结果分组 |
 | VS Code 在跨文件撤销时检查每个文件的历史栈顶，可保存选中的编辑器。Zed 逐份提交更改。[历史检查][vsUndoGroup]、[选择性保存][vsSaveSelected]、[逐份保存][zedSave] | 替换两份文档，含一份旧草稿。Ctrl+Alt+S 仅保存另一份，整批撤销、重做，检查磁盘与草稿。追加一次编辑，确认整批撤销停止。模拟第二份写入失败后重试，核对第一份的保存状态 | 中。多批历史回溯 |
-| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 高。跨标题、列表与正文的连续修改 |
-| ProseMirror 保留选区方向，Tiptap 按首尾范围截取各段，复制纯文本时以空行分隔段落。[锚点与终点][pmSelection]、[段间空行][pmClipboard]、[首尾裁切][tiptapBetween] | 在阅读区从第二段向第一段拖选，复制后按 Enter 替换，完成编辑后撤销。在长文档折叠一节，Ctrl+A 复制并核对首尾和隐藏内容。分屏选中标题到列表，定位原文 | 中。带格式复制、跨块直接剪切 |
+| MarkText 支持跨段选区设置格式，ProseMirror 在段落边界合并正文，Typora 支持正文分段和表格末格续行。[方向键][markArrows]、[跨段格式][markStyle]、[段落合并][pmJoin]、[换行][linebreak]、[表格][table] | 标题末尾按 Enter 写正文。按 Enter 分段、Shift+Enter 换行。Shift+↓ 选中两段的一部分，用 Ctrl+B 加粗，再点粗体取消。段首按 Backspace 合并后撤销，核对原始换行。双击表头，按 Tab 到新增行，保存重开 | 中。用键盘跨不同类型内容扩选 |
+| ProseMirror 先复制再删除，Tiptap 按首尾范围截取各段。Lexical 一次提供多种剪贴板格式。[剪切][pmCut]、[选区方向][pmAnchor]、[首尾裁切][tiptapBetween]、[复制格式][lexClipboard]、[段间空行][pmClipboard] | 从引用向上拖选到标题，按 Ctrl+C 分别核对纯文本、富文本与任务列表。分屏右侧剪切、撤销、粘贴，保存再撤销，核对原始字节。模拟剪贴板拒写，确认所选内容保留。折叠一节后全选复制，核对隐藏内容 | 中。跨折叠内容保留富文本、图文组合复制 |
 | MarkText 和 ProseMirror 支持用方向键出入表格，ProseMirror 支持拖动分隔线。[列间移动与上下文][markTableArrows]、[边界处理][pmTableInput]、[列宽][pmTableResize] | 从正文连续向下进入表格，改一格，回到正文再按 ↑。在分屏右侧调宽、展开长文本，检查左侧原文、撤销栈及保存字节。缩窄再放宽，双击恢复自动列宽 | 中。按文件记忆列宽 |
 | Lexical 支持冻结首行，TanStack Table 在虚拟列表中固定列名并测量行高。[首行样式][lexSticky]、[虚拟行布局][tanSticky] | 跳到长表第 84 行，拖动列分隔线，按 Shift+↑ 连续扩选，确认列名和焦点行同时可见。向下滚动到正文，检查旧表头和选区操作消失，再返回长表 | 中。宽表冻结首列 |
 | Lexical 可修改代码语言，Tiptap 支持多行缩进。Docusaurus 和 VitePress 在代码上方展示标题或文件名。[语言][lexLanguage]、[缩进][tipCodeIndent]、[标题][docuTitle]、[文件名][viteTitle] | 打开带标题的代码块，切到 SQL，连续输入并缩进。粘入含三反引号的示例，切回纯文本，保存后逐步撤销，核对标题、后文和换行 | 中。自定义语法和跨行着色 |
@@ -156,7 +157,7 @@
 
 - [长表滚动与焦点行](../native/modules/markdownview/table_pin_test.go)检查窄窗、分节、长表头和键盘操作。[长表应用测试](../native/app/markdown_table_pin_test.go)复核分屏滚动、区域编辑、保存与撤销。
 
-- [跨段拖选与原文定位](../native/modules/markdownview/reading_selection_test.go)覆盖长文、引用、折叠、只读和剪贴板失败。[应用内选区](../native/app/markdown_reading_selection_test.go)检查分屏、窄窗、保存及撤销。
+- [跨段拖选与原文定位](../native/modules/markdownview/reading_selection_test.go)覆盖长文、引用、折叠和只读。[混合选区](../native/modules/markdownview/reading_mixed_test.go)覆盖剪切、格式复制、粘贴、剪贴板拒写与文档切换。[应用内选区](../native/app/markdown_reading_selection_test.go)检查分屏、窄窗、保存及撤销。
 - [代码编辑](../native/modules/markdownview/code_edit_test.go)覆盖语言菜单、嵌套围栏、只读和输入冲突。[应用内代码块](../native/app/markdown_code_edit_test.go)检查分屏切换语言、原格式保存及撤销。
 
 - 检查[定时版本](../native/app/timed_versions_test.go)、[版本对比与撤销](../native/app/version_compare_test.go)、[模板和日记](../native/app/note_templates_test.go)、[搜索条件](../native/app/library_filter_test.go)、[行书签](../native/app/line_bookmarks_test.go)与[快捷键](../native/app/shortcut_settings_test.go)。
@@ -248,7 +249,9 @@
 [markArrows]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/arrowNavigation.spec.ts#L115-L307
 [markStyle]: https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/muya/src/block/base/__tests__/crossBlockFormat.spec.ts
 [pmJoin]: https://github.com/ProseMirror/prosemirror-commands/blob/132151215a3b22d4459e61c4b712ac3bcd88d7b9/src/commands.ts#L736-L754
-[pmSelection]: https://github.com/ProseMirror/prosemirror-view/blob/57ff41df74a62baf165894499fee6803b860ec7f/src/selection.ts#L9-L39
+[pmCut]: https://github.com/ProseMirror/prosemirror-view/blob/f08e51d2b6ce27d28fd7d6ea11ee4c7f30db3014/src/input.ts#L595-L612
+[pmAnchor]: https://github.com/ProseMirror/prosemirror-state/blob/400e561e65cac59968666b57087e3abae3185061/src/selection.ts#L287-L302
+[lexClipboard]: https://github.com/facebook/lexical/blob/3fa44f4d7569de15402fa91dc00a95e388d3bc6f/packages/lexical-clipboard/src/clipboard.ts#L862-L914
 [pmClipboard]: https://github.com/ProseMirror/prosemirror-view/blob/ad554442440ad451b64a7bac78b8859bffec7a8a/src/clipboard.ts#L36-L38
 [tiptapBetween]: https://github.com/ueberdosis/tiptap/blob/6ff188df2628a53ccab908a0678ff3db286abc99/packages/core/src/helpers/getTextBetween.ts#L20-L50
 [markTableArrows]: https://github.com/marktext/marktext/blob/b1906f16616206f0aac75edd4aad2cf551ff9fe0/packages/muya/src/block/content/tableCell/__tests__/arrowHandler.spec.ts#L69-L139

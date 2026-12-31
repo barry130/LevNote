@@ -78,7 +78,7 @@ func (v *View) boundaryDelete(draft *editor.Editor, back bool) bool {
 
 // Keep deletion in the local editor's normal transaction. The existing draft
 // synchronization matches local Ctrl+Z/Y to the exact host history record.
-func removeParagraphGap(draft *editor.Editor, start, end int) error {
+func deleteWritingRange(draft *editor.Editor, start, end int) error {
 	target, err := draft.CaptureSourceTarget()
 	if err != nil {
 		return err
@@ -114,7 +114,7 @@ func (v *View) joinWithinField(start, end int) error {
 		}
 	}
 	left := text.UTF16Len(v.editBase[:start])
-	return removeParagraphGap(v.draft, left, left+end-start)
+	return deleteWritingRange(v.draft, left, left+end-start)
 }
 
 func (v *View) joinAdjacentParagraph(g inlineActionGesture, back bool) error {
@@ -152,28 +152,54 @@ func (v *View) joinAdjacentParagraph(g inlineActionGesture, back bool) error {
 	if err != nil {
 		return err
 	}
-	if err := v.openParagraphField(doc, left, left+2, text.Range{Anchor: at, Head: at}); err != nil {
+	if err := v.openWritingRange(doc, left, left+2, text.Range{Anchor: at, Head: at}); err != nil {
 		return err
 	}
 	start := text.UTF16Len(first.Raw)
-	return removeParagraphGap(v.draft, start, start+gap.End-gap.Start)
+	return deleteWritingRange(v.draft, start, start+gap.End-gap.Start)
 }
 
-// The field spans complete source paragraphs including their exact original
-// separators. Frozen preview rows covered by it are replaced as one range.
-func (v *View) openParagraphField(doc markdown.Document, first, limit int, selection text.Range) error {
-	if first < 0 || first >= limit || limit > len(doc.Blocks) {
+// A text selection may start in the heading of the current section. An
+// underline, a second heading or a callout header is not selectable prose.
+func writingRangeBlock(block markdown.Block, first bool) bool {
+	if !writingBlock(block) {
+		return false
+	}
+	switch block.Kind {
+	case markdown.BlockHeading:
+		return first && !strings.ContainsAny(strings.TrimRight(block.Raw, "\r\n"), "\r\n")
+	case markdown.BlockQuote:
+		_, callout := block.Callout()
+		return !callout
+	}
+	return true
+}
+
+func checkWritingRange(doc markdown.Document, first, limit int) error {
+	if doc.Partial || first < 0 || first >= limit || limit > len(doc.Blocks) {
 		return errWritingPosition
 	}
 	start, end := doc.Blocks[first].Range.Start, doc.Blocks[limit-1].Range.End
 	if end-start > maxPreviewBlockBytes {
 		return errParagraphLength
 	}
-	for _, block := range doc.Blocks[first:limit] {
-		if block.Kind != markdown.BlockParagraph || !writingBlock(block) {
-			return errWritingPosition
-		}
+	// A single complete heading can also own its Setext underline.
+	if limit == first+1 && doc.Blocks[first].Kind == markdown.BlockHeading {
+		return nil
 	}
+	if next, ok := followingWritingRange(doc, first, start, end, true); !ok || next != limit {
+		return errWritingPosition
+	}
+	return nil
+}
+
+// The field spans complete source blocks including their exact original
+// separators. Frozen preview rows covered by it are replaced as one range.
+func (v *View) openWritingRange(doc markdown.Document, first, limit int, selection text.Range) error {
+	if err := checkWritingRange(doc, first, limit); err != nil {
+		return err
+	}
+	start, end := doc.Blocks[first].Range.Start, doc.Blocks[limit-1].Range.End
 	b := v.host.Buffer
 	span, err := b.UTF16Range(start, end)
 	if err != nil || selection.Start() < span.Start() || selection.End() > span.End() {

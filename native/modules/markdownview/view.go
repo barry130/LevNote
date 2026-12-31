@@ -585,7 +585,7 @@ func (v *View) Draw(c *ui.Context) {
 			ui.Text(c, message).Label("快速插入问题").Padding(0, padX).MaxLines(2).Ellipsis("…").
 				Tooltip(message).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
 		}
-		if copy := v.readingSelection.result; copy != nil && copy.err != nil {
+		if copy := v.readingSelection.result; focused && copy != nil && copy.err != nil {
 			ui.Text(c, copy.err.Error()).Padding(0, padX).FontSize(11).TextColor(c.Theme().Warning).Shrink(0)
 		}
 		if s := v.tableSelection; s != nil && s.issue != nil {

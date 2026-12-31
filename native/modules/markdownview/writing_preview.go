@@ -25,7 +25,7 @@ func (v *View) writingPreviewForFrame() *writingPreview {
 		v.liveWriting = nil
 		return nil
 	}
-	if v.tailDraft == nil && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockList && v.version == v.editVersion {
+	if v.tailDraft == nil && v.paragraphLimit == 0 && v.editing < len(v.doc.Blocks) && v.doc.Blocks[v.editing].Kind == markdown.BlockList && v.version == v.editVersion {
 		// Before the first keystroke the original rows and task actions are current.
 		return nil
 	}
@@ -33,14 +33,14 @@ func (v *View) writingPreviewForFrame() *writingPreview {
 		v.liveWriting = &writingPreview{version: v.editVersion}
 		v.prepareWritingPreview(v.liveWriting)
 	}
-	if len(v.liveWriting.content.rows) == 0 {
+	if len(v.liveWriting.content.rows) == 0 && v.liveWriting.first == v.liveWriting.end {
 		return nil
 	}
 	return v.liveWriting
 }
 
 func (v *View) prepareWritingPreview(p *writingPreview) {
-	if v.editGuard.End()-v.editGuard.Start() > maxPreviewBlockBytes || v.editBase == "" {
+	if v.editGuard.End()-v.editGuard.Start() > maxPreviewBlockBytes || v.editBase == "" && v.paragraphLimit == 0 {
 		return
 	}
 	source, err := v.editBuffer.SliceUTF16(v.editGuard.Start(), v.editGuard.End())
@@ -48,7 +48,7 @@ func (v *View) prepareWritingPreview(p *writingPreview) {
 		return
 	}
 	doc := markdown.Parse(source)
-	if doc.Partial || len(doc.Blocks) == 0 {
+	if doc.Partial || len(doc.Blocks) == 0 && v.paragraphLimit == 0 {
 		return
 	}
 	for _, block := range doc.Blocks {
