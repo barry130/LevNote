@@ -358,6 +358,127 @@ func TestR7DelimitedClipboardPreview(t *testing.T) {
 	}
 }
 
+func TestR7DelimitedCustomSeparatorPreview(t *testing.T) {
+	const raw = "\"编号\"#\"到达地点\"#\"备注\"\r\n001#杭州#\"确认#车次\r\n提前到达\"\r\n002#上海#\"待定,请联系\""
+	const want = "| 编号 | 到达地点 | 备注 |\n| --- | --- | --- |\n| 001 | 杭州 | 确认#车次<br>提前到达 |\n| 002 | 上海 | 待定,请联系 |"
+	a, tab, tester := markdownSourceFixture(t, "", false)
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	clip := &richClipboardFixture{t: t, plainOnly: true, data: transfer.TextData(raw)}
+	runRichClipboardPalette(t, a, tester, clip, "粘贴 CSV", "edit.markdown.table.pasteDelimited")
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" {
+		t.Fatal("expected an editable prompt for an unknown separator", a.Message, tester.Texts())
+	}
+	if !tester.Focused("自定义分隔符") {
+		t.Fatal("an unknown separator should be editable immediately")
+	}
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || b.CanUndo() {
+		t.Fatal("missing separator allowed a paste")
+	}
+	clip.data = transfer.TextData("后来,复制的内容")
+	pickerClick(t, tester, "自定义分隔符")
+	if !tester.Focused("自定义分隔符") {
+		t.Fatal("a pointer click did not focus the separator field")
+	}
+	tester.Type("#")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Text != want || clip.reads != 1 {
+		t.Fatal("custom separator lost the clipboard snapshot", a.Message, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-custom", "2 行数据  ·  3 列", "001", "到达地点", "确认#车次 ↵ 提前到达", "插入表格")
+	tester.Type("#")
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" || b.CanUndo() || slices.Contains(tester.Texts(), "001") {
+		t.Fatal("multiple characters left an applicable preview", tester.Texts())
+	}
+	tester.Key(0, ui.KeyBackspace)
+	tester.Frame()
+	tester.Compose("zh", 2)
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || b.CanUndo() || b.String() != "" {
+		t.Fatal("composition applied the previous preview")
+	}
+	tester.Compose("", 0)
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	tester.Frame()
+	if a.officeTable != nil || b.String() != want || b.History().UndoDepth != 1 || clip.reads != 1 {
+		t.Fatal("custom separator did not commit exactly once", b.String(), tester.Texts())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != "" || tab.Doc.Dirty() {
+		t.Fatal("undo left content behind")
+	}
+}
+
+func TestR7DelimitedChineseSeparatorSwitch(t *testing.T) {
+	const raw = "城市，车次；备注\r\n杭州，G001；提前到达"
+	a, tab, tester := markdownSourceFixture(t, raw, true)
+	tester.SetSize(760, 480)
+	a.Dark = true
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, b.LenUTF16(), 0)
+	before := b.Selection()
+	a.previewSelectedTable()
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Delimiter != '，' || !slices.Contains(tester.Texts(), "G001；提前到达") {
+		t.Fatal("full-width comma was not detected", a.Message, tester.Texts())
+	}
+	pickerClick(t, tester, "自定义分隔符")
+	tester.Key(ui.Cmd, ui.KeyA)
+	tester.Key(0, ui.KeyBackspace)
+	tester.Frame()
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if a.officeTable == nil || a.officeTable.issue == nil || a.officeTable.plan.Text != "" || b.CanUndo() {
+		t.Fatal("clearing the separator applied the previous table")
+	}
+	tester.Compose("fenhao", 6)
+	tester.Type("；")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Delimiter != '；' || !slices.Contains(tester.Texts(), "杭州，G001") {
+		t.Fatal("could not change the detected separator", tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-chinese", "城市，车次", "提前到达", "替换选区")
+	pickerClick(t, tester, "逗号")
+	tester.Frame()
+	if a.officeTable.issue == nil || a.officeTable.plan.Text != "" || a.officeTable.custom != "" {
+		t.Fatal("ASCII comma matched full-width punctuation")
+	}
+	tester.Key(0, ui.KeyEscape)
+	tester.Frame()
+	if a.officeTable != nil || b.String() != raw || b.Selection() != before || b.CanUndo() || !tester.Focused(tab.Editor.Label) {
+		t.Fatal("cancel lost the original source selection or focus", a.Message)
+	}
+}
+
+func TestR7DelimitedSpacePreservesEmptyColumns(t *testing.T) {
+	const raw = "单号 城市 收件人\r\n001  陈晨\r\n002 杭州 \"张 三\"\r\n"
+	const want = "| 单号 | 城市 | 收件人 |\r\n| --- | --- | --- |\r\n| 001 |  | 陈晨 |\r\n| 002 | 杭州 | 张 三 |\r\n"
+	a, tab, tester := markdownSourceFixture(t, raw, false)
+	tester.SetSize(540, 420)
+	b := tab.Doc.Buffer
+	setSearchSelection(t, tab, 0, b.LenUTF16())
+	before := b.Selection()
+	a.previewSelectedTable()
+	tester.Frame()
+	pickerClick(t, tester, "空格")
+	tester.Frame()
+	if a.officeTable == nil || a.officeTable.plan.Text != want || a.officeTable.plan.Delimiter != ' ' || b.CanUndo() {
+		t.Fatal("spaces were flattened or a quoted name was split", a.Message, tester.Texts())
+	}
+	knowledgeCapture(t, tester, "delimited-space", "空格", "自定义分隔符", "001", "张 三", "替换选区")
+	pickerClick(t, tester, "替换选区")
+	if b.String() != want || b.History().UndoDepth != 1 || !a.Save(tab, false) || !bytes.Equal(mustReadFile(t, tab.Doc.Path), alignmentDisk(want)) {
+		t.Fatal("space-delimited data did not survive a save", a.Message, b.String())
+	}
+	tester.Key(ui.Cmd, ui.KeyZ)
+	if b.String() != raw || b.Selection() != before || !tab.Doc.Dirty() {
+		t.Fatal("undo after save lost original spaces or selection")
+	}
+}
+
 func TestR7DelimitedSelectionPreviewAndSave(t *testing.T) {
 	const prefix, suffix = "# 差旅清单🙂\r\n\r\n", "\r\n备注"
 	const records = "地点;车次;出发时间\r\n杭州;G001;08:20\r\n上海;G002;10:35\r\n"

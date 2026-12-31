@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/egoist/mygo/ui"
 	"levnote.local/native/formats/markdown"
@@ -18,6 +19,7 @@ type officeTablePreview struct {
 	action      markdownTransfer
 	plan        markdown.OfficeTablePaste
 	addHeader   bool
+	custom      string
 	firstColumn int
 	list        ui.ListState
 	issue       error
@@ -46,8 +48,11 @@ func (a *App) previewSelectedTable() {
 func (a *App) previewTable(selection markdownSourceSelection, fragment []byte, action markdownTransfer) error {
 	p := &officeTablePreview{binding: a.Current().inputBinding, selection: selection, action: action, fragment: fragment}
 	p.setOptions(0, false)
-	if p.issue != nil {
+	if p.issue != nil && !errors.Is(p.issue, markdown.ErrNoTableDelimiter) {
 		return p.issue
+	}
+	if d := p.plan.Delimiter; d != 0 && !strings.ContainsRune(",\t;| ", d) {
+		p.custom = string(d)
 	}
 	// Delayed clipboard providers can replace their data. Use one snapshot
 	// for all choices and commit exactly the plan displayed here.
@@ -122,6 +127,7 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 		}
 	}
 	shown, cancel, apply := true, false, false
+	composing := false
 	delimiter, addHeader := p.plan.Delimiter, p.addHeader
 	title, hint := "粘贴表格", "仅粘贴显示值，忽略公式、列宽和配色"
 	if p.action != pasteOffice {
@@ -131,7 +137,10 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 		title = "选区转为表格"
 	}
 	panel := ui.DialogBase(c.Key("office-table"), &shown, func(backdrop, box ui.Element) {
-		backdrop.KeepFocus().Background(ui.RGBA(0, 0, 0, .3))
+		backdrop.Background(ui.RGBA(0, 0, 0, .3))
+		if p.action == pasteOffice {
+			backdrop.KeepFocus()
+		}
 		box.Width(panelWidth).Height(min(height-32, panelHeight)).Radius(16).Background(s.Elevated).
 			Border(1, s.SheetBorder).Shadow(0, 20, 56, -12, ui.RGBA(0, 0, 0, .38)).Label(title + "预览")
 		ui.Column(c).Fill().Padding(16, 18).Gap(11).Children(func() {
@@ -149,7 +158,7 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 				})
 			})
 			if p.action != pasteOffice {
-				delimiter = p.drawDelimiter(c, s)
+				delimiter, composing = p.drawDelimiter(c, s)
 			}
 			if p.issue != nil {
 				ui.Text(c, p.issue.Error()).FillWidth().Grow(1).FontSize(13).TextColor(s.Theme.Warning)
@@ -166,10 +175,13 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 				if p.selection.bytes.Start != p.selection.bytes.End {
 					label = "替换选区"
 				}
-				apply = kitPrimaryButton(c, label, s).Disabled(p.issue != nil).Tooltip(label+" · Ctrl+Enter").Clicked() || box.Shortcut(ui.Cmd, ui.KeyEnter)
+				apply = kitPrimaryButton(c, label, s).Disabled(p.issue != nil || composing).Tooltip(label+" · Ctrl+Enter").Clicked() || box.Shortcut(ui.Cmd, ui.KeyEnter)
 			})
 		})
 	})
+	if composing {
+		return
+	}
 	if panel.Dismissed() || cancel {
 		a.officeTable = nil
 		if p.current(a) {
@@ -181,6 +193,7 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 	// number of columns while the old frame still has a later page visible.
 	if delimiter != p.plan.Delimiter || addHeader != p.addHeader {
 		p.setOptions(delimiter, addHeader)
+		c.Invalidate()
 		return
 	}
 	if apply && p.issue == nil {
@@ -199,22 +212,40 @@ func (a *App) drawOfficeTable(c *ui.Context) {
 	}
 }
 
-func (p *officeTablePreview) drawDelimiter(c *ui.Context, s workbenchStyle) rune {
+func (p *officeTablePreview) drawDelimiter(c *ui.Context, s workbenchStyle) (rune, bool) {
 	selected := p.plan.Delimiter
-	ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Center).Children(func() {
+	composing := false
+	ui.Row(c).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
 		ui.Text(c, "分隔符").FontSize(13).TextColor(s.Subtle)
 		kitSegmentTrack(c, "separator", 32, s).Children(func() {
 			for _, option := range []struct {
 				value rune
 				name  string
-			}{{',', "逗号"}, {'\t', "制表符"}, {';', "分号"}, {'|', "竖线"}} {
+			}{{',', "逗号"}, {'\t', "制表符"}, {';', "分号"}, {'|', "竖线"}, {' ', "空格"}} {
 				if workbenchSegmentButton(c, option.name, option.name, option.name, p.plan.Delimiter == option.value, false, s).Clicked() {
 					selected = option.value
+					p.custom = ""
 				}
 			}
 		})
+		field := ui.TextInput(c.Key("custom-separator"), &p.custom).Label("自定义分隔符").
+			Placeholder("自定义").Width(92).Height(32).MaxLength(8).Tooltip("输入一个字符，如 # 或中文逗号")
+		if p.plan.Delimiter == 0 {
+			field.AutoFocus()
+		}
+		changed := field.Changed()
+		composing = field.Composing()
+		if changed && !composing {
+			// Zero means auto-detect. Clearing the field must invalidate the
+			// old preview until another character or preset is chosen.
+			value, size := utf8.DecodeRuneInString(p.custom)
+			if size != len(p.custom) || value == 0 {
+				value = utf8.RuneError
+			}
+			selected = value
+		}
 	})
-	return selected
+	return selected, composing
 }
 
 func (p *officeTablePreview) drawGrid(c *ui.Context, s workbenchStyle, columns, visible int) {

@@ -73,14 +73,14 @@ func markdownClipboardCommands(clipboard markdownClipboard) []workbenchCommand {
 		{
 			id:       "edit.markdown.table.pasteDelimited",
 			title:    "编辑：粘贴 CSV 或分隔文本为表格…",
-			keywords: "剪贴板 预览 逗号 制表符 分号 竖线 paste delimited text",
+			keywords: "剪贴板 分列 预览 逗号 制表符 分号 竖线 空格 顿号 自定义分隔符 paste delimited text",
 			enabled:  markdownSourceFormatAvailable,
 			run:      func(a *App) { a.runMarkdownClipboard(clipboard, pasteDelimited) },
 		},
 		{
 			id:       "edit.markdown.table.fromDelimited",
 			title:    "编辑：将选中 CSV 或分隔文本转为表格…",
-			keywords: "分列 预览 逗号 制表符 分号 竖线 convert selected delimited text",
+			keywords: "分列 预览 逗号 制表符 分号 竖线 空格 顿号 自定义分隔符 convert selected delimited text",
 			enabled:  func(a *App) bool { return markdownSourceFormatAvailable(a) && a.Current().Doc.Buffer.HasSelection() },
 			run:      (*App).previewSelectedTable,
 		},

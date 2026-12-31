@@ -5,8 +5,13 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
+
+// ErrNoTableDelimiter lets the preview offer a manual choice for text
+// that has no recognizable column boundary in its first record.
+var ErrNoTableDelimiter = errors.New("请选取分隔符或输入一个自定义字符")
 
 // PlanDelimitedTablePaste previews a clipboard or source selection. With a
 // zero delimiter, only a complete rectangular parse can select a separator.
@@ -46,10 +51,20 @@ func PlanDelimitedTablePaste(source string, span SourceRange, data []byte, delim
 }
 
 func delimitedRows(value string, delimiter rune) ([][]string, rune, error) {
+	if delimiter != 0 {
+		if delimiter == '"' || delimiter == utf8.RuneError || delimiter != '\t' && !unicode.IsPrint(delimiter) {
+			return nil, 0, errors.New("请使用单个可打印字符作为分隔符，双引号用于包裹文本")
+		}
+		if !strings.ContainsRune(value, delimiter) {
+			return nil, 0, errors.New("原文中没有这个分隔符，请换一个字符")
+		}
+		rows, err := readDelimitedRows(value, delimiter)
+		return rows, delimiter, err
+	}
 	var bestErr error
 	mostRows := -1
-	for _, candidate := range "\t,;|" {
-		if (delimiter != 0 && delimiter != candidate) || !strings.ContainsRune(value, candidate) {
+	for _, candidate := range "\t,;|，；、" {
+		if !strings.ContainsRune(value, candidate) {
 			continue
 		}
 		rows, err := readDelimitedRows(value, candidate)
@@ -63,7 +78,7 @@ func delimitedRows(value string, delimiter rune) ([][]string, rune, error) {
 		}
 	}
 	if bestErr == nil {
-		bestErr = errors.New("请检查分隔符，表格需要至少两列")
+		bestErr = ErrNoTableDelimiter
 	}
 	return nil, 0, bestErr
 }
@@ -88,12 +103,20 @@ func readDelimitedRows(value string, delimiter rune) ([][]string, error) {
 		record, err := r.Read()
 		if err != nil {
 			if parse, ok := err.(*csv.ParseError); ok {
+				// With a quoted header and an unknown separator, even the
+				// first field can look like a malformed quote to encoding/csv.
+				if len(rows) == 0 {
+					return nil, fmt.Errorf("第 %d 行无法解析引号，%w", parse.Line, ErrNoTableDelimiter)
+				}
 				return rows, fmt.Errorf("第 %d 行引号格式有误，请检查分隔符和成对双引号", parse.Line)
 			}
 			return rows, err
 		}
 		if len(rows) == 0 {
-			if len(record) < 2 || len(record) > maxTableColumns {
+			if len(record) < 2 {
+				return nil, ErrNoTableDelimiter
+			}
+			if len(record) > maxTableColumns {
 				return nil, fmt.Errorf("请检查分隔符，表格需要 2 至 %d 列", maxTableColumns)
 			}
 		} else if len(record) != len(rows[0]) {

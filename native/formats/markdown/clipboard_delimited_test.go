@@ -29,6 +29,12 @@ func TestDelimitedTableSeparatorAndHeader(t *testing.T) {
 	}{
 		{"名称\t摘要\n示例\t\"a\tb\"\n", 0, '\t', "a\tb"},
 		{"名称;金额\n示例;1,20", 0, ';', "1,20"},
+		{"编号，备注\n001，\"杭州，东站\"", 0, '，', "杭州，东站"},
+		{"名称；金额\n示例；1,200.00", 0, '；', "1,200.00"},
+		{"名称、数量\n示例、001", 0, '、', "001"},
+		{"项目#说明\n纸张#\"A#4\n次日达\"", '#', '#', "A#4<br>次日达"},
+		{"项目 数量\n纸张 001", ' ', ' ', "001"},
+		{"编号🔹地点\n001🔹杭州", '🔹', '🔹', "杭州"},
 		{"名称|备注\n示例|\"A|B\"", 0, '|', "A\\|B"},
 		{"名称,金额;备注\n笔,0;礼品", ';', ';', "礼品"},
 		{"名称,金额;备注\n笔,0;礼品", ',', ',', "0;礼品"},
@@ -60,6 +66,21 @@ func TestDelimitedTableErrorUsesSourceLine(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), tc.want) || plan.Text != "" || plan.Cells != nil {
 			t.Errorf("%q: got %+v, %v, want %q", tc.tail, plan, err, tc.want)
 		}
+	}
+}
+
+func TestDelimitedTableCustomSeparatorValidation(t *testing.T) {
+	for _, delimiter := range []rune{'"', '\r', '\n', '\x01', '\u200b', '\ufffd', -1, 0x110000} {
+		input := []byte("x" + string(delimiter) + "y")
+		plan, err := PlanDelimitedTablePaste("", SourceRange{}, input, delimiter, false)
+		if err == nil || plan.Text != "" || plan.Cells != nil {
+			t.Errorf("accepted invalid separator %U: %+v", delimiter, plan)
+		}
+	}
+	const input = "编号#金额#备注\n001#1,000#\"货到\n付款\"\n002#20"
+	plan, err := PlanDelimitedTablePaste("", SourceRange{}, []byte(input), '#', false)
+	if err == nil || !strings.Contains(err.Error(), "第 4 行有 2 列") || plan.Text != "" {
+		t.Fatal("custom separator lost physical line number", plan, err)
 	}
 }
 
