@@ -12,6 +12,7 @@ import (
 func TestMultiTypingHistoryAndNoOp(t *testing.T) {
 	b := text.New("abc / abc")
 	e := New(b)
+	e.MultiCursor = true
 	e.AutoPair = true
 	tester := multiTester(t, e)
 	start := setSelections(t, b, []text.Range{{Anchor: 3, Head: 0}, {Anchor: 6, Head: 9}}, 1)
@@ -47,6 +48,7 @@ func TestMultiTypingHistoryAndNoOp(t *testing.T) {
 func TestMultiTypingAdmissionAndExplicitTarget(t *testing.T) {
 	b := text.NewWithLimit("a b", 5)
 	e := New(b)
+	e.MultiCursor = true
 	tester := multiTester(t, e)
 	start := setSelections(t, b, []text.Range{{Anchor: 0, Head: 1}, {Anchor: 3, Head: 2}}, 1)
 	var reported error

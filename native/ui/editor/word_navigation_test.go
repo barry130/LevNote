@@ -75,7 +75,9 @@ func TestWordNavigationExtendsAndReversesAcrossClusters(t *testing.T) {
 
 func TestWordNavigationMultiCaretAndUndo(t *testing.T) {
 	b := text.New("alpha beta\r\n一个 foo")
-	tester := multiTester(t, New(b))
+	e := New(b)
+	e.MultiCursor = true
+	tester := multiTester(t, e)
 	setSelections(t, b, []text.Range{
 		{Anchor: 1, Head: 1}, {Anchor: 3, Head: 3}, {Anchor: 10, Head: 10}, {Anchor: 14, Head: 14},
 	}, 1)

@@ -372,7 +372,7 @@ func (e *Editor) nativeInputAction(a *inputAction, r *ui.TextInputRange, value s
 	// An explicit native range has a single target. A pending/refused
 	// composition owns its final text even without a mark.
 	if r == nil && e.compositionBuffer == nil {
-		if e.Buffer.SelectionCount() > 1 {
+		if e.MultiCursor && e.Buffer.SelectionCount() > 1 {
 			e.replaceMultipleInput(a, value, nil)
 			return
 		}
