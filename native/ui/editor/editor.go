@@ -97,6 +97,7 @@ type Editor struct {
 	affinity                     ui.TextAffinity
 	desiredX                     float32
 	hasDesiredX                  bool
+	rowGoals                     multiRowGoals
 	marked                       ui.TextInputRange
 	composing, dragging, focused bool
 	lineDrag                     *lineNumberDrag
@@ -894,6 +895,7 @@ func (e *Editor) moveHorizontalInput(dir int, extend bool, adjacent func(int, in
 	if err := e.Buffer.SetSelectionSet(set); err != nil {
 		return err
 	}
+	e.rowGoals = multiRowGoals{}
 	e.hasDesiredX, e.affinity = false, ui.TextDownstream
 	for _, selection := range set.Ranges {
 		e.revealFolds(selection.Head, selection.Head, false)
@@ -929,6 +931,14 @@ func (e *Editor) indentSelected(direction int) {
 }
 func (e *Editor) indentInputAction(a *inputAction, direction int) {
 	if a.rejectedMulti() {
+		return
+	}
+	if e.MultiCursor && e.Buffer.SelectionCount() > 1 {
+		action := text.IndentLines
+		if direction < 0 {
+			action = text.OutdentLines
+		}
+		e.editLinesInputAction(a, action)
 		return
 	}
 	startLine, endLine := e.selectedLines()
@@ -1151,6 +1161,16 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 	}
 	selection := e.Buffer.Selection()
 	switch command {
+	case "addCaretAbove", "addCaretBelow":
+		if !e.MultiCursor {
+			return false
+		}
+		key := ui.KeyUp
+		if command == "addCaretBelow" {
+			key = ui.KeyDown
+		}
+		a.addRowCaret(key)
+		return true
 	case "selectNextOccurrence", "keepPrimary":
 		if !e.MultiCursor {
 			return false
@@ -1353,15 +1373,19 @@ func (e *Editor) commandInputAction(a *inputAction, command string) bool {
 	case "copyLinesDown":
 		e.editLinesInputAction(a, text.CopyLinesDown)
 		return true
-	case "indent":
-		if !e.ReadOnly {
-			e.indentInputAction(a, 1)
+	case "indent", "outdent":
+		if e.ReadOnly {
+			return true
 		}
-		return true
-	case "outdent":
-		if !e.ReadOnly {
-			e.indentInputAction(a, -1)
+		direction := 1
+		key := ui.InputEvent{Kind: ui.InputKeyDown, Key: ui.KeyTab}
+		if command == "outdent" {
+			direction, key.Mods = -1, ui.Shift
 		}
+		if e.MultiCursor && e.Buffer.SelectionCount() > 1 && e.applyLineKey(a, key) {
+			return true
+		}
+		e.indentInputAction(a, direction)
 		return true
 	}
 	return false
@@ -1561,7 +1585,7 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 		if e.MultiCursor && ev.Mods == ui.Alt {
 			if !e.CompositionActive() {
 				if position, ok := a.point(ui.Point{X: ev.X, Y: ev.Y}); ok {
-					a.fail(e.toggleCaret(position.Index))
+					a.fail(e.toggleCaret(position))
 				}
 			}
 			return true
@@ -1711,26 +1735,18 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 				e.selectInputAction(a, next, extend)
 			}
 			return true
-		case ui.KeyUp, ui.KeyDown, ui.KeyPageUp, ui.KeyPageDown:
+		case ui.KeyUp, ui.KeyDown, ui.KeyPageUp, ui.KeyPageDown, ui.KeyHome, ui.KeyEnd:
+			if e.MultiCursor && ev.Mods == ui.Cmd|ui.Alt && (ev.Key == ui.KeyUp || ev.Key == ui.KeyDown) {
+				if !e.CompositionActive() {
+					a.addRowCaret(ev.Key)
+				}
+				return true
+			}
 			if err := e.settleSingleInput(a); err != nil {
 				a.fail(err)
 				return true
 			}
-			delta := 1
-			if ev.Key == ui.KeyPageUp || ev.Key == ui.KeyPageDown {
-				delta = max(1, int(e.height/e.rowHeight())-1)
-			}
-			if ev.Key == ui.KeyUp || ev.Key == ui.KeyPageUp {
-				delta = -delta
-			}
-			a.vertical(delta, extend)
-			return true
-		case ui.KeyHome, ui.KeyEnd:
-			if err := e.settleSingleInput(a); err != nil {
-				a.fail(err)
-				return true
-			}
-			a.homeEnd(ev.Key == ui.KeyEnd, cmd, extend)
+			a.moveRows(ev.Key, ev.Mods)
 			return true
 		case ui.KeyBackspace:
 			if e.ReadOnly || e.AutoPair && ev.Mods == 0 && e.deleteEmptyPair(a) {
@@ -1756,10 +1772,17 @@ func (e *Editor) handleInputAction(a *inputAction, ev ui.InputEvent) bool {
 			if (ev.Mods == 0 || ev.Mods == ui.Shift) && e.applyLineKey(a, ev) {
 				return true
 			}
+			multiple := e.MultiCursor && e.Buffer.SelectionCount() > 1
 			if extend {
-				e.commandInputAction(a, "outdent")
-			} else if selection.Start() != selection.End() {
-				e.commandInputAction(a, "indent")
+				e.indentInputAction(a, -1)
+			} else if selection.Anchor != selection.Head || multiple && e.Buffer.HasSelection() {
+				e.indentInputAction(a, 1)
+			} else if multiple {
+				if err := e.sourceReadAdmission(); err != nil {
+					a.fail(err)
+				} else {
+					e.replaceMultipleInput(a, tabWidth, nil)
+				}
 			} else {
 				e.replaceInputAction(a, nil, tabWidth)
 			}

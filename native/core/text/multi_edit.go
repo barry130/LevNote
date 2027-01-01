@@ -184,6 +184,16 @@ func (b *Buffer) replaceBatchUTF16(version, selectionGeneration uint64, edits []
 // use ordinary commit/trim, including when no history capacity is configured.
 // This method never settles or cancels an existing ordinary/composition owner.
 func (b *Buffer) ReplaceBatchWithSelectionUTF16(version, selectionGeneration uint64, edits []Replacement, after SelectionSet) (bool, error) {
+	return b.replaceBatchWithSelectionUTF16(version, selectionGeneration, edits, after, false)
+}
+
+// ApplyLineEditSet requires one complete undo record for an interactive
+// multi-caret command. An identical-text move may still reposition the ranges.
+func (b *Buffer) ApplyLineEditSet(version, selectionGeneration uint64, plan LineEditPlanSet) (bool, error) {
+	return b.replaceBatchWithSelectionUTF16(version, selectionGeneration, plan.Edits, plan.After, true)
+}
+
+func (b *Buffer) replaceBatchWithSelectionUTF16(version, selectionGeneration uint64, edits []Replacement, after SelectionSet, requireUndo bool) (bool, error) {
 	if b.group != nil || b.composition != nil {
 		return false, ErrGroup
 	}
@@ -216,6 +226,9 @@ func (b *Buffer) ReplaceBatchWithSelectionUTF16(version, selectionGeneration uin
 		}
 	}
 	t.recountBytes()
+	if requireUndo && !b.admitsStandaloneHistory(t) {
+		return false, ErrPatchHistoryLimit
+	}
 	for _, edit := range t.edits {
 		b.replace(edit.start, edit.start+UTF16Len(edit.old), edit.next)
 	}

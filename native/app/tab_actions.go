@@ -31,6 +31,7 @@ func (a *App) moveTab(move tabMove) bool {
 	a.Tabs[to] = move.source
 	a.Active = slices.Index(a.Tabs, current)
 	a.revealedTabID = 0
+	a.revealedFileID = 0
 	a.markPersistPending()
 	return true
 }

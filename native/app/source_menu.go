@@ -142,18 +142,24 @@ func (a *App) sourceContextMenu(m *ui.Menu, b *sourceInputBinding) {
 	}
 	if write {
 		m.Submenu("行操作", func(sub *ui.Menu) {
-			item(sub, "moveLinesUp", "上移一行", single, ui.Alt, ui.KeyUp)
-			item(sub, "moveLinesDown", "下移一行", single, ui.Alt, ui.KeyDown)
-			item(sub, "copyLinesUp", "向上复制行", single, ui.Alt|ui.Shift, ui.KeyUp)
-			item(sub, "copyLinesDown", "向下复制行", single, ui.Alt|ui.Shift, ui.KeyDown)
+			batch := single || b.input.MultiCursor
+			item(sub, "moveLinesUp", "上移一行", batch, ui.Alt, ui.KeyUp)
+			item(sub, "moveLinesDown", "下移一行", batch, ui.Alt, ui.KeyDown)
+			item(sub, "copyLinesUp", "向上复制行", batch, ui.Alt|ui.Shift, ui.KeyUp)
+			item(sub, "copyLinesDown", "向下复制行", batch, ui.Alt|ui.Shift, ui.KeyDown)
 			for _, cmd := range wholeLineCommands {
 				if cmd.write {
 					item(sub, cmd.id, cmd.title, cmd.available(a), cmd.key.mods, cmd.key.key)
 				}
 			}
 			sub.Separator()
-			item(sub, "indent", "增加缩进", single, 0, ui.KeyTab)
-			item(sub, "outdent", "减少缩进", single, ui.Shift, ui.KeyTab)
+			item(sub, "indent", "增加缩进", batch, 0, ui.KeyTab)
+			item(sub, "outdent", "减少缩进", batch, ui.Shift, ui.KeyTab)
+			if b.input.MultiCursor {
+				sub.Separator()
+				item(sub, "addCaretAbove", "在上方添加光标", true, ui.Cmd|ui.Alt, ui.KeyUp)
+				item(sub, "addCaretBelow", "在下方添加光标", true, ui.Cmd|ui.Alt, ui.KeyDown)
+			}
 			if sourceLineToolAvailable(a) {
 				sub.Separator()
 				for _, tool := range lineTools {

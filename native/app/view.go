@@ -48,6 +48,9 @@ func (a *App) View(c *ui.Context) {
 	if !canFocusWriting(a) {
 		a.focusWriting = false
 	}
+	if a.SidebarCollapsed || a.focusWriting || a.ShowOutline || a.Root != "" || len(a.Tabs) == 0 {
+		a.revealedFileID = 0
+	}
 	if tab := a.readingTab(); a.focusWriting || a.ShowPlugins || a.ShowSettings || tab == nil || tab.Mode == "source" {
 		a.readingWidthOpen = false
 		a.readingThemeOpen = false
@@ -243,7 +246,9 @@ func (a *App) sidebar(c *ui.Context) {
 		})
 		if a.ShowOutline {
 			a.outlineSidebar(c)
-		} else if a.Root != "" {
+		} else if a.Root == "" {
+			a.looseFilesSidebar(c, s)
+		} else {
 			entries := a.Entries
 			if a.TreeTruncated && (len(entries) > 0 || !a.treeLoading) {
 				ui.Text(c, fmt.Sprintf("文件树按目录最多显示 %d 项，总计最多 %d 项；其余内容未载入。", treeDirectoryEntryLimit, treeEntryLimit)).FontSize(11).TextColor(t.Warning).Padding(8, 12)
@@ -262,6 +267,7 @@ func (a *App) sidebar(c *ui.Context) {
 					emptyText = "没有符合当前筛选条件的项目。"
 				}
 				ui.Text(c, emptyText).FontSize(13).TextColor(t.TextMuted).Padding(10, 12)
+				ui.Spacer(c)
 			} else {
 				root, generation := a.Root, a.treeGeneration
 				current := func() bool {
@@ -318,9 +324,6 @@ func (a *App) sidebar(c *ui.Context) {
 					}
 				}
 			}
-		}
-		if !a.ShowOutline && (a.Root == "" || len(a.Entries) == 0) {
-			ui.Spacer(c)
 		}
 		// Subtle inset hairline + compact Codex utility dock at sidebar bottom.
 		ui.Row(c).Height(1).Shrink(0).Margin(0, 14).Background(s.SoftBorder)

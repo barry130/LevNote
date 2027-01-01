@@ -20,6 +20,7 @@ type lineLayout struct {
 
 func (e *Editor) resetGeometry() {
 	e.geometryGeneration++
+	e.rowGoals = multiRowGoals{}
 	e.cache = map[int]lineLayout{}
 	e.rowCounts = map[int]int{}
 	e.rowTree = map[int]int{}
@@ -37,6 +38,7 @@ func (e *Editor) resetGeometry() {
 
 func (e *Editor) releaseGeometry() {
 	e.geometryGeneration++
+	e.rowGoals = multiRowGoals{}
 	e.cache = map[int]lineLayout{}
 	e.rowCounts = map[int]int{}
 	e.rowTree = map[int]int{}
@@ -694,8 +696,10 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 	p.Fill(r, theme.Background, 0)
 	selection := e.Buffer.Selection()
 	selections := []text.Range{selection}
+	var goals map[int]rowGoal
 	if e.Buffer.SelectionCount() > 1 {
 		selections = e.Buffer.SelectionSet().Ranges
+		goals = e.currentRowGoals()
 	}
 	phase := max(0, e.frameNow.Sub(e.blinkStart))
 	showCarets := !e.CaretBlink || (phase/caretBlink)%2 == 0 || e.dragging
@@ -758,6 +762,16 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 					numColor = theme.Accent
 				} else if line == caretLine {
 					numColor = theme.Text
+				}
+				// Keep secondary cursor locations legible even between blinks.
+				// A wrapped paragraph can have several heads but only one number.
+				if e.MultiCursor && len(selections) > 1 {
+					for _, span := range spans {
+						if span.Head >= l.start && span.Head <= last {
+							numColor = theme.Accent
+							break
+						}
+					}
 				}
 				p.Text(r.X+16, y+2, fmt.Sprint(line+1), e.FontSize-2, numColor)
 			}
@@ -822,7 +836,7 @@ func (e *Editor) drawDocument(p *ui.Painter, r ui.Rect, scope ui.TextInputRange,
 						if !showCarets {
 							continue
 						}
-						affinity := ui.TextDownstream
+						affinity := goals[span.Head].affinity
 						if span == selection {
 							affinity = e.affinity
 						}

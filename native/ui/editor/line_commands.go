@@ -17,6 +17,20 @@ func (e *Editor) editLinesInputAction(a *inputAction, action text.LineEditAction
 	if e.ReadOnly {
 		return
 	}
+	if e.MultiCursor && e.Buffer.SelectionCount() > 1 {
+		if err := e.sourceReadAdmission(); err != nil {
+			a.fail(err)
+			return
+		}
+		stamp := e.inputStamp()
+		plan, err := e.Buffer.PlanLineEditSet(action, e.Buffer.SelectionSet())
+		if err != nil {
+			a.fail(err)
+			return
+		}
+		e.applyLinePlan(a, stamp, plan)
+		return
+	}
 	if e.Buffer.InGroup() && !e.composing {
 		a.fail(text.ErrGroup)
 		return

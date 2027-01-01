@@ -384,11 +384,12 @@ func tabButtonLabel(tab *Tab) string {
 
 func tabButtonRect(t *testing.T, tester *ui.Tester, tab *Tab) ui.Rect {
 	t.Helper()
-	r, ok := tester.Find(tabButtonLabel(tab))
+	// The open-files sidebar also renders the filename as plain text.
+	button, ok := tester.AccessByRole(ui.RoleButton, tabButtonLabel(tab))
 	if !ok {
 		t.Fatalf("tab button %q absent: %q", tab.Name, tester.Texts())
 	}
-	return r
+	return button.Bounds
 }
 
 func requireVisibleTab(t *testing.T, a *App, tester *ui.Tester, tab *Tab) ui.Rect {

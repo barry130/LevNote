@@ -137,6 +137,7 @@ type App struct {
 	Tabs                                            []*Tab
 	Active                                          int
 	revealedTabID                                   int
+	revealedFileID                                  int
 	Root                                            string
 	Entries                                         []Entry
 	Expanded                                        map[string]bool

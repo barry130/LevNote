@@ -274,8 +274,12 @@ func (a *App) workbenchStatus(c *ui.Context) {
 					if !t.Doc.Buffer.HasSelection() {
 						countLabel = fmt.Sprintf("%d 个光标", count)
 					}
-					button := workbenchStatusButton(c.Key("status-multiple"), countLabel).KeepFocus().Height(22).Shrink(0)
-					kitTooltip(c, button, "仅保留主选区 · Esc\n选中下一处 · Ctrl+D\n添加或移除光标 · Alt+单击", s)
+					button := workbenchStatusButton(c.Key("status-multiple"), countLabel).KeepFocus().Height(22).Shrink(0).
+						TextColor(s.Theme.Focus).FontWeight(600)
+					if !button.Hovered() && !button.Pressed() {
+						button.Background(s.AccentMarkdownBg)
+					}
+					kitTooltip(c, button, "仅保留主选区  Esc\n逐行添加光标  Ctrl+Alt+↑ / ↓\n选中下一处  Ctrl+D\n添加或移除光标  Alt+单击", s)
 					if button.Clicked() {
 						t.Editor.Command("keepPrimary")
 					}

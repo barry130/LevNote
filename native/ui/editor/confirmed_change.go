@@ -1,6 +1,7 @@
 package editor
 
 import (
+	"fmt"
 	"sort"
 
 	"github.com/egoist/mygo/ui"
@@ -346,6 +347,7 @@ type inputGeometryGuard struct {
 	binding                        InputBinding
 	boundary                       sourceRevealBoundary
 	selections                     text.SelectionSet
+	multiCursor                    bool
 	fold                           *foldState
 	foldGeneration, foldProjection uint64
 	actionID, deliveryID           InputNotificationID
@@ -355,7 +357,7 @@ func (a *inputAction) geometryGuard() inputGeometryGuard {
 	e := a.editor
 	g := inputGeometryGuard{
 		binding: e.terminalBinding(), boundary: e.sourceRevealBoundary(),
-		selections: e.Buffer.SelectionSet(), fold: e.folds,
+		selections: e.Buffer.SelectionSet(), multiCursor: e.MultiCursor, fold: e.folds,
 		actionID: e.inputActionID, deliveryID: e.inputDeliveryID,
 	}
 	if e.folds != nil {
@@ -366,7 +368,7 @@ func (a *inputAction) geometryGuard() inputGeometryGuard {
 func (g inputGeometryGuard) matches(e *Editor) bool {
 	// Accepted empty/equal input can publish a successor while every text
 	// and geometry field still matches. The old prepared plan then expires.
-	if g.actionID != e.inputActionID || g.deliveryID != e.inputDeliveryID {
+	if g.actionID != e.inputActionID || g.deliveryID != e.inputDeliveryID || g.multiCursor != e.MultiCursor {
 		return false
 	}
 	if e.Buffer == nil || g.binding != e.terminalBinding() || g.boundary != e.sourceRevealBoundary() || !equalSourceSelectionSet(g.selections, e.Buffer.SelectionSet()) || g.fold != e.folds {
@@ -382,7 +384,7 @@ func (a *inputAction) geometryPlan() *sourceRevealLayout {
 	return &sourceRevealLayout{buffer: e.Buffer, cache: map[int]lineLayout{}, counts: e.rowCounts, tree: e.rowTree,
 		countChanges: map[int]int{}, treeChanges: map[int]int{}, folds: cloneSourceFolds(e.folds), indexed: e.Buffer.LineCount(),
 		limit: e.shapingLimit(), segment: e.segmentSize(), version: e.Buffer.Version(), softWrap: e.SoftWrap,
-		fontSize: e.FontSize, width: e.width, height: e.height, gutter: e.gutter(), scrollX: e.ScrollX, scrollY: e.ScrollY,
+		fontFamily: e.fontFamily(), fontSize: e.FontSize, width: e.width, height: e.height, gutter: e.gutter(), scrollX: e.ScrollX, scrollY: e.ScrollY,
 		affinity: e.affinity, longWarned: e.longLineWarned}
 }
 func (a *inputAction) commitGeometry(p *sourceRevealLayout) {
@@ -544,30 +546,212 @@ func inputVisibleLine(p *sourceRevealLayout, line, dir int) int {
 	}
 	return line
 }
-func (a *inputAction) vertical(delta int, extend bool) {
+
+// A caret keeps its own pixel column across short rows. The affinity also
+// distinguishes the two visual positions of a wrapped line boundary.
+type rowGoal struct {
+	x        float32
+	hasX     bool
+	affinity ui.TextAffinity
+}
+
+type multiRowGoals struct {
+	stamp          inputStamp
+	byHead         map[int]rowGoal
+	priorPrimaries []text.Range
+}
+
+func (e *Editor) currentRowGoals() map[int]rowGoal {
+	if e.rowGoals.byHead != nil && e.Buffer == e.inputOwner.buffer && e.rowGoals.stamp == e.inputStampForOwner(e.inputOwner) {
+		return e.rowGoals.byHead
+	}
+	return nil
+}
+
+// Snapshot the surviving heads before SetSelectionSet changes the generation.
+// The first extra caret promotes the single caret's inline navigation state.
+func (e *Editor) retainedRowGoals(set text.SelectionSet) map[int]rowGoal {
+	goals := make(map[int]rowGoal, len(set.Ranges))
+	if e.Buffer.SelectionCount() == 1 {
+		goals[e.Buffer.Selection().Head] = rowGoal{e.desiredX, e.hasDesiredX, e.affinity}
+		return goals
+	}
+	previous := e.currentRowGoals()
+	for _, span := range set.Ranges {
+		if goal, ok := previous[span.Head]; ok {
+			goals[span.Head] = goal
+		}
+	}
+	return goals
+}
+
+// At a shared endpoint the range on the right owns the caret, matching
+// Buffer.NormalizeSelectionSet for both keyboard and pointer actions.
+func caretRangeAt(set text.SelectionSet, pos int) int {
+	for i := len(set.Ranges) - 1; i >= 0; i-- {
+		span := set.Ranges[i]
+		if span.Start() <= pos && pos <= span.End() {
+			return i
+		}
+	}
+	return -1
+}
+
+func (a *inputAction) moveRows(key ui.Key, mods ui.Modifiers) {
 	e := a.editor
+	multiple := e.MultiCursor && e.Buffer.SelectionCount() > 1
+	if multiple {
+		if err := e.sourceReadAdmission(); err != nil {
+			a.fail(err)
+			return
+		}
+	}
 	p := a.geometryPlan()
 	guard := a.geometryGuard()
-	selection := p.buffer.Selection()
-	head := selection.Head
-	p.revealFolds(head, head)
-	line, column, err := p.buffer.LineColumn(head)
-	if err != nil {
+	set := text.SelectionSet{Ranges: []text.Range{p.buffer.Selection()}}
+	if multiple {
+		set = cloneSourceSelectionSet(guard.selections)
+	}
+	// Resolve all starting folds before measuring any destination. A later
+	// caret must not change the visible rows beneath an earlier one.
+	for _, span := range set.Ranges {
+		p.revealFolds(span.Head, span.Head)
+	}
+	previous := e.currentRowGoals()
+	var goals map[int]rowGoal
+	if multiple {
+		goals = make(map[int]rowGoal, len(set.Ranges))
+	}
+	var primary rowGoal
+	for i, span := range set.Ranges {
+		goal := previous[span.Head]
+		if !multiple {
+			goal = rowGoal{e.desiredX, e.hasDesiredX, e.affinity}
+		}
+		head, next, ok := a.rowTarget(p, span.Head, goal, key, mods)
+		if !ok {
+			return
+		}
+		span.Head = head
+		if mods&ui.Shift == 0 {
+			span.Anchor = head
+		}
+		set.Ranges[i] = span
+		if i == set.Primary {
+			primary = next
+		}
+		if multiple {
+			goals[head] = next
+		}
+	}
+	if multiple {
+		goals[set.Ranges[set.Primary].Head] = primary
+	}
+	a.commitRowMove(p, guard, set, goals, primary)
+}
+
+func (a *inputAction) addRowCaret(key ui.Key) {
+	e := a.editor
+	if err := e.sourceReadAdmission(); err != nil {
 		a.fail(err)
 		return
 	}
-	l, ok := a.prepareLine(p, line, column)
-	if !ok {
+	p := a.geometryPlan()
+	guard := a.geometryGuard()
+	set := guard.selections
+	head := set.Ranges[set.Primary].Head
+	p.revealFolds(head, head)
+	goals := e.retainedRowGoals(set)
+	at, next, ok := a.rowTarget(p, head, goals[head], key, 0)
+	if !ok || at == head {
 		return
 	}
-	row := l.caretRow(column-l.windowStart, e.affinity)
-	x := e.desiredX
-	if !e.hasDesiredX {
-		x = l.layout.CaretAt(ui.TextCaretPosition{Index: column - l.windowStart, Affinity: e.affinity}).X
+	if i := caretRangeAt(set, at); i >= 0 {
+		span := set.Ranges[i]
+		set.Primary = i
+		// Keep the desired column when reusing a clipped caret on a short row.
+		if span.Anchor == span.Head {
+			goals[at] = next
+		}
+		a.commitRowMove(p, guard, set, goals, goals[span.Head])
+		return
+	}
+	if len(set.Ranges) >= text.MaxSelections {
+		a.fail(fmt.Errorf("最多同时编辑 %d 处", text.MaxSelections))
+		return
+	}
+	set.Primary = len(set.Ranges)
+	set.Ranges = append(set.Ranges, text.Range{Anchor: at, Head: at})
+	goals[at] = next
+	a.commitRowMove(p, guard, set, goals, next)
+}
+
+func (a *inputAction) commitRowMove(p *sourceRevealLayout, guard inputGeometryGuard, set text.SelectionSet, goals map[int]rowGoal, primary rowGoal) {
+	e := a.editor
+	if !guard.matches(e) {
+		a.abandoned = true
+		return
+	}
+	if goals != nil {
+		if err := p.buffer.SetSelectionSet(set); err != nil {
+			a.fail(err)
+			return
+		}
+		// Overlapping extensions can merge and move the primary endpoint.
+		primary = goals[p.buffer.Selection().Head]
+	} else if err := p.buffer.SetSelection(set.Ranges[0].Anchor, set.Ranges[0].Head); err != nil {
+		a.fail(err)
+		return
+	}
+	a.commitGeometry(p)
+	e.setRowGoals(primary, goals)
+	e.prepareInputSelection()
+}
+
+func (e *Editor) setRowGoals(primary rowGoal, goals map[int]rowGoal) {
+	e.rowGoals = multiRowGoals{}
+	if len(goals) > 0 && e.Buffer.SelectionCount() > 1 {
+		e.rowGoals = multiRowGoals{stamp: e.inputStamp(), byHead: goals}
+	}
+	e.affinity, e.desiredX, e.hasDesiredX = primary.affinity, primary.x, primary.hasX
+}
+
+func (a *inputAction) rowTarget(p *sourceRevealLayout, head int, goal rowGoal, key ui.Key, mods ui.Modifiers) (int, rowGoal, bool) {
+	line, column, err := p.buffer.LineColumn(head)
+	if err != nil {
+		a.fail(err)
+		return 0, rowGoal{}, false
+	}
+	l, ok := a.prepareLine(p, line, column)
+	if !ok {
+		return 0, rowGoal{}, false
+	}
+	row := l.caretRow(column-l.windowStart, goal.affinity)
+	switch key {
+	case ui.KeyHome:
+		pos := l.start + l.lines[row].Start
+		if mods&ui.Cmd != 0 {
+			pos = 0
+		}
+		return pos, rowGoal{affinity: ui.TextDownstream}, true
+	case ui.KeyEnd:
+		pos := l.start + l.lines[row].End
+		if mods&ui.Cmd != 0 {
+			pos = p.buffer.LenUTF16()
+		}
+		return pos, rowGoal{affinity: ui.TextUpstream}, true
+	}
+	if !goal.hasX {
+		goal.x = l.layout.CaretAt(ui.TextCaretPosition{Index: column - l.windowStart, Affinity: goal.affinity}).X
+		goal.hasX = true
+	}
+	delta := 1
+	if key == ui.KeyPageUp || key == ui.KeyPageDown {
+		delta = max(1, int(p.height/a.editor.rowHeight())-1)
 	}
 	direction := 1
-	if delta < 0 {
-		direction, delta = -1, -delta
+	if key == ui.KeyUp || key == ui.KeyPageUp {
+		direction = -1
 	}
 	for ; delta > 0; delta-- {
 		row += direction
@@ -587,7 +771,7 @@ func (a *inputAction) vertical(delta int, extend bool) {
 				span, spanErr := p.buffer.LineRange(line)
 				if spanErr != nil {
 					a.fail(spanErr)
-					return
+					return 0, rowGoal{}, false
 				}
 				column = span.End() - span.Start()
 			}
@@ -601,68 +785,13 @@ func (a *inputAction) vertical(delta int, extend bool) {
 			break
 		}
 		if !ok {
-			return
+			return 0, rowGoal{}, false
 		}
-	}
-	if !guard.matches(e) {
-		a.abandoned = true
-		return
 	}
 	rowBox := l.lines[row].Rect
-	position := l.layout.PositionAt(ui.Point{X: x, Y: rowBox.Y + rowBox.H/2})
-	pos, anchor := l.start+position.Index, l.start+position.Index
-	if extend {
-		anchor = selection.Anchor
-	}
-	if err := p.buffer.SetSelection(anchor, pos); err != nil {
-		a.fail(err)
-		return
-	}
-	a.commitGeometry(p)
-	e.affinity, e.desiredX, e.hasDesiredX = position.Affinity, x, true
-	e.prepareInputSelection()
-}
-func (a *inputAction) homeEnd(end, whole, extend bool) {
-	e := a.editor
-	p := a.geometryPlan()
-	guard := a.geometryGuard()
-	selection := p.buffer.Selection()
-	p.revealFolds(selection.Head, selection.Head)
-	line, column, err := p.buffer.LineColumn(selection.Head)
-	if err != nil {
-		a.fail(err)
-		return
-	}
-	l, ok := a.prepareLine(p, line, column)
-	if !ok {
-		return
-	}
-	row := l.caretRow(column-l.windowStart, e.affinity)
-	pos, affinity := l.start+l.lines[row].Start, ui.TextDownstream
-	if end {
-		pos, affinity = l.start+l.lines[row].End, ui.TextUpstream
-	}
-	if whole {
-		pos = 0
-		if end {
-			pos = p.buffer.LenUTF16()
-		}
-	}
-	if !guard.matches(e) {
-		a.abandoned = true
-		return
-	}
-	anchor := pos
-	if extend {
-		anchor = selection.Anchor
-	}
-	if err := p.buffer.SetSelection(anchor, pos); err != nil {
-		a.fail(err)
-		return
-	}
-	a.commitGeometry(p)
-	e.hasDesiredX, e.affinity = false, affinity
-	e.prepareInputSelection()
+	position := l.layout.PositionAt(ui.Point{X: goal.x, Y: rowBox.Y + rowBox.H/2})
+	goal.affinity = position.Affinity
+	return l.start + position.Index, goal, true
 }
 func (e *Editor) segmentInputAction(a *inputAction, pos, line int) {
 	if err := e.compositionIssue(); err != nil {
